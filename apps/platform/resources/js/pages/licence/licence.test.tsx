@@ -88,9 +88,9 @@ describe('the licence journey (A10.3a)', () => {
             on: null,
         });
 
-        await user.clear(screen.getByLabelText('Test centre'));
+        await user.clear(screen.getByLabelText('Test center'));
         await user.type(
-            screen.getByLabelText('Test centre'),
+            screen.getByLabelText('Test center'),
             'Pearson VUE Katy',
         );
         await user.click(

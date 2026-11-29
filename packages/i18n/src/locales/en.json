@@ -29,7 +29,7 @@
     "signOut": "Sign out",
     "openMenu": "Open the menu",
     "mainMenu": "Main menu",
-    "userMenu": "Account menu for {{name}}",
+    "userMenu": "Account menu",
     "state": "State: {{state}}",
     "states": "States",
     "connections": "Connections",
@@ -73,7 +73,7 @@
     "deals": "Deals",
     "ask": "Ask",
     "studentQuestions": "Student questions",
-    "licenceJourney": "Licence journey",
+    "licenceJourney": "License journey",
     "recruiting": "Recruiting",
     "mentors": "Mentors",
     "goal": "My goal",
@@ -1819,7 +1819,7 @@
     }
   },
   "catalogue": {
-    "title": "Integrations catalogue",
+    "title": "Integrations catalog",
     "description": "Every tool agents, brokers and providers can connect · status, availability and health",
     "demandAction": "Notify-me demand",
     "tabs": {
@@ -1913,7 +1913,7 @@
       "requests": "Tools people asked for",
       "requestsEmpty": "No requests yet",
       "toolsEmpty": "No taps yet",
-      "back": "Integrations catalogue",
+      "back": "Integrations catalog",
       "toolsEmptyBody": "When people tap \"Notify me\" or \"Join beta\" on a tool, it's counted here.",
       "requestsEmptyBody": "When someone taps \"My tool isn't listed\", their request appears here."
     },
@@ -2128,7 +2128,7 @@
       "noneHidden": "It hides none.",
       "connections": "Connected by this tenant",
       "noConnections": "No tools connected for the whole organization yet.",
-      "catalogue": "Open the integrations catalogue",
+      "catalogue": "Open the integrations catalog",
       "states": {
         "active": "Up to date",
         "reconnect_needed": "Needs sign-in",
@@ -2434,7 +2434,7 @@
         "community.joined": "Joined a community",
         "community.post_removed": "Removed a community post",
         "community.session_scheduled": "Scheduled an expert session",
-        "community.session_cancelled": "Cancelled an expert session",
+        "community.session_cancelled": "Canceled an expert session",
         "community.attendance": "Saved session attendance",
         "accounting.connected": "Connected QuickBooks",
         "accounting.disconnected": "Disconnected QuickBooks",
@@ -2445,7 +2445,7 @@
         "association.member_linked": "Linked a member record",
         "association.ce_nudged": "Nudged members about CE",
         "association.event_scheduled": "Scheduled an association event",
-        "association.event_cancelled": "Cancelled an association event",
+        "association.event_cancelled": "Canceled an association event",
         "association.event_attendance": "Saved event attendance and CE",
         "association.program_created": "Created a program",
         "association.program_status": "Opened or closed a program",
@@ -2545,8 +2545,8 @@
     "saved": "Brand saved. Members see it the next time a page opens.",
     "logoSaved": "Logo saved.",
     "errors": {
-      "colour": "Enter a colour as six hex digits, like #1E3A8A.",
-      "contrast": "White text on this colour is hard to read ({{ratio}}:1; it needs 4.5:1). Try {{suggestion}}, a little darker.",
+      "colour": "Enter a color as six hex digits, like #1E3A8A.",
+      "contrast": "White text on this color is hard to read ({{ratio}}:1; it needs 4.5:1). Try {{suggestion}}, a little darker.",
       "logo": "This file isn't an image REOS can read. Use a PNG, JPEG or WebP."
     },
     "page": {
@@ -4721,7 +4721,7 @@
       "until": "until {{date}}",
       "forever": "no end date",
       "subscriptions": "Subscriptions",
-      "manage": "Cards and cancelling",
+      "manage": "Cards and canceling",
       "statuses": {
         "active": "Active",
         "past_due": "Payment failed",
@@ -5756,7 +5756,7 @@
     },
     "from": "From {{from}} · {{ago}}",
     "markRead": "Mark as read",
-    "markReadFor": "Mark {{title}} as read",
+    "markReadFor": "Mark as read: {{title}}",
     "errors": {
       "nobody": "No one matches that group. Choose fewer filters."
     },
@@ -5766,7 +5766,7 @@
     },
     "receipts": {
       "open": "See who's read it",
-      "openFor": "See who's read {{title}}",
+      "openFor": "See who's read it: {{title}}",
       "title": "Who's read it",
       "description": "People who haven't read it are listed first.",
       "readOn": "Read {{date}}",
@@ -5855,7 +5855,7 @@
       "message": "Messages",
       "announcement": "Announcements",
       "session_starting": "Session starting",
-      "session_booked": "Sessions booked or cancelled",
+      "session_booked": "Sessions booked or canceled",
       "approval_expiring": "Course approvals and seat time",
       "avatar_consent_ended": "Avatar consent ended",
       "content_review": "Lesson and question reviews",
@@ -5870,7 +5870,7 @@
       "exam_reminder": "Exam reminders",
       "pass_news": "Passing news",
       "broker_offer": "Broker offers",
-      "licence_found": "Licence found",
+      "licence_found": "License found",
       "morning_brief": "Morning brief",
       "ce_renewal": "CE renewal",
       "policy_question": "Agent questions for the broker",
@@ -5991,7 +5991,7 @@
       "scheduled": "Scheduled",
       "live": "Live now",
       "ended": "Ended",
-      "cancelled": "Cancelled"
+      "cancelled": "Canceled"
     },
     "people_one": "{{count}} person",
     "people_other": "{{count}} people",
@@ -6004,9 +6004,9 @@
     "ready": "The room is open.",
     "agenda": "Agenda",
     "cancel": "Cancel session",
-    "wasCancelled": "This session was cancelled.",
+    "wasCancelled": "This session was canceled.",
     "scheduled": "Session scheduled. Everyone invited has been told.",
-    "cancelled": "Session cancelled. Everyone invited has been told.",
+    "cancelled": "Session canceled. Everyone invited has been told.",
     "host": "Host",
     "next": "Next session",
     "minutes_one": "{{count}} minute",
@@ -6063,19 +6063,19 @@
       "oneGuest": "A 1-on-1 session has exactly one other person.",
       "past": "Choose a time in the future.",
       "overlap": "You already have a session then.",
-      "cannotCancel": "This session can’t be cancelled now.",
+      "cannotCancel": "This session can’t be canceled now.",
       "over": "This session has ended.",
       "notYet": "The room opens five minutes before the start.",
       "unavailable": "Video sessions aren’t available yet.",
       "hostOnly": "Only the host can do that.",
-      "cancelled": "This session was cancelled."
+      "cancelled": "This session was canceled."
     },
     "mail": {
       "booked": {
         "title": "{{host}} scheduled “{{title}}” with you"
       },
       "cancelled": {
-        "title": "{{host}} cancelled “{{title}}”"
+        "title": "{{host}} canceled “{{title}}”"
       },
       "when": "{{when}} · {{minutes}} minutes",
       "joinWhen": "You can join from five minutes before the start, on the web or in the REOS app.",
@@ -6149,7 +6149,7 @@
       "errors": {
         "unavailable": "This instructor isn't taking that booking.",
         "taken": "That time was just taken. Choose another.",
-        "cannotCancel": "This booking can't be cancelled now.",
+        "cannotCancel": "This booking can't be canceled now.",
         "cannotRate": "You can rate a session once, after it ends.",
         "cannotSendTasks": "Send tasks after the session has started.",
         "hours": "Each day needs times like 09:00 to 12:00, on the half hour."
@@ -7216,7 +7216,7 @@
       "portionPassed": "Passed: {{pass}} needed.",
       "portionShort": "{{short}} short of the {{pass}} needed.",
       "portionChange": "{{previous}}% last time, {{now}}% now",
-      "timingSlow": "You took {{seconds}} seconds a question; the real exam allows about {{pace}}. Practise answering faster.",
+      "timingSlow": "You took {{seconds}} seconds a question; the real exam allows about {{pace}}. Practice answering faster.",
       "timingOk": "You took {{seconds}} seconds a question, within the {{pace}} the real exam allows.",
       "pretest": "Pretest item: asked, not scored.",
       "watch": "Watch the explanation",
@@ -7443,7 +7443,7 @@
         "carry_on": "Pick up where you left off.",
         "weakest": "Your weakest topics, with your recent misses.",
         "rehearse": "You're close to the booking line: rehearse the real exam.",
-        "exam_soon": "Your exam is coming up: practise the real format.",
+        "exam_soon": "Your exam is coming up: practice the real format.",
         "check": "See how you'd do on the real exam.",
         "map": "Your pass chance for each portion.",
         "math_weak": "Math is one of your weakest topics: work it step by step.",
@@ -7505,7 +7505,7 @@
       "solvedTitle": "Solved",
       "solvedBody": "Every step done. Try the same kind with new numbers to make it stick.",
       "calculator": "Calculator",
-      "practise": "Practise this in Math lab",
+      "practise": "Practice this in Math lab",
       "units": {
         "dollars": "dollars",
         "percent": "percent",
@@ -7888,7 +7888,7 @@
       "active": "Active",
       "under_contract": "Under contract",
       "closed": "Closed",
-      "cancelled": "Cancelled"
+      "cancelled": "Canceled"
     },
     "sides": {
       "buy": "Buyer",
@@ -8069,8 +8069,8 @@
     "statuses": {
       "held": "Waiting for payment",
       "confirmed": "Booked",
-      "cancelled": "Cancelled",
-      "refunded": "Cancelled and refunded",
+      "cancelled": "Canceled",
+      "refunded": "Canceled and refunded",
       "completed": "Done",
       "no_show": "Instructor didn't join · refunded"
     },
@@ -8168,7 +8168,7 @@
     "openLabel": "Open {{title}}",
     "register": "Register",
     "unregister": "Cancel registration",
-    "unregistered": "Registration for “{{title}}” cancelled",
+    "unregistered": "Registration for “{{title}}” canceled",
     "full": "Full",
     "schedule": {
       "title": "Schedule a class",
@@ -8247,7 +8247,7 @@
     "errors": {
       "course": "Choose a live course you teach.",
       "full": "This class is full.",
-      "started": "The class has started, so the registration can't be cancelled.",
+      "started": "The class has started, so the registration can't be canceled.",
       "pollClosed": "This poll is closed.",
       "voted": "You've already answered this poll.",
       "studentsOnly": "Only students can do that.",
@@ -8316,8 +8316,8 @@
     "recording": "Watch the recording"
   },
   "licence": {
-    "title": "Licence journey",
-    "purpose": "Every {{state}} step to an active licence, and your exam.",
+    "title": "License journey",
+    "purpose": "Every {{state}} step to an active license, and your exam.",
     "steps": "{{state}} steps",
     "stepNumber": "{{number}}. {{title}}",
     "doneOn": "Done {{date}}",
@@ -8354,7 +8354,7 @@
       "booked_other": "Exam {{date}}: {{count}} days to go",
       "date": "Date",
       "time": "Time",
-      "centre": "Test centre",
+      "centre": "Test center",
       "dateHint": "From your confirmation. Your study plan and reminders follow it.",
       "save": "Save exam date"
     },
@@ -8410,7 +8410,7 @@
     },
     "passed": {
       "title": "You passed both portions",
-      "body": "Next: a sponsoring broker, then your active licence."
+      "body": "Next: a sponsoring broker, then your active license."
     },
     "errors": {
       "step": "That step isn't part of this state's journey.",
@@ -8428,15 +8428,15 @@
       },
       "day": {
         "title": "Your exam is tomorrow: :date",
-        "body": "Check your exam-day kit: IDs, confirmation and the way to :centre."
+        "body": "Check your exam-day kit: IDs, confirmation and the way to :center."
       },
       "result": {
         "title": "How did your exam go?",
         "body": "Enter your result so your next step is ready."
       },
-      "open": "Open your licence journey"
+      "open": "Open your license journey"
     },
-    "today": "Your steps to a licence, and your exam.",
+    "today": "Your steps to a license, and your exam.",
     "news": {
       "title": "Share your news",
       "body": "Tell the people you choose. Only your first name and city are shown, never your scores.",
@@ -8534,12 +8534,12 @@
       "aiHelp": "Includes sponsored AI study help"
     },
     "switch": {
-      "title": "Enter your licence number",
+      "title": "Enter your license number",
       "purpose": "Switch to agent in seconds, on the same account. REOS checks TREC's public record; no upload needed.",
       "cta": "I'm licensed",
-      "number": "TREC licence number",
+      "number": "TREC license number",
       "check": "Check",
-      "found": "Active licence found",
+      "found": "Active license found",
       "types": {
         "sales_agent": "Sales agent",
         "broker": "Broker"
@@ -8561,25 +8561,25 @@
       "alone": "Continue on your own",
       "continue": "Continue",
       "results": {
-        "inactive": "Your licence isn't active yet",
+        "inactive": "Your license isn't active yet",
         "not_found": "Not on TREC's record yet",
         "name_mismatch": "Found under another name",
         "no_lookup": "We can't check this state yet"
       },
       "watching": "REOS checks every morning and tells you as soon as it's active.",
       "mismatchBody": "TREC has it under {{name}}. The name must match your account; contact support if it's yours.",
-      "noLookupBody": "Add your licence from your profile, and a reviewer will check it.",
+      "noLookupBody": "Add your license from your profile, and a reviewer will check it.",
       "done": "You're an agent now",
       "mentors": "See your mentors",
       "errors": {
         "done": "You've already switched to agent.",
-        "notActive": "Your licence needs to be active on TREC's record, in your name.",
+        "notActive": "Your license needs to be active on TREC's record, in your name.",
         "noBroker": "Accept a broker offer first, or choose another way in.",
         "code": "Enter your association's code."
       },
       "mail": {
-        "title": "Your licence is active",
-        "body": "TREC shows licence :number as active. Switch to agent in REOS.",
+        "title": "Your license is active",
+        "body": "TREC shows license :number as active. Switch to agent in REOS.",
         "open": "Switch to agent"
       }
     }
@@ -8733,7 +8733,7 @@
       "title": "Listing post",
       "description": "Choose photos and write the caption. The MLS's attribution is added to every post.",
       "create": "Create post",
-      "createFor": "Create a post for {{address}}",
+      "createFor": "Create post for {{address}}",
       "photos": "Photos",
       "photosHint": "Up to {{max}} photos, as the MLS allows. {{chosen}} chosen.",
       "photoAlt": "Photo {{n}} of {{address}}",
@@ -9530,7 +9530,7 @@
       "noneWaiting": "Nothing waiting",
       "noneWaitingBody": "Questions about money, legal risk or anything the manual doesn't answer clearly appear here.",
       "noneAnswered": "No answers yet",
-      "noneAnsweredBody": "Your answers appear here, labelled Confirmed or Corrected.",
+      "noneAnsweredBody": "Your answers appear here, labeled Confirmed or Corrected.",
       "removed": "Removed from the FAQ",
       "asked": "{{agent}} asked",
       "replyBy": "Reply by {{time}}",
@@ -9820,7 +9820,7 @@
         "active": "active",
         "under_contract": "under contract",
         "closed": "closed",
-        "cancelled": "cancelled"
+        "cancelled": "canceled"
       }
     },
     "draft": {
@@ -10012,7 +10012,7 @@
       "bannedHelp": "One per line. A post with any of them can't go out until it's fixed.",
       "save": "Save",
       "brand": "Brand kit",
-      "brandBody": "Designs use your brokerage's colour and logo, set in Brokerage settings.",
+      "brandBody": "Designs use your brokerage's color and logo, set in Brokerage settings.",
       "brandLink": "Open Brokerage settings",
       "noColour": "Not set: designs use REOS navy.",
       "pending": "Posts waiting for approval",
@@ -11668,7 +11668,7 @@
         "ceHours": "CE hours",
         "deals": "Deals",
         "noDeals": "No deals yet",
-        "licences": "Licences",
+        "licences": "Licenses",
         "back": "All agents",
         "dealRow": "{{stage}} · {{side}} · {{place}}"
       },
@@ -11676,7 +11676,7 @@
         "active": "Active",
         "under_contract": "Under contract",
         "closed": "Closed",
-        "cancelled": "Cancelled"
+        "cancelled": "Canceled"
       },
       "sides": {
         "buy": "Buyer",
@@ -11715,7 +11715,7 @@
         "due": "Due soon",
         "behind": "Behind",
         "overdue": "Overdue",
-        "no_licence": "No Texas licence"
+        "no_licence": "No Texas license"
       },
       "columns": {
         "agent": "Agent",
@@ -11785,7 +11785,7 @@
       "handedOver_other": "{{count}} deals to {{to}}",
       "emptyTitle": "No changes yet",
       "empty": "Joins and releases appear here.",
-      "noTrec": "Add your TREC brokerage licence to confirm changes against TREC's records.",
+      "noTrec": "Add your TREC brokerage license to confirm changes against TREC's records.",
       "errors": {
         "date": "Choose a date from today up to {{days}} days ahead.",
         "handover": "Choose who takes the {{count}} open deals.",
@@ -11793,7 +11793,7 @@
       },
       "notify": {
         "releasedTitle": "{{brokerage}} is releasing your sponsorship",
-        "releasedBody": "Your sponsorship ends on {{date}}. Your licence, CE and contacts stay with you; open deals stay with the brokerage.",
+        "releasedBody": "Your sponsorship ends on {{date}}. Your license, CE and contacts stay with you; open deals stay with the brokerage.",
         "handoverTitle": "{{agent}}'s open deals are now yours",
         "handoverBody": "{{count}} open deals were handed to you. {{agent}}'s release is on {{date}}."
       }
@@ -12056,12 +12056,12 @@
       "active": "Has access until closing",
       "ended": {
         "closed": "Access ended at closing",
-        "cancelled": "Access ended: the deal was cancelled",
+        "cancelled": "Access ended: the deal was canceled",
         "removed": "Access ended: removed"
       },
       "none": "No coordinators yet",
       "noneHint": "Connect with a transaction coordinator in Service providers, then share deals with them here.",
-      "closedNote": "Closed and cancelled deals can't be shared."
+      "closedNote": "Closed and canceled deals can't be shared."
     }
   },
   "communities": {
@@ -12146,9 +12146,9 @@
       "pay": "Pay now",
       "cancelRsvp": "Can't go",
       "rsvped": "You're going. The join link is on the session.",
-      "cancelledRsvp": "RSVP cancelled.",
+      "cancelledRsvp": "RSVP canceled.",
       "cancel": "Cancel {{title}}",
-      "cancelled": "Cancelled",
+      "cancelled": "Canceled",
       "done": "Done",
       "full": "Full",
       "join": "Join online",
@@ -12184,7 +12184,7 @@
       "join": "Join community",
       "joined": "You joined {{name}}.",
       "already": "You're already a member.",
-      "notVerified": "Only verified agents and providers can join. Finish your licence check or provider profile first.",
+      "notVerified": "Only verified agents and providers can join. Finish your license check or provider profile first.",
       "open": "Open community"
     },
     "leave": "Leave community",
@@ -12194,7 +12194,7 @@
     "errors": {
       "notVerified": "Only verified agents and providers can join communities.",
       "paidPartner": "Paid sessions are for Partner providers. Make it free, or move to Partner.",
-      "closed": "This session has already started or was cancelled.",
+      "closed": "This session has already started or was canceled.",
       "full": "This session is full.",
       "plan": "Communities are for Pro and Partner providers.",
       "referralPay": "Communities can't be used to pay for referrals: remove \"{{phrase}}\".",
@@ -12300,13 +12300,13 @@
     },
     "ce": {
       "title": "Member CE",
-      "purpose": "Your members' CE against their Texas licence. Nudge the ones who are behind.",
+      "purpose": "Your members' CE against their Texas license. Nudge the ones who are behind.",
       "states": {
         "done": "Done",
         "on_track": "On track",
         "behind": "Behind",
         "overdue": "Overdue",
-        "no_licence": "No Texas licence",
+        "no_licence": "No Texas license",
         "not_linked": "Not signed in yet"
       },
       "hours": "{{done}} of {{required}} hours",
@@ -12331,7 +12331,7 @@
       "row": "Row {{row}} needs an NRDS number, first name and last name.",
       "ceBoth": "For CE, give the course number and its hours together.",
       "notYet": "Attendance can be saved once the event has started.",
-      "closed": "This event has already started or was cancelled.",
+      "closed": "This event has already started or was canceled.",
       "full": "This is full.",
       "programClosed": "This program isn't taking new members."
     },
@@ -12366,10 +12366,10 @@
       "statuses": {
         "scheduled": "Scheduled",
         "done": "Done",
-        "cancelled": "Cancelled"
+        "cancelled": "Canceled"
       },
       "cancel": "Cancel {{title}}",
-      "cancelled": "Event cancelled.",
+      "cancelled": "Event canceled.",
       "roster": "Who's registered",
       "rosterFor": "Who's registered for {{title}}",
       "rosterEmpty": "No one has registered yet.",
@@ -12447,7 +12447,7 @@
       "register": "Register",
       "registered": "You're registered.",
       "unregister": "Can't go",
-      "unregistered": "Registration cancelled.",
+      "unregistered": "Registration canceled.",
       "join": "Join online",
       "full": "Full",
       "enrol": "Join program",

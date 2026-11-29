@@ -137,7 +137,7 @@ final readonly class BrokerOffers
 
         usort($rows, static fn (array $a, array $b): int => self::score($b) <=> self::score($a));
 
-        return ['opted_in' => $journey->offers_opt_in, 'city' => $journey->offers_city, 'offers' => $rows];
+        return ['opted_in' => (bool) $journey->offers_opt_in, 'city' => $journey->offers_city, 'offers' => $rows];
     }
 
     /** Accept: the brokerage gets the candidate's contact details. */

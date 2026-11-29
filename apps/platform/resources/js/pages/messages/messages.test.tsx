@@ -270,7 +270,7 @@ describe('Messages (web, B6.1)', () => {
         ).toBeInTheDocument();
         expect(
             screen.getByRole('button', {
-                name: 'Mark Office closed Friday as read',
+                name: 'Mark as read: Office closed Friday',
             }),
         ).toBeInTheDocument();
     });

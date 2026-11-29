@@ -29,7 +29,7 @@
     "signOut": "Cerrar sesión",
     "openMenu": "Abrir el menú",
     "mainMenu": "Menú principal",
-    "userMenu": "Menú de la cuenta de {{name}}",
+    "userMenu": "Menú de la cuenta",
     "state": "Estado: {{state}}",
     "states": "Estados",
     "connections": "Conexiones",
@@ -108,7 +108,7 @@
     "agentsInMyAreas": "Agentes en mis zonas",
     "providerRequests": "Solicitudes de proveedores",
     "teamsAndRouting": "Equipo y asignación",
-    "teamLeads": "Prospectos del equipo",
+    "teamLeads": "Clientes potenciales del equipo",
     "myFiles": "Mis expedientes",
     "community": "Comunidad",
     "results": "Resultados",
@@ -2276,7 +2276,7 @@
         "message.reported": "Denunció mensajes",
         "message.report_resolved": "Marcó una denuncia como atendida",
         "announcement.sent": "Envió un anuncio",
-        "account.phone_changed": "Número móvil cambiado",
+        "account.phone_changed": "Número de celular cambiado",
         "email.suppressed": "Correo detenido por rebote o queja",
         "email.resumed": "Correo reanudado",
         "session.recording_started": "Grabación de sesión iniciada",
@@ -2415,12 +2415,12 @@
         "recruiting.sponsorship_cap": "Cambió un límite de IA patrocinada",
         "recruiting.sponsorship_ended": "Terminó la ayuda de IA patrocinada de un candidato",
         "recruiting.agent_invited": "Invitó a un agente a conversar",
-        "team.routing_changed": "Cambió las reglas de asignación de prospectos",
-        "team.rotation_changed": "Cambió la rotación de prospectos",
-        "team.lead_claim": "Reclamó un prospecto del equipo",
-        "team.lead_round_robin": "Asignó un prospecto del equipo por turno",
-        "team.lead_fallback": "Reasignó un prospecto del equipo no reclamado",
-        "team.lead_leader": "Envió un prospecto del equipo al líder",
+        "team.routing_changed": "Cambió las reglas de asignación de clientes potenciales",
+        "team.rotation_changed": "Cambió la rotación de clientes potenciales",
+        "team.lead_claim": "Reclamó un cliente potencial del equipo",
+        "team.lead_round_robin": "Asignó un cliente potencial del equipo por turno",
+        "team.lead_fallback": "Reasignó un cliente potencial del equipo no reclamado",
+        "team.lead_leader": "Envió un cliente potencial del equipo al líder",
         "team.agreement_changed": "Cambió el acuerdo del equipo",
         "team.split_sent": "Envió una hoja de reparto",
         "team.split_signed": "Firmó una hoja de reparto",
@@ -3049,7 +3049,7 @@
       "title": "Hoy",
       "more_one": "{{count}} más",
       "more_other": "{{count}} más",
-      "emptyTitle": "No tiene pendientes hoy",
+      "emptyTitle": "No tiene tareas para hoy",
       "emptyBody": "Nada vence, no hay citas ni tareas del plan. Buen momento para llamar a alguien que conoce.",
       "busy": "Ocupado",
       "planSource": "Plan de 90 días",
@@ -3111,7 +3111,7 @@
       "greeting": "Buenos días, {{name}}.",
       "greetingNoName": "Buenos días.",
       "sections": {
-        "todos": "[0] No tiene pendientes para hoy.|{1} Un pendiente: {{first}}.|[2,*] {{count}} pendientes, empezando por {{first}}.",
+        "todos": "[0] No tiene tareas para hoy.|{1} Una tarea: {{first}}.|[2,*] {{count}} tareas, empezando por {{first}}.",
         "overdue": "{1} Uno está vencido.|[2,*] {{count}} están vencidos.",
         "appointments": "[0] No tiene citas hoy.|{1} Una cita: {{first}} a las {{time}}.|[2,*] {{count}} citas. La primera es {{first}} a las {{time}}.",
         "deadlines": "[0] No hay fechas límite de negocios en los próximos tres días.|{1} Una fecha límite próxima: {{first}}.|[2,*] {{count}} fechas límite próximas. La primera es {{first}}.",
@@ -5281,7 +5281,7 @@
     "save": "Guardar categoría",
     "emptyTitle": "Aún no hay categorías",
     "empty": "Agregue los tipos de proveedores que los agentes pueden encontrar en REOS, como oficiales de préstamos o inspectores.",
-    "respa": "RESPA: las tarifas de proveedores son fijas por aparecer y anunciarse. Nunca por referido, prospecto o préstamo cerrado.",
+    "respa": "RESPA: las tarifas de proveedores son fijas por aparecer y anunciarse. Nunca por referido, cliente potencial o préstamo cerrado.",
     "requested_one": "Solicitada ×{{count}}",
     "requested_other": "Solicitada ×{{count}}",
     "columns": {
@@ -5756,7 +5756,7 @@
     },
     "from": "De {{from}} · {{ago}}",
     "markRead": "Marcar como leído",
-    "markReadFor": "Marcar {{title}} como leído",
+    "markReadFor": "Marcar como leído: {{title}}",
     "errors": {
       "nobody": "Nadie coincide con ese grupo. Elija menos filtros."
     },
@@ -5766,7 +5766,7 @@
     },
     "receipts": {
       "open": "Ver quién lo leyó",
-      "openFor": "Ver quién leyó {{title}}",
+      "openFor": "Ver quién lo leyó: {{title}}",
       "title": "Quién lo leyó",
       "description": "Primero aparecen las personas que aún no lo han leído.",
       "readOn": "Leído el {{date}}",
@@ -5936,16 +5936,16 @@
     },
     "texts": {
       "title": "Mensajes de texto",
-      "description": "Las alertas por mensaje de texto llegan a su número móvil de EE. UU. La frecuencia varía; pueden aplicarse tarifas de mensajes y datos.",
-      "noNumber": "Agregue su número móvil para recibir mensajes de texto.",
+      "description": "Las alertas por mensaje de texto llegan a su número de celular de EE. UU. La frecuencia varía; pueden aplicarse tarifas de mensajes y datos.",
+      "noNumber": "Agregue su número de celular para recibir mensajes de texto.",
       "number": "Los mensajes de texto llegan al {{phone}}.",
-      "phone": "Número móvil",
+      "phone": "Número de celular",
       "phoneHint": "Solo números de EE. UU., por ejemplo +15125550100.",
       "sendCode": "Enviar código",
       "code": "Código",
       "verify": "Verificar número",
       "codeSent": "Enviamos un código a ese número.",
-      "verified": "Número móvil verificado.",
+      "verified": "Número de celular verificado.",
       "change": "Cambiar número",
       "remove": "Quitar número",
       "on": "Recibir mensajes de texto de REOS",
@@ -5957,9 +5957,9 @@
       "errors": {
         "wrongCode": "Ese código no es correcto o ya venció.",
         "locked": "Demasiados códigos incorrectos. Inténtelo de nuevo en {{minutes}} minutos.",
-        "usOnly": "Ingrese un número móvil de EE. UU. que empiece con +1.",
+        "usOnly": "Ingrese un número de celular de EE. UU. que empiece con +1.",
         "taken": "Ese número pertenece a otra cuenta de REOS.",
-        "noPhone": "Primero agregue y verifique su número móvil.",
+        "noPhone": "Primero agregue y verifique su número de celular.",
         "signInPhone": "Usted inicia sesión con este número, así que no se puede quitar."
       },
       "sms": {
@@ -8120,7 +8120,7 @@
     },
     "tasks": {
       "title": "Enviar tareas a {{name}}",
-      "intro": "De sus notas compartidas. Cada una se vuelve un pendiente para el estudiante.",
+      "intro": "De sus notas compartidas. Cada una se vuelve una tarea para el estudiante.",
       "send": "Enviar tareas",
       "sent": "Enviadas a {{name}}.",
       "add": "Agregar una tarea",
@@ -8733,7 +8733,7 @@
       "title": "Publicación del listado",
       "description": "Elija las fotos y escriba el texto. La atribución del MLS se agrega a cada publicación.",
       "create": "Crear publicación",
-      "createFor": "Crear una publicación para {{address}}",
+      "createFor": "Crear publicación para {{address}}",
       "photos": "Fotos",
       "photosHint": "Hasta {{max}} fotos, según lo permite el MLS. {{chosen}} elegidas.",
       "photoAlt": "Foto {{n}} de {{address}}",
@@ -11216,7 +11216,7 @@
       "page": "{{name}} le escribió desde su página",
       "body": "Ya está en sus contactos, con un seguimiento para mañana.",
       "open": "Abrir contacto",
-      "team": "{{name}} es un nuevo prospecto del equipo para usted"
+      "team": "{{name}} es un nuevo cliente potencial del equipo para usted"
     },
     "referrals": {
       "self": "No puede referirse un cliente a usted mismo.",
@@ -11892,8 +11892,8 @@
   },
   "teams": {
     "routing": {
-      "title": "Asignación de prospectos",
-      "purpose": "Haga llegar cada prospecto al agente correcto rápidamente. Los prospectos reclamados van al CRM del agente con una tarea de seguimiento.",
+      "title": "Asignación de clientes potenciales",
+      "purpose": "Haga llegar cada cliente potencial al agente correcto rápidamente. Los clientes potenciales reclamados van al CRM del agente con una tarea de seguimiento.",
       "method": "Método",
       "methods": {
         "first_to_claim": "El primero en reclamar",
@@ -11920,16 +11920,16 @@
       "saved": "Reglas guardadas.",
       "rotation": "Agentes en rotación",
       "inRotation": "{{name}} en rotación",
-      "leads": "Prospectos recientes",
-      "leadsEmpty": "Aún no hay prospectos del equipo",
-      "leadsEmptyHint": "Agregue un prospecto o conecte una fuente. Cada uno se asigna según sus reglas.",
-      "addLead": "Agregar un prospecto",
+      "leads": "Clientes potenciales recientes",
+      "leadsEmpty": "Aún no hay clientes potenciales del equipo",
+      "leadsEmptyHint": "Agregue un cliente potencial o conecte una fuente. Cada uno se asigna según sus reglas.",
+      "addLead": "Agregar un cliente potencial",
       "leadName": "Nombre",
       "leadEmail": "Correo",
       "leadPhone": "Teléfono",
       "leadSource": "Fuente",
       "leadLanguage": "Idioma",
-      "route": "Asignar prospecto",
+      "route": "Asignar cliente potencial",
       "statuses": {
         "offered": "Esperando que lo reclamen",
         "claimed": "Reclamado por {{agent}}",
@@ -11941,17 +11941,17 @@
       "claimFor": "Reclamar a {{name}}",
       "claimed": "Es suyo. {{name}} está en sus contactos con una tarea de seguimiento.",
       "claimBy": "Reclamar antes de las {{time}}",
-      "offered": "Prospectos para reclamar",
-      "offeredEmpty": "No hay prospectos para reclamar ahora",
-      "offeredEmptyHint": "Cuando su equipo recibe un prospecto, usted tiene unos minutos para reclamarlo.",
-      "offerTitle": "Nuevo prospecto para {{team}}: reclámelo",
+      "offered": "Clientes potenciales para reclamar",
+      "offeredEmpty": "No hay clientes potenciales para reclamar ahora",
+      "offeredEmptyHint": "Cuando su equipo recibe un cliente potencial, usted tiene unos minutos para reclamarlo.",
+      "offerTitle": "Nuevo cliente potencial para {{team}}: reclámelo",
       "offerBody": "El primero en reclamarlo en {{minutes}} minutos se lo queda.",
-      "note": "Prospecto del equipo {{team}} ({{source}}). {{message}}",
+      "note": "Cliente potencial del equipo {{team}} ({{source}}). {{message}}",
       "draft": "Hola, {{name}}. Gracias por comunicarse con {{team}}. ¿Cuándo es un buen momento para hablar?",
       "autoReply": "Gracias por comunicarse con {{team}}. Un agente le llamará a primera hora de la mañana, o responda con un buen horario para llamarle.",
       "errors": {
-        "taken": "Otro agente reclamó este prospecto primero.",
-        "expired": "Se acabó el tiempo para reclamar este prospecto."
+        "taken": "Otro agente reclamó este cliente potencial primero.",
+        "expired": "Se acabó el tiempo para reclamar este cliente potencial."
       }
     },
     "splits": {
@@ -11993,8 +11993,8 @@
       }
     },
     "leads": {
-      "title": "Prospectos del equipo",
-      "purpose": "Reclame los prospectos del equipo antes de que se acabe el tiempo y firme sus hojas de reparto."
+      "title": "Clientes potenciales del equipo",
+      "purpose": "Reclame los clientes potenciales del equipo antes de que se acabe el tiempo y firme sus hojas de reparto."
     }
   },
   "coordinators": {

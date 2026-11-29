@@ -50,3 +50,63 @@ export function toLaravel(flat: Record<string, string>): Record<string, string> 
       .map(([key, text]) => [key, text.replace(/\{\{\s*(\w+)\s*\}\}/g, ':$1')]),
   );
 }
+
+/**
+ * A wording rule (A19.2b): words that must not appear on screen in one
+ * language. Sources: CLAUDE.md ("on-screen English is US English") and
+ * GLOSSARY.md (formal "usted", everyday US Latin American terms).
+ */
+export type WordingRule = {
+  pattern: RegExp;
+  use: string;
+  /** Keys where the word is right (Spanish "asientos" are journal entries in accounting). */
+  exceptKeys?: RegExp;
+};
+
+export const WORDING: Record<string, WordingRule[]> = {
+  en: [
+    { pattern: /\blicen[c]e[sd]?\b/i, use: 'license' },
+    { pattern: /\bcolours?\b/i, use: 'color' },
+    { pattern: /\bcentres?\b/i, use: 'center' },
+    { pattern: /\bcatalogues?\b/i, use: 'catalog' },
+    { pattern: /\bcancell(ed|ing)\b/i, use: 'canceled, canceling' },
+    { pattern: /\blabell(ed|ing)\b/i, use: 'labeled, labeling' },
+    { pattern: /\btravell(ed|ing|er)\b/i, use: 'traveled, traveling' },
+    { pattern: /\bmodell(ed|ing)\b/i, use: 'modeled, modeling' },
+    { pattern: /\bpractis(e|es|ed|ing)\b/i, use: 'practice (verb)' },
+    { pattern: /\b(organis|recognis|personalis|customis|prioritis|summaris|authoris|apologis|minimis|maximis|optimis|finalis|standardis|categoris|emphasis|synchronis|visualis|realis|utilis|memoris)(e|es|ed|ing|ation|ations)\b/i, use: '-ize, -ization' },
+    { pattern: /\banalys(e|ed|ing)\b/i, use: 'analyze' },
+    { pattern: /\b(behaviour|favour|honour|neighbour|labour|humour|savour)/i, use: '-or' },
+    { pattern: /\b(enrolment|programme|defence|offence|judgement|cheque|grey)s?\b/i, use: 'enrollment, program, defense, offense, judgment, check, gray' },
+    { pattern: /\bfulfil\b|\benrol\b/i, use: 'fulfill, enroll' },
+  ],
+  es: [
+    { pattern: /\b(tú|tu|tus|te|ti|contigo)\b/i, use: 'usted, su, le (formal)' },
+    { pattern: /\b(vosotros|vosotras|vuestr[oa]s?)\b/i, use: 'ustedes, su' },
+    { pattern: /(?<!aplicación |aplicaciones |datos )\bmóvil(es)?\b/i, use: 'celular (número de celular); "aplicación móvil" and "datos móviles" are fine' },
+    { pattern: /\bordenador(es)?\b/i, use: 'computadora' },
+    { pattern: /\bañad[a-zíé]*\b/i, use: 'agregar' },
+    { pattern: /\bcoger\b|\bcoja\b/i, use: 'tomar, elegir' },
+    { pattern: /\binquilinos?\b/i, use: 'organización (tenant)' },
+    { pattern: /\bexhibici[oó]n(es)?\b/i, use: 'visita (showing)' },
+    { pattern: /\basientos?\b/i, use: 'puesto (seat)', exceptKeys: /^accounting\./ },
+    // Vendor menu names stay as the vendor shows them ("Lead Engine" in kvCORE).
+    { pattern: /\b(leads?|prospectos?)\b/i, use: 'cliente potencial', exceptKeys: /\.keyHints\./ },
+    { pattern: /\b(un|unos|los|sus|mis|hay|tiene|\d+|\}\})\s+pendientes?\b/i, use: 'tarea (to-do); "pendiente" only as an adjective' },
+    { pattern: /\b2FA\b/, use: 'verificación en dos pasos' },
+  ],
+};
+
+/** Words in `strings` that the language's rules don't allow, ignoring placeholders. */
+export function wording(strings: Record<string, string>, locale: string, rules: WordingRule[] = WORDING[locale] ?? []): string[] {
+  const problems: string[] = [];
+  for (const [key, text] of Object.entries(strings)) {
+    const visible = text.replace(/\{\{\s*\w+\s*\}\}/g, '{{}}');
+    for (const rule of rules) {
+      if (rule.exceptKeys?.test(key)) continue;
+      const found = visible.match(rule.pattern);
+      if (found) problems.push(`${locale}: "${key}" says "${found[0]}"; use ${rule.use}`);
+    }
+  }
+  return problems;
+}

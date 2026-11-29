@@ -21,12 +21,12 @@ type Story = StoryObj<typeof meta>;
 export const TextInput: Story = {
     render: () => (
         <div className="max-w-md space-y-2">
-            <Label htmlFor="licence">TREC licence number</Label>
+            <Label htmlFor="licence">TREC license number</Label>
             <Input id="licence" inputMode="numeric" placeholder="For example 0712345" />
         </div>
     ),
     play: async ({ canvasElement }) => {
-        const input = within(canvasElement).getByLabelText('TREC licence number');
+        const input = within(canvasElement).getByLabelText('TREC license number');
         await userEvent.type(input, '0712345');
         await expect(input).toHaveValue('0712345');
         await expect(input.getBoundingClientRect().height).toBeGreaterThanOrEqual(48);

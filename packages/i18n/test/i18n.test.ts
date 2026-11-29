@@ -5,7 +5,7 @@ import { dirname, resolve } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { compare, flatten, placeholders, toLaravel, type Tree } from '../scripts/lib.ts';
+import { compare, flatten, placeholders, toLaravel, wording, type Tree } from '../scripts/lib.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const load = (locale: string): Tree => JSON.parse(readFileSync(resolve(root, `src/locales/${locale}.json`), 'utf8')) as Tree;
@@ -56,4 +56,24 @@ test('createI18n returns a working instance with a fallback to English', async (
   assert.equal(toLocale('es-MX'), 'es');
   assert.equal(toLocale('fr-FR'), 'en');
   assert.equal(toLocale(undefined), 'en');
+});
+
+test('wording catches British spellings in English and the glossary’s banned words in Spanish (A19.2b)', () => {
+  assert.deepEqual(
+    wording({ a: 'Your licence is active', b: 'Session cancelled', c: 'Pick a color', d: 'Hi {{licence}}' }, 'en').map((p) => p.split(' says ')[0]),
+    ['en: "a"', 'en: "b"'],
+  );
+  const es = wording(
+    {
+      phone: 'Agregue su número móvil',
+      app: 'Descargue la aplicación móvil; use datos móviles',
+      informal: 'Revisa tu cuenta',
+      todo: 'Tiene 3 pendientes',
+      pending: 'Pago pendiente',
+      'accounting.entries': 'Asientos contables',
+      'courses.seats': 'Quedan 3 asientos',
+    },
+    'es',
+  ).map((p) => p.split(' says ')[0]);
+  assert.deepEqual(es, ['es: "phone"', 'es: "informal"', 'es: "todo"', 'es: "courses.seats"']);
 });

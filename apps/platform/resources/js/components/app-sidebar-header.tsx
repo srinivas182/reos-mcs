@@ -100,7 +100,6 @@ export function AppSidebarHeader() {
                 <DropdownMenu>
                     <DropdownMenuTrigger
                         className="flex min-h-12 min-w-12 items-center gap-3 rounded-reos-md px-1 text-left focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
-                        aria-label={t('nav.userMenu', { name })}
                         data-test="sidebar-menu-button"
                     >
                         <span
@@ -109,16 +108,18 @@ export function AppSidebarHeader() {
                         >
                             {getInitials(auth.user.name ?? name)}
                         </span>
-                        <span className="hidden min-w-0 flex-col leading-tight lg:flex">
+                        {/* The name is the button's name everywhere; below lg it's for screen readers only. */}
+                        <span className="sr-only min-w-0 flex-col leading-tight lg:not-sr-only lg:flex">
                             <span className="truncate font-semibold text-foreground">
                                 {name}
-                            </span>
+                            </span>{' '}
                             {current ? (
                                 <span className="truncate text-sm text-muted-foreground">
                                     {current.organisation.name}
                                 </span>
                             ) : null}
                         </span>
+                        <span className="sr-only"> {t('nav.userMenu')}</span>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" className="min-w-64">
                         <UserMenuContent user={auth.user} />

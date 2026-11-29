@@ -69,6 +69,24 @@ Every Sprint 19 done-when needs production on AWS (decided Nov 2026: AWS staging
   - **Rotation:** `reos:secrets:reencrypt` re-encrypts every encrypted column with the current app key, so `APP_PREVIOUS_KEYS` can be emptied. The runbook is `docs/security/secrets-rotation.md` (app key, credentials key, database, Redis, vendor keys).
   - **ASVS L2:** `docs/security/asvs-l2.md` covers chapters V1–V14, with the evidence for each row. The pen-test findings section is filled in during the AWS phase.
   - **Tests:** `Security/SecurityHeadersTest`, `Security/SecretsRotationTest`.
+- **As built, A19.2b: accessibility and language** (ADR 0098):
+  - **Page sweep:** `apps/platform/scripts/a11y-sweep.ts` runs axe-core (WCAG 2.0, 2.1 and 2.2, A and AA) and a 320 px reflow check on every page, as a visitor and as each of the nine personas.
+    - It covers every parameter-free route plus one linked page per route with parameters: 445 pages in about 6 minutes.
+    - Two passes: English at standard text size, and Spanish at the largest text size.
+    - The new CI job "Page accessibility" runs both, and fails on any violation.
+  - **Found and fixed:**
+    - the account menu's name didn't contain its visible text (every signed-in page);
+    - the public header scrolled sideways at 320 px, and so did the demo sign-in buttons;
+    - lesson review cards sat straight inside a list;
+    - the offers switch had no on/off state on a new licence journey.
+    - at the largest text in Spanish, button labels couldn't wrap, so pages scrolled sideways. Buttons now have a minimum height and wrapping labels;
+    - three labels didn't start with their visible text ("Mark as read", "See who's read it", "Create post").
+  - **Result:** from 407 violations (English) and 426 (Spanish, largest text) to none, across 445 pages each.
+  - **Wording:** the i18n check now fails on British spellings in English and on the glossary's banned words in Spanish (*tú*, "móvil" for a phone, "prospecto", "pendiente" as a noun and others).
+    - 62 English strings moved to US spelling (license, canceled, color, catalog, center, practice).
+    - 31 Spanish strings moved to the glossary's terms (número de celular, cliente potencial, tarea).
+  - **Not covered by axe,** left for the beta and the external audit: reading and focus order inside sheets, captions, and plain language.
+  - **Carried forward:** demo content (course and product names such as "Texas Pre-licence Complete", in seeders and fixtures) still uses British spelling. It is data rather than interface text, so it moves with the demo data refresh in Sprint 20.
 
 ### B19.3 Resilience (DevOps)
 

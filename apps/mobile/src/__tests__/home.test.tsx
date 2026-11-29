@@ -147,7 +147,7 @@ describe('HomeScreen', () => {
     mockAnnouncements.current = [{ id: 'a-1', title: 'Office closed Friday', body: 'Showings still run.', from: 'Lone Star Realty', author: 'Linda Park', sent_at: new Date().toISOString(), read: false }];
     await renderHome();
     expect(screen.getByText('Office closed Friday')).toBeOnTheScreen();
-    await fireEvent.press(screen.getByRole('button', { name: 'Mark Office closed Friday as read' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Mark as read: Office closed Friday' }));
     expect(mockMarkRead).toHaveBeenCalledWith('a-1');
     mockAnnouncements.current = null;
   });

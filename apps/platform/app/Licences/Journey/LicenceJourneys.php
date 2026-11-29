@@ -130,7 +130,7 @@ final readonly class LicenceJourneys
             'news' => $passedBoth ? ($journey->news === 'shared' ? 'shared' : ($journey->news === 'skipped' ? 'skipped' : 'prompt')) : null,
             // Broker offers (screen 17): opted in, and how many are waiting.
             'offers' => [
-                'opted_in' => $journey->offers_opt_in,
+                'opted_in' => (bool) $journey->offers_opt_in,
                 'city' => $journey->offers_city,
                 'open' => BrokerOffer::query()->where('candidate_id', $user->id)->where('status', BrokerOffer::OPEN)->count(),
             ],
