@@ -16,6 +16,8 @@ use App\Integrations\Credentials\CredentialCipher;
 use App\Integrations\Credentials\CredentialVault;
 use App\Integrations\Credentials\DatabaseCredentialVault;
 use App\Jobs\SyncConnection;
+use App\Licences\Ce\SimulatedTrecCePosting;
+use App\Licences\Ce\TrecCePosting;
 use App\Mail\Ses\OutgoingMail;
 use App\Mail\Ses\SesMailer;
 use App\Models\Connection;
@@ -80,6 +82,8 @@ class AppServiceProvider extends ServiceProvider
         $this->app->scoped(FlagUsage::class);
         // Loads its key pair once per process (outside production only).
         $this->app->singleton(TestIdentityProvider::class);
+        // TREC's CE Posting System (A18.2): the simulator until TREC access for schools is in place.
+        $this->app->bind(TrecCePosting::class, SimulatedTrecCePosting::class);
 
         // Studio videos (B12.2): ffmpeg in the queue worker, or the Simulator.
         $this->app->bind(VideoRenderer::class, static fn (): VideoRenderer => config('reos.studio.video.renderer') === 'ffmpeg'

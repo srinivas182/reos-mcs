@@ -3,14 +3,22 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { ReadyTable } from '@/components/ce/ready-table';
-import type { Reporting, ReportSummary } from '@/components/ce/reporting-types';
+import { RejectedFixes } from '@/components/ce/rejected-fixes';
+import type {
+    ReadyRow,
+    Reporting,
+    ReportSummary,
+} from '@/components/ce/reporting-types';
 import { ReportsList } from '@/components/ce/reports-list';
 import { SubmitReport, type SubmitValues } from '@/components/ce/submit-report';
 import { PageHeader } from '@/components/page-header';
 import { postJson, putJson } from '@/lib/content';
 import { undoToast } from '@/lib/undo-toast';
 import {
+    ask as askRoute,
+    check as checkRoute,
     file as fileRoute,
+    fix as fixRoute,
     line as lineRoute,
     reference as referenceRoute,
     store,
@@ -63,6 +71,25 @@ export default function CeReportsPage({
             ({ data }) => {
                 setReporting(data);
                 toast.success(t('ce.reports.reference.saved'));
+            },
+        );
+    const fix = (row: ReadyRow, number: string) =>
+        run(
+            () =>
+                putJson<{ data: Reporting }>(fixRoute(row.completion).url, {
+                    licence_number: number.trim() === '' ? null : number,
+                }),
+            ({ data }) => {
+                setReporting(data);
+                toast.success(t('ce.reports.fix.saved'));
+            },
+        );
+    const ask = (row: ReadyRow) =>
+        run(
+            () => postJson<{ data: Reporting }>(askRoute(row.completion).url),
+            ({ data }) => {
+                setReporting(data);
+                toast.success(t('ce.reports.ask.sent'));
             },
         );
     const reject = (
@@ -119,7 +146,11 @@ export default function CeReportsPage({
                             count: reporting.rejected.length,
                         })}
                     </h2>
-                    <ReadyTable rows={reporting.rejected} kind="rejected" />
+                    <RejectedFixes
+                        rows={reporting.rejected}
+                        onFix={(row, number) => void fix(row, number)}
+                        onAsk={(row) => void ask(row)}
+                    />
                 </section>
                 <section aria-labelledby="ce-reports" className="space-y-3">
                     <h2 id="ce-reports" className="text-lg font-semibold">
@@ -132,6 +163,15 @@ export default function CeReportsPage({
                         fileUrl={(report) => fileRoute(report.id).url}
                         onReference={(report, value) =>
                             void reference(report, value)
+                        }
+                        onCheck={(report) =>
+                            void run(
+                                () =>
+                                    putJson<{ data: Reporting }>(
+                                        checkRoute(report.id).url,
+                                    ),
+                                ({ data }) => setReporting(data),
+                            )
                         }
                         onReject={(report, completion, reason) =>
                             void reject(report, completion, reason)

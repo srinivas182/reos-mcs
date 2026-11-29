@@ -965,7 +965,7 @@ Report CE completions to TREC (by the school, or REOS on its behalf).
 - **Sandbox:** None; test with TREC's guidance before go-live.
 - **Credentials:** Customer's own account · **Personal data:** yes (vendor needs a data-processing agreement)
 - **Cost:** Per TREC's provider rules.
-- **Notes:** Open question in the PRD (school vs REOS submits). Needs the school's education-provider account.
+- **Notes:** Open question in the PRD (school vs REOS submits). Needs the school's education-provider account. A18.2 reads TREC's status per line back through the TrecCePosting interface (simulated until TREC grants access), with the school's standing authority kept in School settings (ADR 0090).
 
 ### NMLS Consumer Access
 <a id="nmls-lookup"></a>

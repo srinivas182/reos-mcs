@@ -98,6 +98,20 @@
 
 - CE reporting screens, rejected completions, sales and payouts, instructor management.
 - **Done when:** a school submits a batch and sees TREC status.
+- **As built, A18.2** (ADR 0090):
+  - **Data:** `ce_reports.trec_status` and `trec_checked_at`; `ce_completions.licence_fix` and `fix_requested_at`; `organisations.school_settings`.
+  - **Service:**
+    - `App\Licences\Ce\TrecCePosting` with `SimulatedTrecCePosting`;
+    - `CeReporting` gains `checkStatus`, `checkAll`, `fixLicence` and `askStudent`, and REOS submissions check status at once;
+    - `App\Schools\SchoolSettings` (provider number, contacts, authority with who and when, instructors' share), used by `SessionBookings`;
+    - `reos:ce:trec-status` runs hourly; `CeLicenceCheck` notification.
+  - **API:** `/api/v1/school/ce-reports` (list, submit, check), `/api/v1/school/ce-completions/{completion}/licence` and `/ask`, `/api/v1/school/settings` (show, save).
+  - **Web:** CE reports shows TREC's status per batch with **Check**. Rejected shows TREC's reason, a corrected licence number and **Ask the student**. A new **School settings** page (nav item, school admin).
+  - **Tests:**
+    - Paul submits James's and Dana's completions through REOS. TREC accepts James's line and rejects Dana's (not a TREC license number); the batch shows partly rejected with TREC's reason;
+    - Paul asks Dana to check (once a day), corrects her number, and the next batch is accepted;
+    - another school can't see or fix these, and students can't open the school's reports;
+    - settings save with an audit (share must be 50–100%), and the instructors' share is what paid sessions use.
 
 ### A18.3 Instructor and mentor completion (Team A)
 

@@ -66901,6 +66901,810 @@
                 }
             }
         },
+        "/school/ce-reports": {
+            "get": {
+                "operationId": "school.ce-reports.index",
+                "description": "Ready completions (with any problem), rejected ones (with TREC's reason, a corrected licence number and when the student was asked), and the reports with TREC's status.",
+                "summary": "CE reporting",
+                "tags": [
+                    "SchoolAdmin"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "ready": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "completion": {
+                                                                "type": "integer"
+                                                            },
+                                                            "student": {
+                                                                "type": "string"
+                                                            },
+                                                            "licence": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "course": {
+                                                                "type": "string"
+                                                            },
+                                                            "course_number": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "hours": {
+                                                                "type": "number"
+                                                            },
+                                                            "completed_on": {
+                                                                "type": "string"
+                                                            },
+                                                            "problem": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "rejected": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "fixed": {
+                                                                "type": "boolean"
+                                                            },
+                                                            "asked_at": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "completion",
+                                                            "student",
+                                                            "licence",
+                                                            "course",
+                                                            "course_number",
+                                                            "hours",
+                                                            "completed_on",
+                                                            "problem",
+                                                            "rejected",
+                                                            "fixed",
+                                                            "asked_at"
+                                                        ]
+                                                    }
+                                                },
+                                                "rejected": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "completion": {
+                                                                "type": "integer"
+                                                            },
+                                                            "student": {
+                                                                "type": "string"
+                                                            },
+                                                            "licence": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "course": {
+                                                                "type": "string"
+                                                            },
+                                                            "course_number": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "hours": {
+                                                                "type": "number"
+                                                            },
+                                                            "completed_on": {
+                                                                "type": "string"
+                                                            },
+                                                            "problem": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "rejected": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "fixed": {
+                                                                "type": "boolean"
+                                                            },
+                                                            "asked_at": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "completion",
+                                                            "student",
+                                                            "licence",
+                                                            "course",
+                                                            "course_number",
+                                                            "hours",
+                                                            "completed_on",
+                                                            "problem",
+                                                            "rejected",
+                                                            "fixed",
+                                                            "asked_at"
+                                                        ]
+                                                    }
+                                                },
+                                                "reports": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "id": {
+                                                                "type": "string"
+                                                            },
+                                                            "from_on": {
+                                                                "type": "string"
+                                                            },
+                                                            "to_on": {
+                                                                "type": "string"
+                                                            },
+                                                            "method": {
+                                                                "type": "string"
+                                                            },
+                                                            "status": {
+                                                                "type": "string"
+                                                            },
+                                                            "reference": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "trec_status": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "trec_checked_at": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "count": {
+                                                                "type": "integer"
+                                                            },
+                                                            "reported": {
+                                                                "type": "integer"
+                                                            },
+                                                            "rejected": {
+                                                                "type": "integer"
+                                                            },
+                                                            "created_by": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "created_at": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "lines": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "object",
+                                                                    "properties": {
+                                                                        "completion": {
+                                                                            "type": "integer"
+                                                                        },
+                                                                        "student": {
+                                                                            "type": "string"
+                                                                        },
+                                                                        "course": {
+                                                                            "type": "string"
+                                                                        },
+                                                                        "status": {
+                                                                            "type": "string"
+                                                                        },
+                                                                        "reason": {
+                                                                            "type": [
+                                                                                "string",
+                                                                                "null"
+                                                                            ]
+                                                                        }
+                                                                    },
+                                                                    "required": [
+                                                                        "completion",
+                                                                        "student",
+                                                                        "course",
+                                                                        "status",
+                                                                        "reason"
+                                                                    ]
+                                                                }
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "id",
+                                                            "from_on",
+                                                            "to_on",
+                                                            "method",
+                                                            "status",
+                                                            "reference",
+                                                            "trec_status",
+                                                            "trec_checked_at",
+                                                            "count",
+                                                            "reported",
+                                                            "rejected",
+                                                            "created_by",
+                                                            "created_at",
+                                                            "lines"
+                                                        ]
+                                                    }
+                                                },
+                                                "reos": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "ready",
+                                                "rejected",
+                                                "reports",
+                                                "reos"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "post": {
+                "operationId": "school.ce-reports.store",
+                "description": "The Ready completions finished in the range: TREC's file to upload, or REOS submits (with the school's authority) and reads back TREC's status per completion.",
+                "summary": "Submit a batch",
+                "tags": [
+                    "SchoolAdmin"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CeReportRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "string"
+                                                },
+                                                "status": {
+                                                    "type": "string"
+                                                },
+                                                "reference": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "trec_status": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "id",
+                                                "status",
+                                                "reference",
+                                                "trec_status"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/school/ce-reports/{report}/check": {
+            "put": {
+                "operationId": "school.ce-reports.check",
+                "description": "For a report REOS submitted: accepted completions are reported; rejected ones return to Ready with TREC's reason.",
+                "summary": "Check TREC's status",
+                "tags": [
+                    "SchoolAdmin"
+                ],
+                "parameters": [
+                    {
+                        "name": "report",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "answered": {
+                                                    "type": "boolean"
+                                                },
+                                                "trec_status": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "answered",
+                                                "trec_status"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/school/ce-completions/{completion}/licence": {
+            "put": {
+                "operationId": "school.ce-completions.fix",
+                "description": "The corrected TREC licence number for a rejected completion; it goes in the next batch. Empty clears it.",
+                "summary": "Fix a licence number",
+                "tags": [
+                    "SchoolAdmin"
+                ],
+                "parameters": [
+                    {
+                        "name": "completion",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LicenceFixRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "fixed": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "fixed"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/school/ce-completions/{completion}/ask": {
+            "post": {
+                "operationId": "school.ce-completions.ask",
+                "description": "Asks the student to check their licence number in REOS. Once a day (422 `completion`).",
+                "summary": "Ask the student",
+                "tags": [
+                    "SchoolAdmin"
+                ],
+                "parameters": [
+                    {
+                        "name": "completion",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "asked": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "asked"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/school/settings": {
+            "get": {
+                "operationId": "school.settings.show",
+                "summary": "School settings",
+                "tags": [
+                    "SchoolAdmin"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "trec_provider_number": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "contact_name": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "contact_email": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "contact_phone": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "ce_authority": {
+                                                    "type": "boolean"
+                                                },
+                                                "ce_authority_by": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "ce_authority_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "instructor_share": {
+                                                    "type": "integer"
+                                                }
+                                            },
+                                            "required": [
+                                                "trec_provider_number",
+                                                "contact_name",
+                                                "contact_email",
+                                                "contact_phone",
+                                                "ce_authority",
+                                                "ce_authority_by",
+                                                "ce_authority_at",
+                                                "instructor_share"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "put": {
+                "operationId": "school.settings.update",
+                "description": "The instructors' share of paid sessions applies to session prices saved from now.",
+                "summary": "Save school settings",
+                "tags": [
+                    "SchoolAdmin"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SchoolSettingsRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "trec_provider_number": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "contact_name": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "contact_email": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "contact_phone": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "ce_authority": {
+                                                    "type": "boolean"
+                                                },
+                                                "ce_authority_by": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "ce_authority_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "instructor_share": {
+                                                    "type": "integer"
+                                                }
+                                            },
+                                            "required": [
+                                                "trec_provider_number",
+                                                "contact_name",
+                                                "contact_email",
+                                                "contact_phone",
+                                                "ce_authority",
+                                                "ce_authority_by",
+                                                "ce_authority_at",
+                                                "instructor_share"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
         "/organisation/seats": {
             "get": {
                 "operationId": "brokerage.seats",
@@ -84122,6 +84926,37 @@
                 ],
                 "title": "CategoryRequestRequest"
             },
+            "CeReportRequest": {
+                "type": "object",
+                "description": "A CE report for a date range: TREC's file, or REOS submits with the school's authority (A11.3).",
+                "properties": {
+                    "from_on": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "to_on": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "method": {
+                        "type": "string",
+                        "enum": [
+                            "file",
+                            "reos"
+                        ]
+                    },
+                    "authorised": {
+                        "type": "string",
+                        "description": "The school authorises REOS to submit on its behalf."
+                    }
+                },
+                "required": [
+                    "from_on",
+                    "to_on",
+                    "method"
+                ],
+                "title": "CeReportRequest"
+            },
             "CheckLicenceRequest": {
                 "type": "object",
                 "description": "Look a licence number up before adding it (agent journey screen 149).",
@@ -85739,6 +86574,21 @@
                     "more"
                 ],
                 "title": "LibraryGroup"
+            },
+            "LicenceFixRequest": {
+                "type": "object",
+                "description": "A rejected completion's corrected TREC licence number (A18.2); empty clears it.",
+                "properties": {
+                    "licence_number": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "pattern": "^\\D*\\d{6,7}\\D*$",
+                        "maxLength": 20
+                    }
+                },
+                "title": "LicenceFixRequest"
             },
             "LicenceResource": {
                 "type": "object",
@@ -88335,6 +89185,56 @@
                     "guests"
                 ],
                 "title": "ScheduleSessionRequest"
+            },
+            "SchoolSettingsRequest": {
+                "type": "object",
+                "description": "A school's settings (A18.2).",
+                "properties": {
+                    "trec_provider_number": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "pattern": "^[A-Za-z0-9\\-]+$",
+                        "maxLength": 20
+                    },
+                    "contact_name": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 120
+                    },
+                    "contact_email": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "email",
+                        "maxLength": 190
+                    },
+                    "contact_phone": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "pattern": "^[0-9+()\\-. ]+$",
+                        "maxLength": 30
+                    },
+                    "ce_authority": {
+                        "type": "boolean"
+                    },
+                    "instructor_share": {
+                        "type": "integer",
+                        "minimum": 50,
+                        "maximum": 100
+                    }
+                },
+                "required": [
+                    "ce_authority",
+                    "instructor_share"
+                ],
+                "title": "SchoolSettingsRequest"
             },
             "SeatsRequest": {
                 "type": "object",

@@ -18,6 +18,7 @@ use App\Models\CourseProgress;
 use App\Models\Licence;
 use App\Models\Organisation;
 use App\Models\User;
+use App\Notifications\CeLicenceCheck;
 use App\Services\Audit\AuditLogger;
 use App\Services\Integrations\IntegrationHub;
 use Carbon\CarbonImmutable;
@@ -25,6 +26,7 @@ use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * CE reporting to TREC (A11.3, ADR 0045; school admin web screen 51).
@@ -42,8 +44,8 @@ use Illuminate\Validation\ValidationException;
  * A completion TREC rejects is marked with the reason and returns to Ready,
  * so it goes in the next report once fixed. Every submission is audited.
  *
- * @phpstan-type Row array{completion: int, student: string, licence: string|null, course: string, course_number: string|null, hours: float, completed_on: string, problem: 'no_licence'|'no_approval'|null, rejected: string|null}
- * @phpstan-type Summary array{id: string, from_on: string, to_on: string, method: string, status: string, reference: string|null, count: int, reported: int, rejected: int, created_by: string|null, created_at: string|null, lines: list<array{completion: int, student: string, course: string, status: string, reason: string|null}>}
+ * @phpstan-type Row array{completion: int, student: string, licence: string|null, course: string, course_number: string|null, hours: float, completed_on: string, problem: 'no_licence'|'no_approval'|null, rejected: string|null, fixed: bool, asked_at: string|null}
+ * @phpstan-type Summary array{id: string, from_on: string, to_on: string, method: string, status: string, reference: string|null, trec_status: string|null, trec_checked_at: string|null, count: int, reported: int, rejected: int, created_by: string|null, created_at: string|null, lines: list<array{completion: int, student: string, course: string, status: string, reason: string|null}>}
  */
 final readonly class CeReporting
 {
@@ -104,9 +106,12 @@ final readonly class CeReporting
 
         $this->audit->record('ce_report.created', 'ce_report', $report->uuid, ['method' => $method, 'from' => $from, 'to' => $to, 'completions' => count($rows)], $actor, $school->id);
 
-        // On the Simulator, TREC's confirmation comes straight back.
+        // REOS submits (A18.2): TREC's reference, then TREC's answer per line (the simulator answers at once).
         if ($method === 'reos' && $mode === 'simulated') {
-            $this->confirm($report, 'SIM-'.strtoupper(Str::random(8)), $actor);
+            $reference = $this->posting()->submit($report);
+            $report->forceFill(['reference' => $reference])->save();
+            $this->audit->record('ce_report.submitted', 'ce_report', $report->uuid, ['reference' => $reference], $actor, $school->id);
+            $this->checkStatus($report, $actor);
         }
 
         return $report->refresh();
@@ -123,6 +128,88 @@ final readonly class CeReporting
         $this->audit->record('ce_report.reported', 'ce_report', $report->uuid, ['reference' => $reference], $actor, $report->organisation_id);
 
         return $report;
+    }
+
+    /**
+     * TREC's answer for a submitted report (A18.2): accepted lines are
+     * reported, rejected lines return to Ready with TREC's reason. Returns
+     * false while TREC hasn't answered.
+     */
+    public function checkStatus(CeReport $report, ?User $actor = null): bool
+    {
+        if ($report->method !== 'reos' || $report->reference === null || $report->trec_status !== null) {
+            return false;
+        }
+
+        $answer = $this->posting()->status($report);
+
+        if ($answer === null) {
+            return false;
+        }
+
+        $rejected = 0;
+        $accepted = 0;
+        DB::transaction(static function () use ($report, $answer, &$rejected, &$accepted): void {
+            foreach (CeReportLine::query()->where('ce_report_id', $report->id)->where('status', 'included')->lockForUpdate()->get() as $line) {
+                $result = $answer[$line->ce_completion_id] ?? ['accepted' => true, 'reason' => null];
+
+                if ($result['accepted']) {
+                    $line->forceFill(['status' => 'reported'])->save();
+                    $accepted++;
+                } else {
+                    $line->forceFill(['status' => 'rejected', 'reason' => $result['reason']])->save();
+                    $rejected++;
+                }
+            }
+
+            $report->forceFill([
+                'status' => 'reported', 'reported_at' => now(), 'trec_checked_at' => now(),
+                'trec_status' => match (true) {
+                    $rejected === 0 => 'accepted',
+                    $accepted === 0 => 'rejected',
+                    default => 'partly_rejected',
+                },
+            ])->save();
+        });
+        $this->audit->record('ce_report.trec_status', 'ce_report', $report->uuid, ['accepted' => $accepted, 'rejected' => $rejected, 'status' => $report->trec_status], $actor, $report->organisation_id);
+
+        return true;
+    }
+
+    /** Hourly: TREC's answer for every submitted report still waiting. Returns how many were answered. */
+    public function checkAll(): int
+    {
+        $done = 0;
+
+        foreach (CeReport::query()->where('method', 'reos')->whereNotNull('reference')->whereNull('trec_status')->limit(200)->get() as $report) {
+            $done += $this->checkStatus($report) ? 1 : 0;
+        }
+
+        return $done;
+    }
+
+    /**
+     * A rejected completion's licence number, corrected by the school (A18.2): it goes in the next report.
+     */
+    public function fixLicence(Organisation $school, int $completion, ?string $number, User $actor): void
+    {
+        $found = $this->schoolCompletion($school, $completion);
+        $found->forceFill(['licence_fix' => $number === null || trim($number) === '' ? null : preg_replace('/\D/', '', $number)])->save();
+        $this->audit->record('ce_report.licence_fixed', 'ce_completion', (string) $found->id, ['licence' => $found->licence_fix], $actor, $school->id);
+    }
+
+    /** Asks the student to check their licence in REOS after TREC rejected the completion. Once a day. */
+    public function askStudent(Organisation $school, int $completion, User $actor): void
+    {
+        $found = $this->schoolCompletion($school, $completion);
+
+        if ($found->fix_requested_at !== null && $found->fix_requested_at->gt(now()->subDay())) {
+            throw ValidationException::withMessages(['completion' => self::line('ce.reports.errors.askedToday')]);
+        }
+
+        $found->forceFill(['fix_requested_at' => now()])->save();
+        $found->user->notify(new CeLicenceCheck($school->name, $found->title));
+        $this->audit->record('ce_report.student_asked', 'ce_completion', (string) $found->id, [], $actor, $school->id);
     }
 
     /** TREC rejected one completion (or Undo puts it back): it returns to Ready with the reason. */
@@ -188,7 +275,7 @@ final readonly class CeReporting
         foreach ($completions as $completion) {
             $course = $courses->get($completion->course_id);
             $approval = $course === null ? null : $this->approval($course, 'TX');
-            $licence = $licences->get($completion->user_id);
+            $licence = $completion->licence_fix ?? $licences->get($completion->user_id);
             $rows[] = [
                 'completion' => $completion->id,
                 'student' => (string) $completion->user->name,
@@ -203,6 +290,8 @@ final readonly class CeReporting
                     default => null,
                 },
                 'rejected' => $rejections->has($completion->id) ? self::text($rejections->get($completion->id)) : null,
+                'fixed' => $completion->licence_fix !== null,
+                'asked_at' => $completion->fix_requested_at?->toIso8601String(),
             ];
         }
 
@@ -220,10 +309,22 @@ final readonly class CeReporting
 
         return [
             'id' => $report->uuid, 'from_on' => substr($report->from_on, 0, 10), 'to_on' => substr($report->to_on, 0, 10), 'method' => $report->method, 'status' => $report->status,
-            'reference' => $report->reference, 'count' => count($lines), 'reported' => count(array_filter($lines, static fn (array $l): bool => $l['status'] === 'reported')),
+            'reference' => $report->reference, 'trec_status' => $report->trec_status, 'trec_checked_at' => $report->trec_checked_at?->toIso8601String(), 'count' => count($lines), 'reported' => count(array_filter($lines, static fn (array $l): bool => $l['status'] === 'reported')),
             'rejected' => count(array_filter($lines, static fn (array $l): bool => $l['status'] === 'rejected')), 'created_by' => $report->creator?->name, 'created_at' => $report->created_at?->toIso8601String(),
             'lines' => $lines,
         ];
+    }
+
+    private function schoolCompletion(Organisation $school, int $id): CeCompletion
+    {
+        $courses = Course::query()->where('organisation_id', $school->id)->where('type', CourseType::Ce)->pluck('id');
+
+        return CeCompletion::query()->whereIn('course_id', $courses)->whereKey($id)->with('user')->first() ?? throw new NotFoundHttpException;
+    }
+
+    private function posting(): TrecCePosting
+    {
+        return $this->app->make(TrecCePosting::class);
     }
 
     private function approval(Course $course, string $state): ?CourseApproval

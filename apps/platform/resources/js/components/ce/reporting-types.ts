@@ -9,6 +9,10 @@ export type ReadyRow = {
     completed_on: string;
     problem: 'no_licence' | 'no_approval' | null;
     rejected: string | null;
+    /** A corrected licence number is saved (A18.2). */
+    fixed?: boolean;
+    /** When the school asked the student to check their licence. */
+    asked_at?: string | null;
 };
 
 export type ReportStatus = 'pending_upload' | 'submitted' | 'reported';
@@ -21,6 +25,9 @@ export type ReportSummary = {
     method: 'file' | 'reos';
     status: ReportStatus;
     reference: string | null;
+    /** TREC's answer for a batch REOS submitted (A18.2). */
+    trec_status?: 'accepted' | 'partly_rejected' | 'rejected' | null;
+    trec_checked_at?: string | null;
     count: number;
     reported: number;
     rejected: number;

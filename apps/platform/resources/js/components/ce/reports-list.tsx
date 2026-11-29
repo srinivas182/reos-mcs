@@ -34,11 +34,14 @@ export function ReportsList({
     reports,
     fileUrl,
     onReference,
+    onCheck,
     onReject,
 }: {
     reports: ReportSummary[];
     fileUrl: (report: ReportSummary) => string;
     onReference: (report: ReportSummary, reference: string) => void;
+    /** Reads TREC's answer for a batch REOS submitted (A18.2). */
+    onCheck?: (report: ReportSummary) => void;
     onReject: (
         report: ReportSummary,
         completion: number,
@@ -100,6 +103,30 @@ export function ReportsList({
                                 {t('ce.reports.submit.download')}
                             </a>
                         </Button>
+                        {report.method === 'reos' &&
+                        report.reference !== null ? (
+                            <p className="text-base font-medium">
+                                {report.trec_status
+                                    ? t(
+                                          `ce.reports.trec.status.${report.trec_status}`,
+                                      )
+                                    : t('ce.reports.trec.status.waiting')}
+                                {report.trec_checked_at
+                                    ? ` · ${t('ce.reports.trec.checked', { date: new Date(report.trec_checked_at).toLocaleString(i18n.language, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }), reported: report.reported, rejected: report.rejected })}`
+                                    : ''}
+                            </p>
+                        ) : null}
+                        {report.method === 'reos' &&
+                        report.reference !== null &&
+                        !report.trec_status &&
+                        onCheck ? (
+                            <Button
+                                variant="outline"
+                                onClick={() => onCheck(report)}
+                            >
+                                {t('ce.reports.trec.checkNow')}
+                            </Button>
+                        ) : null}
                         {report.status === 'reported' ? (
                             <p className="text-base">
                                 {t('ce.reports.reference.label')}:{' '}

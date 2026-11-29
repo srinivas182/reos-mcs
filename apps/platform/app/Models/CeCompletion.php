@@ -34,6 +34,8 @@ use Illuminate\Support\Carbon;
  * @property-read Course|null $course
  * @property-read Collection<int, CeReportLine> $reportLines
  * @property Carbon|null $updated_at
+ * @property string|null $licence_fix The licence number the school corrected after TREC rejected it (A18.2)
+ * @property Carbon|null $fix_requested_at When the school asked the student to check their licence (A18.2)
  */
 final class CeCompletion extends Model
 {
@@ -45,7 +47,7 @@ final class CeCompletion extends Model
 
     protected function casts(): array
     {
-        return ['completed_on' => 'date', 'hours' => 'decimal:1', 'confirmed_at' => 'datetime'];
+        return ['completed_on' => 'date', 'hours' => 'decimal:1', 'confirmed_at' => 'datetime', 'fix_requested_at' => 'datetime'];
     }
 
     /** @return BelongsTo<User, $this> */
