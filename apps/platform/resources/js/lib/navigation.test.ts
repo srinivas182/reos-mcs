@@ -31,7 +31,10 @@ describe('roleNavigation (web journey, Navigation by role)', () => {
         expect(menu('instructor')).toContainEqual(['earnings', '/earnings']);
         // Session reviews with replies (A18.3), and providers' reviews (B18.1a).
         expect(menu('mentor')).toContainEqual(['reviews', '/teaching/reviews']);
-        expect(menu('provider')).toContainEqual(['reviews', '/provider/reviews']);
+        expect(menu('provider')).toContainEqual([
+            'reviews',
+            '/provider/reviews',
+        ]);
     });
 
     it('ends the candidate menu with Account and the agent menu with Settings', () => {
