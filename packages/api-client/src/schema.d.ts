@@ -7191,6 +7191,111 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/school/ce-reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * CE reporting
+         * @description Ready completions (with any problem), rejected ones (with TREC's reason, a corrected licence number and when the student was asked), and the reports with TREC's status.
+         */
+        get: operations["school.ce-reports.index"];
+        put?: never;
+        /**
+         * Submit a batch
+         * @description The Ready completions finished in the range: TREC's file to upload, or REOS submits (with the school's authority) and reads back TREC's status per completion.
+         */
+        post: operations["school.ce-reports.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/school/ce-reports/{report}/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Check TREC's status
+         * @description For a report REOS submitted: accepted completions are reported; rejected ones return to Ready with TREC's reason.
+         */
+        put: operations["school.ce-reports.check"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/school/ce-completions/{completion}/licence": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Fix a licence number
+         * @description The corrected TREC licence number for a rejected completion; it goes in the next batch. Empty clears it.
+         */
+        put: operations["school.ce-completions.fix"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/school/ce-completions/{completion}/ask": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ask the student
+         * @description Asks the student to check their licence number in REOS. Once a day (422 `completion`).
+         */
+        post: operations["school.ce-completions.ask"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/school/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** School settings */
+        get: operations["school.settings.show"];
+        /**
+         * Save school settings
+         * @description The instructors' share of paid sessions applies to session prices saved from now.
+         */
+        put: operations["school.settings.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/organisation/seats": {
         parameters: {
             query?: never;
@@ -9284,6 +9389,20 @@ export interface components {
             note?: string | null;
         };
         /**
+         * CeReportRequest
+         * @description A CE report for a date range: TREC's file, or REOS submits with the school's authority (A11.3).
+         */
+        CeReportRequest: {
+            /** Format: date */
+            from_on: string;
+            /** Format: date */
+            to_on: string;
+            /** @enum {string} */
+            method: "file" | "reos";
+            /** @description The school authorises REOS to submit on its behalf. */
+            authorised?: string;
+        };
+        /**
          * CheckLicenceRequest
          * @description Look a licence number up before adding it (agent journey screen 149).
          */
@@ -9793,6 +9912,13 @@ export interface components {
          * @enum {string}
          */
         LibraryGroup: "crm" | "deals" | "calendar" | "leads" | "more";
+        /**
+         * LicenceFixRequest
+         * @description A rejected completion's corrected TREC licence number (A18.2); empty clears it.
+         */
+        LicenceFixRequest: {
+            licence_number?: string | null;
+        };
         /** LicenceResource */
         LicenceResource: {
             id: number;
@@ -10680,6 +10806,19 @@ export interface components {
             guests: number[];
         };
         /**
+         * SchoolSettingsRequest
+         * @description A school's settings (A18.2).
+         */
+        SchoolSettingsRequest: {
+            trec_provider_number?: string | null;
+            contact_name?: string | null;
+            /** Format: email */
+            contact_email?: string | null;
+            contact_phone?: string | null;
+            ce_authority: boolean;
+            instructor_share: number;
+        };
+        /**
          * SeatsRequest
          * @description Who pays for agents' seats, and whether AI credits are pooled (A15.1b).
          */
@@ -11180,6 +11319,7 @@ export type SchemaCalendarMode = components['schemas']['CalendarMode'];
 export type SchemaCatalogueItemResource = components['schemas']['CatalogueItemResource'];
 export type SchemaCatalogueStatus = components['schemas']['CatalogueStatus'];
 export type SchemaCategoryRequestRequest = components['schemas']['CategoryRequestRequest'];
+export type SchemaCeReportRequest = components['schemas']['CeReportRequest'];
 export type SchemaCheckLicenceRequest = components['schemas']['CheckLicenceRequest'];
 export type SchemaChooseCategoryRequest = components['schemas']['ChooseCategoryRequest'];
 export type SchemaChooseStateRequest = components['schemas']['ChooseStateRequest'];
@@ -11221,6 +11361,7 @@ export type SchemaInviteCodeRequest = components['schemas']['InviteCodeRequest']
 export type SchemaJoinRequest = components['schemas']['JoinRequest'];
 export type SchemaKnowledgeHitResource = components['schemas']['KnowledgeHitResource'];
 export type SchemaLibraryGroup = components['schemas']['LibraryGroup'];
+export type SchemaLicenceFixRequest = components['schemas']['LicenceFixRequest'];
 export type SchemaLicenceResource = components['schemas']['LicenceResource'];
 export type SchemaLicenceRoleRequest = components['schemas']['LicenceRoleRequest'];
 export type SchemaLicenceType = components['schemas']['LicenceType'];
@@ -11286,6 +11427,7 @@ export type SchemaSaveTodoRequest = components['schemas']['SaveTodoRequest'];
 export type SchemaSayRequest = components['schemas']['SayRequest'];
 export type SchemaScheduleClassRequest = components['schemas']['ScheduleClassRequest'];
 export type SchemaScheduleSessionRequest = components['schemas']['ScheduleSessionRequest'];
+export type SchemaSchoolSettingsRequest = components['schemas']['SchoolSettingsRequest'];
 export type SchemaSeatsRequest = components['schemas']['SeatsRequest'];
 export type SchemaSendForSignatureRequest = components['schemas']['SendForSignatureRequest'];
 export type SchemaSendMessageRequest = components['schemas']['SendMessageRequest'];
@@ -33871,6 +34013,319 @@ export interface operations {
                 };
             };
             401: components["responses"]["AuthenticationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "school.ce-reports.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            ready: {
+                                completion: number;
+                                student: string;
+                                licence: string | null;
+                                course: string;
+                                course_number: string | null;
+                                hours: number;
+                                completed_on: string;
+                                problem: string | null;
+                                rejected: string | null;
+                                fixed: boolean;
+                                asked_at: string | null;
+                            }[];
+                            rejected: {
+                                completion: number;
+                                student: string;
+                                licence: string | null;
+                                course: string;
+                                course_number: string | null;
+                                hours: number;
+                                completed_on: string;
+                                problem: string | null;
+                                rejected: string | null;
+                                fixed: boolean;
+                                asked_at: string | null;
+                            }[];
+                            reports: {
+                                id: string;
+                                from_on: string;
+                                to_on: string;
+                                method: string;
+                                status: string;
+                                reference: string | null;
+                                trec_status: string | null;
+                                trec_checked_at: string | null;
+                                count: number;
+                                reported: number;
+                                rejected: number;
+                                created_by: string | null;
+                                created_at: string | null;
+                                lines: {
+                                    completion: number;
+                                    student: string;
+                                    course: string;
+                                    status: string;
+                                    reason: string | null;
+                                }[];
+                            }[];
+                            reos: string;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+        };
+    };
+    "school.ce-reports.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CeReportRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            status: string;
+                            reference: string | null;
+                            trec_status: string | null;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "school.ce-reports.check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                report: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            answered: boolean;
+                            trec_status: string | null;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "school.ce-completions.fix": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                completion: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["LicenceFixRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        fixed: boolean;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "school.ce-completions.ask": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                completion: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        asked: boolean;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "school.settings.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            trec_provider_number: string | null;
+                            contact_name: string | null;
+                            contact_email: string | null;
+                            contact_phone: string | null;
+                            ce_authority: boolean;
+                            ce_authority_by: string | null;
+                            ce_authority_at: string | null;
+                            instructor_share: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+        };
+    };
+    "school.settings.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SchoolSettingsRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            trec_provider_number: string | null;
+                            contact_name: string | null;
+                            contact_email: string | null;
+                            contact_phone: string | null;
+                            ce_authority: boolean;
+                            ce_authority_by: string | null;
+                            ce_authority_at: string | null;
+                            instructor_share: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
             /** @description Too many requests */
             429: {
                 headers: {

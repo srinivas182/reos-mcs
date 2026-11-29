@@ -1451,7 +1451,7 @@ entries:
       fields: []
     personal_data: true
     cost: Per TREC's provider rules.
-    notes: Open question in the PRD (school vs REOS submits). Needs the school's education-provider account.
+    notes: Open question in the PRD (school vs REOS submits). Needs the school's education-provider account. A18.2 reads TREC's status per line back through the TrecCePosting interface (simulated until TREC grants access), with the school's standing authority kept in School settings (ADR 0090).
 
   - id: nmls-lookup
     name: NMLS Consumer Access

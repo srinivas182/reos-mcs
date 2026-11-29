@@ -25,6 +25,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property int|null $created_by
  * @property CarbonImmutable|null $submitted_at
  * @property CarbonImmutable|null $reported_at
+ * @property string|null $trec_status accepted, partly_rejected or rejected, from TREC's answer (A18.2)
+ * @property CarbonImmutable|null $trec_checked_at
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read User|null $creator
@@ -38,7 +40,7 @@ final class CeReport extends Model
 
     protected function casts(): array
     {
-        return ['submitted_at' => 'immutable_datetime', 'reported_at' => 'immutable_datetime', 'created_at' => 'immutable_datetime', 'updated_at' => 'immutable_datetime'];
+        return ['submitted_at' => 'immutable_datetime', 'reported_at' => 'immutable_datetime', 'trec_checked_at' => 'immutable_datetime', 'created_at' => 'immutable_datetime', 'updated_at' => 'immutable_datetime'];
     }
 
     /** @return BelongsTo<User, $this> */

@@ -119,7 +119,8 @@
     "events": "Eventos",
     "programs": "Programas",
     "reports": "Informes",
-    "myAssociation": "Mi asociación"
+    "myAssociation": "Mi asociación",
+    "schoolSettings": "Configuración"
   },
   "tour": {
     "stepOf": "Paso {{step}} de {{total}}",
@@ -2444,7 +2445,12 @@
         "association.event_attendance": "Guardó la asistencia y la CE del evento",
         "association.program_created": "Creó un programa",
         "association.program_status": "Abrió o cerró un programa",
-        "association.program_completed": "Marcó un programa como completado"
+        "association.program_completed": "Marcó un programa como completado",
+        "ce_report.submitted": "Envió la CE a TREC",
+        "ce_report.trec_status": "Leyó la respuesta de TREC",
+        "ce_report.licence_fixed": "Corrigió un número de licencia para TREC",
+        "ce_report.student_asked": "Pidió a un estudiante revisar su licencia",
+        "school.settings_changed": "Cambió la configuración de la escuela"
       }
     }
   },
@@ -4171,7 +4177,34 @@
       "logged": "Cada envío queda registrado.",
       "errors": {
         "nothing": "No hay cursos completados listos en ese rango de fechas.",
-        "reosUnavailable": "REOS aún no puede enviar a TREC. Descargue el archivo."
+        "reosUnavailable": "REOS aún no puede enviar a TREC. Descargue el archivo.",
+        "askedToday": "Ya lo pidió hoy. Inténtelo de nuevo mañana."
+      },
+      "trec": {
+        "invalidLicence": "El número de licencia no es un número de licencia de TREC.",
+        "inactiveLicence": "La licencia no está activa en el registro de TREC.",
+        "status": {
+          "waiting": "Esperando a TREC",
+          "accepted": "Aceptado por TREC",
+          "partly_rejected": "Rechazado en parte por TREC",
+          "rejected": "Rechazado por TREC"
+        },
+        "checked": "TREC respondió el {{date}}: {{reported}} aceptados, {{rejected}} rechazados.",
+        "checkNow": "Consultar el estado en TREC"
+      },
+      "ask": {
+        "title": "{{school}}: revise su número de licencia",
+        "body": "TREC no pudo registrar su CE de {{course}}. Revise su número de licencia en REOS para que su escuela lo envíe de nuevo.",
+        "button": "Pedir a {{name}} que lo revise",
+        "asked": "Se pidió el {{date}}",
+        "sent": "Le pedimos al estudiante que revise su licencia."
+      },
+      "fix": {
+        "label": "Número de licencia corregido de {{name}}",
+        "save": "Guardar número",
+        "saved": "Guardado. Se incluirá en el próximo lote.",
+        "fixed": "Número corregido guardado",
+        "hint": "El número que TREC debería tener. Reemplaza el número del estudiante solo para este curso."
       }
     }
   },
@@ -12341,5 +12374,20 @@
       "noEvents": "No hay eventos próximos.",
       "noPrograms": "No hay programas abiertos."
     }
+  },
+  "schoolSettings": {
+    "title": "Configuración de la escuela",
+    "purpose": "Sus datos de proveedor de TREC, la autorización para que REOS envíe la CE, los contactos y la parte de los instructores en las sesiones pagadas.",
+    "provider": "Número de proveedor de TREC",
+    "contactName": "Nombre de contacto",
+    "contactEmail": "Correo electrónico de contacto",
+    "contactPhone": "Teléfono de contacto",
+    "authority": "REOS puede enviar a TREC nuestros cursos de CE completados en nuestro nombre",
+    "authorityHint": "Le permite elegir \"REOS envía\" en cada lote. Puede desactivarlo en cualquier momento.",
+    "authorityBy": "Otorgada por {{name}} el {{date}}",
+    "share": "Parte de los instructores en las sesiones pagadas (%)",
+    "shareHint": "De 50 a 100. La escuela se queda con el resto. Se aplica a los precios de sesiones guardados a partir de ahora.",
+    "save": "Guardar configuración",
+    "saved": "Configuración guardada."
   }
 }

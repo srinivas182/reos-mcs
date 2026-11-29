@@ -97,6 +97,7 @@ use App\Http\Controllers\Api\Providers\ProvidersController;
 use App\Http\Controllers\Api\Releases\WhatsNewController;
 use App\Http\Controllers\Api\Rewards\RewardsController;
 use App\Http\Controllers\Api\RolePlay\RolePlayController;
+use App\Http\Controllers\Api\School\SchoolAdminController;
 use App\Http\Controllers\Api\Sessions\SessionsController as ApiSessionsController;
 use App\Http\Controllers\Api\Social\ContentCalendarController;
 use App\Http\Controllers\Api\Social\SocialController;
@@ -711,6 +712,14 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('me/associations/events/{event}/registration', [MyAssociationController::class, 'unregister'])->whereUuid('event')->middleware('throttle:30,1,api-association-member')->name('api.me.associations.unregister');
     Route::post('me/associations/programs/{program}/enrolment', [MyAssociationController::class, 'enrol'])->whereUuid('program')->middleware('throttle:30,1,api-association-member')->name('api.me.associations.enrol');
     Route::delete('me/associations/programs/{program}/enrolment', [MyAssociationController::class, 'leave'])->whereUuid('program')->middleware('throttle:30,1,api-association-member')->name('api.me.associations.leave');
+    // School admin (A18.2): CE reporting with TREC's status, fixing rejections, settings.
+    Route::get('school/ce-reports', [SchoolAdminController::class, 'ceReports'])->name('api.school.ce-reports.index');
+    Route::post('school/ce-reports', [SchoolAdminController::class, 'submit'])->middleware('throttle:10,1,api-school-ce')->name('api.school.ce-reports.store');
+    Route::put('school/ce-reports/{report}/check', [SchoolAdminController::class, 'check'])->whereUuid('report')->middleware('throttle:20,1,api-school-ce')->name('api.school.ce-reports.check');
+    Route::put('school/ce-completions/{completion}/licence', [SchoolAdminController::class, 'fix'])->whereNumber('completion')->middleware('throttle:60,1,api-school-ce')->name('api.school.ce-completions.fix');
+    Route::post('school/ce-completions/{completion}/ask', [SchoolAdminController::class, 'ask'])->whereNumber('completion')->middleware('throttle:30,1,api-school-ce')->name('api.school.ce-completions.ask');
+    Route::get('school/settings', [SchoolAdminController::class, 'settings'])->name('api.school.settings.show');
+    Route::put('school/settings', [SchoolAdminController::class, 'saveSettings'])->middleware('throttle:20,1,api-school-settings')->name('api.school.settings.update');
     // QuickBooks Online (B17.3): connect, map the accounts, export split sheets and payouts.
     Route::get('organisation/accounting', [QuickBooksController::class, 'show'])->name('api.brokerage.accounting.show');
     Route::post('organisation/accounting/connect', [QuickBooksController::class, 'connect'])->middleware('throttle:10,1,api-accounting')->name('api.brokerage.accounting.connect');

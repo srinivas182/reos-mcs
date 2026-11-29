@@ -8,10 +8,12 @@ use App\Authorization\Role;
 use App\Enums\OrganisationType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\School\CeReportRequest;
+use App\Http\Requests\School\LicenceFixRequest;
 use App\Licences\Ce\CeReporting;
 use App\Models\CeReport;
 use App\Models\Organisation;
 use App\Models\User;
+use App\Schools\SchoolSettings;
 use App\Services\Authorization\ActiveRole;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\JsonResponse;
@@ -29,7 +31,9 @@ final class CeReportsController extends Controller
 {
     public function index(#[CurrentUser] User $user, ActiveRole $roles, CeReporting $reporting): Response
     {
-        return Inertia::render('school/ce-reports', ['reporting' => $reporting->overview($this->school($user, $roles))]);
+        $school = $this->school($user, $roles);
+
+        return Inertia::render('school/ce-reports', ['reporting' => $reporting->overview($school), 'settings' => SchoolSettings::of($school)]);
     }
 
     public function store(CeReportRequest $request, #[CurrentUser] User $user, ActiveRole $roles, CeReporting $reporting): JsonResponse
@@ -66,6 +70,33 @@ final class CeReportsController extends Controller
         $reporting->reject($this->report($report, $user, $roles), $completion, (bool) $data['rejected'], is_string($data['reason'] ?? null) ? $data['reason'] : null, $user);
 
         return response()->json(['data' => $reporting->overview($this->school($user, $roles))]);
+    }
+
+    /** TREC's answer for a report REOS submitted (A18.2). */
+    public function check(string $report, #[CurrentUser] User $user, ActiveRole $roles, CeReporting $reporting): JsonResponse
+    {
+        $reporting->checkStatus($this->report($report, $user, $roles), $user);
+
+        return response()->json(['data' => $reporting->overview($this->school($user, $roles))]);
+    }
+
+    /** A rejected completion's corrected licence number (A18.2). */
+    public function fix(LicenceFixRequest $request, int $completion, #[CurrentUser] User $user, ActiveRole $roles, CeReporting $reporting): JsonResponse
+    {
+        $school = $this->school($user, $roles);
+        $number = $request->input('licence_number');
+        $reporting->fixLicence($school, $completion, is_string($number) ? $number : null, $user);
+
+        return response()->json(['data' => $reporting->overview($school)]);
+    }
+
+    /** Asks the student to check their licence in REOS (A18.2). */
+    public function ask(int $completion, #[CurrentUser] User $user, ActiveRole $roles, CeReporting $reporting): JsonResponse
+    {
+        $school = $this->school($user, $roles);
+        $reporting->askStudent($school, $completion, $user);
+
+        return response()->json(['data' => $reporting->overview($school)]);
     }
 
     private function report(string $uuid, User $user, ActiveRole $roles): CeReport

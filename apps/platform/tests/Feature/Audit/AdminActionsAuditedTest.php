@@ -825,6 +825,28 @@ function adminActions(): array
 
             return auditCase($paul, 'PUT', "/school/ce-reports/{$report->uuid}/lines/{$completion->id}", ['rejected' => true, 'reason' => 'License number not found'], tenant: $school->id);
         },
+        // School admin (A18.2): TREC's status, fixing rejections, settings.
+        'school.ce-reports.check' => function () {
+            [$school, $paul, $report] = auditCeReport(true);
+            $report?->forceFill(['method' => 'reos', 'status' => 'submitted', 'reference' => 'SIM-AUDIT01'])->save();
+
+            return auditCase($paul, 'PUT', "/school/ce-reports/{$report?->uuid}/check", tenant: $school->id);
+        },
+        'school.ce-reports.fix' => function () {
+            [$school, $paul, , $completion] = auditCeReport();
+
+            return auditCase($paul, 'PUT', "/school/ce-reports/completions/{$completion->id}/licence", ['licence_number' => '0798766'], tenant: $school->id);
+        },
+        'school.ce-reports.ask' => function () {
+            [$school, $paul, , $completion] = auditCeReport();
+
+            return auditCase($paul, 'POST', "/school/ce-reports/completions/{$completion->id}/ask", tenant: $school->id);
+        },
+        'school.settings.update' => function () {
+            [$school, $paul] = auditSchoolCourse();
+
+            return auditCase($paul, 'PUT', '/school/settings', ['trec_provider_number' => '0518', 'ce_authority' => true, 'instructor_share' => 80], tenant: $school->id);
+        },
         // School: class study groups (A9.3c).
         'school.groups.store' => function () {
             [$school, $paul] = auditSchoolCourse();

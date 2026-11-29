@@ -119,7 +119,8 @@
     "events": "Events",
     "programs": "Programs",
     "reports": "Reports",
-    "myAssociation": "My association"
+    "myAssociation": "My association",
+    "schoolSettings": "Settings"
   },
   "tour": {
     "stepOf": "Step {{step}} of {{total}}",
@@ -2444,7 +2445,12 @@
         "association.event_attendance": "Saved event attendance and CE",
         "association.program_created": "Created a program",
         "association.program_status": "Opened or closed a program",
-        "association.program_completed": "Marked a program completed"
+        "association.program_completed": "Marked a program completed",
+        "ce_report.submitted": "Submitted CE to TREC",
+        "ce_report.trec_status": "Read TREC's answer",
+        "ce_report.licence_fixed": "Corrected a license number for TREC",
+        "ce_report.student_asked": "Asked a student to check their license",
+        "school.settings_changed": "Changed school settings"
       }
     }
   },
@@ -4171,7 +4177,34 @@
       "logged": "Every submission is logged.",
       "errors": {
         "nothing": "No ready completions in that date range.",
-        "reosUnavailable": "REOS can’t submit to TREC yet. Download the file instead."
+        "reosUnavailable": "REOS can’t submit to TREC yet. Download the file instead.",
+        "askedToday": "You already asked today. Try again tomorrow."
+      },
+      "trec": {
+        "invalidLicence": "The license number isn't a TREC license number.",
+        "inactiveLicence": "The license isn't active on TREC's record.",
+        "status": {
+          "waiting": "Waiting for TREC",
+          "accepted": "Accepted by TREC",
+          "partly_rejected": "Partly rejected by TREC",
+          "rejected": "Rejected by TREC"
+        },
+        "checked": "TREC answered {{date}}: {{reported}} accepted, {{rejected}} rejected.",
+        "checkNow": "Check TREC's status"
+      },
+      "ask": {
+        "title": "{{school}}: please check your license number",
+        "body": "TREC couldn't post your CE for {{course}}. Check your license number in REOS so your school can send it again.",
+        "button": "Ask {{name}} to check",
+        "asked": "Asked {{date}}",
+        "sent": "We asked the student to check their license."
+      },
+      "fix": {
+        "label": "Corrected license number for {{name}}",
+        "save": "Save number",
+        "saved": "Saved. It goes in the next batch.",
+        "fixed": "Corrected number saved",
+        "hint": "The number TREC should have. It replaces the student's number for this course only."
       }
     }
   },
@@ -12341,5 +12374,20 @@
       "noEvents": "No upcoming events.",
       "noPrograms": "No open programs."
     }
+  },
+  "schoolSettings": {
+    "title": "School settings",
+    "purpose": "Your TREC provider details, REOS's authority to submit CE, contacts, and the instructors' share of paid sessions.",
+    "provider": "TREC provider number",
+    "contactName": "Contact name",
+    "contactEmail": "Contact email",
+    "contactPhone": "Contact phone",
+    "authority": "REOS may submit our CE completions to TREC for us",
+    "authorityHint": "Lets you choose \"REOS submits\" for each batch. You can turn it off at any time.",
+    "authorityBy": "Given by {{name}} on {{date}}",
+    "share": "Instructors' share of paid sessions (%)",
+    "shareHint": "From 50 to 100. The school keeps the rest. It applies to session prices saved from now.",
+    "save": "Save settings",
+    "saved": "Settings saved."
   }
 }

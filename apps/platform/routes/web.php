@@ -56,6 +56,7 @@ use App\Http\Controllers\Api\Providers\JoiningController;
 use App\Http\Controllers\Api\Providers\ProviderNetworkController;
 use App\Http\Controllers\Api\Providers\ProviderOnboardingController;
 use App\Http\Controllers\Api\Providers\ProviderProfileController;
+use App\Http\Controllers\Api\School\SchoolAdminController;
 use App\Http\Controllers\Api\Social\ContentCalendarController;
 use App\Http\Controllers\Api\Social\SocialController;
 use App\Http\Controllers\Api\Studio\CandidateStudioController;
@@ -157,6 +158,7 @@ use App\Http\Controllers\RolePlay\RolePlayPageController;
 use App\Http\Controllers\School\ApprovalsController as SchoolApprovalsController;
 use App\Http\Controllers\School\CeReportsController;
 use App\Http\Controllers\School\InstructorsController as SchoolInstructorsController;
+use App\Http\Controllers\School\SettingsController as SchoolSettingsController;
 use App\Http\Controllers\School\StudentsController as SchoolStudentsController;
 use App\Http\Controllers\Sessions\SessionsController;
 use App\Http\Controllers\Settings\AvatarController;
@@ -883,6 +885,15 @@ Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:courses.m
     Route::get('{report}/file', 'file')->whereUuid('report')->middleware('throttle:30,1,school-ce-file')->name('file');
     Route::put('{report}/reference', 'reference')->whereUuid('report')->middleware('throttle:20,1,school-ce-reports')->name('reference');
     Route::put('{report}/lines/{completion}', 'line')->whereUuid('report')->whereNumber('completion')->middleware('throttle:60,1,school-ce-reports')->name('line');
+    // TREC's status per batch, and fixing rejected completions (A18.2).
+    Route::put('{report}/check', 'check')->whereUuid('report')->middleware('throttle:20,1,school-ce-reports')->name('check');
+    Route::put('completions/{completion}/licence', 'fix')->whereNumber('completion')->middleware('throttle:60,1,school-ce-reports')->name('fix');
+    Route::post('completions/{completion}/ask', 'ask')->whereNumber('completion')->middleware('throttle:30,1,school-ce-reports')->name('ask');
+});
+// School settings (A18.2): TREC provider number, authority, contacts, instructors' share.
+Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:courses.manage'])->prefix('school/settings')->name('school.settings.')->group(function () {
+    Route::get('/', [SchoolSettingsController::class, 'show'])->name('show');
+    Route::put('/', [SchoolAdminController::class, 'saveSettings'])->middleware('throttle:20,1,school-settings')->name('update');
 });
 // Course catalogue and state approvals (A7.1, school admin screen 50).
 Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:courses.manage'])->prefix('school/approvals')->name('school.approvals.')->group(function () {

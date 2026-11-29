@@ -93,6 +93,8 @@ Schedule::command('reos:teams:leads')->everyMinute()->withoutOverlapping()->onOn
 Schedule::command('reos:coordinators:sweep')->dailyAt('02:20')->withoutOverlapping()->onOneServer();
 // QuickBooks Online (B17.3): anything that didn't post when signed, and payouts, once a day.
 Schedule::command('reos:accounting:export')->dailyAt('03:10')->withoutOverlapping()->onOneServer();
+// TREC's answer for CE reports REOS submitted (A18.2), hourly.
+Schedule::command('reos:ce:trec-status')->hourly()->withoutOverlapping()->onOneServer();
 // Association members (A18.1a): the membership system's records, nightly.
 Schedule::command('reos:association:sync')->dailyAt('01:40')->withoutOverlapping()->onOneServer();
 // Requests to connect unanswered for 14 days expire (B16.1).

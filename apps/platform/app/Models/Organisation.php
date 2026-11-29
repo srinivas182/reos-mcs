@@ -44,6 +44,7 @@ use Illuminate\Support\Str;
  * @property array{fallback_hours?: int}|null $approval_settings The approvals queue's office admin fallback, in working hours (A15.3)
  * @property array{quiet_days?: int, no_deal_days?: int, new_days?: int}|null $oversight_settings The brokerage's "needs help" thresholds (A16.1)
  * @property array<string, mixed>|null $lead_routing A team's lead routing rules (A17.3)
+ * @property array<string, mixed>|null $school_settings A school's TREC provider number, contacts, authority and default instructor share (A18.2)
  * @property array<string, mixed>|null $team_agreement A team's split: brokerage, team and agent percents (A17.3)
  * @property int|null $parent_id
  * @property int|null $session_max_30_cents Most its instructors may charge for 30 minutes (A10.2d)
@@ -140,6 +141,7 @@ final class Organisation extends Model
             'approval_settings' => 'array',
             'oversight_settings' => 'array',
             'lead_routing' => 'array',
+            'school_settings' => 'array',
             'team_agreement' => 'array',
             'advertising' => 'array',
         ];

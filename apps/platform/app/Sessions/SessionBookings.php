@@ -31,6 +31,7 @@ use App\Models\State;
 use App\Models\User;
 use App\Models\VideoSessionParticipant;
 use App\Notifications\SessionRefunded;
+use App\Schools\SchoolSettings;
 use App\Services\Audit\AuditLogger;
 use App\Services\Authorization\ActiveRole;
 use App\Services\States\PersonStates;
@@ -157,7 +158,8 @@ final readonly class SessionBookings
                 'kind' => ProductKind::Session, 'buyer' => Buyer::Candidate, 'seller_organisation_id' => $school->id,
                 'status' => $cents > 0 && $offer->active ? ProductStatus::Live : ProductStatus::Retired,
             ])->save();
-            ProductSplit::query()->updateOrCreate(['product_id' => $product->id, 'payee_user_id' => $instructor->id], ['role' => $role, 'percent' => 100]);
+            // A school's instructors take the school's agreed share (A18.2); brokerage mentors take it all.
+            ProductSplit::query()->updateOrCreate(['product_id' => $product->id, 'payee_user_id' => $instructor->id], ['role' => $role, 'percent' => $role === PayeeRole::Instructor ? SchoolSettings::instructorShare($school) : 100]);
 
             foreach (State::query()->where('status', StateStatus::Live)->pluck('code') as $code) {
                 Price::query()->updateOrCreate(

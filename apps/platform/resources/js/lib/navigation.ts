@@ -63,6 +63,7 @@ import { index as associationMemberCe } from '@/routes/association/member-ce';
 import { index as associationMembers } from '@/routes/association/members';
 import { index as associationPrograms } from '@/routes/association/programs';
 import { index as myAssociation } from '@/routes/my-association';
+import { show as schoolSettings } from '@/routes/school/settings';
 import { index as brokerageIntegrationsIndex } from '@/routes/brokerage-integrations';
 import { index as contactsIndex } from '@/routes/contacts';
 import { index as dealsIndex } from '@/routes/deals';
@@ -192,6 +193,7 @@ export type NavLabel =
     | 'programs'
     | 'reports'
     | 'myAssociation'
+    | 'schoolSettings'
     | 'community'
     | 'results'
     | 'communities'
@@ -565,7 +567,6 @@ export function roleNavigation(
             item('ceReporting', FileCheck2, ceReports(), '/school/ce-reports'),
             // Weekly reports candidates shared with the school (A9.2e).
             item('students', Users, schoolStudents(), '/school/students'),
-            planned('ceReporting'),
             // Instructors and avatar consent (A7.1b, screen 52).
             item(
                 'instructors',
@@ -573,9 +574,14 @@ export function roleNavigation(
                 schoolInstructors(),
                 '/school/instructors',
             ),
-            planned('students'),
             item('salesAndPayouts', CreditCard, sales(), '/organisation/sales'),
-            planned('schoolSettings'),
+            // TREC provider number, authority, contacts, instructors' share (A18.2).
+            item(
+                'schoolSettings',
+                Settings,
+                schoolSettings(),
+                '/school/settings',
+            ),
         ],
         association_admin: [
             home,
