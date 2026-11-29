@@ -18,6 +18,7 @@
  * and elements it fails on.
  */
 import { execFileSync } from 'node:child_process';
+import { createHmac } from 'node:crypto';
 import { writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { chromium, type BrowserContext, type Page } from 'playwright';
@@ -38,6 +39,12 @@ const require = createRequire(import.meta.url);
 const AXE = require.resolve('axe-core/axe.min.js');
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const PASSWORD = 'password';
+/**
+ * Personas whose pages need two-step sign-in (the back office). The sweep turns
+ * it on through Fortify, as a person would, and off again when it's done, so
+ * every back-office page is checked too.
+ */
+const TWO_STEP = ['ops'];
 const PERSONAS: Persona[] = [
     { key: 'guest', email: null },
     ...[
@@ -169,21 +176,28 @@ async function signIn(
         await page.waitForTimeout(2_000);
     }
     await appearance(page, { locale: LOCALE, text_size: TEXT_SIZE });
+    if (TWO_STEP.includes(persona.key)) {
+        await twoStep(page, true);
+    }
 
     return page;
 }
 
 /** Sets the signed-in person's language and text size, as Settings › Appearance does. */
-async function appearance(
+/** A JSON request as the signed-in person, with the CSRF token the page has. */
+async function send(
     page: Page,
-    values: Record<string, string>,
+    method: 'post' | 'patch' | 'delete',
+    path: string,
+    data: Record<string, unknown> = {},
 ): Promise<void> {
     const xsrf =
         (await page.context().cookies(BASE)).find(
             (c) => c.name === 'XSRF-TOKEN',
         )?.value ?? '';
-    const response = await page.request.patch(`${BASE}/settings/appearance`, {
-        data: values,
+    const response = await page.request.fetch(`${BASE}${path}`, {
+        method: method.toUpperCase(),
+        data,
         headers: {
             'X-XSRF-TOKEN': decodeURIComponent(xsrf),
             Accept: 'application/json',
@@ -193,9 +207,55 @@ async function appearance(
     });
     if (response.status() >= 400) {
         throw new Error(
-            `Couldn't set ${JSON.stringify(values)}: ${response.status()}`,
+            `${method.toUpperCase()} ${path} answered ${response.status()}: ${(await response.text()).slice(0, 200)}`,
         );
     }
+}
+
+/** Sets the signed-in person's language and text size, as Settings › Appearance does. */
+async function appearance(
+    page: Page,
+    values: Record<string, string>,
+): Promise<void> {
+    await send(page, 'patch', '/settings/appearance', values);
+}
+
+/** An authenticator app's six-digit code for a base32 secret (RFC 6238). */
+function totp(secret: string): string {
+    const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+    let bits = '';
+    for (const char of secret.replace(/=+$/, '').toUpperCase()) {
+        bits += alphabet.indexOf(char).toString(2).padStart(5, '0');
+    }
+    const key = Buffer.from(
+        (bits.match(/.{8}/g) ?? []).map((byte) => parseInt(byte, 2)),
+    );
+    const counter = Buffer.alloc(8);
+    counter.writeBigUInt64BE(BigInt(Math.floor(Date.now() / 30_000)));
+    const hash = createHmac('sha1', key).update(counter).digest();
+    const offset = hash[hash.length - 1] & 0xf;
+    const code = (hash.readUInt32BE(offset) & 0x7fffffff) % 1_000_000;
+
+    return String(code).padStart(6, '0');
+}
+
+/** Turns two-step sign-in on (with a code from its secret) or off. */
+async function twoStep(page: Page, on: boolean): Promise<void> {
+    await send(page, 'post', '/user/confirm-password', { password: PASSWORD });
+    if (!on) {
+        await send(page, 'delete', '/user/two-factor-authentication');
+
+        return;
+    }
+    await send(page, 'post', '/user/two-factor-authentication');
+    const secret = (await (
+        await page.request.get(`${BASE}/user/two-factor-secret-key`, {
+            headers: { Accept: 'application/json' },
+        })
+    ).json()) as { secretKey: string };
+    await send(page, 'post', '/user/confirmed-two-factor-authentication', {
+        code: totp(secret.secretKey),
+    });
 }
 
 /**
@@ -398,6 +458,9 @@ async function main(): Promise<void> {
             (LOCALE !== 'en' || TEXT_SIZE !== 'standard')
         ) {
             await appearance(page, { locale: 'en', text_size: 'standard' });
+        }
+        if (TWO_STEP.includes(persona.key)) {
+            await twoStep(page, false);
         }
         process.stdout.write(`${persona.key}: ${seen.size} pages\n`);
         await context.close();

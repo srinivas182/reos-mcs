@@ -6084,6 +6084,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/problem-reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Report a problem
+         * @description Sends what went wrong, with where it happened (`context`) and an
+         *     optional screenshot (PNG, JPEG or WebP, up to 5 MB, as multipart).
+         *     The person's role and organisation come from REOS, not from `context`.
+         */
+        post: operations["problem-reports.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/provider/licences": {
         parameters: {
             query?: never;
@@ -10545,6 +10567,45 @@ export interface components {
             body: string;
         };
         /**
+         * ProblemReportRequest
+         * @description "Report a problem", from the web or the phone (B19.4).
+         */
+        ProblemReportRequest: {
+            /** @enum {string} */
+            kind: "broken" | "hard" | "idea";
+            body: string;
+            /**
+             * Format: binary
+             * @description Maximum file size: 5120 kilobytes.
+             */
+            screenshot?: string | null;
+            context?: {
+                errors?: string[] | null;
+                path?: string | null;
+                title?: string | null;
+                app_version?: string | null;
+                build?: string | null;
+                platform?: string | null;
+                os?: string | null;
+                device?: string | null;
+                browser?: string | null;
+                viewport?: string | null;
+                locale?: string | null;
+                text_size?: string | null;
+                timezone?: string | null;
+            } | null;
+        };
+        /** ProblemReportResource */
+        ProblemReportResource: {
+            id: string;
+            /** @description broken, hard or idea. */
+            kind: string;
+            /** @description new until REOS looks at it. */
+            status: string;
+            /** Format: date-time */
+            created_at: string | null;
+        };
+        /**
          * ProfileFieldsRequest
          * @description Answers to the category's profile fields, by field key (B15.1); each is checked against its type.
          */
@@ -11593,6 +11654,8 @@ export type SchemaPlanRequest = components['schemas']['PlanRequest'];
 export type SchemaPlanTaskRequest = components['schemas']['PlanTaskRequest'];
 export type SchemaPolicyCheckRequest = components['schemas']['PolicyCheckRequest'];
 export type SchemaPostRequest = components['schemas']['PostRequest'];
+export type SchemaProblemReportRequest = components['schemas']['ProblemReportRequest'];
+export type SchemaProblemReportResource = components['schemas']['ProblemReportResource'];
 export type SchemaProfileFieldsRequest = components['schemas']['ProfileFieldsRequest'];
 export type SchemaProfilePhotoRequest = components['schemas']['ProfilePhotoRequest'];
 export type SchemaProfileRequest = components['schemas']['ProfileRequest'];
@@ -30548,6 +30611,46 @@ export interface operations {
                     };
                 };
             };
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "problem-reports.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["ProblemReportRequest"];
+            };
+        };
+        responses: {
+            /** @description `ProblemReportResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ProblemReportResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
             /** @description Too many requests */
             429: {
                 headers: {

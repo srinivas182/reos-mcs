@@ -116,6 +116,17 @@ Every Sprint 19 done-when needs production on AWS (decided Nov 2026: AWS staging
 
 - 40 pilot users across all roles use REOS on production for two weeks with real integrations; a daily fix list.
 - **Done when:** no blocker is open and the top 10 ease-of-use issues are fixed.
+- **As built, B19.4** (ADR 0100):
+  - **"Report a problem":** an item in the person menu on every signed-in web page, and a row on Me on the phone. Each opens a sheet with what it is (broken, hard to use, an idea), what happened and an optional screenshot. The sheet says what else is sent.
+  - **Context sent with each report:**
+    - **web:** the page, title, app version, browser, window, language, text size, time zone, and the last five error messages;
+    - **phone:** the screen before Me, app version and build, phone and system, language, text size, time zone;
+    - **server:** the role and organization, taken from REOS rather than the device.
+  - **Beta fix list** (`/admin/beta`, back office): the done-when on top (open blockers; top ease-of-use issues fixed, out of 10), then open reports worst first, or one day's. Triage covers severity, status, ease of use, duplicates, owner, issue link and note. Screenshots open for staff only.
+  - **Invitations and demo accounts:** already in place (People › Invite, the nine personas, `reos:preview:pilots`). The runbook is `docs/usability/closed-beta.md`.
+  - **The page sweep now covers the back office:** it turns two-step on for the admin persona through Fortify, sweeps, and turns it off. That adds 37 back-office pages to both passes. It found and fixed two feature-switch labels, a people-list link and two tables a keyboard couldn't scroll.
+  - **Tests:** `Beta/ProblemReportsTest` (7), `problems.test.tsx` (web, 5), `problems.test.tsx` (phone, 3), and stories with axe.
+  - **AWS phase:** the 40 pilot users for two weeks, on production.
 
 ## 4. Definition of done (whole sprint)
 
@@ -140,6 +151,51 @@ Every Sprint 19 done-when needs production on AWS (decided Nov 2026: AWS staging
 2. **Index every foreign key** by default, with the CI check.
 3. **Pen test:** a CREST-accredited vendor, grey-box, with one tenant of each type.
 4. **Beta:** 40 users, five per role, chosen by Nelle, on production with real integrations, and a daily fix list reviewed at 9 am Central.
+
+## 7. Sprint 19 wrap-up
+
+- **Built:**
+  - load tests per role, query budgets, foreign-key indexes and fair queues (A19.1, #180);
+  - security headers with a strict CSP, dependency audits in CI, key rotation and the ASVS L2 checklist (A19.2a, #181);
+  - the page accessibility sweep (WCAG 2.2 AA, both languages, largest text) and the US English and Spanish glossary checks (A19.2b, #182);
+  - the restore drill, backup records and alerts, the scheduler heartbeat, the DR plan, runbooks and on-call (B19.3, #183);
+  - "Report a problem" on web and phone, and the beta fix list (B19.4).
+- **Done-whens:** every Sprint 19 done-when needs production on AWS (§0). What the repo can prove, it proves in CI on every full run:
+  - **19.1:** the load smoke (p95 < 1.5 s on CI hardware) and a query budget on every API read, for every role;
+  - **19.2:**
+    - no high or critical dependency advisories;
+    - security headers on every response;
+    - zero WCAG 2.2 AA violations across 482 pages per pass (445 before the back office joined), in English and in Spanish at the largest text;
+  - **19.3:** a backup restores completely, with tenant isolation intact, timed (5 s locally on the demo);
+  - **19.4:** the fix list shows the done-when as numbers.
+- **Definition of done:**
+  - every endpoint is in `/api/v1` with Pest feature tests, and the api-client is regenerated;
+  - English and Spanish are complete, and now checked for wording too;
+  - every new shared component has stories passing axe;
+  - ADRs 0096–0100 and every As built are written.
+- **Security tests:**
+  - CSP nonces, HSTS only over HTTPS, and `no-store` on the API;
+  - key rotation re-encrypts every encrypted column and fails on unreadable data;
+  - backups refuse a role that RLS filters, and restores keep RLS;
+  - a problem report takes the role from REOS, not the device;
+  - screenshots and the fix list are staff only, behind two-step.
+- **Screen-by-screen coverage check:**
+
+  | Journey screen | Surface | Where | Test |
+  | --- | --- | --- | --- |
+  | Top bar › person menu › Report a problem (sheet; follows the web shell's person menu) | Web | every signed-in page | `Beta/ProblemReportsTest`, `problems.test.tsx` |
+  | Me › Report a problem (sheet; follows Me's sheets) | Phone | `me` | `problems.test.tsx` (phone) |
+  | Back office › Beta fix list (follows the back-office page: title, purpose, sections) | Web | `/admin/beta` | `Beta/ProblemReportsTest`, `problems.test.tsx` |
+  | Back office › Platform health (new alert kinds) | Web | `/admin/health` | `Resilience/ResilienceTest` |
+
+  There's no journey page for "Report a problem" or the fix list. Both use the journeys' existing patterns (a sheet from the person menu or Me, and a back-office page), and are noted for the next journey review.
+- **Carried forward (AWS phase and Sprint 20):**
+  - the 2× load run, a second cell, PgBouncer and a read replica (19.1);
+  - the external pen test, with its findings recorded in `docs/security/asvs-l2.md` (19.2);
+  - the us-west-2 failover drill, AWS Backup copies, S3 replication, the outside uptime monitor, paging, and a `BYPASSRLS` backup role (19.3);
+  - 40 pilot users for two weeks (19.4);
+  - telling people when their report is fixed (needs a notification kind);
+  - demo content spelling ("Pre-licence" in course and product names).
 
 ## Sources
 

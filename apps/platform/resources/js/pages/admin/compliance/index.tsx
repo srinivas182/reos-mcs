@@ -186,7 +186,13 @@ export default function Compliance({
                                 {t('compliance.privacy.none')}
                             </p>
                         ) : (
-                            <div className="overflow-x-auto">
+                            <div
+                                className="overflow-x-auto rounded-reos-sm focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+                                // Wide tables scroll sideways; a keyboard can reach the scroll (WCAG 2.1.1).
+                                role="region"
+                                tabIndex={0}
+                                aria-labelledby="privacy-title"
+                            >
                                 <table className="w-full min-w-[32rem] text-sm">
                                     <thead className="border-b border-border text-xs font-semibold tracking-wide text-muted-foreground uppercase">
                                         <tr>
@@ -512,7 +518,13 @@ export default function Compliance({
                             description={t('compliance.audit.emptyBody')}
                         />
                     ) : (
-                        <div className="overflow-x-auto">
+                        <div
+                            className="overflow-x-auto rounded-reos-sm focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+                            // Wide tables scroll sideways; a keyboard can reach the scroll (WCAG 2.1.1).
+                            role="region"
+                            tabIndex={0}
+                            aria-labelledby="audit-title"
+                        >
                             <table className="w-full min-w-[48rem] text-sm">
                                 <thead className="border-b border-border text-xs font-semibold tracking-wide text-muted-foreground uppercase">
                                     <tr>

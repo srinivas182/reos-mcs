@@ -54,6 +54,7 @@ use App\Models\Organisation;
 use App\Models\PointsCampaign;
 use App\Models\PolicyPassage;
 use App\Models\PrivacyRequest;
+use App\Models\ProblemReport;
 use App\Models\Product;
 use App\Models\ProviderCategory;
 use App\Models\ProviderLicence;
@@ -863,6 +864,13 @@ function adminActions(): array
             QuizAttempt::query()->create(['user_id' => $dana->id, 'kind' => 'practice', 'state_code' => 'TX', 'answers' => [['question_id' => $math->id, 'choice' => 1, 'correct' => false]], 'correct' => 0, 'total' => 1, 'completed_at' => now()]);
 
             return auditCase($rachel, 'POST', '/teaching/nudges', ['topic' => 'math'], tenant: $school->id);
+        },
+        // Beta fix list (B19.4): a report triaged as a blocker.
+        'beta.triage' => function () {
+            $james = User::factory()->withRole(Role::Agent)->create();
+            $report = ProblemReport::query()->create(['uuid' => (string) Str::uuid7(), 'user_id' => $james->id, 'kind' => 'broken', 'body' => 'Send does nothing', 'context' => ['surface' => 'web'], 'status' => 'new', 'ease_of_use' => false]);
+
+            return auditCase(auditOps(), 'PATCH', "/admin/beta/{$report->uuid}", ['severity' => 'blocker', 'status' => 'triaged']);
         },
         // Moderation (B18.1a): a reported agent rating, kept.
         'moderation.decide' => function () {

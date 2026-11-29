@@ -29,7 +29,7 @@ const mockAuth = { status: 'signedIn', user: james(), refresh: jest.fn().mockRes
 jest.mock('expo-router', () => {
   const { useEffect } = jest.requireActual<typeof import('react')>('react');
 
-  return { router: { push: jest.fn(), back: jest.fn() }, useFocusEffect: (effect: () => void) => useEffect(effect, [effect]) };
+  return { router: { push: jest.fn(), back: jest.fn() }, useFocusEffect: (effect: () => void) => useEffect(effect, [effect]), usePathname: () => '/me' };
 });
 jest.mock('@/lib/api', () => ({ api: () => mockApi }));
 jest.mock('@/lib/auth', () => ({ useAuth: () => mockAuth }));

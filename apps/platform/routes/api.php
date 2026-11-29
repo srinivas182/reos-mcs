@@ -15,6 +15,7 @@ use App\Http\Controllers\Api\Associations\MyAssociationController;
 use App\Http\Controllers\Api\Auth\ExchangeSignInController;
 use App\Http\Controllers\Api\Auth\IdentitySignInController;
 use App\Http\Controllers\Api\Auth\PhoneSignInController;
+use App\Http\Controllers\Api\Beta\ProblemReportController as ApiProblemReportController;
 use App\Http\Controllers\Api\Billing\EarningsController;
 use App\Http\Controllers\Api\Billing\EntitlementController;
 use App\Http\Controllers\Api\Billing\MembershipController;
@@ -163,6 +164,8 @@ Route::post('states/{state}/waitlist', [StateController::class, 'waitlist'])
     ->name('api.states.waitlist');
 
 Route::middleware('auth:sanctum')->group(function () {
+    // "Report a problem" from the phone (B19.4).
+    Route::post('problem-reports', [ApiProblemReportController::class, 'store'])->middleware('throttle:10,1,api-problem-reports')->name('api.problem-reports.store');
     Route::get('me', [MeController::class, 'show'])->name('api.me');
     Route::put('me/onboarding', [OnboardingController::class, 'update'])->middleware('throttle:30,1,api-me-onboarding')->name('api.me.onboarding');
     Route::post('me/quiz-attempts', [FreeQuizController::class, 'store'])->middleware('throttle:30,1,api-me-quiz-attempts')->name('api.me.quiz-attempts');

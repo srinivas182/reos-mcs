@@ -11,6 +11,7 @@ import {
     CreditCard,
     FileBadge,
     Flag,
+    LifeBuoy,
     FolderOpen,
     Gauge,
     FileCheck2,
@@ -131,6 +132,7 @@ import { index as mentorWorkspace } from '@/routes/mentoring';
 import { index as brokerChallenges } from '@/routes/organisation/challenges';
 import { index as podIndex } from '@/routes/pod';
 import { index as instructorQuestions } from '@/routes/instructor/questions';
+import { index as betaIndex } from '@/routes/beta';
 import { index as moderationIndex } from '@/routes/moderation';
 import { index as providerReviews } from '@/routes/provider-reviews';
 import {
@@ -205,6 +207,7 @@ export type NavLabel =
     | 'schoolSettings'
     | 'insights'
     | 'moderation'
+    | 'betaFixList'
     | 'platformHealth'
     | 'reviews'
     | 'community'
@@ -679,6 +682,8 @@ export function roleNavigation(
             item('complianceAndAudit', ShieldCheck, complianceIndex()),
             // Reported reviews and feedback (B18.1a).
             item('moderation', Flag, moderationIndex(), '/admin/moderation'),
+            // Problems reported in the closed beta, triaged daily (B19.4).
+            item('betaFixList', LifeBuoy, betaIndex(), '/admin/beta'),
         ],
     };
 

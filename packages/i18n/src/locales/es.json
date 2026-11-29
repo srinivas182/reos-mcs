@@ -124,7 +124,8 @@
     "insights": "Análisis",
     "reviews": "Reseñas",
     "moderation": "Moderación",
-    "platformHealth": "Estado de la plataforma"
+    "platformHealth": "Estado de la plataforma",
+    "betaFixList": "Lista de arreglos de la beta"
   },
   "tour": {
     "stepOf": "Paso {{step}} de {{total}}",
@@ -2463,7 +2464,8 @@
         "privacy.appealed": "Apeló una decisión de privacidad",
         "privacy.appeal_decided": "Resolvió una apelación de privacidad",
         "integration.certified": "Ejecutó la certificación de una integración",
-        "integration.review_updated": "Actualizó una revisión de socio"
+        "integration.review_updated": "Actualizó una revisión de socio",
+        "problem_report.triaged": "Clasificó un reporte de problema"
       }
     }
   },
@@ -5463,9 +5465,9 @@
     "offEverywhere": "Apagada en todas partes",
     "rolledBack": "Retrocedió automáticamente {{ago}} desde {{from}}: los errores se mantuvieron en {{threshold}} o más por cada 100 usos durante {{minutes}} minutos.",
     "changeRollout": "Cambiar implementación",
-    "changeRolloutFor": "Cambiar la implementación de {{name}}",
+    "changeRolloutFor": "Cambiar implementación: {{name}}",
     "kill": "Apagar en todas partes",
-    "killFor": "Apagar {{name}} en todas partes",
+    "killFor": "Apagar en todas partes: {{name}}",
     "restore": "Volver a encender",
     "restoreFor": "Volver a encender {{name}}",
     "killed": "{{name}} está apagada en todas partes.",
@@ -12766,6 +12768,108 @@
       "publicPost": "No se ejecuta en una cuenta piloto: publicaría en público.",
       "readOnly": "Este conector solo lee.",
       "polls": "Esta herramienta no tiene webhooks; REOS la revisa periódicamente."
+    }
+  },
+  "problems": {
+    "menu": "Reportar un problema",
+    "title": "Reportar un problema",
+    "intro": "Cuéntenos qué pasó. Su reporte incluye dónde estaba, así que no tiene que describir la página.",
+    "kind": "¿Qué es?",
+    "kinds": {
+      "broken": "Algo no funciona",
+      "hard": "Difícil de usar",
+      "idea": "Una idea"
+    },
+    "kindHints": {
+      "broken": "Un error, o algo que no funciona",
+      "hard": "Funciona, pero fue difícil de encontrar o de entender",
+      "idea": "Algo que le gustaría que REOS hiciera"
+    },
+    "body": "¿Qué pasó?",
+    "bodyHint": "Lo que intentaba hacer y lo que vio.",
+    "screenshot": "Captura de pantalla (opcional)",
+    "screenshotHint": "PNG, JPEG o WebP, hasta 5 MB.",
+    "sentWith": "Se envía con su reporte",
+    "sentWithWeb": "Esta página, su rol y organización, su navegador, idioma y tamaño de texto, y los errores recientes en esta página.",
+    "sentWithPhone": "La pantalla en la que estaba, su rol y organización, la versión de la aplicación, su teléfono, idioma y tamaño de texto.",
+    "send": "Enviar reporte",
+    "sending": "Enviando…",
+    "sent": "Gracias. Su reporte llegó al equipo de REOS.",
+    "errors": {
+      "failed": "Su reporte no se envió. Revise su conexión e inténtelo de nuevo."
+    },
+    "board": {
+      "title": "Lista de arreglos de la beta",
+      "purpose": "Todos los problemas reportados, primero los más graves. Clasifique los nuevos cada día.",
+      "doneWhen": "La beta termina cuando no queda ningún bloqueo abierto y los 10 principales problemas de facilidad de uso están arreglados.",
+      "done": "Listo: no hay bloqueos abiertos y los principales problemas de facilidad de uso están arreglados.",
+      "openBlockers": "Bloqueos abiertos",
+      "newToday": "Nuevos hoy",
+      "open": "Abiertos",
+      "ease": "Principales problemas de facilidad de uso arreglados",
+      "easeValue": "{{fixed}} de {{total}}",
+      "topTitle": "Principales problemas de facilidad de uso",
+      "topCount_one": "{{count}} reporte",
+      "topCount_other": "{{count}} reportes",
+      "day": "Día",
+      "show": "Mostrar",
+      "showOpen": "Todos los abiertos",
+      "showAll": "Todo lo de ese día",
+      "clearDay": "Todos los días",
+      "statuses": {
+        "new": "Nuevo",
+        "triaged": "Clasificado",
+        "fixing": "En arreglo",
+        "fixed": "Arreglado",
+        "wont_fix": "No se arreglará",
+        "duplicate": "Duplicado"
+      },
+      "severities": {
+        "blocker": "Bloqueo",
+        "major": "Mayor",
+        "minor": "Menor"
+      },
+      "noSeverity": "Sin definir",
+      "surfaces": {
+        "web": "Web",
+        "phone": "Teléfono"
+      },
+      "from": "De {{name}}",
+      "where": "Dónde",
+      "role": "Rol",
+      "organization": "Organización",
+      "device": "Dispositivo",
+      "app": "Versión de la aplicación",
+      "language": "Idioma y tamaño de texto",
+      "recentErrors": "Errores recientes",
+      "reportId": "Reporte {{id}}",
+      "screenshot": "Abrir captura de pantalla",
+      "duplicates_one": "{{count}} reporte más como este",
+      "duplicates_other": "{{count}} reportes más como este",
+      "duplicateOf": "Duplicado de {{id}}",
+      "assignedTo": "Asignado a {{name}}",
+      "issue": "Abrir incidencia",
+      "triage": "Clasificar",
+      "triageTitle": "Clasificar el reporte {{id}}",
+      "fields": {
+        "severity": "Gravedad",
+        "status": "Estado",
+        "easeOfUse": "Problema de facilidad de uso",
+        "easeOfUseHint": "Cuenta para los 10 principales que se deben arreglar.",
+        "duplicateOf": "Duplicado de (ID del reporte)",
+        "assignee": "Asignado a",
+        "nobody": "Nadie",
+        "issueUrl": "Enlace a la incidencia",
+        "note": "Nota"
+      },
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "saved": "Guardado.",
+      "empty": {
+        "title": "No hay reportes aquí",
+        "description": "No se reportó nada para esta vista."
+      },
+      "summaryTitle": "Cómo va la beta"
     }
   }
 }

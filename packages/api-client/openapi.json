@@ -54931,6 +54931,71 @@
                 }
             }
         },
+        "/problem-reports": {
+            "post": {
+                "operationId": "problem-reports.store",
+                "description": "Sends what went wrong, with where it happened (`context`) and an\noptional screenshot (PNG, JPEG or WebP, up to 5 MB, as multipart).\nThe person's role and organisation come from REOS, not from `context`.",
+                "summary": "Report a problem",
+                "tags": [
+                    "ProblemReport"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProblemReportRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "`ProblemReportResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/ProblemReportResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
         "/provider/licences": {
             "get": {
                 "operationId": "provider.licences.index",
@@ -89183,6 +89248,172 @@
                     "body"
                 ],
                 "title": "PostRequest"
+            },
+            "ProblemReportRequest": {
+                "type": "object",
+                "description": "\"Report a problem\", from the web or the phone (B19.4).",
+                "properties": {
+                    "kind": {
+                        "type": "string",
+                        "enum": [
+                            "broken",
+                            "hard",
+                            "idea"
+                        ]
+                    },
+                    "body": {
+                        "type": "string",
+                        "minLength": 3,
+                        "maxLength": 4000
+                    },
+                    "screenshot": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "binary",
+                        "contentMediaType": "application/octet-stream",
+                        "description": "Maximum file size: 5120 kilobytes."
+                    },
+                    "context": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "properties": {
+                            "errors": {
+                                "type": [
+                                    "array",
+                                    "null"
+                                ],
+                                "items": {
+                                    "type": "string",
+                                    "maxLength": 2000
+                                },
+                                "maxItems": 20
+                            },
+                            "path": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "maxLength": 2000
+                            },
+                            "title": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "maxLength": 2000
+                            },
+                            "app_version": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "maxLength": 2000
+                            },
+                            "build": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "maxLength": 2000
+                            },
+                            "platform": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "maxLength": 2000
+                            },
+                            "os": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "maxLength": 2000
+                            },
+                            "device": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "maxLength": 2000
+                            },
+                            "browser": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "maxLength": 2000
+                            },
+                            "viewport": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "maxLength": 2000
+                            },
+                            "locale": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "maxLength": 2000
+                            },
+                            "text_size": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "maxLength": 2000
+                            },
+                            "timezone": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "maxLength": 2000
+                            }
+                        }
+                    }
+                },
+                "required": [
+                    "kind",
+                    "body"
+                ],
+                "title": "ProblemReportRequest"
+            },
+            "ProblemReportResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "kind": {
+                        "type": "string",
+                        "description": "broken, hard or idea."
+                    },
+                    "status": {
+                        "type": "string",
+                        "description": "new until REOS looks at it."
+                    },
+                    "created_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    }
+                },
+                "required": [
+                    "id",
+                    "kind",
+                    "status",
+                    "created_at"
+                ],
+                "title": "ProblemReportResource"
             },
             "ProfileFieldsRequest": {
                 "type": "object",
