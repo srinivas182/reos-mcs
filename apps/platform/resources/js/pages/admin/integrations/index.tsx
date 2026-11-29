@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { roleName } from '@/lib/roles';
 import { cn } from '@/lib/utils';
-import { demand, show } from '@/routes/integrations';
+import { certification, demand, show } from '@/routes/integrations';
 import type { CatalogueStatus, IntegrationSummary } from '@/types';
 import type { Membership } from '@/types/auth';
 
@@ -90,11 +90,19 @@ export default function IntegrationsIndex({ integrations }: Props) {
                     title={t('catalogue.title')}
                     description={t('catalogue.description')}
                     actions={
-                        <Button asChild variant="outline">
-                            <Link href={demand()}>
-                                {t('catalogue.demandAction')}
-                            </Link>
-                        </Button>
+                        <div className="flex flex-wrap gap-3">
+                            <Button asChild variant="outline">
+                                <Link href={demand()}>
+                                    {t('catalogue.demandAction')}
+                                </Link>
+                            </Button>
+                            {/* Certification (B18.3). */}
+                            <Button asChild variant="outline">
+                                <Link href={certification()}>
+                                    {t('certification.title')}
+                                </Link>
+                            </Button>
+                        </div>
                     }
                 />
 

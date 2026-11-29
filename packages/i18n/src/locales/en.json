@@ -2461,7 +2461,9 @@
         "provider_review.reported": "Reported a review",
         "provider_review.unreported": "Took back a review report",
         "privacy.appealed": "Appealed a privacy decision",
-        "privacy.appeal_decided": "Decided a privacy appeal"
+        "privacy.appeal_decided": "Decided a privacy appeal",
+        "integration.certified": "Ran an integration's certification",
+        "integration.review_updated": "Updated a partner review"
       }
     }
   },
@@ -12687,6 +12689,81 @@
       "queue": "Queue {{subject}} has {{detail}} jobs waiting",
       "errors": "Error rate is {{detail}} in the last 15 minutes",
       "integration": "{{subject}} is paused"
+    }
+  },
+  "certification": {
+    "title": "Integration certification",
+    "purpose": "Each connector's suite (connect, read, write back, webhooks, disconnect), its evidence, and the partner's review. Certified for the pilot means a sandbox or live run passed and the partner approved, or no review is needed.",
+    "back": "Integrations",
+    "totals": "{{pilot}} of {{integrations}} certified for the pilot · {{simulator}} pass on the simulator",
+    "levels": {
+      "simulator": "Simulator",
+      "sandbox": "Sandbox",
+      "live": "Live"
+    },
+    "certified": {
+      "pilot": "Certified for the pilot",
+      "simulator": "Passes on the simulator",
+      "none": "Not certified"
+    },
+    "steps": {
+      "connect": "Connect",
+      "read": "Read",
+      "write": "Write back",
+      "webhooks": "Webhooks",
+      "disconnect": "Disconnect"
+    },
+    "outcomes": {
+      "passed": "Passed",
+      "failed": "Failed",
+      "skipped": "Not run"
+    },
+    "notRun": "Not run yet",
+    "lastRun": "{{status}} · {{time}} · {{by}}",
+    "system": "CI",
+    "run": "Run on {{level}}",
+    "runFor": "Run on {{level}} for {{name}}",
+    "pilotAccount": "Pilot account",
+    "noPilot": "Connect a {{level}} account in Connections first.",
+    "review": {
+      "title": "Partner review",
+      "status": "Status",
+      "reference": "Reference",
+      "submitted": "Submitted",
+      "decided": "Decided",
+      "notes": "Notes",
+      "save": "Save review",
+      "statuses": {
+        "not_needed": "Not needed",
+        "not_started": "Not started",
+        "submitted": "Submitted",
+        "in_review": "In review",
+        "changes_requested": "Changes requested",
+        "approved": "Approved"
+      }
+    },
+    "ran": {
+      "passed": "Certification run passed.",
+      "failed": "Certification run failed. See the steps for why."
+    },
+    "reviewSaved": "Partner review saved.",
+    "empty": {
+      "title": "No connectors yet",
+      "description": "Connectors in the integrations register appear here."
+    },
+    "errors": {
+      "unknown": "That integration has no certification suite.",
+      "connection": "Choose a pilot account connected in {{level}} mode."
+    },
+    "skip": {
+      "noConnection": "Skipped: connecting failed.",
+      "liveWrite": "Not run on live accounts: nothing is written to real customers' data.",
+      "pilotWebhooks": "Checked on the simulator; partner webhooks are confirmed in their review.",
+      "pilotKept": "The pilot account stays connected.",
+      "noPerson": "No person came back to add a note to.",
+      "publicPost": "Not run on a pilot account: it would post publicly.",
+      "readOnly": "This connector only reads.",
+      "polls": "This tool has no webhooks; REOS checks it on a schedule."
     }
   }
 }

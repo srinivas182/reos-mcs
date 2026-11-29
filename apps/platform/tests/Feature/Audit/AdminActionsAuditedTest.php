@@ -874,6 +874,9 @@ function adminActions(): array
 
             return auditCase(auditOps(), 'PATCH', "/admin/moderation/agent_feedback/{$feedback->uuid}", ['decision' => 'keep']);
         },
+        // Certification (B18.3): a simulator run and a partner review.
+        'integrations.certification.run' => fn () => auditCase(auditOps(), 'POST', '/admin/integrations/follow-up-boss/certification', ['level' => 'simulator'], confirmed: true),
+        'integrations.review.update' => fn () => auditCase(auditOps(), 'PUT', '/admin/integrations/follow-up-boss/review', ['status' => 'submitted', 'submitted_on' => '2026-11-25'], confirmed: true),
         // School: class study groups (A9.3c).
         'school.groups.store' => function () {
             [$school, $paul] = auditSchoolCourse();

@@ -196,6 +196,23 @@
 
 - End-to-end tests for every connector against partner sandboxes and real pilot accounts; partner app reviews completed.
 - **Done when:** every integration passes certification.
+- **As built, B18.3** (ADR 0095):
+  - **Data:** `certification_runs` and `integration_reviews`.
+  - **Service:**
+    - `App\Certification\CertificationSuite` runs connect, read, write back, webhooks and disconnect per connector, through its driver. The simulator run is rolled back; sandbox and live runs use a pilot account;
+    - `App\Certification\Certification` builds the board, records partner reviews, and decides what's certified for the pilot (decision 5);
+    - `reos:integrations:certify {integration?} --all --level= --connection=`.
+  - **Web:** back office **Integrations › Certification**, with a link from Integrations.
+  - **CI:** the simulator suite for every connector runs inside the Pest suite.
+  - **Done-when status:**
+    - all 15 connectors pass on the simulator;
+    - sandbox and live certification wait for partner sandboxes and pilot accounts (most register entries are `not_started`; AWS comes at the end), tracked on the board.
+  - **Tests:**
+    - every connector passes on its simulator and leaves no connection or simulator data behind;
+    - Follow Up Boss passes all five steps with evidence; Lofty says it polls;
+    - sandbox needs a pilot account;
+    - Ops runs a suite from the back office, saves Follow Up Boss's approval (dates checked), and it shows as certified for the pilot after a sandbox pass;
+    - both actions are audited, and non-admins are refused.
 
 ## 4. Definition of done (whole sprint)
 
