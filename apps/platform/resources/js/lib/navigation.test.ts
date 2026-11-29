@@ -22,12 +22,16 @@ describe('roleNavigation (web journey, Navigation by role)', () => {
             ['pointsRates', '/admin/points'],
             ['featuresAndReleases', '/admin/features'],
             ['complianceAndAudit', '/admin/compliance'],
+            ['moderation', '/admin/moderation'],
         ]);
     });
 
     it('gives mentors Earnings, like instructors', () => {
         expect(menu('mentor')).toContainEqual(['earnings', '/earnings']);
         expect(menu('instructor')).toContainEqual(['earnings', '/earnings']);
+        // Session reviews with replies (A18.3), and providers' reviews (B18.1a).
+        expect(menu('mentor')).toContainEqual(['reviews', '/teaching/reviews']);
+        expect(menu('provider')).toContainEqual(['reviews', '/provider/reviews']);
     });
 
     it('ends the candidate menu with Account and the agent menu with Settings', () => {
