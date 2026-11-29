@@ -100,6 +100,26 @@ Every Sprint 20 done-when happens outside the repository: Apple's and Google's r
 
 - Go or no-go review, launch on Sep 14, 2027, two weeks of hypercare, first feedback round.
 - **Done when:** the Texas pilot is live (gate). In the repo: `reos:launch:check` reports go or no-go from production's own state, and the launch and hypercare runbook is written.
+- **As built, C20.3** (ADR 0104; runbook `docs/operations/launch.md`):
+  - **`php artisan reos:launch:check [--pilot=] [--json]`** reads production and prints each check with what it found and its runbook, then GO or NO-GO. It exits 1 on a no-go.
+    - **Configuration:** production mode, HTTPS on the tenancy domain, secure cookies, real email, Redis.
+    - **Platform:** migrations, tenant isolation, foreign-key indexes, the scheduler, services and open alerts.
+    - **Backups:** recent backups, the weekly restore drill, and a region failover that met RTO 1 hour and RPO 5 minutes.
+    - **People:** two on-call super admins with two-step, and the six sandboxed review accounts.
+    - **Closed beta:** no open blocker, and the top ease-of-use issues fixed.
+    - **Integrations:** everything the register enables at launch is live.
+    - **Pilot:** each pilot tenant is provisioned, with an admin who accepted and its domain live.
+
+    It only reads, and a test proves it.
+  - **The tenancy and index checks** now expose their logic (`CheckTenancy::inspect`, `IndexCheck::problems`) for their commands and the launch check alike.
+  - **Runbook** (`docs/operations/launch.md`):
+    - the run-up;
+    - the go or no-go meeting on September 10 (any fail is a no-go; each warning is accepted by name);
+    - launch day hour by hour;
+    - two weeks of hypercare, with exit criteria;
+    - the first feedback round;
+    - the launch log.
+  - **Tests:** `Monitoring/LaunchCheckTest` (4): GO, NO-GO with the runbook for each failure, the people checks, and that it changes nothing.
 
 ## 4. Definition of done (whole sprint)
 
@@ -122,6 +142,48 @@ Every Sprint 20 done-when happens outside the repository: Apple's and Google's r
 1. **Store review:** one review account per role the phone app serves, in a "REOS App Review" tenant, with passwords in Secrets Manager.
 2. **Help centre content:** articles live in the repository as Markdown, reviewed like code, so they ship with the feature they describe.
 3. **Go or no-go:** the engineering lead, product and Customer success decide together on Sep 10, with `reos:launch:check` on screen.
+
+## 7. Sprint 20 wrap-up
+
+- **Built:**
+  - store-review accounts in a sandbox, plus store listings, permission texts and privacy answers checked in CI (A20.1, #185);
+  - the help centre on web and phone (B20.2a, #186);
+  - pilot tenants from files, with imports previewed first, and admin training (B20.2b, #187);
+  - the launch check, and the launch and hypercare runbook (C20.3).
+- **Done-whens:** each needs the stores or production on AWS (§0). In the repo:
+  - **20.1:** review accounts come from a tested command and reach nobody outside the sandbox. `pnpm store:check` holds the store files to the stores' limits and the wording rules in both languages.
+  - **20.2:**
+    - a tenant is provisioned from its file in one command, previewed first;
+    - the association import previews before it acts;
+    - every role people sign in as has help articles in both languages.
+  - **20.3:** `reos:launch:check` says GO or NO-GO from production's state, and the runbook is written.
+- **Definition of done:**
+  - every endpoint is in `/api/v1` with Pest feature tests, and the api-client is regenerated: help (2) and the import preview (1);
+  - English and Spanish are complete and pass the wording check, now help articles included;
+  - every new shared component has stories with axe;
+  - ADRs 0101–0104 and each As built are written.
+- **Security tests:**
+  - sandboxed accounts can't reach real people by message, invitation, referral, request or directory;
+  - provisioning previews keep and send nothing;
+  - a real run stops before any change when a step would fail;
+  - only super admins provision;
+  - the help API is validated, and help is rendered as blocks, never HTML;
+  - the launch check only reads.
+- **Screen-by-screen coverage check:**
+
+  | Journey screen | Surface | Where | Test |
+  | --- | --- | --- | --- |
+  | Top bar › person menu › Help (follows the web page pattern: title, purpose, sections) | Web | `/help`, `/help/{slug}` | `Help/HelpCentreTest`, `help.test.tsx` |
+  | Me › Help (follows Me's pushed screens and sheets) | Phone | `help`, `help/[slug]` | `help.test.tsx` (phone) |
+  | Members › Import a CSV, with the preview (association journey) | Web | `/association/members` | `AssociationMembersTest`, `associations.test.tsx` |
+
+  Help has no journey page. It uses the journeys' existing patterns, and is noted for the next journey review.
+- **Carried forward (AWS phase):**
+  - submitting to App Store review and the Google Play staged rollout;
+  - provisioning the pilot tenants on production, on their own domains, with their people files;
+  - the training sessions;
+  - the go or no-go meeting, the launch on September 14, 2027, and hypercare;
+  - the outside status page and paging.
 
 ## Sources
 

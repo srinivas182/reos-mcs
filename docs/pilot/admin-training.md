@@ -57,5 +57,5 @@ Each pilot tenant's admins get one 60-minute session in their first week, on a c
 ## After the session
 
 - **Reports:** ask the admin to send one report in their first week, even a small one. A first report shows they know how.
-- **Record the session** in the launch log (`docs/operations/launch.md`): the date, who attended, and anything they couldn't finish.
+- **Record the session** in the launch log (`docs/operations/launch.md` §6): the date, who attended, and anything they couldn't finish.
 - **Follow up:** anything the admin couldn't do becomes a problem report triaged on the beta fix list (`/admin/beta`), like any other.
