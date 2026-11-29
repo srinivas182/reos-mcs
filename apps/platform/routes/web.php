@@ -73,6 +73,7 @@ use App\Http\Controllers\Auth\PhoneSignInController;
 use App\Http\Controllers\Auth\SocialSignInController;
 use App\Http\Controllers\Auth\SsoSignInController;
 use App\Http\Controllers\Auth\TestIdentityProviderController;
+use App\Http\Controllers\Beta\ProblemReportController as BetaProblemReportController;
 use App\Http\Controllers\Billing\BillingController;
 use App\Http\Controllers\Billing\CheckoutController;
 use App\Http\Controllers\Bookings\BookingsPageController;
@@ -999,6 +1000,10 @@ Route::get('messages/attachments/{attachment}', AttachmentController::class)->wh
     ->middleware(['signed', 'throttle:120,1,message-attachments'])->name('messages.attachments.show');
 
 // The notification centre (B6.2): the inbox behind the bell.
+// "Report a problem" (B19.4): the person menu's sheet, on every signed-in page.
+Route::post('problem-reports', [BetaProblemReportController::class, 'store'])
+    ->middleware(['auth', 'verified', 'throttle:10,1,problem-reports'])->name('problem-reports.store');
+
 Route::middleware(['auth', 'verified'])->prefix('notifications')->name('notifications.')->group(function () {
     Route::get('/', [NotificationsController::class, 'index'])->name('index');
     Route::post('read', [NotificationsController::class, 'readAll'])->middleware('throttle:60,1,notifications-read')->name('read-all');

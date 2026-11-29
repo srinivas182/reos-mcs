@@ -24,6 +24,7 @@ describe('roleNavigation (web journey, Navigation by role)', () => {
             ['platformHealth', '/admin/health'],
             ['complianceAndAudit', '/admin/compliance'],
             ['moderation', '/admin/moderation'],
+            ['betaFixList', '/admin/beta'],
         ]);
     });
 

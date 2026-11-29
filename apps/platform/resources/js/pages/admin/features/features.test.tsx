@@ -147,7 +147,7 @@ describe('Features and releases (screen 70)', () => {
         expect(within(spanish).getByText('Off everywhere')).toBeInTheDocument();
         expect(
             within(spanish).getByRole('button', {
-                name: 'Turn Spanish back on',
+                name: 'Turn back on: Spanish',
             }),
         ).toBeInTheDocument();
     });
@@ -156,7 +156,7 @@ describe('Features and releases (screen 70)', () => {
         render(<FeaturesAndReleases {...props} />);
         await userEvent.click(
             screen.getByRole('button', {
-                name: 'Turn Messages off everywhere',
+                name: 'Turn off everywhere: Messages',
             }),
         );
 

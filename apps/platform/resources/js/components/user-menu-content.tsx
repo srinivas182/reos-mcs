@@ -1,5 +1,5 @@
 import { Link, router } from '@inertiajs/react';
-import { LogOut, Settings } from 'lucide-react';
+import { LifeBuoy, LogOut, Settings } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import {
     DropdownMenuGroup,
@@ -7,6 +7,7 @@ import {
     DropdownMenuLabel,
     DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu';
+import { openReportProblem } from '@/components/problems/report-problem';
 import { UserInfo } from '@/components/user-info';
 import { useMobileNavigation } from '@/hooks/use-mobile-navigation';
 import { logout } from '@/routes';
@@ -45,6 +46,14 @@ export function UserMenuContent({ user }: Props) {
                         <Settings aria-hidden className="mr-2" />
                         {t('nav.settings')}
                     </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                    className="min-h-12 cursor-pointer text-base"
+                    // After the menu has closed, so the sheet takes the focus.
+                    onSelect={() => window.setTimeout(openReportProblem, 0)}
+                >
+                    <LifeBuoy aria-hidden className="mr-2" />
+                    {t('problems.menu')}
                 </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />

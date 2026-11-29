@@ -11,6 +11,7 @@ import { useUnistyles } from 'react-native-unistyles';
 import { AuthProvider, useAuth } from '@/lib/auth';
 import { deviceLocale, i18n } from '@/lib/i18n';
 import { appConfig, startMonitoring, trackScreen } from '@/lib/monitoring';
+import { rememberScreen } from '@/lib/problems';
 import { usePush } from '@/lib/push';
 import { useShortcuts } from '@/lib/shortcuts';
 import { useTodoReminderActions } from '@/lib/todoReminders';
@@ -34,6 +35,7 @@ export default function RootLayout() {
   const pathname = usePathname();
 
   useEffect(() => {
+    rememberScreen(pathname);
     void monitoring.then(() => trackScreen(pathname));
   }, [pathname]);
 

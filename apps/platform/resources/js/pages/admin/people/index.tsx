@@ -109,9 +109,6 @@ export default function PeopleIndex({
                                         <Link
                                             href={show(person.id)}
                                             className="flex min-h-12 items-center gap-4 p-4 hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
-                                            aria-label={t('people.open', {
-                                                name,
-                                            })}
                                         >
                                             <div className="min-w-0 flex-1 space-y-1">
                                                 <p className="font-semibold text-foreground">

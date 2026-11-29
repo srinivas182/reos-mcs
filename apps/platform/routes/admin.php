@@ -3,6 +3,7 @@
 use App\Billing\Gateways\Gateways;
 use App\Features\FlagCatalogue;
 use App\Http\Controllers\Admin\AiSettingsController;
+use App\Http\Controllers\Admin\BetaFixListController;
 use App\Http\Controllers\Admin\CatalogueController;
 use App\Http\Controllers\Admin\CertificationController;
 use App\Http\Controllers\Admin\ComplianceController;
@@ -169,6 +170,16 @@ Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:audit.vie
 // Platform health (B18.2): services, queues, errors, every integration's health and alerts.
 Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:integrations.manage'])
     ->get('admin/health', PlatformHealthController::class)->name('platform-health');
+
+// Beta fix list (B19.4): every problem report, triaged each day.
+Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:audit.view'])
+    ->prefix('admin/beta')
+    ->name('beta.')
+    ->group(function () {
+        Route::get('/', [BetaFixListController::class, 'index'])->name('index');
+        Route::patch('{report:uuid}', [BetaFixListController::class, 'triage'])->middleware('throttle:120,1,admin-beta')->name('triage');
+        Route::get('{report:uuid}/screenshot', [BetaFixListController::class, 'screenshot'])->middleware('throttle:120,1,admin-beta')->name('screenshot');
+    });
 
 // Moderation (B18.1a): reported provider reviews and agent feedback, kept or removed.
 Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:audit.view'])

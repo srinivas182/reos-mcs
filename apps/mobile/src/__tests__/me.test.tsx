@@ -28,7 +28,7 @@ const james = (active: { role: 'agent' | 'instructor'; organisation_id: number }
 
 const mockAuth = { user: james() as Me | null, switchRole: jest.fn().mockResolvedValue(true), signOut: jest.fn() };
 
-jest.mock('expo-router', () => ({ router: { push: jest.fn(), back: jest.fn() } }));
+jest.mock('expo-router', () => ({ router: { push: jest.fn(), back: jest.fn() }, usePathname: () => '/me' }));
 jest.mock('@/lib/auth', () => ({ useAuth: () => mockAuth }));
 
 const renderScreen = (ui: React.ReactElement) =>

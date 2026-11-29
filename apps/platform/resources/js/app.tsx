@@ -12,11 +12,15 @@ import AuthLayout from '@/layouts/auth-layout';
 import PublicLayout from '@/layouts/public-layout';
 import SettingsLayout from '@/layouts/settings/layout';
 import { configureRealtime } from '@/lib/realtime';
+import { listenForErrors } from '@/lib/recent-errors';
 
 // Live messages through Reverb (B6.1), when this build has its key.
 configureRealtime();
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+
+// Kept for "Report a problem" (B19.4).
+listenForErrors();
 
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),

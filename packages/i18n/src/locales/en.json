@@ -124,7 +124,8 @@
     "insights": "Insights",
     "reviews": "Reviews",
     "moderation": "Moderation",
-    "platformHealth": "Platform health"
+    "platformHealth": "Platform health",
+    "betaFixList": "Beta fix list"
   },
   "tour": {
     "stepOf": "Step {{step}} of {{total}}",
@@ -2463,7 +2464,8 @@
         "privacy.appealed": "Appealed a privacy decision",
         "privacy.appeal_decided": "Decided a privacy appeal",
         "integration.certified": "Ran an integration's certification",
-        "integration.review_updated": "Updated a partner review"
+        "integration.review_updated": "Updated a partner review",
+        "problem_report.triaged": "Triaged a problem report"
       }
     }
   },
@@ -5465,9 +5467,9 @@
     "changeRollout": "Change rollout",
     "changeRolloutFor": "Change rollout for {{name}}",
     "kill": "Turn off everywhere",
-    "killFor": "Turn {{name}} off everywhere",
+    "killFor": "Turn off everywhere: {{name}}",
     "restore": "Turn back on",
-    "restoreFor": "Turn {{name}} back on",
+    "restoreFor": "Turn back on: {{name}}",
     "killed": "{{name}} is off everywhere.",
     "restored": "{{name}} is back on.",
     "rolloutSaved": "Rollout saved.",
@@ -12766,6 +12768,108 @@
       "publicPost": "Not run on a pilot account: it would post publicly.",
       "readOnly": "This connector only reads.",
       "polls": "This tool has no webhooks; REOS checks it on a schedule."
+    }
+  },
+  "problems": {
+    "menu": "Report a problem",
+    "title": "Report a problem",
+    "intro": "Tell us what happened. Your report includes where you were, so you don't have to describe the page.",
+    "kind": "What is it?",
+    "kinds": {
+      "broken": "Something's broken",
+      "hard": "Hard to use",
+      "idea": "An idea"
+    },
+    "kindHints": {
+      "broken": "An error, or something that doesn't work",
+      "hard": "It works, but it was hard to find or understand",
+      "idea": "Something you'd like REOS to do"
+    },
+    "body": "What happened?",
+    "bodyHint": "What you were trying to do, and what you saw.",
+    "screenshot": "Screenshot (optional)",
+    "screenshotHint": "PNG, JPEG or WebP, up to 5 MB.",
+    "sentWith": "Sent with your report",
+    "sentWithWeb": "This page, your role and organization, your browser, language and text size, and recent errors on this page.",
+    "sentWithPhone": "The screen you were on, your role and organization, the app version, your phone, language and text size.",
+    "send": "Send report",
+    "sending": "Sending…",
+    "sent": "Thanks. Your report reached the REOS team.",
+    "errors": {
+      "failed": "Your report didn't send. Check your connection and try again."
+    },
+    "board": {
+      "title": "Beta fix list",
+      "purpose": "Every problem people reported, worst first. Triage the new ones each day.",
+      "doneWhen": "The beta is done when no blocker is open and the top 10 ease-of-use issues are fixed.",
+      "done": "Done: no open blockers, and the top ease-of-use issues are fixed.",
+      "openBlockers": "Open blockers",
+      "newToday": "New today",
+      "open": "Open",
+      "ease": "Top ease-of-use issues fixed",
+      "easeValue": "{{fixed}} of {{total}}",
+      "topTitle": "Top ease-of-use issues",
+      "topCount_one": "{{count}} report",
+      "topCount_other": "{{count}} reports",
+      "day": "Day",
+      "show": "Show",
+      "showOpen": "All open",
+      "showAll": "Everything that day",
+      "clearDay": "All days",
+      "statuses": {
+        "new": "New",
+        "triaged": "Triaged",
+        "fixing": "Fixing",
+        "fixed": "Fixed",
+        "wont_fix": "Won't fix",
+        "duplicate": "Duplicate"
+      },
+      "severities": {
+        "blocker": "Blocker",
+        "major": "Major",
+        "minor": "Minor"
+      },
+      "noSeverity": "Not set",
+      "surfaces": {
+        "web": "Web",
+        "phone": "Phone"
+      },
+      "from": "From {{name}}",
+      "where": "Where",
+      "role": "Role",
+      "organization": "Organization",
+      "device": "Device",
+      "app": "App version",
+      "language": "Language and text size",
+      "recentErrors": "Recent errors",
+      "reportId": "Report {{id}}",
+      "screenshot": "Open screenshot",
+      "duplicates_one": "{{count}} more report like this",
+      "duplicates_other": "{{count}} more reports like this",
+      "duplicateOf": "Duplicate of {{id}}",
+      "assignedTo": "Assigned to {{name}}",
+      "issue": "Open issue",
+      "triage": "Triage",
+      "triageTitle": "Triage report {{id}}",
+      "fields": {
+        "severity": "Severity",
+        "status": "Status",
+        "easeOfUse": "Ease-of-use issue",
+        "easeOfUseHint": "Counts toward the top 10 that must be fixed.",
+        "duplicateOf": "Duplicate of (report ID)",
+        "assignee": "Assigned to",
+        "nobody": "Nobody",
+        "issueUrl": "Issue link",
+        "note": "Note"
+      },
+      "save": "Save",
+      "cancel": "Cancel",
+      "saved": "Saved.",
+      "empty": {
+        "title": "No reports here",
+        "description": "Nothing was reported for this view."
+      },
+      "summaryTitle": "Where the beta stands"
     }
   }
 }

@@ -60,6 +60,10 @@ REOS Spanish is for people in Texas and the US, many of whom also use English ap
 | Seat (paid user place in a tenant's plan) | Puesto | Same word as for courses |
 | Tenant (super admin screens) | Organización | Not "inquilino": each tenant is an organization |
 | Showing (a property visit) | Visita | Not "exhibición" |
+| Report a problem | Reportar un problema | |
+| Blocker (beta triage) | Bloqueo | |
+| Triage (reports) | Clasificar | |
+| Ease of use | Facilidad de uso | |
 | Appointment | Cita | |
 | Deadline (contract date) | Fecha límite | |
 | Busy only (calendar sharing) | Solo ocupado | Google's own term |

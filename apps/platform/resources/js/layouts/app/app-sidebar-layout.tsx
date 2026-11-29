@@ -5,6 +5,7 @@ import { AppSidebarHeader } from '@/components/app-sidebar-header';
 import { PageBrandStyle } from '@/components/brand-style';
 import { ConnectionAlerts } from '@/components/connection-alert';
 import { PreviewBanner } from '@/components/preview-banner';
+import { ReportProblem } from '@/components/problems/report-problem';
 import { SupportSessionBanner } from '@/components/support-session-banner';
 import { AdminTwoStepBanner } from '@/components/two-step-notice';
 import { WhatsNew } from '@/components/whats-new';
@@ -27,6 +28,7 @@ export default function AppSidebarLayout({ children }: AppLayoutProps) {
                 <ConnectionAlerts />
                 <WhatsNew />
                 {children}
+                <ReportProblem />
             </AppContent>
         </AppShell>
     );
