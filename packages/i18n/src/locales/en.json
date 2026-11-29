@@ -12688,7 +12688,9 @@
       "service": "{{subject}} is failing health checks",
       "queue": "Queue {{subject}} has {{detail}} jobs waiting",
       "errors": "Error rate is {{detail}} in the last 15 minutes",
-      "integration": "{{subject}} is paused"
+      "integration": "{{subject}} is paused",
+      "backup": "No good database backup in the last {{detail}} hours",
+      "failed_jobs": "{{detail}} jobs failed in the last hour"
     }
   },
   "certification": {

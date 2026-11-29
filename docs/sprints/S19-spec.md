@@ -92,6 +92,25 @@ Every Sprint 19 done-when needs production on AWS (decided Nov 2026: AWS staging
 
 - Disaster recovery drill in us-west-2, backups and restores, runbooks, alerts and on-call.
 - **Done when:** recovery takes within 1 hour, with under 5 minutes of data lost.
+- **As built, B19.3** (ADR 0099):
+  - **Restore drill:** `scripts/dr-drill.sh` dumps the database, restores it into a new one, proves it complete and times it.
+    - "Complete" means every table and row by fingerprint, the same migrations, and RLS on every tenant table.
+    - It runs in CI (Platform tests) on the seeded demo.
+    - First local run: 248 tables, every row matched, recovered in 5 s.
+  - **Found by the drill:**
+    - a dump by the app's role silently leaves out rows hidden by row-level security;
+    - a restore by it fails (92 foreign-key errors).
+
+    Backups now need a role with `BYPASSRLS`, and restores run as the admin before ownership moves to the app's role.
+  - **Commands:** `reos:dr:fingerprint`, `reos:dr:verify` and `reos:backup:record` (a `backup_runs` table).
+  - **Alerts:**
+    - `backup`: no good database backup in 26 hours, where backups are expected;
+    - `failed_jobs`: more than 25 in an hour;
+    - `GET /api/v1/health/scheduler`: 503 when scheduled work stopped, for an uptime monitor outside AWS.
+  - **Docs:** `docs/operations/` holds the DR plan (targets, protection per data store, the failover hour, the drill schedule), every alert with its severity and runbook, ten runbooks, and the on-call guide.
+  - **New rule:** migrations expand, then contract, so a rollback never needs a destructive `down()`.
+  - **AWS phase:** the us-west-2 drill (the done-when), AWS Backup with copies to us-west-2, S3 replication, the outside uptime monitor and paging, and the `BYPASSRLS` backup role.
+  - **Tests:** `Resilience/ResilienceTest` (9).
 
 ### B19.4 Closed beta (Team B + QA)
 

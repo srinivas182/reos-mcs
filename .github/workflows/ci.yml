@@ -201,6 +201,15 @@ jobs:
         run: php artisan reos:tenancy:check
       - name: Every foreign key has an index
         run: php artisan reos:db:index-check
+      # B19.3: back up the seeded demo, restore it into a new database and prove it
+      # complete (every row, the same migrations, tenant isolation), timed (ADR 0099).
+      - name: Restore drill
+        env:
+          DR_PG_USER: reos
+          DR_PG_PASSWORD: reos-ci
+          PG_TOOLS_IMAGE: pgvector/pgvector:0.8.7-pg17
+          DR_EXACT: '1'
+        run: ../../scripts/dr-drill.sh
       # A19.1: every role's busiest journeys under a few users, on the seeded demo data,
       # before Pest resets the database. The 2× target run (load/k6/load.js) is on staging.
       - uses: grafana/setup-k6-action@v1

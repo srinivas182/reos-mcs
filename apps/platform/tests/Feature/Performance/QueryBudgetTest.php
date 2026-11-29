@@ -25,6 +25,8 @@ const REPEAT_BUDGET = 10;
 
 it('keeps every API read within its query budget, for every role', function () {
     $this->seed();
+    // The scheduler heartbeat answers 503 until a health check has run (B19.3).
+    DB::table('health_checks')->insert(['checked_at' => now(), 'ok' => true, 'parts' => '{}']);
     $routes = collect(Route::getRoutes()->getRoutes())
         ->filter(static fn ($r): bool => in_array('GET', $r->methods(), true) && str_starts_with($r->uri(), 'api/v1/') && ! str_contains($r->uri(), '{'))
         ->map(static fn ($r): string => '/'.$r->uri())->values();

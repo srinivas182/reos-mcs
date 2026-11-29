@@ -99,6 +99,7 @@ use App\Http\Controllers\Api\Providers\ProvidersController;
 use App\Http\Controllers\Api\Releases\WhatsNewController;
 use App\Http\Controllers\Api\Rewards\RewardsController;
 use App\Http\Controllers\Api\RolePlay\RolePlayController;
+use App\Http\Controllers\Api\SchedulerHealthController;
 use App\Http\Controllers\Api\School\SchoolAdminController;
 use App\Http\Controllers\Api\Sessions\SessionsController as ApiSessionsController;
 use App\Http\Controllers\Api\Social\ContentCalendarController;
@@ -126,6 +127,9 @@ use Illuminate\Support\Facades\Route;
 
 // Reads no tenant data and must answer even when the database is struggling.
 Route::get('health', HealthController::class)->withoutMiddleware(ResolveTenant::class)->name('api.health');
+// For the uptime monitor outside AWS: 503 when scheduled work (and so every alert) stopped (B19.3).
+Route::get('health/scheduler', SchedulerHealthController::class)->withoutMiddleware(ResolveTenant::class)
+    ->middleware('throttle:30,1,api-health-scheduler')->name('api.health.scheduler');
 
 Route::get('app-config', AppConfigController::class)
     ->middleware('throttle:60,1,api-app-config')

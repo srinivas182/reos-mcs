@@ -16,6 +16,16 @@ return [
     ],
 
     /*
+    | Backups (B19.3, ADR 0099). Where backups run (staging and production),
+    | the "backup" alert opens when no good database backup was recorded in
+    | `max_age_hours`. Off on developer machines and previews.
+    */
+    'backups' => [
+        'expected' => (bool) env('REOS_BACKUPS_EXPECTED', false),
+        'max_age_hours' => (int) env('REOS_BACKUPS_MAX_AGE_HOURS', 26),
+    ],
+
+    /*
     | Deployed REOS version, shown by /api/v1/health and in the admin footer.
     | Set by the release pipeline.
     */
