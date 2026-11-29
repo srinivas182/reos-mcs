@@ -57,6 +57,18 @@ final readonly class HealthChecks
         return $total === 0 ? null : round($passed * 100 / $total, 2);
     }
 
+    /** The health check runs every minute; three missed in a row means the scheduler stopped (B19.3). */
+    public const SCHEDULER_STALE_MINUTES = 3;
+
+    /** @return array{ok: bool, checked_at: CarbonImmutable|null} */
+    public function schedulerRunning(): array
+    {
+        $at = DB::table('health_checks')->max('checked_at');
+        $checked = is_string($at) ? CarbonImmutable::parse($at) : null;
+
+        return ['ok' => $checked !== null && $checked->greaterThan(CarbonImmutable::now()->subMinutes(self::SCHEDULER_STALE_MINUTES)), 'checked_at' => $checked];
+    }
+
     /** @return array{ok: bool, parts: array<string, array{ok: bool, ms: int}>, checked_at: string}|null */
     public static function latest(): ?array
     {

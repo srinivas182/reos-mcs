@@ -56,11 +56,11 @@ Every vendor account is in `docs/integrations/register.yaml`, with who owns it.
 For each:
 
 1. Make a new key in the vendor's console (most allow two at once).
-2. Paste it in Settings › Integrations (it goes into the vault, never `.env`).
+2. Paste it in Admin › Integrations (it goes into the vault, never `.env`).
 3. Press **Test**; when it passes, revoke the old key at the vendor.
 
 Webhook signing secrets follow the same order: add the new secret at the
-vendor, save it in Settings › Integrations, then remove the old one.
+vendor, save it in Admin › Integrations, then remove the old one.
 
 ## 5. Signing keys
 

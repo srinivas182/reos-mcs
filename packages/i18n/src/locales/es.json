@@ -12688,7 +12688,9 @@
       "service": "{{subject}} está fallando las revisiones",
       "queue": "La cola {{subject}} tiene {{detail}} trabajos en espera",
       "errors": "La tasa de errores es {{detail}} en los últimos 15 minutos",
-      "integration": "{{subject}} está pausada"
+      "integration": "{{subject}} está pausada",
+      "backup": "No hay una copia de seguridad correcta de la base de datos en las últimas {{detail}} horas",
+      "failed_jobs": "{{detail}} trabajos fallaron en la última hora"
     }
   },
   "certification": {

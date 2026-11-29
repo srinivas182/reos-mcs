@@ -7252,6 +7252,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/health/scheduler": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Check scheduled work is running
+         * @description Answers 200 when the minute health check ran in the last three minutes,
+         *     and 503 when it didn't. Needs no authentication and shows no data.
+         */
+        get: operations["health.scheduler"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/school/ce-reports": {
         parameters: {
             query?: never;
@@ -34394,6 +34415,37 @@ export interface operations {
                 };
             };
             401: components["responses"]["AuthenticationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "health.scheduler": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": 200;
+                };
+            };
             /** @description Too many requests */
             429: {
                 headers: {

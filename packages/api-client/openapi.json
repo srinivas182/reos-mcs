@@ -67447,6 +67447,49 @@
                 }
             }
         },
+        "/health/scheduler": {
+            "get": {
+                "operationId": "health.scheduler",
+                "description": "Answers 200 when the minute health check ran in the last three minutes,\nand 503 when it didn't. Needs no authentication and shows no data.",
+                "summary": "Check scheduled work is running",
+                "tags": [
+                    "SchedulerHealth"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "integer",
+                                    "const": 200
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": []
+            }
+        },
         "/school/ce-reports": {
             "get": {
                 "operationId": "school.ce-reports.index",
