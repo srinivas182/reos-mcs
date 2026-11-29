@@ -120,7 +120,9 @@
     "programs": "Programs",
     "reports": "Reports",
     "myAssociation": "My association",
-    "schoolSettings": "Settings"
+    "schoolSettings": "Settings",
+    "insights": "Insights",
+    "reviews": "Reviews"
   },
   "tour": {
     "stepOf": "Step {{step}} of {{total}}",
@@ -2450,7 +2452,9 @@
         "ce_report.trec_status": "Read TREC's answer",
         "ce_report.licence_fixed": "Corrected a license number for TREC",
         "ce_report.student_asked": "Asked a student to check their license",
-        "school.settings_changed": "Changed school settings"
+        "school.settings_changed": "Changed school settings",
+        "teaching.nudged": "Nudged students about a topic",
+        "teaching.review_replied": "Replied to a session review"
       }
     }
   },
@@ -12389,5 +12393,89 @@
     "shareHint": "From 50 to 100. The school keeps the rest. It applies to session prices saved from now.",
     "save": "Save settings",
     "saved": "Settings saved."
+  },
+  "teaching": {
+    "students": {
+      "title": "Students",
+      "purpose": "Everyone in the courses you teach: progress, last active and practice. Students at risk come first.",
+      "name": "Student",
+      "courses": "Courses",
+      "lastActive": "Last active",
+      "practice": "Practice (30 days)",
+      "status": "Status",
+      "atRisk": "At risk",
+      "onTrack": "On track",
+      "atRiskOnly": "At risk only ({{count}})",
+      "all": "All students ({{count}})",
+      "never": "Not yet",
+      "completed": "Completed",
+      "percent": "{{percent}}%",
+      "reasons": {
+        "inactive": "No activity for 7 days",
+        "low_practice": "Practice under 70%"
+      },
+      "empty": {
+        "title": "No students yet",
+        "description": "Students appear here when they start one of your courses."
+      }
+    },
+    "insights": {
+      "title": "Insights",
+      "purpose": "What your students missed most in the last 30 days, across practice tests and quizzes.",
+      "summary": "{{answers}} answers from {{students}} students",
+      "topics": "Most-missed topics",
+      "topicLine": "{{missed}} of {{answered}} answers wrong · {{students}} students",
+      "lesson": "Lesson to review: {{lesson}}",
+      "noLesson": "No matching lesson found in your courses.",
+      "questions": "Most-missed questions",
+      "questionLine": "{{missed}} of {{answered}} answers wrong",
+      "nudge": "Nudge students",
+      "empty": {
+        "title": "Not enough answers yet",
+        "description": "Insights appear when your students answer practice questions."
+      }
+    },
+    "nudge": {
+      "title": "Nudge students who missed {{topic}}",
+      "hint": "Each student who missed this topic gets your note and the lesson. You can nudge each topic once a week.",
+      "lesson": "Lesson to review",
+      "noLesson": "No lesson",
+      "note": "Note (optional)",
+      "send": "Send nudge",
+      "cancel": "Cancel",
+      "review": "Review “:lesson”.",
+      "sent": "Nudge sent to :count students.",
+      "mailTitle": ":name asked you to review :topic"
+    },
+    "reviews": {
+      "title": "Reviews",
+      "purpose": "What students said after their sessions, and your replies.",
+      "average": "{{average}} average · {{count}} reviews",
+      "stars": "{{count}} of 5 stars",
+      "topic": "Session: {{topic}}",
+      "yourReply": "Your reply",
+      "replyLabel": "Your reply to {{name}}",
+      "reply": "Reply",
+      "edit": "Edit reply",
+      "save": "Save reply",
+      "cancel": "Cancel",
+      "replied": ":name replied to your review",
+      "saved": "Reply saved.",
+      "empty": {
+        "title": "No reviews yet",
+        "description": "Reviews appear a day after students rate their sessions."
+      }
+    },
+    "errors": {
+      "lesson": "Choose a lesson from one of your courses.",
+      "nobody": "No student missed this topic in the last 30 days.",
+      "thisWeek": "You already nudged students about this topic this week.",
+      "reply": "Write a reply first."
+    },
+    "mobile": {
+      "sent": "Nudge sent to {{count}} students.",
+      "atRisk": "Students at risk ({{count}})",
+      "saved": "Reply saved. The student has been told."
+    }
   }
 }

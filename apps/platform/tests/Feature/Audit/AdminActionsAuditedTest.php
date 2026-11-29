@@ -37,6 +37,7 @@ use App\Models\CeReport;
 use App\Models\Connection;
 use App\Models\Course;
 use App\Models\CourseModule;
+use App\Models\CourseProgress;
 use App\Models\GatewaySetting;
 use App\Models\IntegrationSetting;
 use App\Models\Invitation;
@@ -54,6 +55,7 @@ use App\Models\PrivacyRequest;
 use App\Models\Product;
 use App\Models\ProviderCategory;
 use App\Models\ProviderLicence;
+use App\Models\QuizAttempt;
 use App\Models\QuizQuestion;
 use App\Models\ReviewItem;
 use App\Models\SessionBooking;
@@ -846,6 +848,19 @@ function adminActions(): array
             [$school, $paul] = auditSchoolCourse();
 
             return auditCase($paul, 'PUT', '/school/settings', ['trec_provider_number' => '0518', 'ce_authority' => true, 'instructor_share' => 80], tenant: $school->id);
+        },
+        // Teaching (A18.3): a nudge to the students who missed a topic.
+        'teaching.nudge' => function () {
+            $school = Organisation::factory()->ofType(OrganisationType::School)->create();
+            $rachel = User::factory()->withRole(Role::Instructor, $school)->create();
+            $course = Course::query()->create(['organisation_id' => $school->id, 'title' => 'Principles II', 'slug' => 'principles-audit', 'type' => 'qualifying', 'states' => ['TX']]);
+            $course->instructors()->attach($rachel->id);
+            $dana = User::factory()->withRole(Role::Candidate, $school)->create();
+            CourseProgress::query()->create(['user_id' => $dana->id, 'course_id' => $course->id, 'percent' => 10, 'lessons_total' => 4]);
+            $math = QuizQuestion::query()->create(['state_code' => 'TX', 'topic' => 'math', 'content' => ['en' => ['question' => 'Q', 'options' => ['a', 'b'], 'explanation' => '']], 'correct_option' => 0, 'source' => 'TREC']);
+            QuizAttempt::query()->create(['user_id' => $dana->id, 'kind' => 'practice', 'state_code' => 'TX', 'answers' => [['question_id' => $math->id, 'choice' => 1, 'correct' => false]], 'correct' => 0, 'total' => 1, 'completed_at' => now()]);
+
+            return auditCase($rachel, 'POST', '/teaching/nudges', ['topic' => 'math'], tenant: $school->id);
         },
         // School: class study groups (A9.3c).
         'school.groups.store' => function () {

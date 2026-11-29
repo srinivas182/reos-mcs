@@ -169,6 +169,7 @@ use App\Http\Controllers\Studio\AdvertisingController;
 use App\Http\Controllers\Studio\CandidateStudioPageController;
 use App\Http\Controllers\SupportConsentController;
 use App\Http\Controllers\SupportSessionController;
+use App\Http\Controllers\Teaching\TeachingPagesController;
 use App\Http\Controllers\Teams\TeamPagesController;
 use App\Http\Controllers\VideoPractice\VideoPracticePageController;
 use App\Http\Controllers\VirtualBroker\BrokerVirtualBrokerController;
@@ -513,6 +514,14 @@ Route::middleware(['auth', 'verified', EnsureOnboarded::class])->group(function 
     // Student questions (A10.1b): the instructor's queue and answers.
     Route::get('instructor/questions', [QuestionsPageController::class, 'index'])->name('instructor.questions.index');
     Route::post('instructor/questions/{question}/answer', [InstructorQuestionController::class, 'answer'])->whereUuid('question')->middleware('throttle:60,1,instructor-answer')->name('instructor.questions.answer');
+    // Teaching (A18.3): Students, Insights and nudges for instructors; Reviews for instructors and mentors.
+    Route::middleware('can:learning.teach')->group(function () {
+        Route::get('teaching/students', [TeachingPagesController::class, 'students'])->name('teaching.students');
+        Route::get('teaching/insights', [TeachingPagesController::class, 'insights'])->name('teaching.insights');
+        Route::post('teaching/nudges', [TeachingPagesController::class, 'nudge'])->middleware('throttle:20,1,teaching-nudge')->name('teaching.nudge');
+    });
+    Route::get('teaching/reviews', [TeachingPagesController::class, 'reviews'])->name('teaching.reviews');
+    Route::put('teaching/reviews/{booking}/reply', [TeachingPagesController::class, 'reply'])->whereUuid('booking')->middleware('throttle:30,1,teaching-reply')->name('teaching.reply');
     Route::controller(StudyPlanController::class)->prefix('study-plan')->name('study-plan.')->group(function () {
         Route::get('/', 'show')->name('show');
         Route::put('tasks/{task}', 'move')->whereNumber('task')->middleware('throttle:60,1,study-plan-move')->name('move');

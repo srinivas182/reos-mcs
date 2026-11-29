@@ -11,9 +11,11 @@ use App\Models\Lesson;
 use App\Models\Organisation;
 use App\Models\QuizAttempt;
 use App\Models\QuizQuestion;
+use App\Models\SessionBooking;
 use App\Models\User;
 use App\Models\VideoSession;
 use App\Services\Authorization\Memberships;
+use App\Sessions\SessionBookings;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
 
@@ -52,12 +54,19 @@ final readonly class InstructorDashboard
             'drafts' => (clone $lessons)->where('review_status', LessonReview::Draft->value)->count(),
             'sessions_week' => $sessions->count(),
             'pass_rate' => $attempts->isEmpty() ? null : (int) round(100 * $attempts->filter(static fn (QuizAttempt $a): bool => $a->total > 0 && 100 * $a->correct / $a->total >= self::PASS_PERCENT)->count() / $attempts->count()),
-            // Ratings arrive with reviews.
-            'rating' => null,
+            // Session reviews that count (A18.3).
+            'rating' => $this->rating($instructor),
             'today' => array_values($sessions->filter(static fn (VideoSession $s): bool => $s->starts_at->isSameDay($now))
                 ->map(static fn (VideoSession $s): array => ['id' => $s->uuid, 'title' => $s->title, 'starts_at' => $s->starts_at->toIso8601String()])->all()),
             'missed' => $this->missed($attempts),
         ];
+    }
+
+    private function rating(User $instructor): ?float
+    {
+        $average = SessionBookings::published(SessionBooking::query()->where('instructor_id', $instructor->id))->avg('rating');
+
+        return is_numeric($average) ? round((float) $average, 1) : null;
     }
 
     /**

@@ -8219,6 +8219,106 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/teaching/students": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My students
+         * @description Everyone with progress in a course I teach: progress, last active, practice average over 30 days and whether they're at risk. At risk first.
+         */
+        get: operations["teaching.students"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/teaching/insights": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Insights
+         * @description The topics and questions my students missed most in the last 30 days, with the lesson to review from my courses.
+         */
+        get: operations["teaching.insights"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/teaching/nudges": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Nudge the students who missed a topic
+         * @description Sends a note and the lesson to review to each student who missed the topic in the last 30 days. Once per topic a week.
+         */
+        post: operations["teaching.nudge"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/teaching/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My session reviews
+         * @description Ratings that count (at least a day old and not held for review), newest first, with the average and my replies.
+         */
+        get: operations["teaching.reviews"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/teaching/reviews/{booking}/reply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Reply to a review
+         * @description The student is told the first time; later saves edit the reply.
+         */
+        put: operations["teaching.reply"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/team/routing": {
         parameters: {
             query?: never;
@@ -9038,6 +9138,16 @@ export interface components {
             listing?: string | null;
             /** @description Instead of fixing flagged wording, send the post to the broker with this reason (B13.2). */
             ask_broker?: string | null;
+        };
+        /**
+         * App.Http.Requests.Teaching.NudgeRequest
+         * @description A nudge to the students who missed a topic (A18.3).
+         */
+        "App.Http.Requests.Teaching.NudgeRequest": {
+            topic: components["schemas"]["QuizTopic"];
+            /** @description A lesson from one of the instructor's courses. */
+            lesson_id?: number | null;
+            note?: string | null;
         };
         /** AppConfigResource */
         AppConfigResource: {
@@ -10564,6 +10674,13 @@ export interface components {
             renewed: boolean;
         };
         /**
+         * ReplyRequest
+         * @description A reply to a session review (A18.3).
+         */
+        ReplyRequest: {
+            reply: string;
+        };
+        /**
          * ReportRequest
          * @description Report a conversation (B6.1b): why, optional details, who (in a group), and whether to block too.
          */
@@ -11299,6 +11416,7 @@ export type SchemaAgreementRequest = components['schemas']['AgreementRequest'];
 export type SchemaAnswerQuestionRequest = components['schemas']['AnswerQuestionRequest'];
 export type SchemaAppHttpRequestsCommunitiesAttendanceRequest = components['schemas']['App.Http.Requests.Communities.AttendanceRequest'];
 export type SchemaAppHttpRequestsSocialPostRequest = components['schemas']['App.Http.Requests.Social.PostRequest'];
+export type SchemaAppHttpRequestsTeachingNudgeRequest = components['schemas']['App.Http.Requests.Teaching.NudgeRequest'];
 export type SchemaAppConfigResource = components['schemas']['AppConfigResource'];
 export type SchemaApprovalActionRequest = components['schemas']['ApprovalActionRequest'];
 export type SchemaApprovalSettingsRequest = components['schemas']['ApprovalSettingsRequest'];
@@ -11411,6 +11529,7 @@ export type SchemaRecordingAnswerRequest = components['schemas']['RecordingAnswe
 export type SchemaReferralRequest = components['schemas']['ReferralRequest'];
 export type SchemaReleaseRequest = components['schemas']['ReleaseRequest'];
 export type SchemaRenewalRequest = components['schemas']['RenewalRequest'];
+export type SchemaReplyRequest = components['schemas']['ReplyRequest'];
 export type SchemaReportRequest = components['schemas']['ReportRequest'];
 export type SchemaResourceRequest = components['schemas']['ResourceRequest'];
 export type SchemaReviewProviderRequest = components['schemas']['ReviewProviderRequest'];
@@ -37523,6 +37642,264 @@ export interface operations {
                 };
             };
             401: components["responses"]["AuthenticationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "teaching.students": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: number;
+                            name: string;
+                            courses: {
+                                id: number;
+                                title: string;
+                                percent: number;
+                                completed: boolean;
+                            }[];
+                            last_active: string | null;
+                            practice: number | null;
+                            at_risk: boolean;
+                            reasons: ("inactive" | "low_practice")[];
+                        }[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            /** @description An error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description Error overview.
+                         * @example
+                         */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "teaching.insights": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            students: number;
+                            answers: number;
+                            topics: {
+                                /** @enum {string} */
+                                topic: "agency" | "contracts" | "math" | "ownership" | "finance" | "state_rules";
+                                missed: number;
+                                answered: number;
+                                students: number;
+                                lesson: {
+                                    id: number;
+                                    title: string;
+                                } | null;
+                            }[];
+                            questions: {
+                                id: number;
+                                /** @enum {string} */
+                                topic: "agency" | "contracts" | "math" | "ownership" | "finance" | "state_rules";
+                                question: string;
+                                missed: number;
+                                answered: number;
+                            }[];
+                            lessons: {
+                                id: number;
+                                title: string;
+                                course: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            /** @description An error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description Error overview.
+                         * @example
+                         */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "teaching.nudge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["App.Http.Requests.Teaching.NudgeRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        sent: number;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "teaching.reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            average: number | null;
+                            count: number;
+                            stars: number[];
+                            reviews: {
+                                uuid: string;
+                                student: string;
+                                rating: number;
+                                tags: string[];
+                                comment: string | null;
+                                topic: string;
+                                rated_at: string | null;
+                                reply: string | null;
+                                replied_at: string | null;
+                            }[];
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            /** @description An error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description Error overview.
+                         * @example
+                         */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "teaching.reply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                booking: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReplyRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            uuid: string;
+                            student: string;
+                            rating: number;
+                            tags: string[];
+                            comment: string | null;
+                            topic: string;
+                            rated_at: string | null;
+                            reply: string | null;
+                            replied_at: string | null;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
             /** @description Too many requests */
             429: {
                 headers: {

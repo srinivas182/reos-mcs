@@ -107,6 +107,7 @@ use App\Http\Controllers\Api\Studio\CandidateStudioController;
 use App\Http\Controllers\Api\Studio\CelebrationController;
 use App\Http\Controllers\Api\Studio\StudioController;
 use App\Http\Controllers\Api\Studio\VideoController;
+use App\Http\Controllers\Api\Teaching\TeachingController;
 use App\Http\Controllers\Api\Teams\TeamController;
 use App\Http\Controllers\Api\Todos\TodoController;
 use App\Http\Controllers\Api\VideoPractice\VideoPracticeController;
@@ -596,6 +597,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('instructor/questions', [InstructorQuestionController::class, 'index'])->name('api.instructor.questions.index');
     Route::get('instructor/questions/{question}', [InstructorQuestionController::class, 'show'])->whereUuid('question')->name('api.instructor.questions.show');
     Route::post('instructor/questions/{question}/answer', [InstructorQuestionController::class, 'answer'])->whereUuid('question')->middleware('throttle:60,1,api-instructor-answer')->name('api.instructor.questions.answer');
+    // Teaching (A18.3): the instructor's students, insights and nudges; reviews with replies for instructors and mentors.
+    Route::get('teaching/students', [TeachingController::class, 'students'])->name('api.teaching.students');
+    Route::get('teaching/insights', [TeachingController::class, 'insights'])->name('api.teaching.insights');
+    Route::post('teaching/nudges', [TeachingController::class, 'nudge'])->middleware('throttle:20,1,api-teaching-nudge')->name('api.teaching.nudge');
+    Route::get('teaching/reviews', [TeachingController::class, 'reviews'])->name('api.teaching.reviews');
+    Route::put('teaching/reviews/{booking}/reply', [TeachingController::class, 'reply'])->whereUuid('booking')->middleware('throttle:30,1,api-teaching-reply')->name('api.teaching.reply');
     // Flashcards and the speed round (A9.2d).
     Route::get('practice/flashcards', [FlashcardController::class, 'index'])->name('api.practice.flashcards.index');
     Route::post('practice/flashcards', [FlashcardController::class, 'store'])->middleware('throttle:60,1,api-practice-flashcards')->name('api.practice.flashcards.store');
