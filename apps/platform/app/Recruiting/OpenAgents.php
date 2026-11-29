@@ -12,6 +12,7 @@ use App\Models\Licence;
 use App\Models\Organisation;
 use App\Models\RecruitingInvite;
 use App\Models\User;
+use App\Sandbox\Sandbox;
 use App\Services\Audit\AuditLogger;
 use App\Tenancy\Tenancy;
 use Carbon\CarbonImmutable;
@@ -55,7 +56,10 @@ final readonly class OpenAgents
         $open = array_map($int, DB::table('consent_records')->where('purpose', 'recruiting')->whereNull('subject')->orderBy('user_id')->orderByDesc('id')
             ->get(['user_id', 'granted'])->unique('user_id')->filter(static fn (object $r): bool => (bool) $r->granted)->pluck('user_id')->all());
         $ids = Licence::query()->whereIn('user_id', array_diff($open, $ours))->whereIn('state_code', $brokerage->states ?? ['TX'])
-            ->whereIn('user_id', DB::table('model_has_roles')->where('role_id', $agentRole)->pluck('model_id'))->distinct()->pluck('user_id');
+            ->whereIn('user_id', DB::table('model_has_roles')->where('role_id', $agentRole)->pluck('model_id'))
+            // Review brokerages see review agents only, and real ones never see them (A20.1).
+            ->whereIn('user_id', DB::table('users')->where('sandbox', $brokerage->sandbox)->select('id'))
+            ->distinct()->pluck('user_id');
 
         if ($ids->isEmpty()) {
             return [];
@@ -103,6 +107,9 @@ final readonly class OpenAgents
         if (! in_array($agentId, array_column($this->list($brokerage), 'id'), true)) {
             throw new NotFoundHttpException;
         }
+
+        // Review accounts reach only review accounts (A20.1).
+        app(Sandbox::class)->guard($broker, User::query()->find($agentId), 'agent');
 
         $recent = RecruitingInvite::query()->where('brokerage_id', $brokerage->id)->where('agent_id', $agentId)->where('created_at', '>=', now()->subDays(self::AGAIN_DAYS))->exists();
 

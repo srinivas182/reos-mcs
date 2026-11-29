@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Notifications\Centre;
 
 use App\Models\User;
+use App\Sandbox\Sandbox;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Notification;
@@ -71,10 +72,17 @@ abstract class CentreNotification extends Notification implements ShouldQueue
         return null;
     }
 
-    /** @return list<string|class-string> */
+    /**
+     * The person's channels, or email for an address that isn't an account.
+     * Nothing from a review account leaves the sandbox (A20.1).
+     *
+     * @return list<string|class-string>
+     */
     public function via(object $notifiable): array
     {
-        return $notifiable instanceof User ? app(NotificationCentre::class)->channels($notifiable, $this) : ['mail'];
+        $channels = $notifiable instanceof User ? app(NotificationCentre::class)->channels($notifiable, $this) : ['mail'];
+
+        return app(Sandbox::class)->channels($notifiable, $channels);
     }
 
     /**

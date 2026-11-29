@@ -1,0 +1,27 @@
+{
+  "$comment": "What the REOS phone app collects, for App Store Connect's App Privacy and Google Play's Data safety (A20.1, ADR 0101). Each entry names where it comes from in the code, so a change there updates this file in the same PR. scripts/store-check.mjs validates it.",
+  "tracking": false,
+  "encryptedInTransit": true,
+  "deletionInApp": "Me › Privacy and my data › Delete account",
+  "data": [
+    { "name": "Name, email address and phone number", "apple": "Contact Info", "google": "Personal info", "linked": true, "purposes": ["App functionality"], "source": "Sign-in and profile (/api/v1/me)" },
+    { "name": "User ID", "apple": "Identifiers", "google": "Personal info", "linked": true, "purposes": ["App functionality", "Analytics"], "source": "Account; PostHog identify() by REOS id only (src/lib/monitoring.ts)" },
+    { "name": "Device ID (random, made by REOS on install)", "apple": "Identifiers", "google": "Device or other IDs", "linked": true, "purposes": ["App functionality"], "source": "Signed-in devices (src/lib/session.ts)" },
+    { "name": "Contacts the person chooses to add", "apple": "Contacts", "google": "Contacts", "linked": true, "purposes": ["App functionality"], "source": "Phone contacts, only after tapping Add (src/app/connections/phone.tsx)" },
+    { "name": "Messages", "apple": "User Content", "google": "Messages", "linked": true, "purposes": ["App functionality"], "source": "Messages (src/lib/messages.ts)" },
+    { "name": "Photos, documents and screenshots the person attaches", "apple": "User Content", "google": "Photos and videos", "linked": true, "purposes": ["App functionality"], "source": "Certificates, message files, Report a problem" },
+    { "name": "Video session recordings, when everyone agrees", "apple": "User Content", "google": "Audio", "linked": true, "purposes": ["App functionality"], "source": "Video sessions (src/lib/sessions.ts)" },
+    { "name": "Questions asked and study answers", "apple": "User Content", "google": "App activity", "linked": true, "purposes": ["App functionality"], "source": "Practice, Ask" },
+    { "name": "Screens viewed and features used", "apple": "Usage Data", "google": "App activity", "linked": true, "purposes": ["Analytics"], "source": "PostHog screen views by route, never typed text (src/lib/monitoring.ts)" },
+    { "name": "Purchase history (courses, bookings, memberships)", "apple": "Purchases", "google": "Financial info", "linked": true, "purposes": ["App functionality"], "source": "Bookings and memberships; payment details stay with Stripe" },
+    { "name": "Crash reports and performance", "apple": "Diagnostics", "google": "App info and performance", "linked": false, "purposes": ["App functionality"], "source": "Sentry, without personal data (no user set)" }
+  ],
+  "notCollected": [
+    "Precise or coarse location",
+    "Health and fitness",
+    "Browsing history outside REOS",
+    "Audio from the microphone (speech is turned into text on the phone; no audio leaves it)",
+    "Face data (Face ID stays on the phone)",
+    "Payment card numbers (entered with Stripe, never seen by REOS)"
+  ]
+}

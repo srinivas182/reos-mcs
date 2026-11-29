@@ -15,6 +15,7 @@ use App\Models\ProviderRequest;
 use App\Models\ProviderReview;
 use App\Models\User;
 use App\Notifications\AgentAskedToConnect;
+use App\Sandbox\Sandbox;
 use App\Services\Audit\AuditLogger;
 use App\Services\Authorization\ActiveRole;
 use App\Tenancy\Tenancy;
@@ -71,7 +72,10 @@ final readonly class AgentDirectory
         $now ??= CarbonImmutable::now();
         [$cities, $zips] = $this->places($agent, $now);
         $profiles = ProviderProfile::query()->with(['category', 'areas', 'user'])->where('status', ProviderProfile::LIVE)->whereNotNull('published')
-            ->whereNotIn('user_id', $this->safety->blockedWith($agent->id))->limit(300)->get();
+            ->whereNotIn('user_id', $this->safety->blockedWith($agent->id))
+            // Review accounts and real people never see each other (A20.1).
+            ->whereHas('user', static fn ($u) => app(Sandbox::class)->sameSide($u, $agent))
+            ->limit(300)->get();
         $ratings = $this->ratings(array_values($profiles->map(static fn (ProviderProfile $p): int => $p->id)->all()));
         $connected = ProviderRequest::query()->where('agent_id', $agent->id)->where('status', ProviderRequest::ACCEPTED)->pluck('uuid', 'provider_profile_id');
         $rows = [];
@@ -150,6 +154,8 @@ final readonly class AgentDirectory
         }
 
         $profile = $this->live($profileId);
+        // Review accounts connect only to review accounts (A20.1).
+        app(Sandbox::class)->guard($agent, User::query()->find($profile->user_id), 'provider');
 
         if ($this->safety->between($agent->id, $profile->user_id)) {
             throw ValidationException::withMessages(['provider' => __('providers.directory.connect.blocked')]);

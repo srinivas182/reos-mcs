@@ -20,6 +20,14 @@ return [
     | the "backup" alert opens when no good database backup was recorded in
     | `max_age_hours`. Off on developer machines and previews.
     */
+    /*
+    | App Store and Google Play review accounts (A20.1, ADR 0101):
+    | review.<role>@<domain>, on an address REOS's team reads.
+    */
+    'review' => [
+        'email_domain' => env('REOS_REVIEW_EMAIL_DOMAIN', 'reos.com'),
+    ],
+
     'backups' => [
         'expected' => (bool) env('REOS_BACKUPS_EXPECTED', false),
         'max_age_hours' => (int) env('REOS_BACKUPS_MAX_AGE_HOURS', 26),

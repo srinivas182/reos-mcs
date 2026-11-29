@@ -14,6 +14,7 @@ use App\Models\Organisation;
 use App\Models\User;
 use App\Notifications\InvitationSent;
 use App\Notifications\SeatsRequested;
+use App\Sandbox\Sandbox;
 use App\Services\Audit\AuditLogger;
 use App\Services\Authorization\Memberships;
 use App\Services\Privacy\Consents;
@@ -182,6 +183,9 @@ final readonly class Invitations
         if (! in_array($role, $this->roles($actorOrganisation), true)) {
             throw ValidationException::withMessages(['role' => __('invites.errors.role')]);
         }
+
+        // An invitation goes to an address, never to a review account (A20.1).
+        app(Sandbox::class)->guard($actor, null, 'people');
 
         if ($actorOrganisation->type === OrganisationType::Team) {
             if ($team !== null && $team->id !== $actorOrganisation->id) {

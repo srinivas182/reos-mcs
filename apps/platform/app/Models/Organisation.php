@@ -49,6 +49,7 @@ use Illuminate\Support\Str;
  * @property int|null $parent_id
  * @property int|null $session_max_30_cents Most its instructors may charge for 30 minutes (A10.2d)
  * @property int|null $session_max_60_cents Most its instructors may charge for 60 minutes (A10.2d)
+ * @property bool $sandbox App Store and Google Play review organisations (A20.1)
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property-read Organisation|null $parent
@@ -132,6 +133,7 @@ final class Organisation extends Model
             'type' => OrganisationType::class,
             'status' => TenantStatus::class,
             'trial_ends_at' => 'datetime',
+            'sandbox' => 'boolean',
             'plan' => TenantPlan::class,
             'states' => 'array',
             'limits' => 'array',

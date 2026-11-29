@@ -8034,6 +8034,7 @@
     "roles.twoStepNotice.title": "Set up two-step to use :role",
     "roles.twoStepSecurity.body": "Choose one below: add a passkey (Face ID, a fingerprint or your computer's lock), or turn on two-step with an authenticator app. Keep your recovery codes somewhere safe.",
     "roles.twoStepSecurity.title": "Your :role role needs two-step",
+    "sandbox.refused": "Review accounts can only reach other review accounts.",
     "schoolSettings.authority": "REOS may submit our CE completions to TREC for us",
     "schoolSettings.authorityBy": "Given by :name on :date",
     "schoolSettings.authorityHint": "Lets you choose \"REOS submits\" for each batch. You can turn it off at any time.",
