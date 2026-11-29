@@ -12874,5 +12874,21 @@
   },
   "sandbox": {
     "refused": "Review accounts can only reach other review accounts."
+  },
+  "help": {
+    "menu": "Help",
+    "title": "Help",
+    "purpose": "Short answers for your role, on the web and your phone.",
+    "search": "Search help",
+    "searchHint": "Try “two-step” or “CE”",
+    "searchButton": "Search",
+    "resultsFor": "Results for “{{query}}”",
+    "noResults": "No articles match",
+    "noResultsHint": "Try other words, or report a problem and the REOS team will help.",
+    "forYou": "For you",
+    "everything": "Everything else",
+    "related": "Related",
+    "stillStuck": "Didn't find the answer? Tell the REOS team.",
+    "back": "Help"
   }
 }

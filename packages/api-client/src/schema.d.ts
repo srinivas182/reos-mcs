@@ -3654,6 +3654,44 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/help": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List help articles
+         * @description The role in use's articles first, then everyone else's, in the
+         *     person's language. With `q`, also the articles that match it.
+         */
+        get: operations["help.index"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/help/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Show a help article */
+        get: operations["help.show"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/auth/{provider}": {
         parameters: {
             query?: never;
@@ -10051,6 +10089,64 @@ export interface components {
              */
             time: string;
         };
+        /** HelpArticleResource */
+        HelpArticleResource: {
+            slug: string;
+            title: string;
+            summary: string;
+            /** @description Headings, paragraphs and lists; bold runs are names of screens and buttons. */
+            blocks: ({
+                /** @constant */
+                type: "heading";
+                text: string;
+            } | {
+                /** @constant */
+                type: "paragraph";
+                runs: {
+                    text: string;
+                    bold: boolean;
+                }[];
+            } | {
+                /** @constant */
+                type: "list";
+                ordered: boolean;
+                items: {
+                    text: string;
+                    bold: boolean;
+                }[][];
+            })[];
+            /** @description Up to three articles for the same roles. */
+            related: {
+                slug: string;
+                title: string;
+                summary: string;
+                roles: string[];
+            }[];
+        };
+        /** HelpIndexResource */
+        HelpIndexResource: {
+            /** @description Articles for the role in use, then the ones for everyone. */
+            mine: {
+                slug: string;
+                title: string;
+                summary: string;
+                roles: string[];
+            }[];
+            /** @description Every other article. */
+            others: {
+                slug: string;
+                title: string;
+                summary: string;
+                roles: string[];
+            }[];
+            /** @description Articles matching `q`, best first; null without a query. */
+            results: {
+                slug: string;
+                title: string;
+                summary: string;
+                roles: string[];
+            }[] | null;
+        };
         /**
          * HistoryRange
          * @description How far back the first sync reaches: 3 or 12 months, or everything.
@@ -11614,6 +11710,8 @@ export type SchemaFlagsRequest = components['schemas']['FlagsRequest'];
 export type SchemaFlashcardReviewsRequest = components['schemas']['FlashcardReviewsRequest'];
 export type SchemaGoalRequest = components['schemas']['GoalRequest'];
 export type SchemaHealthResource = components['schemas']['HealthResource'];
+export type SchemaHelpArticleResource = components['schemas']['HelpArticleResource'];
+export type SchemaHelpIndexResource = components['schemas']['HelpIndexResource'];
 export type SchemaHistoryRange = components['schemas']['HistoryRange'];
 export type SchemaIdentityProvider = components['schemas']['IdentityProvider'];
 export type SchemaIdentitySignInRequest = components['schemas']['IdentitySignInRequest'];
@@ -23311,6 +23409,83 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HealthResource"];
+                };
+            };
+        };
+    };
+    "help.index": {
+        parameters: {
+            query?: {
+                /** @description Words to look for in the articles' titles, summaries and text. */
+                q?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `HelpIndexResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["HelpIndexResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "help.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `HelpArticleResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["HelpArticleResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
                 };
             };
         };

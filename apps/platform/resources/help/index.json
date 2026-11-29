@@ -1,0 +1,31 @@
+{
+    "$comment": "Help centre articles (B20.2a, ADR 0102). Each slug has en/<slug>.md and es/<slug>.md: a # title, a one-paragraph summary, then the article. `roles` lists who sees it first; `all` is everyone.",
+    "articles": [
+        { "slug": "getting-started", "roles": ["all"] },
+        { "slug": "switch-role", "roles": ["all"] },
+        { "slug": "two-step-sign-in", "roles": ["all"] },
+        { "slug": "language-and-text-size", "roles": ["all"] },
+        { "slug": "your-data", "roles": ["all"] },
+        { "slug": "report-a-problem", "roles": ["all"] },
+        { "slug": "exam-prep", "roles": ["candidate"] },
+        { "slug": "license-journey", "roles": ["candidate"] },
+        {
+            "slug": "today-and-contacts",
+            "roles": ["agent", "broker", "mentor"]
+        },
+        { "slug": "deals", "roles": ["agent", "broker"] },
+        {
+            "slug": "ce-wallet",
+            "roles": ["agent", "broker", "mentor", "instructor"]
+        },
+        { "slug": "connections", "roles": ["agent", "broker", "mentor"] },
+        {
+            "slug": "invite-your-people",
+            "roles": ["broker", "school_admin", "association_admin"]
+        },
+        { "slug": "sessions-and-students", "roles": ["instructor", "mentor"] },
+        { "slug": "ce-reporting", "roles": ["school_admin"] },
+        { "slug": "provider-profile", "roles": ["provider"] },
+        { "slug": "association-members", "roles": ["association_admin"] }
+    ]
+}

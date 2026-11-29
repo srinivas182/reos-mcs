@@ -77,6 +77,7 @@ jobs:
               - 'scripts/**'
               - 'apps/mobile/store/**'
               - 'apps/mobile/app.json'
+              - 'apps/platform/resources/help/**'
               - 'docs/integrations/**'
               - 'packages/tokens/**'
               - 'packages/i18n/**'

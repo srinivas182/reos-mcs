@@ -6,7 +6,7 @@
  *                                  US English or the Spanish glossary, or stale Laravel files
  *   node scripts/check.ts --write  check, then write apps/platform/lang/{locale}.json
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -26,6 +26,16 @@ const problems = [
   ...locales.filter((l) => l !== 'en').flatMap((locale) => compare(source, read(locale), locale)),
   // US English on screen, and the Spanish glossary (A19.2b).
   ...locales.flatMap((locale) => wording(read(locale), locale)),
+  // Help centre articles are on-screen text too (B20.2a): both languages, same articles, same rules.
+  ...locales.flatMap((locale) => {
+    const dir = resolve(root, '../../apps/platform/resources/help', locale);
+    const files = readdirSync(dir).filter((f) => f.endsWith('.md')).sort();
+    const missing = readdirSync(resolve(root, '../../apps/platform/resources/help/en')).filter((f) => f.endsWith('.md') && !files.includes(f));
+    return [
+      ...missing.map((f) => `${locale}: help article ${f} is missing`),
+      ...wording(Object.fromEntries(files.map((f) => [`help/${f}`, readFileSync(resolve(dir, f), 'utf8')])), locale),
+    ];
+  }),
 ];
 
 if (problems.length) {

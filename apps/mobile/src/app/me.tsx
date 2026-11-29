@@ -1,8 +1,9 @@
-import { router, usePathname } from 'expo-router';
+import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import {
   ArrowLeftRight,
   Bell,
+  CircleHelp,
   Building2,
   Camera,
   Compass,
@@ -37,10 +38,10 @@ import { StyleSheet } from 'react-native-unistyles';
 import { webBaseUrl } from '@/lib/api';
 import { useAuth, type Membership } from '@/lib/auth';
 import { switchState } from '@/lib/licences';
-import { reportProblem, screenBefore } from '@/lib/problems';
 import { ReportProblemSheet } from '@/features/problems/ReportProblemSheet';
+import { useProblemReporter } from '@/features/problems/useProblemReporter';
 import { activeMembership, organisationsOf, roleName } from '@/lib/roles';
-import { Button, Callout, ChoiceRow, MenuCard, MenuGroup, MenuRow, ProfileHeader, Screen, Sheet, Text, TitleBar, usePreferences, useUndoToast } from '@/ui';
+import { Button, Callout, ChoiceRow, MenuCard, MenuGroup, MenuRow, ProfileHeader, Screen, Sheet, Text, TitleBar, useUndoToast } from '@/ui';
 
 /**
  * Me (mobile journey screen 16): name, role and organisation, every setting
@@ -50,12 +51,11 @@ import { Button, Callout, ChoiceRow, MenuCard, MenuGroup, MenuRow, ProfileHeader
  * added in their sprints.
  */
 export default function MeScreen() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const { user, switchRole, signOut, refresh } = useAuth();
   const showToast = useUndoToast();
-  const [sheet, setSheet] = useState<'organisations' | 'roles' | 'states' | 'problem' | null>(null);
-  const pathname = usePathname();
-  const preferences = usePreferences();
+  const [sheet, setSheet] = useState<'organisations' | 'roles' | 'states' | null>(null);
+  const problem = useProblemReporter();
   const current = activeMembership(user);
   const name = user?.name ?? user?.email ?? user?.phone ?? '';
   const others = (user?.roles ?? []).filter((m) => m !== current);
@@ -87,19 +87,6 @@ export default function MeScreen() {
     if ((await switchRole(membership.role, membership.organisation.id)) && previous) {
       showToast({ message, onUndo: () => void switchRole(previous.role, previous.organisation.id) });
     }
-  };
-
-  // A report starts from Me, so it says which screen the person came from.
-  const sendProblem = async (kind: 'broken' | 'hard' | 'idea', body: string, screenshot: Parameters<typeof reportProblem>[2]) => {
-    try {
-      await reportProblem(kind, body, screenshot, { path: screenBefore(pathname), locale: i18n.language, textSize: preferences.textSize });
-    } catch {
-      return false;
-    }
-    setSheet(null);
-    showToast({ message: t('problems.sent') });
-
-    return true;
   };
 
   // Switching organisation keeps the role when it's held there too.
@@ -172,8 +159,9 @@ export default function MeScreen() {
         <MenuRow icon={Bell} title={t('notifications.settingsTitle')} onPress={() => router.push('/notification-settings')} />
         <MenuRow icon={ShieldCheck} title={t('mobile.me.privacy')} onPress={() => router.push('/privacy')} />
         <MenuRow icon={Languages} title={t('mobile.me.accessibility')} onPress={() => router.push('/accessibility')} />
-        {/* B19.4: a problem goes straight to the REOS team, with where it happened. */}
-        <MenuRow icon={LifeBuoy} title={t('problems.menu')} onPress={() => setSheet('problem')} />
+        {/* Help (B20.2a), and a problem straight to the REOS team (B19.4). */}
+        <MenuRow icon={CircleHelp} title={t('help.menu')} onPress={() => router.push('/help')} />
+        <MenuRow icon={LifeBuoy} title={t('problems.menu')} onPress={() => problem.setOpen(true)} />
       </MenuGroup>
 
       {others.length > 0 ? <MenuCard icon={ArrowLeftRight} title={others.length === 1 && others[0] ? t('mobile.me.switchRoleTo', { role: roleName(t, others[0].role) }) : t('mobile.me.switchRole')} onPress={() => setSheet('roles')} /> : null}
@@ -184,7 +172,7 @@ export default function MeScreen() {
         </Text>
       </Pressable>
 
-      <ReportProblemSheet open={sheet === 'problem'} onClose={() => setSheet(null)} onSend={sendProblem} />
+      <ReportProblemSheet open={problem.open} onClose={() => problem.setOpen(false)} onSend={problem.send} />
 
       <Sheet open={sheet === 'organisations'} onClose={() => setSheet(null)} title={t('mobile.organisations.title')}>
         <Text tone="muted">{t('mobile.organisations.intro')}</Text>

@@ -12874,5 +12874,21 @@
   },
   "sandbox": {
     "refused": "Las cuentas de revisión solo pueden comunicarse con otras cuentas de revisión."
+  },
+  "help": {
+    "menu": "Ayuda",
+    "title": "Ayuda",
+    "purpose": "Respuestas cortas para su rol, en la web y en su teléfono.",
+    "search": "Buscar en la ayuda",
+    "searchHint": "Pruebe “dos pasos” o “CE”",
+    "searchButton": "Buscar",
+    "resultsFor": "Resultados para “{{query}}”",
+    "noResults": "Ningún artículo coincide",
+    "noResultsHint": "Pruebe otras palabras, o reporte un problema y el equipo de REOS le ayudará.",
+    "forYou": "Para usted",
+    "everything": "Todo lo demás",
+    "related": "Relacionados",
+    "stillStuck": "¿No encontró la respuesta? Avise al equipo de REOS.",
+    "back": "Ayuda"
   }
 }

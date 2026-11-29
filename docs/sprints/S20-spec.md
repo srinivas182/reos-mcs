@@ -53,7 +53,7 @@ Every Sprint 20 done-when happens outside the repository: Apple's and Google's r
 
     `pnpm store:check` runs in CI and applies the same wording rules as the app.
   - **Found and fixed:**
-    - the contacts permission text said contacts "stay on your phone", but Phone contacts › Add copies them to REOS;
+    - the contacts permission text said contacts "stay on your phone", but Add phone contacts copies them to REOS;
     - three different camera and microphone texts competed for one iOS key. Each is now one text that covers every use.
   - **EAS:** a `production` build profile (`https://reos.com`), and submit profiles for `pilot` (Play internal, TestFlight) and `production` (Play staged rollout at 10%). App Store Connect keys come from the environment.
   - **Register:** the stores' release review is an approval entry (`store-release-review`).
@@ -63,6 +63,22 @@ Every Sprint 20 done-when happens outside the repository: Apple's and Google's r
 
 - Texas REALTORS®, the pilot brokerages and the school set up; data imported; admin training; a help centre.
 - **Done when:** pilot users can sign in on their own domains (AWS phase). In the repo: a tenant is provisioned from its file in one command, its imports preview first, and the help centre covers every role in both languages.
+- **As built, B20.2a: help centre** (ADR 0102):
+  - **Articles:** 17 short articles in `apps/platform/resources/help`, in English and Spanish.
+    - Six are for everyone: getting started, switching role, two-step sign-in, language and text size, your data, and reporting a problem.
+    - The rest cover candidates, agents, brokers, mentors, instructors, school admins, association admins and providers.
+    - Each is Markdown with a title, a summary and the steps, using the names on the screens. Writing them caught two that didn't match the app (invites and sessions), and those were corrected to the UI.
+  - **Web:** **Help** in the person menu opens `/help`. It has search, **For you** (the role in use first) and **Everything else**. An article page shows its steps and up to three related articles. **Didn't find the answer?** opens Report a problem.
+  - **Phone:** **Me › Help** has the same list, search and articles, drawn natively at the person's text size. **Report a problem** opens the same sheet as Me, without leaving Help, through the shared `useProblemReporter` hook.
+  - **API:** `GET /api/v1/help` (with `q`, up to 100 characters) and `GET /api/v1/help/{slug}`. Both are in the person's language. Article text comes as blocks (headings, paragraphs, lists, bold runs) and never as HTML. The block types are in `@reos/api-client`.
+  - **CI:**
+    - the i18n check fails when an article is missing in either language;
+    - the same check applies the US English and glossary rules to the articles;
+    - a test fails when a role people sign in as has no article of its own.
+  - **Tests:**
+    - `Help/HelpCentreTest` (7);
+    - `components/help/help.test.tsx` (3), plus four stories with axe;
+    - phone `help.test.tsx` (5).
 
 ### C20.3 Go-live (all teams)
 

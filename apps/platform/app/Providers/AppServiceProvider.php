@@ -11,6 +11,7 @@ use App\Content\Scanning\UnscannedOutsideProduction;
 use App\Events\IntegrationSettingsChanged;
 use App\Features\Flags;
 use App\Features\FlagUsage;
+use App\Help\HelpCentre;
 use App\Integrations\Catalogue;
 use App\Integrations\Credentials\CredentialCipher;
 use App\Integrations\Credentials\CredentialVault;
@@ -60,6 +61,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        // Help centre articles ship with the code (B20.2a).
+        $this->app->singleton(HelpCentre::class, static fn (): HelpCentre => new HelpCentre(resource_path('help')));
         $this->app->singleton(Catalogue::class, static fn (): Catalogue => new Catalogue(
             config()->string('reos.integrations.catalogue'),
         ));

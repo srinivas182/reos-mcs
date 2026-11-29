@@ -14,7 +14,7 @@ Sprint 20.1 releases the phone app through App Store review and a Google Play st
 Two risks come with that:
 
 1. **A reviewer's actions could reach real people.** REOS connects people across tenants by design: referrals between brokerages, provider requests, recruiting, messages, invitations.
-2. **The store's privacy answers and permission texts must match what the app does.** Guideline 2.3 asks for accurate metadata, including privacy information. A check found that the contacts permission text said contacts "stay on your phone", while Phone contacts › Add copies them to REOS.
+2. **The store's privacy answers and permission texts must match what the app does.** Guideline 2.3 asks for accurate metadata, including privacy information. A check found that the contacts permission text said contacts "stay on your phone", while Add phone contacts copies them to REOS.
 
 ## Decision
 

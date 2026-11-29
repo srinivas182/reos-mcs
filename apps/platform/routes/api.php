@@ -48,6 +48,7 @@ use App\Http\Controllers\Api\Deals\DealController;
 use App\Http\Controllers\Api\Deals\SignatureController;
 use App\Http\Controllers\Api\Feedback\AgentFeedbackController;
 use App\Http\Controllers\Api\HealthController;
+use App\Http\Controllers\Api\Help\HelpController as ApiHelpController;
 use App\Http\Controllers\Api\Instructor\QuestionController as InstructorQuestionController;
 use App\Http\Controllers\Api\Integrations\LiveStatusController;
 use App\Http\Controllers\Api\Leads\FarmController;
@@ -164,6 +165,9 @@ Route::post('states/{state}/waitlist', [StateController::class, 'waitlist'])
     ->name('api.states.waitlist');
 
 Route::middleware('auth:sanctum')->group(function () {
+    // The help centre on the phone (B20.2a).
+    Route::get('help', [ApiHelpController::class, 'index'])->middleware('throttle:60,1,api-help')->name('api.help.index');
+    Route::get('help/{slug}', [ApiHelpController::class, 'show'])->where('slug', '[a-z0-9-]+')->middleware('throttle:60,1,api-help')->name('api.help.show');
     // "Report a problem" from the phone (B19.4).
     Route::post('problem-reports', [ApiProblemReportController::class, 'store'])->middleware('throttle:10,1,api-problem-reports')->name('api.problem-reports.store');
     Route::get('me', [MeController::class, 'show'])->name('api.me');

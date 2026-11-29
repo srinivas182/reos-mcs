@@ -99,6 +99,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Deals\DealsPageController;
 use App\Http\Controllers\Deals\SignaturePageController;
 use App\Http\Controllers\Feedback\AgentFeedbackPageController;
+use App\Http\Controllers\Help\HelpController;
 use App\Http\Controllers\Instructor\QuestionsPageController;
 use App\Http\Controllers\Leads\FarmPageController;
 use App\Http\Controllers\Leads\FarmUnsubscribeController;
@@ -1000,6 +1001,12 @@ Route::get('messages/attachments/{attachment}', AttachmentController::class)->wh
     ->middleware(['signed', 'throttle:120,1,message-attachments'])->name('messages.attachments.show');
 
 // The notification centre (B6.2): the inbox behind the bell.
+// The help centre (B20.2a): articles by role, from the person menu.
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('help', [HelpController::class, 'index'])->middleware('throttle:60,1,help')->name('help.index');
+    Route::get('help/{slug}', [HelpController::class, 'show'])->where('slug', '[a-z0-9-]+')->middleware('throttle:60,1,help')->name('help.show');
+});
+
 // "Report a problem" (B19.4): the person menu's sheet, on every signed-in page.
 Route::post('problem-reports', [BetaProblemReportController::class, 'store'])
     ->middleware(['auth', 'verified', 'throttle:10,1,problem-reports'])->name('problem-reports.store');
