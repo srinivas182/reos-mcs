@@ -142,15 +142,32 @@ async function signIn(
         return page;
     }
 
-    await page.goto(`${BASE}/login`);
-    await page.fill('input[name="email"]', persona.email);
-    await page.fill('input[name="password"]', PASSWORD);
-    await Promise.all([
-        page.waitForURL((url) => !url.pathname.startsWith('/login'), {
-            timeout: 30_000,
-        }),
-        page.click('[data-test="login-button"]'),
-    ]);
+    // Through the sign-in endpoint, with its CSRF token, rather than the form:
+    // on a slow machine a click can land before React has taken over the form.
+    for (let attempt = 1; ; attempt++) {
+        await page.goto(`${BASE}/login`);
+        const xsrf =
+            (await context.cookies(BASE)).find((c) => c.name === 'XSRF-TOKEN')
+                ?.value ?? '';
+        const response = await page.request.post(`${BASE}/login`, {
+            form: { email: persona.email, password: PASSWORD },
+            headers: {
+                'X-XSRF-TOKEN': decodeURIComponent(xsrf),
+                Accept: 'application/json',
+                'X-Requested-With': 'XMLHttpRequest',
+            },
+            maxRedirects: 0,
+        });
+        if (response.status() < 400) {
+            break;
+        }
+        if (attempt === 2) {
+            throw new Error(
+                `${persona.key} couldn't sign in: ${response.status()} ${(await response.text()).slice(0, 300)}`,
+            );
+        }
+        await page.waitForTimeout(2_000);
+    }
     await appearance(page, { locale: LOCALE, text_size: TEXT_SIZE });
 
     return page;
