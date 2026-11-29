@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Sso;
 
+use App\Associations\SimulatedMembershipFeed;
 use Firebase\JWT\JWT;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
@@ -120,6 +121,8 @@ final class TestIdentityProvider
             'email' => $saved['email'],
             'email_verified' => true,
             'name' => $saved['name'],
+            // The member number the membership simulator gives this email (A18.1a).
+            'nrds_id' => SimulatedMembershipFeed::nrdsFor($saved['email']),
             'nonce' => $saved['nonce'],
             'iat' => time(),
             'exp' => time() + 300,
@@ -192,7 +195,7 @@ final class TestIdentityProvider
         $subject = self::subject($email);
 
         $assertion = <<<XML
-            <saml:Assertion xmlns:saml="urn:oasis:names:tc:SAML:2.0:assertion" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="{$assertionId}" Version="2.0" IssueInstant="{$now}"><saml:Issuer>{$this->entity()}</saml:Issuer><saml:Subject><saml:NameID Format="urn:oasis:names:tc:SAML:2.0:nameid-format:persistent">{$subject}</saml:NameID><saml:SubjectConfirmation Method="urn:oasis:names:tc:SAML:2.0:cm:bearer"><saml:SubjectConfirmationData NotOnOrAfter="{$soon}" Recipient="{$esc($acs)}"{$inResponse}/></saml:SubjectConfirmation></saml:Subject><saml:Conditions NotBefore="{$before}" NotOnOrAfter="{$soon}"><saml:AudienceRestriction><saml:Audience>{$esc($audience)}</saml:Audience></saml:AudienceRestriction></saml:Conditions><saml:AuthnStatement AuthnInstant="{$now}" SessionIndex="{$assertionId}"><saml:AuthnContext><saml:AuthnContextClassRef>urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport</saml:AuthnContextClassRef></saml:AuthnContext></saml:AuthnStatement><saml:AttributeStatement><saml:Attribute Name="email"><saml:AttributeValue xsi:type="xs:string">{$esc($email)}</saml:AttributeValue></saml:Attribute><saml:Attribute Name="displayName"><saml:AttributeValue xsi:type="xs:string">{$esc($name)}</saml:AttributeValue></saml:Attribute></saml:AttributeStatement></saml:Assertion>
+            <saml:Assertion xmlns:saml="urn:oasis:names:tc:SAML:2.0:assertion" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="{$assertionId}" Version="2.0" IssueInstant="{$now}"><saml:Issuer>{$this->entity()}</saml:Issuer><saml:Subject><saml:NameID Format="urn:oasis:names:tc:SAML:2.0:nameid-format:persistent">{$subject}</saml:NameID><saml:SubjectConfirmation Method="urn:oasis:names:tc:SAML:2.0:cm:bearer"><saml:SubjectConfirmationData NotOnOrAfter="{$soon}" Recipient="{$esc($acs)}"{$inResponse}/></saml:SubjectConfirmation></saml:Subject><saml:Conditions NotBefore="{$before}" NotOnOrAfter="{$soon}"><saml:AudienceRestriction><saml:Audience>{$esc($audience)}</saml:Audience></saml:AudienceRestriction></saml:Conditions><saml:AuthnStatement AuthnInstant="{$now}" SessionIndex="{$assertionId}"><saml:AuthnContext><saml:AuthnContextClassRef>urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport</saml:AuthnContextClassRef></saml:AuthnContext></saml:AuthnStatement><saml:AttributeStatement><saml:Attribute Name="email"><saml:AttributeValue xsi:type="xs:string">{$esc($email)}</saml:AttributeValue></saml:Attribute><saml:Attribute Name="displayName"><saml:AttributeValue xsi:type="xs:string">{$esc($name)}</saml:AttributeValue></saml:Attribute><saml:Attribute Name="nrdsId"><saml:AttributeValue xsi:type="xs:string">{$esc(SimulatedMembershipFeed::nrdsFor($email))}</saml:AttributeValue></saml:Attribute></saml:AttributeStatement></saml:Assertion>
             XML;
 
         if ($sign) {

@@ -56,6 +56,8 @@ import {
 import { dashboard } from '@/routes';
 import { show as brandingShow } from '@/routes/branding';
 import { index as accountingIndex } from '@/routes/accounting';
+import { index as associationMemberCe } from '@/routes/association/member-ce';
+import { index as associationMembers } from '@/routes/association/members';
 import { index as brokerageIntegrationsIndex } from '@/routes/brokerage-integrations';
 import { index as contactsIndex } from '@/routes/contacts';
 import { index as dealsIndex } from '@/routes/deals';
@@ -179,6 +181,8 @@ export type NavLabel =
     | 'teamsAndRouting'
     | 'teamLeads'
     | 'myFiles'
+    | 'members'
+    | 'memberCe'
     | 'community'
     | 'results'
     | 'communities'
@@ -565,8 +569,19 @@ export function roleNavigation(
         association_admin: [
             home,
             messages,
-            planned('members'),
-            planned('memberCe'),
+            // Members from the membership system, and their CE (A18.1a).
+            item(
+                'members',
+                Users,
+                associationMembers(),
+                '/association/members',
+            ),
+            item(
+                'memberCe',
+                FileCheck2,
+                associationMemberCe(),
+                '/association/member-ce',
+            ),
             planned('events'),
             announcements,
             planned('programs'),

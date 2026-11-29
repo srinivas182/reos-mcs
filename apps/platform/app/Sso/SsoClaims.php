@@ -12,5 +12,7 @@ final readonly class SsoClaims
         public string $subject,
         public ?string $email,
         public ?string $name = null,
+        /** The association's member number (NRDS), when its provider sends one (A18.1a). */
+        public ?string $memberId = null,
     ) {}
 }

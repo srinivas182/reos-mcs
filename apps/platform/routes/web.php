@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\Agents\BriefController;
 use App\Http\Controllers\Api\Agents\ModeController;
 use App\Http\Controllers\Api\Agents\TodayController;
 use App\Http\Controllers\Api\Ask\AskController;
+use App\Http\Controllers\Api\Associations\MembersController;
 use App\Http\Controllers\Api\Bookings\BookingController;
 use App\Http\Controllers\Api\Brokerage\ApprovalsController;
 use App\Http\Controllers\Api\Brokerage\BrokerVerificationController;
@@ -62,6 +63,7 @@ use App\Http\Controllers\Api\Teams\TeamController;
 use App\Http\Controllers\Api\Todos\TodoController;
 use App\Http\Controllers\Api\VirtualBroker\VirtualBrokerController;
 use App\Http\Controllers\Ask\AskPageController;
+use App\Http\Controllers\Associations\MembersPagesController;
 use App\Http\Controllers\Auth\InviteController;
 use App\Http\Controllers\Auth\PhoneSignInController;
 use App\Http\Controllers\Auth\SocialSignInController;
@@ -683,6 +685,14 @@ Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:organisat
     // Sponsored AI help and licensed agents open to a move (A17.2).
     Route::put('sponsorships/{sponsorship}', 'cap')->whereUuid('sponsorship')->middleware('throttle:30,1,recruiting-cap')->name('cap');
     Route::post('agents/{agent}/invite', 'invite')->whereNumber('agent')->middleware('throttle:20,1,recruiting-invite')->name('invite');
+});
+// Association members (A18.1a, association journey): Members and Member CE.
+Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:organisation.manage'])->prefix('association')->name('association.')->group(function () {
+    Route::get('members', [MembersPagesController::class, 'members'])->name('members.index');
+    Route::post('members/sync', [MembersController::class, 'sync'])->middleware('throttle:6,1,association-sync')->name('members.sync');
+    Route::post('members/import', [MembersController::class, 'import'])->middleware('throttle:6,1,association-sync')->name('members.import');
+    Route::get('member-ce', [MembersPagesController::class, 'ce'])->name('member-ce.index');
+    Route::post('member-ce/nudge', [MembersController::class, 'nudge'])->middleware('throttle:10,1,association-nudge')->name('member-ce.nudge');
 });
 // QuickBooks Online (B17.3, broker web journey: integrations): connect, map the accounts once, export split sheets and payouts.
 Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:organisation.manage'])->prefix('organisation/accounting')->name('accounting.')->group(function () {

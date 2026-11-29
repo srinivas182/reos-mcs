@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services\Tenancy;
 
+use App\Associations\AssociationMembers;
 use App\Authorization\Role;
 use App\Enums\Locale;
 use App\Enums\OrganisationType;
@@ -313,7 +314,11 @@ final readonly class SingleSignOn
      */
     public function signIn(Organisation $tenant, SsoClaims $claims): array
     {
-        return $this->tenancy->asPlatform(fn (): array => DB::transaction(function () use ($tenant, $claims): array {
+        // Associations (A18.1a): a suspended or dropped member can't sign in through the association; a member is linked to their record.
+        $members = $tenant->type === OrganisationType::Association ? app(AssociationMembers::class) : null;
+        $record = $members?->checkSignIn($tenant, $claims);
+
+        $result = $this->tenancy->asPlatform(fn (): array => DB::transaction(function () use ($tenant, $claims, $record): array {
             $linked = SsoIdentity::query()->where('organisation_id', $tenant->id)->where('subject', $claims->subject)->first();
 
             if ($linked !== null) {
@@ -329,7 +334,11 @@ final readonly class SingleSignOn
             $user = User::query()->whereRaw('lower(email) = ?', [$claims->email])->lockForUpdate()->first();
             $created = $user === null;
 
-            if ($user !== null && ! $this->belongsTo($user, $tenant)) {
+            // The association vouches for a member whose record carries this verified email (A18.1a).
+            $vouched = $user !== null && $record !== null && $record->email !== null && $user->email_verified_at !== null && strcasecmp($record->email, (string) $user->email) === 0
+                && ! in_array(Role::SuperAdmin, array_map(static fn ($m) => $m->role, $this->memberships->of($user)), true);
+
+            if ($user !== null && ! $vouched && ! $this->belongsTo($user, $tenant)) {
                 throw new SsoProblem('sso.errors.emailInUse', 'Email belongs to an account outside this tenant');
             }
 
@@ -356,6 +365,9 @@ final readonly class SingleSignOn
 
             return ['user' => $user, 'created' => $created];
         }));
+        $members?->linkOnSignIn($tenant, $record, $result['user']);
+
+        return $result;
     }
 
     /**

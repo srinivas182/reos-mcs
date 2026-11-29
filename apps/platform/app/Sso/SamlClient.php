@@ -28,6 +28,9 @@ use Throwable;
  */
 final readonly class SamlClient
 {
+    /** Member number (NRDS) attributes, most specific first (A18.1a). */
+    public const MEMBER_ATTRIBUTES = ['nrdsId', 'nrds_id', 'NRDS', 'nrds', 'memberId', 'MemberNumber', 'member_id'];
+
     /** Email attributes, most specific first. */
     private const EMAIL_ATTRIBUTES = [
         'email', 'mail', 'emailAddress', 'Email',
@@ -139,7 +142,9 @@ final readonly class SamlClient
         $name = $this->first($attributes, self::NAME_ATTRIBUTES)
             ?? (trim(($this->first($attributes, ['givenName', 'firstName']) ?? '').' '.($this->first($attributes, ['sn', 'surname', 'lastName']) ?? '')) ?: null);
 
-        return new SsoClaims($nameId, $email === null ? null : mb_strtolower($email), $name);
+        $member = $this->first($attributes, self::MEMBER_ATTRIBUTES);
+
+        return new SsoClaims($nameId, $email === null ? null : mb_strtolower($email), $name, $member === null ? null : trim($member));
     }
 
     /** REOS's own metadata, for the identity provider's admin. */

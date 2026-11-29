@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Licences\Ce;
 
+use App\Associations\AssociationMembers;
 use App\Billing\Buyer;
 use App\Billing\Entitlements;
 use App\Billing\ProductStatus;
@@ -224,7 +225,7 @@ final readonly class CeWallet
     /**
      * A REOS completion's way to TREC (A11.3; agent screen 104): completed,
      * final passed, reported to TREC (with the reference), the Texas
-     * REALTORS® member record (not connected until A18.1) and the
+     * REALTORS® member record (connected once linked, A18.1a) and the
      * certificate, issued once reported. Null for other providers' courses.
      *
      * @return Reporting|null
@@ -258,7 +259,8 @@ final readonly class CeWallet
                 ['code' => 'completed', 'state' => 'done'],
                 ['code' => 'final_passed', 'state' => 'done'],
                 ['code' => 'reported', 'state' => $reported],
-                ['code' => 'member_record', 'state' => 'not_connected'],
+                // The association member record (A18.1a): connected once the member is linked.
+                ['code' => 'member_record', 'state' => app(AssociationMembers::class)->recordOf($completion->user) === null ? 'not_connected' : 'done'],
                 ['code' => 'certificate', 'state' => $status === 'reported' ? 'done' : 'waiting'],
             ],
         ];

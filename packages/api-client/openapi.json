@@ -39326,6 +39326,695 @@
                 }
             }
         },
+        "/association/members": {
+            "get": {
+                "operationId": "association.members.index",
+                "description": "Counts, the last sync and a page of 50 records (search by name, email or NRDS number; filter by status).",
+                "summary": "Members",
+                "tags": [
+                    "Members"
+                ],
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "schema": {
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "maxLength": 100
+                        }
+                    },
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "schema": {
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "enum": [
+                                "active",
+                                "suspended",
+                                "dropped",
+                                null
+                            ]
+                        }
+                    },
+                    {
+                        "name": "ce",
+                        "in": "query",
+                        "schema": {
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "enum": [
+                                "done",
+                                "on_track",
+                                "behind",
+                                "overdue",
+                                "no_licence",
+                                "not_linked",
+                                null
+                            ]
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "schema": {
+                            "type": [
+                                "integer",
+                                "null"
+                            ],
+                            "minimum": 1,
+                            "maximum": 1000
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "counts": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "active": {
+                                                            "type": "integer"
+                                                        },
+                                                        "suspended": {
+                                                            "type": "integer"
+                                                        },
+                                                        "dropped": {
+                                                            "type": "integer"
+                                                        },
+                                                        "linked": {
+                                                            "type": "integer"
+                                                        },
+                                                        "unlinked": {
+                                                            "type": "integer"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "active",
+                                                        "suspended",
+                                                        "dropped",
+                                                        "linked",
+                                                        "unlinked"
+                                                    ]
+                                                },
+                                                "last_sync": {
+                                                    "type": [
+                                                        "object",
+                                                        "null"
+                                                    ],
+                                                    "properties": {
+                                                        "source": {
+                                                            "type": "string"
+                                                        },
+                                                        "status": {
+                                                            "type": "string"
+                                                        },
+                                                        "added": {
+                                                            "type": "integer"
+                                                        },
+                                                        "updated": {
+                                                            "type": "integer"
+                                                        },
+                                                        "dropped": {
+                                                            "type": "integer"
+                                                        },
+                                                        "linked": {
+                                                            "type": "integer"
+                                                        },
+                                                        "error": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "at": {
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "source",
+                                                        "status",
+                                                        "added",
+                                                        "updated",
+                                                        "dropped",
+                                                        "linked",
+                                                        "error",
+                                                        "at"
+                                                    ]
+                                                },
+                                                "members": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "id": {
+                                                                "type": "integer"
+                                                            },
+                                                            "nrds_id": {
+                                                                "type": "string"
+                                                            },
+                                                            "name": {
+                                                                "type": "string"
+                                                            },
+                                                            "email": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "member_type": {
+                                                                "type": "string"
+                                                            },
+                                                            "status": {
+                                                                "type": "string"
+                                                            },
+                                                            "local_association": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "office_name": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "linked": {
+                                                                "type": "boolean"
+                                                            },
+                                                            "synced_at": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "id",
+                                                            "nrds_id",
+                                                            "name",
+                                                            "email",
+                                                            "member_type",
+                                                            "status",
+                                                            "local_association",
+                                                            "office_name",
+                                                            "linked",
+                                                            "synced_at"
+                                                        ]
+                                                    }
+                                                },
+                                                "total": {
+                                                    "type": "integer"
+                                                },
+                                                "mode": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "counts",
+                                                "last_sync",
+                                                "members",
+                                                "total",
+                                                "mode"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/association/members/sync": {
+            "post": {
+                "operationId": "association.members.sync",
+                "description": "From the membership system (the simulator until the association's feed is connected). Records missing from the feed are dropped.",
+                "summary": "Sync now",
+                "tags": [
+                    "Members"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "source": {
+                                                    "type": "string"
+                                                },
+                                                "status": {
+                                                    "type": "string"
+                                                },
+                                                "added": {
+                                                    "type": "integer"
+                                                },
+                                                "updated": {
+                                                    "type": "integer"
+                                                },
+                                                "dropped": {
+                                                    "type": "integer"
+                                                },
+                                                "linked": {
+                                                    "type": "integer"
+                                                }
+                                            },
+                                            "required": [
+                                                "source",
+                                                "status",
+                                                "added",
+                                                "updated",
+                                                "dropped",
+                                                "linked"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/association/members/import": {
+            "post": {
+                "operationId": "association.members.import",
+                "description": "A full export from the membership system: columns nrds_id, first_name and last_name are required; email, member_type, status, local_association, office_name, licence_number, joined_on and paid_through are read when present. Anyone missing is dropped.",
+                "summary": "Import a CSV",
+                "tags": [
+                    "Members"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MemberImportRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "source": {
+                                                    "type": "string"
+                                                },
+                                                "status": {
+                                                    "type": "string"
+                                                },
+                                                "added": {
+                                                    "type": "integer"
+                                                },
+                                                "updated": {
+                                                    "type": "integer"
+                                                },
+                                                "dropped": {
+                                                    "type": "integer"
+                                                },
+                                                "linked": {
+                                                    "type": "integer"
+                                                }
+                                            },
+                                            "required": [
+                                                "source",
+                                                "status",
+                                                "added",
+                                                "updated",
+                                                "dropped",
+                                                "linked"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/association/member-ce": {
+            "get": {
+                "operationId": "association.member-ce.index",
+                "description": "Linked active members' CE against their Texas licence: done, on track, behind, overdue; most urgent first (up to 500).",
+                "summary": "Member CE",
+                "tags": [
+                    "Members"
+                ],
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "schema": {
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "maxLength": 100
+                        }
+                    },
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "schema": {
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "enum": [
+                                "active",
+                                "suspended",
+                                "dropped",
+                                null
+                            ]
+                        }
+                    },
+                    {
+                        "name": "ce",
+                        "in": "query",
+                        "schema": {
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "enum": [
+                                "done",
+                                "on_track",
+                                "behind",
+                                "overdue",
+                                "no_licence",
+                                "not_linked",
+                                null
+                            ]
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "schema": {
+                            "type": [
+                                "integer",
+                                "null"
+                            ],
+                            "minimum": 1,
+                            "maximum": 1000
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "counts": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "done": {
+                                                            "type": "integer"
+                                                        },
+                                                        "on_track": {
+                                                            "type": "integer"
+                                                        },
+                                                        "behind": {
+                                                            "type": "integer"
+                                                        },
+                                                        "overdue": {
+                                                            "type": "integer"
+                                                        },
+                                                        "no_licence": {
+                                                            "type": "integer"
+                                                        },
+                                                        "not_linked": {
+                                                            "type": "integer"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "done",
+                                                        "on_track",
+                                                        "behind",
+                                                        "overdue",
+                                                        "no_licence",
+                                                        "not_linked"
+                                                    ]
+                                                },
+                                                "members": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "id": {
+                                                                "type": "integer"
+                                                            },
+                                                            "nrds_id": {
+                                                                "type": "string"
+                                                            },
+                                                            "name": {
+                                                                "type": "string"
+                                                            },
+                                                            "office_name": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "ce": {
+                                                                "type": "string"
+                                                            },
+                                                            "hours_done": {
+                                                                "type": "number"
+                                                            },
+                                                            "hours_required": {
+                                                                "type": "number"
+                                                            },
+                                                            "due_on": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "days_left": {
+                                                                "type": [
+                                                                    "integer",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "nudged_at": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "id",
+                                                            "nrds_id",
+                                                            "name",
+                                                            "office_name",
+                                                            "ce",
+                                                            "hours_done",
+                                                            "hours_required",
+                                                            "due_on",
+                                                            "days_left",
+                                                            "nudged_at"
+                                                        ]
+                                                    }
+                                                }
+                                            },
+                                            "required": [
+                                                "counts",
+                                                "members"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/association/member-ce/nudge": {
+            "post": {
+                "operationId": "association.member-ce.nudge",
+                "description": "The members listed, or everyone behind or overdue. Each member is nudged at most once a week.",
+                "summary": "Nudge about CE",
+                "tags": [
+                    "Members"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/NudgeRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "sent": {
+                                                    "type": "integer"
+                                                },
+                                                "skipped": {
+                                                    "type": "integer"
+                                                }
+                                            },
+                                            "required": [
+                                                "sent",
+                                                "skipped"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
         "/me/membership": {
             "get": {
                 "operationId": "me.membership",
@@ -84111,6 +84800,22 @@
                 ],
                 "title": "MediaRequest"
             },
+            "MemberImportRequest": {
+                "type": "object",
+                "description": "A CSV export from the membership system (A18.1a), up to 20 MB.",
+                "properties": {
+                    "file": {
+                        "type": "string",
+                        "format": "binary",
+                        "contentMediaType": "application/octet-stream",
+                        "description": "Maximum file size: 20480 kilobytes."
+                    }
+                },
+                "required": [
+                    "file"
+                ],
+                "title": "MemberImportRequest"
+            },
             "MembershipResource": {
                 "type": "object",
                 "properties": {
@@ -84231,6 +84936,23 @@
                     }
                 },
                 "title": "NotificationSettingsRequest"
+            },
+            "NudgeRequest": {
+                "type": "object",
+                "description": "Nudge members about CE (A18.1a): the ones listed, or everyone behind or overdue.",
+                "properties": {
+                    "member_ids": {
+                        "type": [
+                            "array",
+                            "null"
+                        ],
+                        "items": {
+                            "type": "integer"
+                        },
+                        "maxItems": 500
+                    }
+                },
+                "title": "NudgeRequest"
             },
             "OnboardingPath": {
                 "type": "string",

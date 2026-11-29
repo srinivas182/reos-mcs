@@ -113,7 +113,9 @@
     "community": "Comunidad",
     "results": "Resultados",
     "communities": "Comunidades",
-    "accounting": "QuickBooks"
+    "accounting": "QuickBooks",
+    "members": "Miembros",
+    "memberCe": "CE de los miembros"
   },
   "tour": {
     "stepOf": "Paso {{step}} de {{total}}",
@@ -2429,7 +2431,10 @@
         "accounting.disconnected": "Desconectó QuickBooks",
         "accounting.accounts_mapped": "Asignó cuentas de QuickBooks",
         "accounting.exported": "Exportó a QuickBooks",
-        "accounting.connect_started": "Comenzó a conectar QuickBooks"
+        "accounting.connect_started": "Comenzó a conectar QuickBooks",
+        "association.members_synced": "Sincronizó los miembros de la asociación",
+        "association.member_linked": "Vinculó un registro de miembro",
+        "association.ce_nudged": "Envió recordatorios de CE a miembros"
       }
     }
   },
@@ -2657,7 +2662,8 @@
       "cancelled": "Se canceló el inicio de sesión en el proveedor de identidad.",
       "noEmail": "El proveedor de identidad no envió un correo electrónico, así que REOS no puede encontrar su cuenta. Pida a su organización que lo incluya.",
       "emailInUse": "Ya existe una cuenta de REOS con este correo que no forma parte de esta organización. Inicie sesión con su contraseña, Google o Apple.",
-      "testFirst": "Haga un inicio de sesión de prueba exitoso antes de activar el inicio de sesión único."
+      "testFirst": "Haga un inicio de sesión de prueba exitoso antes de activar el inicio de sesión único.",
+      "notMember": "Su membresía de la asociación no está activa, así que no puede iniciar sesión con ella. Comuníquese con su asociación."
     },
     "card": {
       "title": "Inicio de sesión único",
@@ -12115,6 +12121,85 @@
       "notMapped": "Primero asigne sus cuentas.",
       "account": "Elija una cuenta de su compañía de QuickBooks.",
       "off": "QuickBooks está desactivado en este momento."
+    }
+  },
+  "associations": {
+    "members": {
+      "title": "Miembros",
+      "purpose": "Sus miembros del sistema de membresía, sincronizados cada noche. Los miembros inician sesión con el acceso de su asociación.",
+      "counts": {
+        "active": "Activos",
+        "suspended": "Suspendidos",
+        "dropped": "Dados de baja",
+        "linked": "Con sesión en REOS",
+        "unlinked": "Aún sin iniciar sesión"
+      },
+      "lastSync": "Última sincronización {{date}}: {{added}} nuevos, {{updated}} actualizados, {{dropped}} dados de baja, {{linked}} vinculados.",
+      "lastSyncFailed": "La última sincronización no terminó: {{error}}",
+      "never": "Aún no se ha sincronizado.",
+      "syncNow": "Sincronizar ahora",
+      "synced": "Sincronizado: {{added}} nuevos, {{updated}} actualizados, {{dropped}} dados de baja, {{linked}} vinculados.",
+      "simulated": "Datos de membresía simulados: aún no llega nada del sistema de membresía.",
+      "import": "Importar un CSV",
+      "importFile": "Archivo CSV",
+      "importHint": "Una exportación completa: nrds_id, first_name y last_name son obligatorios. Quien no esté en el archivo se da de baja.",
+      "search": "Busque por nombre, correo electrónico o número NRDS",
+      "status": "Estado",
+      "all": "Todos",
+      "statuses": {
+        "active": "Activo",
+        "suspended": "Suspendido",
+        "dropped": "Dado de baja"
+      },
+      "types": {
+        "realtor": "REALTOR®",
+        "realtor_associate": "REALTOR-ASSOCIATE®",
+        "affiliate": "Afiliado",
+        "broker": "Corredor"
+      },
+      "linked": "Con sesión",
+      "notLinked": "Aún sin iniciar sesión",
+      "nrds": "NRDS {{id}}",
+      "empty": "Aún no hay miembros",
+      "emptyHint": "Sincronice ahora o importe un CSV de su sistema de membresía.",
+      "noMatch": "Ningún miembro coincide",
+      "noMatchHint": "Pruebe otro nombre o quite el filtro.",
+      "previous": "Página anterior",
+      "next": "Página siguiente",
+      "showing": "{{from}}–{{to}} de {{total}}",
+      "apply": "Buscar"
+    },
+    "ce": {
+      "title": "CE de los miembros",
+      "purpose": "La CE de sus miembros según su licencia de Texas. Envíe un recordatorio a quienes van atrasados.",
+      "states": {
+        "done": "Completa",
+        "on_track": "Al día",
+        "behind": "Atrasado",
+        "overdue": "Vencida",
+        "no_licence": "Sin licencia de Texas",
+        "not_linked": "Aún sin iniciar sesión"
+      },
+      "hours": "{{done}} de {{required}} horas",
+      "due": "Vence el {{date}}",
+      "nudgeAll": "Recordar a todos los atrasados",
+      "nudge": "Recordar a {{name}}",
+      "nudged": "Recordatorio el {{date}}",
+      "nudgedResult": "Se enviaron {{sent}}. Se omitieron {{skipped}} (ya recibieron uno esta semana o no van atrasados).",
+      "empty": "No hay miembros aquí",
+      "emptyHint": "Los miembros aparecen aquí cuando inician sesión en REOS con el acceso de su asociación.",
+      "filterAll": "Todos"
+    },
+    "nudge": {
+      "title": "{{association}}: su CE está por vencer",
+      "body": "Le faltan {{hours}} horas, con vencimiento el {{date}}. Abra su cartera de CE para terminar."
+    },
+    "errors": {
+      "off": "La sincronización de miembros está desactivada en este momento.",
+      "noFeed": "El sistema de membresía aún no está conectado. Importe un CSV.",
+      "columns": "El archivo necesita una columna {{column}}.",
+      "tooMany": "Hasta {{max}} filas por archivo.",
+      "row": "La fila {{row}} necesita número NRDS, nombre y apellido."
     }
   }
 }

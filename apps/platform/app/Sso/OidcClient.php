@@ -135,7 +135,18 @@ final readonly class OidcClient
             $email = null;
         }
 
-        return new SsoClaims((string) $claims['sub'], $email, is_string($claims['name'] ?? null) ? $claims['name'] : null);
+        // The association's member number (NRDS), under whichever claim its provider uses (A18.1a).
+        $member = null;
+
+        foreach (['nrds_id', 'nrds', 'member_id', 'member_number'] as $claim) {
+            if (is_scalar($claims[$claim] ?? null) && trim((string) $claims[$claim]) !== '') {
+                $member = trim((string) $claims[$claim]);
+
+                break;
+            }
+        }
+
+        return new SsoClaims((string) $claims['sub'], $email, is_string($claims['name'] ?? null) ? $claims['name'] : null, $member);
     }
 
     /**

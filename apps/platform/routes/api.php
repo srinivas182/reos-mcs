@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\Agents\TodayController;
 use App\Http\Controllers\Api\AppConfigController;
 use App\Http\Controllers\Api\Ask\AskController;
 use App\Http\Controllers\Api\Assistant\AssistantController;
+use App\Http\Controllers\Api\Associations\MembersController;
 use App\Http\Controllers\Api\Auth\ExchangeSignInController;
 use App\Http\Controllers\Api\Auth\IdentitySignInController;
 use App\Http\Controllers\Api\Auth\PhoneSignInController;
@@ -685,6 +686,12 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('splits/{sheet}/sign', 'sign')->whereUuid('sheet')->middleware('throttle:30,1,api-team-splits')->name('splits.sign');
         Route::post('splits/{sheet}/question', 'question')->whereUuid('sheet')->middleware('throttle:10,1,api-team-splits')->name('splits.question');
     });
+    // Association members (A18.1a): sync, CSV import, member CE and nudges.
+    Route::get('association/members', [MembersController::class, 'index'])->name('api.association.members.index');
+    Route::post('association/members/sync', [MembersController::class, 'sync'])->middleware('throttle:6,1,api-association-sync')->name('api.association.members.sync');
+    Route::post('association/members/import', [MembersController::class, 'import'])->middleware('throttle:6,1,api-association-sync')->name('api.association.members.import');
+    Route::get('association/member-ce', [MembersController::class, 'ce'])->name('api.association.member-ce.index');
+    Route::post('association/member-ce/nudge', [MembersController::class, 'nudge'])->middleware('throttle:10,1,api-association-nudge')->name('api.association.member-ce.nudge');
     // QuickBooks Online (B17.3): connect, map the accounts, export split sheets and payouts.
     Route::get('organisation/accounting', [QuickBooksController::class, 'show'])->name('api.brokerage.accounting.show');
     Route::post('organisation/accounting/connect', [QuickBooksController::class, 'connect'])->middleware('throttle:10,1,api-accounting')->name('api.brokerage.accounting.connect');

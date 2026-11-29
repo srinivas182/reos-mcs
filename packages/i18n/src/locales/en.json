@@ -113,7 +113,9 @@
     "community": "Community",
     "results": "Results",
     "communities": "Communities",
-    "accounting": "QuickBooks"
+    "accounting": "QuickBooks",
+    "members": "Members",
+    "memberCe": "Member CE"
   },
   "tour": {
     "stepOf": "Step {{step}} of {{total}}",
@@ -2429,7 +2431,10 @@
         "accounting.disconnected": "Disconnected QuickBooks",
         "accounting.accounts_mapped": "Mapped QuickBooks accounts",
         "accounting.exported": "Exported to QuickBooks",
-        "accounting.connect_started": "Started connecting QuickBooks"
+        "accounting.connect_started": "Started connecting QuickBooks",
+        "association.members_synced": "Synced association members",
+        "association.member_linked": "Linked a member record",
+        "association.ce_nudged": "Nudged members about CE"
       }
     }
   },
@@ -2657,7 +2662,8 @@
       "cancelled": "Sign-in was canceled at the identity provider.",
       "noEmail": "The identity provider didn't send an email address, so REOS can't find your account. Ask your organization to include it.",
       "emailInUse": "A REOS account with this email already exists and isn't part of this organization. Sign in with your password, Google or Apple instead.",
-      "testFirst": "Run a test sign-in that passes before turning single sign-on on."
+      "testFirst": "Run a test sign-in that passes before turning single sign-on on.",
+      "notMember": "Your association membership isn't active, so you can't sign in with it. Please contact your association."
     },
     "card": {
       "title": "Single sign-on",
@@ -12115,6 +12121,85 @@
       "notMapped": "Map your accounts first.",
       "account": "Choose an account from your QuickBooks company.",
       "off": "QuickBooks is switched off right now."
+    }
+  },
+  "associations": {
+    "members": {
+      "title": "Members",
+      "purpose": "Your members from the membership system, synced nightly. Members sign in with their association login.",
+      "counts": {
+        "active": "Active",
+        "suspended": "Suspended",
+        "dropped": "Dropped",
+        "linked": "Signed in to REOS",
+        "unlinked": "Not signed in yet"
+      },
+      "lastSync": "Last sync {{date}}: {{added}} added, {{updated}} updated, {{dropped}} dropped, {{linked}} linked.",
+      "lastSyncFailed": "The last sync didn't finish: {{error}}",
+      "never": "Not synced yet.",
+      "syncNow": "Sync now",
+      "synced": "Synced: {{added}} added, {{updated}} updated, {{dropped}} dropped, {{linked}} linked.",
+      "simulated": "Simulated membership data: nothing comes from the membership system yet.",
+      "import": "Import a CSV",
+      "importFile": "CSV file",
+      "importHint": "A full export: nrds_id, first_name and last_name are required. Anyone missing from the file is dropped.",
+      "search": "Search by name, email or NRDS number",
+      "status": "Status",
+      "all": "All",
+      "statuses": {
+        "active": "Active",
+        "suspended": "Suspended",
+        "dropped": "Dropped"
+      },
+      "types": {
+        "realtor": "REALTOR®",
+        "realtor_associate": "REALTOR-ASSOCIATE®",
+        "affiliate": "Affiliate",
+        "broker": "Broker"
+      },
+      "linked": "Signed in",
+      "notLinked": "Not signed in yet",
+      "nrds": "NRDS {{id}}",
+      "empty": "No members yet",
+      "emptyHint": "Sync now or import a CSV from your membership system.",
+      "noMatch": "No members match",
+      "noMatchHint": "Try another name, or clear the filter.",
+      "previous": "Previous page",
+      "next": "Next page",
+      "showing": "{{from}}–{{to}} of {{total}}",
+      "apply": "Search"
+    },
+    "ce": {
+      "title": "Member CE",
+      "purpose": "Your members' CE against their Texas licence. Nudge the ones who are behind.",
+      "states": {
+        "done": "Done",
+        "on_track": "On track",
+        "behind": "Behind",
+        "overdue": "Overdue",
+        "no_licence": "No Texas licence",
+        "not_linked": "Not signed in yet"
+      },
+      "hours": "{{done}} of {{required}} hours",
+      "due": "Due {{date}}",
+      "nudgeAll": "Nudge everyone behind",
+      "nudge": "Nudge {{name}}",
+      "nudged": "Nudged {{date}}",
+      "nudgedResult": "Nudged {{sent}}. {{skipped}} skipped (nudged this week, or not behind).",
+      "empty": "No members here",
+      "emptyHint": "Members show here once they sign in to REOS with their association login.",
+      "filterAll": "Everyone"
+    },
+    "nudge": {
+      "title": "{{association}}: your CE is due",
+      "body": "You have {{hours}} hours left, due {{date}}. Open your CE wallet to finish."
+    },
+    "errors": {
+      "off": "Member sync is switched off right now.",
+      "noFeed": "The membership system isn't connected yet. Import a CSV instead.",
+      "columns": "The file needs a {{column}} column.",
+      "tooMany": "Up to {{max}} rows per file.",
+      "row": "Row {{row}} needs an NRDS number, first name and last name."
     }
   }
 }
