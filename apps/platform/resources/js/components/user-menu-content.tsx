@@ -1,5 +1,5 @@
 import { Link, router } from '@inertiajs/react';
-import { LifeBuoy, LogOut, Settings } from 'lucide-react';
+import { CircleHelp, LifeBuoy, LogOut, Settings } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import {
     DropdownMenuGroup,
@@ -11,6 +11,7 @@ import { openReportProblem } from '@/components/problems/report-problem';
 import { UserInfo } from '@/components/user-info';
 import { useMobileNavigation } from '@/hooks/use-mobile-navigation';
 import { logout } from '@/routes';
+import { index as helpIndex } from '@/routes/help';
 import { edit } from '@/routes/profile';
 import type { User } from '@/types';
 
@@ -45,6 +46,16 @@ export function UserMenuContent({ user }: Props) {
                     >
                         <Settings aria-hidden className="mr-2" />
                         {t('nav.settings')}
+                    </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild className="min-h-12 text-base">
+                    <Link
+                        className="block w-full cursor-pointer"
+                        href={helpIndex()}
+                        onClick={cleanup}
+                    >
+                        <CircleHelp aria-hidden className="mr-2" />
+                        {t('help.menu')}
                     </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem

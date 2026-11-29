@@ -24,6 +24,6 @@ The review accounts are sandboxed. They see and reach only each other, so nothin
 - **Permissions are asked only when used:**
   - camera and microphone, in a video session or when recording a practice video;
   - microphone and speech recognition, when holding the mic to add a to-do;
-  - contacts, when tapping Add in Phone contacts or saying a name;
+  - contacts, when tapping Add phone contacts or saying a name;
   - Face ID, when turning it on in Privacy and my data.
 - **Language:** the app follows the phone's language (English or Spanish), and it can be changed in Me › Language and accessibility.
