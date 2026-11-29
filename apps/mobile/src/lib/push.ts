@@ -15,6 +15,7 @@ import { createMMKV } from 'react-native-mmkv';
 
 import { api } from '@/lib/api';
 import { i18n } from '@/lib/i18n';
+import { applyLive, isLiveUpdate } from '@/lib/live-integrations';
 
 export type PushPermission = 'granted' | 'undetermined' | 'denied';
 
@@ -87,6 +88,9 @@ export function pushPath(data: unknown): string | null {
 
 /** Whether a push shows while REOS is open: not a chat you're reading. */
 export function showWhileOpen(data: unknown): boolean {
+  // A silent update (paused tools, B18.2) never shows.
+  if (isLiveUpdate(data)) return false;
+
   const path = pushPath(data);
 
   return path === null || !path.startsWith('/messages/') || path !== viewing;
@@ -111,6 +115,19 @@ export function usePush(signedIn: boolean, pathname: string): void {
   // Tokens change now and then; each start renews it (only if already allowed).
   useEffect(() => {
     if (signedIn) void turnOnPush(false).catch(() => undefined);
+  }, [signedIn]);
+
+  // Silent updates: paused tools reach the screens at once (B18.2).
+  useEffect(() => {
+    if (!signedIn) return;
+
+    const subscription = Notifications.addNotificationReceivedListener((notification) => {
+      const data = notification.request.content.data;
+
+      if (isLiveUpdate(data)) applyLive(data.paused);
+    });
+
+    return () => subscription.remove();
   }, [signedIn]);
 
   // A tap opens the screen it points to, including one that started the app.

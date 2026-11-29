@@ -4,6 +4,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { useCallback, useState } from 'react';
 
 import { api } from '@/lib/api';
+import { useLivePaused } from '@/lib/live-integrations';
 import { useAuth } from '@/lib/auth';
 
 export type Connection = Schemas['ConnectionResource'];
@@ -31,6 +32,8 @@ export function syncState(connection: Connection): 'upToDate' | 'syncing' | 'del
 export function useCatalogue() {
   const { status } = useAuth();
   const [items, setItems] = useState<CatalogueItem[] | null>(null);
+  // A pause reaches this list in under a minute (B18.2).
+  const paused = useLivePaused(status === 'signedIn');
 
   const load = useCallback(async () => {
     if (status !== 'signedIn') {
@@ -47,14 +50,17 @@ export function useCatalogue() {
     }, [load]),
   );
 
-  return { items, reload: load };
+  return { items: items === null ? null : withLive(items, paused), reload: load };
+}
+
+/** Marks tools REOS paused since the catalogue loaded (B18.2). */
+export function withLive(items: CatalogueItem[], paused: string[]): CatalogueItem[] {
+  return items.map((item) => (paused.includes(item.id) && item.status !== 'paused' ? { ...item, status: 'paused', action: 'none' } : item));
 }
 
 /** "Notify me" / "Join beta", or undo it. */
 export async function setInterest(tool: string, interested: boolean): Promise<boolean> {
-  const call = interested
-    ? api().POST('/catalogue/{tool}/interest', { params: { path: { tool } } })
-    : api().DELETE('/catalogue/{tool}/interest', { params: { path: { tool } } });
+  const call = interested ? api().POST('/catalogue/{tool}/interest', { params: { path: { tool } } }) : api().DELETE('/catalogue/{tool}/interest', { params: { path: { tool } } });
   const { response } = await call;
 
   return response.ok;

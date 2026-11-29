@@ -123,7 +123,8 @@
     "schoolSettings": "Settings",
     "insights": "Insights",
     "reviews": "Reviews",
-    "moderation": "Moderation"
+    "moderation": "Moderation",
+    "platformHealth": "Platform health"
   },
   "tour": {
     "stepOf": "Step {{step}} of {{total}}",
@@ -12610,6 +12611,82 @@
         "title": "No reviews yet",
         "description": "Agents can review you 30 days after you connect."
       }
+    }
+  },
+  "health": {
+    "title": "Platform health",
+    "purpose": "Services, queues, errors and every integration's health in one place, with open alerts.",
+    "open": "Open Platform health",
+    "services": {
+      "title": "Services",
+      "ok": "All services healthy",
+      "down": "Something is down",
+      "checked": "Checked {{time}}",
+      "uptimeDay": "Uptime 24 hours: {{percent}}%",
+      "uptimeMonth": "Uptime 30 days: {{percent}}%",
+      "never": "No checks yet",
+      "parts": {
+        "database": "Database",
+        "cache": "Cache",
+        "queue": "Queue",
+        "storage": "File storage"
+      },
+      "ms": "{{ms}} ms",
+      "failing": "Failing"
+    },
+    "queues": {
+      "title": "Queues",
+      "waiting": "{{queue}}: {{count}} waiting",
+      "unknown": "{{queue}}: can't read",
+      "failed": "Failed jobs: {{count}}"
+    },
+    "errors": {
+      "title": "Errors (24 hours)",
+      "line": "{{errors}} errors in {{requests}} requests",
+      "rate": "{{rate}}% of requests",
+      "none": "No requests yet"
+    },
+    "integrations": {
+      "title": "Integrations",
+      "name": "Integration",
+      "mode": "Mode",
+      "check": "Last check",
+      "usage": "Use",
+      "paused": {
+        "kill_switch": "Paused by REOS",
+        "health": "Paused by health checks"
+      },
+      "modes": {
+        "off": "Off",
+        "simulator": "Simulator",
+        "sandbox": "Sandbox",
+        "live": "Live"
+      },
+      "outcomes": {
+        "passed": "Passed",
+        "failed": "Failed",
+        "unverified": "Not checked by the vendor"
+      },
+      "noCheck": "Not checked yet",
+      "failures": "{{count}} failures in a row",
+      "usageLine": "{{connections}} connected · {{demand}} asked",
+      "manage": "Manage {{name}}"
+    },
+    "live": {
+      "title": "What the apps see",
+      "line": "Paused for everyone: {{list}}",
+      "none": "No tools paused.",
+      "hint": "Apps read this every {{ttl}} seconds, and a change is pushed to phones at once."
+    },
+    "alertsTitle": "Alerts",
+    "noAlerts": "No alerts in the last 24 hours.",
+    "resolved": "Resolved {{time}}",
+    "openSince": "Open since {{time}}",
+    "alerts": {
+      "service": "{{subject}} is failing health checks",
+      "queue": "Queue {{subject}} has {{detail}} jobs waiting",
+      "errors": "Error rate is {{detail}} in the last 15 minutes",
+      "integration": "{{subject}} is paused"
     }
   }
 }

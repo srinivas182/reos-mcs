@@ -24,6 +24,7 @@ use App\Models\Connection;
 use App\Models\PersonalAccessToken;
 use App\Models\State;
 use App\Models\User;
+use App\Monitoring\LiveIntegrationStatus;
 use App\Monitoring\MonitoringRuntime;
 use App\Notifications\Centre\Deliveries;
 use App\Services\Authorization\ActiveRole;
@@ -194,6 +195,8 @@ class AppServiceProvider extends ServiceProvider
         // Monitoring (2.4c): forget cached settings when an integration
         // changes; queue workers apply them before each job, like requests do.
         Event::listen(IntegrationSettingsChanged::class, fn () => $this->app->make(MonitoringRuntime::class)->forget());
+        // Paused tools reach the apps within a minute (B18.2): fresh list, silent push.
+        Event::listen(IntegrationSettingsChanged::class, fn () => $this->app->make(LiveIntegrationStatus::class)->changed());
         Queue::before(fn () => $this->app->make(MonitoringRuntime::class)->apply());
     }
 

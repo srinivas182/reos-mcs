@@ -25,6 +25,7 @@ use App\Http\Controllers\Admin\PeopleController;
 use App\Http\Controllers\Admin\PersonConsentController;
 use App\Http\Controllers\Admin\PersonRoleController;
 use App\Http\Controllers\Admin\PlanController;
+use App\Http\Controllers\Admin\PlatformHealthController;
 use App\Http\Controllers\Admin\PointRatesController;
 use App\Http\Controllers\Admin\ProviderCategoryController;
 use App\Http\Controllers\Admin\ProviderLicenceReviewController;
@@ -159,6 +160,10 @@ Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:audit.vie
         Route::patch('message-reports/{report:uuid}', [ComplianceController::class, 'resolveReport'])->middleware('throttle:30,1,compliance-reports')->name('reports.resolve');
         Route::patch('privacy/{privacyRequest}', [ComplianceController::class, 'privacy'])->whereNumber('privacyRequest')->middleware('throttle:30,1,compliance-privacy')->name('privacy.update');
     });
+
+// Platform health (B18.2): services, queues, errors, every integration's health and alerts.
+Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:integrations.manage'])
+    ->get('admin/health', PlatformHealthController::class)->name('platform-health');
 
 // Moderation (B18.1a): reported provider reviews and agent feedback, kept or removed.
 Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:audit.view'])

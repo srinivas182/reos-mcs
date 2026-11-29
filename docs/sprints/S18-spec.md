@@ -175,6 +175,22 @@
 
 - Platform and per-integration health, notify-me demand, kill switches, alerts.
 - **Done when:** pausing a tool shows in the app in under a minute.
+- **As built, B18.2** (ADR 0094):
+  - **Data:** `platform_alerts`.
+  - **Service:**
+    - `App\Monitoring\PlatformHealth` (the board);
+    - `LiveIntegrationStatus`: paused tools, a 30-second cache, dropped on every settings change; the catalogue now fires `IntegrationSettingsChanged` when a status changes;
+    - `BroadcastIntegrationStatus`: a silent push to every phone;
+    - `PlatformAlerts` (service, queue, errors, integration), run each minute after the health check, with the `PlatformAlertRaised` notification.
+  - **API:** `/api/v1/integrations/live`.
+  - **Web:** back office **Platform health** (was planned), reloading every 30 seconds.
+  - **Phone:** `useLivePaused` (a 30-second poll in the foreground, plus silent pushes); the catalogue marks a paused tool at once; silent updates never show.
+  - **Tests:**
+    - Ops pauses Google Calendar and James's next read of the live list has it, with one silent push queued. Resuming clears it and pushes again;
+    - the push has no title and `_contentAvailable`;
+    - the board shows services, queues, errors and integrations, to super admins only;
+    - a database failing twice opens one alert, notifies once, and closes when it recovers;
+    - 15% errors and a paused tool each open an alert.
 
 ### B18.3 Integration certification (Team B)
 

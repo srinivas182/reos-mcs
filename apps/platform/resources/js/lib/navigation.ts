@@ -54,8 +54,9 @@ import {
     Send,
     MapPin,
     Star,
+    Activity,
 } from 'lucide-react';
-import { dashboard } from '@/routes';
+import { dashboard, platformHealth } from '@/routes';
 import { show as brandingShow } from '@/routes/branding';
 import { index as accountingIndex } from '@/routes/accounting';
 import { reports as associationReports } from '@/routes/association';
@@ -204,6 +205,7 @@ export type NavLabel =
     | 'schoolSettings'
     | 'insights'
     | 'moderation'
+    | 'platformHealth'
     | 'reviews'
     | 'community'
     | 'results'
@@ -672,7 +674,8 @@ export function roleNavigation(
                 featuresIndex(),
                 '/admin/features',
             ),
-            planned('platformHealth'),
+            // Services, queues, errors, integrations and alerts (B18.2).
+            item('platformHealth', Activity, platformHealth(), '/admin/health'),
             item('complianceAndAudit', ShieldCheck, complianceIndex()),
             // Reported reviews and feedback (B18.1a).
             item('moderation', Flag, moderationIndex(), '/admin/moderation'),

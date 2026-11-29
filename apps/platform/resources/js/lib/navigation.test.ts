@@ -21,6 +21,7 @@ describe('roleNavigation (web journey, Navigation by role)', () => {
             ['aiAndCredits', '/admin/ai'],
             ['pointsRates', '/admin/points'],
             ['featuresAndReleases', '/admin/features'],
+            ['platformHealth', '/admin/health'],
             ['complianceAndAudit', '/admin/compliance'],
             ['moderation', '/admin/moderation'],
         ]);
