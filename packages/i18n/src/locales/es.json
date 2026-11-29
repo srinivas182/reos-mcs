@@ -12298,7 +12298,14 @@
       "previous": "Página anterior",
       "next": "Página siguiente",
       "showing": "{{from}}–{{to}} de {{total}}",
-      "apply": "Buscar"
+      "apply": "Buscar",
+      "previewTitle": "Antes de importar",
+      "confirm": "Importar este archivo",
+      "cancel": "Cancelar",
+      "previewBody_one": "Este archivo agregaría {{added}}, actualizaría {{updated}}, daría de baja a {{dropped}} y vincularía {{linked}}. Usted tendría {{count}} miembro activo.",
+      "previewBody_other": "Este archivo agregaría {{added}}, actualizaría {{updated}}, daría de baja a {{dropped}} y vincularía {{linked}}. Usted tendría {{count}} miembros activos.",
+      "previewDrops_one": "{{count}} miembro no está en este archivo y se daría de baja. Verifique que sea la exportación completa antes de importarlo.",
+      "previewDrops_other": "{{count}} miembros no están en este archivo y se darían de baja. Verifique que sea la exportación completa antes de importarlo."
     },
     "ce": {
       "title": "CE de los miembros",

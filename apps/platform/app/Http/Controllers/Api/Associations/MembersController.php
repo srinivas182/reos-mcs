@@ -50,6 +50,21 @@ final class MembersController extends Controller
     }
 
     /**
+     * Preview a CSV import.
+     *
+     * What importing this file would do, without keeping anything: members added, updated, dropped (missing from the full export) and linked to accounts, and how many active members there would be. Send the same file to Import a CSV to apply it.
+     *
+     * @response array{data: array{added: int, updated: int, dropped: int, linked: int, total: int}}
+     */
+    public function preview(MemberImportRequest $request, #[CurrentUser] User $user, AssociationMembers $members): JsonResponse
+    {
+        $file = $request->file('file');
+        $csv = $file instanceof UploadedFile ? (string) $file->get() : '';
+
+        return response()->json(['data' => $members->preview($members->associationOf($user), new CsvMembershipFeed($csv))]);
+    }
+
+    /**
      * Import a CSV.
      *
      * A full export from the membership system: columns nrds_id, first_name and last_name are required; email, member_type, status, local_association, office_name, licence_number, joined_on and paid_through are read when present. Anyone missing is dropped.

@@ -4450,6 +4450,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/association/members/import/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview a CSV import
+         * @description What importing this file would do, without keeping anything: members added, updated, dropped (missing from the full export) and linked to accounts, and how many active members there would be. Send the same file to Import a CSV to apply it.
+         */
+        post: operations["association.members.import.preview"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/association/members/import": {
         parameters: {
             query?: never;
@@ -25806,6 +25826,51 @@ export interface operations {
                             updated: number;
                             dropped: number;
                             linked: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "association.members.import.preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["MemberImportRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            added: number;
+                            updated: number;
+                            dropped: number;
+                            linked: number;
+                            total: number;
                         };
                     };
                 };

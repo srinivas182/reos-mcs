@@ -718,6 +718,7 @@ Route::middleware('auth:sanctum')->group(function () {
     // Association members (A18.1a): sync, CSV import, member CE and nudges.
     Route::get('association/members', [MembersController::class, 'index'])->name('api.association.members.index');
     Route::post('association/members/sync', [MembersController::class, 'sync'])->middleware('throttle:6,1,api-association-sync')->name('api.association.members.sync');
+    Route::post('association/members/import/preview', [MembersController::class, 'preview'])->middleware('throttle:12,1,api-association-preview')->name('api.association.members.import.preview');
     Route::post('association/members/import', [MembersController::class, 'import'])->middleware('throttle:6,1,api-association-sync')->name('api.association.members.import');
     Route::get('association/member-ce', [MembersController::class, 'ce'])->name('api.association.member-ce.index');
     Route::post('association/member-ce/nudge', [MembersController::class, 'nudge'])->middleware('throttle:10,1,api-association-nudge')->name('api.association.member-ce.nudge');

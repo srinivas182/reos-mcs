@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { postForm, postJson } from '@/lib/content';
-import type { MembersBoard, SyncRun } from './types';
+import type { ImportPreview, MembersBoard, SyncRun } from './types';
 
 const card = 'space-y-4 rounded-reos-lg border border-border bg-card p-5';
 const select =
@@ -65,7 +65,7 @@ export function MembersPanel({
 }: {
     board: MembersBoard;
     filters: { q: string | null; status: string | null };
-    routes: { sync: string; import: string };
+    routes: { sync: string; import: string; preview: string };
     onChanged: () => void;
     onFilter: (filters: {
         q: string | null;
@@ -81,6 +81,7 @@ export function MembersPanel({
     const [file, setFile] = useState<File | null>(null);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const [preview, setPreview] = useState<ImportPreview | null>(null);
     const synced = (r: SyncRun) => t('associations.members.synced', r);
     const run = async (work: () => Promise<{ data: SyncRun }>) => {
         setBusy(true);
@@ -88,7 +89,30 @@ export function MembersPanel({
         try {
             const r = await work();
             toast.success(synced(r.data));
+            setPreview(null);
             onChanged();
+        } catch (e) {
+            setError(e instanceof Error ? e.message : String(e));
+        } finally {
+            setBusy(false);
+        }
+    };
+    const upload = (f: File) => {
+        const body = new FormData();
+        body.append('file', f);
+
+        return body;
+    };
+    // A full export drops everyone missing from it, so it's checked first (B20.2b).
+    const check = async (f: File) => {
+        setBusy(true);
+        setError(null);
+        try {
+            const r = await postForm<{ data: ImportPreview }>(
+                routes.preview,
+                upload(f),
+            );
+            setPreview(r.data);
         } catch (e) {
             setError(e instanceof Error ? e.message : String(e));
         } finally {
@@ -163,14 +187,7 @@ export function MembersPanel({
                             if (file === null) {
                                 return;
                             }
-                            const body = new FormData();
-                            body.append('file', file);
-                            void run(() =>
-                                postForm<{ data: SyncRun }>(
-                                    routes.import,
-                                    body,
-                                ),
-                            );
+                            void check(file);
                         }}
                     >
                         <div className="space-y-2">
@@ -182,9 +199,10 @@ export function MembersPanel({
                                 type="file"
                                 accept=".csv,text/csv"
                                 aria-describedby={`${ids}-hint`}
-                                onChange={(e) =>
-                                    setFile(e.target.files?.[0] ?? null)
-                                }
+                                onChange={(e) => {
+                                    setFile(e.target.files?.[0] ?? null);
+                                    setPreview(null);
+                                }}
                             />
                         </div>
                         <Button
@@ -197,6 +215,52 @@ export function MembersPanel({
                         </Button>
                     </form>
                 </div>
+                {preview !== null && file !== null ? (
+                    <section
+                        aria-labelledby={`${ids}-preview`}
+                        aria-live="polite"
+                        className={`space-y-2 rounded-reos-md p-4 text-body ${preview.dropped > 0 ? 'bg-reos-tone-warning-bg text-reos-tone-warning-fg' : 'bg-reos-tone-info-bg text-reos-tone-info-fg'}`}
+                    >
+                        <h3 id={`${ids}-preview`} className="font-semibold">
+                            {t('associations.members.previewTitle')}
+                        </h3>
+                        <p>
+                            {t('associations.members.previewBody', {
+                                ...preview,
+                                count: preview.total,
+                            })}
+                        </p>
+                        {preview.dropped > 0 ? (
+                            <p>
+                                {t('associations.members.previewDrops', {
+                                    count: preview.dropped,
+                                })}
+                            </p>
+                        ) : null}
+                        <div className="mt-3 flex flex-wrap gap-3">
+                            <Button
+                                disabled={busy}
+                                onClick={() =>
+                                    void run(() =>
+                                        postForm<{ data: SyncRun }>(
+                                            routes.import,
+                                            upload(file),
+                                        ),
+                                    )
+                                }
+                            >
+                                {t('associations.members.confirm')}
+                            </Button>
+                            <Button
+                                variant="outline"
+                                disabled={busy}
+                                onClick={() => setPreview(null)}
+                            >
+                                {t('associations.members.cancel')}
+                            </Button>
+                        </div>
+                    </section>
+                ) : null}
                 <p
                     id={`${ids}-hint`}
                     className="text-body text-muted-foreground"

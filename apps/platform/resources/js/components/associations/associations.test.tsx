@@ -35,7 +35,10 @@ describe('Association members (A18.1a)', () => {
                 linked: 1,
             },
         });
-        api.postForm.mockResolvedValue({
+        api.postForm.mockResolvedValueOnce({
+            data: { added: 1, updated: 0, dropped: 18, linked: 0, total: 1 },
+        });
+        api.postForm.mockResolvedValueOnce({
             data: {
                 source: 'csv',
                 status: 'done',
@@ -49,7 +52,7 @@ describe('Association members (A18.1a)', () => {
             <MembersPanel
                 board={texasMembers}
                 filters={{ q: null, status: null }}
-                routes={{ sync: '/s', import: '/i' }}
+                routes={{ sync: '/s', import: '/i', preview: '/p' }}
                 onChanged={onChanged}
                 onFilter={onFilter}
             />,
@@ -74,7 +77,29 @@ describe('Association members (A18.1a)', () => {
         await userEvent.click(
             screen.getByRole('button', { name: 'Import a CSV' }),
         );
-        expect(api.postForm).toHaveBeenCalledWith('/i', expect.any(FormData));
+        // The file is checked first; nothing is imported until it's confirmed (B20.2b).
+        expect(api.postForm).toHaveBeenCalledWith('/p', expect.any(FormData));
+        expect(api.postForm).toHaveBeenCalledTimes(1);
+        expect(
+            screen.getByText(
+                "This file would add 1, update 0, drop 18 and link 0. You'd have 1 active member.",
+            ),
+        ).toBeInTheDocument();
+        expect(
+            screen.getByText(
+                /18 members aren't in this file and would be dropped/,
+            ),
+        ).toBeInTheDocument();
+        await userEvent.click(
+            screen.getByRole('button', { name: 'Import this file' }),
+        );
+        expect(api.postForm).toHaveBeenLastCalledWith(
+            '/i',
+            expect.any(FormData),
+        );
+        expect(
+            screen.queryByRole('button', { name: 'Import this file' }),
+        ).not.toBeInTheDocument();
 
         await userEvent.type(
             screen.getByLabelText('Search by name, email or NRDS number'),
@@ -90,7 +115,7 @@ describe('Association members (A18.1a)', () => {
             <MembersPanel
                 board={noMembers}
                 filters={{ q: null, status: null }}
-                routes={{ sync: '/s', import: '/i' }}
+                routes={{ sync: '/s', import: '/i', preview: '/p' }}
                 onChanged={() => undefined}
                 onFilter={() => undefined}
             />,

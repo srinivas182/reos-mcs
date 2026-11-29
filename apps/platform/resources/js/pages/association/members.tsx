@@ -4,6 +4,7 @@ import { MembersPanel, visitMembers } from '@/components/associations/members';
 import type { MembersBoard } from '@/components/associations/types';
 import { PageHeader } from '@/components/page-header';
 import { importMethod, index, sync } from '@/routes/association/members';
+import { preview } from '@/routes/association/members/import';
 
 /** Members (A18.1a, association journey): synced from the membership system; members sign in with the association's login. */
 export default function AssociationMembers({
@@ -26,7 +27,11 @@ export default function AssociationMembers({
                 <MembersPanel
                     board={board}
                     filters={filters}
-                    routes={{ sync: sync().url, import: importMethod().url }}
+                    routes={{
+                        sync: sync().url,
+                        import: importMethod().url,
+                        preview: preview().url,
+                    }}
                     onChanged={() => router.reload({ only: ['board'] })}
                     onFilter={(f) => visitMembers(index().url, f)}
                 />

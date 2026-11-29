@@ -85,6 +85,28 @@ final readonly class AssociationMembers
         return $run;
     }
 
+    /**
+     * What a sync from this feed would do, without keeping any of it (B20.2b):
+     * the same counts as sync(), from the same code, rolled back. A full
+     * export drops everyone missing from it, so an import shows this first.
+     *
+     * @return array{added: int, updated: int, dropped: int, linked: int, total: int}
+     */
+    public function preview(Organisation $association, MembershipFeed $feed): array
+    {
+        $this->association($association);
+
+        return $this->platform(function () use ($association, $feed): array {
+            DB::beginTransaction();
+
+            try {
+                return [...$this->apply($association, $feed), 'total' => AssociationMember::query()->where('organisation_id', $association->id)->where('status', 'active')->count()];
+            } finally {
+                DB::rollBack();
+            }
+        });
+    }
+
     /** Every association's nightly sync. Returns how many ran. */
     public function syncAll(): int
     {
