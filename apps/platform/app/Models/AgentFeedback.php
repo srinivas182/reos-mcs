@@ -24,6 +24,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property CarbonImmutable|null $responded_at
  * @property CarbonImmutable|null $reported_at
  * @property string|null $report_reason
+ * @property string|null $moderation kept or removed by REOS (B18.1a)
+ * @property int|null $moderated_by
+ * @property CarbonImmutable|null $moderated_at
+ * @property string|null $moderation_note
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read Deal $deal
@@ -38,7 +42,7 @@ final class AgentFeedback extends Model
     {
         return [
             'communication' => 'integer', 'responsiveness' => 'integer', 'professionalism' => 'integer',
-            'responded_at' => 'immutable_datetime', 'reported_at' => 'immutable_datetime', 'created_at' => 'immutable_datetime', 'updated_at' => 'immutable_datetime',
+            'responded_at' => 'immutable_datetime', 'reported_at' => 'immutable_datetime', 'moderated_at' => 'immutable_datetime', 'created_at' => 'immutable_datetime', 'updated_at' => 'immutable_datetime',
         ];
     }
 

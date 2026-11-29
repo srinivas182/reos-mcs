@@ -37,8 +37,8 @@ final class ComplianceController extends Controller
 
         return Inertia::render('admin/compliance/index', [
             'privacy' => PrivacyRequest::query()->with('user')
-                ->orderByRaw("CASE WHEN status IN ('open', 'in_progress', 'hold') THEN 0 ELSE 1 END")
-                ->orderBy('due_at')->limit(50)->get()
+                ->orderByRaw("CASE WHEN status IN ('open', 'in_progress', 'hold') OR appeal_status = 'open' THEN 0 ELSE 1 END")
+                ->orderByRaw('coalesce(appeal_due_at, due_at)')->limit(50)->get()
                 ->map(static fn (PrivacyRequest $r): array => [
                     'id' => $r->id,
                     'kind' => $r->kind,
@@ -50,6 +50,10 @@ final class ComplianceController extends Controller
                     'extended' => $r->extended,
                     'created_at' => $r->created_at?->toIso8601String(),
                     'response' => $r->response,
+                    // An appeal of a decline (B18.1a): REOS answers within 60 days.
+                    'appeal' => $r->appeal_status === null ? null : [
+                        'status' => $r->appeal_status, 'reason' => $r->appeal_reason, 'due_at' => $r->appeal_due_at?->toIso8601String(), 'response' => $r->appeal_response,
+                    ],
                 ])->all(),
             // Reported messages (B6.1b), open first.
             'messageReports' => MessageReport::query()->with(['reporter', 'reported', 'organisation'])
@@ -129,9 +133,17 @@ final class ComplianceController extends Controller
     public function privacy(Request $request, PrivacyRequest $privacyRequest, PrivacyRequests $privacy, #[CurrentUser] User $user): RedirectResponse
     {
         $validated = $request->validate([
-            'action' => ['required', Rule::in(['start', 'done', 'decline', 'extend'])],
-            'note' => ['nullable', 'string', 'max:2000'],
+            'action' => ['required', Rule::in(['start', 'done', 'decline', 'extend', 'uphold', 'reverse'])],
+            'note' => ['nullable', 'required_if:action,uphold,reverse', 'string', 'max:2000'],
         ]);
+
+        // An appeal is answered in writing (B18.1a, §541.053).
+        if (in_array($validated['action'], ['uphold', 'reverse'], true)) {
+            $privacy->decideAppeal($privacyRequest, $validated['action'] === 'reverse', trim((string) $validated['note']), $user);
+            Inertia::flash('toast', ['type' => 'success', 'message' => __('compliance.privacy.updated')]);
+
+            return back();
+        }
 
         $privacy->act($privacyRequest, (string) $validated['action'], isset($validated['note']) && is_string($validated['note']) && trim($validated['note']) !== '' ? trim($validated['note']) : null, $user);
         Inertia::flash('toast', ['type' => 'success', 'message' => __('compliance.privacy.updated')]);

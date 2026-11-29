@@ -122,7 +122,8 @@
     "myAssociation": "Mi asociación",
     "schoolSettings": "Configuración",
     "insights": "Análisis",
-    "reviews": "Reseñas"
+    "reviews": "Reseñas",
+    "moderation": "Moderación"
   },
   "tour": {
     "stepOf": "Paso {{step}} de {{total}}",
@@ -2454,7 +2455,12 @@
         "ce_report.student_asked": "Pidió a un estudiante revisar su licencia",
         "school.settings_changed": "Cambió la configuración de la escuela",
         "teaching.nudged": "Envió un recordatorio sobre un tema",
-        "teaching.review_replied": "Respondió a una reseña de sesión"
+        "teaching.review_replied": "Respondió a una reseña de sesión",
+        "moderation.decided": "Decidió una calificación reportada",
+        "provider_review.reported": "Reportó una reseña",
+        "provider_review.unreported": "Retiró el reporte de una reseña",
+        "privacy.appealed": "Apeló una decisión de privacidad",
+        "privacy.appeal_decided": "Resolvió una apelación de privacidad"
       }
     }
   },
@@ -3210,7 +3216,8 @@
     "kinds": {
       "access": "Ver mis datos",
       "correct": "Corregir mis datos",
-      "delete": "Eliminar mi cuenta"
+      "delete": "Eliminar mi cuenta",
+      "opt_out": "No permitir publicidad, venta ni perfiles"
     },
     "statuses": {
       "open": "Recibida",
@@ -3222,7 +3229,8 @@
     },
     "sent": {
       "access": "Su archivo de datos está listo. Le enviamos el enlace por correo.",
-      "correct": "Solicitud enviada. Le avisaremos por correo cuando esté lista."
+      "correct": "Solicitud enviada. Le avisaremos por correo cuando esté lista.",
+      "opt_out": "Solicitud enviada. REOS no vende sus datos ni los usa para publicidad dirigida, y se lo confirmaremos por escrito."
     },
     "errors": {
       "kind": "Elija lo que desea que hagamos.",
@@ -3231,7 +3239,11 @@
       "closed": "Esta solicitud ya está cerrada.",
       "reason": "Agregue una nota que la persona verá.",
       "extended": "Esta solicitud ya se extendió una vez.",
-      "action": "No puede hacer eso con esta solicitud."
+      "action": "No puede hacer eso con esta solicitud.",
+      "cannotAppeal": "Solo se puede apelar una solicitud rechazada, una vez.",
+      "appealLate": "Ya pasó el plazo para apelar esta decisión.",
+      "noAppeal": "Esta solicitud no tiene una apelación abierta.",
+      "tooLate": "La extensión debe enviarse antes del primer plazo."
     },
     "mail": {
       "received": {
@@ -3248,15 +3260,42 @@
       },
       "declined": {
         "subject": "No pudimos completar su solicitud: {{kind}}",
-        "body": "Lamentamos no haber podido hacerlo."
+        "body": "Lamentamos no haber podido hacerlo. Puede apelar dentro de {{days}} días desde Configuración › Perfil › Sus datos."
       },
       "note": "Nota de REOS: {{note}}",
       "download": "Descargar mis datos",
-      "linkDays": "El enlace funciona durante {{days}} días."
+      "linkDays": "El enlace funciona durante {{days}} días.",
+      "appealed": {
+        "subject": "Recibimos su apelación: {{kind}}",
+        "body": "Le responderemos por escrito a más tardar el {{date}}."
+      },
+      "upheld": {
+        "subject": "Se resolvió su apelación: {{kind}}",
+        "body": "Después de revisarla, la decisión se mantiene. Si no está de acuerdo, puede comunicarse con el Procurador General de Texas."
+      },
+      "reversed": {
+        "subject": "Se aceptó su apelación: {{kind}}",
+        "body": "Estamos atendiendo su solicitud y terminaremos a más tardar el {{date}}."
+      },
+      "appeal": "Apelar esta decisión",
+      "attorneyGeneral": "Comunicarse con el Procurador General de Texas"
     },
     "inbox": {
       "updated": "Se actualizó su solicitud de privacidad"
-    }
+    },
+    "optOut": "No permitir publicidad dirigida, venta ni perfiles",
+    "optOutHint": "REOS no vende datos personales ni los usa para publicidad dirigida. Aun así puede pedirlo y se lo confirmaremos por escrito.",
+    "appeal": "Apelar esta decisión",
+    "appealLabel": "¿Por qué debería REOS reconsiderarlo?",
+    "appealSend": "Enviar apelación",
+    "appealSent": "Apelación enviada. REOS le responderá por escrito en un plazo de {{days}} días.",
+    "appealHint": "Puede apelar dentro de los {{days}} días siguientes a la decisión.",
+    "appealStatuses": {
+      "open": "Apelación recibida · responderemos a más tardar el {{date}}",
+      "upheld": "Apelación resuelta: la decisión se mantiene",
+      "reversed": "Apelación resuelta: estamos atendiendo su solicitud"
+    },
+    "attorneyGeneral": "Comunicarse con el Procurador General de Texas"
   },
   "compliance": {
     "title": "Cumplimiento y auditoría",
@@ -3275,7 +3314,8 @@
       "kinds": {
         "access": "Descargar mis datos",
         "correct": "Corregir datos",
-        "delete": "Eliminar cuenta"
+        "delete": "Eliminar cuenta",
+        "opt_out": "Exclusión"
       },
       "statuses": {
         "open": "Abierta",
@@ -3283,7 +3323,8 @@
         "hold": "En espera de 30 días",
         "done": "Lista",
         "declined": "Rechazada",
-        "withdrawn": "Retirada"
+        "withdrawn": "Retirada",
+        "appealed": "Apelada"
       },
       "deletedAccount": "Cuenta eliminada",
       "overdue": "Vencida",
@@ -3292,7 +3333,9 @@
         "start": "Empezar",
         "done": "Marcar como lista",
         "decline": "Rechazar",
-        "extend": "Extender 45 días"
+        "extend": "Extender 45 días",
+        "uphold": "Mantener el rechazo",
+        "reverse": "Revertir y atender"
       },
       "dialog": {
         "done": {
@@ -3306,6 +3349,14 @@
         "extend": {
           "title": "Extender {{days}} días",
           "body": "Se permite una vez cuando sea razonablemente necesario. {{person}} recibe un correo con su motivo y la nueva fecha."
+        },
+        "uphold": {
+          "title": "Mantener el rechazo",
+          "body": "{{person}} recibe sus razones por escrito y el formulario de quejas del Procurador General de Texas."
+        },
+        "reverse": {
+          "title": "Revertir y atender la solicitud",
+          "body": "La solicitud ({{kind}}) se reabre, con el plazo de la apelación. {{person}} recibe su nota."
         }
       },
       "note": "Nota para la persona",
@@ -3318,7 +3369,13 @@
       "dataMap": "Mapa de datos",
       "reviewed": "Al día · {{date}}",
       "manage": "Gestionar",
-      "manageFor": "Gestionar {{kind}} de {{person}}"
+      "manageFor": "Gestionar {{kind}} de {{person}}",
+      "appealDue": "Apelación vence el {{date}}",
+      "appealReason": "Apelación: {{reason}}",
+      "deadlines": {
+        "title": "{{count}} solicitudes o apelaciones de privacidad vencen en 7 días",
+        "late": "{{count}} están atrasadas."
+      }
     },
     "rules": {
       "title": "Reglas de la plataforma",
@@ -10625,7 +10682,8 @@
     },
     "errors": {
       "notVerified": "Solo puede calificar a un agente después de un cierre en el que participó.",
-      "already": "Ya calificó a este agente por este negocio."
+      "already": "Ya calificó a este agente por este negocio.",
+      "decided": "REOS ya decidió este reporte."
     }
   },
   "roleplay": {
@@ -12476,6 +12534,61 @@
       "sent": "Recordatorio enviado a {{count}} estudiantes.",
       "atRisk": "Estudiantes en riesgo ({{count}})",
       "saved": "Respuesta guardada. Se le avisó al estudiante."
+    }
+  },
+  "moderation": {
+    "title": "Moderación",
+    "purpose": "Calificaciones que alguien reportó: reseñas de proveedores y comentarios entre agentes. Mantenga la calificación o retírela; se le avisa a quien la reportó.",
+    "waiting": "Esperando una decisión",
+    "decidedTitle": "Decididas recientemente",
+    "empty": {
+      "title": "No hay nada que revisar",
+      "description": "Aquí aparecen las reseñas y los comentarios reportados."
+    },
+    "kinds": {
+      "provider_review": "Reseña de proveedor",
+      "agent_feedback": "Comentario de agente"
+    },
+    "about": "Sobre {{name}}",
+    "by": "De {{name}}",
+    "rating": "{{rating}} de 5",
+    "reason": "Reportada porque: {{reason}}",
+    "keep": "Mantener",
+    "remove": "Retirar",
+    "note": "Nota para quien la reportó",
+    "noteHint": "Obligatoria para retirar. En palabras sencillas: qué regla incumplió.",
+    "save": "Guardar decisión",
+    "cancel": "Cancelar",
+    "decisions": {
+      "kept": "Mantenida",
+      "removed": "Retirada"
+    },
+    "decided": "Decisión guardada. Se le avisó a quien la reportó.",
+    "errors": {
+      "decided": "Este reporte ya se decidió."
+    },
+    "notice": {
+      "kept": "REOS revisó su reporte: la calificación se mantiene",
+      "removed": "REOS revisó su reporte: la calificación se retiró"
+    },
+    "provider": {
+      "title": "Reseñas",
+      "purpose": "Lo que dijeron los agentes sobre trabajar con usted. Reporte una reseña que incumpla las reglas; seguirá visible hasta que REOS decida.",
+      "average": "{{average}} de promedio · {{count}} reseñas",
+      "report": "Reportar",
+      "reasonLabel": "¿Por qué reporta esta reseña de {{name}}?",
+      "send": "Enviar reporte",
+      "cancel": "Cancelar",
+      "undo": "Retirar el reporte",
+      "pending": "Reportada · esperando a REOS",
+      "kept": "REOS mantuvo esta reseña",
+      "removed": "REOS retiró esta reseña",
+      "stars": "{{count}} de 5 estrellas",
+      "reported": "Reporte enviado. REOS decidirá y le avisará.",
+      "empty": {
+        "title": "Todavía no hay reseñas",
+        "description": "Los agentes pueden calificarle 30 días después de conectarse."
+      }
     }
   }
 }

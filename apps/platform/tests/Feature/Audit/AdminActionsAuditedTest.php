@@ -26,6 +26,7 @@ use App\Http\Middleware\EnsureAdminTwoStep;
 use App\Integrations\IntegrationMode;
 use App\Licences\Ce\CeReporting;
 use App\Models\AccountingConnection;
+use App\Models\AgentFeedback;
 use App\Models\AgentPage;
 use App\Models\AssociationProgramEnrolment;
 use App\Models\AuditEvent;
@@ -38,6 +39,7 @@ use App\Models\Connection;
 use App\Models\Course;
 use App\Models\CourseModule;
 use App\Models\CourseProgress;
+use App\Models\Deal;
 use App\Models\GatewaySetting;
 use App\Models\IntegrationSetting;
 use App\Models\Invitation;
@@ -861,6 +863,16 @@ function adminActions(): array
             QuizAttempt::query()->create(['user_id' => $dana->id, 'kind' => 'practice', 'state_code' => 'TX', 'answers' => [['question_id' => $math->id, 'choice' => 1, 'correct' => false]], 'correct' => 0, 'total' => 1, 'completed_at' => now()]);
 
             return auditCase($rachel, 'POST', '/teaching/nudges', ['topic' => 'math'], tenant: $school->id);
+        },
+        // Moderation (B18.1a): a reported agent rating, kept.
+        'moderation.decide' => function () {
+            $rater = User::factory()->withRole(Role::Agent)->create();
+            $ratee = User::factory()->withRole(Role::Agent)->create();
+            $deal = Deal::query()->create(['uuid' => (string) Str::uuid7(), 'user_id' => $rater->id, 'source' => 'reos', 'property' => '1 Elm St', 'side' => 'sell', 'stage' => 'closed', 'closed_at' => now()->subDay(), 'parties' => [], 'documents' => []]);
+            $feedback = AgentFeedback::query()->create(['uuid' => (string) Str::uuid7(), 'deal_id' => $deal->id, 'rater_id' => $rater->id, 'ratee_id' => $ratee->id,
+                'communication' => 2, 'responsiveness' => 2, 'professionalism' => 2, 'reported_at' => now(), 'report_reason' => 'Unfair']);
+
+            return auditCase(auditOps(), 'PATCH', "/admin/moderation/agent_feedback/{$feedback->uuid}", ['decision' => 'keep']);
         },
         // School: class study groups (A9.3c).
         'school.groups.store' => function () {

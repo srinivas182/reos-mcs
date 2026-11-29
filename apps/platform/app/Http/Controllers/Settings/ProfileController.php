@@ -56,6 +56,9 @@ class ProfileController extends Controller
                     'created_at' => $r->created_at?->toIso8601String(),
                     'due_at' => $r->due_at->toIso8601String(),
                     'response' => $r->response,
+                    // Appeals (B18.1a): a decline can be appealed within 60 days.
+                    'appeal' => $r->appeal_status === null ? null : ['status' => $r->appeal_status, 'due_at' => $r->appeal_due_at?->toIso8601String(), 'response' => $r->appeal_response],
+                    'can_appeal' => $r->status === PrivacyRequest::DECLINED && $r->appeal_status === null && $r->completed_at?->copy()->addDays(PrivacyRequests::APPEAL_DAYS)->isFuture() === true,
                     'download' => $r->export_path !== null && $r->completed_at !== null && $r->completed_at->addDays(PrivacyRequests::LINK_DAYS)->isFuture()
                         ? $privacy->downloadLink($r) : null,
                 ])->all() : [],

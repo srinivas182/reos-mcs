@@ -86,6 +86,7 @@ use App\Http\Controllers\Api\Practice\SpeedRoundController;
 use App\Http\Controllers\Api\Practice\StudyGroupController;
 use App\Http\Controllers\Api\Practice\TopicPlanController;
 use App\Http\Controllers\Api\Privacy\ConsentController;
+use App\Http\Controllers\Api\Provider\ReviewsController as ProviderReviewsController;
 use App\Http\Controllers\Api\Providers\AgentDirectoryController;
 use App\Http\Controllers\Api\Providers\AgentsInAreaController;
 use App\Http\Controllers\Api\Providers\JoiningController;
@@ -512,6 +513,10 @@ Route::middleware('auth:sanctum')->group(function () {
     // Agents in my areas and requests to connect (B16.1), limited per plan each month.
     Route::get('provider/agents', [AgentsInAreaController::class, 'index'])->middleware('throttle:60,1,api-provider-agents')->name('api.provider.agents');
     Route::get('provider/requests', [AgentsInAreaController::class, 'requests'])->name('api.provider.requests');
+    // Reviews of my profile (B18.1a): Report one for REOS to decide.
+    Route::get('provider/reviews', [ProviderReviewsController::class, 'index'])->name('api.provider.reviews');
+    Route::post('provider/reviews/{review}/report', [ProviderReviewsController::class, 'report'])->whereUuid('review')->middleware('throttle:10,1,api-provider-review-report')->name('api.provider.reviews.report');
+    Route::delete('provider/reviews/{review}/report', [ProviderReviewsController::class, 'unreport'])->whereUuid('review')->middleware('throttle:10,1,api-provider-review-report')->name('api.provider.reviews.unreport');
     Route::post('provider/requests', [AgentsInAreaController::class, 'send'])->middleware('throttle:20,1,api-provider-requests')->name('api.provider.requests.store');
     Route::post('provider/requests/{providerRequest}/withdraw', [AgentsInAreaController::class, 'withdraw'])->whereUuid('providerRequest')->middleware('throttle:20,1,api-provider-requests')->name('api.provider.requests.withdraw');
     // The private network (B16.2): the agent's answer, connections with mutual contact sharing, block, and opt-outs.

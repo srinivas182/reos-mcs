@@ -32,7 +32,7 @@ import { update as updatePrivacy } from '@/routes/compliance/privacy';
 
 type PrivacyRow = {
     id: number;
-    kind: 'access' | 'correct' | 'delete';
+    kind: 'access' | 'correct' | 'delete' | 'opt_out';
     person: string | null;
     details: string | null;
     status: 'open' | 'in_progress' | 'hold' | 'done' | 'declined' | 'withdrawn';
@@ -41,6 +41,13 @@ type PrivacyRow = {
     extended: boolean;
     created_at: string | null;
     response: string | null;
+    /** An appeal of a decline (B18.1a): answered within 60 days. */
+    appeal?: {
+        status: 'open' | 'upheld' | 'reversed';
+        reason: string | null;
+        due_at: string | null;
+        response: string | null;
+    } | null;
 };
 
 type AuditRow = {
@@ -72,7 +79,7 @@ type Props = {
     options: { groups: AuditGroup[]; tenants: { id: number; name: string }[] };
 };
 
-type Action = 'start' | 'done' | 'decline' | 'extend';
+type Action = 'start' | 'done' | 'decline' | 'extend' | 'uphold' | 'reverse';
 type DialogAction = Exclude<Action, 'start'>;
 type AuditGroup =
     | 'sign_in'
@@ -223,6 +230,18 @@ export default function Compliance({
                                                     {t(
                                                         `compliance.privacy.kinds.${row.kind}`,
                                                     )}
+                                                    {row.appeal?.reason ? (
+                                                        <span className="block font-normal text-reos-tone-warning-fg">
+                                                            {t(
+                                                                'compliance.privacy.appealReason',
+                                                                {
+                                                                    reason: row
+                                                                        .appeal
+                                                                        .reason,
+                                                                },
+                                                            )}
+                                                        </span>
+                                                    ) : null}
                                                     {row.details ? (
                                                         <span
                                                             className="line-clamp-2 block font-normal text-muted-foreground"
@@ -253,6 +272,22 @@ export default function Compliance({
                                                             )}
                                                         </span>
                                                     ) : null}
+                                                    {row.appeal?.status ===
+                                                        'open' &&
+                                                    row.appeal.due_at ? (
+                                                        <span className="block font-semibold">
+                                                            {t(
+                                                                'compliance.privacy.appealDue',
+                                                                {
+                                                                    date: date(
+                                                                        row
+                                                                            .appeal
+                                                                            .due_at,
+                                                                    ),
+                                                                },
+                                                            )}
+                                                        </span>
+                                                    ) : null}
                                                     {row.extended ? (
                                                         <span className="block text-muted-foreground">
                                                             {t(
@@ -270,14 +305,22 @@ export default function Compliance({
                                                             ],
                                                         )}
                                                     >
-                                                        {t(
-                                                            `compliance.privacy.statuses.${row.status}`,
-                                                        )}
+                                                        {row.appeal?.status ===
+                                                        'open'
+                                                            ? t(
+                                                                  'compliance.privacy.statuses.appealed',
+                                                              )
+                                                            : t(
+                                                                  `compliance.privacy.statuses.${row.status}`,
+                                                              )}
                                                     </span>
                                                 </td>
                                                 <td className={td}>
-                                                    {waiting(row) &&
-                                                    row.status !== 'hold' ? (
+                                                    {(waiting(row) &&
+                                                        row.status !==
+                                                            'hold') ||
+                                                    row.appeal?.status ===
+                                                        'open' ? (
                                                         <PrivacyActions
                                                             row={row}
                                                             onStart={() =>
@@ -672,9 +715,12 @@ function PrivacyActions({
         kind: t(`compliance.privacy.kinds.${row.kind}`),
         person: row.person ?? '',
     };
-    const choices: DialogAction[] = row.extended
-        ? ['done', 'decline']
-        : ['done', 'decline', 'extend'];
+    const choices: DialogAction[] =
+        row.appeal?.status === 'open'
+            ? ['uphold', 'reverse']
+            : row.extended
+              ? ['done', 'decline']
+              : ['done', 'decline', 'extend'];
 
     return (
         <DropdownMenu>
@@ -688,7 +734,7 @@ function PrivacyActions({
                 </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-                {row.status === 'open' ? (
+                {row.status === 'open' && row.appeal?.status !== 'open' ? (
                     <DropdownMenuItem onSelect={onStart}>
                         {t('compliance.privacy.actions.start')}
                     </DropdownMenuItem>

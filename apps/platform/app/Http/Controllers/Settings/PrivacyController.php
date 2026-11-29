@@ -22,12 +22,22 @@ final class PrivacyController extends Controller
     public function store(Request $request, #[CurrentUser] User $user, PrivacyRequests $privacy): RedirectResponse
     {
         $validated = $request->validate([
-            'kind' => ['required', Rule::in([PrivacyRequest::ACCESS, PrivacyRequest::CORRECT])],
+            'kind' => ['required', Rule::in([PrivacyRequest::ACCESS, PrivacyRequest::CORRECT, PrivacyRequest::OPT_OUT])],
             'details' => ['nullable', 'required_if:kind,correct', 'string', 'max:2000'],
         ]);
 
         $privacy->submit($user, (string) $validated['kind'], isset($validated['details']) && is_string($validated['details']) ? $validated['details'] : null);
         Inertia::flash('toast', ['type' => 'success', 'message' => __('privacy.sent.'.$validated['kind'])]);
+
+        return back();
+    }
+
+    /** Appeal a declined request (B18.1a, §541.053): REOS answers in writing within 60 days. */
+    public function appeal(Request $request, PrivacyRequest $privacyRequest, #[CurrentUser] User $user, PrivacyRequests $privacy): RedirectResponse
+    {
+        $validated = $request->validate(['reason' => ['required', 'string', 'max:2000']]);
+        $privacy->appeal($user, $privacyRequest, (string) $validated['reason']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('privacy.appealSent', ['days' => PrivacyRequests::APPEAL_DAYS])]);
 
         return back();
     }

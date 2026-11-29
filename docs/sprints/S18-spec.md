@@ -138,6 +138,28 @@
 - Content approvals, AI and credit settings, provider categories, plans and pricing, releases, TDPSA requests.
 - Carried in: moderation of provider reviews and agent feedback; commission splits per closing on the closings report.
 - **Done when:** every back-office web screen is live.
+- **Split:** B18.1a (moderation; TDPSA appeals, opt-out and deadlines) and B18.1b (commission splits per closing; the back-office gap check).
+- **As built, B18.1a** (ADR 0092):
+  - **Data:** `provider_reviews` gains report and moderation columns; `agent_feedback` gains moderation columns; `privacy_requests` gains the appeal columns.
+  - **Service:**
+    - `App\Moderation\Moderation`: the queue, and keep or remove with a note, telling the reporter;
+    - `App\ProviderNetwork\ProviderReviews`: a provider's reviews, and report or take back;
+    - removed reviews leave the directory and its averages, and kept feedback counts again;
+    - `PrivacyRequests` gains `appeal`, `decideAppeal` and `dueSoon`, the `opt_out` kind, and a refusal of late extensions;
+    - `reos:privacy:deadlines` runs daily; `PrivacyDeadlinesDue` notification.
+  - **API:** `/api/v1/provider/reviews` and `/provider/reviews/{review}/report` (POST, DELETE).
+  - **Web:**
+    - back office **Moderation** (new nav item);
+    - Compliance shows appeals with their deadline, and Uphold or Reverse;
+    - Settings › Your data gains Opt out and Appeal;
+    - providers get **Reviews** (new nav item).
+  - **Phone:** Reviews for providers, from Me.
+  - **Tests:**
+    - Ravi Patel reports Ava's one-star review of Patel Inspections. It stays up until Ops removes it with a note; then it leaves the directory, the average becomes 5, Ravi is told, and the decision is audited and final;
+    - other providers and agents are kept out;
+    - a kept agent rating counts again and can't be re-reported;
+    - Rosa appeals a declined correction and gets a 60-day deadline. Ops must write a reason to uphold, and the mail links to the Attorney General. Reversing reopens the request. A late appeal is refused;
+    - an opt-out request opens normally; a late extension is refused; the daily reminder counts the late request.
 
 ### B18.2 Health dashboards (Team B)
 

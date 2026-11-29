@@ -18,6 +18,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $provider_request_id
  * @property int $rating 1 to 5
  * @property string|null $body
+ * @property Carbon|null $reported_at reported by the provider (B18.1a)
+ * @property string|null $report_reason
+ * @property string|null $moderation kept or removed by REOS (B18.1a)
+ * @property int|null $moderated_by
+ * @property Carbon|null $moderated_at
+ * @property string|null $moderation_note
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property-read User $agent
@@ -28,7 +34,7 @@ final class ProviderReview extends Model
 
     protected function casts(): array
     {
-        return ['rating' => 'integer'];
+        return ['rating' => 'integer', 'reported_at' => 'datetime', 'moderated_at' => 'datetime'];
     }
 
     /** @return BelongsTo<User, $this> */

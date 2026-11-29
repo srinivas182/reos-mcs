@@ -130,6 +130,8 @@ import { index as mentorWorkspace } from '@/routes/mentoring';
 import { index as brokerChallenges } from '@/routes/organisation/challenges';
 import { index as podIndex } from '@/routes/pod';
 import { index as instructorQuestions } from '@/routes/instructor/questions';
+import { index as moderationIndex } from '@/routes/moderation';
+import { index as providerReviews } from '@/routes/provider-reviews';
 import {
     insights as teachingInsights,
     reviews as teachingReviews,
@@ -201,6 +203,7 @@ export type NavLabel =
     | 'myAssociation'
     | 'schoolSettings'
     | 'insights'
+    | 'moderation'
     | 'reviews'
     | 'community'
     | 'results'
@@ -409,6 +412,8 @@ export function roleNavigation(
             ),
             // Coordinators' files (B17.1, provider screens 14–15): deals shared until closing.
             item('myFiles', FolderOpen, providerFiles(), '/provider/files'),
+            // What agents said, with Report (B18.1a).
+            item('reviews', Star, providerReviews(), '/provider/reviews'),
             messages,
             // Joining and the profile agents see (B15.2 and B15.3, provider screens 1–7).
             item('providerJoin', ListChecks, providerJoin(), '/provider/join'),
@@ -669,6 +674,8 @@ export function roleNavigation(
             ),
             planned('platformHealth'),
             item('complianceAndAudit', ShieldCheck, complianceIndex()),
+            // Reported reviews and feedback (B18.1a).
+            item('moderation', Flag, moderationIndex(), '/admin/moderation'),
         ],
     };
 

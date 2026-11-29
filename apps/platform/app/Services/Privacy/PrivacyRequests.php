@@ -8,9 +8,11 @@ use App\Models\PrivacyRequest;
 use App\Models\User;
 use App\Notifications\PrivacyRequestUpdated;
 use App\Services\Audit\AuditLogger;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * Privacy requests under the Texas Data Privacy and Security Act (A4.3b,
@@ -32,11 +34,20 @@ final readonly class PrivacyRequests
 
     public const LINK_DAYS = 7;
 
+    /** Days the person has to appeal a decline, and REOS has to answer an appeal (§541.053(b)). */
+    public const APPEAL_DAYS = 60;
+
+    /** The Attorney General's online complaint form, given when an appeal is denied (§541.053(d), §541.152). */
+    public const AG_COMPLAINTS = 'https://www.texasattorneygeneral.gov/consumer-protection/file-consumer-complaint/consumer-privacy-rights/texas-data-privacy-and-security-act';
+
+    /** Days before a deadline that REOS's team is reminded. */
+    public const WARN_DAYS = 7;
+
     public function __construct(private AuditLogger $audit, private DataExport $export) {}
 
     public function submit(User $user, string $kind, ?string $details): PrivacyRequest
     {
-        if (! in_array($kind, [PrivacyRequest::ACCESS, PrivacyRequest::CORRECT], true)) {
+        if (! in_array($kind, [PrivacyRequest::ACCESS, PrivacyRequest::CORRECT, PrivacyRequest::OPT_OUT], true)) {
             throw ValidationException::withMessages(['kind' => __('privacy.errors.kind')]);
         }
 
@@ -80,6 +91,7 @@ final readonly class PrivacyRequests
             'name' => null,
             'email' => null,
             'details' => null,
+            'appeal_reason' => null,
         ]);
     }
 
@@ -115,8 +127,9 @@ final readonly class PrivacyRequests
                 ? $this->prepareExport($request, $actor)
                 : $this->finish($request, PrivacyRequest::DONE, $note, $actor),
             'decline' => $this->finish($request, PrivacyRequest::DECLINED, $note ?? throw ValidationException::withMessages(['note' => __('privacy.errors.reason')]), $actor),
-            'extend' => $request->extended
-                ? throw ValidationException::withMessages(['request' => __('privacy.errors.extended')])
+            // The extension and its reason must reach the person within the first 45 days (§541.052(b)).
+            'extend' => $request->extended || $request->due_at->isPast()
+                ? throw ValidationException::withMessages(['request' => __($request->extended ? 'privacy.errors.extended' : 'privacy.errors.tooLate')])
                 : $this->move($request, [
                     'due_at' => $request->due_at->copy()->addDays(self::DAYS),
                     'extended' => true,
@@ -124,6 +137,73 @@ final readonly class PrivacyRequests
                 ], $actor),
             default => throw ValidationException::withMessages(['action' => __('privacy.errors.action')]),
         };
+    }
+
+    /**
+     * The person appeals a decline (§541.053): within 60 days of it, once.
+     *
+     * @throws ValidationException
+     */
+    public function appeal(User $user, PrivacyRequest $request, string $reason): PrivacyRequest
+    {
+        if ($request->user_id !== $user->id) {
+            throw new NotFoundHttpException;
+        }
+        if ($request->status !== PrivacyRequest::DECLINED || $request->appeal_status !== null) {
+            throw ValidationException::withMessages(['request' => __('privacy.errors.cannotAppeal')]);
+        }
+        if ($request->completed_at !== null && $request->completed_at->copy()->addDays(self::APPEAL_DAYS)->isPast()) {
+            throw ValidationException::withMessages(['request' => __('privacy.errors.appealLate')]);
+        }
+
+        $request->forceFill(['appealed_at' => now(), 'appeal_reason' => mb_substr(trim($reason), 0, 2000), 'appeal_due_at' => now()->addDays(self::APPEAL_DAYS), 'appeal_status' => 'open'])->save();
+        $this->audit->record('privacy.appealed', self::AUDIT_SUBJECT, (string) $request->id, ['kind' => $request->kind, 'due' => $request->appeal_due_at?->toDateString()], $user);
+        $user->notify(new PrivacyRequestUpdated($request));
+
+        return $request;
+    }
+
+    /**
+     * REOS answers an appeal in writing: uphold (the decline stands, with the
+     * Attorney General's complaint form) or reverse (the request reopens).
+     *
+     * @throws ValidationException
+     */
+    public function decideAppeal(PrivacyRequest $request, bool $reverse, string $response, User $actor): PrivacyRequest
+    {
+        if (! $request->appealOpen()) {
+            throw ValidationException::withMessages(['request' => __('privacy.errors.noAppeal')]);
+        }
+
+        $changes = ['appeal_status' => $reverse ? 'reversed' : 'upheld', 'appeal_response' => $response, 'appeal_decided_at' => now(), 'appeal_decided_by' => $actor->id];
+
+        if ($reverse) {
+            // Reopened, to be done by the appeal's own deadline.
+            $changes += ['status' => PrivacyRequest::IN_PROGRESS, 'completed_at' => null, 'due_at' => $request->appeal_due_at ?? now()->addDays(self::DAYS), 'handled_by' => $actor->id];
+        }
+
+        $request->forceFill($changes)->save();
+        $this->audit->record('privacy.appeal_decided', self::AUDIT_SUBJECT, (string) $request->id, ['kind' => $request->kind, 'after' => $request->appeal_status], $actor);
+        $this->tell($request);
+
+        return $request;
+    }
+
+    /**
+     * What's due soon or late: waiting requests and open appeals due within
+     * 7 days, soonest first.
+     *
+     * @return Collection<int, PrivacyRequest>
+     */
+    public function dueSoon(): Collection
+    {
+        $by = now()->addDays(self::WARN_DAYS);
+
+        return PrivacyRequest::query()
+            ->where(static fn ($q) => $q
+                ->where(static fn ($w) => $w->whereIn('status', [PrivacyRequest::OPEN, PrivacyRequest::IN_PROGRESS])->where('due_at', '<=', $by))
+                ->orWhere(static fn ($a) => $a->where('appeal_status', 'open')->where('appeal_due_at', '<=', $by)))
+            ->orderByRaw('coalesce(appeal_due_at, due_at)')->limit(100)->get();
     }
 
     private function create(User $user, string $kind, ?string $details, string $status): PrivacyRequest

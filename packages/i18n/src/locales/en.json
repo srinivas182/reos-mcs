@@ -122,7 +122,8 @@
     "myAssociation": "My association",
     "schoolSettings": "Settings",
     "insights": "Insights",
-    "reviews": "Reviews"
+    "reviews": "Reviews",
+    "moderation": "Moderation"
   },
   "tour": {
     "stepOf": "Step {{step}} of {{total}}",
@@ -2454,7 +2455,12 @@
         "ce_report.student_asked": "Asked a student to check their license",
         "school.settings_changed": "Changed school settings",
         "teaching.nudged": "Nudged students about a topic",
-        "teaching.review_replied": "Replied to a session review"
+        "teaching.review_replied": "Replied to a session review",
+        "moderation.decided": "Decided a reported rating",
+        "provider_review.reported": "Reported a review",
+        "provider_review.unreported": "Took back a review report",
+        "privacy.appealed": "Appealed a privacy decision",
+        "privacy.appeal_decided": "Decided a privacy appeal"
       }
     }
   },
@@ -3210,7 +3216,8 @@
     "kinds": {
       "access": "See my data",
       "correct": "Correct my data",
-      "delete": "Delete my account"
+      "delete": "Delete my account",
+      "opt_out": "Opt out of ads, sale or profiling"
     },
     "statuses": {
       "open": "Received",
@@ -3222,7 +3229,8 @@
     },
     "sent": {
       "access": "Your data file is ready. We emailed you the link.",
-      "correct": "Request sent. We'll email you when it's done."
+      "correct": "Request sent. We'll email you when it's done.",
+      "opt_out": "Request sent. REOS doesn't sell your data or use it for targeted ads, and we'll confirm that in writing."
     },
     "errors": {
       "kind": "Choose what you'd like us to do.",
@@ -3231,7 +3239,11 @@
       "closed": "This request is already closed.",
       "reason": "Add a note the person will see.",
       "extended": "This request was already extended once.",
-      "action": "That isn't something you can do with this request."
+      "action": "That isn't something you can do with this request.",
+      "cannotAppeal": "Only a declined request can be appealed, once.",
+      "appealLate": "The time to appeal this decision has passed.",
+      "noAppeal": "This request has no open appeal.",
+      "tooLate": "An extension must be sent before the first deadline."
     },
     "mail": {
       "received": {
@@ -3248,15 +3260,42 @@
       },
       "declined": {
         "subject": "We couldn't complete your request: {{kind}}",
-        "body": "We're sorry we couldn't do this."
+        "body": "We're sorry we couldn't do this. You can appeal within {{days}} days from Settings › Profile › Your data."
       },
       "note": "Note from REOS: {{note}}",
       "download": "Download my data",
-      "linkDays": "The link works for {{days}} days."
+      "linkDays": "The link works for {{days}} days.",
+      "appealed": {
+        "subject": "We received your appeal: {{kind}}",
+        "body": "We'll answer in writing by {{date}}."
+      },
+      "upheld": {
+        "subject": "Your appeal was decided: {{kind}}",
+        "body": "After review, the decision stands. If you disagree, you can contact the Texas Attorney General."
+      },
+      "reversed": {
+        "subject": "Your appeal was accepted: {{kind}}",
+        "body": "We're acting on your request and will finish by {{date}}."
+      },
+      "appeal": "Appeal this decision",
+      "attorneyGeneral": "Contact the Texas Attorney General"
     },
     "inbox": {
       "updated": "Your privacy request was updated"
-    }
+    },
+    "optOut": "Opt out of targeted ads, sale or profiling",
+    "optOutHint": "REOS doesn't sell personal data or use it for targeted advertising. You can still ask, and we'll confirm in writing.",
+    "appeal": "Appeal this decision",
+    "appealLabel": "Why should REOS reconsider?",
+    "appealSend": "Send appeal",
+    "appealSent": "Appeal sent. REOS will answer in writing within {{days}} days.",
+    "appealHint": "You can appeal within {{days}} days of the decision.",
+    "appealStatuses": {
+      "open": "Appeal received · we'll answer by {{date}}",
+      "upheld": "Appeal decided: the decision stands",
+      "reversed": "Appeal decided: we're acting on your request"
+    },
+    "attorneyGeneral": "Contact the Texas Attorney General"
   },
   "compliance": {
     "title": "Compliance and audit",
@@ -3275,7 +3314,8 @@
       "kinds": {
         "access": "Download my data",
         "correct": "Correct data",
-        "delete": "Delete account"
+        "delete": "Delete account",
+        "opt_out": "Opt out"
       },
       "statuses": {
         "open": "Open",
@@ -3283,7 +3323,8 @@
         "hold": "In 30-day hold",
         "done": "Done",
         "declined": "Declined",
-        "withdrawn": "Withdrawn"
+        "withdrawn": "Withdrawn",
+        "appealed": "Appealed"
       },
       "deletedAccount": "Deleted account",
       "overdue": "Overdue",
@@ -3292,7 +3333,9 @@
         "start": "Start",
         "done": "Mark done",
         "decline": "Decline",
-        "extend": "Extend 45 days"
+        "extend": "Extend 45 days",
+        "uphold": "Uphold the decline",
+        "reverse": "Reverse and act"
       },
       "dialog": {
         "done": {
@@ -3306,6 +3349,14 @@
         "extend": {
           "title": "Extend by {{days}} days",
           "body": "Allowed once when reasonably necessary. {{person}} gets an email with your reason and the new date."
+        },
+        "uphold": {
+          "title": "Uphold the decline",
+          "body": "{{person}} gets your written reasons and the Texas Attorney General's complaint form."
+        },
+        "reverse": {
+          "title": "Reverse and act on the request",
+          "body": "The request ({{kind}}) reopens, due by the appeal's deadline. {{person}} gets your note."
         }
       },
       "note": "Note for the person",
@@ -3318,7 +3369,13 @@
       "dataMap": "Data map",
       "reviewed": "Up to date · {{date}}",
       "manage": "Manage",
-      "manageFor": "Manage {{kind}} for {{person}}"
+      "manageFor": "Manage {{kind}} for {{person}}",
+      "appealDue": "Appeal due {{date}}",
+      "appealReason": "Appeal: {{reason}}",
+      "deadlines": {
+        "title": "{{count}} privacy requests or appeals due within 7 days",
+        "late": "{{count}} are late."
+      }
     },
     "rules": {
       "title": "Platform rules",
@@ -10625,7 +10682,8 @@
     },
     "errors": {
       "notVerified": "You can rate an agent only after a closing they were on.",
-      "already": "You've already rated this agent for this deal."
+      "already": "You've already rated this agent for this deal.",
+      "decided": "REOS already decided this report."
     }
   },
   "roleplay": {
@@ -12476,6 +12534,61 @@
       "sent": "Nudge sent to {{count}} students.",
       "atRisk": "Students at risk ({{count}})",
       "saved": "Reply saved. The student has been told."
+    }
+  },
+  "moderation": {
+    "title": "Moderation",
+    "purpose": "Ratings people reported: provider reviews and agent feedback. Keep the rating or remove it; the person who reported is told.",
+    "waiting": "Waiting for a decision",
+    "decidedTitle": "Decided recently",
+    "empty": {
+      "title": "Nothing to review",
+      "description": "Reported reviews and feedback appear here."
+    },
+    "kinds": {
+      "provider_review": "Provider review",
+      "agent_feedback": "Agent feedback"
+    },
+    "about": "About {{name}}",
+    "by": "By {{name}}",
+    "rating": "{{rating}} of 5",
+    "reason": "Reported because: {{reason}}",
+    "keep": "Keep",
+    "remove": "Remove",
+    "note": "Note for the person who reported",
+    "noteHint": "Required to remove. Plain words: which rule it broke.",
+    "save": "Save decision",
+    "cancel": "Cancel",
+    "decisions": {
+      "kept": "Kept",
+      "removed": "Removed"
+    },
+    "decided": "Decision saved. The person who reported was told.",
+    "errors": {
+      "decided": "This report was already decided."
+    },
+    "notice": {
+      "kept": "REOS reviewed your report: the rating stays",
+      "removed": "REOS reviewed your report: the rating was removed"
+    },
+    "provider": {
+      "title": "Reviews",
+      "purpose": "What agents said about working with you. Report a review that breaks the rules; it stays up until REOS decides.",
+      "average": "{{average}} average · {{count}} reviews",
+      "report": "Report",
+      "reasonLabel": "Why are you reporting this review by {{name}}?",
+      "send": "Send report",
+      "cancel": "Cancel",
+      "undo": "Take report back",
+      "pending": "Reported · waiting for REOS",
+      "kept": "REOS kept this review",
+      "removed": "REOS removed this review",
+      "stars": "{{count}} of 5 stars",
+      "reported": "Report sent. REOS will decide and tell you.",
+      "empty": {
+        "title": "No reviews yet",
+        "description": "Agents can review you 30 days after you connect."
+      }
     }
   }
 }
