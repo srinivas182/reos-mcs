@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use App\Authorization\Role;
+use App\Connections\ConnectorRegistry;
+use App\Integrations\IntegrationMode;
 use App\Jobs\BroadcastIntegrationStatus;
 use App\Models\PlatformAlert;
 use App\Models\PushDevice;
@@ -41,6 +43,8 @@ it('shows a pause in the apps in under a minute (the done-when)', function () {
     // The cache is dropped at once, and phones get a silent update.
     $this->actingAs($this->james, 'sanctum')->getJson('/api/v1/integrations/live')->assertOk()->assertJsonPath('data.paused', ['google-calendar']);
     Queue::assertPushed(BroadcastIntegrationStatus::class, fn (BroadcastIntegrationStatus $job) => $job->paused === ['google-calendar']);
+    // Syncs and writes stop at once: the connector's run mode is Off while paused.
+    expect(app(ConnectorRegistry::class)->mode('google-calendar'))->toBe(IntegrationMode::Off);
     $this->actingAs($this->james, 'sanctum')->getJson('/api/v1/catalogue')->assertOk();
 
     $this->actingAs($this->ops)->withSession(['auth.password_confirmed_at' => time()])->put('/admin/integrations/google-calendar/pause', ['paused' => false]);

@@ -69,6 +69,15 @@ describe('provider reviews', function () {
         $this->actingAs($this->ops)->patch("/admin/moderation/provider_review/{$this->bad->uuid}", ['decision' => 'keep'])->assertSessionHasErrors('decision');
     });
 
+    it('shows the provider their reviews on the web, with Report and Take back', function () {
+        $this->actingAs($this->patelUser)->get('/provider/reviews')->assertOk()->assertInertia(fn (Assert $page) => $page->component('provider/reviews')
+            ->where('reviews.average', 3)->has('reviews.reviews', 2));
+        $this->actingAs($this->patelUser)->post("/provider/reviews/{$this->bad->uuid}/report", ['reason' => 'Not about an inspection.'])->assertRedirect();
+        expect($this->bad->refresh()->reported_at)->not->toBeNull();
+        $this->actingAs($this->patelUser)->delete("/provider/reviews/{$this->bad->uuid}/report")->assertRedirect();
+        expect($this->bad->refresh()->reported_at)->toBeNull();
+    });
+
     it('keeps another provider and agents out', function () {
         $other = User::factory()->withRole(Role::Provider)->create();
         $this->actingAs($other, 'sanctum')->postJson("/api/v1/provider/reviews/{$this->bad->uuid}/report", ['reason' => 'x'])->assertNotFound();
