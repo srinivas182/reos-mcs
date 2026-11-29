@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Accounting\QuickBooksExports;
 use App\Accounting\SimulatedQuickBooks;
+use App\Associations\AssociationActivities;
 use App\Authorization\Role;
 use App\Billing\Ledger\Ledger;
 use App\Billing\Plans;
@@ -26,6 +27,7 @@ use App\Integrations\IntegrationMode;
 use App\Licences\Ce\CeReporting;
 use App\Models\AccountingConnection;
 use App\Models\AgentPage;
+use App\Models\AssociationProgramEnrolment;
 use App\Models\AuditEvent;
 use App\Models\BrokerOffer;
 use App\Models\BrokerQuestion;
@@ -78,6 +80,7 @@ use App\Sso\SsoProtocol;
 use App\Tenancy\Tenancy;
 use App\VirtualBroker\PolicyKnowledge;
 use App\VirtualBroker\VirtualBroker;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Routing\Route as LaravelRoute;
@@ -874,6 +877,44 @@ function adminActions(): array
             [$tr, $karen] = auditAssociation();
 
             return auditCase($karen, 'POST', '/association/member-ce/nudge', tenant: $tr->id);
+        },
+        // Association events with CE and programs (A18.1b).
+        'association.events.store' => function () {
+            [$tr, $karen] = auditAssociation();
+
+            return auditCase($karen, 'POST', '/association/events', ['title' => 'Legal Update I', 'format' => 'online', 'join_url' => 'https://meet.example.com/lu1', 'starts_at' => now()->addDays(3)->toIso8601String(), 'minutes' => 240], tenant: $tr->id);
+        },
+        'association.events.destroy' => function () {
+            [$tr, $karen] = auditAssociation();
+            $event = app(AssociationActivities::class)->schedule($tr, $karen, ['title' => 'Forecast', 'about' => null, 'format' => 'online', 'starts_at' => CarbonImmutable::now()->addDays(3), 'minutes' => 60, 'place' => null, 'join_url' => 'https://meet.example.com/f', 'capacity' => null, 'ce_course_number' => null, 'ce_hours' => null, 'ce_course_code' => null]);
+
+            return auditCase($karen, 'DELETE', "/association/events/{$event->uuid}", tenant: $tr->id);
+        },
+        'association.events.attendance' => function () {
+            [$tr, $karen] = auditAssociation();
+            $event = app(AssociationActivities::class)->schedule($tr, $karen, ['title' => 'Forecast', 'about' => null, 'format' => 'online', 'starts_at' => CarbonImmutable::now()->addMinutes(5), 'minutes' => 60, 'place' => null, 'join_url' => 'https://meet.example.com/f', 'capacity' => null, 'ce_course_number' => null, 'ce_hours' => null, 'ce_course_code' => null]);
+            test()->travel(10)->minutes();
+
+            return auditCase($karen, 'PUT', "/association/events/{$event->uuid}/attendance", ['user_ids' => []], tenant: $tr->id);
+        },
+        'association.programs.store' => function () {
+            [$tr, $karen] = auditAssociation();
+
+            return auditCase($karen, 'POST', '/association/programs', ['title' => 'New Agent Success Program', 'audience' => 'new_agents'], tenant: $tr->id);
+        },
+        'association.programs.status' => function () {
+            [$tr, $karen] = auditAssociation();
+            $program = app(AssociationActivities::class)->createProgram($tr, $karen, ['title' => 'Leadership Academy', 'about' => null, 'audience' => 'brokers', 'starts_on' => null, 'ends_on' => null, 'capacity' => null]);
+
+            return auditCase($karen, 'PUT', "/association/programs/{$program->uuid}/status", ['status' => 'closed'], tenant: $tr->id);
+        },
+        'association.programs.completion' => function () {
+            [$tr, $karen] = auditAssociation();
+            $program = app(AssociationActivities::class)->createProgram($tr, $karen, ['title' => 'Leadership Academy', 'about' => null, 'audience' => 'brokers', 'starts_on' => null, 'ends_on' => null, 'capacity' => null]);
+            $ava = User::factory()->withRole(Role::Agent)->create();
+            app(Tenancy::class)->asPlatform(fn () => AssociationProgramEnrolment::query()->create(['organisation_id' => $tr->id, 'association_program_id' => $program->id, 'user_id' => $ava->id, 'status' => 'enrolled']));
+
+            return auditCase($karen, 'PUT', "/association/programs/{$program->uuid}/completion", ['user_id' => $ava->id, 'completed' => true], tenant: $tr->id);
         },
         // QuickBooks Online (B17.3): connect, map the accounts, export, disconnect.
         'accounting.connect' => function () {

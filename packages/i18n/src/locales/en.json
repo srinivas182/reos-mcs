@@ -115,7 +115,11 @@
     "communities": "Communities",
     "accounting": "QuickBooks",
     "members": "Members",
-    "memberCe": "Member CE"
+    "memberCe": "Member CE",
+    "events": "Events",
+    "programs": "Programs",
+    "reports": "Reports",
+    "myAssociation": "My association"
   },
   "tour": {
     "stepOf": "Step {{step}} of {{total}}",
@@ -2434,7 +2438,13 @@
         "accounting.connect_started": "Started connecting QuickBooks",
         "association.members_synced": "Synced association members",
         "association.member_linked": "Linked a member record",
-        "association.ce_nudged": "Nudged members about CE"
+        "association.ce_nudged": "Nudged members about CE",
+        "association.event_scheduled": "Scheduled an association event",
+        "association.event_cancelled": "Cancelled an association event",
+        "association.event_attendance": "Saved event attendance and CE",
+        "association.program_created": "Created a program",
+        "association.program_status": "Opened or closed a program",
+        "association.program_completed": "Marked a program completed"
       }
     }
   },
@@ -12199,7 +12209,137 @@
       "noFeed": "The membership system isn't connected yet. Import a CSV instead.",
       "columns": "The file needs a {{column}} column.",
       "tooMany": "Up to {{max}} rows per file.",
-      "row": "Row {{row}} needs an NRDS number, first name and last name."
+      "row": "Row {{row}} needs an NRDS number, first name and last name.",
+      "ceBoth": "For CE, give the course number and its hours together.",
+      "notYet": "Attendance can be saved once the event has started.",
+      "closed": "This event has already started or was cancelled.",
+      "full": "This is full.",
+      "programClosed": "This program isn't taking new members."
+    },
+    "events": {
+      "title": "Events",
+      "purpose": "Events for your members, online or in person. CE events put the completion in each attendee's CE wallet.",
+      "schedule": "Schedule an event",
+      "scheduled": "Event scheduled.",
+      "eventTitle": "Title",
+      "about": "What it covers",
+      "format": "Format",
+      "formats": {
+        "online": "Online",
+        "in_person": "In person"
+      },
+      "startsAt": "Starts",
+      "minutes": "Length (minutes)",
+      "place": "Address",
+      "joinUrl": "Join link (https)",
+      "capacity": "Seats (optional)",
+      "ceCourse": "TREC course number (for CE)",
+      "ceHours": "CE hours",
+      "ceCode": "Counts as (optional)",
+      "ceCodeNone": "An elective",
+      "ceHint": "Leave the course number empty for an event that isn't for CE.",
+      "ceNote": "Counts for {{hours}} CE hours (course {{course}}).",
+      "notCe": "Not for CE.",
+      "when": "{{date}} · {{minutes}} min",
+      "going_one": "{{count}} registered",
+      "going_other": "{{count}} registered",
+      "attended": "{{count}} came",
+      "statuses": {
+        "scheduled": "Scheduled",
+        "done": "Done",
+        "cancelled": "Cancelled"
+      },
+      "cancel": "Cancel {{title}}",
+      "cancelled": "Event cancelled.",
+      "roster": "Who's registered",
+      "rosterFor": "Who's registered for {{title}}",
+      "rosterEmpty": "No one has registered yet.",
+      "attendedFor": "{{name}} came",
+      "saveAttendance": "Save attendance",
+      "attendanceSaved": "Attendance saved: {{attended}} came, {{ce}} CE completions issued.",
+      "empty": "No events yet",
+      "emptyHint": "Schedule an event; your members register from the app."
+    },
+    "programs": {
+      "title": "Programs",
+      "purpose": "Programs your members join, and the sponsorships that fund candidates' AI help.",
+      "create": "Create a program",
+      "created": "Program created.",
+      "programTitle": "Title",
+      "about": "About",
+      "audience": "For",
+      "audiences": {
+        "all": "All members",
+        "new_agents": "New agents",
+        "brokers": "Brokers"
+      },
+      "startsOn": "Starts on",
+      "endsOn": "Ends on",
+      "capacity": "Places (optional)",
+      "enrolled": "{{enrolled}} enrolled, {{completed}} completed",
+      "statuses": {
+        "open": "Open",
+        "closed": "Closed"
+      },
+      "close": "Close {{title}}",
+      "reopen": "Reopen {{title}}",
+      "members": "Members in {{title}}",
+      "membersEmpty": "No one has joined yet.",
+      "completedFor": "{{name}} completed",
+      "empty": "No programs yet",
+      "emptyHint": "Create a program, such as a new-agent program or a leadership academy."
+    },
+    "sponsorships": {
+      "title": "Sponsorships",
+      "purpose": "What your association funds for candidates: AI help credits and seats.",
+      "credits": "AI help credits left",
+      "seats": "Seats left",
+      "codes": "Sponsor codes",
+      "codeRow": "{{code}} · {{used}} of {{seats}} used",
+      "inactive": "Inactive",
+      "none": "No sponsorship yet",
+      "noneHint": "Ask REOS to set up a sponsor pool and codes for your candidates."
+    },
+    "reports": {
+      "title": "Reports",
+      "purpose": "How your members use REOS: sign-in, CE, events, programs and sponsorships.",
+      "members": "Members",
+      "signedIn": "Signed in to REOS",
+      "signInRate": "Sign-in rate",
+      "rate": "{{rate}}%",
+      "ce": "Member CE",
+      "events": "Events held",
+      "going": "Registrations",
+      "attended": "Came",
+      "ceHours": "CE hours earned at events",
+      "programs": "Open programs",
+      "enrolled": "Enrolled",
+      "completed": "Completed",
+      "credits": "AI help credits left",
+      "seats": "Seats left",
+      "codesUsed": "Sponsor codes used"
+    },
+    "mine": {
+      "title": "My association",
+      "purpose": "Events and programs from your association.",
+      "nrds": "Member NRDS {{id}}",
+      "events": "Events",
+      "programs": "Programs",
+      "register": "Register",
+      "registered": "You're registered.",
+      "unregister": "Can't go",
+      "unregistered": "Registration cancelled.",
+      "join": "Join online",
+      "full": "Full",
+      "enrol": "Join program",
+      "enrolled": "You've joined.",
+      "leave": "Leave program",
+      "left": "You left the program.",
+      "completed": "Completed",
+      "empty": "Not a member yet",
+      "emptyHint": "Sign in with your association login to see your association's events and programs.",
+      "noEvents": "No upcoming events.",
+      "noPrograms": "No open programs."
     }
   }
 }

@@ -74,6 +74,26 @@
     - James (behind on CE) is nudged once, not twice in a week;
     - another association's admin sees only its own members, and agents get 404.
 
+- **As built, A18.1b** (ADR 0089):
+  - **Data:** `association_events`, `association_event_registrations`, `association_programs` and `association_program_enrolments`, all with RLS.
+  - **Service:** `App\Associations\AssociationActivities`:
+    - events, with the CE number and hours given together;
+    - registration for active linked members only, with seats held under a lock;
+    - attendance creates the `association_event` CE completion, and unticking removes it;
+    - programs with joining, closing and completions;
+    - sponsorships (pools and codes) and reports;
+    - the member's view.
+  - **API:** `/api/v1/association/events` (list, schedule, cancel, roster, attendance), `/api/v1/association/programs` (list with sponsorships, create, status, enrolments, completion), `/api/v1/association/reports`, `/api/v1/me/associations` (and event registration, program enrolment).
+  - **Web:** Events, Programs (with sponsorships) and Reports for the association (nav items, were planned), and My association for members (agent nav).
+  - **Phone:** My association (events with the CE note, tap to register or join online, programs), a Me row for agents.
+  - **Tests:**
+    - Karen schedules "Legal Update I at Winter Conference" (4 CE hours, TREC 40123). Ava and Marcus register. After the event Karen ticks Ava: her CE wallet gets the 4-hour Legal Update I completion and Marcus gets none. Unticking removes it, and saving twice issues it once;
+    - reports show 1 event, 1 attended, 4 CE hours;
+    - CE number and hours must come together; seats are respected;
+    - dropped members and outsiders get 404;
+    - a closed program takes no one new;
+    - another association can't see these events or programs.
+
 ### A18.2 School admin (Team A)
 
 - CE reporting screens, rejected completions, sales and payouts, instructor management.

@@ -18,6 +18,7 @@ import {
     GraduationCap,
     House,
     Layers,
+    Landmark,
     LayoutGrid,
     Map as MapIcon,
     Megaphone,
@@ -56,8 +57,12 @@ import {
 import { dashboard } from '@/routes';
 import { show as brandingShow } from '@/routes/branding';
 import { index as accountingIndex } from '@/routes/accounting';
+import { reports as associationReports } from '@/routes/association';
+import { index as associationEvents } from '@/routes/association/events';
 import { index as associationMemberCe } from '@/routes/association/member-ce';
 import { index as associationMembers } from '@/routes/association/members';
+import { index as associationPrograms } from '@/routes/association/programs';
+import { index as myAssociation } from '@/routes/my-association';
 import { index as brokerageIntegrationsIndex } from '@/routes/brokerage-integrations';
 import { index as contactsIndex } from '@/routes/contacts';
 import { index as dealsIndex } from '@/routes/deals';
@@ -183,6 +188,10 @@ export type NavLabel =
     | 'myFiles'
     | 'members'
     | 'memberCe'
+    | 'events'
+    | 'programs'
+    | 'reports'
+    | 'myAssociation'
     | 'community'
     | 'results'
     | 'communities'
@@ -354,6 +363,8 @@ export function roleNavigation(
             item('podAndChallenges', Trophy, podIndex(), '/pod'),
             // Verified providers (B15.3): licence checked, areas and services.
             item('serviceProviders', Handshake, providersIndex(), '/providers'),
+            // The member's association: events and programs (A18.1b).
+            item('myAssociation', Landmark, myAssociation(), '/my-association'),
             // Communities led by providers, joined by link or QR code (B17.2).
             item('communities', UsersRound, communitiesIndex(), '/communities'),
             // Team leads to claim and split sheets to sign (A17.3).
@@ -582,11 +593,27 @@ export function roleNavigation(
                 associationMemberCe(),
                 '/association/member-ce',
             ),
-            planned('events'),
+            // Events with CE, programs and sponsorships, reports (A18.1b).
+            item(
+                'events',
+                CalendarDays,
+                associationEvents(),
+                '/association/events',
+            ),
             announcements,
-            planned('programs'),
+            item(
+                'programs',
+                GraduationCap,
+                associationPrograms(),
+                '/association/programs',
+            ),
             item('brandingAndDomain', Palette, brandingShow()),
-            planned('reports'),
+            item(
+                'reports',
+                ChartColumn,
+                associationReports(),
+                '/association/reports',
+            ),
         ],
         super_admin: [
             item('overview', House, dashboard()),

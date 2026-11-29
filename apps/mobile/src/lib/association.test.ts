@@ -1,0 +1,24 @@
+import { hasSeats, loadMyAssociations, setEnrolment, setRegistration } from './association';
+
+const mockApi = { GET: jest.fn(), POST: jest.fn(), DELETE: jest.fn() };
+jest.mock('@/lib/api', () => ({ api: () => mockApi }));
+
+describe('my association on the phone (A18.1b)', () => {
+  it('registers, cancels, joins and says when an event is full', async () => {
+    mockApi.GET.mockResolvedValueOnce({ data: { data: [{ id: 1, name: 'Texas REALTORS®', nrds_id: '108412233', events: [], programs: [] }] } });
+    await expect(loadMyAssociations()).resolves.toHaveLength(1);
+
+    mockApi.POST.mockResolvedValueOnce({ data: { going: true } });
+    await setRegistration('e1', true);
+    expect(mockApi.POST).toHaveBeenLastCalledWith('/me/associations/events/{event}/registration', { params: { path: { event: 'e1' } } });
+    mockApi.DELETE.mockResolvedValueOnce({ data: { going: false } });
+    await setRegistration('e1', false);
+    expect(mockApi.DELETE).toHaveBeenCalled();
+
+    mockApi.POST.mockResolvedValueOnce({ error: { errors: { program: ["This program isn't taking new members."] } } });
+    await expect(setEnrolment('p1', true)).rejects.toThrow("This program isn't taking new members.");
+
+    expect(hasSeats({ capacity: 2, going: 2 })).toBe(false);
+    expect(hasSeats({ capacity: null, going: 400 })).toBe(true);
+  });
+});

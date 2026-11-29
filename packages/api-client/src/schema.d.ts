@@ -28,6 +28,176 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/association/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Events
+         * @description Upcoming events and the last 90 days. `ce` is null for an event that isn't for CE.
+         */
+        get: operations["association.events.index"];
+        put?: never;
+        /**
+         * Schedule an event
+         * @description For CE, give the approved course number and its hours together (422 `ce_hours` otherwise).
+         */
+        post: operations["association.events.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/association/events/{event}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Cancel an event */
+        delete: operations["association.events.destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/association/events/{event}/roster": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Who's going */
+        get: operations["association.events.roster"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/association/events/{event}/attendance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Who came
+         * @description Each attendee of a CE event gets the completion in their CE wallet; someone unticked loses it. After the event only (422 `event`).
+         */
+        put: operations["association.events.attendance"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/association/programs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Programs and sponsorships
+         * @description The association's programs, and its sponsor pools and codes.
+         */
+        get: operations["association.programs.index"];
+        put?: never;
+        /** Create a program */
+        post: operations["association.programs.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/association/programs/{program}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Open or close a program */
+        put: operations["association.programs.status"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/association/programs/{program}/enrolments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Who's enrolled */
+        get: operations["association.programs.enrolments"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/association/programs/{program}/completion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Mark a member's program completed */
+        put: operations["association.programs.completion"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/association/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Reports
+         * @description Members and sign-in, CE across members, events, programs and sponsorships.
+         */
+        get: operations["association.reports"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/providers/near": {
         parameters: {
             query?: never;
@@ -4760,6 +4930,65 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/me/associations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My associations
+         * @description Each association the person is an active member of, with upcoming events and open programs, and their own registration and enrolment. A CE event says its course number and hours.
+         */
+        get: operations["me.associations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/associations/events/{event}/registration": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Register for an event
+         * @description 422 `event` when it's full or has started.
+         */
+        post: operations["me.associations.register"];
+        /** Cancel my registration */
+        delete: operations["me.associations.unregister"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/associations/programs/{program}/enrolment": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Join a program */
+        post: operations["me.associations.enrol"];
+        /** Leave a program */
+        delete: operations["me.associations.leave"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/notifications": {
         parameters: {
             query?: never;
@@ -8673,6 +8902,13 @@ export interface components {
             flashcard?: boolean;
         };
         /**
+         * App.Http.Requests.Communities.AttendanceRequest
+         * @description Who came to a session (B17.2).
+         */
+        "App.Http.Requests.Communities.AttendanceRequest": {
+            user_ids: number[];
+        };
+        /**
          * App.Http.Requests.Social.PostRequest
          * @description A social post: text, media, a link, the places it goes, and now, later or a draft (B11).
          */
@@ -8829,7 +9065,7 @@ export interface components {
         };
         /**
          * AttendanceRequest
-         * @description Who came to a session (B17.2).
+         * @description Who came to an association event (A18.1b).
          */
         AttendanceRequest: {
             user_ids: number[];
@@ -9087,6 +9323,14 @@ export interface components {
         CommunityRequest: {
             name: string;
             about?: string | null;
+        };
+        /**
+         * CompletionRequest
+         * @description Mark a member's program completed, or not (A18.1b).
+         */
+        CompletionRequest: {
+            user_id: number;
+            completed: boolean;
         };
         /** ConnectionResource */
         ConnectionResource: {
@@ -9348,6 +9592,26 @@ export interface components {
          */
         DutiesRequest: {
             duties: ("approve_posts" | "answer_escalations" | "manage_policies" | "sponsor_agents")[];
+        };
+        /**
+         * EventRequest
+         * @description An association event (A18.1b): for CE only with an approved course number and its hours.
+         */
+        EventRequest: {
+            title: string;
+            about?: string | null;
+            /** @enum {string} */
+            format: "online" | "in_person";
+            /** Format: date-time */
+            starts_at: string;
+            minutes: number;
+            place?: string | null;
+            /** Format: uri */
+            join_url?: string | null;
+            capacity?: number | null;
+            ce_course_number?: string | null;
+            ce_hours?: number | null;
+            ce_course_code?: string | null;
         };
         /** ExchangeSignInRequest */
         ExchangeSignInRequest: {
@@ -10008,6 +10272,29 @@ export interface components {
                 title: string;
                 minutes: number;
             }[];
+        };
+        /**
+         * ProgramRequest
+         * @description An association program (A18.1b).
+         */
+        ProgramRequest: {
+            title: string;
+            about?: string | null;
+            /** @enum {string} */
+            audience: "all" | "new_agents" | "brokers";
+            /** Format: date-time */
+            starts_on?: string | null;
+            /** Format: date-time */
+            ends_on?: string | null;
+            capacity?: number | null;
+        };
+        /**
+         * ProgramStatusRequest
+         * @description Open or close a program to new enrolments (A18.1b).
+         */
+        ProgramStatusRequest: {
+            /** @enum {string} */
+            status: "open" | "closed";
         };
         /**
          * ProviderLicenceRequest
@@ -10871,6 +11158,7 @@ export type SchemaAddLicenceRequest = components['schemas']['AddLicenceRequest']
 export type SchemaAgentPageRequest = components['schemas']['AgentPageRequest'];
 export type SchemaAgreementRequest = components['schemas']['AgreementRequest'];
 export type SchemaAnswerQuestionRequest = components['schemas']['AnswerQuestionRequest'];
+export type SchemaAppHttpRequestsCommunitiesAttendanceRequest = components['schemas']['App.Http.Requests.Communities.AttendanceRequest'];
 export type SchemaAppHttpRequestsSocialPostRequest = components['schemas']['App.Http.Requests.Social.PostRequest'];
 export type SchemaAppConfigResource = components['schemas']['AppConfigResource'];
 export type SchemaApprovalActionRequest = components['schemas']['ApprovalActionRequest'];
@@ -10897,6 +11185,7 @@ export type SchemaChooseCategoryRequest = components['schemas']['ChooseCategoryR
 export type SchemaChooseStateRequest = components['schemas']['ChooseStateRequest'];
 export type SchemaClassPollRequest = components['schemas']['ClassPollRequest'];
 export type SchemaCommunityRequest = components['schemas']['CommunityRequest'];
+export type SchemaCompletionRequest = components['schemas']['CompletionRequest'];
 export type SchemaConnectionResource = components['schemas']['ConnectionResource'];
 export type SchemaConnectionStatus = components['schemas']['ConnectionStatus'];
 export type SchemaConsentPurpose = components['schemas']['ConsentPurpose'];
@@ -10914,6 +11203,7 @@ export type SchemaDeclineProviderRequest = components['schemas']['DeclineProvide
 export type SchemaDefaultCrmRequest = components['schemas']['DefaultCrmRequest'];
 export type SchemaDeviceResource = components['schemas']['DeviceResource'];
 export type SchemaDutiesRequest = components['schemas']['DutiesRequest'];
+export type SchemaEventRequest = components['schemas']['EventRequest'];
 export type SchemaExchangeSignInRequest = components['schemas']['ExchangeSignInRequest'];
 export type SchemaFarmAreaRequest = components['schemas']['FarmAreaRequest'];
 export type SchemaFarmSendRequest = components['schemas']['FarmSendRequest'];
@@ -10965,6 +11255,8 @@ export type SchemaPostRequest = components['schemas']['PostRequest'];
 export type SchemaProfileFieldsRequest = components['schemas']['ProfileFieldsRequest'];
 export type SchemaProfilePhotoRequest = components['schemas']['ProfilePhotoRequest'];
 export type SchemaProfileRequest = components['schemas']['ProfileRequest'];
+export type SchemaProgramRequest = components['schemas']['ProgramRequest'];
+export type SchemaProgramStatusRequest = components['schemas']['ProgramStatusRequest'];
 export type SchemaProviderLicenceRequest = components['schemas']['ProviderLicenceRequest'];
 export type SchemaProviderPreferencesRequest = components['schemas']['ProviderPreferencesRequest'];
 export type SchemaPushDeviceRequest = components['schemas']['PushDeviceRequest'];
@@ -11069,6 +11361,453 @@ export interface operations {
                     };
                 };
             };
+        };
+    };
+    "association.events.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            title: string;
+                            about: string | null;
+                            format: string;
+                            starts_at: string;
+                            minutes: number;
+                            place: string | null;
+                            join_url: string | null;
+                            capacity: number | null;
+                            ce: {
+                                course_number: string;
+                                hours: number;
+                                course_code: string | null;
+                            } | null;
+                            status: string;
+                            going: number;
+                            attended: number;
+                            mine: string | null;
+                        }[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+        };
+    };
+    "association.events.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EventRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "association.events.destroy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        cancelled: boolean;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "association.events.roster": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: number;
+                            name: string;
+                            attended: boolean;
+                        }[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+        };
+    };
+    "association.events.attendance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AttendanceRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            attended: number;
+                            ce_issued: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "association.programs.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            programs: {
+                                id: string;
+                                title: string;
+                                about: string | null;
+                                audience: string;
+                                starts_on: string | null;
+                                ends_on: string | null;
+                                capacity: number | null;
+                                status: string;
+                                enrolled: number;
+                                completed: number;
+                                mine: string | null;
+                            }[];
+                            sponsorships: {
+                                credits: number;
+                                seats: number;
+                                funded: boolean;
+                                codes: {
+                                    code: string;
+                                    state_code: string;
+                                    seats: number;
+                                    used: number;
+                                    active: boolean;
+                                    expires_at: string | null;
+                                }[];
+                            };
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+        };
+    };
+    "association.programs.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProgramRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "association.programs.status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                program: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProgramStatusRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        status: string;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "association.programs.enrolments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                program: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: number;
+                            name: string;
+                            status: string;
+                        }[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+        };
+    };
+    "association.programs.completion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                program: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CompletionRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: number;
+                            name: string;
+                            status: string;
+                        }[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "association.reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            members: {
+                                active: number;
+                                linked: number;
+                                sign_in_rate: number;
+                            };
+                            ce: {
+                                done: number;
+                                on_track: number;
+                                behind: number;
+                                overdue: number;
+                                no_licence: number;
+                                not_linked: number;
+                            };
+                            events: {
+                                held: number;
+                                going: number;
+                                attended: number;
+                                ce_hours: number;
+                            };
+                            programs: {
+                                open: number;
+                                enrolled: number;
+                                completed: number;
+                            };
+                            sponsorships: {
+                                credits: number;
+                                seats: number;
+                                codes_used: number;
+                            };
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
         };
     };
     "providers.near": {
@@ -18139,7 +18878,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["AttendanceRequest"];
+                "application/json": components["schemas"]["App.Http.Requests.Communities.AttendanceRequest"];
             };
         };
         responses: {
@@ -25965,6 +26704,213 @@ export interface operations {
                             organisation: string;
                             role: string;
                         };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "me.associations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: number;
+                            name: string;
+                            nrds_id: string;
+                            events: {
+                                id: string;
+                                title: string;
+                                about: string | null;
+                                format: string;
+                                starts_at: string;
+                                minutes: number;
+                                place: string | null;
+                                join_url: string | null;
+                                capacity: number | null;
+                                ce: {
+                                    course_number: string;
+                                    hours: number;
+                                    course_code: string | null;
+                                } | null;
+                                status: string;
+                                going: number;
+                                attended: number;
+                                mine: string | null;
+                            }[];
+                            programs: {
+                                id: string;
+                                title: string;
+                                about: string | null;
+                                audience: string;
+                                starts_on: string | null;
+                                ends_on: string | null;
+                                capacity: number | null;
+                                status: string;
+                                enrolled: number;
+                                completed: number;
+                                mine: string | null;
+                            }[];
+                        }[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+        };
+    };
+    "me.associations.register": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        going: boolean;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "me.associations.unregister": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        going: boolean;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "me.associations.enrol": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                program: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        enrolled: boolean;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "me.associations.leave": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                program: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        enrolled: boolean;
                     };
                 };
             };
