@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
         {{-- Inline script to detect system dark mode preference and apply it immediately --}}
-        <script>
+        <script nonce="{{ Vite::cspNonce() }}">
             (function() {
                 const appearance = '{{ $appearance ?? "system" }}';
 
@@ -20,7 +20,7 @@
         </script>
 
         {{-- Page background before CSS loads, per theme (values from packages/tokens) --}}
-        <style>
+        <style nonce="{{ Vite::cspNonce() }}">
             html { background-color: #F6F7F9; }
             html.dark { background-color: #0B1120; }
             html[data-theme='contrast'] { background-color: #FFFFFF; }

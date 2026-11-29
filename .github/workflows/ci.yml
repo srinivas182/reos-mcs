@@ -107,6 +107,11 @@ jobs:
           key: phpstan-${{ hashFiles('apps/platform/composer.lock', 'apps/platform/phpstan.neon') }}-${{ github.sha }}
           restore-keys: phpstan-${{ hashFiles('apps/platform/composer.lock', 'apps/platform/phpstan.neon') }}-
 
+      # A19.2a: known vulnerabilities fail the build; Renovate opens the fixes.
+      - name: PHP dependencies have no known vulnerabilities
+        run: composer audit --no-interaction
+      - name: JavaScript dependencies have no high or critical vulnerabilities
+        run: pnpm audit --prod --audit-level high
       - name: Pint
         run: vendor/bin/pint --test
       - name: PHPStan (level 9)
