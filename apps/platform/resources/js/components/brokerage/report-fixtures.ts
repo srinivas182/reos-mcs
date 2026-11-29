@@ -49,6 +49,29 @@ export const loneStarClosings: ClosingsReport = {
             },
         ],
     },
+    splits: {
+        totals: {
+            gross_cents: 1167000,
+            brokerage_cents: 350100,
+            team_cents: 116700,
+            agent_cents: 700200,
+        },
+        rows: [
+            {
+                id: '01936b7a-0000-7000-8000-000000000401',
+                agent: 'Jordan Lee',
+                property: '1420 Pecan St',
+                closing_on: '2026-11-18',
+                gross_cents: 1167000,
+                brokerage_cents: 350100,
+                team_cents: 116700,
+                agent_cents: 700200,
+                status: 'signed',
+                booked: true,
+            },
+        ],
+        missing: 1,
+    },
 };
 
 /** Everything in SkySlope: nothing to square. */

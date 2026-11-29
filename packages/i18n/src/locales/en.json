@@ -11844,7 +11844,28 @@
         "progress": "{{done}} of {{assigned}} done · {{overdue}} overdue"
       },
       "totals_one": "{{count}} closing · {{volume}} volume",
-      "totals_other": "{{count}} closings · {{volume}} volume"
+      "totals_other": "{{count}} closings · {{volume}} volume",
+      "splits": {
+        "title": "Commission splits per closing",
+        "none": "No split sheets for closings in this period.",
+        "columns": {
+          "closing": "Closing",
+          "gross": "Gross commission",
+          "brokerage": "Brokerage",
+          "team": "Team",
+          "agent": "Agent",
+          "status": "Status"
+        },
+        "statuses": {
+          "sent": "Waiting for the agent",
+          "signed": "Signed",
+          "questioned": "Questioned by the agent"
+        },
+        "booked": "Booked in QuickBooks",
+        "total": "Total",
+        "missing_one": "{{count}} closing has no split sheet yet. Teams send them from Split sheets.",
+        "missing_other": "{{count}} closings have no split sheet yet. Teams send them from Split sheets."
+      }
     },
     "brief": {
       "ready": "Your morning brief is ready",

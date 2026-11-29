@@ -230,8 +230,134 @@ function ToolMatch({ report }: { report: ClosingsData }) {
 }
 
 /**
+ * Commission splits per closing (B18.1b): each split sheet in the period
+ * with the brokerage, team and agent shares, whether the agent signed, and
+ * whether it's booked in QuickBooks; closings without a sheet are counted.
+ */
+function SplitsTable({
+    splits,
+}: {
+    splits: NonNullable<ClosingsData['splits']>;
+}) {
+    const { t } = useTranslation();
+    const f = useFormat();
+    const cents = (n: number) => f.money(n / 100);
+
+    return (
+        <section className={card} aria-labelledby="reports-splits">
+            <h2 id="reports-splits" className="text-title font-semibold">
+                {t('brokerage.reports.splits.title')}
+            </h2>
+            {splits.missing > 0 ? (
+                <p className="rounded-reos-md bg-reos-tone-warning-bg px-3 py-2 text-base text-reos-tone-warning-fg">
+                    {t('brokerage.reports.splits.missing', {
+                        count: splits.missing,
+                    })}
+                </p>
+            ) : null}
+            {splits.rows.length === 0 ? (
+                <p className="text-base text-muted-foreground">
+                    {t('brokerage.reports.splits.none')}
+                </p>
+            ) : (
+                <div className="overflow-x-auto">
+                    <table className="w-full text-base">
+                        <caption className="sr-only">
+                            {t('brokerage.reports.splits.title')}
+                        </caption>
+                        <thead className="text-left text-muted-foreground">
+                            <tr>
+                                {(
+                                    [
+                                        'closing',
+                                        'gross',
+                                        'brokerage',
+                                        'team',
+                                        'agent',
+                                        'status',
+                                    ] as const
+                                ).map((c) => (
+                                    <th
+                                        key={c}
+                                        scope="col"
+                                        className="px-3 py-2 font-medium"
+                                    >
+                                        {t(
+                                            `brokerage.reports.splits.columns.${c}`,
+                                        )}
+                                    </th>
+                                ))}
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y divide-border">
+                            {splits.rows.map((r) => (
+                                <tr key={r.id}>
+                                    <th
+                                        scope="row"
+                                        className="px-3 py-3 text-left font-medium"
+                                    >
+                                        {r.property}
+                                        <span className="block font-normal text-muted-foreground">
+                                            {r.agent} · {f.date(r.closing_on)}
+                                        </span>
+                                    </th>
+                                    <td className="px-3 py-3">
+                                        {cents(r.gross_cents)}
+                                    </td>
+                                    <td className="px-3 py-3">
+                                        {cents(r.brokerage_cents)}
+                                    </td>
+                                    <td className="px-3 py-3">
+                                        {cents(r.team_cents)}
+                                    </td>
+                                    <td className="px-3 py-3">
+                                        {cents(r.agent_cents)}
+                                    </td>
+                                    <td className="px-3 py-3">
+                                        {t(
+                                            `brokerage.reports.splits.statuses.${r.status}`,
+                                        )}
+                                        {r.booked ? (
+                                            <span className="block text-reos-tone-success-fg">
+                                                {t(
+                                                    'brokerage.reports.splits.booked',
+                                                )}
+                                            </span>
+                                        ) : null}
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                        <tfoot className="font-semibold">
+                            <tr>
+                                <th scope="row" className="px-3 py-3 text-left">
+                                    {t('brokerage.reports.splits.total')}
+                                </th>
+                                <td className="px-3 py-3">
+                                    {cents(splits.totals.gross_cents)}
+                                </td>
+                                <td className="px-3 py-3">
+                                    {cents(splits.totals.brokerage_cents)}
+                                </td>
+                                <td className="px-3 py-3">
+                                    {cents(splits.totals.team_cents)}
+                                </td>
+                                <td className="px-3 py-3">
+                                    {cents(splits.totals.agent_cents)}
+                                </td>
+                                <td />
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            )}
+        </section>
+    );
+}
+
+/**
  * Closings report (A16.3): closings and volume by agent, team and month,
- * matched to the transaction tool.
+ * matched to the transaction tool, and the commission splits (B18.1b).
  */
 export function ClosingsReport({
     report,
@@ -253,6 +379,7 @@ export function ClosingsReport({
                 })}
             </p>
             <ToolMatch report={report} />
+            {report.splits ? <SplitsTable splits={report.splits} /> : null}
             {report.totals.count === 0 ? (
                 <EmptyState
                     icon={ChartColumn}
