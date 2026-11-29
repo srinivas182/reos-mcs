@@ -194,6 +194,25 @@ jobs:
           php artisan migrate --force --seed
       - name: Tenant isolation is enforced by the database
         run: php artisan reos:tenancy:check
+      - name: Every foreign key has an index
+        run: php artisan reos:db:index-check
+      # A19.1: every role's busiest journeys under a few users, on the seeded demo data,
+      # before Pest resets the database. The 2× target run (load/k6/load.js) is on staging.
+      - uses: grafana/setup-k6-action@v1
+        with:
+          k6-version: '0.54.0'
+      - name: Load smoke (k6)
+        env:
+          CACHE_STORE: redis
+          QUEUE_CONNECTION: sync
+          PHP_CLI_SERVER_WORKERS: '4'
+        run: |
+          php artisan reos:load:tokens
+          php artisan serve --port=8000 --no-reload > storage/logs/serve.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/api/v1/app-config > /dev/null && break; sleep 1; done
+          (cd ../../load/k6 && k6 run --quiet smoke.js)
+          php artisan reos:load:tokens --forget
+          kill %1 || true
       - name: Pest (parallel, PostgreSQL)
         run: vendor/bin/pest --parallel
       - name: Playwright Chromium cache

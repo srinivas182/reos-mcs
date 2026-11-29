@@ -29,6 +29,7 @@ use App\Monitoring\MonitoringRuntime;
 use App\Notifications\Centre\Deliveries;
 use App\Services\Authorization\ActiveRole;
 use App\Services\Connections\SyncEngine;
+use App\Services\Integrations\IntegrationSettingsCache;
 use App\Sso\TestIdentityProvider;
 use App\Studio\Video\FfmpegRenderer;
 use App\Studio\Video\SimulatedRenderer;
@@ -71,7 +72,9 @@ class AppServiceProvider extends ServiceProvider
             return new CredentialCipher(is_string($key) ? $key : null, $previous);
         });
 
-        $this->app->bind(CredentialVault::class, DatabaseCredentialVault::class);
+        // One per request or job (A19.1): rows read once, reset between requests by Octane and between jobs.
+        $this->app->scoped(CredentialVault::class, DatabaseCredentialVault::class);
+        $this->app->scoped(IntegrationSettingsCache::class);
 
         // One per worker, so it remembers which settings it last applied.
         $this->app->singleton(MonitoringRuntime::class);

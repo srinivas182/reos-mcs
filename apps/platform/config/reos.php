@@ -4,6 +4,14 @@ declare(strict_types=1);
 
 return [
 
+    // Load tests (A19.1): staging may mint load-test tokens only with this on.
+    'load_testing' => (bool) env('REOS_LOAD_TESTING', false),
+
+    // Fair queues (A19.1): heavy jobs each tenant may start a minute before waiting its turn.
+    'queues' => [
+        'tenant_jobs_per_minute' => (int) env('REOS_TENANT_JOBS_PER_MINUTE', 120),
+    ],
+
     /*
     | Deployed REOS version, shown by /api/v1/health and in the admin footer.
     | Set by the release pipeline.

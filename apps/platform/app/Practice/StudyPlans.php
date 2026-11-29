@@ -263,6 +263,8 @@ final readonly class StudyPlans
             ->groupBy('day')->selectRaw('day, sum(minutes) as minutes')->pluck('minutes', 'day');
         $existing = $plan->calendar_events ?? [];
         $placed = [];
+        // Looked up once for all 14 days (A19.1).
+        $target = $minutes->isEmpty() ? null : $this->calendar->target($user);
         [$hour, $minute] = array_map('intval', explode(':', substr($user->reminder_time ?? '19:00', 0, 5)) + [1 => 0]);
 
         foreach ($minutes as $day => $total) {
@@ -276,7 +278,7 @@ final readonly class StudyPlans
             $event = isset($existing[$key]) ? CalendarEvent::query()->find($existing[$key]) : null;
 
             try {
-                $event = $event === null ? $this->calendar->create($user, $values) : $this->calendar->update($event, $values);
+                $event = $event === null ? $this->calendar->create($user, $values, $target) : $this->calendar->update($event, $values);
                 $placed[$key] = $event->id;
             } catch (CalendarRefused) {
                 // The person turned it into their own event in their tool: leave it.

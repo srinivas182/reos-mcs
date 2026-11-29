@@ -33,7 +33,8 @@ final readonly class PlatformOverview
     public const UPTIME_TARGET = 99.95;
 
     /** Queues the workers listen on. */
-    public const QUEUES = ['default', 'billing', 'content', 'connections'];
+    /** Worker order: urgent first, bulk broadcasts last (A19.1). */
+    public const QUEUES = ['urgent', 'default', 'billing', 'content', 'connections', 'bulk'];
 
     public function __construct(private IntegrationHub $hub, private GatewaySettings $gateways) {}
 
