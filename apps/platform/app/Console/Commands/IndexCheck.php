@@ -20,6 +20,32 @@ final class IndexCheck extends Command
 {
     public function handle(): int
     {
+        $problems = self::problems();
+
+        if ($problems === []) {
+            $this->info('Every foreign key has an index.');
+
+            return self::SUCCESS;
+        }
+
+        foreach ($problems as $problem) {
+            $this->error($problem);
+        }
+
+        return self::FAILURE;
+    }
+
+    /**
+     * Each foreign key without an index (also read by the launch check, C20.3).
+     *
+     * @return list<string>
+     */
+    public static function problems(): array
+    {
+        if (DB::getDriverName() !== 'pgsql') {
+            return [];
+        }
+
         $missing = DB::select(<<<'SQL'
             select c.conrelid::regclass::text as table_name, a.attname as column_name
             from pg_constraint c
@@ -29,18 +55,11 @@ final class IndexCheck extends Command
             order by 1, 2
             SQL);
 
-        if ($missing === []) {
-            $this->info('Every foreign key has an index.');
-
-            return self::SUCCESS;
-        }
-
-        foreach ($missing as $row) {
+        return array_map(static function (mixed $row): string {
             $table = is_object($row) && is_string($row->table_name ?? null) ? $row->table_name : '?';
             $column = is_object($row) && is_string($row->column_name ?? null) ? $row->column_name : '?';
-            $this->error("No index for the foreign key {$table}.{$column}: add one in its migration.");
-        }
 
-        return self::FAILURE;
+            return "No index for the foreign key {$table}.{$column}: add one in its migration.";
+        }, array_values($missing));
     }
 }

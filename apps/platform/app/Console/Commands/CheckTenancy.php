@@ -47,6 +47,29 @@ final class CheckTenancy extends Command
             return self::SUCCESS;
         }
 
+        ['problems' => $problems, 'tables' => $tables] = self::inspect();
+
+        if ($problems !== []) {
+            foreach ($problems as $problem) {
+                $this->components->error($problem);
+            }
+
+            return self::FAILURE;
+        }
+
+        $this->components->info("{$tables} tables checked; tenant isolation is enforced by the database.");
+
+        return self::SUCCESS;
+    }
+
+    /**
+     * Why tenant isolation could be skipped, and how many tables were
+     * checked (also read by the launch check, C20.3). PostgreSQL only.
+     *
+     * @return array{problems: list<string>, tables: int}
+     */
+    public static function inspect(): array
+    {
         $problems = [];
 
         $role = (array) DB::selectOne('select current_user as name, rolsuper, rolbypassrls from pg_roles where rolname = current_user');
@@ -79,16 +102,6 @@ final class CheckTenancy extends Command
             }
         }
 
-        if ($problems !== []) {
-            foreach ($problems as $problem) {
-                $this->components->error($problem);
-            }
-
-            return self::FAILURE;
-        }
-
-        $this->components->info(count($tables).' tables checked; tenant isolation is enforced by the database.');
-
-        return self::SUCCESS;
+        return ['problems' => $problems, 'tables' => count($tables)];
     }
 }
