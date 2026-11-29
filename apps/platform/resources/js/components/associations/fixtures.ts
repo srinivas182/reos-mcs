@@ -1,4 +1,12 @@
-import type { MemberCe, MembersBoard } from './types';
+import type {
+    AssociationEventRow,
+    AssociationReports,
+    MemberCe,
+    MembersBoard,
+    MyAssociation,
+    ProgramRow,
+    Sponsorships,
+} from './types';
 
 /** Texas REALTORS® after a simulated sync. */
 export const texasMembers: MembersBoard = {
@@ -111,3 +119,112 @@ export const texasCe: MemberCe = {
         },
     ],
 };
+
+export const winterEvents: AssociationEventRow[] = [
+    {
+        id: 'e1',
+        title: 'Legal Update I at Winter Conference',
+        about: 'TREC Legal Update I, taught in person.',
+        format: 'in_person',
+        starts_at: '2026-12-03T15:00:00Z',
+        minutes: 240,
+        place: 'Austin Convention Center',
+        join_url: null,
+        capacity: 300,
+        ce: {
+            course_number: 'TREC 40123',
+            hours: 4,
+            course_code: 'legal_update_1',
+        },
+        status: 'scheduled',
+        going: 212,
+        attended: 0,
+        mine: null,
+    },
+    {
+        id: 'e2',
+        title: 'Market forecast 2027',
+        about: null,
+        format: 'online',
+        starts_at: '2026-12-10T18:00:00Z',
+        minutes: 60,
+        place: null,
+        join_url: 'https://meet.example.com/forecast',
+        capacity: null,
+        ce: null,
+        status: 'scheduled',
+        going: 480,
+        attended: 0,
+        mine: 'going',
+    },
+];
+
+export const texasPrograms: ProgramRow[] = [
+    {
+        id: 'p1',
+        title: 'New Agent Success Program',
+        about: 'Twelve weeks for agents in their first year.',
+        audience: 'new_agents',
+        starts_on: '2027-01-11',
+        ends_on: '2027-04-05',
+        capacity: 60,
+        status: 'open',
+        enrolled: 41,
+        completed: 0,
+        mine: null,
+    },
+    {
+        id: 'p2',
+        title: 'Leadership Academy',
+        about: null,
+        audience: 'brokers',
+        starts_on: '2026-09-01',
+        ends_on: '2026-11-30',
+        capacity: 25,
+        status: 'closed',
+        enrolled: 25,
+        completed: 22,
+        mine: 'completed',
+    },
+];
+
+export const texasSponsorships: Sponsorships = {
+    credits: 18400,
+    seats: 120,
+    funded: true,
+    codes: [
+        {
+            code: 'TXR-CAND-2027',
+            state_code: 'TX',
+            seats: 200,
+            used: 80,
+            active: true,
+            expires_at: '2027-12-31T00:00:00Z',
+        },
+    ],
+};
+
+export const texasReports: AssociationReports = {
+    members: { active: 18, linked: 9, sign_in_rate: 50 },
+    ce: {
+        done: 4,
+        on_track: 9,
+        behind: 2,
+        overdue: 1,
+        no_licence: 1,
+        not_linked: 2,
+    },
+    events: { held: 3, going: 640, attended: 512, ce_hours: 1180 },
+    programs: { open: 1, enrolled: 66, completed: 22 },
+    sponsorships: { credits: 18400, seats: 120, codes_used: 80 },
+};
+
+export const avaAssociations: MyAssociation[] = [
+    {
+        id: 1,
+        name: 'Texas REALTORS®',
+        nrds_id: '108412233',
+        events: winterEvents,
+        programs: texasPrograms.slice(0, 1),
+    },
+];

@@ -115,7 +115,11 @@
     "communities": "Comunidades",
     "accounting": "QuickBooks",
     "members": "Miembros",
-    "memberCe": "CE de los miembros"
+    "memberCe": "CE de los miembros",
+    "events": "Eventos",
+    "programs": "Programas",
+    "reports": "Informes",
+    "myAssociation": "Mi asociación"
   },
   "tour": {
     "stepOf": "Paso {{step}} de {{total}}",
@@ -2434,7 +2438,13 @@
         "accounting.connect_started": "Comenzó a conectar QuickBooks",
         "association.members_synced": "Sincronizó los miembros de la asociación",
         "association.member_linked": "Vinculó un registro de miembro",
-        "association.ce_nudged": "Envió recordatorios de CE a miembros"
+        "association.ce_nudged": "Envió recordatorios de CE a miembros",
+        "association.event_scheduled": "Programó un evento de la asociación",
+        "association.event_cancelled": "Canceló un evento de la asociación",
+        "association.event_attendance": "Guardó la asistencia y la CE del evento",
+        "association.program_created": "Creó un programa",
+        "association.program_status": "Abrió o cerró un programa",
+        "association.program_completed": "Marcó un programa como completado"
       }
     }
   },
@@ -12199,7 +12209,137 @@
       "noFeed": "El sistema de membresía aún no está conectado. Importe un CSV.",
       "columns": "El archivo necesita una columna {{column}}.",
       "tooMany": "Hasta {{max}} filas por archivo.",
-      "row": "La fila {{row}} necesita número NRDS, nombre y apellido."
+      "row": "La fila {{row}} necesita número NRDS, nombre y apellido.",
+      "ceBoth": "Para CE, indique juntos el número de curso y sus horas.",
+      "notYet": "La asistencia se guarda cuando el evento ya comenzó.",
+      "closed": "Este evento ya comenzó o se canceló.",
+      "full": "Está lleno.",
+      "programClosed": "Este programa no acepta miembros nuevos."
+    },
+    "events": {
+      "title": "Eventos",
+      "purpose": "Eventos para sus miembros, en línea o en persona. Los eventos de CE agregan el curso a la cartera de CE de cada asistente.",
+      "schedule": "Programar un evento",
+      "scheduled": "Evento programado.",
+      "eventTitle": "Título",
+      "about": "Qué cubre",
+      "format": "Formato",
+      "formats": {
+        "online": "En línea",
+        "in_person": "En persona"
+      },
+      "startsAt": "Comienza",
+      "minutes": "Duración (minutos)",
+      "place": "Dirección",
+      "joinUrl": "Enlace para unirse (https)",
+      "capacity": "Lugares (opcional)",
+      "ceCourse": "Número de curso de TREC (para CE)",
+      "ceHours": "Horas de CE",
+      "ceCode": "Cuenta como (opcional)",
+      "ceCodeNone": "Optativo",
+      "ceHint": "Deje vacío el número de curso si el evento no es de CE.",
+      "ceNote": "Cuenta por {{hours}} horas de CE (curso {{course}}).",
+      "notCe": "No es de CE.",
+      "when": "{{date}} · {{minutes}} min",
+      "going_one": "{{count}} inscrito",
+      "going_other": "{{count}} inscritos",
+      "attended": "{{count}} asistieron",
+      "statuses": {
+        "scheduled": "Programado",
+        "done": "Realizado",
+        "cancelled": "Cancelado"
+      },
+      "cancel": "Cancelar {{title}}",
+      "cancelled": "Evento cancelado.",
+      "roster": "Quién se inscribió",
+      "rosterFor": "Quién se inscribió en {{title}}",
+      "rosterEmpty": "Aún no se ha inscrito nadie.",
+      "attendedFor": "{{name}} asistió",
+      "saveAttendance": "Guardar asistencia",
+      "attendanceSaved": "Asistencia guardada: {{attended}} asistieron; se emitieron {{ce}} cursos de CE.",
+      "empty": "Aún no hay eventos",
+      "emptyHint": "Programe un evento; sus miembros se inscriben desde la aplicación."
+    },
+    "programs": {
+      "title": "Programas",
+      "purpose": "Programas a los que se unen sus miembros y los patrocinios que financian la ayuda de IA de los candidatos.",
+      "create": "Crear un programa",
+      "created": "Programa creado.",
+      "programTitle": "Título",
+      "about": "Acerca de",
+      "audience": "Para",
+      "audiences": {
+        "all": "Todos los miembros",
+        "new_agents": "Agentes nuevos",
+        "brokers": "Corredores"
+      },
+      "startsOn": "Comienza el",
+      "endsOn": "Termina el",
+      "capacity": "Lugares (opcional)",
+      "enrolled": "{{enrolled}} inscritos, {{completed}} completaron",
+      "statuses": {
+        "open": "Abierto",
+        "closed": "Cerrado"
+      },
+      "close": "Cerrar {{title}}",
+      "reopen": "Reabrir {{title}}",
+      "members": "Miembros en {{title}}",
+      "membersEmpty": "Aún no se ha unido nadie.",
+      "completedFor": "{{name}} completó",
+      "empty": "Aún no hay programas",
+      "emptyHint": "Cree un programa, como un programa para agentes nuevos o una academia de liderazgo."
+    },
+    "sponsorships": {
+      "title": "Patrocinios",
+      "purpose": "Lo que su asociación financia para los candidatos: créditos de ayuda de IA y lugares.",
+      "credits": "Créditos de ayuda de IA disponibles",
+      "seats": "Lugares disponibles",
+      "codes": "Códigos de patrocinio",
+      "codeRow": "{{code}} · {{used}} de {{seats}} usados",
+      "inactive": "Inactivo",
+      "none": "Aún no hay patrocinio",
+      "noneHint": "Pida a REOS que configure un fondo y códigos de patrocinio para sus candidatos."
+    },
+    "reports": {
+      "title": "Informes",
+      "purpose": "Cómo usan REOS sus miembros: inicio de sesión, CE, eventos, programas y patrocinios.",
+      "members": "Miembros",
+      "signedIn": "Con sesión en REOS",
+      "signInRate": "Tasa de inicio de sesión",
+      "rate": "{{rate}} %",
+      "ce": "CE de los miembros",
+      "events": "Eventos realizados",
+      "going": "Inscripciones",
+      "attended": "Asistieron",
+      "ceHours": "Horas de CE obtenidas en eventos",
+      "programs": "Programas abiertos",
+      "enrolled": "Inscritos",
+      "completed": "Completaron",
+      "credits": "Créditos de ayuda de IA disponibles",
+      "seats": "Lugares disponibles",
+      "codesUsed": "Códigos de patrocinio usados"
+    },
+    "mine": {
+      "title": "Mi asociación",
+      "purpose": "Eventos y programas de su asociación.",
+      "nrds": "NRDS del miembro {{id}}",
+      "events": "Eventos",
+      "programs": "Programas",
+      "register": "Inscribirme",
+      "registered": "Ya está inscrito.",
+      "unregister": "No puedo ir",
+      "unregistered": "Inscripción cancelada.",
+      "join": "Unirse en línea",
+      "full": "Lleno",
+      "enrol": "Unirme al programa",
+      "enrolled": "Ya se unió.",
+      "leave": "Salir del programa",
+      "left": "Salió del programa.",
+      "completed": "Completado",
+      "empty": "Aún no es miembro",
+      "emptyHint": "Inicie sesión con el acceso de su asociación para ver sus eventos y programas.",
+      "noEvents": "No hay eventos próximos.",
+      "noPrograms": "No hay programas abiertos."
     }
   }
 }

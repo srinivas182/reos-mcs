@@ -39,7 +39,7 @@ final class CeCompletion extends Model
 {
     use SoftDeletes;
 
-    public const SOURCES = ['reos', 'other_provider', 'commission_meeting'];
+    public const SOURCES = ['reos', 'other_provider', 'commission_meeting', 'association_event'];
 
     protected $fillable = ['user_id', 'state_code', 'title', 'course_code', 'hours', 'provider', 'source', 'completed_on', 'course_id'];
 

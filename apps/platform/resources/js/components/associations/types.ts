@@ -59,3 +59,68 @@ export type CeRow = {
 };
 
 export type MemberCe = { counts: Record<CeState, number>; members: CeRow[] };
+
+export type AssociationEventRow = {
+    id: string;
+    title: string;
+    about: string | null;
+    format: string;
+    starts_at: string;
+    minutes: number;
+    place: string | null;
+    join_url: string | null;
+    capacity: number | null;
+    ce: {
+        course_number: string;
+        hours: number;
+        course_code: string | null;
+    } | null;
+    status: string;
+    going: number;
+    attended: number;
+    mine: string | null;
+};
+
+export type ProgramRow = {
+    id: string;
+    title: string;
+    about: string | null;
+    audience: string;
+    starts_on: string | null;
+    ends_on: string | null;
+    capacity: number | null;
+    status: string;
+    enrolled: number;
+    completed: number;
+    mine: string | null;
+};
+
+export type Sponsorships = {
+    credits: number;
+    seats: number;
+    funded: boolean;
+    codes: {
+        code: string;
+        state_code: string;
+        seats: number;
+        used: number;
+        active: boolean;
+        expires_at: string | null;
+    }[];
+};
+
+export type AssociationReports = {
+    members: { active: number; linked: number; sign_in_rate: number };
+    ce: Record<CeState, number>;
+    events: { held: number; going: number; attended: number; ce_hours: number };
+    programs: { open: number; enrolled: number; completed: number };
+    sponsorships: { credits: number; seats: number; codes_used: number };
+};
+
+export type MyAssociation = {
+    id: number;
+    name: string;
+    nrds_id: string;
+    events: AssociationEventRow[];
+    programs: ProgramRow[];
+};

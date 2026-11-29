@@ -8,7 +8,9 @@ use App\Http\Controllers\Api\Agents\BriefController;
 use App\Http\Controllers\Api\Agents\ModeController;
 use App\Http\Controllers\Api\Agents\TodayController;
 use App\Http\Controllers\Api\Ask\AskController;
+use App\Http\Controllers\Api\Associations\ActivitiesController as AssociationActivitiesController;
 use App\Http\Controllers\Api\Associations\MembersController;
+use App\Http\Controllers\Api\Associations\MyAssociationController;
 use App\Http\Controllers\Api\Bookings\BookingController;
 use App\Http\Controllers\Api\Brokerage\ApprovalsController;
 use App\Http\Controllers\Api\Brokerage\BrokerVerificationController;
@@ -63,6 +65,7 @@ use App\Http\Controllers\Api\Teams\TeamController;
 use App\Http\Controllers\Api\Todos\TodoController;
 use App\Http\Controllers\Api\VirtualBroker\VirtualBrokerController;
 use App\Http\Controllers\Ask\AskPageController;
+use App\Http\Controllers\Associations\ActivitiesPagesController;
 use App\Http\Controllers\Associations\MembersPagesController;
 use App\Http\Controllers\Auth\InviteController;
 use App\Http\Controllers\Auth\PhoneSignInController;
@@ -693,6 +696,27 @@ Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:organisat
     Route::post('members/import', [MembersController::class, 'import'])->middleware('throttle:6,1,association-sync')->name('members.import');
     Route::get('member-ce', [MembersPagesController::class, 'ce'])->name('member-ce.index');
     Route::post('member-ce/nudge', [MembersController::class, 'nudge'])->middleware('throttle:10,1,association-nudge')->name('member-ce.nudge');
+    // Events with CE, programs and sponsorships, reports (A18.1b).
+    Route::get('events', [ActivitiesPagesController::class, 'events'])->name('events.index');
+    Route::post('events', [AssociationActivitiesController::class, 'schedule'])->middleware('throttle:20,1,association')->name('events.store');
+    Route::delete('events/{event}', [AssociationActivitiesController::class, 'cancel'])->whereUuid('event')->middleware('throttle:20,1,association')->name('events.destroy');
+    Route::get('events/{event}/roster', [AssociationActivitiesController::class, 'roster'])->whereUuid('event')->name('events.roster');
+    Route::put('events/{event}/attendance', [AssociationActivitiesController::class, 'attendance'])->whereUuid('event')->middleware('throttle:30,1,association')->name('events.attendance');
+    Route::get('programs', [ActivitiesPagesController::class, 'programs'])->name('programs.index');
+    Route::post('programs', [AssociationActivitiesController::class, 'createProgram'])->middleware('throttle:20,1,association')->name('programs.store');
+    Route::put('programs/{program}/status', [AssociationActivitiesController::class, 'programStatus'])->whereUuid('program')->middleware('throttle:30,1,association')->name('programs.status');
+    Route::get('programs/{program}/enrolments', [AssociationActivitiesController::class, 'enrolments'])->whereUuid('program')->name('programs.enrolments');
+    Route::put('programs/{program}/completion', [AssociationActivitiesController::class, 'complete'])->whereUuid('program')->middleware('throttle:60,1,association')->name('programs.completion');
+    Route::get('reports', [ActivitiesPagesController::class, 'reports'])->name('reports');
+});
+
+// A member's associations (A18.1b): events to register for and programs to join.
+Route::middleware(['auth', 'verified'])->prefix('my-association')->name('my-association.')->group(function () {
+    Route::get('/', [ActivitiesPagesController::class, 'mine'])->name('index');
+    Route::post('events/{event}/registration', [MyAssociationController::class, 'register'])->whereUuid('event')->middleware('throttle:30,1,association-member')->name('register');
+    Route::delete('events/{event}/registration', [MyAssociationController::class, 'unregister'])->whereUuid('event')->middleware('throttle:30,1,association-member')->name('unregister');
+    Route::post('programs/{program}/enrolment', [MyAssociationController::class, 'enrol'])->whereUuid('program')->middleware('throttle:30,1,association-member')->name('enrol');
+    Route::delete('programs/{program}/enrolment', [MyAssociationController::class, 'leave'])->whereUuid('program')->middleware('throttle:30,1,association-member')->name('leave');
 });
 // QuickBooks Online (B17.3, broker web journey: integrations): connect, map the accounts once, export split sheets and payouts.
 Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:organisation.manage'])->prefix('organisation/accounting')->name('accounting.')->group(function () {

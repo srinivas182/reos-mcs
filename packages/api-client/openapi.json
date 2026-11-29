@@ -69,6 +69,1038 @@
                 }
             }
         },
+        "/association/events": {
+            "get": {
+                "operationId": "association.events.index",
+                "description": "Upcoming events and the last 90 days. `ce` is null for an event that isn't for CE.",
+                "summary": "Events",
+                "tags": [
+                    "Activities"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "title": {
+                                                        "type": "string"
+                                                    },
+                                                    "about": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "format": {
+                                                        "type": "string"
+                                                    },
+                                                    "starts_at": {
+                                                        "type": "string"
+                                                    },
+                                                    "minutes": {
+                                                        "type": "integer"
+                                                    },
+                                                    "place": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "join_url": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "capacity": {
+                                                        "type": [
+                                                            "integer",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "ce": {
+                                                        "type": [
+                                                            "object",
+                                                            "null"
+                                                        ],
+                                                        "properties": {
+                                                            "course_number": {
+                                                                "type": "string"
+                                                            },
+                                                            "hours": {
+                                                                "type": "number"
+                                                            },
+                                                            "course_code": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "course_number",
+                                                            "hours",
+                                                            "course_code"
+                                                        ]
+                                                    },
+                                                    "status": {
+                                                        "type": "string"
+                                                    },
+                                                    "going": {
+                                                        "type": "integer"
+                                                    },
+                                                    "attended": {
+                                                        "type": "integer"
+                                                    },
+                                                    "mine": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "title",
+                                                    "about",
+                                                    "format",
+                                                    "starts_at",
+                                                    "minutes",
+                                                    "place",
+                                                    "join_url",
+                                                    "capacity",
+                                                    "ce",
+                                                    "status",
+                                                    "going",
+                                                    "attended",
+                                                    "mine"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "post": {
+                "operationId": "association.events.store",
+                "description": "For CE, give the approved course number and its hours together (422 `ce_hours` otherwise).",
+                "summary": "Schedule an event",
+                "tags": [
+                    "Activities"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EventRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "id"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/association/events/{event}": {
+            "delete": {
+                "operationId": "association.events.destroy",
+                "summary": "Cancel an event",
+                "tags": [
+                    "Activities"
+                ],
+                "parameters": [
+                    {
+                        "name": "event",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "cancelled": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "cancelled"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/association/events/{event}/roster": {
+            "get": {
+                "operationId": "association.events.roster",
+                "summary": "Who's going",
+                "tags": [
+                    "Activities"
+                ],
+                "parameters": [
+                    {
+                        "name": "event",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "integer"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "attended": {
+                                                        "type": "boolean"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "name",
+                                                    "attended"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/association/events/{event}/attendance": {
+            "put": {
+                "operationId": "association.events.attendance",
+                "description": "Each attendee of a CE event gets the completion in their CE wallet; someone unticked loses it. After the event only (422 `event`).",
+                "summary": "Who came",
+                "tags": [
+                    "Activities"
+                ],
+                "parameters": [
+                    {
+                        "name": "event",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AttendanceRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "attended": {
+                                                    "type": "integer"
+                                                },
+                                                "ce_issued": {
+                                                    "type": "integer"
+                                                }
+                                            },
+                                            "required": [
+                                                "attended",
+                                                "ce_issued"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/association/programs": {
+            "get": {
+                "operationId": "association.programs.index",
+                "description": "The association's programs, and its sponsor pools and codes.",
+                "summary": "Programs and sponsorships",
+                "tags": [
+                    "Activities"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "programs": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "id": {
+                                                                "type": "string"
+                                                            },
+                                                            "title": {
+                                                                "type": "string"
+                                                            },
+                                                            "about": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "audience": {
+                                                                "type": "string"
+                                                            },
+                                                            "starts_on": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "ends_on": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "capacity": {
+                                                                "type": [
+                                                                    "integer",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "status": {
+                                                                "type": "string"
+                                                            },
+                                                            "enrolled": {
+                                                                "type": "integer"
+                                                            },
+                                                            "completed": {
+                                                                "type": "integer"
+                                                            },
+                                                            "mine": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "id",
+                                                            "title",
+                                                            "about",
+                                                            "audience",
+                                                            "starts_on",
+                                                            "ends_on",
+                                                            "capacity",
+                                                            "status",
+                                                            "enrolled",
+                                                            "completed",
+                                                            "mine"
+                                                        ]
+                                                    }
+                                                },
+                                                "sponsorships": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "credits": {
+                                                            "type": "integer"
+                                                        },
+                                                        "seats": {
+                                                            "type": "integer"
+                                                        },
+                                                        "funded": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "codes": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "code": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "state_code": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "seats": {
+                                                                        "type": "integer"
+                                                                    },
+                                                                    "used": {
+                                                                        "type": "integer"
+                                                                    },
+                                                                    "active": {
+                                                                        "type": "boolean"
+                                                                    },
+                                                                    "expires_at": {
+                                                                        "type": [
+                                                                            "string",
+                                                                            "null"
+                                                                        ]
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "code",
+                                                                    "state_code",
+                                                                    "seats",
+                                                                    "used",
+                                                                    "active",
+                                                                    "expires_at"
+                                                                ]
+                                                            }
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "credits",
+                                                        "seats",
+                                                        "funded",
+                                                        "codes"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "programs",
+                                                "sponsorships"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "post": {
+                "operationId": "association.programs.store",
+                "summary": "Create a program",
+                "tags": [
+                    "Activities"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProgramRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "id"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/association/programs/{program}/status": {
+            "put": {
+                "operationId": "association.programs.status",
+                "summary": "Open or close a program",
+                "tags": [
+                    "Activities"
+                ],
+                "parameters": [
+                    {
+                        "name": "program",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProgramStatusRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "status"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/association/programs/{program}/enrolments": {
+            "get": {
+                "operationId": "association.programs.enrolments",
+                "summary": "Who's enrolled",
+                "tags": [
+                    "Activities"
+                ],
+                "parameters": [
+                    {
+                        "name": "program",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "integer"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "status": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "name",
+                                                    "status"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/association/programs/{program}/completion": {
+            "put": {
+                "operationId": "association.programs.completion",
+                "summary": "Mark a member's program completed",
+                "tags": [
+                    "Activities"
+                ],
+                "parameters": [
+                    {
+                        "name": "program",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CompletionRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "integer"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "status": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "name",
+                                                    "status"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/association/reports": {
+            "get": {
+                "operationId": "association.reports",
+                "description": "Members and sign-in, CE across members, events, programs and sponsorships.",
+                "summary": "Reports",
+                "tags": [
+                    "Activities"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "members": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "active": {
+                                                            "type": "integer"
+                                                        },
+                                                        "linked": {
+                                                            "type": "integer"
+                                                        },
+                                                        "sign_in_rate": {
+                                                            "type": "integer"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "active",
+                                                        "linked",
+                                                        "sign_in_rate"
+                                                    ]
+                                                },
+                                                "ce": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "done": {
+                                                            "type": "integer"
+                                                        },
+                                                        "on_track": {
+                                                            "type": "integer"
+                                                        },
+                                                        "behind": {
+                                                            "type": "integer"
+                                                        },
+                                                        "overdue": {
+                                                            "type": "integer"
+                                                        },
+                                                        "no_licence": {
+                                                            "type": "integer"
+                                                        },
+                                                        "not_linked": {
+                                                            "type": "integer"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "done",
+                                                        "on_track",
+                                                        "behind",
+                                                        "overdue",
+                                                        "no_licence",
+                                                        "not_linked"
+                                                    ]
+                                                },
+                                                "events": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "held": {
+                                                            "type": "integer"
+                                                        },
+                                                        "going": {
+                                                            "type": "integer"
+                                                        },
+                                                        "attended": {
+                                                            "type": "integer"
+                                                        },
+                                                        "ce_hours": {
+                                                            "type": "number"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "held",
+                                                        "going",
+                                                        "attended",
+                                                        "ce_hours"
+                                                    ]
+                                                },
+                                                "programs": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "open": {
+                                                            "type": "integer"
+                                                        },
+                                                        "enrolled": {
+                                                            "type": "integer"
+                                                        },
+                                                        "completed": {
+                                                            "type": "integer"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "open",
+                                                        "enrolled",
+                                                        "completed"
+                                                    ]
+                                                },
+                                                "sponsorships": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "credits": {
+                                                            "type": "integer"
+                                                        },
+                                                        "seats": {
+                                                            "type": "integer"
+                                                        },
+                                                        "codes_used": {
+                                                            "type": "integer"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "credits",
+                                                        "seats",
+                                                        "codes_used"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "members",
+                                                "ce",
+                                                "events",
+                                                "programs",
+                                                "sponsorships"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
         "/providers/near": {
             "get": {
                 "operationId": "providers.near",
@@ -21010,7 +22042,7 @@
                     "content": {
                         "application/json": {
                             "schema": {
-                                "$ref": "#/components/schemas/AttendanceRequest"
+                                "$ref": "#/components/schemas/App.Http.Requests.Communities.AttendanceRequest"
                             }
                         }
                     }
@@ -43776,6 +44808,485 @@
                                     },
                                     "required": [
                                         "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/me/associations": {
+            "get": {
+                "operationId": "me.associations",
+                "description": "Each association the person is an active member of, with upcoming events and open programs, and their own registration and enrolment. A CE event says its course number and hours.",
+                "summary": "My associations",
+                "tags": [
+                    "MyAssociation"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "integer"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "nrds_id": {
+                                                        "type": "string"
+                                                    },
+                                                    "events": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "id": {
+                                                                    "type": "string"
+                                                                },
+                                                                "title": {
+                                                                    "type": "string"
+                                                                },
+                                                                "about": {
+                                                                    "type": [
+                                                                        "string",
+                                                                        "null"
+                                                                    ]
+                                                                },
+                                                                "format": {
+                                                                    "type": "string"
+                                                                },
+                                                                "starts_at": {
+                                                                    "type": "string"
+                                                                },
+                                                                "minutes": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "place": {
+                                                                    "type": [
+                                                                        "string",
+                                                                        "null"
+                                                                    ]
+                                                                },
+                                                                "join_url": {
+                                                                    "type": [
+                                                                        "string",
+                                                                        "null"
+                                                                    ]
+                                                                },
+                                                                "capacity": {
+                                                                    "type": [
+                                                                        "integer",
+                                                                        "null"
+                                                                    ]
+                                                                },
+                                                                "ce": {
+                                                                    "type": [
+                                                                        "object",
+                                                                        "null"
+                                                                    ],
+                                                                    "properties": {
+                                                                        "course_number": {
+                                                                            "type": "string"
+                                                                        },
+                                                                        "hours": {
+                                                                            "type": "number"
+                                                                        },
+                                                                        "course_code": {
+                                                                            "type": [
+                                                                                "string",
+                                                                                "null"
+                                                                            ]
+                                                                        }
+                                                                    },
+                                                                    "required": [
+                                                                        "course_number",
+                                                                        "hours",
+                                                                        "course_code"
+                                                                    ]
+                                                                },
+                                                                "status": {
+                                                                    "type": "string"
+                                                                },
+                                                                "going": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "attended": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "mine": {
+                                                                    "type": [
+                                                                        "string",
+                                                                        "null"
+                                                                    ]
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "id",
+                                                                "title",
+                                                                "about",
+                                                                "format",
+                                                                "starts_at",
+                                                                "minutes",
+                                                                "place",
+                                                                "join_url",
+                                                                "capacity",
+                                                                "ce",
+                                                                "status",
+                                                                "going",
+                                                                "attended",
+                                                                "mine"
+                                                            ]
+                                                        }
+                                                    },
+                                                    "programs": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "id": {
+                                                                    "type": "string"
+                                                                },
+                                                                "title": {
+                                                                    "type": "string"
+                                                                },
+                                                                "about": {
+                                                                    "type": [
+                                                                        "string",
+                                                                        "null"
+                                                                    ]
+                                                                },
+                                                                "audience": {
+                                                                    "type": "string"
+                                                                },
+                                                                "starts_on": {
+                                                                    "type": [
+                                                                        "string",
+                                                                        "null"
+                                                                    ]
+                                                                },
+                                                                "ends_on": {
+                                                                    "type": [
+                                                                        "string",
+                                                                        "null"
+                                                                    ]
+                                                                },
+                                                                "capacity": {
+                                                                    "type": [
+                                                                        "integer",
+                                                                        "null"
+                                                                    ]
+                                                                },
+                                                                "status": {
+                                                                    "type": "string"
+                                                                },
+                                                                "enrolled": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "completed": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "mine": {
+                                                                    "type": [
+                                                                        "string",
+                                                                        "null"
+                                                                    ]
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "id",
+                                                                "title",
+                                                                "about",
+                                                                "audience",
+                                                                "starts_on",
+                                                                "ends_on",
+                                                                "capacity",
+                                                                "status",
+                                                                "enrolled",
+                                                                "completed",
+                                                                "mine"
+                                                            ]
+                                                        }
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "name",
+                                                    "nrds_id",
+                                                    "events",
+                                                    "programs"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/me/associations/events/{event}/registration": {
+            "post": {
+                "operationId": "me.associations.register",
+                "description": "422 `event` when it's full or has started.",
+                "summary": "Register for an event",
+                "tags": [
+                    "MyAssociation"
+                ],
+                "parameters": [
+                    {
+                        "name": "event",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "going": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "going"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "me.associations.unregister",
+                "summary": "Cancel my registration",
+                "tags": [
+                    "MyAssociation"
+                ],
+                "parameters": [
+                    {
+                        "name": "event",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "going": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "going"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/me/associations/programs/{program}/enrolment": {
+            "post": {
+                "operationId": "me.associations.enrol",
+                "summary": "Join a program",
+                "tags": [
+                    "MyAssociation"
+                ],
+                "parameters": [
+                    {
+                        "name": "program",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "enrolled": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "enrolled"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "me.associations.leave",
+                "summary": "Leave a program",
+                "tags": [
+                    "MyAssociation"
+                ],
+                "parameters": [
+                    {
+                        "name": "program",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "enrolled": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "enrolled"
                                     ]
                                 }
                             }
@@ -81567,6 +83078,23 @@
                 ],
                 "title": "AnswerQuestionRequest"
             },
+            "App.Http.Requests.Communities.AttendanceRequest": {
+                "type": "object",
+                "description": "Who came to a session (B17.2).",
+                "properties": {
+                    "user_ids": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        },
+                        "maxItems": 2000
+                    }
+                },
+                "required": [
+                    "user_ids"
+                ],
+                "title": "App.Http.Requests.Communities.AttendanceRequest"
+            },
             "App.Http.Requests.Social.PostRequest": {
                 "type": "object",
                 "description": "A social post: text, media, a link, the places it goes, and now, later or a draft (B11).",
@@ -81986,14 +83514,14 @@
             },
             "AttendanceRequest": {
                 "type": "object",
-                "description": "Who came to a session (B17.2).",
+                "description": "Who came to an association event (A18.1b).",
                 "properties": {
                     "user_ids": {
                         "type": "array",
                         "items": {
                             "type": "integer"
                         },
-                        "maxItems": 2000
+                        "maxItems": 20000
                     }
                 },
                 "required": [
@@ -82694,6 +84222,23 @@
                     "name"
                 ],
                 "title": "CommunityRequest"
+            },
+            "CompletionRequest": {
+                "type": "object",
+                "description": "Mark a member's program completed, or not (A18.1b).",
+                "properties": {
+                    "user_id": {
+                        "type": "integer"
+                    },
+                    "completed": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "user_id",
+                    "completed"
+                ],
+                "title": "CompletionRequest"
             },
             "ConnectionResource": {
                 "type": "object",
@@ -83600,6 +85145,92 @@
                     "duties"
                 ],
                 "title": "DutiesRequest"
+            },
+            "EventRequest": {
+                "type": "object",
+                "description": "An association event (A18.1b): for CE only with an approved course number and its hours.",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "minLength": 3,
+                        "maxLength": 160
+                    },
+                    "about": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 2000
+                    },
+                    "format": {
+                        "type": "string",
+                        "enum": [
+                            "online",
+                            "in_person"
+                        ]
+                    },
+                    "starts_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "minutes": {
+                        "type": "integer",
+                        "minimum": 15,
+                        "maximum": 600
+                    },
+                    "place": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 200
+                    },
+                    "join_url": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "uri",
+                        "maxLength": 500
+                    },
+                    "capacity": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "minimum": 1,
+                        "maximum": 20000
+                    },
+                    "ce_course_number": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 40
+                    },
+                    "ce_hours": {
+                        "type": [
+                            "number",
+                            "null"
+                        ],
+                        "minimum": 0.5,
+                        "maximum": 30
+                    },
+                    "ce_course_code": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 40
+                    }
+                },
+                "required": [
+                    "title",
+                    "format",
+                    "starts_at",
+                    "minutes"
+                ],
+                "title": "EventRequest"
             },
             "ExchangeSignInRequest": {
                 "type": "object",
@@ -85592,6 +87223,76 @@
                     "sessions"
                 ],
                 "title": "ProfileRequest"
+            },
+            "ProgramRequest": {
+                "type": "object",
+                "description": "An association program (A18.1b).",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "minLength": 3,
+                        "maxLength": 160
+                    },
+                    "about": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 2000
+                    },
+                    "audience": {
+                        "type": "string",
+                        "enum": [
+                            "all",
+                            "new_agents",
+                            "brokers"
+                        ]
+                    },
+                    "starts_on": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    },
+                    "ends_on": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    },
+                    "capacity": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "minimum": 1,
+                        "maximum": 20000
+                    }
+                },
+                "required": [
+                    "title",
+                    "audience"
+                ],
+                "title": "ProgramRequest"
+            },
+            "ProgramStatusRequest": {
+                "type": "object",
+                "description": "Open or close a program to new enrolments (A18.1b).",
+                "properties": {
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "open",
+                            "closed"
+                        ]
+                    }
+                },
+                "required": [
+                    "status"
+                ],
+                "title": "ProgramStatusRequest"
             },
             "ProviderLicenceRequest": {
                 "type": "object",

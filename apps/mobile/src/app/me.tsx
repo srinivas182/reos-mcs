@@ -11,6 +11,7 @@ import {
   Eye,
   FolderOpen,
   Gift,
+  Landmark,
   GraduationCap,
   IdCard,
   Inbox,
@@ -127,6 +128,7 @@ export default function MeScreen() {
         {current?.role === 'provider' ? <MenuRow icon={Users} title={t('providers.agents.title')} onPress={() => router.push('/provider/agents')} /> : null}
         {current?.role === 'provider' ? <MenuRow icon={FolderOpen} title={t('coordinators.title')} onPress={() => router.push('/provider/files')} /> : null}
         {current?.role === 'provider' || current?.role === 'agent' ? <MenuRow icon={UsersRound} title={t('communities.mineTitle')} onPress={() => router.push('/communities')} /> : null}
+        {current?.role === 'agent' ? <MenuRow icon={Landmark} title={t('associations.mine.title')} onPress={() => router.push('/association')} /> : null}
         {/* Verified providers (B15.3), for agents and brokers. */}
         {current?.role === 'agent' || current?.role === 'broker' ? <MenuRow icon={Handshake} title={t('providers.directory.title')} onPress={() => router.push('/providers')} /> : null}
         {/* Team leads to claim and split sheets (A17.3), for agents. */}
