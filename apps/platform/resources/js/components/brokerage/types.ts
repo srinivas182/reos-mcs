@@ -334,6 +334,28 @@ export type ClosingsReport = {
             closed_at: string;
         }[];
     };
+    /** Commission splits per closing (B18.1b); amounts in cents. */
+    splits?: {
+        totals: {
+            gross_cents: number;
+            brokerage_cents: number;
+            team_cents: number;
+            agent_cents: number;
+        };
+        rows: {
+            id: string;
+            agent: string;
+            property: string;
+            closing_on: string;
+            gross_cents: number;
+            brokerage_cents: number;
+            team_cents: number;
+            agent_cents: number;
+            status: 'sent' | 'signed' | 'questioned';
+            booked: boolean;
+        }[];
+        missing: number;
+    };
 };
 
 /** Training: each assigned course's progress (A16.3). */

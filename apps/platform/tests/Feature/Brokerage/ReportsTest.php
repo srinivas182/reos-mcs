@@ -9,6 +9,7 @@ use App\Enums\OrganisationType;
 use App\Features\Flags;
 use App\Integrations\IntegrationMode;
 use App\Messaging\Announcements;
+use App\Models\AccountingExport;
 use App\Models\Announcement;
 use App\Models\AuditEvent;
 use App\Models\Connection;
@@ -16,6 +17,7 @@ use App\Models\Course;
 use App\Models\Deal;
 use App\Models\IntegrationSetting;
 use App\Models\Organisation;
+use App\Models\SplitSheet;
 use App\Models\User;
 use App\Notifications\BrokerBriefReady;
 use App\Notifications\NewAnnouncement;
@@ -50,6 +52,27 @@ function closedInReos(User $agent, Organisation $org, string $property, int $pri
 }
 
 describe('closings report (A16.3)', function () {
+    it('shows the commission split for each closing, and closings without one (B18.1b)', function () {
+        $pecan = closedInReos($this->maria, $this->okoye, '1420 Pecan St', 389000, '2026-11-18 12:00:00');
+        closedInReos($this->james, $this->lone, '88 Oak Ridge Dr', 300000, '2026-11-20 12:00:00');
+        $sheet = app(Tenancy::class)->run($this->okoye->id, fn () => SplitSheet::query()->create(['uuid' => (string) Str::uuid7(), 'organisation_id' => $this->okoye->id, 'deal_id' => $pecan->id,
+            'agent_id' => $this->maria->id, 'property' => '1420 Pecan St', 'closing_on' => '2026-11-18', 'gross_cents' => 1167000, 'brokerage_cents' => 350100, 'team_cents' => 116700, 'agent_cents' => 700200,
+            'status' => 'signed', 'signed_at' => now()]));
+        app(Tenancy::class)->asPlatform(fn () => AccountingExport::query()->create(['organisation_id' => $this->lone->id, 'kind' => 'split_sheet', 'subject_id' => $sheet->uuid, 'amount_cents' => 1167000, 'status' => 'posted', 'ref' => 'JE-1042', 'posted_at' => now()]));
+
+        $splits = $this->actingAs($this->linda)->getJson('/api/v1/organisation/reports/closings?period=this_month')->assertOk()->json('data.splits');
+        expect($splits['totals'])->toBe(['gross_cents' => 1167000, 'brokerage_cents' => 350100, 'team_cents' => 116700, 'agent_cents' => 700200])
+            ->and($splits['rows'][0])->toMatchArray(['agent' => 'Maria Garcia', 'property' => '1420 Pecan St', 'status' => 'signed', 'booked' => true])
+            ->and($splits['missing'])->toBe(1);
+
+        // A team leader sees only the team's sheets; another brokerage sees none.
+        $okoyeLead = User::factory()->withTwoFactor()->withRole(Role::Broker, $this->okoye)->create();
+        $other = Organisation::factory()->ofType(OrganisationType::Brokerage)->create();
+        $otherBroker = User::factory()->withTwoFactor()->withRole(Role::Broker, $other)->create();
+        $this->actingAs($okoyeLead)->getJson('/api/v1/organisation/reports/closings?period=this_month')->assertOk()->assertJsonCount(1, 'data.splits.rows')->assertJsonPath('data.splits.missing', 0);
+        $this->actingAs($otherBroker)->getJson('/api/v1/organisation/reports/closings?period=this_month')->assertOk()->assertJsonCount(0, 'data.splits.rows');
+    });
+
     it('matches the closings in the transaction tool (the done-when)', function () {
         IntegrationSetting::query()->firstOrCreate(['integration_id' => 'skyslope'], ['mode' => IntegrationMode::Simulator]);
         $this->actingAs($this->linda)->post('/organisation/integrations/tools/skyslope/key', ['api_key' => 'AKIA-demo-1', 'api_secret' => 'shh-secret'])->assertSessionHasNoErrors();

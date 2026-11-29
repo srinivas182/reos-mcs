@@ -6,12 +6,18 @@ namespace App\Brokerage;
 
 use App\Integrations\Catalogue;
 use App\Integrations\IntegrationDefinition;
+use App\Models\AccountingExport;
 use App\Models\Connection;
 use App\Models\Course;
 use App\Models\Deal;
+use App\Models\Organisation;
+use App\Models\SplitSheet;
 use App\Models\User;
 use App\Tenancy\Tenancy;
 use Carbon\CarbonImmutable;
+use Carbon\CarbonInterface;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -30,7 +36,8 @@ use Illuminate\Support\Facades\DB;
  *
  * @phpstan-type Period 'this_month'|'last_month'|'this_quarter'|'this_year'|'last_year'
  * @phpstan-type Line array{count: int, volume: int}
- * @phpstan-type Closings array{brokerage: string, scope: 'brokerage'|'team', team: string|null, period: Period, from: string, to: string, totals: Line, by_agent: list<array{id: int, name: string, team: string|null, count: int, volume: int}>, by_team: list<array{name: string|null, count: int, volume: int}>, by_month: list<array{month: string, count: int, volume: int}>, tools: list<array{connection: int, tool: string, name: string, label: string|null, last_synced_at: string|null, stale: bool, count: int, volume: int}>, reos_only: array{count: int, volume: int, deals: list<array{id: string, agent: string, property: string, price: int|null, closed_at: string}>}}
+ * @phpstan-type Closings array{brokerage: string, scope: 'brokerage'|'team', team: string|null, period: Period, from: string, to: string, totals: Line, by_agent: list<array{id: int, name: string, team: string|null, count: int, volume: int}>, by_team: list<array{name: string|null, count: int, volume: int}>, by_month: list<array{month: string, count: int, volume: int}>, tools: list<array{connection: int, tool: string, name: string, label: string|null, last_synced_at: string|null, stale: bool, count: int, volume: int}>, reos_only: array{count: int, volume: int, deals: list<array{id: string, agent: string, property: string, price: int|null, closed_at: string}>}, splits: Splits}
+ * @phpstan-type Splits array{totals: array{gross_cents: int, brokerage_cents: int, team_cents: int, agent_cents: int}, rows: list<array{id: string, agent: string, property: string, closing_on: string, gross_cents: int, brokerage_cents: int, team_cents: int, agent_cents: int, status: 'sent'|'signed'|'questioned', booked: bool}>, missing: int}
  * @phpstan-type Training array{brokerage: string, scope: 'brokerage'|'team', team: string|null, courses: list<array{id: int, title: string, type: string, ce_hours: string|null, assigned: int, done: int, overdue: int}>}
  */
 final readonly class Reports
@@ -131,7 +138,53 @@ final readonly class Reports
             'totals' => ['count' => count($deals), 'volume' => (int) $deals->sum(static fn (Deal $d): int => $d->price ?? 0)],
             'by_agent' => $agentRows, 'by_team' => $teamRows, 'by_month' => $monthRows, 'tools' => $tools,
             'reos_only' => ['count' => count($reosOnly), 'volume' => array_sum(array_map(static fn (array $d): int => $d['price'] ?? 0, $reosOnly)), 'deals' => $reosOnly],
+            'splits' => $this->splits($brokerage, $team, $agents, $deals, $from, $to),
         ];
+    }
+
+    /**
+     * Commission splits per closing (B18.1b, carried from A16.3): each split
+     * sheet for a closing in the period (gross, brokerage, team and agent
+     * shares, whether the agent signed, and whether it's booked in
+     * QuickBooks), the totals, and closings that have no split sheet yet.
+     *
+     * @param  Collection<int, User>  $agents
+     * @param  EloquentCollection<int, Deal>  $deals
+     * @return Splits
+     */
+    private function splits(Organisation $brokerage, ?Organisation $team, Collection $agents, EloquentCollection $deals, CarbonInterface $from, CarbonInterface $to): array
+    {
+        $orgs = $team !== null ? [$team->id] : Organisation::query()->where('parent_id', $brokerage->id)->pluck('id')->push($brokerage->id)->all();
+
+        return $this->tenancy->asPlatform(function () use ($brokerage, $orgs, $agents, $deals, $from, $to): array {
+            $sheets = SplitSheet::query()->whereIn('organisation_id', $orgs)->whereIn('agent_id', $agents->keys())
+                ->whereBetween('closing_on', [$from->toDateString(), $to->toDateString()])->orderBy('closing_on')->limit(2000)->get();
+            $booked = [];
+            foreach (AccountingExport::query()->where('organisation_id', $brokerage->id)->where('kind', 'split_sheet')->where('status', 'posted')->whereIn('subject_id', $sheets->pluck('uuid'))->get(['subject_id']) as $export) {
+                $booked[(string) $export->subject_id] = true;
+            }
+            $dealIds = Deal::query()->whereIn('uuid', $deals->pluck('uuid'))->get(['id'])->map(static fn (Deal $d): int => $d->id)->all();
+            $covered = array_flip(array_filter($sheets->pluck('deal_id')->all(), is_int(...)));
+            $rows = [];
+            $totals = ['gross_cents' => 0, 'brokerage_cents' => 0, 'team_cents' => 0, 'agent_cents' => 0];
+
+            foreach ($sheets as $sheet) {
+                $agent = $agents->get($sheet->agent_id);
+                $rows[] = [
+                    'id' => $sheet->uuid, 'agent' => $agent instanceof User ? (string) $agent->name : '', 'property' => $sheet->property, 'closing_on' => $sheet->closing_on->toDateString(),
+                    'gross_cents' => $sheet->gross_cents, 'brokerage_cents' => $sheet->brokerage_cents, 'team_cents' => $sheet->team_cents, 'agent_cents' => $sheet->agent_cents,
+                    'status' => match ($sheet->status) {
+                        'signed' => 'signed', 'questioned' => 'questioned', default => 'sent',
+                    },
+                    'booked' => isset($booked[$sheet->uuid]),
+                ];
+                foreach (array_keys($totals) as $key) {
+                    $totals[$key] += $sheet->{$key};
+                }
+            }
+
+            return ['totals' => $totals, 'rows' => $rows, 'missing' => count(array_filter($dealIds, static fn (int $id): bool => ! isset($covered[$id])))];
+        });
     }
 
     /** @return Training */

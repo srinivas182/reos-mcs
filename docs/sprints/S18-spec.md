@@ -160,6 +160,16 @@
     - a kept agent rating counts again and can't be re-reported;
     - Rosa appeals a declined correction and gets a 60-day deadline. Ops must write a reason to uphold, and the mail links to the Attorney General. Reversing reopens the request. A late appeal is refused;
     - an opt-out request opens normally; a late extension is refused; the daily reminder counts the late request.
+- **As built, B18.1b** (ADR 0093):
+  - **Service:** `Reports::closings` gains `splits`: split sheets for closings in the period, in the viewer's scope, with the shares, the agent's status and whether QuickBooks has booked them; totals; and closings with no sheet.
+  - **API:** `/api/v1/organisation/reports/closings` returns `splits`. `packages/api-client` is regenerated.
+  - **Web:** Reports › Closings gains **Commission splits per closing**.
+  - **Gap check:** every back-office item in the Web App Journey is live (table in ADR 0093), except Platform health, which B18.2 builds.
+  - **Tests:**
+    - Maria's 1420 Pecan St closing has a signed sheet booked as JE-1042, and James's 88 Oak Ridge Dr has none. Linda sees the row, the totals and 1 missing;
+    - Ada, leading Okoye Team, sees only her team's sheet and nothing missing;
+    - another brokerage sees no sheets;
+    - the component test shows the table and the booked mark.
 
 ### B18.2 Health dashboards (Team B)
 

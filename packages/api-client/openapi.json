@@ -64178,6 +64178,97 @@
                                                         "volume",
                                                         "deals"
                                                     ]
+                                                },
+                                                "splits": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "totals": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "gross_cents": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "brokerage_cents": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "team_cents": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "agent_cents": {
+                                                                    "type": "integer"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "gross_cents",
+                                                                "brokerage_cents",
+                                                                "team_cents",
+                                                                "agent_cents"
+                                                            ]
+                                                        },
+                                                        "rows": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "id": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "agent": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "property": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "closing_on": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "gross_cents": {
+                                                                        "type": "integer"
+                                                                    },
+                                                                    "brokerage_cents": {
+                                                                        "type": "integer"
+                                                                    },
+                                                                    "team_cents": {
+                                                                        "type": "integer"
+                                                                    },
+                                                                    "agent_cents": {
+                                                                        "type": "integer"
+                                                                    },
+                                                                    "status": {
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            "sent",
+                                                                            "signed",
+                                                                            "questioned"
+                                                                        ]
+                                                                    },
+                                                                    "booked": {
+                                                                        "type": "boolean"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "id",
+                                                                    "agent",
+                                                                    "property",
+                                                                    "closing_on",
+                                                                    "gross_cents",
+                                                                    "brokerage_cents",
+                                                                    "team_cents",
+                                                                    "agent_cents",
+                                                                    "status",
+                                                                    "booked"
+                                                                ]
+                                                            }
+                                                        },
+                                                        "missing": {
+                                                            "type": "integer"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "totals",
+                                                        "rows",
+                                                        "missing"
+                                                    ]
                                                 }
                                             },
                                             "required": [
@@ -64192,7 +64283,8 @@
                                                 "by_team",
                                                 "by_month",
                                                 "tools",
-                                                "reos_only"
+                                                "reos_only",
+                                                "splits"
                                             ]
                                         }
                                     },

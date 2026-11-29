@@ -33337,6 +33337,28 @@ export interface operations {
                                     closed_at: string;
                                 }[];
                             };
+                            splits: {
+                                totals: {
+                                    gross_cents: number;
+                                    brokerage_cents: number;
+                                    team_cents: number;
+                                    agent_cents: number;
+                                };
+                                rows: {
+                                    id: string;
+                                    agent: string;
+                                    property: string;
+                                    closing_on: string;
+                                    gross_cents: number;
+                                    brokerage_cents: number;
+                                    team_cents: number;
+                                    agent_cents: number;
+                                    /** @enum {string} */
+                                    status: "sent" | "signed" | "questioned";
+                                    booked: boolean;
+                                }[];
+                                missing: number;
+                            };
                         };
                     };
                 };

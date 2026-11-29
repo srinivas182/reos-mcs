@@ -50,6 +50,30 @@ describe('Brokerage reports (A16.3)', () => {
         );
     });
 
+    it('shows the commission split per closing and closings without one (B18.1b)', () => {
+        render(
+            <ClosingsReport
+                report={loneStarClosings}
+                periodHref={(p) => `/organisation/reports?period=${p}`}
+            />,
+        );
+
+        expect(
+            screen.getByRole('heading', {
+                name: 'Commission splits per closing',
+            }),
+        ).toBeInTheDocument();
+        expect(
+            screen.getByText(
+                '1 closing has no split sheet yet. Teams send them from Split sheets.',
+            ),
+        ).toBeInTheDocument();
+        const row = screen.getByRole('rowheader', { name: /1420 Pecan St/ });
+        expect(row).toHaveTextContent('Jordan Lee');
+        expect(screen.getAllByText('$7,002')).toHaveLength(2);
+        expect(screen.getByText('Booked in QuickBooks')).toBeInTheDocument();
+    });
+
     it('says when every closing is in the tool, and when nothing is connected', () => {
         const { unmount } = render(
             <ClosingsReport report={loneStarMatched} periodHref={() => '#'} />,

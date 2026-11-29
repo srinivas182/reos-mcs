@@ -11844,7 +11844,28 @@
         "progress": "{{done}} de {{assigned}} completados · {{overdue}} vencidos"
       },
       "totals_one": "{{count}} cierre · {{volume}} de volumen",
-      "totals_other": "{{count}} cierres · {{volume}} de volumen"
+      "totals_other": "{{count}} cierres · {{volume}} de volumen",
+      "splits": {
+        "title": "División de comisiones por cierre",
+        "none": "No hay hojas de división para los cierres de este período.",
+        "columns": {
+          "closing": "Cierre",
+          "gross": "Comisión bruta",
+          "brokerage": "Corretaje",
+          "team": "Equipo",
+          "agent": "Agente",
+          "status": "Estado"
+        },
+        "statuses": {
+          "sent": "Esperando al agente",
+          "signed": "Firmada",
+          "questioned": "Cuestionada por el agente"
+        },
+        "booked": "Registrada en QuickBooks",
+        "total": "Total",
+        "missing_one": "{{count}} cierre todavía no tiene hoja de división. Los equipos las envían desde Hojas de división.",
+        "missing_other": "{{count}} cierres todavía no tienen hoja de división. Los equipos las envían desde Hojas de división."
+      }
     },
     "brief": {
       "ready": "Su resumen matutino está listo",
