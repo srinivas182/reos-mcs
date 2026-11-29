@@ -1319,10 +1319,17 @@ function adminActions(): array
     ];
 }
 
+/**
+ * Admin POSTs that only preview and change nothing: they carry a file, so
+ * they can't be GETs (B20.2b). Each is shown to write no audit below.
+ */
+const ADMIN_PREVIEW_ROUTES = ['association.members.import.preview'];
+
 /** Admin routes that change something: admin areas, tenant settings and consent screens. */
 function adminMutatingRoutes(): array
 {
     return collect(Route::getRoutes()->getRoutes())
+        ->reject(static fn (LaravelRoute $route): bool => in_array($route->getName(), ADMIN_PREVIEW_ROUTES, true))
         ->filter(static function (LaravelRoute $route): bool {
             $middleware = implode(' ', $route->gatherMiddleware());
 
@@ -1335,6 +1342,17 @@ function adminMutatingRoutes(): array
 }
 
 beforeEach(fn () => Notification::fake());
+
+it('changes nothing on an admin preview', function () {
+    [$tr, $karen] = auditAssociation();
+    $before = (int) AuditEvent::query()->max('id');
+
+    $this->actingAs($karen)->post('/association/members/import/preview', ['file' => UploadedFile::fake()->createWithContent('m.csv', "nrds_id,first_name,last_name\n123456789,Rosa,Lima\n")], ['Accept' => 'application/json'])
+        ->assertOk()->assertJsonPath('data.added', 1);
+
+    expect((int) AuditEvent::query()->max('id'))->toBe($before)
+        ->and(ADMIN_PREVIEW_ROUTES)->each->toBeIn(collect(Route::getRoutes()->getRoutes())->map->getName()->all());
+});
 
 it('knows every admin route that changes something', function () {
     expect(adminMutatingRoutes())->toEqualCanonicalizing(array_keys(adminActions()));

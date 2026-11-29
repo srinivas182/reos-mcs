@@ -12298,7 +12298,14 @@
       "previous": "Previous page",
       "next": "Next page",
       "showing": "{{from}}–{{to}} of {{total}}",
-      "apply": "Search"
+      "apply": "Search",
+      "previewTitle": "Before you import",
+      "confirm": "Import this file",
+      "cancel": "Cancel",
+      "previewBody_one": "This file would add {{added}}, update {{updated}}, drop {{dropped}} and link {{linked}}. You'd have {{count}} active member.",
+      "previewBody_other": "This file would add {{added}}, update {{updated}}, drop {{dropped}} and link {{linked}}. You'd have {{count}} active members.",
+      "previewDrops_one": "{{count}} member isn't in this file and would be dropped. Check it's the full export before you import it.",
+      "previewDrops_other": "{{count}} members aren't in this file and would be dropped. Check it's the full export before you import it."
     },
     "ce": {
       "title": "Member CE",

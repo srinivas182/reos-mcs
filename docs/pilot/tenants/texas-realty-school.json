@@ -1,0 +1,15 @@
+{
+  "name": "Texas Realty School",
+  "type": "school",
+  "plan": "school",
+  "states": ["TX"],
+  "locale": "en",
+  "brand": {
+    "app_label": "Texas Realty School",
+    "email_from_name": "Texas Realty School on REOS"
+  },
+  "invite": [
+    { "role": "school_admin", "file": "texas-realty-school.admins.csv" },
+    { "role": "instructor", "file": "texas-realty-school.instructors.csv" }
+  ]
+}

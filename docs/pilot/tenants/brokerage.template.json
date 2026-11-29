@@ -1,0 +1,17 @@
+{
+  "name": "Example Realty",
+  "type": "brokerage",
+  "plan": "brokerage",
+  "states": ["TX"],
+  "seats": 50,
+  "trial_days": 30,
+  "locale": "en",
+  "brand": {
+    "app_label": "Example Realty",
+    "email_from_name": "Example Realty on REOS"
+  },
+  "invite": [
+    { "role": "broker", "file": "example-realty.brokers.csv" },
+    { "role": "mentor", "file": "example-realty.mentors.csv" }
+  ]
+}

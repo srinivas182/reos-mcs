@@ -1,0 +1,2 @@
+# People and member exports are personal data: they stay on the operator’s machine, never in git.
+*.csv

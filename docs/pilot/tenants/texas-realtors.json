@@ -1,0 +1,15 @@
+{
+  "name": "Texas REALTORS®",
+  "type": "association",
+  "plan": "association",
+  "states": ["TX"],
+  "locale": "en",
+  "brand": {
+    "app_label": "Texas REALTORS®",
+    "email_from_name": "Texas REALTORS® on REOS"
+  },
+  "members": "texas-realtors.members.csv",
+  "invite": [
+    { "role": "association_admin", "file": "texas-realtors.admins.csv" }
+  ]
+}

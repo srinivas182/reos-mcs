@@ -10,7 +10,7 @@ const meta = {
     args: {
         board: texasMembers,
         filters: { q: null, status: null },
-        routes: { sync: '#', import: '#' },
+        routes: { sync: '#', import: '#', preview: '#' },
         onChanged: () => undefined,
         onFilter: () => undefined,
     },

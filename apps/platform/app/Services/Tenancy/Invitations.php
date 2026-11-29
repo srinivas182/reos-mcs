@@ -180,6 +180,75 @@ final readonly class Invitations
      */
     public function invite(Organisation $actorOrganisation, User $actor, array $people, Role $role, ?Organisation $team, string $locale): array
     {
+        [$tenant, $team, $send, $skipped] = $this->plan($actorOrganisation, $actor, $people, $role, $team);
+
+        $locale = (Locale::tryFrom($locale) ?? Locale::current())->value;
+
+        $invitations = DB::transaction(fn (): array => $this->tenancy->run($tenant->id, function () use ($send, $tenant, $team, $role, $actor, $locale): array {
+            $created = [];
+
+            foreach ($send as $person) {
+                [$token, $code] = [Str::random(48), $this->code()];
+                $created[] = Invitation::query()->create([
+                    'organisation_id' => $tenant->id,
+                    'team_id' => $team?->id,
+                    'role' => $role,
+                    'email' => $person['email'],
+                    'phone' => $person['email'] === null ? $person['phone'] : null,
+                    'name' => $person['name'],
+                    'locale' => $locale,
+                    'token_hash' => hash('sha256', $token),
+                    'code_hash' => hash('sha256', $code),
+                    'secret' => ['token' => $token, 'code' => $code],
+                    'status' => Invitation::PENDING,
+                    'invited_by' => $actor->id,
+                    'expires_at' => now()->addDays(self::DAYS),
+                ]);
+            }
+
+            return $created;
+        }));
+
+        foreach ($invitations as $invitation) {
+            $this->deliver($invitation);
+        }
+
+        if ($invitations !== []) {
+            $this->record('invite.sent', self::AUDIT_SUBJECT, (string) $tenant->id, [
+                'count' => count($invitations),
+                'role' => $role->value,
+                'team_id' => $team?->id,
+                'after' => ['invitations' => array_map(static fn (Invitation $i): array => ['id' => $i->id, 'contact' => $i->email ?? PhoneNumber::mask((string) $i->phone)], $invitations)],
+            ], $actor, $tenant->id);
+        }
+
+        return ['sent' => count($invitations), 'skipped' => $skipped];
+    }
+
+    /**
+     * What invite() would do, without sending or saving anything: how many
+     * would go out, and who would be skipped and why. It runs the same checks,
+     * so a role, team or seat problem is refused the same way (B20.2b).
+     *
+     * @param  list<array{email: string|null, phone: string|null, name: string|null}>  $people
+     * @return array{sent: int, skipped: list<array{contact: string, reason: string}>}
+     */
+    public function preview(Organisation $actorOrganisation, User $actor, array $people, Role $role, ?Organisation $team = null): array
+    {
+        [, , $send, $skipped] = $this->plan($actorOrganisation, $actor, $people, $role, $team);
+
+        return ['sent' => count($send), 'skipped' => $skipped];
+    }
+
+    /**
+     * The checks before invitations go out: role, team, batch size, who's
+     * already in or invited, and seats.
+     *
+     * @param  list<array{email: string|null, phone: string|null, name: string|null}>  $people
+     * @return array{0: Organisation, 1: Organisation|null, 2: list<array{email: string|null, phone: string|null, name: string|null}>, 3: list<array{contact: string, reason: string}>}
+     */
+    private function plan(Organisation $actorOrganisation, User $actor, array $people, Role $role, ?Organisation $team): array
+    {
         if (! in_array($role, $this->roles($actorOrganisation), true)) {
             throw ValidationException::withMessages(['role' => __('invites.errors.role')]);
         }
@@ -245,47 +314,7 @@ final readonly class Invitations
             }
         }
 
-        $locale = (Locale::tryFrom($locale) ?? Locale::current())->value;
-
-        $invitations = DB::transaction(fn (): array => $this->tenancy->run($tenant->id, function () use ($send, $tenant, $team, $role, $actor, $locale): array {
-            $created = [];
-
-            foreach ($send as $person) {
-                [$token, $code] = [Str::random(48), $this->code()];
-                $created[] = Invitation::query()->create([
-                    'organisation_id' => $tenant->id,
-                    'team_id' => $team?->id,
-                    'role' => $role,
-                    'email' => $person['email'],
-                    'phone' => $person['email'] === null ? $person['phone'] : null,
-                    'name' => $person['name'],
-                    'locale' => $locale,
-                    'token_hash' => hash('sha256', $token),
-                    'code_hash' => hash('sha256', $code),
-                    'secret' => ['token' => $token, 'code' => $code],
-                    'status' => Invitation::PENDING,
-                    'invited_by' => $actor->id,
-                    'expires_at' => now()->addDays(self::DAYS),
-                ]);
-            }
-
-            return $created;
-        }));
-
-        foreach ($invitations as $invitation) {
-            $this->deliver($invitation);
-        }
-
-        if ($invitations !== []) {
-            $this->record('invite.sent', self::AUDIT_SUBJECT, (string) $tenant->id, [
-                'count' => count($invitations),
-                'role' => $role->value,
-                'team_id' => $team?->id,
-                'after' => ['invitations' => array_map(static fn (Invitation $i): array => ['id' => $i->id, 'contact' => $i->email ?? PhoneNumber::mask((string) $i->phone)], $invitations)],
-            ], $actor, $tenant->id);
-        }
-
-        return ['sent' => count($invitations), 'skipped' => $skipped];
+        return [$tenant, $team, $send, $skipped];
     }
 
     /**

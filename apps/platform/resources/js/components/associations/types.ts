@@ -12,6 +12,15 @@ export type MemberRow = {
     synced_at: string;
 };
 
+/** What an import would do (B20.2b), before anything is kept. */
+export type ImportPreview = {
+    added: number;
+    updated: number;
+    dropped: number;
+    linked: number;
+    total: number;
+};
+
 export type SyncRun = {
     source: string;
     status: string;

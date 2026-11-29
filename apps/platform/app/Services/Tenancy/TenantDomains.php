@@ -38,21 +38,37 @@ final readonly class TenantDomains
         return $this->tenancy->asPlatform(fn (): ?TenantDomain => TenantDomain::query()->where('organisation_id', $tenant->id)->first());
     }
 
-    public function add(Organisation $tenant, string $hostname, User $actor): TenantDomain
+    /**
+     * Why this domain can't be added to the tenant, or null when it can:
+     * the checks add() makes, without asking the provider (B20.2b dry runs).
+     */
+    public function problem(Organisation $tenant, string $hostname): ?string
     {
         $hostname = self::normalise($hostname);
         $base = config()->string('reos.tenancy.base_domain');
 
-        if ($hostname === $base || str_ends_with($hostname, '.'.$base)) {
-            throw ValidationException::withMessages(['hostname' => __('domains.errors.reos')]);
-        }
+        $key = match (true) {
+            $hostname === $base || str_ends_with($hostname, '.'.$base) => 'domains.errors.reos',
+            $this->of($tenant) !== null => 'domains.errors.one',
+            $this->tenancy->asPlatform(fn (): bool => TenantDomain::query()->where('hostname', $hostname)->exists()) => 'domains.errors.taken',
+            default => null,
+        };
 
-        if ($this->of($tenant) !== null) {
-            throw ValidationException::withMessages(['hostname' => __('domains.errors.one')]);
+        if ($key === null) {
+            return null;
         }
+        $message = __($key);
 
-        if ($this->tenancy->asPlatform(fn (): bool => TenantDomain::query()->where('hostname', $hostname)->exists())) {
-            throw ValidationException::withMessages(['hostname' => __('domains.errors.taken')]);
+        return is_string($message) ? $message : $key;
+    }
+
+    public function add(Organisation $tenant, string $hostname, User $actor): TenantDomain
+    {
+        $problem = $this->problem($tenant, $hostname);
+        $hostname = self::normalise($hostname);
+
+        if ($problem !== null) {
+            throw ValidationException::withMessages(['hostname' => $problem]);
         }
 
         $state = $this->call(fn () => $this->provider->make()->create($hostname));

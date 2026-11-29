@@ -119,6 +119,26 @@ it('turns away suspended and dropped members, and drops those missing from a ful
         ->assertUnprocessable()->assertJsonValidationErrors(['file' => 'Row 2 needs an NRDS number, first name and last name.']);
 });
 
+it('previews an import with the same counts it then makes, keeping nothing until it runs (B20.2b)', function () {
+    $this->actingAs($this->karen, 'sanctum')->postJson('/api/v1/association/members/sync')->assertOk();
+    $members = fn (): array => app(Tenancy::class)->asPlatform(fn () => AssociationMember::query()->orderBy('id')->get(['nrds_id', 'status', 'first_name', 'user_id'])->toArray());
+    $before = $members();
+    $audits = app(Tenancy::class)->asPlatform(fn () => AuditEvent::query()->count());
+
+    $csv = "nrds_id,first_name,last_name,email,member_type,status\n".SimulatedMembershipFeed::nrdsFor('ava.nguyen@members.texasrealtors.example').",Ava,Nguyen,ava.nguyen@members.texasrealtors.example,realtor,active\n123456789,Rosa,Lima,,realtor,active\n";
+    $file = fn () => ['file' => UploadedFile::fake()->createWithContent('members.csv', $csv)];
+
+    $this->actingAs($this->karen, 'sanctum')->post('/api/v1/association/members/import/preview', $file(), ['Accept' => 'application/json'])
+        ->assertOk()->assertExactJson(['data' => ['added' => 1, 'updated' => 1, 'dropped' => 18, 'linked' => 0, 'total' => 2]]);
+    expect($members())->toBe($before)->and(app(Tenancy::class)->asPlatform(fn () => AuditEvent::query()->count()))->toBe($audits);
+
+    $this->actingAs($this->karen, 'sanctum')->post('/api/v1/association/members/import', $file(), ['Accept' => 'application/json'])
+        ->assertOk()->assertJsonPath('data.added', 1)->assertJsonPath('data.updated', 1)->assertJsonPath('data.dropped', 18)->assertJsonPath('data.linked', 0);
+
+    // Only association admins preview their own members.
+    $this->actingAs($this->james, 'sanctum')->post('/api/v1/association/members/import/preview', $file(), ['Accept' => 'application/json'])->assertNotFound();
+});
+
 it('shows member CE and nudges the members who are behind, once a week', function () {
     $this->actingAs($this->karen, 'sanctum')->postJson('/api/v1/association/members/sync')->assertOk();
     app(Tenancy::class)->asPlatform(fn () => Licence::query()->create([

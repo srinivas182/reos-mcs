@@ -80,6 +80,22 @@ Every Sprint 20 done-when happens outside the repository: Apple's and Google's r
     - `components/help/help.test.tsx` (3), plus four stories with axe;
     - phone `help.test.tsx` (5).
 
+- **As built, B20.2b: pilot tenants** (ADR 0103; runbook `docs/pilot/README.md`):
+  - **Provisioning:** `php artisan reos:tenants:provision <file> --as=<super admin> [--dry-run]` reads one JSON file per tenant.
+    - **The file sets:** name, type, plan, states, seats and trial; features and limits; brand; its own domain; the people to invite by role; and, for an association, the member export.
+    - **It runs through the back office's own services and checks,** audited as the super admin.
+    - **A dry run shows each step and keeps nothing:** no tenant, no invitations, no members, and no call to the domain provider.
+    - **A real run previews first** and stops before changing anything if a step would fail. Running it again changes only what differs.
+  - **Pilot files** (`docs/pilot/tenants`): Texas REALTORS®, Texas Realty School, and a brokerage template to copy per pilot brokerage. People and member CSVs stay next to them and out of git.
+  - **Imports preview first:**
+    - **Association admins:** **Import a CSV** now shows what the file would add, update, drop and link, with a warning when members would be dropped. Nothing changes until **Import this file**. The same preview is at `POST /api/v1/association/members/import/preview`, and the help article explains it.
+    - **Underneath:** `Invitations::preview` and `AssociationMembers::preview` give exactly what the real call would do. The brokerage roster and contact imports already previewed.
+  - **Admin training** (`docs/pilot/admin-training.md`): the first 60-minute session, with steps for everyone, then for association admins, school admins and brokers. Each step uses the names on the screens.
+  - **Tests:**
+    - `Tenancy/ProvisionTenantTest` (7), which covers preview, provisioning, re-runs, refusing on failure, seats and lines, file errors and the shipped files;
+    - an import-preview case in `AssociationMembersTest`;
+    - the members panel test now previews before importing.
+
 ### C20.3 Go-live (all teams)
 
 - Go or no-go review, launch on Sep 14, 2027, two weeks of hypercare, first feedback round.

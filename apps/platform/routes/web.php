@@ -711,6 +711,7 @@ Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:organisat
 Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:organisation.manage'])->prefix('association')->name('association.')->group(function () {
     Route::get('members', [MembersPagesController::class, 'members'])->name('members.index');
     Route::post('members/sync', [MembersController::class, 'sync'])->middleware('throttle:6,1,association-sync')->name('members.sync');
+    Route::post('members/import/preview', [MembersController::class, 'preview'])->middleware('throttle:12,1,association-preview')->name('members.import.preview');
     Route::post('members/import', [MembersController::class, 'import'])->middleware('throttle:6,1,association-sync')->name('members.import');
     Route::get('member-ce', [MembersPagesController::class, 'ce'])->name('member-ce.index');
     Route::post('member-ce/nudge', [MembersController::class, 'nudge'])->middleware('throttle:10,1,association-nudge')->name('member-ce.nudge');
