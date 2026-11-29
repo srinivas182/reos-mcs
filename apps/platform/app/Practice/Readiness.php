@@ -290,7 +290,7 @@ final readonly class Readiness
     private function booking(User $user, array $portions): array
     {
         $recent = TestAttempt::query()->where('user_id', $user->id)->where('kind', TestAttempt::SIMULATION)->whereNotNull('submitted_at')
-            ->latest('submitted_at')->limit(self::SIMULATIONS)->get(['by_portion']);
+            ->latest('submitted_at')->latest('id')->limit(self::SIMULATIONS)->get(['by_portion']);
         $passed = $recent->filter(static fn (TestAttempt $a): bool => $a->by_portion !== null && $a->by_portion !== [] && collect($a->by_portion)->every(static fn (array $p): bool => $p['passed']))->count();
         $national = ($portions['national'] ?? 0) >= self::LINE;
         $state = ($portions['state'] ?? 0) >= self::LINE;

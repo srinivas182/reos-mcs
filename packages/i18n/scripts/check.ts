@@ -2,14 +2,15 @@
  * Checks every language against English and keeps Laravel's copies current.
  *
  *   node scripts/check.ts          check (CI): fail on missing, extra, empty or
- *                                  placeholder-mismatched strings, or stale Laravel files
+ *                                  placeholder-mismatched strings, wording that breaks
+ *                                  US English or the Spanish glossary, or stale Laravel files
  *   node scripts/check.ts --write  check, then write apps/platform/lang/{locale}.json
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { compare, flatten, toLaravel, type Tree } from './lib.ts';
+import { compare, flatten, toLaravel, wording, type Tree } from './lib.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const localesDir = resolve(root, 'src/locales');
@@ -21,7 +22,11 @@ const read = (locale: string): Record<string, string> =>
   flatten(JSON.parse(readFileSync(resolve(localesDir, `${locale}.json`), 'utf8')) as Tree);
 
 const source = read('en');
-const problems = locales.filter((l) => l !== 'en').flatMap((locale) => compare(source, read(locale), locale));
+const problems = [
+  ...locales.filter((l) => l !== 'en').flatMap((locale) => compare(source, read(locale), locale)),
+  // US English on screen, and the Spanish glossary (A19.2b).
+  ...locales.flatMap((locale) => wording(read(locale), locale)),
+];
 
 if (problems.length) {
   console.error(`✘ Translation problems (${problems.length}):\n  ${problems.join('\n  ')}`);

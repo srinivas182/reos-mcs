@@ -53,13 +53,13 @@ export function PublicHeader({
 
     return (
         <header className="border-b border-border bg-background">
-            <div className="mx-auto flex min-h-18 max-w-7xl items-center gap-6 px-4 py-3 md:px-8">
+            <div className="mx-auto flex min-h-18 max-w-7xl items-center gap-3 px-4 py-3 sm:gap-6 md:px-8">
                 <Link
                     href={home()}
                     className="flex items-center gap-3 text-lg font-bold text-foreground"
                 >
                     <BrandMark className="size-10" />
-                    <span>{name}</span>
+                    <span className="max-[359px]:sr-only">{name}</span>
                 </Link>
 
                 <nav
@@ -69,7 +69,7 @@ export function PublicHeader({
                     {links}
                 </nav>
 
-                <div className="ml-auto flex items-center gap-3">
+                <div className="ml-auto flex items-center gap-2 sm:gap-3">
                     {liveStates && liveStates.count > 0 ? (
                         <span
                             className="hidden items-center gap-1.5 rounded-reos-pill bg-muted px-3 py-1 text-sm font-medium whitespace-nowrap text-foreground sm:inline-flex"

@@ -231,13 +231,14 @@ export default function LessonReviewPage({
                         </h2>
                         <ol className="space-y-3">
                             {lines.map((line) => (
-                                <LineCard
-                                    key={line.n}
-                                    lessonId={lesson.id}
-                                    line={line}
-                                    locked={locked}
-                                    onEdit={setEditing}
-                                />
+                                <li key={line.n}>
+                                    <LineCard
+                                        lessonId={lesson.id}
+                                        line={line}
+                                        locked={locked}
+                                        onEdit={setEditing}
+                                    />
+                                </li>
                             ))}
                         </ol>
                     </section>

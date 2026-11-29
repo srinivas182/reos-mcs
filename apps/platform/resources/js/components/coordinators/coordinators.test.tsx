@@ -121,7 +121,7 @@ describe('Coordinators (B17.1)', () => {
             <SharePanel routes={routes} closed initial={dealCoordinators} />,
         );
         expect(
-            screen.getByText("Closed and cancelled deals can't be shared."),
+            screen.getByText("Closed and canceled deals can't be shared."),
         ).toBeInTheDocument();
         expect(screen.queryByRole('button', { name: 'Share deal' })).toBeNull();
     });

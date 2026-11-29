@@ -159,7 +159,7 @@ describe('My listings (B10.1)', () => {
 
         await user.click(
             screen.getByRole('button', {
-                name: 'Create a post for 2418 Willow Bend Dr, Katy, TX 77494',
+                name: 'Create post for 2418 Willow Bend Dr, Katy, TX 77494',
             }),
         );
         expect(

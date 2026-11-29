@@ -235,6 +235,91 @@ jobs:
       - name: Web component and Storybook tests (Vitest, axe accessibility on every story)
         run: pnpm test
 
+  # A19.2b: WCAG 2.2 AA on every web page, as a visitor and as each demo persona,
+  # in English at standard size and in Spanish at the largest text size (ADR 0098).
+  platform-pages:
+    name: Page accessibility
+    needs: [changes, platform-quick]
+    if: needs.changes.outputs.platform == 'true' && (github.event_name == 'workflow_dispatch' || github.event.pull_request.draft == false)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apps/platform
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.7-pg17
+        env:
+          POSTGRES_USER: reos
+          POSTGRES_PASSWORD: reos-ci
+          POSTGRES_DB: reos_testing
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U reos" --health-interval 3s --health-timeout 3s --health-retries 20
+      redis:
+        image: redis:7.4-alpine
+        ports: ['6379:6379']
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 3s --health-timeout 3s --health-retries 20
+    env:
+      DB_CONNECTION: pgsql
+      DB_HOST: 127.0.0.1
+      DB_PORT: 5432
+      DB_DATABASE: reos_testing
+      DB_USERNAME: reos_app
+      DB_PASSWORD: reos-app-ci
+      REDIS_HOST: 127.0.0.1
+    steps:
+      - uses: actions/checkout@v5
+      - name: Database user without superuser or BYPASSRLS
+        env:
+          PGPASSWORD: reos-ci
+        run: |
+          psql -h 127.0.0.1 -U reos -d reos_testing -v ON_ERROR_STOP=1 \
+            -c "CREATE ROLE reos_app LOGIN PASSWORD 'reos-app-ci' CREATEDB NOSUPERUSER NOBYPASSRLS" \
+            -c "ALTER DATABASE reos_testing OWNER TO reos_app" \
+            -c "ALTER SCHEMA public OWNER TO reos_app" \
+            -c "CREATE EXTENSION IF NOT EXISTS vector"
+      - uses: ./.github/actions/setup-platform
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+      - name: Build web assets
+        run: pnpm build
+      - name: Demo data
+        run: php artisan migrate --force --seed
+      - name: Playwright Chromium cache
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+      - name: Install Chromium
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Install Chromium system libraries (cached browser)
+        if: steps.pw-cache.outputs.cache-hit == 'true'
+        run: pnpm exec playwright install-deps chromium
+      - name: Every page, every role (English, standard text)
+        env:
+          CACHE_STORE: redis
+          QUEUE_CONNECTION: sync
+          SESSION_DRIVER: database
+          PHP_CLI_SERVER_WORKERS: '8'
+        run: |
+          php artisan serve --port=8000 --no-reload > storage/logs/serve.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/api/v1/app-config > /dev/null && break; sleep 1; done
+          node scripts/a11y-sweep.ts --base http://127.0.0.1:8000 --parallel 5 --out storage/logs/a11y-en.json
+          node scripts/a11y-sweep.ts --base http://127.0.0.1:8000 --parallel 5 --locale es --text-size largest --out storage/logs/a11y-es.json
+      - name: Keep the sweep reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: page-accessibility
+          path: |
+            apps/platform/storage/logs/a11y-*.json
+            apps/platform/storage/logs/serve.log
+          retention-days: 7
+
   mobile-quick:
     name: Mobile quick checks
     needs: changes
@@ -341,7 +426,7 @@ jobs:
   result:
     name: CI result
     if: always()
-    needs: [changes, platform-quick, platform-tests, mobile-quick, mobile-tests, dev-environment, preview-image, repo-scripts]
+    needs: [changes, platform-quick, platform-tests, platform-pages, mobile-quick, mobile-tests, dev-environment, preview-image, repo-scripts]
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:

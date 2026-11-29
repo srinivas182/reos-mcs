@@ -135,7 +135,7 @@ describe('A listing post on the phone (B10.2)', () => {
   it('opens from the listing', async () => {
     mockApi.GET.mockImplementation(answer(overview()));
     await render(wrap(<ListingsScreen />));
-    fireEvent.press(await screen.findByLabelText('Create a post for 2418 Willow Bend Dr, Katy, TX 77494'));
+    fireEvent.press(await screen.findByLabelText('Create post for 2418 Willow Bend Dr, Katy, TX 77494'));
     expect(router.push).toHaveBeenCalledWith({ pathname: '/deals/listings/[uuid]/post', params: { uuid: 'l1' } });
   });
 

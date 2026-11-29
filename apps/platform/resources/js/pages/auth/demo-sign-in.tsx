@@ -50,7 +50,7 @@ export default function DemoSignIn({
                             <Button
                                 type="submit"
                                 variant="outline"
-                                className="h-auto min-h-touch w-full flex-col items-start gap-0.5 py-3 text-left"
+                                className="h-auto min-h-touch w-full flex-col items-start gap-0.5 py-3 text-left whitespace-normal"
                             >
                                 <span className="font-semibold">
                                     {persona.name}

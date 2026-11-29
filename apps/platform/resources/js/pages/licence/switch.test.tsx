@@ -73,7 +73,7 @@ describe('switching to agent (A10.3c: f03, 20, f04)', () => {
         render(<SwitchPage switch={blank} />);
 
         await user.type(
-            screen.getByLabelText('TREC licence number'),
+            screen.getByLabelText('TREC license number'),
             '0798765',
         );
         await user.click(screen.getByRole('button', { name: 'Check' }));
@@ -87,7 +87,7 @@ describe('switching to agent (A10.3c: f03, 20, f04)', () => {
         const user = userEvent.setup();
         render(<SwitchPage switch={found} />);
 
-        expect(screen.getByText('Active licence found')).toBeInTheDocument();
+        expect(screen.getByText('Active license found')).toBeInTheDocument();
         expect(
             screen.getByText(/Sponsored by Lone Star Realty/),
         ).toBeInTheDocument();
@@ -117,7 +117,7 @@ describe('switching to agent (A10.3c: f03, 20, f04)', () => {
         );
 
         expect(
-            screen.getByText("Your licence isn't active yet"),
+            screen.getByText("Your license isn't active yet"),
         ).toBeInTheDocument();
         expect(screen.getByText(/checks every morning/)).toBeInTheDocument();
     });

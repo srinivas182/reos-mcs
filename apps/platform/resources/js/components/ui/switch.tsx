@@ -16,7 +16,7 @@ function Switch({ checked, onCheckedChange, className, disabled, ...props }: Swi
         <button
             type="button"
             role="switch"
-            aria-checked={checked}
+            aria-checked={checked === true}
             disabled={disabled}
             onClick={() => onCheckedChange(!checked)}
             className={cn(

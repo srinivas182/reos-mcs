@@ -15,7 +15,8 @@
         "test:components": "vitest run --project components",
         "test:stories": "vitest run --project storybook",
         "storybook": "storybook dev -p 6006",
-        "storybook:build": "storybook build -o storybook-static"
+        "storybook:build": "storybook build -o storybook-static",
+        "a11y:sweep": "node scripts/a11y-sweep.ts"
     },
     "dependencies": {
         "@excalidraw/excalidraw": "0.18.1",
@@ -85,6 +86,7 @@
         "@types/node": "^22.13.5",
         "@vitest/browser": "~5.0.5",
         "@vitest/browser-playwright": "~5.0.5",
+        "axe-core": "4.14.1",
         "babel-plugin-react-compiler": "^1.0.0",
         "jsdom": "^31.0.1",
         "playwright": "^1.63.0",

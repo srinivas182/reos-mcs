@@ -4,6 +4,8 @@ REOS Spanish is for people in Texas and the US, many of whom also use English ap
 
 **Register:** use the formal *usted* everywhere ("Elija", "su cuenta"), on the web, in the phone app and in emails. Use the neutral Latin American Spanish common in the US; avoid terms specific to Spain ("ordenador", "móvil" for a phone, "vale").
 
+**Checked automatically:** `pnpm --filter @reos/i18n check` (run in CI) fails on informal *tú*, Spain-only words and the "Not …" terms below. The rules are in `scripts/lib.ts` (`WORDING`). When you add a "Not" term here, add its rule there.
+
 | English | Spanish | Notes |
 | --- | --- | --- |
 | Sign in / Sign out | Iniciar sesión / Cerrar sesión | |

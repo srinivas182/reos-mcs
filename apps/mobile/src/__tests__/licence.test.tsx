@@ -162,10 +162,10 @@ describe('Switching to agent on the phone (A10.3c: f03, 20, f04)', () => {
     );
     await render(wrap(<LicenceScreen />));
 
-    await fireEvent.changeText(await screen.findByLabelText('TREC licence number'), '0798765');
+    await fireEvent.changeText(await screen.findByLabelText('TREC license number'), '0798765');
     await fireEvent.press(screen.getByRole('button', { name: 'Check' }));
     expect(mockApi.POST).toHaveBeenCalledWith('/licence-journey/licence/check', { body: { number: '0798765' } });
-    expect(await screen.findByText('Active licence found')).toBeTruthy();
+    expect(await screen.findByText('Active license found')).toBeTruthy();
 
     mockApi.POST.mockResolvedValueOnce(ok({ data: { ...state, switched: true }, organisation: 'Lone Star Realty' }));
     await fireEvent.press(screen.getByRole('button', { name: 'Join Lone Star Realty' }));
@@ -177,7 +177,7 @@ describe('Switching to agent on the phone (A10.3c: f03, 20, f04)', () => {
     mockApi.GET.mockResolvedValue(ok({ data: { ...state, number: '0797777', check: 'inactive', watching: true } }));
     await render(wrap(<LicenceScreen />));
 
-    expect(await screen.findByText("Your licence isn't active yet")).toBeTruthy();
+    expect(await screen.findByText("Your license isn't active yet")).toBeTruthy();
     expect(screen.getByText(/checks every morning/)).toBeTruthy();
   });
 
