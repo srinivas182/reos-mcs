@@ -39956,6 +39956,77 @@
                 }
             }
         },
+        "/integrations/live": {
+            "get": {
+                "operationId": "integrations.live",
+                "description": "Tools paused by the kill switch or by health checks. Cached for 30 seconds; a change is also pushed to phones as a silent update.",
+                "summary": "Paused tools",
+                "tags": [
+                    "LiveStatus"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "paused": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "changed_at": {
+                                                    "type": "string"
+                                                },
+                                                "ttl": {
+                                                    "type": "integer"
+                                                }
+                                            },
+                                            "required": [
+                                                "paused",
+                                                "changed_at",
+                                                "ttl"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
         "/practice/math": {
             "get": {
                 "operationId": "practice.math.index",

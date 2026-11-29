@@ -9,6 +9,7 @@ use App\Catalogue\CatalogueStatus;
 use App\Catalogue\LibraryGroup;
 use App\Connections\ConnectorRegistry;
 use App\Enums\OrganisationType;
+use App\Events\IntegrationSettingsChanged;
 use App\Integrations\AccountScope;
 use App\Integrations\Catalogue;
 use App\Integrations\IntegrationDefinition;
@@ -262,6 +263,11 @@ final readonly class IntegrationCatalogue
 
             $setting->save();
             $after = $this->status($definition, $setting);
+
+            // A pause or resume reaches the apps within a minute (B18.2).
+            if ($before !== $after) {
+                IntegrationSettingsChanged::dispatch($definition->id);
+            }
 
             $this->audit->record('catalogue.updated', IntegrationHub::AUDIT_SUBJECT, $definition->id, [
                 'fields' => $changed,

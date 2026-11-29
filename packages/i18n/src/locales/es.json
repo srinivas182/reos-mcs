@@ -123,7 +123,8 @@
     "schoolSettings": "Configuración",
     "insights": "Análisis",
     "reviews": "Reseñas",
-    "moderation": "Moderación"
+    "moderation": "Moderación",
+    "platformHealth": "Estado de la plataforma"
   },
   "tour": {
     "stepOf": "Paso {{step}} de {{total}}",
@@ -12610,6 +12611,82 @@
         "title": "Todavía no hay reseñas",
         "description": "Los agentes pueden calificarle 30 días después de conectarse."
       }
+    }
+  },
+  "health": {
+    "title": "Estado de la plataforma",
+    "purpose": "Servicios, colas, errores y el estado de cada integración en un solo lugar, con las alertas abiertas.",
+    "open": "Abrir Estado de la plataforma",
+    "services": {
+      "title": "Servicios",
+      "ok": "Todos los servicios funcionan",
+      "down": "Algo no funciona",
+      "checked": "Revisado a las {{time}}",
+      "uptimeDay": "Disponibilidad 24 horas: {{percent}} %",
+      "uptimeMonth": "Disponibilidad 30 días: {{percent}} %",
+      "never": "Todavía no hay revisiones",
+      "parts": {
+        "database": "Base de datos",
+        "cache": "Caché",
+        "queue": "Cola",
+        "storage": "Almacenamiento de archivos"
+      },
+      "ms": "{{ms}} ms",
+      "failing": "Con fallas"
+    },
+    "queues": {
+      "title": "Colas",
+      "waiting": "{{queue}}: {{count}} en espera",
+      "unknown": "{{queue}}: no se puede leer",
+      "failed": "Trabajos fallidos: {{count}}"
+    },
+    "errors": {
+      "title": "Errores (24 horas)",
+      "line": "{{errors}} errores en {{requests}} solicitudes",
+      "rate": "{{rate}} % de las solicitudes",
+      "none": "Todavía no hay solicitudes"
+    },
+    "integrations": {
+      "title": "Integraciones",
+      "name": "Integración",
+      "mode": "Modo",
+      "check": "Última revisión",
+      "usage": "Uso",
+      "paused": {
+        "kill_switch": "Pausada por REOS",
+        "health": "Pausada por las revisiones"
+      },
+      "modes": {
+        "off": "Apagada",
+        "simulator": "Simulador",
+        "sandbox": "Pruebas",
+        "live": "En vivo"
+      },
+      "outcomes": {
+        "passed": "Aprobada",
+        "failed": "Falló",
+        "unverified": "Sin revisión del proveedor"
+      },
+      "noCheck": "Todavía sin revisar",
+      "failures": "{{count}} fallas seguidas",
+      "usageLine": "{{connections}} conectadas · {{demand}} solicitudes",
+      "manage": "Administrar {{name}}"
+    },
+    "live": {
+      "title": "Lo que ven las aplicaciones",
+      "line": "Pausadas para todos: {{list}}",
+      "none": "No hay herramientas pausadas.",
+      "hint": "Las aplicaciones lo leen cada {{ttl}} segundos, y un cambio se envía de inmediato a los teléfonos."
+    },
+    "alertsTitle": "Alertas",
+    "noAlerts": "No hubo alertas en las últimas 24 horas.",
+    "resolved": "Resuelta a las {{time}}",
+    "openSince": "Abierta desde las {{time}}",
+    "alerts": {
+      "service": "{{subject}} está fallando las revisiones",
+      "queue": "La cola {{subject}} tiene {{detail}} trabajos en espera",
+      "errors": "La tasa de errores es {{detail}} en los últimos 15 minutos",
+      "integration": "{{subject}} está pausada"
     }
   }
 }

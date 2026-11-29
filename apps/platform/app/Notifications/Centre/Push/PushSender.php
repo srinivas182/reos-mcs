@@ -8,7 +8,7 @@ namespace App\Notifications\Centre\Push;
  * Sends push notifications to phones (B6.2b): Expo's push service, or the
  * simulator outside production until Expo push is set up.
  *
- * @phpstan-type PushMessage array{to: string, title: string, body?: string, data: array<string, mixed>, sound?: string, badge?: int, priority?: string, channelId?: string, collapseId?: string, threadId?: string, ttl?: int}
+ * @phpstan-type PushMessage array{to: string, title?: string, body?: string, _contentAvailable?: bool, data: array<string, mixed>, sound?: string, badge?: int, priority?: string, channelId?: string, collapseId?: string, threadId?: string, ttl?: int}
  * @phpstan-type PushTicket array{status: string, id?: string, error?: string}
  */
 interface PushSender

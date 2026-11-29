@@ -48,6 +48,7 @@ use App\Http\Controllers\Api\Deals\SignatureController;
 use App\Http\Controllers\Api\Feedback\AgentFeedbackController;
 use App\Http\Controllers\Api\HealthController;
 use App\Http\Controllers\Api\Instructor\QuestionController as InstructorQuestionController;
+use App\Http\Controllers\Api\Integrations\LiveStatusController;
 use App\Http\Controllers\Api\Leads\FarmController;
 use App\Http\Controllers\Api\Leads\InviteController;
 use App\Http\Controllers\Api\Leads\OpenHouseController;
@@ -626,6 +627,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // The Connections library (B3.2, ADR 0014).
     Route::get('catalogue', [CatalogueController::class, 'index'])->name('api.catalogue.index');
+    // Paused tools for the apps (B18.2): a 30-second cache, and a silent push on change.
+    Route::get('integrations/live', LiveStatusController::class)->middleware('throttle:120,1,api-integrations-live')->name('api.integrations.live');
     Route::post('catalogue/{tool}/interest', [CatalogueController::class, 'interest'])->where('tool', '[a-z0-9-]+')->middleware('throttle:30,1,api-catalogue-interest')->name('api.catalogue.interest');
     Route::delete('catalogue/{tool}/interest', [CatalogueController::class, 'forget'])->where('tool', '[a-z0-9-]+')->middleware('throttle:30,1,api-catalogue-forget')->name('api.catalogue.forget');
     Route::post('tool-requests', [CatalogueController::class, 'request'])->middleware('throttle:10,60,api-tool-requests-store')->name('api.tool-requests.store');
