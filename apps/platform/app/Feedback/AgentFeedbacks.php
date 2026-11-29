@@ -12,6 +12,7 @@ use App\Models\User;
 use App\Notifications\AgentFeedbackReceived;
 use App\Services\Audit\AuditLogger;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -103,7 +104,7 @@ final readonly class AgentFeedbacks
     public function mine(User $agent): array
     {
         $rows = AgentFeedback::query()->where('ratee_id', $agent->id)->orderByDesc('id')->get();
-        $counted = $rows->filter(static fn (AgentFeedback $f): bool => $f->reported_at === null);
+        $counted = $rows->filter(static fn (AgentFeedback $f): bool => $f->reported_at === null || $f->moderation === 'kept');
         $public = (bool) AgentProfile::query()->where('user_id', $agent->id)->value('feedback_public');
         $shown = $counted->count() >= self::MIN;
 
@@ -124,7 +125,7 @@ final readonly class AgentFeedbacks
             $items[] = [
                 'id' => $f->uuid, 'month' => ($f->created_at ?? CarbonImmutable::now())->format('Y-m'),
                 'communication' => $f->communication, 'responsiveness' => $f->responsiveness, 'professionalism' => $f->professionalism,
-                'comment' => $f->comment, 'response' => $f->response, 'reported' => $f->reported_at !== null,
+                'comment' => $f->comment, 'response' => $f->response, 'reported' => $f->reported_at !== null && $f->moderation !== 'kept',
             ];
         }
 
@@ -147,6 +148,12 @@ final readonly class AgentFeedbacks
     public function report(User $agent, string $uuid, ?string $reason): void
     {
         $feedback = $this->own($agent, $uuid);
+
+        // Once REOS has decided a report (B18.1a), the rating can't be reported or taken back again.
+        if ($feedback->moderation !== null) {
+            throw ValidationException::withMessages(['feedback' => __('feedback.errors.decided')]);
+        }
+
         $feedback->forceFill($reason === null ? ['reported_at' => null, 'report_reason' => null] : ['reported_at' => now(), 'report_reason' => mb_substr(trim($reason), 0, 300)])->save();
         $this->audit->record($reason === null ? 'agent_feedback.unreported' : 'agent_feedback.reported', 'agent_feedback', $feedback->uuid, $reason === null ? [] : ['reason' => $feedback->report_reason], $agent);
     }
@@ -174,7 +181,7 @@ final readonly class AgentFeedbacks
             return null;
         }
 
-        $row = AgentFeedback::query()->where('ratee_id', $agent->id)->whereNull('reported_at')
+        $row = self::counting(AgentFeedback::query()->where('ratee_id', $agent->id))
             ->selectRaw('avg(communication) as c, avg(responsiveness) as r, avg(professionalism) as p')->first();
         $c = is_numeric($row?->getAttribute('c')) ? (float) $row->getAttribute('c') : 0.0;
         $r = is_numeric($row?->getAttribute('r')) ? (float) $row->getAttribute('r') : 0.0;
@@ -185,7 +192,18 @@ final readonly class AgentFeedbacks
 
     private function counted(User $agent): int
     {
-        return AgentFeedback::query()->where('ratee_id', $agent->id)->whereNull('reported_at')->count();
+        return self::counting(AgentFeedback::query()->where('ratee_id', $agent->id))->count();
+    }
+
+    /**
+     * Ratings that count: never reported, or reported and kept by REOS.
+     *
+     * @param  Builder<AgentFeedback>  $query
+     * @return Builder<AgentFeedback>
+     */
+    public static function counting(Builder $query): Builder
+    {
+        return $query->where(static fn ($q) => $q->whereNull('reported_at')->orWhere('moderation', 'kept'));
     }
 
     private function own(User $agent, string $uuid): AgentFeedback

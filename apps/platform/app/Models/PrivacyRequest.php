@@ -26,6 +26,13 @@ use Illuminate\Support\Carbon;
  * @property string|null $export_path
  * @property Carbon|null $completed_at
  * @property int|null $handled_by
+ * @property Carbon|null $appealed_at An appeal of a decline (B18.1a, §541.053)
+ * @property string|null $appeal_reason
+ * @property Carbon|null $appeal_due_at 60 days after the appeal
+ * @property string|null $appeal_status open, upheld or reversed
+ * @property string|null $appeal_response
+ * @property Carbon|null $appeal_decided_at
+ * @property int|null $appeal_decided_by
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property-read User|null $user
@@ -41,7 +48,10 @@ final class PrivacyRequest extends Model
 
     public const DELETE = 'delete';
 
-    public const KINDS = [self::ACCESS, self::CORRECT, self::DELETE];
+    /** Opt out of targeted advertising, sale or significant profiling (§541.051(b)(5)); REOS does none, and says so in writing. */
+    public const OPT_OUT = 'opt_out';
+
+    public const KINDS = [self::ACCESS, self::CORRECT, self::DELETE, self::OPT_OUT];
 
     public const OPEN = 'open';
 
@@ -64,7 +74,12 @@ final class PrivacyRequest extends Model
 
     public function overdue(): bool
     {
-        return $this->waiting() && $this->due_at->isPast();
+        return ($this->waiting() && $this->due_at->isPast()) || ($this->appealOpen() && $this->appeal_due_at?->isPast() === true);
+    }
+
+    public function appealOpen(): bool
+    {
+        return $this->appeal_status === 'open';
     }
 
     /** @return BelongsTo<User, $this> */
@@ -82,6 +97,6 @@ final class PrivacyRequest extends Model
     /** @return array<string, string> */
     protected function casts(): array
     {
-        return ['due_at' => 'datetime', 'completed_at' => 'datetime', 'extended' => 'boolean'];
+        return ['due_at' => 'datetime', 'completed_at' => 'datetime', 'extended' => 'boolean', 'appealed_at' => 'datetime', 'appeal_due_at' => 'datetime', 'appeal_decided_at' => 'datetime'];
     }
 }

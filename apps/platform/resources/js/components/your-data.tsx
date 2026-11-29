@@ -8,16 +8,23 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
-import { store } from '@/routes/privacy';
+import { appeal as appealRoute, store } from '@/routes/privacy';
 
 export type MyPrivacyRequest = {
     id: number;
-    kind: 'access' | 'correct' | 'delete';
+    kind: 'access' | 'correct' | 'delete' | 'opt_out';
     status: 'open' | 'in_progress' | 'hold' | 'done' | 'declined' | 'withdrawn';
     created_at: string | null;
     due_at: string;
     response: string | null;
     download: string | null;
+    /** An appeal of a decline (B18.1a, TDPSA §541.053). */
+    appeal?: {
+        status: 'open' | 'upheld' | 'reversed';
+        due_at: string | null;
+        response: string | null;
+    } | null;
+    can_appeal?: boolean;
 };
 
 const tone: Record<MyPrivacyRequest['status'], string> = {
@@ -37,6 +44,7 @@ const tone: Record<MyPrivacyRequest['status'], string> = {
 export function YourData({ requests }: { requests: MyPrivacyRequest[] }) {
     const { t, i18n } = useTranslation();
     const [correcting, setCorrecting] = useState(false);
+    const [appealing, setAppealing] = useState<number | null>(null);
     const date = (iso: string | null) =>
         iso === null
             ? ''
@@ -64,6 +72,21 @@ export function YourData({ requests }: { requests: MyPrivacyRequest[] }) {
                             >
                                 <Download aria-hidden className="size-5" />
                                 {t('privacy.download')}
+                            </Button>
+                        </>
+                    )}
+                </Form>
+                <Form {...store.form()} options={{ preserveScroll: true }}>
+                    {({ processing }) => (
+                        <>
+                            <input type="hidden" name="kind" value="opt_out" />
+                            <Button
+                                type="submit"
+                                variant="outline"
+                                disabled={processing}
+                                aria-describedby="privacy-opt-out-hint"
+                            >
+                                {t('privacy.optOut')}
                             </Button>
                         </>
                     )}
@@ -114,6 +137,12 @@ export function YourData({ requests }: { requests: MyPrivacyRequest[] }) {
             <p className="text-sm text-muted-foreground">
                 {t('privacy.promise')}
             </p>
+            <p
+                id="privacy-opt-out-hint"
+                className="text-sm text-muted-foreground"
+            >
+                {t('privacy.optOutHint')}
+            </p>
 
             {requests.length > 0 ? (
                 <div className="space-y-2">
@@ -150,6 +179,33 @@ export function YourData({ requests }: { requests: MyPrivacyRequest[] }) {
                                             {request.response}
                                         </p>
                                     ) : null}
+                                    {request.appeal ? (
+                                        <p className="text-sm font-medium">
+                                            {t(
+                                                `privacy.appealStatuses.${request.appeal.status}`,
+                                                {
+                                                    date: date(
+                                                        request.appeal.due_at,
+                                                    ),
+                                                },
+                                            )}
+                                        </p>
+                                    ) : null}
+                                    {request.appeal?.response ? (
+                                        <p className="text-sm">
+                                            {request.appeal.response}
+                                        </p>
+                                    ) : null}
+                                    {request.appeal?.status === 'upheld' ? (
+                                        <a
+                                            className="text-sm underline"
+                                            href="https://www.texasattorneygeneral.gov/consumer-protection/file-consumer-complaint/consumer-privacy-rights/texas-data-privacy-and-security-act"
+                                            rel="noreferrer"
+                                            target="_blank"
+                                        >
+                                            {t('privacy.attorneyGeneral')}
+                                        </a>
+                                    ) : null}
                                 </div>
                                 <div className="flex items-center gap-3">
                                     <span
@@ -162,6 +218,17 @@ export function YourData({ requests }: { requests: MyPrivacyRequest[] }) {
                                             `privacy.statuses.${request.status}`,
                                         )}
                                     </span>
+                                    {request.can_appeal &&
+                                    appealing !== request.id ? (
+                                        <Button
+                                            variant="outline"
+                                            onClick={() =>
+                                                setAppealing(request.id)
+                                            }
+                                        >
+                                            {t('privacy.appeal')}
+                                        </Button>
+                                    ) : null}
                                     {request.download ? (
                                         <Button asChild variant="outline">
                                             <a href={request.download}>
@@ -170,6 +237,49 @@ export function YourData({ requests }: { requests: MyPrivacyRequest[] }) {
                                         </Button>
                                     ) : null}
                                 </div>
+                                {appealing === request.id ? (
+                                    <Form
+                                        {...appealRoute.form(request.id)}
+                                        options={{ preserveScroll: true }}
+                                        onSuccess={() => setAppealing(null)}
+                                        className="w-full space-y-3"
+                                    >
+                                        {({ processing, errors }) => (
+                                            <>
+                                                <div className="grid gap-2">
+                                                    <Label
+                                                        htmlFor={`privacy-appeal-${request.id}`}
+                                                    >
+                                                        {t(
+                                                            'privacy.appealLabel',
+                                                        )}
+                                                    </Label>
+                                                    <Textarea
+                                                        id={`privacy-appeal-${request.id}`}
+                                                        name="reason"
+                                                        rows={4}
+                                                        required
+                                                        aria-invalid={Boolean(
+                                                            errors.reason,
+                                                        )}
+                                                    />
+                                                    <InputError
+                                                        message={
+                                                            errors.reason ??
+                                                            errors.request
+                                                        }
+                                                    />
+                                                </div>
+                                                <Button
+                                                    type="submit"
+                                                    disabled={processing}
+                                                >
+                                                    {t('privacy.appealSend')}
+                                                </Button>
+                                            </>
+                                        )}
+                                    </Form>
+                                ) : null}
                             </li>
                         ))}
                     </ul>

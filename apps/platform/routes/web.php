@@ -152,6 +152,7 @@ use App\Http\Controllers\Provider\JoinPageController;
 use App\Http\Controllers\Provider\ProfilePagesController;
 use App\Http\Controllers\Provider\ProviderPhotoController;
 use App\Http\Controllers\Provider\ProviderRequestsPageController;
+use App\Http\Controllers\Provider\ReviewsPageController as ProviderReviewsPageController;
 use App\Http\Controllers\Recruiting\RecruitingController;
 use App\Http\Controllers\Rewards\RewardsPageController;
 use App\Http\Controllers\RolePlay\RolePlayPageController;
@@ -594,6 +595,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('community-sessions/{session}/rsvp', [CommunityController::class, 'cancelRsvp'])->whereUuid('session')->middleware('throttle:30,1,community-rsvp')->name('community-sessions.rsvp.destroy');
     // Coordinators (B17.1, provider screens 14–15): My files, and the agent's share panel in a deal.
     Route::get('provider/files', [FilesPageController::class, 'index'])->name('provider-files.index');
+    // Reviews of my profile (B18.1a): Report one for REOS to decide.
+    Route::get('provider/reviews', [ProviderReviewsPageController::class, 'index'])->name('provider-reviews.index');
+    Route::post('provider/reviews/{review}/report', [ProviderReviewsPageController::class, 'report'])->whereUuid('review')->middleware('throttle:10,1,provider-review-report')->name('provider-reviews.report');
+    Route::delete('provider/reviews/{review}/report', [ProviderReviewsPageController::class, 'unreport'])->whereUuid('review')->middleware('throttle:10,1,provider-review-report')->name('provider-reviews.unreport');
     Route::get('provider/files/{share}', [FilesPageController::class, 'show'])->whereUuid('share')->name('provider-files.show');
     Route::put('provider/files/{share}/checklist', [CoordinatorController::class, 'tick'])->whereUuid('share')->middleware('throttle:60,1,coordinator-files')->name('provider-files.tick');
     Route::post('provider/files/{share}/messages', [CoordinatorController::class, 'message'])->whereUuid('share')->middleware('throttle:20,1,coordinator-files')->name('provider-files.message');

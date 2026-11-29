@@ -125,7 +125,7 @@ final readonly class AgentDirectory
         $mine = ProviderReview::query()->where('provider_profile_id', $profile->id)->where('agent_id', $viewer->id)->first();
         $reviews = [];
 
-        foreach (ProviderReview::query()->where('provider_profile_id', $profile->id)->with('agent:id,name')->latest('id')->limit(20)->get() as $r) {
+        foreach (ProviderReview::query()->where('provider_profile_id', $profile->id)->where(static fn ($q) => $q->whereNull('moderation')->orWhere('moderation', '!=', 'removed'))->with('agent:id,name')->latest('id')->limit(20)->get() as $r) {
             $reviews[] = ['id' => $r->uuid, 'rating' => $r->rating, 'body' => $r->body, 'agent' => AgentsInArea::shortName((string) $r->agent->name), 'at' => $r->created_at?->toIso8601String() ?? ''];
         }
 
@@ -278,7 +278,7 @@ final readonly class AgentDirectory
     {
         $out = [];
 
-        foreach (DB::table('provider_reviews')->whereIn('provider_profile_id', $ids)->groupBy('provider_profile_id')->selectRaw('provider_profile_id, avg(rating) as average, count(*) as total')->get() as $row) {
+        foreach (DB::table('provider_reviews')->whereIn('provider_profile_id', $ids)->where(static fn ($q) => $q->whereNull('moderation')->orWhere('moderation', '!=', 'removed'))->groupBy('provider_profile_id')->selectRaw('provider_profile_id, avg(rating) as average, count(*) as total')->get() as $row) {
             if (is_numeric($row->provider_profile_id) && is_numeric($row->average) && is_numeric($row->total)) {
                 $out[(int) $row->provider_profile_id] = ['average' => round((float) $row->average, 1), 'count' => (int) $row->total];
             }

@@ -20,6 +20,7 @@ use App\Http\Controllers\Admin\IntegrationController;
 use App\Http\Controllers\Admin\IntegrationCredentialController;
 use App\Http\Controllers\Admin\IntegrationModeController;
 use App\Http\Controllers\Admin\LicenceReviewController;
+use App\Http\Controllers\Admin\ModerationController;
 use App\Http\Controllers\Admin\PeopleController;
 use App\Http\Controllers\Admin\PersonConsentController;
 use App\Http\Controllers\Admin\PersonRoleController;
@@ -157,6 +158,15 @@ Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:audit.vie
         Route::get('audit.csv', [ComplianceController::class, 'export'])->middleware('throttle:10,1,compliance-export')->name('export');
         Route::patch('message-reports/{report:uuid}', [ComplianceController::class, 'resolveReport'])->middleware('throttle:30,1,compliance-reports')->name('reports.resolve');
         Route::patch('privacy/{privacyRequest}', [ComplianceController::class, 'privacy'])->whereNumber('privacyRequest')->middleware('throttle:30,1,compliance-privacy')->name('privacy.update');
+    });
+
+// Moderation (B18.1a): reported provider reviews and agent feedback, kept or removed.
+Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:audit.view'])
+    ->prefix('admin/moderation')
+    ->name('moderation.')
+    ->group(function () {
+        Route::get('/', [ModerationController::class, 'index'])->name('index');
+        Route::patch('{kind}/{id}', [ModerationController::class, 'decide'])->whereIn('kind', ['provider_review', 'agent_feedback'])->whereUuid('id')->middleware('throttle:60,1,admin-moderation')->name('decide');
     });
 
 // Content library (A5.3; reached from screen 63, Content and approvals):

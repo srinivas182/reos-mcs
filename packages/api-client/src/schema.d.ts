@@ -6970,6 +6970,47 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/provider/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My reviews
+         * @description Every review of my profile, newest first, with whether I reported it and REOS's decision. Removed reviews don't count in the average.
+         */
+        get: operations["provider.reviews"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/provider/reviews/{review}/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Report a review
+         * @description It stays up until REOS decides; REOS keeps it or removes it and tells you.
+         */
+        post: operations["provider.reviews.report"];
+        /** Take a report back */
+        delete: operations["provider.reviews.unreport"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/goals/today": {
         parameters: {
             query?: never;
@@ -33398,6 +33439,147 @@ export interface operations {
                 };
             };
             401: components["responses"]["AuthenticationException"];
+        };
+    };
+    "provider.reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            average: number | null;
+                            count: number;
+                            reviews: {
+                                id: string;
+                                rating: number;
+                                body: string | null;
+                                agent: string;
+                                at: string | null;
+                                reported: boolean;
+                                /** @enum {string|null} */
+                                decision: "kept" | "removed" | null;
+                            }[];
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+        };
+    };
+    "provider.reviews.report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                review: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    reason: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            average: number | null;
+                            count: number;
+                            reviews: {
+                                id: string;
+                                rating: number;
+                                body: string | null;
+                                agent: string;
+                                at: string | null;
+                                reported: boolean;
+                                /** @enum {string|null} */
+                                decision: "kept" | "removed" | null;
+                            }[];
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "provider.reviews.unreport": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                review: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            average: number | null;
+                            count: number;
+                            reviews: {
+                                id: string;
+                                rating: number;
+                                body: string | null;
+                                agent: string;
+                                at: string | null;
+                                reported: boolean;
+                                /** @enum {string|null} */
+                                decision: "kept" | "removed" | null;
+                            }[];
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
         };
     };
     "goals.today": {

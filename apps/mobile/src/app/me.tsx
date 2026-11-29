@@ -125,6 +125,8 @@ export default function MeScreen() {
         <MenuRow icon={Wrench} title={t('providers.onboarding.title')} onPress={() => router.push('/provider/join')} />
         {/* Build your profile (B15.3, provider screen 7), for providers. */}
         {current?.role === 'provider' ? <MenuRow icon={IdCard} title={t('providers.profile.title')} onPress={() => router.push('/provider/profile')} /> : null}
+        {/* What agents said, with Report (B18.1a), for providers. */}
+        {current?.role === 'provider' ? <MenuRow icon={Star} title={t('moderation.provider.title')} onPress={() => router.push('/provider/reviews')} /> : null}
         {/* Agents in my areas and requests to connect (B16.1), for providers. */}
         {current?.role === 'provider' ? <MenuRow icon={Users} title={t('providers.agents.title')} onPress={() => router.push('/provider/agents')} /> : null}
         {current?.role === 'provider' ? <MenuRow icon={FolderOpen} title={t('coordinators.title')} onPress={() => router.push('/provider/files')} /> : null}

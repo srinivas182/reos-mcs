@@ -39,6 +39,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('settings/privacy', [PrivacyController::class, 'store'])
         ->middleware('throttle:5,60,privacy-store')
         ->name('privacy.store');
+    // Appeal a declined privacy request (B18.1a, TDPSA §541.053).
+    Route::post('settings/privacy/{privacyRequest}/appeal', [PrivacyController::class, 'appeal'])->whereNumber('privacyRequest')->middleware('throttle:5,1,privacy-appeal')->name('privacy.appeal');
     Route::get('settings/privacy/{privacyRequest}/download', [PrivacyController::class, 'download'])
         ->whereNumber('privacyRequest')
         ->middleware(['signed', 'throttle:20,60,privacy-download'])
