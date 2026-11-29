@@ -1,0 +1,113 @@
+import type { MemberCe, MembersBoard } from './types';
+
+/** Texas REALTORS® after a simulated sync. */
+export const texasMembers: MembersBoard = {
+    counts: { active: 18, suspended: 1, dropped: 0, linked: 2, unlinked: 16 },
+    last_sync: {
+        source: 'simulator',
+        status: 'done',
+        added: 19,
+        updated: 0,
+        dropped: 0,
+        linked: 1,
+        error: null,
+        at: '2026-11-23T07:40:00Z',
+    },
+    members: [
+        {
+            id: 1,
+            nrds_id: '108412233',
+            name: 'Marcus Bell',
+            email: 'marcus.bell@members.texasrealtors.example',
+            member_type: 'realtor',
+            status: 'active',
+            local_association: 'Austin Board of REALTORS®',
+            office_name: null,
+            linked: false,
+            synced_at: '2026-11-23T07:40:00Z',
+        },
+        {
+            id: 2,
+            nrds_id: '146720915',
+            name: 'James Miller',
+            email: 'james.miller@demo.reos.test',
+            member_type: 'realtor',
+            status: 'active',
+            local_association: 'Houston Association of REALTORS®',
+            office_name: 'Lone Star Realty',
+            linked: true,
+            synced_at: '2026-11-23T07:40:00Z',
+        },
+        {
+            id: 3,
+            nrds_id: '173300418',
+            name: 'Noah Fisher',
+            email: 'noah.fisher@members.texasrealtors.example',
+            member_type: 'realtor',
+            status: 'suspended',
+            local_association: 'MetroTex Association of REALTORS®',
+            office_name: null,
+            linked: false,
+            synced_at: '2026-11-23T07:40:00Z',
+        },
+    ],
+    total: 19,
+    mode: 'simulator',
+};
+
+export const noMembers: MembersBoard = {
+    counts: { active: 0, suspended: 0, dropped: 0, linked: 0, unlinked: 0 },
+    last_sync: null,
+    members: [],
+    total: 0,
+    mode: 'simulator',
+};
+
+export const texasCe: MemberCe = {
+    counts: {
+        done: 4,
+        on_track: 9,
+        behind: 2,
+        overdue: 1,
+        no_licence: 1,
+        not_linked: 2,
+    },
+    members: [
+        {
+            id: 5,
+            nrds_id: '190044121',
+            name: 'Elena Torres',
+            office_name: 'Bayou City Homes',
+            ce: 'overdue',
+            hours_done: 6,
+            hours_required: 18,
+            due_on: '2026-11-15',
+            days_left: -8,
+            nudged_at: null,
+        },
+        {
+            id: 2,
+            nrds_id: '146720915',
+            name: 'James Miller',
+            office_name: 'Lone Star Realty',
+            ce: 'behind',
+            hours_done: 4,
+            hours_required: 18,
+            due_on: '2027-02-28',
+            days_left: 97,
+            nudged_at: '2026-11-20T15:00:00Z',
+        },
+        {
+            id: 7,
+            nrds_id: '155510987',
+            name: 'Grace Kim',
+            office_name: 'Hill Country Realty',
+            ce: 'on_track',
+            hours_done: 12,
+            hours_required: 18,
+            due_on: '2027-08-31',
+            days_left: 281,
+            nudged_at: null,
+        },
+    ],
+};

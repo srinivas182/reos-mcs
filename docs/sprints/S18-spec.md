@@ -1,0 +1,139 @@
+# Sprint 18 spec: Association and schools · back office and certification
+
+- **Dates:** plan Aug 2 – Aug 13, 2027; built from 29 November 2026.
+- **Phase:** 4, broker, providers and association (sprints 15–18). This is the last sprint of Phase 4.
+- **Sources:**
+  - REOS Sprint Plan v1.0 (Sprint 18: A18.1–A18.3, B18.1–B18.3).
+  - REOS Project Requirements Document v1.0 (4.6 Association and super admin; ASN-01, SCH-01, ADM-01).
+  - The Association Journey, the School Admin Journey, the Instructor and Mentor Journey, and the Web App Journey (back office).
+  - The S15, S16 and S17 wrap-ups (carried forward).
+- **Gate (end of Phase 4):** a brokerage runs a full week on REOS; usability check 4.
+- **Coverage check:** the sprint ends with a screen-by-screen check against all six journey PDFs (section 7).
+
+## 0. What earlier sprints already delivered (scope adjusted)
+
+| Sub-sprint | Already built | Sprint 18 builds |
+| --- | --- | --- |
+| A18.1 Association | Association tenants, branding and custom domains (B4); generic SAML and OIDC single sign-on with a test identity provider (B4); announcements (B6.1b); sponsor pools and codes (B5.3); the CE wallet and certificates (A11.3) | **Member sync** from the membership system (NRDS), nightly, with a simulator. **SSO linked to the member record**, so members sign in with association credentials and land as verified members. **Members** and **Member CE** screens. **Events with CE**: attending a CE event puts the completion in the member's CE wallet. **Programs and sponsorships.** **Reports** |
+| A18.2 School admin | CE reporting to TREC: Ready, Rejected, Reports, TREC's file or REOS submits (A11.3); state approvals (A7.1); instructors and avatar consent (A7.1b); sales and payouts (B5.2b) | **TREC status per batch**, read back from TREC (accepted and rejected lines). **Fix and resubmit** rejected completions. **School settings** (TREC provider number, authority to submit, contacts, default instructor split). **Instructor management** (invite, courses, split, deactivate) |
+| A18.3 Instructor and mentor | Student questions (A10.1b); question bank (A8.1); live classes and session ratings (A10.2); the mentor workspace and payouts (A13.1b, A17.1); earnings (B5.2b) | **Students** (progress, last active, at risk). **Insights**: most-missed topics and questions across the instructor's courses. **Nudges** to a group, with the lesson to review. **Reviews** with replies. **Earnings on the phone** for instructors |
+| B18.1 Back office | Tenants, people, states, content and approvals, integrations, gateways, plans, provider categories, AI and credits, points, features and releases, compliance and audit, privacy requests (B3–B17) | **Every back-office web screen live**: a gap check against the Web App Journey. **Moderation** of provider reviews and agent feedback (carried from S16). **TDPSA requests** with deadlines. **Commission splits per closing** on the brokerage closings report (carried from S16) |
+| B18.2 Health dashboards | Platform overview (B6); health checks; integration checks per environment; integration pause and mode; feature kill switches with automatic rollback (B6); notify-me demand (B3) | **Platform health**: services, queues, errors and every integration's health in one place. **Pausing a tool reaches the apps in under a minute.** **Alerts** to the super admins |
+| B18.3 Integration certification | Integration checks and testers (B3); simulators for every connector | **A certification suite per integration** (connect, read, write back, webhooks, disconnect), run against the simulator and partner sandboxes, with the evidence kept. **Partner reviews tracked** to approval |
+
+## 1. Dependencies
+
+| Needs | For | Owner | If late |
+| --- | --- | --- | --- |
+| Texas REALTORS® membership data agreement and the membership system's API (NRDS, or the association's AMS) | A18.1 | Client | The membership simulator, and CSV import as a fallback |
+| Texas REALTORS® SSO metadata (SAML or OIDC) | A18.1 | Client | The test identity provider |
+| TREC CE Posting System access for the school | A18.2 | Nelle | The TREC simulator; TREC's file stays available |
+| Partner sandboxes and pilot accounts (CRMs, transaction tools, MLSs, social) | B18.3 | Client + Mayura | Certified against the simulator; marked "Sandbox pending" |
+
+## 2. Market leaders: what they do, where they fall short, what we do
+
+| Area | Leaders | Where they fall short | REOS |
+| --- | --- | --- | --- |
+| Association management | RAMCO (the AE-built AMS that syncs with NRDS), Rapattoni Magic Cloud, GrowthZone: member records, dues, events, a member portal | The portal is a separate login from learning, CE and career tools. CE is tracked from uploaded certificates. Event attendance doesn't become a CE record on its own | One sign-in with association credentials into the app members already use. CE from REOS courses and association events lands in the member's CE wallet. The association sees CE compliance across all its members, and nudges the ones behind |
+| CE reporting (schools) | The CE Shop, Aceable, Kaplan run their own systems; small schools upload TREC's file by hand | Rejections come back by email or a portal, and are fixed one by one, outside the system | TREC's status per batch shows on the report. A rejected line names the reason, the school fixes it (or asks the student to) and it goes in the next batch |
+| Instructor insights | Canvas quiz statistics and item analysis | Per quiz, not per exam topic. No nudge from the insight | Most-missed topics across all of an instructor's courses, mapped to the state's exam outline, with a nudge to the students who missed them and the lesson to review |
+| Health and kill switches | Statuspage, Better Stack, LaunchDarkly | Separate tools; integration health isn't joined to product data | One Platform health page: services, queues, errors and each integration's checks, syncs and demand. Pausing a tool reaches every app within a minute |
+| Integration certification | Partner programs (each vendor's own review) | Nobody keeps one evidence trail across 40+ integrations | A suite per integration, run in CI against simulators and in sandboxes, with evidence and the partner review status in one place |
+
+## 3. Sub-sprints
+
+### A18.1 Association (Team A)
+
+- Member sync from the membership system (NRDS), association single sign-on (SAML or OIDC), member CE dashboards, events with CE, programs and sponsorships, branding.
+- **Done when:** members sign in with association credentials.
+- Built in two parts:
+  - **A18.1a:** member sync, SSO linked to the member record, Members, Member CE.
+  - **A18.1b:** events with CE, programs and sponsorships, reports.
+- **As built, A18.1a** (ADR 0088):
+  - **Data:** `association_members` (NRDS number, name, email, type, status, local association, office, licence number, dates, linked account) and `association_member_syncs`. Both have RLS.
+  - **Services:**
+    - `App\Associations\AssociationMembers`:
+      - sync from a `MembershipFeed` (the simulator, or a full CSV); anyone missing is dropped;
+      - links by NRDS number, then verified email;
+      - sign-in checks (suspended and dropped members are turned away) and links;
+      - Members board, Member CE (done, on track, behind, overdue, no licence, not signed in), and nudges once a week;
+      - nightly `reos:association:sync`.
+    - `SsoClaims` carries the member number from SAML attributes or OIDC claims. The test identity provider sends the simulator's NRDS numbers.
+    - `SingleSignOn::signIn` checks the record before making an account, lets the record vouch for a matching verified email (never a super admin), and links.
+    - The CE wallet's member record step shows Connected.
+  - **API:** `GET /api/v1/association/members`, `POST …/members/sync`, `POST …/members/import`, `GET /api/v1/association/member-ce`, `POST …/member-ce/nudge`.
+  - **Web:** Members (`/association/members`): counts, the last sync with Sync now and Import a CSV, search and status. Member CE (`/association/member-ce`): counts by state as filters, most urgent first, Nudge everyone behind or one member. Association nav items Members and Member CE (were planned).
+  - **Done when:** a Pest test signs in through Texas REALTORS® with the test identity provider (OIDC):
+    - Karen Webb syncs 19 members from the simulator;
+    - Ava Nguyen signs in with association credentials; her account is made and linked to her record by the NRDS number the sign-in sent;
+    - James Miller, already on REOS at Lone Star Realty, signs in the same way and is linked, because his record vouches for his verified email.
+    Other tests:
+    - Noah Fisher (suspended) is turned away, and no account is made;
+    - a CSV with two members drops the other 18, who can then no longer sign in;
+    - a bad row is named;
+    - James (behind on CE) is nudged once, not twice in a week;
+    - another association's admin sees only its own members, and agents get 404.
+
+### A18.2 School admin (Team A)
+
+- CE reporting screens, rejected completions, sales and payouts, instructor management.
+- **Done when:** a school submits a batch and sees TREC status.
+
+### A18.3 Instructor and mentor completion (Team A)
+
+- Student insights, nudges, reviews, earnings on web and app.
+- **Done when:** an instructor sees most-missed topics.
+
+### B18.1 Back office completion (Team B)
+
+- Content approvals, AI and credit settings, provider categories, plans and pricing, releases, TDPSA requests.
+- Carried in: moderation of provider reviews and agent feedback; commission splits per closing on the closings report.
+- **Done when:** every back-office web screen is live.
+
+### B18.2 Health dashboards (Team B)
+
+- Platform and per-integration health, notify-me demand, kill switches, alerts.
+- **Done when:** pausing a tool shows in the app in under a minute.
+
+### B18.3 Integration certification (Team B)
+
+- End-to-end tests for every connector against partner sandboxes and real pilot accounts; partner app reviews completed.
+- **Done when:** every integration passes certification.
+
+## 4. Definition of done (whole sprint)
+
+- Every endpoint is in `/api/v1` with Pest feature tests, and the api-client is regenerated.
+- Every string is in English and Spanish.
+- Every new shared component has a story passing axe.
+- **Security tests:**
+  - a member synced from one association never sees another association's members;
+  - SSO links only to the member record its claims match (NRDS number, then email); a dropped member loses member access;
+  - a school sees only its own reports and completions;
+  - an instructor sees insights only for the courses they teach, and nudges only their own students;
+  - moderation is super admin only, and every action is audited;
+  - pausing an integration stops its syncs and writes at once.
+- ADRs and the "As built" sections are written.
+
+## 5. Risks
+
+| Risk | Mitigation |
+| --- | --- |
+| The membership system's data doesn't match REOS accounts | Match by NRDS number, then verified email; unmatched members are listed for the association, never merged by name |
+| A dropped member keeps access | The nightly sync ends member access; the next sign-in checks the record |
+| Event CE is claimed without attendance | Only the host's attendance creates the completion; an event counts for CE only with an approved course number |
+| Certification looks complete while partners haven't approved | Each integration shows simulator, sandbox and live certification separately, plus the partner review status |
+
+## 6. Decisions (recommended)
+
+1. **Matching members:** NRDS number first, then a verified email. Never by name.
+2. **Membership source:** a membership feed interface, with the simulator and a CSV import now. The association's API driver is added when its access is confirmed.
+3. **Event CE:** counts only with an approved course number for the event's state. The completion is created when the host saves attendance, and it's reported by the school or association that holds the approval.
+4. **Pause propagation:** apps read integration status with a 30-second cache. A pause is pushed to connected clients as a silent update.
+5. **Certification levels:** simulator (in CI), sandbox (with partner test accounts), live (pilot accounts). An integration is "certified" for the pilot at sandbox or live.
+
+## Sources
+
+- [RAMCO four years later (REALTOR® AE magazine)](https://www.nar.realtor/realtor-ae-magazine/ramco-four-years-later)
+- [Rapattoni Magic Cloud AMS](https://www.rapattoni.com/rapattoni-magic-cloud-ams)
+- [GrowthZone for real estate associations](https://growthzone.com/who-we-serve/real-estate-association-software)
+- [Which quiz questions did my students struggle with the most (learning analytics)](https://pressbooks.umn.edu/learninganalytics/chapter/which-quiz-questions-did-my-students-struggle-with-the-most)

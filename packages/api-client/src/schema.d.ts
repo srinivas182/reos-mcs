@@ -4182,6 +4182,106 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/association/members": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Members
+         * @description Counts, the last sync and a page of 50 records (search by name, email or NRDS number; filter by status).
+         */
+        get: operations["association.members.index"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/association/members/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Sync now
+         * @description From the membership system (the simulator until the association's feed is connected). Records missing from the feed are dropped.
+         */
+        post: operations["association.members.sync"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/association/members/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Import a CSV
+         * @description A full export from the membership system: columns nrds_id, first_name and last_name are required; email, member_type, status, local_association, office_name, licence_number, joined_on and paid_through are read when present. Anyone missing is dropped.
+         */
+        post: operations["association.members.import"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/association/member-ce": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Member CE
+         * @description Linked active members' CE against their Texas licence: done, on track, behind, overdue; most urgent first (up to 500).
+         */
+        get: operations["association.member-ce.index"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/association/member-ce/nudge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Nudge about CE
+         * @description The members listed, or everyone behind or overdue. Each member is nudged at most once a week.
+         */
+        post: operations["association.member-ce.nudge"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/me/membership": {
         parameters: {
             query?: never;
@@ -9625,6 +9725,17 @@ export interface components {
              */
             file: string;
         };
+        /**
+         * MemberImportRequest
+         * @description A CSV export from the membership system (A18.1a), up to 20 MB.
+         */
+        MemberImportRequest: {
+            /**
+             * Format: binary
+             * @description Maximum file size: 20480 kilobytes.
+             */
+            file: string;
+        };
         /** MembershipResource */
         MembershipResource: {
             role: components["schemas"]["Role"];
@@ -9665,6 +9776,13 @@ export interface components {
                 end?: string;
             };
             timezone?: string;
+        };
+        /**
+         * NudgeRequest
+         * @description Nudge members about CE (A18.1a): the ones listed, or everyone behind or overdue.
+         */
+        NudgeRequest: {
+            member_ids?: number[] | null;
         };
         /**
          * OnboardingPath
@@ -10823,10 +10941,12 @@ export type SchemaMakeVideoRequest = components['schemas']['MakeVideoRequest'];
 export type SchemaMathCheckRequest = components['schemas']['MathCheckRequest'];
 export type SchemaMeResource = components['schemas']['MeResource'];
 export type SchemaMediaRequest = components['schemas']['MediaRequest'];
+export type SchemaMemberImportRequest = components['schemas']['MemberImportRequest'];
 export type SchemaMembershipResource = components['schemas']['MembershipResource'];
 export type SchemaMlsMemberRequest = components['schemas']['MlsMemberRequest'];
 export type SchemaMoveRequest = components['schemas']['MoveRequest'];
 export type SchemaNotificationSettingsRequest = components['schemas']['NotificationSettingsRequest'];
+export type SchemaNudgeRequest = components['schemas']['NudgeRequest'];
 export type SchemaOnboardingPath = components['schemas']['OnboardingPath'];
 export type SchemaOnboardingRequest = components['schemas']['OnboardingRequest'];
 export type SchemaOnboardingResource = components['schemas']['OnboardingResource'];
@@ -24244,6 +24364,245 @@ export interface operations {
                 content?: never;
             };
             401: components["responses"]["AuthenticationException"];
+        };
+    };
+    "association.members.index": {
+        parameters: {
+            query?: {
+                q?: string | null;
+                status?: "active" | "suspended" | "dropped" | null;
+                ce?: "done" | "on_track" | "behind" | "overdue" | "no_licence" | "not_linked" | null;
+                page?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            counts: {
+                                active: number;
+                                suspended: number;
+                                dropped: number;
+                                linked: number;
+                                unlinked: number;
+                            };
+                            last_sync: {
+                                source: string;
+                                status: string;
+                                added: number;
+                                updated: number;
+                                dropped: number;
+                                linked: number;
+                                error: string | null;
+                                at: string;
+                            } | null;
+                            members: {
+                                id: number;
+                                nrds_id: string;
+                                name: string;
+                                email: string | null;
+                                member_type: string;
+                                status: string;
+                                local_association: string | null;
+                                office_name: string | null;
+                                linked: boolean;
+                                synced_at: string;
+                            }[];
+                            total: number;
+                            mode: string;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "association.members.sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            source: string;
+                            status: string;
+                            added: number;
+                            updated: number;
+                            dropped: number;
+                            linked: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "association.members.import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["MemberImportRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            source: string;
+                            status: string;
+                            added: number;
+                            updated: number;
+                            dropped: number;
+                            linked: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "association.member-ce.index": {
+        parameters: {
+            query?: {
+                q?: string | null;
+                status?: "active" | "suspended" | "dropped" | null;
+                ce?: "done" | "on_track" | "behind" | "overdue" | "no_licence" | "not_linked" | null;
+                page?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            counts: {
+                                done: number;
+                                on_track: number;
+                                behind: number;
+                                overdue: number;
+                                no_licence: number;
+                                not_linked: number;
+                            };
+                            members: {
+                                id: number;
+                                nrds_id: string;
+                                name: string;
+                                office_name: string | null;
+                                ce: string;
+                                hours_done: number;
+                                hours_required: number;
+                                due_on: string | null;
+                                days_left: number | null;
+                                nudged_at: string | null;
+                            }[];
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "association.member-ce.nudge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["NudgeRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            sent: number;
+                            skipped: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
         };
     };
     "me.membership": {

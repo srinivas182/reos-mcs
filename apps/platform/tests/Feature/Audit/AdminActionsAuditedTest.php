@@ -858,6 +858,23 @@ function adminActions(): array
 
             return auditCase($linda, 'POST', "/recruiting/offers/{$offer->uuid}/withdraw", tenant: $lone->id);
         },
+        // Association members (A18.1a): sync, CSV import, CE nudges.
+        'association.members.sync' => function () {
+            [$tr, $karen] = auditAssociation();
+            IntegrationSetting::query()->updateOrCreate(['integration_id' => 'texas-realtors-membership'], ['mode' => IntegrationMode::Simulator]);
+
+            return auditCase($karen, 'POST', '/association/members/sync', tenant: $tr->id);
+        },
+        'association.members.import' => function () {
+            [$tr, $karen] = auditAssociation();
+
+            return auditCase($karen, 'POST', '/association/members/import', ['file' => UploadedFile::fake()->createWithContent('m.csv', "nrds_id,first_name,last_name\n123456789,Rosa,Lima\n")], tenant: $tr->id);
+        },
+        'association.member-ce.nudge' => function () {
+            [$tr, $karen] = auditAssociation();
+
+            return auditCase($karen, 'POST', '/association/member-ce/nudge', tenant: $tr->id);
+        },
         // QuickBooks Online (B17.3): connect, map the accounts, export, disconnect.
         'accounting.connect' => function () {
             [$lone, $linda] = auditBrokerage();
