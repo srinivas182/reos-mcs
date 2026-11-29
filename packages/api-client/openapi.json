@@ -77650,6 +77650,655 @@
                 }
             }
         },
+        "/teaching/students": {
+            "get": {
+                "operationId": "teaching.students",
+                "description": "Everyone with progress in a course I teach: progress, last active, practice average over 30 days and whether they're at risk. At risk first.",
+                "summary": "My students",
+                "tags": [
+                    "Teaching"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "integer"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "courses": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "id": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "title": {
+                                                                    "type": "string"
+                                                                },
+                                                                "percent": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "completed": {
+                                                                    "type": "boolean"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "id",
+                                                                "title",
+                                                                "percent",
+                                                                "completed"
+                                                            ]
+                                                        }
+                                                    },
+                                                    "last_active": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "practice": {
+                                                        "type": [
+                                                            "integer",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "at_risk": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "reasons": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "string",
+                                                            "enum": [
+                                                                "inactive",
+                                                                "low_practice"
+                                                            ]
+                                                        }
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "name",
+                                                    "courses",
+                                                    "last_active",
+                                                    "practice",
+                                                    "at_risk",
+                                                    "reasons"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "An error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview.",
+                                            "examples": [
+                                                ""
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/teaching/insights": {
+            "get": {
+                "operationId": "teaching.insights",
+                "description": "The topics and questions my students missed most in the last 30 days, with the lesson to review from my courses.",
+                "summary": "Insights",
+                "tags": [
+                    "Teaching"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "students": {
+                                                    "type": "integer"
+                                                },
+                                                "answers": {
+                                                    "type": "integer"
+                                                },
+                                                "topics": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "topic": {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "agency",
+                                                                    "contracts",
+                                                                    "math",
+                                                                    "ownership",
+                                                                    "finance",
+                                                                    "state_rules"
+                                                                ]
+                                                            },
+                                                            "missed": {
+                                                                "type": "integer"
+                                                            },
+                                                            "answered": {
+                                                                "type": "integer"
+                                                            },
+                                                            "students": {
+                                                                "type": "integer"
+                                                            },
+                                                            "lesson": {
+                                                                "type": [
+                                                                    "object",
+                                                                    "null"
+                                                                ],
+                                                                "properties": {
+                                                                    "id": {
+                                                                        "type": "integer"
+                                                                    },
+                                                                    "title": {
+                                                                        "type": "string"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "id",
+                                                                    "title"
+                                                                ]
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "topic",
+                                                            "missed",
+                                                            "answered",
+                                                            "students",
+                                                            "lesson"
+                                                        ]
+                                                    }
+                                                },
+                                                "questions": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "id": {
+                                                                "type": "integer"
+                                                            },
+                                                            "topic": {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "agency",
+                                                                    "contracts",
+                                                                    "math",
+                                                                    "ownership",
+                                                                    "finance",
+                                                                    "state_rules"
+                                                                ]
+                                                            },
+                                                            "question": {
+                                                                "type": "string"
+                                                            },
+                                                            "missed": {
+                                                                "type": "integer"
+                                                            },
+                                                            "answered": {
+                                                                "type": "integer"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "id",
+                                                            "topic",
+                                                            "question",
+                                                            "missed",
+                                                            "answered"
+                                                        ]
+                                                    }
+                                                },
+                                                "lessons": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "id": {
+                                                                "type": "integer"
+                                                            },
+                                                            "title": {
+                                                                "type": "string"
+                                                            },
+                                                            "course": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "id",
+                                                            "title",
+                                                            "course"
+                                                        ]
+                                                    }
+                                                }
+                                            },
+                                            "required": [
+                                                "students",
+                                                "answers",
+                                                "topics",
+                                                "questions",
+                                                "lessons"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "An error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview.",
+                                            "examples": [
+                                                ""
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/teaching/nudges": {
+            "post": {
+                "operationId": "teaching.nudge",
+                "description": "Sends a note and the lesson to review to each student who missed the topic in the last 30 days. Once per topic a week.",
+                "summary": "Nudge the students who missed a topic",
+                "tags": [
+                    "Teaching"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/App.Http.Requests.Teaching.NudgeRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "sent": {
+                                            "type": "integer"
+                                        }
+                                    },
+                                    "required": [
+                                        "sent"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    }
+                }
+            }
+        },
+        "/teaching/reviews": {
+            "get": {
+                "operationId": "teaching.reviews",
+                "description": "Ratings that count (at least a day old and not held for review), newest first, with the average and my replies.",
+                "summary": "My session reviews",
+                "tags": [
+                    "Teaching"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "average": {
+                                                    "type": [
+                                                        "number",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "count": {
+                                                    "type": "integer"
+                                                },
+                                                "stars": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "integer"
+                                                    }
+                                                },
+                                                "reviews": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "uuid": {
+                                                                "type": "string"
+                                                            },
+                                                            "student": {
+                                                                "type": "string"
+                                                            },
+                                                            "rating": {
+                                                                "type": "integer"
+                                                            },
+                                                            "tags": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "string"
+                                                                }
+                                                            },
+                                                            "comment": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "topic": {
+                                                                "type": "string"
+                                                            },
+                                                            "rated_at": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "reply": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "replied_at": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "uuid",
+                                                            "student",
+                                                            "rating",
+                                                            "tags",
+                                                            "comment",
+                                                            "topic",
+                                                            "rated_at",
+                                                            "reply",
+                                                            "replied_at"
+                                                        ]
+                                                    }
+                                                }
+                                            },
+                                            "required": [
+                                                "average",
+                                                "count",
+                                                "stars",
+                                                "reviews"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "An error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview.",
+                                            "examples": [
+                                                ""
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/teaching/reviews/{booking}/reply": {
+            "put": {
+                "operationId": "teaching.reply",
+                "description": "The student is told the first time; later saves edit the reply.",
+                "summary": "Reply to a review",
+                "tags": [
+                    "Teaching"
+                ],
+                "parameters": [
+                    {
+                        "name": "booking",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ReplyRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "uuid": {
+                                                    "type": "string"
+                                                },
+                                                "student": {
+                                                    "type": "string"
+                                                },
+                                                "rating": {
+                                                    "type": "integer"
+                                                },
+                                                "tags": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "comment": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "topic": {
+                                                    "type": "string"
+                                                },
+                                                "rated_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "reply": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "replied_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "uuid",
+                                                "student",
+                                                "rating",
+                                                "tags",
+                                                "comment",
+                                                "topic",
+                                                "rated_at",
+                                                "reply",
+                                                "replied_at"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    }
+                }
+            }
+        },
         "/team/routing": {
             "get": {
                 "operationId": "team.routing",
@@ -83989,6 +84638,33 @@
                 ],
                 "title": "App.Http.Requests.Social.PostRequest"
             },
+            "App.Http.Requests.Teaching.NudgeRequest": {
+                "type": "object",
+                "description": "A nudge to the students who missed a topic (A18.3).",
+                "properties": {
+                    "topic": {
+                        "$ref": "#/components/schemas/QuizTopic"
+                    },
+                    "lesson_id": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "description": "A lesson from one of the instructor's courses."
+                    },
+                    "note": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 500
+                    }
+                },
+                "required": [
+                    "topic"
+                ],
+                "title": "App.Http.Requests.Teaching.NudgeRequest"
+            },
             "AppConfigResource": {
                 "type": "object",
                 "properties": {
@@ -88564,6 +89240,20 @@
                     "renewed"
                 ],
                 "title": "RenewalRequest"
+            },
+            "ReplyRequest": {
+                "type": "object",
+                "description": "A reply to a session review (A18.3).",
+                "properties": {
+                    "reply": {
+                        "type": "string",
+                        "maxLength": 1000
+                    }
+                },
+                "required": [
+                    "reply"
+                ],
+                "title": "ReplyRequest"
             },
             "ReportRequest": {
                 "type": "object",

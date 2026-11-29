@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { Bell, BookOpen, Gift, GraduationCap, Handshake, MessageCircleQuestion, MessageSquare, Milestone, Palette, PartyPopper, Theater, Trophy, Users, Video } from 'lucide-react-native';
+import { Bell, BookOpen, ChartColumn, Gift, GraduationCap, Handshake, MessageCircleQuestion, MessageSquare, Milestone, Palette, PartyPopper, Theater, Trophy, Users, Video } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -118,7 +118,13 @@ export default function HomeScreen() {
         </Text>
         <View style={styles.topActions}>
           {/* The bell: the notification inbox (B6.2). */}
-          {user ? <IconButton icon={Bell} label={notificationInbox.inbox && notificationInbox.inbox.unread > 0 ? t('notifications.bellUnread', { count: notificationInbox.inbox.unread }) : t('notifications.bell')} onPress={() => router.push('/notifications')} /> : null}
+          {user ? (
+            <IconButton
+              icon={Bell}
+              label={notificationInbox.inbox && notificationInbox.inbox.unread > 0 ? t('notifications.bellUnread', { count: notificationInbox.inbox.unread }) : t('notifications.bell')}
+              onPress={() => router.push('/notifications')}
+            />
+          ) : null}
           {user ? <Avatar name={user.name ?? user.email ?? user.phone ?? '?'} label={t('mobile.me.open')} onPress={() => router.push('/me')} /> : null}
         </View>
       </View>
@@ -167,15 +173,7 @@ export default function HomeScreen() {
           action={<Button variant="ghost" label={t('announcements.markRead')} accessibilityLabel={t('announcements.markReadFor', { title: announcement.title })} onPress={() => void markRead(announcement.id)} />}
         />
       ))}
-      {inbox !== null ? (
-        <ListRow
-          icon={MessageSquare}
-          tone="info"
-          title={t('messages.title')}
-          subtitle={inbox.unread > 0 ? t('messages.unreadCount', { count: inbox.unread }) : t('messages.allRead')}
-          onPress={() => router.push('/messages')}
-        />
-      ) : null}
+      {inbox !== null ? <ListRow icon={MessageSquare} tone="info" title={t('messages.title')} subtitle={inbox.unread > 0 ? t('messages.unreadCount', { count: inbox.unread }) : t('messages.allRead')} onPress={() => router.push('/messages')} /> : null}
       {/* The next session (B6.3), and every session behind it. */}
       {sessions !== null ? (
         <ListRow
@@ -215,6 +213,8 @@ export default function HomeScreen() {
       {candidate || role === 'instructor' || role === 'mentor' ? <ListRow icon={GraduationCap} tone="info" title={t('bookings.title')} subtitle={t('bookings.purpose')} onPress={() => router.push('/bookings')} /> : null}
       {/* Student questions (instructor screen i09, A10.1b). */}
       {role === 'instructor' ? <ListRow icon={MessageCircleQuestion} tone="info" title={t('ask.instructor.title')} subtitle={t('ask.instructor.purpose')} onPress={() => router.push('/instructor/questions')} /> : null}
+      {/* Insights: most-missed topics, nudges and students at risk (A18.3). */}
+      {role === 'instructor' ? <ListRow icon={ChartColumn} tone="info" title={t('teaching.insights.title')} subtitle={t('teaching.insights.purpose')} onPress={() => router.push('/teaching')} /> : null}
       {agent ? <ListRow icon={Users} tone="info" title={t('crm.hub.title')} subtitle={t('crm.hub.description')} onPress={() => router.push('/contacts')} /> : null}
       {agent ? <ListRow icon={Handshake} tone="info" title={t('deals.pipeline.title')} subtitle={t('deals.pipeline.description')} onPress={() => router.push('/deals')} /> : null}
       {agent ? <TodayAgenda /> : null}

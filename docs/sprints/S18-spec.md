@@ -117,6 +117,21 @@
 
 - Student insights, nudges, reviews, earnings on web and app.
 - **Done when:** an instructor sees most-missed topics.
+- **As built, A18.3** (ADR 0091):
+  - **Data:** `session_bookings.reply` and `replied_at`.
+  - **Service:**
+    - `App\Teaching\InstructorInsights`: students (progress, last active, practice over 30 days, at risk for 7 days without activity or practice under 70%); insights (most-missed exam topics and questions across the instructor's courses, scored answers only, with the lesson to review); nudges (once per topic a week, audited);
+    - `App\Teaching\SessionReviews`: published ratings, the average, and replies; the student is told once;
+    - the instructor dashboard's rating now comes from these reviews;
+    - notifications `InstructorNudge` and `ReviewReplied`.
+  - **API:** `/api/v1/teaching/students`, `/insights`, `/nudges`, `/reviews`, `/reviews/{booking}/reply`.
+  - **Web:** Students, Insights and Reviews for instructors (these were planned nav items); Reviews for mentors.
+  - **Phone:** Insights from Today for instructors (topics, a nudge sheet with the lesson, students at risk); Reviews from Me for instructors and mentors. Earnings were already on the phone (B5.2b).
+  - **Tests:**
+    - Dr. Rachel Hughes teaches Principles of Real Estate II. Dana misses two math questions in a practice test (the pretest item doesn't count) and James misses one in a quiz. Insights show math first, 3 of 3 wrong across 2 students, with the most-missed question. Marcus, who teaches neither, sees nothing; students are refused;
+    - Dana is at risk (12 days inactive, practice 0%) and listed first;
+    - the nudge with "Proration at closing" reaches both students, is audited on the school, and is refused a second time that week, for a topic nobody missed, or with another course's lesson;
+    - reviews show only ratings that count (4.5 from two); replying tells the student once, edits are audited, another instructor gets 404, and the dashboard shows 4.5.
 
 ### B18.1 Back office completion (Team B)
 

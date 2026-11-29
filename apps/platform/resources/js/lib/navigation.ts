@@ -53,6 +53,7 @@ import {
     DoorOpen,
     Send,
     MapPin,
+    Star,
 } from 'lucide-react';
 import { dashboard } from '@/routes';
 import { show as brandingShow } from '@/routes/branding';
@@ -129,6 +130,11 @@ import { index as mentorWorkspace } from '@/routes/mentoring';
 import { index as brokerChallenges } from '@/routes/organisation/challenges';
 import { index as podIndex } from '@/routes/pod';
 import { index as instructorQuestions } from '@/routes/instructor/questions';
+import {
+    insights as teachingInsights,
+    reviews as teachingReviews,
+    students as teachingStudents,
+} from '@/routes/teaching';
 import { index as connections } from '@/routes/connections';
 import { index as integrations } from '@/routes/integrations';
 import { index as people } from '@/routes/people';
@@ -194,6 +200,8 @@ export type NavLabel =
     | 'reports'
     | 'myAssociation'
     | 'schoolSettings'
+    | 'insights'
+    | 'reviews'
     | 'community'
     | 'results'
     | 'communities'
@@ -516,6 +524,8 @@ export function roleNavigation(
             messages,
             // The mentor workspace (A13.1b, screen 48): Today, mentees, notes and goals.
             item('mentorWorkspace', Users, mentorWorkspace(), '/mentoring'),
+            // Session reviews with replies (A18.3).
+            item('reviews', Star, teachingReviews(), '/teaching/reviews'),
             item('earnings', Wallet, earnings()),
         ],
         instructor: [
@@ -542,8 +552,15 @@ export function roleNavigation(
             options.sessions
                 ? item('liveClasses', Video, classesIndex(), '/classes')
                 : planned('liveClasses'),
-            planned('students'),
-            planned('questions'),
+            // Students, Insights and Reviews (A18.3).
+            item('students', Users, teachingStudents(), '/teaching/students'),
+            item(
+                'insights',
+                ChartColumn,
+                teachingInsights(),
+                '/teaching/insights',
+            ),
+            item('reviews', Star, teachingReviews(), '/teaching/reviews'),
             item('earnings', Wallet, earnings()),
         ],
         school_admin: [

@@ -120,7 +120,9 @@
     "programs": "Programas",
     "reports": "Informes",
     "myAssociation": "Mi asociación",
-    "schoolSettings": "Configuración"
+    "schoolSettings": "Configuración",
+    "insights": "Análisis",
+    "reviews": "Reseñas"
   },
   "tour": {
     "stepOf": "Paso {{step}} de {{total}}",
@@ -2450,7 +2452,9 @@
         "ce_report.trec_status": "Leyó la respuesta de TREC",
         "ce_report.licence_fixed": "Corrigió un número de licencia para TREC",
         "ce_report.student_asked": "Pidió a un estudiante revisar su licencia",
-        "school.settings_changed": "Cambió la configuración de la escuela"
+        "school.settings_changed": "Cambió la configuración de la escuela",
+        "teaching.nudged": "Envió un recordatorio sobre un tema",
+        "teaching.review_replied": "Respondió a una reseña de sesión"
       }
     }
   },
@@ -12389,5 +12393,89 @@
     "shareHint": "De 50 a 100. La escuela se queda con el resto. Se aplica a los precios de sesiones guardados a partir de ahora.",
     "save": "Guardar configuración",
     "saved": "Configuración guardada."
+  },
+  "teaching": {
+    "students": {
+      "title": "Estudiantes",
+      "purpose": "Todas las personas en los cursos que usted enseña: avance, última actividad y práctica. Primero aparecen los estudiantes en riesgo.",
+      "name": "Estudiante",
+      "courses": "Cursos",
+      "lastActive": "Última actividad",
+      "practice": "Práctica (30 días)",
+      "status": "Estado",
+      "atRisk": "En riesgo",
+      "onTrack": "Al día",
+      "atRiskOnly": "Solo en riesgo ({{count}})",
+      "all": "Todos los estudiantes ({{count}})",
+      "never": "Todavía no",
+      "completed": "Completado",
+      "percent": "{{percent}} %",
+      "reasons": {
+        "inactive": "Sin actividad en 7 días",
+        "low_practice": "Práctica por debajo del 70 %"
+      },
+      "empty": {
+        "title": "Todavía no hay estudiantes",
+        "description": "Los estudiantes aparecen aquí cuando empiezan uno de sus cursos."
+      }
+    },
+    "insights": {
+      "title": "Análisis",
+      "purpose": "Lo que sus estudiantes fallaron más en los últimos 30 días, en exámenes de práctica y cuestionarios.",
+      "summary": "{{answers}} respuestas de {{students}} estudiantes",
+      "topics": "Temas con más errores",
+      "topicLine": "{{missed}} de {{answered}} respuestas incorrectas · {{students}} estudiantes",
+      "lesson": "Lección para repasar: {{lesson}}",
+      "noLesson": "No se encontró una lección relacionada en sus cursos.",
+      "questions": "Preguntas con más errores",
+      "questionLine": "{{missed}} de {{answered}} respuestas incorrectas",
+      "nudge": "Enviar recordatorio",
+      "empty": {
+        "title": "Todavía no hay suficientes respuestas",
+        "description": "El análisis aparece cuando sus estudiantes responden preguntas de práctica."
+      }
+    },
+    "nudge": {
+      "title": "Recordatorio para quienes fallaron {{topic}}",
+      "hint": "Cada estudiante que falló este tema recibe su nota y la lección. Puede enviar un recordatorio por tema una vez por semana.",
+      "lesson": "Lección para repasar",
+      "noLesson": "Sin lección",
+      "note": "Nota (opcional)",
+      "send": "Enviar recordatorio",
+      "cancel": "Cancelar",
+      "review": "Repase “:lesson”.",
+      "sent": "Recordatorio enviado a :count estudiantes.",
+      "mailTitle": ":name le pide repasar :topic"
+    },
+    "reviews": {
+      "title": "Reseñas",
+      "purpose": "Lo que dijeron los estudiantes después de sus sesiones, y sus respuestas.",
+      "average": "{{average}} de promedio · {{count}} reseñas",
+      "stars": "{{count}} de 5 estrellas",
+      "topic": "Sesión: {{topic}}",
+      "yourReply": "Su respuesta",
+      "replyLabel": "Su respuesta a {{name}}",
+      "reply": "Responder",
+      "edit": "Editar respuesta",
+      "save": "Guardar respuesta",
+      "cancel": "Cancelar",
+      "replied": ":name respondió a su reseña",
+      "saved": "Respuesta guardada.",
+      "empty": {
+        "title": "Todavía no hay reseñas",
+        "description": "Las reseñas aparecen un día después de que los estudiantes califican sus sesiones."
+      }
+    },
+    "errors": {
+      "lesson": "Elija una lección de uno de sus cursos.",
+      "nobody": "Ningún estudiante falló este tema en los últimos 30 días.",
+      "thisWeek": "Ya envió un recordatorio sobre este tema esta semana.",
+      "reply": "Escriba una respuesta primero."
+    },
+    "mobile": {
+      "sent": "Recordatorio enviado a {{count}} estudiantes.",
+      "atRisk": "Estudiantes en riesgo ({{count}})",
+      "saved": "Respuesta guardada. Se le avisó al estudiante."
+    }
   }
 }

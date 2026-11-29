@@ -32,6 +32,8 @@ use Illuminate\Support\Carbon;
  * @property list<string>|null $rating_tags
  * @property string|null $rating_comment
  * @property Carbon|null $rated_at
+ * @property string|null $reply the instructor's or mentor's reply to the review (A18.3)
+ * @property Carbon|null $replied_at
  * @property Carbon|null $tasks_sent_at
  * @property string $paid_with card, points or free (an assigned mentor; A13.1a)
  * @property int|null $points points spent (1 point = 1 cent inside REOS)
@@ -90,7 +92,7 @@ final class SessionBooking extends Model
     {
         return [
             'starts_at' => 'datetime', 'ends_at' => 'datetime', 'held_until' => 'datetime', 'cancelled_at' => 'datetime', 'refunded_at' => 'datetime',
-            'rating_tags' => 'array', 'rated_at' => 'datetime', 'tasks_sent_at' => 'datetime', 'reviewed_at' => 'datetime',
+            'rating_tags' => 'array', 'rated_at' => 'datetime', 'tasks_sent_at' => 'datetime', 'reviewed_at' => 'datetime', 'replied_at' => 'datetime',
         ];
     }
 }

@@ -3,25 +3,26 @@ import * as WebBrowser from 'expo-web-browser';
 import {
   ArrowLeftRight,
   Bell,
-  Camera,
   Building2,
+  Camera,
   Compass,
   DoorOpen,
   Download,
   Eye,
   FolderOpen,
   Gift,
-  Landmark,
   GraduationCap,
+  Handshake,
   IdCard,
   Inbox,
+  Landmark,
   Languages,
   Map,
   MapPin,
-  Handshake,
   Megaphone,
   Plug,
   ShieldCheck,
+  Star,
   Users,
   UsersRound,
   Wallet,
@@ -143,6 +144,7 @@ export default function MeScreen() {
         {/* CE wallet (A11.2): hours against the renewal, certificates, renewing. */}
         {licensed ? <MenuRow icon={GraduationCap} title={t('ce.wallet.title')} onPress={() => router.push('/ce')} /> : null}
         {current?.role === 'instructor' || current?.role === 'mentor' ? <MenuRow icon={Wallet} title={t('mobile.me.earnings')} onPress={() => router.push('/earnings')} /> : null}
+        {current?.role === 'instructor' || current?.role === 'mentor' ? <MenuRow icon={Star} title={t('teaching.reviews.title')} onPress={() => router.push('/teaching/reviews')} /> : null}
         {states && states.options.length > 1 ? <MenuRow icon={Map} title={t('mobile.me.state')} value={states.current.name} onPress={() => setSheet('states')} /> : null}
         {current?.role === 'candidate' ? <MenuRow icon={Users} title={t('practice.groups.profileTitle')} onPress={() => router.push('/practice/groups')} /> : null}
         <MenuRow icon={Plug} title={t('mobile.me.connections')} onPress={() => router.push('/connections')} />
