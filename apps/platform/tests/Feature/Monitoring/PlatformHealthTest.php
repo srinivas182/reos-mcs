@@ -72,7 +72,7 @@ it('shows services, queues, errors and integrations to super admins only', funct
         ->where('health.services.ok', true)
         ->where('health.errors.requests', 400)
         ->where('health.errors.rate', 0.5)
-        ->has('health.queues.waiting', 4)
+        ->has('health.queues.waiting', 6)
         ->where('health.integrations.0.paused', null)
         ->where('health.live.ttl', 30));
     $this->actingAs($this->james)->get('/admin/health')->assertForbidden();

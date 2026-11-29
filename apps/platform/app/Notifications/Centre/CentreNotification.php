@@ -77,6 +77,18 @@ abstract class CentreNotification extends Notification implements ShouldQueue
         return $notifiable instanceof User ? app(NotificationCentre::class)->channels($notifiable, $this) : ['mail'];
     }
 
+    /**
+     * Every channel of this notification goes on its kind's lane (A19.1).
+     *
+     * @return array<string, string>
+     */
+    public function viaQueues(): array
+    {
+        $lane = $this->kind()->lane();
+
+        return array_fill_keys([...array_values(NotificationCentre::SEND_AS), DigestChannel::class, HeldChannel::class], $lane);
+    }
+
     /** @return array{kind: string, title: string, body: string|null, url: string|null} */
     public function toDatabase(object $notifiable): array
     {

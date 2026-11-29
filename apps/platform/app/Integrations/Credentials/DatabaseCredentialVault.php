@@ -14,17 +14,22 @@ use RuntimeException;
 /**
  * Keeps integration keys in the `integration_credentials` table, encrypted as
  * one JSON payload per integration and environment.
+ *
+ * Scoped to one request or job (A19.1): the rows are read once, on first
+ * use, instead of once per integration (the catalogue and social screens
+ * asked up to 320 times). Payloads stay encrypted in memory and are
+ * decrypted only when asked for; any write drops the copy.
  */
-final readonly class DatabaseCredentialVault implements CredentialVault
+final class DatabaseCredentialVault implements CredentialVault
 {
-    public function __construct(private CredentialCipher $cipher) {}
+    /** @var array<string, IntegrationCredential>|null */
+    private ?array $rows = null;
+
+    public function __construct(private readonly CredentialCipher $cipher) {}
 
     public function get(string $integrationId, CredentialEnvironment $environment): array
     {
-        $record = IntegrationCredential::query()
-            ->where('integration_id', $integrationId)
-            ->where('environment', $environment)
-            ->first();
+        $record = $this->rows()[$integrationId.'|'.$environment->value] ?? null;
 
         if ($record === null) {
             return [];
@@ -50,15 +55,12 @@ final readonly class DatabaseCredentialVault implements CredentialVault
                 'updated_by' => $actor?->id,
             ],
         );
+        $this->rows = null;
     }
 
     public function updatedAt(string $integrationId, CredentialEnvironment $environment): ?CarbonInterface
     {
-        return IntegrationCredential::query()
-            ->where('integration_id', $integrationId)
-            ->where('environment', $environment)
-            ->first(['updated_at'])
-            ?->updated_at;
+        return ($this->rows()[$integrationId.'|'.$environment->value] ?? null)?->updated_at;
     }
 
     public function forget(string $integrationId, CredentialEnvironment $environment): void
@@ -67,13 +69,14 @@ final readonly class DatabaseCredentialVault implements CredentialVault
             ->where('integration_id', $integrationId)
             ->where('environment', $environment)
             ->delete();
+        $this->rows = null;
     }
 
     public function saved(): array
     {
         $saved = [];
 
-        foreach (IntegrationCredential::query()->get(['integration_id', 'environment']) as $record) {
+        foreach ($this->rows() as $record) {
             $saved[$record->integration_id][] = $record->environment;
         }
 
@@ -94,7 +97,22 @@ final readonly class DatabaseCredentialVault implements CredentialVault
             $record->save();
             $count++;
         });
+        $this->rows = null;
 
         return $count;
+    }
+
+    /** @return array<string, IntegrationCredential> Every saved payload, by "integration|environment". */
+    private function rows(): array
+    {
+        if ($this->rows === null) {
+            $this->rows = [];
+
+            foreach (IntegrationCredential::query()->get() as $record) {
+                $this->rows[$record->integration_id.'|'.$record->environment->value] = $record;
+            }
+        }
+
+        return $this->rows;
     }
 }

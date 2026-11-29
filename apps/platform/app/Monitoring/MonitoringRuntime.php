@@ -7,6 +7,7 @@ namespace App\Monitoring;
 use App\Integrations\Catalogue;
 use App\Integrations\Credentials\CredentialVault;
 use App\Services\Integrations\IntegrationHub;
+use App\Services\Integrations\IntegrationSettingsCache;
 use Illuminate\Contracts\Cache\Repository as Cache;
 use OpenTelemetry\API\Trace\TracerInterface;
 use OpenTelemetry\API\Trace\TracerProviderInterface;
@@ -69,6 +70,8 @@ final class MonitoringRuntime
     public function forget(): void
     {
         $this->cache->forget(self::CACHE_KEY);
+        // Settings changed: this request's copy of them too (A19.1).
+        app(IntegrationSettingsCache::class)->flush();
     }
 
     /** Brings Sentry and tracing in line with the current settings. */

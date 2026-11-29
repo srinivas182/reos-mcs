@@ -11,7 +11,7 @@ case "${1:-web}" in
     exec php artisan octane:start --server=frankenphp --host=0.0.0.0 --port=8000 --workers="${OCTANE_WORKERS:-4}" --max-requests=500
     ;;
   worker)
-    exec php artisan queue:work --queue="${QUEUES:-default,billing,connections,content}" --tries=3 --max-time=3600
+    exec php artisan queue:work --queue="${QUEUES:-urgent,default,billing,connections,content,bulk}" --tries=3 --max-time=3600
     ;;
   scheduler)
     exec php artisan schedule:work

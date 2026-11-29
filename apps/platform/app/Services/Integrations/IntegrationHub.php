@@ -48,7 +48,7 @@ final readonly class IntegrationHub
      */
     public function overview(): array
     {
-        $settings = IntegrationSetting::query()->get()->keyBy('integration_id');
+        $settings = app(IntegrationSettingsCache::class)->all();
         $saved = $this->vault->saved();
 
         return array_map(fn (IntegrationDefinition $definition): array => [
@@ -60,7 +60,7 @@ final readonly class IntegrationHub
     public function status(IntegrationDefinition $definition): IntegrationStatus
     {
         return $this->buildStatus(
-            IntegrationSetting::query()->find($definition->id),
+            app(IntegrationSettingsCache::class)->find($definition->id),
             array_values(array_filter(
                 CredentialEnvironment::cases(),
                 fn (CredentialEnvironment $environment): bool => $this->hasCompleteKeys($definition, $environment),

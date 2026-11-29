@@ -45,7 +45,7 @@ describe('platform overview (screen 58)', function () {
             ->has('overview.traffic', 24)
             ->where('overview.traffic', fn ($traffic) => collect($traffic)->sum('requests') === 21 && collect($traffic)->sum('errors') === 1)
             ->where('overview.online', 1)
-            ->has('overview.queues.waiting', 4)
+            ->has('overview.queues.waiting', 6)
             ->has('overview.cells', 1));
 
         $this->get('/dashboard?range=30d')->assertInertia(fn (Assert $page) => $page->has('overview.traffic', 30));

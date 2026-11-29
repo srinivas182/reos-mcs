@@ -134,6 +134,22 @@ enum NotificationKind: string
         return in_array($this, [self::NewDevice, self::AccountDeletion, self::PaymentFailed, self::SupportAccess, self::IntegrationPaused, self::FlagRolledBack, self::SessionStarting, self::ClassCheck], true);
     }
 
+    /**
+     * The queue lane its deliveries take (A19.1, ADR 0096): urgent ones
+     * (sign-in, payment, a session starting) jump the line; broadcasts to
+     * many people (announcements, weekly reports, a state going live) go in
+     * the bulk lane, so one association's announcement to 50,000 members
+     * never delays another tenant's sign-in code.
+     */
+    public function lane(): string
+    {
+        return match (true) {
+            $this->urgent() => 'urgent',
+            in_array($this, [self::Announcement, self::WeeklyReport, self::MorningBrief, self::StateWentLive, self::StateRulesChanged, self::CeRenewal], true) => 'bulk',
+            default => 'default',
+        };
+    }
+
     /** Security and account messages can't be turned off. */
     public function locked(): bool
     {

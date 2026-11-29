@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Integrations\IntegrationMode;
+use App\Services\Integrations\IntegrationSettingsCache;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
@@ -23,6 +24,14 @@ use Illuminate\Support\Carbon;
 #[Fillable(['integration_id', 'mode', 'consecutive_failures', 'paused_at', 'updated_by'])]
 final class IntegrationSetting extends Model
 {
+    /** A change reaches the rest of the request at once (A19.1). */
+    protected static function booted(): void
+    {
+        $flush = static fn () => app(IntegrationSettingsCache::class)->flush();
+        self::saved($flush);
+        self::deleted($flush);
+    }
+
     protected $primaryKey = 'integration_id';
 
     protected $keyType = 'string';

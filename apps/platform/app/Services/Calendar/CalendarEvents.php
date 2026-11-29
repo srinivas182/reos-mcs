@@ -89,10 +89,13 @@ final readonly class CalendarEvents
         return null;
     }
 
-    /** @param  array<string, mixed>  $values */
-    public function create(User $user, array $values): CalendarEvent
+    /**
+     * @param  array<string, mixed>  $values
+     * @param  array{0: Connection, 1: string}|null|false  $target  Where it goes, when the caller already looked it up (a study plan placing 14 days, A19.1); false to look it up here.
+     */
+    public function create(User $user, array $values, array|null|false $target = false): CalendarEvent
     {
-        $target = $this->target($user);
+        $target = $target === false ? $this->target($user) : $target;
         $event = new CalendarEvent([
             'user_id' => $user->id,
             'source' => CalendarEvent::SOURCE_REOS,
