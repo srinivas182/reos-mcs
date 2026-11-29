@@ -58,6 +58,17 @@ Every Sprint 19 done-when needs production on AWS (decided Nov 2026: AWS staging
 
 - External penetration test, OWASP ASVS level 2, secrets rotation; WCAG 2.2 AA audit; Spanish review.
 - **Done when:** no high or critical findings are open.
+- **As built, A19.2a: security** (ADR 0097):
+  - **Headers:** `SecurityHeaders` on every response.
+    - A content security policy with a fresh script nonce per request (no `unsafe-inline` or `unsafe-eval` for scripts), `frame-ancestors 'self'` and `object-src 'none'`.
+    - HSTS and `upgrade-insecure-requests` over HTTPS only.
+    - nosniff, a Permissions-Policy and COOP; `X-Powered-By` removed.
+    - `/api/*` answers are `no-store` unless an endpoint chose a private max-age.
+    - A Playwright check of sign-in and signed-in pages showed no policy violations.
+  - **Dependencies:** `composer audit` and `pnpm audit --prod --audit-level high` run in CI quick checks. Both now pass, after a Symfony update and overrides for nanoid, lodash-es and KaTeX. Four moderate build-time advisories remain (glob and minimatch, from Sentry's React Native plugin).
+  - **Rotation:** `reos:secrets:reencrypt` re-encrypts every encrypted column with the current app key, so `APP_PREVIOUS_KEYS` can be emptied. The runbook is `docs/security/secrets-rotation.md` (app key, credentials key, database, Redis, vendor keys).
+  - **ASVS L2:** `docs/security/asvs-l2.md` covers chapters V1–V14, with the evidence for each row. The pen-test findings section is filled in during the AWS phase.
+  - **Tests:** `Security/SecurityHeadersTest`, `Security/SecretsRotationTest`.
 
 ### B19.3 Resilience (DevOps)
 

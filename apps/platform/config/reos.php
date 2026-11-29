@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 return [
 
+    // Where browsers open the realtime socket (Reverb), for the content security policy (A19.2a).
+    'realtime_origin' => env('REVERB_HOST') ? (env('REVERB_SCHEME', 'https') === 'https' ? 'wss://' : 'ws://').env('REVERB_HOST').':'.env('REVERB_PORT', 443) : null,
+
     // Load tests (A19.1): staging may mint load-test tokens only with this on.
     'load_testing' => (bool) env('REOS_LOAD_TESTING', false),
 
