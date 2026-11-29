@@ -7,6 +7,7 @@ namespace App\Notifications;
 use App\Leads\FarmUpdates;
 use App\Models\FarmArea;
 use App\Models\User;
+use App\Sandbox\Sandbox;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -38,7 +39,8 @@ final class FarmUpdateMail extends Notification implements ShouldQueue
     /** @return list<string> */
     public function via(object $notifiable): array
     {
-        return ['mail'];
+        // Nothing from a review account leaves the sandbox (A20.1).
+        return app(Sandbox::class)->channels($notifiable, ['mail'], $this->agent);
     }
 
     public function unsubscribeUrl(): string

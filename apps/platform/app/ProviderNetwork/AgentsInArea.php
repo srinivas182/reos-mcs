@@ -14,6 +14,7 @@ use App\Models\ProviderProfile;
 use App\Models\ProviderRequest;
 use App\Models\ProviderServiceArea;
 use App\Models\User;
+use App\Sandbox\Sandbox;
 use App\Services\Authorization\Memberships;
 use App\Tenancy\Tenancy;
 use Carbon\CarbonImmutable;
@@ -191,7 +192,8 @@ final readonly class AgentsInArea
 
         $agentIds = DB::table('model_has_roles')->join('roles', 'roles.id', '=', 'model_has_roles.role_id')->where('roles.name', Role::Agent->value)
             ->where('model_has_roles.model_type', (new User)->getMorphClass())->whereIn('model_has_roles.model_id', array_keys($work))->distinct()->pluck('model_has_roles.model_id');
-        $agents = User::query()->whereIn('id', $agentIds)->get(['id', 'name']);
+        // Review accounts and real people never see each other (A20.1).
+        $agents = app(Sandbox::class)->sameSide(User::query()->whereIn('id', $agentIds), User::query()->find($profile->user_id))->get(['id', 'name']);
         $optedOut = $this->optedOut(array_values($agents->map(static fn (User $u): int => $u->id)->all()), $profile->category?->key);
 
         // Blocked either way (B16.2): not shown, and can't be asked.

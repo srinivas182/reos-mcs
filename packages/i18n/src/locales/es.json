@@ -12871,5 +12871,8 @@
       },
       "summaryTitle": "Cómo va la beta"
     }
+  },
+  "sandbox": {
+    "refused": "Las cuentas de revisión solo pueden comunicarse con otras cuentas de revisión."
   }
 }

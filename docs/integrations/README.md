@@ -13,11 +13,11 @@ Credentials rules: [credentials policy](credentials-policy.md). Lead times are p
 | Integrations users connect (catalogue) | 44 (29 enabled, 1 beta, 14 coming soon at the pilot) |
 | Platform services REOS runs on | 19 |
 | Vendor accounts | 7 |
-| Outside approvals | 2 |
+| Outside approvals | 3 |
 | Access approved | 1 |
 | Filed and waiting | 0 |
 | Blocked | 0 |
-| Not started | 66 |
+| Not started | 67 |
 | Already past their apply-by date on 21 Nov 2026 | **1** |
 
 ## Action list: file in this order
@@ -92,6 +92,7 @@ Credentials rules: [credentials policy](credentials-policy.md). Lead times are p
 | 9 Aug 2027 | [OpenTelemetry and Grafana](#grafana-otel) | Mayura | Self-serve | 1 wk | S19 (16 Aug 2027) | Not started |
 | 9 Aug 2027 | [PostHog](#posthog) | Mayura | Self-serve | 1 wk | S19 (16 Aug 2027) | Not started |
 | 9 Aug 2027 | [Sentry](#sentry) | Mayura | Self-serve | 1 wk | S19 (16 Aug 2027) | Not started |
+| 16 Aug 2027 | [App Store and Google Play release review](#store-release-review) | Mayura | Vendor review | 2 wk | S20 (30 Aug 2027) | Not started |
 
 ## Catalogue at the pilot
 
@@ -253,6 +254,7 @@ Regulatory and legal sign-offs with fixed lead times.
 | Item | Purpose | Owner | Needed by | Status |
 | --- | --- | --- | --- | --- |
 | [TREC approval of REOS-delivered courses](#trec-course-approvals) | Courses count for qualifying education and CE only once TREC approves them, including AI avatar delivery. | Nelle | S19 (16 Aug 2027) | Not started |
+| [App Store and Google Play release review](#store-release-review) | Both stores approve the phone app for release; reviewers sign in with the sandboxed review accounts (A20.1). | Mayura | S20 (30 Aug 2027) | Not started |
 | [RESPA counsel review](#respa-review) | Confirm provider plans and rewards are RESPA-safe before the provider marketplace is built. | Client | S15 (21 Jun 2027) | Not started |
 
 ## Details
@@ -1273,6 +1275,20 @@ Courses count for qualifying education and CE only once TREC approves them, incl
 - **Cost:** TREC course filing fees.
 - **Notes:** Biggest schedule risk in the PRD; start with Nelle's existing approved courses in phase 0.
 - **Fallback:** Launch with human-recorded video for approved courses.
+
+### App Store and Google Play release review
+<a id="store-release-review"></a>
+
+**Outside approval** · Platform · built in A20.1 (sprint 20)
+
+Both stores approve the phone app for release; reviewers sign in with the sandboxed review accounts (A20.1).
+
+- **Owner:** Mayura
+- **Access:** Vendor review, about 2 weeks; needed by S20 (30 Aug 2027); apply by 16 Aug 2027. Status: Not started.
+- **Sandbox:** The review accounts from `php artisan reos:review:accounts`, on production.
+- **Credentials:** None · **Personal data:** no
+- **Cost:** Included with the Apple Developer and Google Play memberships.
+- **Notes:** Listings, permission texts, privacy answers and review notes are in apps/mobile/store, checked by `pnpm store:check`.
 
 ### RESPA counsel review
 <a id="respa-review"></a>

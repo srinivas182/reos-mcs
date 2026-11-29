@@ -12,6 +12,7 @@ use App\Models\User;
 use App\Notifications\ReferralAnswered;
 use App\Notifications\ReferralEmail;
 use App\Notifications\ReferralReceived;
+use App\Sandbox\Sandbox;
 use App\Services\Audit\AuditLogger;
 use App\Services\Authorization\ActiveRole;
 use Carbon\CarbonImmutable;
@@ -69,6 +70,9 @@ final readonly class Referrals
         if ($to?->id === $from->id || $email === mb_strtolower((string) $from->email)) {
             throw ValidationException::withMessages(['to_email' => __('leads.referrals.self')]);
         }
+
+        // Review accounts refer only to review accounts (A20.1).
+        app(Sandbox::class)->guard($from, $to, 'to_email');
 
         $clean = static fn (?string $s): ?string => $s === null || trim($s) === '' ? null : trim($s);
         $referral = Referral::query()->create([

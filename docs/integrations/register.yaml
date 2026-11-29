@@ -1965,6 +1965,25 @@ entries:
     notes: Biggest schedule risk in the PRD; start with Nelle's existing approved courses in phase 0.
     fallback: Launch with human-recorded video for approved courses.
 
+  - id: store-release-review
+    name: App Store and Google Play release review
+    kind: approval
+    category: platform
+    purpose: Both stores approve the phone app for release; reviewers sign in with the sandboxed review accounts (A20.1).
+    launch: not_applicable
+    build: { sprint: 20, item: A20.1 }
+    owner: mayura
+    access:
+      route: app_review
+      lead_time_weeks: 2
+      needed_by_sprint: 20
+      status: not_started
+    sandbox: The review accounts from `php artisan reos:review:accounts`, on production.
+    credentials: none
+    personal_data: false
+    cost: Included with the Apple Developer and Google Play memberships.
+    notes: Listings, permission texts, privacy answers and review notes are in apps/mobile/store, checked by `pnpm store:check`.
+
   - id: respa-review
     name: RESPA counsel review
     kind: approval

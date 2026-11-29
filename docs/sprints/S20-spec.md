@@ -1,0 +1,101 @@
+# Sprint 20 spec: Pilot launch
+
+- **Dates:** plan Aug 30 – Sep 10, 2027; built from 29 November 2026.
+- **Phase:** 5, hardening and pilot launch (sprints 19–20).
+- **Sources:**
+  - REOS Sprint Plan v1.0 (Sprint 20: 20.1–20.3);
+  - REOS Project Requirements Document v1.0;
+  - the Sprint 19 wrap-up (carried forward).
+- **Gate (end of Phase 5):** the Texas pilot is live, launching Sep 14, 2027.
+
+## 0. Scope adjusted: what can be done before AWS
+
+Every Sprint 20 done-when happens outside the repository: Apple's and Google's review, production on AWS, the pilot tenants' own domains and the launch itself. As in Sprint 19, Sprint 20 builds everything the launch needs from the code, so the AWS phase only has to run it.
+
+| Plan item | Built now (in the repo) | Runs in the AWS phase |
+| --- | --- | --- |
+| 20.1 Store release | Store-review accounts for each role (isolated, no real messages), store listings in English and Spanish with length checks, privacy labels and data safety answers derived from what REOS actually collects, review notes, EAS build and submit profiles | Submitting to App Store review and the Google Play staged rollout |
+| 20.2 Pilot tenants | A help centre on web and phone (articles per role, English and Spanish, searchable), pilot tenant provisioning from a file, imports checked before they run, admin training guide | The pilot tenants on production, on their own domains, and the training sessions |
+| 20.3 Go-live | A go-live readiness check (`reos:launch:check`) for the go or no-go review, the launch-day and hypercare runbook, and the first feedback round | The go or no-go meeting, the launch on Sep 14, 2027, and two weeks of hypercare |
+
+## 1. Dependencies
+
+- Apple Developer and Google Play Console accounts in REOS's name (the integrations register lists them), and AWS production.
+- The pilot tenants' agreements and domains: Texas REALTORS®, the pilot brokerages and Texas Realty School.
+- Sprint 19's closed beta done-when met: no blocker open and the top 10 ease-of-use issues fixed.
+
+## 2. Market leaders: what they do, where they fall short, what we do
+
+| Area | What leaders do | Where it falls short | REOS |
+| --- | --- | --- | --- |
+| Switching in | Follow Up Boss pairs each team with a success coach who imports contacts free and sets up lead routing, stages and integrations. Lofty's Setup & Success Program migrates contacts, history and pipeline, with a separate implementation for large brokerages | Imports run by hand, by the vendor's staff, and nobody sees what will come across until it has | Provisioning runs from one file per tenant. Imports show what will be created, matched or skipped before anything is written, and the same tools are open to a tenant's admin |
+| Help | Help centres outside the app (Zendesk-style); Lofty added an AI assistant for support and 50+ live training sessions a week | Articles aren't by role or in Spanish, and leave the app | A help centre inside REOS, by role, in English and Spanish, searchable, with "Report a problem" at the end of every article |
+| Store review | Each app's own demo account, kept by hand | Demo accounts break, expire or message real people | Store-review accounts for each role are created by a command, live in their own tenant, and can't reach real people |
+| Launch | Launch checklists in a document | Nobody can tell at a glance whether production is ready | `reos:launch:check` reads production itself (configuration, backups, the last drill, alerts, the beta's done-when) and says go or no-go |
+
+## 3. Sub-sprints
+
+### A20.1 Store release (Team B + DevOps)
+
+- App Store review with demo accounts for each role and privacy labels; Google Play staged rollout.
+- **Done when:** both apps are approved for release (AWS phase). In the repo: review accounts are created and isolated by a tested command; store listings, privacy labels and data safety answers are in the repo, checked in CI.
+- **As built, A20.1** (ADR 0101):
+  - **Review accounts:** `php artisan reos:review:accounts` creates or refreshes one account per phone role (candidate, agent, broker, mentor, instructor, provider) at `review.<role>@reos.com`, in three review organisations (a brokerage, a school and a provider business). It adds sample contacts and a conversation, sets the password once and prints it once. `--keep-password` refreshes without changing it.
+  - **Sandbox:** review accounts and organisations are flagged `sandbox`.
+    - **Messages:** no email, text or push from a sandboxed person reaches anyone outside the sandbox. This is checked where every notification picks its channels, and in the three outside notifications that go to other people.
+    - **Contact:** conversations, referrals, provider requests, provider connections, recruiting invites and invitations refuse contact across the line.
+    - **Directories:** providers near an agent, agents in a provider's area and open agents for a broker show only the viewer's side. The public provider directory never shows review accounts.
+  - **Store files** (`apps/mobile/store`):
+    - listings in English and Spanish, within each store's limits;
+    - permission texts in both languages, wired through `locales`;
+    - privacy answers (App Privacy and Data safety), each tied to its source in the code;
+    - review notes.
+
+    `pnpm store:check` runs in CI and applies the same wording rules as the app.
+  - **Found and fixed:**
+    - the contacts permission text said contacts "stay on your phone", but Phone contacts › Add copies them to REOS;
+    - three different camera and microphone texts competed for one iOS key. Each is now one text that covers every use.
+  - **EAS:** a `production` build profile (`https://reos.com`), and submit profiles for `pilot` (Play internal, TestFlight) and `production` (Play staged rollout at 10%). App Store Connect keys come from the environment.
+  - **Register:** the stores' release review is an approval entry (`store-release-review`).
+  - **Tests:** `Sandbox/ReviewAccountsTest` (6), `store-check.test.mjs` (5).
+
+### B20.2 Pilot tenants (Team A + Customer success)
+
+- Texas REALTORS®, the pilot brokerages and the school set up; data imported; admin training; a help centre.
+- **Done when:** pilot users can sign in on their own domains (AWS phase). In the repo: a tenant is provisioned from its file in one command, its imports preview first, and the help centre covers every role in both languages.
+
+### C20.3 Go-live (all teams)
+
+- Go or no-go review, launch on Sep 14, 2027, two weeks of hypercare, first feedback round.
+- **Done when:** the Texas pilot is live (gate). In the repo: `reos:launch:check` reports go or no-go from production's own state, and the launch and hypercare runbook is written.
+
+## 4. Definition of done (whole sprint)
+
+- Every endpoint is in `/api/v1` with Pest feature tests, and the api-client is regenerated.
+- Every string is in English and Spanish, and passes the wording check.
+- Every new shared component has a story passing axe, and every new page passes the page sweep.
+- ADRs and the "As built" sections are written, along with what's left for the AWS phase.
+
+## 5. Risks
+
+| Risk | Mitigation |
+| --- | --- |
+| App Review rejects for a broken demo account or missing account deletion | Review accounts come from a command and are checked before submitting; account deletion is already in the app (B6) |
+| A reviewer's actions reach a real person (a text, an invite) | Review accounts live in their own tenant, and everything they send goes to the simulators |
+| Imports bring bad data into a pilot tenant | Every import previews first, and nothing is written until an admin confirms |
+| Launch-day surprises in production configuration | `reos:launch:check` runs in the go or no-go meeting and again on launch morning |
+
+## 6. Decisions (recommended)
+
+1. **Store review:** one review account per role the phone app serves, in a "REOS App Review" tenant, with passwords in Secrets Manager.
+2. **Help centre content:** articles live in the repository as Markdown, reviewed like code, so they ship with the feature they describe.
+3. **Go or no-go:** the engineering lead, product and Customer success decide together on Sep 10, with `reos:launch:check` on screen.
+
+## Sources
+
+- [App Store Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)
+- [Google Play: prepare your app for review](https://support.google.com/googleplay/android-developer/answer/9815348)
+- [Google Play: Data safety section](https://support.google.com/googleplay/android-developer/answer/10787469)
+- [Follow Up Boss: Switch with confidence](https://www.followupboss.com/how-it-works/migration)
+- [Lofty: Set up & Success Program](https://lofty.com/setup-success-program)
+- [RISMedia: Lofty's investment in customer service (Jul 2025)](https://www.rismedia.com/2025/07/23/tech-firm-lofty-announces-significant-investment-customer-service-offerings/)

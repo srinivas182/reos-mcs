@@ -22,6 +22,7 @@
         "dev:reset": "docker compose down --volumes && bash scripts/dev-up.sh",
         "integrations:render": "node scripts/integrations-register.mjs",
         "integrations:check": "node scripts/integrations-register.mjs --check",
+        "store:check": "node scripts/store-check.mjs",
         "integrations:status": "node scripts/integrations-register.mjs --status",
         "test:scripts": "node --test 'scripts/__tests__/*.test.mjs'"
     },

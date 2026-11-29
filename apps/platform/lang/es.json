@@ -8034,6 +8034,7 @@
     "roles.twoStepNotice.title": "Active la verificación en dos pasos para usar :role",
     "roles.twoStepSecurity.body": "Elija una opción: agregue una llave de acceso (Face ID, una huella o el bloqueo de su computadora) o active la verificación en dos pasos con una aplicación de autenticación. Guarde sus códigos de recuperación en un lugar seguro.",
     "roles.twoStepSecurity.title": "Su rol de :role necesita la verificación en dos pasos",
+    "sandbox.refused": "Las cuentas de revisión solo pueden comunicarse con otras cuentas de revisión.",
     "schoolSettings.authority": "REOS puede enviar a TREC nuestros cursos de CE completados en nuestro nombre",
     "schoolSettings.authorityBy": "Otorgada por :name el :date",
     "schoolSettings.authorityHint": "Le permite elegir \"REOS envía\" en cada lote. Puede desactivarlo en cualquier momento.",

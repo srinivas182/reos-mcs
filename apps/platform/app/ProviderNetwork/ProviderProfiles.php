@@ -182,6 +182,8 @@ final readonly class ProviderProfiles
         $place = $place === null ? null : trim($place);
         $cards = [];
         $profiles = ProviderProfile::query()->with(['category', 'areas', 'user'])->where('status', ProviderProfile::LIVE)->whereNotNull('published')
+            // Review accounts are never in the public directory (A20.1).
+            ->whereHas('user', static fn ($u) => $u->where('users.sandbox', false))
             ->when($category !== null, static fn ($q) => $q->whereHas('category', static fn ($c) => $c->where('key', $category)))
             ->when($place !== null && $place !== '', static fn ($q) => $q->whereHas('areas', static fn ($a) => $a->whereRaw('lower(city) = ?', [mb_strtolower((string) $place)])->orWhere('postal_code', $place)))
             ->orderByRaw("CASE tier WHEN 'premium' THEN 0 WHEN 'pro' THEN 1 ELSE 2 END")->orderBy('live_at')->limit(100)->get();

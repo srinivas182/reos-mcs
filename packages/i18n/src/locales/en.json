@@ -12871,5 +12871,8 @@
       },
       "summaryTitle": "Where the beta stands"
     }
+  },
+  "sandbox": {
+    "refused": "Review accounts can only reach other review accounts."
   }
 }

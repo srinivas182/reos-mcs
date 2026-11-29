@@ -14,6 +14,7 @@ use App\Models\Message;
 use App\Models\MessageAttachment;
 use App\Models\User;
 use App\Notifications\NewMessage;
+use App\Sandbox\Sandbox;
 use App\Services\Authorization\ActiveRole;
 use App\Tenancy\Tenancy;
 use Illuminate\Database\Eloquent\Collection;
@@ -52,6 +53,11 @@ final readonly class Conversations
 
         if ($others === [] || count($others) > Conversation::MAX_PEOPLE - 1) {
             throw ValidationException::withMessages(['people' => __('messages.errors.people', ['max' => Conversation::MAX_PEOPLE - 1])]);
+        }
+
+        // Review accounts talk only to review accounts (A20.1).
+        foreach (User::query()->whereKey($others)->get() as $other) {
+            app(Sandbox::class)->guard($from, $other, 'people');
         }
 
         $allowed = array_map(static fn (array $c): int => $c['user']->id, $this->relationships->contacts($from));

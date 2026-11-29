@@ -8,6 +8,7 @@ use App\Models\ProviderProfile;
 use App\Models\ProviderRequest;
 use App\Models\User;
 use App\Notifications\ProviderRequestReceived;
+use App\Sandbox\Sandbox;
 use App\Services\Audit\AuditLogger;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Cache;
@@ -60,6 +61,8 @@ final readonly class ProviderRequests
     {
         $now ??= CarbonImmutable::now();
         $profile = $this->area->live($provider);
+        // Review accounts reach only review accounts (A20.1).
+        app(Sandbox::class)->guard($provider, User::query()->find($agentId), 'agent');
         $message = $message === null ? null : trim($message);
         $message = $message === '' ? null : $message;
 

@@ -1,0 +1,16 @@
+{
+  "locales": { "appStore": "en-US", "play": "en-US" },
+  "appStore": {
+    "name": "REOS Real Estate",
+    "subtitle": "From exam prep to closing",
+    "promotionalText": "One app for your whole real estate career in Texas: study for the exam, get licensed, work your contacts and deals, and keep your CE on track.",
+    "keywords": "real estate,realtor,license,exam prep,TREC,CE,broker,agent,CRM,deals,Texas,mentor",
+    "description": "REOS is one app for every step of a real estate career in Texas, for candidates, agents, brokers, mentors, instructors and the people who work with them.\n\nCANDIDATES\n• Study for the Texas real estate exam with practice by topic, flashcards, math drills and timed simulations.\n• See how ready you are, and what to study next.\n• Follow every step to your license, from application to exam day.\n\nAGENTS\n• Today shows what matters first: people to call, deadlines and appointments.\n• Contacts from your CRM and your phone, each person once.\n• Deals with their dates and documents, and your calendar in one place.\n• Your continuing education, hours and certificates, ready for renewal.\n\nBROKERS AND TEAMS\n• Oversee your agents' deals and compliance, approve what needs approval, and send announcements.\n\nMENTORS AND INSTRUCTORS\n• Run video sessions, see where students struggle, and follow up.\n\nSERVICE PROVIDERS\n• Be found by agents in your area, and stay in touch with the ones you work with.\n\nBUILT FOR EVERYONE\n• English and Spanish throughout.\n• Large text, high contrast and screen readers supported.\n• Your data stays yours: delete your account from the app at any time, and download your data from REOS on the web.\n\nAn account comes from your school, brokerage or association, or you can start one as a candidate.",
+    "whatsNew": "The first release of REOS for the Texas pilot."
+  },
+  "play": {
+    "title": "REOS Real Estate",
+    "shortDescription": "Exam prep, licensing, contacts, deals and CE for Texas real estate in one app.",
+    "fullDescription": "REOS is one app for every step of a real estate career in Texas, for candidates, agents, brokers, mentors, instructors and the people who work with them.\n\nCandidates study for the Texas real estate exam with practice by topic, flashcards, math drills and timed simulations, see how ready they are, and follow every step to their license.\n\nAgents start each day with Today: people to call, deadlines and appointments. Contacts from their CRM and phone show each person once, deals keep their dates and documents, and continuing education is ready for renewal.\n\nBrokers oversee deals and compliance and send announcements. Mentors and instructors run video sessions and see where students struggle. Service providers are found by agents in their area.\n\nREOS works in English and Spanish, supports large text, high contrast and screen readers, lets you delete your account from the app, and lets you download your data on the web.\n\nAn account comes from your school, brokerage or association, or you can start one as a candidate."
+  }
+}

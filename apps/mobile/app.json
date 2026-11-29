@@ -10,7 +10,10 @@
     "ios": {
       "icon": "./assets/expo.icon",
       "bundleIdentifier": "com.reos.app",
-      "usesAppleSignIn": true
+      "usesAppleSignIn": true,
+      "infoPlist": {
+        "CFBundleAllowMixedLocalizations": true
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -49,7 +52,7 @@
       [
         "expo-speech-recognition",
         {
-          "microphonePermission": "REOS uses the microphone in video sessions with your instructor or mentor, when you hold the mic to add a to-do, and to hear your answers in the hands-free voice quiz.",
+          "microphonePermission": "REOS uses the microphone in video sessions with your instructor or mentor, when you record a practice video, when you hold the mic to add a to-do, and to hear your answers in the hands-free voice quiz.",
           "speechRecognitionPermission": "REOS turns what you say into a to-do, a quiz answer or the words of a practice video, on your phone. Nothing is saved until you check it, and no audio leaves your phone.",
           "androidSpeechServicePackages": [
             "com.google.android.googlequicksearchbox"
@@ -59,7 +62,7 @@
       [
         "expo-contacts",
         {
-          "contactsPermission": "REOS looks up a name you say (\"call Maria\") in your contacts so the to-do can link to them. Your contacts stay on your phone."
+          "contactsPermission": "REOS reads your contacts only when you ask: to find a name you say (\"call Maria\") for a to-do, or when you tap Add in Phone contacts, which copies them to your REOS contacts. REOS never changes your phone's contacts."
         }
       ],
       "expo-quick-actions",
@@ -68,8 +71,8 @@
       [
         "@config-plugins/react-native-webrtc",
         {
-          "cameraPermission": "REOS uses the camera in video sessions with your instructor or mentor. You can turn it off at any time in the session.",
-          "microphonePermission": "REOS uses the microphone in video sessions with your instructor or mentor, and when you hold the mic to add a to-do."
+          "cameraPermission": "REOS uses the camera in video sessions with your instructor or mentor, and when you record a practice video. You can turn it off at any time in a session, and practice videos stay on your phone.",
+          "microphonePermission": "REOS uses the microphone in video sessions with your instructor or mentor, when you record a practice video, when you hold the mic to add a to-do, and to hear your answers in the hands-free voice quiz."
         }
       ],
       [
@@ -77,15 +80,15 @@
         {
           "enableBackgroundPlayback": true,
           "enableBackgroundRecording": true,
-          "microphonePermission": "REOS uses the microphone in video sessions with your instructor or mentor, when you hold the mic to add a to-do, and to hear your answers in the hands-free voice quiz."
+          "microphonePermission": "REOS uses the microphone in video sessions with your instructor or mentor, when you record a practice video, when you hold the mic to add a to-do, and to hear your answers in the hands-free voice quiz."
         }
       ],
       "./plugins/with-quiz-shortcut",
       [
         "expo-camera",
         {
-          "cameraPermission": "REOS uses the camera when you record a listing pitch or a video intro to practice. The video stays on your phone.",
-          "microphonePermission": "REOS uses the microphone when you record a practice video. The video stays on your phone.",
+          "cameraPermission": "REOS uses the camera in video sessions with your instructor or mentor, and when you record a practice video. You can turn it off at any time in a session, and practice videos stay on your phone.",
+          "microphonePermission": "REOS uses the microphone in video sessions with your instructor or mentor, when you record a practice video, when you hold the mic to add a to-do, and to hear your answers in the hands-free voice quiz.",
           "recordAudioAndroid": true
         }
       ]
@@ -93,6 +96,10 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "locales": {
+      "en": "./store/permissions/en.json",
+      "es": "./store/permissions/es.json"
     }
   }
 }
