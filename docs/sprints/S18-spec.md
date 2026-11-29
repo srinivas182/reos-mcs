@@ -196,6 +196,92 @@
 
 - End-to-end tests for every connector against partner sandboxes and real pilot accounts; partner app reviews completed.
 - **Done when:** every integration passes certification.
+- **As built, B18.3** (ADR 0095):
+  - **Data:** `certification_runs` and `integration_reviews`.
+  - **Service:**
+    - `App\Certification\CertificationSuite` runs connect, read, write back, webhooks and disconnect per connector, through its driver. The simulator run is rolled back; sandbox and live runs use a pilot account;
+    - `App\Certification\Certification` builds the board, records partner reviews, and decides what's certified for the pilot (decision 5);
+    - `reos:integrations:certify {integration?} --all --level= --connection=`.
+  - **Web:** back office **Integrations › Certification**, with a link from Integrations.
+  - **CI:** the simulator suite for every connector runs inside the Pest suite.
+  - **Done-when status:**
+    - all 15 connectors pass on the simulator;
+    - sandbox and live certification wait for partner sandboxes and pilot accounts (most register entries are `not_started`; AWS comes at the end), tracked on the board.
+  - **Tests:**
+    - every connector passes on its simulator and leaves no connection or simulator data behind;
+    - Follow Up Boss passes all five steps with evidence; Lofty says it polls;
+    - sandbox needs a pilot account;
+    - Ops runs a suite from the back office, saves Follow Up Boss's approval (dates checked), and it shows as certified for the pilot after a sandbox pass;
+    - both actions are audited, and non-admins are refused.
+
+## 7. Sprint 18 wrap-up
+
+- **Built:**
+  - association member sync, sign-in with association credentials, and member CE (A18.1a, #172);
+  - association events with CE, programs, sponsorships and reports (A18.1b, #173);
+  - school admin: TREC's status per batch, fixing rejected lines, and school settings (A18.2, #174);
+  - instructor insights, nudges, students at risk, and session reviews with replies (A18.3, #175);
+  - moderation of provider reviews and agent feedback, plus TDPSA appeals, opt-out and deadlines (B18.1a, #176);
+  - commission splits per closing, and the back-office gap check (B18.1b, #177);
+  - Platform health, paused tools reaching the apps in under a minute, and alerts (B18.2, #178);
+  - integration certification suites, evidence and partner reviews (B18.3).
+- **Done-whens:**
+  - an association member signs in with association credentials and lands linked to their record (A18.1a);
+  - attending a CE event puts the completion in the member's CE wallet (A18.1b);
+  - a school submits a batch and sees TREC's status (A18.2);
+  - an instructor sees the most-missed topics (A18.3);
+  - every back-office web screen is live (B18.1b, ADR 0093);
+  - pausing a tool shows in the app in under a minute: at once through the live list and a silent push, and within 30 seconds by poll (B18.2);
+  - every connector passes certification on its simulator, in CI. Sandbox and live are tracked on the board, waiting for partner sandboxes and pilot accounts (B18.3).
+- **Definition of done:**
+  - every endpoint is in `/api/v1` with Pest feature tests, and the api-client is regenerated;
+  - English and Spanish are complete;
+  - every new shared component has stories passing axe;
+  - ADRs 0088–0095 and every As built are written.
+- **Security tests:**
+  - associations see only their own members, events and programs, and matching is by NRDS number, then verified email, never by name. A dropped or suspended member loses member access (A18.1a, A18.1b);
+  - a school sees and fixes only its own reports and completions (A18.2);
+  - an instructor sees students and insights only for courses they teach, and nudges only students who missed the topic. Another instructor gets 404 on a review reply (A18.3);
+  - moderation and appeals are super admin only, behind two-step, and every decision is audited. A provider can't report another provider's review (B18.1a);
+  - split sheets are scoped to the viewer's brokerage or team (B18.1b);
+  - a paused tool's run mode is Off at once, so syncs and writes stop (B18.2);
+  - a forged webhook is refused for every connector with webhooks (B18.3).
+- **Screen-by-screen coverage check** (each screen against its journey page, with the test that opens it):
+
+  | Journey screen | Surface | Where | Test |
+  | --- | --- | --- | --- |
+  | Association › Members | Web | `/association/members` | `Associations/AssociationMembersTest` |
+  | Association › Member CE | Web | `/association/member-ce` | `Associations/AssociationMembersTest` |
+  | Association › Events | Web | `/association/events` | `Associations/AssociationEventsTest` |
+  | Association › Programs (with sponsorships) | Web | `/association/programs` | `Associations/AssociationEventsTest` |
+  | Association › Reports | Web | `/association/reports` | `Associations/AssociationEventsTest` |
+  | Agent › My association | Web, phone | `/my-association`, `association` | `Associations/AssociationEventsTest`, `association.test.ts` |
+  | School admin › CE reporting (screen 51) | Web | `/school/ce-reports` | `Ce/CeReportingTest`, `Ce/SchoolAdminTest` |
+  | School admin › Settings | Web | `/school/settings` | `Ce/SchoolAdminTest` |
+  | Instructor › Students | Web | `/teaching/students` | `Teaching/InstructorInsightsTest` |
+  | Instructor › Insights | Web, phone (Today) | `/teaching/insights`, `teaching` | `Teaching/InstructorInsightsTest`, `teaching.test.ts` |
+  | Instructor and mentor › Reviews | Web, phone (Me) | `/teaching/reviews`, `teaching/reviews` | `Teaching/InstructorInsightsTest`, `teaching.test.ts` |
+  | Provider › Reviews | Web, phone (Me) | `/provider/reviews`, `provider/reviews` | `Moderation/ModerationAndAppealsTest`, `provider-reviews.test.ts` |
+  | Settings › Your data (opt-out, appeal) | Web | `/settings/profile` | `Moderation/ModerationAndAppealsTest` |
+  | Back office › Moderation | Web | `/admin/moderation` | `Moderation/ModerationAndAppealsTest` |
+  | Back office › Compliance and audit (screen 71, appeals) | Web | `/admin/compliance` | `Moderation/ModerationAndAppealsTest`, `Audit/ComplianceTest` |
+  | Broker › Reports › Closings (splits) | Web | `/organisation/reports` | `Brokerage/ReportsTest` |
+  | Back office › Platform health | Web | `/admin/health` | `Monitoring/PlatformHealthTest` |
+  | Back office › Integrations › Certification | Web | `/admin/integrations/certification` | `Certification/IntegrationCertificationTest` |
+  | Connections catalogue (paused state) | Phone | `connections` | `live-integrations.test.ts` |
+
+  The check found two gaps, both fixed in B18.3: Provider › Reviews had no web page test, and the kill switch had no direct test that it stops syncs.
+- **Carried forward:**
+  - the membership API drivers (RAMCO, Rapattoni, GrowthZone); CSV import and the simulator work today;
+  - paid association events (free to members for now);
+  - TREC's live CE Posting driver, once TREC grants access (simulated now);
+  - a per-instructor revenue split (one school default today);
+  - sandbox and live certification for the 15 connectors, as partner sandboxes, pilot accounts and partner reviews arrive (most register entries are `not_started`);
+  - the certification suite for non-connector integrations (payments, lookups, messaging, AI), which keep their health checks;
+  - an automatic opt-out switch, if REOS ever sells data or runs targeted ads;
+  - from Sprint 17: team-scoped bonus campaigns, billing brokerages for redeemed points, email-only coordinators, sharing with a coordinator from the phone, community points, universal links for invite QR codes, and Intuit's production assessment;
+  - from Sprint 16: provider "results", other states confirming sponsorship changes, and opening `provider_network` per state after the RESPA counsel review;
+  - AWS, TestFlight and Play stay at the end of the plan.
 
 ## 4. Definition of done (whole sprint)
 

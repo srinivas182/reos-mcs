@@ -2461,7 +2461,9 @@
         "provider_review.reported": "Reportó una reseña",
         "provider_review.unreported": "Retiró el reporte de una reseña",
         "privacy.appealed": "Apeló una decisión de privacidad",
-        "privacy.appeal_decided": "Resolvió una apelación de privacidad"
+        "privacy.appeal_decided": "Resolvió una apelación de privacidad",
+        "integration.certified": "Ejecutó la certificación de una integración",
+        "integration.review_updated": "Actualizó una revisión de socio"
       }
     }
   },
@@ -12687,6 +12689,81 @@
       "queue": "La cola {{subject}} tiene {{detail}} trabajos en espera",
       "errors": "La tasa de errores es {{detail}} en los últimos 15 minutos",
       "integration": "{{subject}} está pausada"
+    }
+  },
+  "certification": {
+    "title": "Certificación de integraciones",
+    "purpose": "El conjunto de pruebas de cada conector (conectar, leer, escribir de vuelta, webhooks, desconectar), su evidencia y la revisión del socio. Certificada para el piloto significa que pasó una prueba en pruebas o en vivo y que el socio la aprobó, o que no se necesita revisión.",
+    "back": "Integraciones",
+    "totals": "{{pilot}} de {{integrations}} certificadas para el piloto · {{simulator}} pasan en el simulador",
+    "levels": {
+      "simulator": "Simulador",
+      "sandbox": "Pruebas",
+      "live": "En vivo"
+    },
+    "certified": {
+      "pilot": "Certificada para el piloto",
+      "simulator": "Pasa en el simulador",
+      "none": "Sin certificar"
+    },
+    "steps": {
+      "connect": "Conectar",
+      "read": "Leer",
+      "write": "Escribir de vuelta",
+      "webhooks": "Webhooks",
+      "disconnect": "Desconectar"
+    },
+    "outcomes": {
+      "passed": "Aprobado",
+      "failed": "Falló",
+      "skipped": "No se ejecutó"
+    },
+    "notRun": "Todavía no se ejecuta",
+    "lastRun": "{{status}} · {{time}} · {{by}}",
+    "system": "CI",
+    "run": "Ejecutar en {{level}}",
+    "runFor": "Ejecutar en {{level}} para {{name}}",
+    "pilotAccount": "Cuenta piloto",
+    "noPilot": "Primero conecte una cuenta de {{level}} en Conexiones.",
+    "review": {
+      "title": "Revisión del socio",
+      "status": "Estado",
+      "reference": "Referencia",
+      "submitted": "Enviada",
+      "decided": "Resuelta",
+      "notes": "Notas",
+      "save": "Guardar revisión",
+      "statuses": {
+        "not_needed": "No se necesita",
+        "not_started": "Sin empezar",
+        "submitted": "Enviada",
+        "in_review": "En revisión",
+        "changes_requested": "Cambios solicitados",
+        "approved": "Aprobada"
+      }
+    },
+    "ran": {
+      "passed": "La prueba de certificación pasó.",
+      "failed": "La prueba de certificación falló. Vea los pasos para saber por qué."
+    },
+    "reviewSaved": "Revisión del socio guardada.",
+    "empty": {
+      "title": "Todavía no hay conectores",
+      "description": "Aquí aparecen los conectores del registro de integraciones."
+    },
+    "errors": {
+      "unknown": "Esa integración no tiene un conjunto de pruebas.",
+      "connection": "Elija una cuenta piloto conectada en modo {{level}}."
+    },
+    "skip": {
+      "noConnection": "Omitido: no se pudo conectar.",
+      "liveWrite": "No se ejecuta en cuentas en vivo: no se escribe nada en datos reales de clientes.",
+      "pilotWebhooks": "Se revisa en el simulador; los webhooks del socio se confirman en su revisión.",
+      "pilotKept": "La cuenta piloto sigue conectada.",
+      "noPerson": "No llegó ninguna persona a la que agregar una nota.",
+      "publicPost": "No se ejecuta en una cuenta piloto: publicaría en público.",
+      "readOnly": "Este conector solo lee.",
+      "polls": "Esta herramienta no tiene webhooks; REOS la revisa periódicamente."
     }
   }
 }

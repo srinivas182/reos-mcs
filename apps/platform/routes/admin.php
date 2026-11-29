@@ -4,6 +4,7 @@ use App\Billing\Gateways\Gateways;
 use App\Features\FlagCatalogue;
 use App\Http\Controllers\Admin\AiSettingsController;
 use App\Http\Controllers\Admin\CatalogueController;
+use App\Http\Controllers\Admin\CertificationController;
 use App\Http\Controllers\Admin\ComplianceController;
 use App\Http\Controllers\Admin\Content\ContentApprovalsController;
 use App\Http\Controllers\Admin\Content\ContentLibraryController;
@@ -52,6 +53,10 @@ Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:integrati
         Route::get('/', [IntegrationController::class, 'index'])->name('index');
         // Catalogue (B3.2, screens 64–65): demand, then each tool's tabs.
         Route::get('demand', DemandController::class)->name('demand');
+        // Certification (B18.3): each connector's suite, its evidence and the partner review.
+        Route::get('certification', [CertificationController::class, 'index'])->name('certification');
+        Route::post('{integration}/certification', [CertificationController::class, 'run'])->middleware('throttle:20,1,admin-certification')->name('certification.run');
+        Route::put('{integration}/review', [CertificationController::class, 'review'])->middleware('throttle:30,1,admin-certification')->name('review.update');
         Route::get('{integration}', [IntegrationController::class, 'show'])->name('show');
         Route::get('{integration}/{tab}', [IntegrationController::class, 'show'])->whereIn('tab', ['credentials', 'health', 'changelog'])->name('tab');
 
