@@ -5676,6 +5676,8 @@
     "moves.phone.code": "Invite code",
     "moves.phone.invited": ":tenant invites you.",
     "moves.phone.joinOnly": "Join :tenant",
+    "moves.phone.linkPurpose": "Here's who invites you. If you're an agent somewhere else, you'll see what moves with you before you join.",
+    "moves.phone.linkTitle": "Your invite",
     "moves.phone.purpose": "Enter the invite code from your new brokerage or team. You'll see what moves with you before you confirm.",
     "moves.phone.team": "Team: :team",
     "moves.phone.title": "Join another brokerage or team",

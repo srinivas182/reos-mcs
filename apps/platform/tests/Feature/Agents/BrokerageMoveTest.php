@@ -127,6 +127,19 @@ describe('switching brokerage (A14.3)', function () {
         $this->postJson('/api/v1/me/moves/preview', ['code' => $rosa->secret['code']])->assertUnprocessable()->assertJsonValidationErrors('code');
     });
 
+    it('joins from an invite link the app opened (C21.6)', function () {
+        $token = $this->invite->secret['token'];
+
+        $this->actingAs($this->maria)->postJson('/api/v1/me/moves/preview', ['token' => $token])->assertOk()
+            ->assertJsonPath('data.tenant', 'Gulf Coast Homes')->assertJsonPath('data.move.kind', 'brokerage');
+        $this->postJson('/api/v1/me/moves', ['token' => $token, 'confirm' => true])->assertOk()->assertJsonPath('data.organisation', 'Gulf Coast Homes');
+
+        // Used now: the link says it's closed rather than mistyped; a malformed one is refused.
+        $this->postJson('/api/v1/me/moves/preview', ['token' => $token])->assertUnprocessable()->assertJsonPath('errors.code.0', 'This invite has expired, was withdrawn or was already used.');
+        $this->postJson('/api/v1/me/moves/preview', ['token' => 'short'])->assertUnprocessable()->assertJsonValidationErrors('token');
+        $this->postJson('/api/v1/me/moves/preview', [])->assertUnprocessable()->assertJsonValidationErrors(['code', 'token']);
+    });
+
     it('changes team inside the same brokerage without ending anything', function () {
         $team = Organisation::factory()->ofType(OrganisationType::Team)->create(['name' => 'The Katy Team', 'slug' => 'katy-team', 'parent_id' => $this->lone->id]);
         $linda = User::factory()->withRole(Role::Broker, $this->lone)->withTwoFactor()->create(['name' => 'Linda Park']);

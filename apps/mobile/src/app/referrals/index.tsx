@@ -1,4 +1,4 @@
-import { router, useFocusEffect } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { Gift, Handshake, Send, Share2, UserRound } from 'lucide-react-native';
 import { useCallback, useState } from 'react';
 import { Share, View } from 'react-native';
@@ -22,7 +22,9 @@ export default function ReferralsScreen() {
   const agent = activeMembership(user)?.role === 'agent';
   const [referrals, setReferrals] = useState<{ sent: Referral[]; received: Referral[] } | null>(null);
   const [invite, setInvite] = useState<InviteSummary | null>(null);
-  const [code, setCode] = useState('');
+  // An invite-and-earn link the app opened (C21.6) fills in the code.
+  const linked = useLocalSearchParams<{ code?: string }>().code;
+  const [code, setCode] = useState(typeof linked === 'string' ? linked.toUpperCase() : '');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const points = new Intl.NumberFormat(i18n.language);

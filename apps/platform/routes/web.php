@@ -65,6 +65,7 @@ use App\Http\Controllers\Api\Studio\VideoController;
 use App\Http\Controllers\Api\Teams\TeamController;
 use App\Http\Controllers\Api\Todos\TodoController;
 use App\Http\Controllers\Api\VirtualBroker\VirtualBrokerController;
+use App\Http\Controllers\AppLinksController;
 use App\Http\Controllers\Ask\AskPageController;
 use App\Http\Controllers\Associations\ActivitiesPagesController;
 use App\Http\Controllers\Associations\MembersPagesController;
@@ -250,6 +251,10 @@ Route::middleware(['signed', 'throttle:30,1,farm-unsubscribe'])->group(function 
 });
 // Invite and earn (B14.3b): the invite link remembers who invited a new person.
 Route::get('join/{code}', [JoinController::class, 'show'])->where('code', '[A-Za-z2-9]{8}')->middleware('throttle:30,1,join')->name('join.show');
+// Universal links and App Links (C21.6): invite links open the app when it's installed.
+Route::get('.well-known/apple-app-site-association', [AppLinksController::class, 'apple'])->middleware('throttle:60,1,app-links')->name('app-links.apple');
+Route::get('apple-app-site-association', [AppLinksController::class, 'apple'])->middleware('throttle:60,1,app-links')->name('app-links.apple-root');
+Route::get('.well-known/assetlinks.json', [AppLinksController::class, 'android'])->middleware('throttle:60,1,app-links')->name('app-links.android');
 Route::get('sitemap.xml', [SitemapController::class, 'sitemap'])->middleware('throttle:30,1,sitemap')->name('sitemap');
 Route::get('robots.txt', [SitemapController::class, 'robots'])->middleware('throttle:30,1,sitemap')->name('robots');
 Route::get('reports/{share}', [SharedReportController::class, 'show'])->whereUuid('share')->middleware('throttle:60,1,shared-reports')->name('reports.shared');

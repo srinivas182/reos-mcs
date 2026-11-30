@@ -1232,7 +1232,7 @@ TestFlight and App Store releases; push notification key.
 - **Sandbox:** Not needed.
 - **Credentials:** REOS app keys · **Personal data:** no
 - **Cost:** Yearly membership fee.
-- **Notes:** Organisation enrolment needs a D-U-N-S number for the client's legal entity; request it first.
+- **Notes:** Organisation enrolment needs a D-U-N-S number for the client's legal entity; request it first. The team id goes in REOS_APPLE_TEAM_ID so invite links open the app (universal links, C21.6); it's public, not a secret.
 
 ### Google Play Console (organisation)
 <a id="google-play"></a>
@@ -1246,7 +1246,7 @@ Android internal testing and Play Store releases.
 - **Sandbox:** Not needed.
 - **Credentials:** REOS app keys · **Personal data:** no
 - **Cost:** One-off registration fee.
-- **Notes:** Organisation identity verification (D-U-N-S also used here).
+- **Notes:** Organisation identity verification (D-U-N-S also used here). The SHA-256 fingerprints of the upload key and the Play app signing key go in REOS_ANDROID_SHA256 so invite links open the app (App Links, C21.6); they're public, not secrets.
 
 ### Expo organisation (EAS)
 <a id="expo"></a>

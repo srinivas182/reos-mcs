@@ -11107,7 +11107,9 @@
       "check": "Check the code",
       "invited": "{{tenant}} invites you.",
       "team": "Team: {{team}}",
-      "joinOnly": "Join {{tenant}}"
+      "joinOnly": "Join {{tenant}}",
+      "linkTitle": "Your invite",
+      "linkPurpose": "Here's who invites you. If you're an agent somewhere else, you'll see what moves with you before you join."
     }
   },
   "cards": {

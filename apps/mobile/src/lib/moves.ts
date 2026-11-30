@@ -24,14 +24,20 @@ export function cleanCode(code: string): string {
   return plain.length === 8 ? `${plain.slice(0, 4)}-${plain.slice(4)}` : plain;
 }
 
-export async function previewMove(code: string): Promise<MovePreview> {
-  const { data, error } = await api().POST('/me/moves/preview', { body: { code: cleanCode(code) } });
+/** A typed invite code, or the token from an invite link the app opened (C21.6). */
+export type InviteKey = { code: string } | { token: string };
+
+const keyOf = (invite: InviteKey | string): { code: string } | { token: string } =>
+  typeof invite === 'string' ? { code: cleanCode(invite) } : 'code' in invite ? { code: cleanCode(invite.code) } : { token: invite.token };
+
+export async function previewMove(invite: InviteKey | string): Promise<MovePreview> {
+  const { data, error } = await api().POST('/me/moves/preview', { body: keyOf(invite) });
 
   return data ? data.data : fail(error);
 }
 
-export async function joinWithCode(code: string, confirm: boolean): Promise<string> {
-  const { data, error } = await api().POST('/me/moves', { body: { code: cleanCode(code), confirm } });
+export async function joinWithCode(invite: InviteKey | string, confirm: boolean): Promise<string> {
+  const { data, error } = await api().POST('/me/moves', { body: { ...keyOf(invite), confirm } });
 
   return data ? data.data.organisation : fail(error);
 }

@@ -15,13 +15,13 @@ use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Validation\ValidationException;
 
-/** Joining another brokerage or team from the phone (A14.3, ADR 0063): with an invite code. */
+/** Joining another brokerage or team from the phone (A14.3, ADR 0063): with an invite code, or an invite link the app opened (C21.6). */
 final class MoveController extends Controller
 {
     /**
-     * Check an invite code.
+     * Check an invite code or link.
      *
-     * Who invites me and as what, and — when I'm an agent at another brokerage or team — what moves with me, what stays with the old brokerage and what ends. 422 when the code is unknown, closed or for someone else.
+     * Send `code` (typed) or `token` (from an invite link the app opened). Who invites me and as what, and — when I'm an agent at another brokerage or team — what moves with me, what stays with the old brokerage and what ends. 422 when the code is unknown, closed or for someone else.
      *
      * @response array{data: array{tenant: string, team: string|null, role: string, move: array{kind: 'brokerage'|'team', from: array{id: int, name: string}, to: array{id: int, name: string}, moves: list<array{key: 'licenses'|'ce_hours'|'certificates'|'contacts'|'posts'|'points'|'practice', count: int}>, stays: list<array{key: 'deals'|'compliance', count: int}>, ends: list<array{key: 'mentor'|'pods'|'approvals', count: int}>}|null}}
      */
@@ -55,10 +55,11 @@ final class MoveController extends Controller
 
     private function invitation(MoveRequest $request, User $user, Invitations $invitations): Invitation
     {
-        $invitation = $invitations->findByCode($request->string('code')->toString());
+        $invitation = $request->filled('token') ? $invitations->findByToken($request->string('token')->toString()) : $invitations->findByCode($request->string('code')->toString());
 
         if ($invitation === null || $invitation->state() !== Invitation::PENDING) {
-            throw ValidationException::withMessages(['code' => __('invites.errors.code')]);
+            // A link the app opened was real once: say it's closed rather than mistyped.
+            throw ValidationException::withMessages(['code' => __($request->filled('token') ? 'invites.errors.closed' : 'invites.errors.code')]);
         }
 
         if (! $invitations->isFor($invitation, $user)) {
