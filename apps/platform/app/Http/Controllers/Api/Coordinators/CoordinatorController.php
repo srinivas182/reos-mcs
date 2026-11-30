@@ -8,6 +8,7 @@ use App\Coordinators\DealShares;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Coordinators\CoordinatorActionRequest;
 use App\Http\Requests\Coordinators\FileMessageRequest;
+use App\Http\Requests\Coordinators\ShareByEmailRequest;
 use App\Http\Requests\Coordinators\ShareDealRequest;
 use App\Http\Requests\Coordinators\ShareSwitchesRequest;
 use App\Http\Requests\Coordinators\TickRequest;
@@ -28,7 +29,7 @@ final class CoordinatorController extends Controller
      *
      * The agent's connected transaction coordinators, and who this deal is (or was) shared with, with the switches and when access ended.
      *
-     * @response array{data: array{coordinators: list<array{id: int, name: string, business: string}>, approval: bool, shares: list<array{id: string, coordinator: string, switches: array{dates: bool, documents: bool, parties: bool, messages: bool}, status: string, end_reason: string|null, ended_at: string|null, note: string|null}>}}
+     * @response array{data: array{coordinators: list<array{id: int, name: string, business: string}>, approval: bool, shares: list<array{id: string, coordinator: string, guest: bool, email: string|null, switches: array{dates: bool, documents: bool, parties: bool, messages: bool}, status: string, end_reason: string|null, ended_at: string|null, note: string|null}>}}
      */
     public function forDeal(string $deal, #[CurrentUser] User $user, DealShares $shares): JsonResponse
     {
@@ -47,6 +48,23 @@ final class CoordinatorController extends Controller
     public function share(ShareDealRequest $request, string $deal, #[CurrentUser] User $user, DealShares $shares): JsonResponse
     {
         $share = $shares->share($user, $deal, $request->integer('coordinator_id'), $request->switches());
+
+        return response()->json(['data' => ['id' => $share->uuid, 'status' => $share->status === 'pending' ? 'pending' : 'active', 'switches' => DealShares::switches($share)]], 201);
+    }
+
+    /**
+     * Share a deal with a coordinator outside REOS.
+     *
+     * By email, for a coordinator who isn't on REOS. They get a one-time link to this file only, read-only, with the parts that are on. Messages need an account, so they're off. Where the brokerage approves coordinator shares first, the share is `pending` and no email goes out until the broker approves. 422 when the address belongs to a coordinator the agent is already connected with on REOS, or the deal is closed.
+     *
+     * @status 201
+     *
+     * @response array{data: array{id: string, status: 'pending'|'active', switches: array{dates: bool, documents: bool, parties: bool, messages: bool}}}
+     */
+    public function shareByEmail(ShareByEmailRequest $request, string $deal, #[CurrentUser] User $user, DealShares $shares): JsonResponse
+    {
+        $locale = $request->input('locale');
+        $share = $shares->shareByEmail($user, $deal, (string) $request->string('name'), (string) $request->string('email'), $request->switches(), is_string($locale) ? $locale : app()->getLocale());
 
         return response()->json(['data' => ['id' => $share->uuid, 'status' => $share->status === 'pending' ? 'pending' : 'active', 'switches' => DealShares::switches($share)]], 201);
     }

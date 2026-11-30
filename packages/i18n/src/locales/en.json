@@ -2468,7 +2468,8 @@
         "problem_report.triaged": "Triaged a problem report",
         "coordinator.requested": "Asked the broker to approve a coordinator share",
         "coordinator.approved": "Approved a coordinator share",
-        "coordinator.declined": "Sent back a coordinator share"
+        "coordinator.declined": "Sent back a coordinator share",
+        "coordinator.guest_opened": "A coordinator outside REOS opened a shared file"
       }
     }
   },
@@ -12054,7 +12055,8 @@
     "errors": {
       "notConnected": "Share with a transaction coordinator you're connected with.",
       "closed": "This deal is closed, so it can't be shared.",
-      "messagesOff": "The agent hasn't turned on messages for this file."
+      "messagesOff": "The agent hasn't turned on messages for this file.",
+      "onReos": "That coordinator is on REOS: choose them from the list instead."
     },
     "share": {
       "title": "Transaction coordinator",
@@ -12086,7 +12088,17 @@
       "pending": "Waiting for your broker's approval",
       "note": "Your broker's note: {{note}}",
       "approvalNote": "Your brokerage approves coordinator shares first. The coordinator sees the deal once your broker approves.",
-      "requested": "Sent to your broker. {{name}} sees the deal once it's approved."
+      "requested": "Sent to your broker. {{name}} sees the deal once it's approved.",
+      "byEmail": {
+        "title": "Not on REOS?",
+        "hint": "Share by email with a coordinator who isn't on REOS. They get a link to this file only, read-only. Messages need a REOS account, so they're off.",
+        "name": "Coordinator's name",
+        "email": "Coordinator's email",
+        "language": "Language for their email",
+        "share": "Share by email",
+        "shared": "Emailed {{name}} a link to this file.",
+        "byEmail": "By email"
+      }
     },
     "approval": {
       "requestedTitle": "{{agent}} wants to share a deal with a coordinator",
@@ -12095,6 +12107,28 @@
       "approvedTitle": "Your broker approved sharing {{property}}",
       "approvedBody": "{{coordinator}} can see it now.",
       "declinedTitle": "Your broker sent back sharing {{property}}"
+    },
+    "guest": {
+      "title": "{{property}}: shared with you",
+      "purpose": "{{agent}} shared this file with you. You see only what they switched on, and access ends at closing.",
+      "hello": "Hello, {{name}}",
+      "agent": "The agent",
+      "email": "Email {{agent}}",
+      "private": "This page is private to you. Its link worked once; if you need to open it again, ask for a new link and we'll email it to you.",
+      "join": "Coordinate many files? Join REOS as a transaction coordinator to message agents and keep checklists.",
+      "expiredTitle": "Open your shared file",
+      "expiredBody": "Your link has been used or has expired. Enter the email address the agent shared the file with, and we'll send a new link if the file is still open.",
+      "yourEmail": "Your email",
+      "yourEmailHint": "Only the address the agent used can get a link.",
+      "send": "Send me a new link",
+      "sent": "If that address can open this file, a new link is on its way. It works once, for 14 days.",
+      "mail": {
+        "subject": "{{agent}} shared {{property}} with you",
+        "greeting": "Hello, {{name}}",
+        "body": "{{agent}} shared the file for {{property}} with you on REOS. You'll see the parts they switched on, until closing.",
+        "action": "Open the file",
+        "once": "This link works once, for 14 days. Keep it to yourself: if it's been used, you can ask for a new one from the page."
+      }
     }
   },
   "communities": {

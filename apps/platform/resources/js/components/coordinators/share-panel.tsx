@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { EmptyState } from '@/components/empty-state';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { deleteJson, getJson, postJson, putJson } from '@/lib/content';
@@ -23,6 +24,8 @@ export const DEFAULT_SWITCHES: Switches = {
 export type ShareRoutes = {
     list: string;
     share: string;
+    /** Share with a coordinator outside REOS, by email (A21.2). */
+    shareByEmail: string;
     update: (id: string) => string;
     remove: (id: string) => string;
 };
@@ -89,6 +92,13 @@ export function SharePanel({
     const [switches, setSwitches] = useState<Switches>(DEFAULT_SWITCHES);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const [guest, setGuest] = useState({
+        name: '',
+        email: '',
+        locale: 'en' as 'en' | 'es',
+    });
+    const [guestSwitches, setGuestSwitches] =
+        useState<Switches>(DEFAULT_SWITCHES);
 
     const load = () =>
         getJson<{ data: DealCoordinators }>(routes.list)
@@ -167,7 +177,17 @@ export function SharePanel({
                 >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <p className="font-medium">{row.coordinator}</p>
+                            <p className="font-medium">
+                                {row.coordinator}
+                                {row.guest ? (
+                                    <span className="font-normal text-muted-foreground">
+                                        {' · '}
+                                        {t(
+                                            'coordinators.share.byEmail.byEmail',
+                                        )}
+                                    </span>
+                                ) : null}
+                            </p>
                             <p className="text-body text-muted-foreground">
                                 {row.status === 'pending'
                                     ? t('coordinators.share.pending')
@@ -206,7 +226,10 @@ export function SharePanel({
                                 <Switch
                                     id={`${ids}-${row.id}-${part}`}
                                     checked={row.switches[part]}
-                                    disabled={busy}
+                                    disabled={
+                                        busy ||
+                                        (row.guest && part === 'messages')
+                                    }
                                     aria-label={t(
                                         'coordinators.share.partFor',
                                         {
@@ -317,6 +340,142 @@ export function SharePanel({
                     </Button>
                 </form>
             ) : null}
+
+            {closed ? null : (
+                <form
+                    aria-labelledby={`${ids}-guest-title`}
+                    className="space-y-3 rounded-reos-md border border-dashed border-border p-4"
+                    onSubmit={(e) => {
+                        e.preventDefault();
+                        void run(async () => {
+                            const res = await postJson<{
+                                data: { status: 'pending' | 'active' };
+                            }>(routes.shareByEmail, {
+                                name: guest.name,
+                                email: guest.email,
+                                locale: guest.locale,
+                                switches: {
+                                    dates: guestSwitches.dates,
+                                    documents: guestSwitches.documents,
+                                    parties: guestSwitches.parties,
+                                },
+                            });
+                            toast.success(
+                                t(
+                                    res.data.status === 'pending'
+                                        ? 'coordinators.share.requested'
+                                        : 'coordinators.share.byEmail.shared',
+                                    { name: guest.name },
+                                ),
+                            );
+                            setGuest({ name: '', email: '', locale: 'en' });
+                            setGuestSwitches(DEFAULT_SWITCHES);
+                            await load();
+                        });
+                    }}
+                >
+                    <h3 id={`${ids}-guest-title`} className="font-medium">
+                        {t('coordinators.share.byEmail.title')}
+                    </h3>
+                    <p className="text-body text-muted-foreground">
+                        {t('coordinators.share.byEmail.hint')}
+                    </p>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                        <div className="space-y-2">
+                            <Label htmlFor={`${ids}-guest-name`}>
+                                {t('coordinators.share.byEmail.name')}
+                            </Label>
+                            <Input
+                                id={`${ids}-guest-name`}
+                                value={guest.name}
+                                maxLength={120}
+                                required
+                                onChange={(e) =>
+                                    setGuest({ ...guest, name: e.target.value })
+                                }
+                            />
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor={`${ids}-guest-email`}>
+                                {t('coordinators.share.byEmail.email')}
+                            </Label>
+                            <Input
+                                id={`${ids}-guest-email`}
+                                type="email"
+                                autoComplete="off"
+                                value={guest.email}
+                                maxLength={255}
+                                required
+                                onChange={(e) =>
+                                    setGuest({
+                                        ...guest,
+                                        email: e.target.value,
+                                    })
+                                }
+                            />
+                        </div>
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor={`${ids}-guest-locale`}>
+                            {t('coordinators.share.byEmail.language')}
+                        </Label>
+                        <select
+                            id={`${ids}-guest-locale`}
+                            className={select}
+                            value={guest.locale}
+                            onChange={(e) =>
+                                setGuest({
+                                    ...guest,
+                                    locale:
+                                        e.target.value === 'es' ? 'es' : 'en',
+                                })
+                            }
+                        >
+                            <option value="en">
+                                {t('invites.sheet.english')}
+                            </option>
+                            <option value="es">
+                                {t('invites.sheet.spanish')}
+                            </option>
+                        </select>
+                    </div>
+                    <ul className="grid gap-2 sm:grid-cols-2">
+                        {PARTS.filter((part) => part !== 'messages').map(
+                            (part) => (
+                                <li
+                                    key={part}
+                                    className="flex min-h-12 items-center justify-between gap-3"
+                                >
+                                    <Label htmlFor={`${ids}-guest-${part}`}>
+                                        {partLabel(part)}
+                                    </Label>
+                                    <Switch
+                                        id={`${ids}-guest-${part}`}
+                                        checked={guestSwitches[part]}
+                                        onCheckedChange={(on) =>
+                                            setGuestSwitches({
+                                                ...guestSwitches,
+                                                [part]: on,
+                                            })
+                                        }
+                                    />
+                                </li>
+                            ),
+                        )}
+                    </ul>
+                    <Button
+                        type="submit"
+                        variant="outline"
+                        disabled={
+                            busy ||
+                            guest.name.trim() === '' ||
+                            guest.email.trim() === ''
+                        }
+                    >
+                        {t('coordinators.share.byEmail.share')}
+                    </Button>
+                </form>
+            )}
 
             {ended.length > 0 ? (
                 <ul className="space-y-1">

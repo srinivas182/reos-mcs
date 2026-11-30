@@ -2468,7 +2468,8 @@
         "problem_report.triaged": "Clasificó un reporte de problema",
         "coordinator.requested": "Pidió al bróker aprobar compartir con un coordinador",
         "coordinator.approved": "Aprobó compartir con un coordinador",
-        "coordinator.declined": "Devolvió una solicitud para compartir con un coordinador"
+        "coordinator.declined": "Devolvió una solicitud para compartir con un coordinador",
+        "coordinator.guest_opened": "Un coordinador fuera de REOS abrió un expediente compartido"
       }
     }
   },
@@ -12054,7 +12055,8 @@
     "errors": {
       "notConnected": "Comparta con un coordinador de transacciones con quien esté conectado.",
       "closed": "Esta operación está cerrada, así que no se puede compartir.",
-      "messagesOff": "El agente no activó los mensajes para este expediente."
+      "messagesOff": "El agente no activó los mensajes para este expediente.",
+      "onReos": "Ese coordinador está en REOS: elíjalo de la lista."
     },
     "share": {
       "title": "Coordinador de transacciones",
@@ -12086,7 +12088,17 @@
       "pending": "Esperando la aprobación de su bróker",
       "note": "Nota de su bróker: {{note}}",
       "approvalNote": "Su agencia aprueba primero lo que se comparte con coordinadores. El coordinador verá la operación cuando su bróker la apruebe.",
-      "requested": "Enviado a su bróker. {{name}} verá la operación cuando se apruebe."
+      "requested": "Enviado a su bróker. {{name}} verá la operación cuando se apruebe.",
+      "byEmail": {
+        "title": "¿No está en REOS?",
+        "hint": "Comparta por correo electrónico con un coordinador que no está en REOS. Recibe un enlace solo a este expediente, de solo lectura. Los mensajes necesitan una cuenta de REOS, así que quedan desactivados.",
+        "name": "Nombre del coordinador",
+        "email": "Correo electrónico del coordinador",
+        "language": "Idioma de su correo",
+        "share": "Compartir por correo",
+        "shared": "Le enviamos a {{name}} un enlace a este expediente.",
+        "byEmail": "Por correo"
+      }
     },
     "approval": {
       "requestedTitle": "{{agent}} quiere compartir una operación con un coordinador",
@@ -12095,6 +12107,28 @@
       "approvedTitle": "Su bróker aprobó compartir {{property}}",
       "approvedBody": "{{coordinator}} ya puede verla.",
       "declinedTitle": "Su bróker devolvió la solicitud para compartir {{property}}"
+    },
+    "guest": {
+      "title": "{{property}}: compartido con usted",
+      "purpose": "{{agent}} compartió este expediente con usted. Solo ve lo que activó, y el acceso termina al cierre.",
+      "hello": "Hola, {{name}}",
+      "agent": "El agente",
+      "email": "Escribir a {{agent}}",
+      "private": "Esta página es privada. Su enlace funcionó una sola vez; si necesita abrirla de nuevo, pida un enlace nuevo y se lo enviaremos por correo.",
+      "join": "¿Coordina muchos expedientes? Únase a REOS como coordinador de transacciones para enviar mensajes a los agentes y llevar listas de tareas.",
+      "expiredTitle": "Abra su expediente compartido",
+      "expiredBody": "Su enlace ya se usó o venció. Escriba el correo electrónico con el que el agente compartió el expediente y le enviaremos un enlace nuevo si el expediente sigue abierto.",
+      "yourEmail": "Su correo electrónico",
+      "yourEmailHint": "Solo el correo que usó el agente puede recibir un enlace.",
+      "send": "Enviarme un enlace nuevo",
+      "sent": "Si ese correo puede abrir este expediente, va en camino un enlace nuevo. Funciona una vez, durante 14 días.",
+      "mail": {
+        "subject": "{{agent}} compartió {{property}} con usted",
+        "greeting": "Hola, {{name}}",
+        "body": "{{agent}} compartió con usted el expediente de {{property}} en REOS. Verá las partes que activó, hasta el cierre.",
+        "action": "Abrir el expediente",
+        "once": "Este enlace funciona una vez, durante 14 días. No lo comparta: si ya se usó, puede pedir uno nuevo desde la página."
+      }
     }
   },
   "communities": {

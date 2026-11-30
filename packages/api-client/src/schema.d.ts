@@ -3130,6 +3130,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/deals/{deal}/coordinators/email": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Share a deal with a coordinator outside REOS
+         * @description By email, for a coordinator who isn't on REOS. They get a one-time link to this file only, read-only, with the parts that are on. Messages need an account, so they're off. Where the brokerage approves coordinator shares first, the share is `pending` and no email goes out until the broker approves. 422 when the address belongs to a coordinator the agent is already connected with on REOS, or the deal is closed.
+         */
+        post: operations["deals.coordinators.email"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/deal-shares/{share}": {
         parameters: {
             query?: never;
@@ -11297,6 +11317,29 @@ export interface components {
             ce_course?: string | null;
         };
         /**
+         * ShareByEmailRequest
+         * @description Sharing a deal with a coordinator who isn't on REOS, by email (A21.2).
+         */
+        ShareByEmailRequest: {
+            /** @description The coordinator's name, as the email greets them. */
+            name: string;
+            /**
+             * Format: email
+             * @description Where the link goes. Only this address can ask for a new one.
+             */
+            email: string;
+            /**
+             * @description The language of their email and page.
+             * @enum {string}
+             */
+            locale?: "en" | "es";
+            switches: {
+                dates?: boolean;
+                documents?: boolean;
+                parties?: boolean;
+            };
+        };
+        /**
          * ShareContactsRequest
          * @description Share, or stop sharing, my phone and email on a connection (B16.2).
          */
@@ -11820,6 +11863,7 @@ export type SchemaServiceAreaRequest = components['schemas']['ServiceAreaRequest
 export type SchemaSessionNotesRequest = components['schemas']['SessionNotesRequest'];
 export type SchemaSessionOfferRequest = components['schemas']['SessionOfferRequest'];
 export type SchemaSessionRequest = components['schemas']['SessionRequest'];
+export type SchemaShareByEmailRequest = components['schemas']['ShareByEmailRequest'];
 export type SchemaShareContactsRequest = components['schemas']['ShareContactsRequest'];
 export type SchemaShareDealRequest = components['schemas']['ShareDealRequest'];
 export type SchemaShareRequest = components['schemas']['ShareRequest'];
@@ -21675,6 +21719,8 @@ export interface operations {
                             shares: {
                                 id: string;
                                 coordinator: string;
+                                guest: boolean;
+                                email: string | null;
                                 switches: {
                                     dates: boolean;
                                     documents: boolean;
@@ -21705,6 +21751,57 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["ShareDealRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            /** @enum {string} */
+                            status: "pending" | "active";
+                            switches: {
+                                dates: boolean;
+                                documents: boolean;
+                                parties: boolean;
+                                messages: boolean;
+                            };
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "deals.coordinators.email": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                deal: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ShareByEmailRequest"];
             };
         };
         responses: {

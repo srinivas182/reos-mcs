@@ -14,13 +14,16 @@ use App\Models\DealShare;
 use App\Models\Organisation;
 use App\Models\ProviderRequest;
 use App\Models\User;
+use App\Notifications\CoordinatorFileLink;
 use App\Notifications\CoordinatorShareDecided;
 use App\Notifications\CoordinatorShareRequested;
 use App\Notifications\DealShared;
+use App\Sandbox\Sandbox;
 use App\Services\Audit\AuditLogger;
 use App\Services\Authorization\Memberships;
 use App\Tenancy\Tenancy;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -50,12 +53,16 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  */
 final readonly class DealShares
 {
+    /** How long a link for a coordinator outside REOS works, unused (A21.2). */
+    public const GUEST_LINK_DAYS = 14;
+
     public function __construct(
         private Tenancy $tenancy,
         private Conversations $conversations,
         private AuditLogger $audit,
         private Memberships $memberships,
         private BrokerageStaff $staff,
+        private Sandbox $sandbox,
     ) {}
 
     /**
@@ -78,7 +85,7 @@ final readonly class DealShares
     /**
      * The deal's shares, for its agent.
      *
-     * @return array{coordinators: list<array{id: int, name: string, business: string}>, approval: bool, shares: list<array{id: string, coordinator: string, switches: Switches, status: string, end_reason: string|null, ended_at: string|null, note: string|null}>}
+     * @return array{coordinators: list<array{id: int, name: string, business: string}>, approval: bool, shares: list<array{id: string, coordinator: string, guest: bool, email: string|null, switches: Switches, status: string, end_reason: string|null, ended_at: string|null, note: string|null}>}
      */
     public function forDeal(User $agent, string $dealUuid): array
     {
@@ -86,7 +93,7 @@ final readonly class DealShares
         $shares = [];
 
         foreach (DealShare::query()->where('deal_id', $deal->id)->with('coordinator')->latest('id')->get() as $s) {
-            $shares[] = ['id' => $s->uuid, 'coordinator' => (string) $s->coordinator->name, 'switches' => self::switches($s), 'status' => $s->status, 'end_reason' => $s->end_reason, 'ended_at' => $s->ended_at?->toIso8601String(), 'note' => $s->decision_note];
+            $shares[] = ['id' => $s->uuid, 'coordinator' => $s->coordinatorName(), 'guest' => $s->guest(), 'email' => $s->guest_email, 'switches' => self::switches($s), 'status' => $s->status, 'end_reason' => $s->end_reason, 'ended_at' => $s->ended_at?->toIso8601String(), 'note' => $s->decision_note];
         }
 
         $brokerage = $this->brokerageOf($deal);
@@ -291,7 +298,7 @@ final readonly class DealShares
      * approvals queue: who asked, which coordinator, which deal and parts.
      *
      * @param  list<int>|null  $agents  only these agents' shares (a team leader's team)
-     * @return list<array{id: string, agent: string, requested_at: string|null, coordinator: string, business: string, property: string, stage: string, switches: Switches}>
+     * @return list<array{id: string, agent: string, requested_at: string|null, coordinator: string, business: string, guest: bool, property: string, stage: string, switches: Switches}>
      */
     public function pending(Organisation $brokerage, ?array $agents = null): array
     {
@@ -304,13 +311,14 @@ final readonly class DealShares
             if ($this->brokerageOf($deal)?->id !== $brokerage->id) {
                 continue;
             }
-            $business = ProviderRequest::query()->where('agent_id', $share->agent_id)->where('provider_id', $share->coordinator_id)->with('profile')->first()?->profile?->business_name;
+            $business = $share->guest() ? null : ProviderRequest::query()->where('agent_id', $share->agent_id)->where('provider_id', $share->coordinator_id)->with('profile')->first()?->profile?->business_name;
             $rows[] = [
                 'id' => $share->uuid,
                 'agent' => (string) $share->agent->name,
                 'requested_at' => $share->created_at?->toIso8601String(),
-                'coordinator' => (string) $share->coordinator->name,
-                'business' => (string) ($business ?? $share->coordinator->name),
+                'coordinator' => $share->coordinatorName(),
+                'business' => (string) ($business ?? ($share->guest() ? $share->guest_email : $share->coordinatorName())),
+                'guest' => $share->guest(),
                 'property' => (string) $deal->property,
                 'stage' => (string) $deal->stage,
                 'switches' => self::switches($share),
@@ -350,12 +358,163 @@ final readonly class DealShares
         $share->setRelation('deal', $deal);
 
         if ($approve) {
-            $share->coordinator->notify(new DealShared($share));
+            $share->guest() ? $this->sendGuestLink($share) : $share->coordinator?->notify(new DealShared($share));
         }
         $share->agent->notify(new CoordinatorShareDecided($share));
         $this->record($approve ? 'coordinator.approved' : 'coordinator.declined', $share->uuid, ['note' => $share->decision_note], $broker, $deal->organisation_id);
 
         return $share;
+    }
+
+    /**
+     * Shares a deal with a coordinator who isn't on REOS (A21.2, ADR 0106),
+     * by email. They get a link to this one file, read-only, with only the
+     * parts that are on; messages need an account, so they stay off. The
+     * brokerage's approval (A21.1) applies as for any share. A sandboxed
+     * agent can't reach an address outside the sandbox (A20.1).
+     *
+     * @param  array<string, bool>  $switches
+     */
+    public function shareByEmail(User $agent, string $dealUuid, string $name, string $email, array $switches, string $locale): DealShare
+    {
+        $deal = $this->ownDeal($agent, $dealUuid);
+        $email = mb_strtolower(trim($email));
+        $this->sandbox->guard($agent, null, 'email');
+
+        if (in_array($deal->stage, ['closed', 'cancelled'], true)) {
+            throw ValidationException::withMessages(['deal' => __('coordinators.errors.closed')]);
+        }
+
+        // Someone already on REOS as a connected coordinator is shared with as such.
+        $onReos = User::query()->whereRaw('lower(email) = ?', [$email])->value('id');
+        if (is_int($onReos) && in_array($onReos, array_column($this->coordinatorsFor($agent), 'id'), true)) {
+            throw ValidationException::withMessages(['email' => __('coordinators.errors.onReos')]);
+        }
+
+        $brokerage = $this->brokerageOf($deal);
+        $approval = $brokerage !== null && ApprovalsQueue::coordinatorApproval($brokerage);
+        $clean = [...self::clean($switches), 'messages' => false];
+        $existing = DealShare::query()->where('deal_id', $deal->id)->whereNull('coordinator_id')->where('guest_email', $email)->whereIn('status', DealShare::OPEN)->first();
+
+        if ($existing !== null) {
+            $existing->forceFill(['switches' => $clean, 'guest_name' => trim($name)])->save();
+
+            return $existing;
+        }
+
+        $share = DealShare::query()->create([
+            'uuid' => (string) Str::uuid7(), 'deal_id' => $deal->id, 'agent_id' => $agent->id, 'coordinator_id' => null,
+            'guest_name' => trim($name), 'guest_email' => $email, 'guest_locale' => $locale === 'es' ? 'es' : 'en',
+            'switches' => $clean, 'status' => $approval ? 'pending' : 'active',
+        ])->setRelation('deal', $deal)->setRelation('agent', $agent);
+
+        if ($share->status === 'pending' && $brokerage !== null) {
+            foreach ($this->approvers($brokerage) as $broker) {
+                $broker->notify(new CoordinatorShareRequested($share));
+            }
+            $this->record('coordinator.requested', $share->uuid, ['guest' => true, 'switches' => $share->switches], $agent, $deal->organisation_id);
+
+            return $share;
+        }
+
+        $this->sendGuestLink($share);
+        $this->record('coordinator.shared', $share->uuid, ['guest' => true, 'switches' => $share->switches], $agent, $deal->organisation_id);
+
+        return $share;
+    }
+
+    /**
+     * A new one-time link, emailed to the address the agent gave (never any
+     * other). Only its hash is kept; it lasts GUEST_LINK_DAYS.
+     */
+    public function sendGuestLink(DealShare $share): void
+    {
+        if (! $share->guest() || $share->status !== 'active' || $share->guest_email === null) {
+            return;
+        }
+
+        $token = Str::random(48);
+        $share->forceFill(['guest_token_hash' => hash('sha256', $token), 'guest_token_expires_at' => now()->addDays(self::GUEST_LINK_DAYS), 'guest_link_sent_at' => now()])->save();
+        $agent = $share->agent()->first();
+        Notification::route('mail', $share->guest_email)->notify(new CoordinatorFileLink($share, route('shared-files.open', ['share' => $share->uuid, 'token' => $token]), (string) $agent?->name, $agent));
+    }
+
+    /**
+     * Opens a link: the right file, open, unexpired and unused. The link is
+     * spent at once, so a forwarded copy no longer works; every open is
+     * audited.
+     */
+    public function openGuestLink(string $uuid, string $token): ?DealShare
+    {
+        if (preg_match('/^[A-Za-z0-9]{48}$/', $token) !== 1) {
+            return null;
+        }
+
+        $share = DealShare::query()->where('uuid', $uuid)->whereNull('coordinator_id')->where('guest_token_hash', hash('sha256', $token))->first();
+
+        if ($share === null || $share->guest_token_expires_at === null || $share->guest_token_expires_at->isPast() || $this->guestEnded($share)) {
+            return null;
+        }
+
+        $share->forceFill(['guest_token_hash' => null, 'guest_opened_at' => now()])->save();
+        $this->record('coordinator.guest_opened', $share->uuid, [], null, $this->dealOf($share)->organisation_id);
+
+        return $share;
+    }
+
+    /**
+     * The file for a coordinator outside REOS who opened their link: read-only, the parts that are on.
+     *
+     * @return array{id: string, coordinator: string, locale: 'en'|'es', agent: array{name: string, email: string}, property: string, city: string|null, stage: string, switches: Switches, dates: list<array{label: string, due_on: string, done: bool}>|null, documents: list<array{name: string, status: string}>|null, parties: list<array{name: string, role: string}>|null}|null
+     */
+    public function guestFile(string $uuid): ?array
+    {
+        $share = DealShare::query()->where('uuid', $uuid)->whereNull('coordinator_id')->where('status', 'active')->with('agent')->first();
+
+        if ($share === null || $this->guestEnded($share)) {
+            return null;
+        }
+
+        $deal = $this->dealOf($share);
+        $sw = self::switches($share);
+
+        return [
+            'id' => $share->uuid, 'coordinator' => (string) $share->guest_name, 'locale' => $share->guest_locale === 'es' ? 'es' : 'en',
+            'agent' => ['name' => (string) $share->agent->name, 'email' => (string) $share->agent->email],
+            'property' => (string) $deal->property, 'city' => $deal->city, 'stage' => (string) $deal->stage, 'switches' => $sw,
+            'dates' => $sw['dates'] ? array_values($deal->dates->sortBy('due_on')->map(static fn ($d): array => ['label' => (string) ($d->label ?? $d->kind), 'due_on' => $d->due_on->toDateString(), 'done' => $d->done_at !== null])->all()) : null,
+            'documents' => $sw['documents'] ? array_map(static fn (array $d): array => ['name' => $d['name'], 'status' => $d['status']], $deal->documents ?? []) : null,
+            'parties' => $sw['parties'] ? array_map(static fn (array $p): array => ['name' => $p['name'], 'role' => $p['role']], $deal->parties) : null,
+        ];
+    }
+
+    /**
+     * "Send me a new link": only to the address on the share, and only while
+     * it's open. Says nothing either way, so an address can't be probed.
+     */
+    public function resendGuestLink(string $uuid, string $email): void
+    {
+        $share = DealShare::query()->where('uuid', $uuid)->whereNull('coordinator_id')->where('status', 'active')->where('guest_email', mb_strtolower(trim($email)))->first();
+
+        if ($share !== null && ! $this->guestEnded($share)) {
+            $this->sendGuestLink($share);
+        }
+    }
+
+    /** The deal closed some other way: access ends now, as for coordinators on REOS. */
+    private function guestEnded(DealShare $share): bool
+    {
+        $deal = $this->dealOf($share);
+
+        if (! in_array($deal->stage, ['closed', 'cancelled'], true)) {
+            return false;
+        }
+
+        if ($share->status === 'active') {
+            $this->end($share, $deal->stage === 'closed' ? 'closed' : 'cancelled', null);
+        }
+
+        return true;
     }
 
     /** The brokerage a deal belongs to: its own organisation, or a team's brokerage. */
@@ -379,7 +538,8 @@ final readonly class DealShares
 
     private function end(DealShare $share, string $reason, ?User $actor): void
     {
-        $share->forceFill(['status' => 'ended', 'ended_at' => now(), 'end_reason' => $reason])->save();
+        // A coordinator outside REOS also loses any link not yet used.
+        $share->forceFill(['status' => 'ended', 'ended_at' => now(), 'end_reason' => $reason, 'guest_token_hash' => null])->save();
         $this->record('coordinator.access_ended', $share->uuid, ['reason' => $reason], $actor, $this->dealOf($share)->organisation_id);
     }
 

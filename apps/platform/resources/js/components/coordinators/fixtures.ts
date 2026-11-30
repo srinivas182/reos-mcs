@@ -11,6 +11,8 @@ export const dealCoordinators: DealCoordinators = {
         {
             id: '01a2223d-9b3e-7ee5-91ce-c06e7eb2f4ab',
             coordinator: 'Tina Brooks',
+            guest: false,
+            email: null,
             switches: {
                 dates: true,
                 documents: true,
@@ -25,6 +27,8 @@ export const dealCoordinators: DealCoordinators = {
         {
             id: '01a2223d-9b3e-7ee5-91ce-c06e7eb2f4ac',
             coordinator: 'Omar Diaz',
+            guest: false,
+            email: null,
             switches: {
                 dates: true,
                 documents: true,
@@ -50,6 +54,29 @@ export const dealCoordinatorsWaiting: DealCoordinators = {
             status: 'declined',
             end_reason: 'declined',
             note: 'Use our in-house coordinator for listings.',
+        },
+    ],
+};
+
+/** Grace Hill isn't on REOS: James shared by email (A21.2). */
+export const dealCoordinatorsByEmail: DealCoordinators = {
+    ...dealCoordinators,
+    shares: [
+        {
+            id: '01a2223d-9b3e-7ee5-91ce-c06e7eb2f4ad',
+            coordinator: 'Grace Hill',
+            guest: true,
+            email: 'grace@hillclosings.example',
+            switches: {
+                dates: true,
+                documents: true,
+                parties: false,
+                messages: false,
+            },
+            status: 'active',
+            end_reason: null,
+            ended_at: null,
+            note: null,
         },
     ],
 };

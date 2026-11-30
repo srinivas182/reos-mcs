@@ -23,7 +23,7 @@ final class CoordinatorShareRequested extends CentreNotification
     public function inbox(object $notifiable): array
     {
         $title = __('coordinators.approval.requestedTitle', ['agent' => (string) $this->share->agent->name]);
-        $body = __('coordinators.approval.requestedBody', ['property' => (string) $this->share->deal->property, 'coordinator' => (string) $this->share->coordinator->name]);
+        $body = __('coordinators.approval.requestedBody', ['property' => (string) $this->share->deal->property, 'coordinator' => $this->share->coordinatorName()]);
 
         return ['title' => is_string($title) ? $title : '', 'body' => is_string($body) ? $body : null, 'url' => url('/organisation/approvals')];
     }

@@ -6,6 +6,7 @@ import { ActivityIndicator, Share, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 
+import { CoordinatorsCard } from '@/features/coordinators/CoordinatorsCard';
 import { loadDeal, money, TOOL_NAMES, useLoaded } from '@/lib/deals';
 import { createPortal, emailPortal, loadPortals, type PortalLink, revokePortal, unshared } from '@/lib/portals';
 import { Button, Callout, Card, EmptyState, Icon, Screen, SectionTitle, SwitchRow, Text, TextField, TitleBar, useUndoToast } from '@/ui';
@@ -17,7 +18,8 @@ const SIGNER_ICONS = { waiting: Circle, sent: Mail, delivered: MailOpen, signed:
  * parties and documents. A deal from a tool opens there; changes are made
  * in the tool (decision 3). B9.3: each envelope sent from the deal with
  * its signers' progress, and the signed copies filed in REOS (sending
- * happens on the website, where DocuSign's sender view has room).
+ * happens on the website, where DocuSign's sender view has room). A21.2:
+ * sharing with a transaction coordinator, on REOS or by email.
  */
 export default function DealScreen() {
   const { t, i18n } = useTranslation();
@@ -101,6 +103,8 @@ export default function DealScreen() {
               onPress={() => (file.url ? void WebBrowser.openBrowserAsync(file.url) : undefined)}
             />
           ))}
+          {/* Coordinators (B17.1, A21.2): share by part, on REOS or by email, until closing. */}
+          <CoordinatorsCard deal={deal.uuid} closed={deal.stage === 'closed' || deal.stage === 'cancelled'} />
           {/* The client portal (B14.2): share the deal with a client through their own link. */}
           <PortalsCard deal={deal.uuid} parties={deal.parties} />
         </>

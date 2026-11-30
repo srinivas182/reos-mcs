@@ -672,6 +672,7 @@ Route::middleware('auth:sanctum')->group(function () {
     // Coordinators (B17.1): the agent shares a deal by part; the coordinator's files until closing.
     Route::get('deals/{deal}/coordinators', [CoordinatorController::class, 'forDeal'])->whereUuid('deal')->name('api.deals.coordinators.index');
     Route::post('deals/{deal}/coordinators', [CoordinatorController::class, 'share'])->whereUuid('deal')->middleware('throttle:20,1,api-coordinators')->name('api.deals.coordinators.store');
+    Route::post('deals/{deal}/coordinators/email', [CoordinatorController::class, 'shareByEmail'])->whereUuid('deal')->middleware('throttle:10,1,api-coordinators-email')->name('api.deals.coordinators.email');
     Route::put('deal-shares/{share}', [CoordinatorController::class, 'switches'])->whereUuid('share')->middleware('throttle:30,1,api-coordinators')->name('api.deal-shares.update');
     Route::delete('deal-shares/{share}', [CoordinatorController::class, 'remove'])->whereUuid('share')->middleware('throttle:30,1,api-coordinators')->name('api.deal-shares.destroy');
     Route::get('coordinator/files', [CoordinatorController::class, 'board'])->name('api.coordinator.files.index');

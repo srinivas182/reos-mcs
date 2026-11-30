@@ -16,6 +16,8 @@ En el panel de una operación, compártala con un coordinador de transacciones c
 
 Si su agencia inmobiliaria aprueba primero lo que se comparte con coordinadores, verá **Esperando la aprobación de su bróker** hasta que su bróker lo apruebe en **Aprobaciones**. Si su bróker lo devuelve, verá su nota.
 
+**¿No está en REOS?** Comparta por correo electrónico con un coordinador que no está en REOS. Recibe un enlace a ese expediente solamente, de solo lectura, que funciona una vez; puede pedir un enlace nuevo enviado al mismo correo. Los mensajes necesitan una cuenta de REOS, así que quedan desactivados. También puede compartir desde su teléfono, en la pantalla de la operación.
+
 Los brókers activan esto en **Aprobaciones**, en **Compartir con coordinadores**. Los administradores de oficina y los líderes de equipo deciden cuando tienen la función **Aprobar coordinadores**.
 
 ## Calendario

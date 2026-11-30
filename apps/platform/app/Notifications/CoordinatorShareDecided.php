@@ -25,7 +25,7 @@ final class CoordinatorShareDecided extends CentreNotification
         $approved = $this->share->status === 'active';
         $title = __($approved ? 'coordinators.approval.approvedTitle' : 'coordinators.approval.declinedTitle', ['property' => (string) $this->share->deal->property]);
         $body = $approved
-            ? __('coordinators.approval.approvedBody', ['coordinator' => (string) $this->share->coordinator->name])
+            ? __('coordinators.approval.approvedBody', ['coordinator' => $this->share->coordinatorName()])
             : $this->share->decision_note;
 
         return ['title' => is_string($title) ? $title : '', 'body' => is_string($body) ? $body : null, 'url' => url('/deals')];

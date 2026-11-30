@@ -74,6 +74,23 @@ Items that wait on someone outside REOS stay in the AWS phase or with their owne
 - An agent can share with a coordinator who isn't on REOS, by email. The coordinator gets a link to that one file, read-only, with only the parts that are switched on. Access ends at closing, as for coordinators on REOS. The link is a one-time sign-in that expires.
 - Agents share, change and remove coordinators from the phone.
 - **Done when:** a coordinator with only an email opens the file from their link, and loses it when the deal closes.
+- **As built, A21.2** (ADR 0106):
+  - **Share by email:** a "Not on REOS?" form on the deal (web and phone) takes the coordinator's name, email, the language of their email, and the parts (dates, documents, parties).
+    - Messages stay off, since they need an account.
+    - The brokerage's approval (A21.1) applies.
+    - Someone already connected on REOS is refused, with a pointer to the list instead.
+    - Review accounts are refused (`Sandbox::guard`).
+  - **The link:** one-time, 48 random characters, kept only as a hash, unused for at most 14 days.
+    - **Opening it** spends it, is audited, and starts a 12-hour session for that file only. The browser is then sent off the link.
+    - **A spent or expired link** shows "Open your shared file" with "Send me a new link". The new link goes only to the address the agent gave, and the page says the same either way.
+  - **The page** (`/shared-files/{id}`): read-only and server-rendered, like the client portal, in the coordinator's language. It shows the deal, its stage, the parts that are on, and the agent with an email button. Access ends at closing, cancellation or removal, and ending clears any unused link.
+  - **The phone:** the agent's deal screen gains the Transaction coordinator section: who has access and what they see, the switches, removal, sharing with a connected coordinator (A21.1's approval included), and sharing by email.
+  - **API:** `POST /api/v1/deals/{deal}/coordinators/email`. A deal's shares carry `guest` and `email`.
+  - **Data:** `deal_shares.coordinator_id` becomes optional, and the table gains `guest_name`, `guest_email`, `guest_locale`, `guest_token_hash`, `guest_token_expires_at`, `guest_link_sent_at` and `guest_opened_at`.
+  - **Tests:**
+    - Pest: `Coordinators/GuestCoordinatorTest` (6);
+    - web: the share panel, plus a `ByEmail` story;
+    - phone: `coordinators.test.tsx` (4).
 
 ### A21.3 Spanish advertising compliance, and time zones beyond Texas
 

@@ -3,13 +3,20 @@ import { expect, within } from 'storybook/test';
 import { FilePanel, FilesBoard } from './files-board';
 import {
     dealCoordinators,
+    dealCoordinatorsByEmail,
     dealCoordinatorsWaiting,
     fileDetail,
     filesBoard,
 } from './fixtures';
 import { SharePanel } from './share-panel';
 
-const routes = { list: '#', share: '#', update: () => '#', remove: () => '#' };
+const routes = {
+    list: '#',
+    share: '#',
+    shareByEmail: '#',
+    update: () => '#',
+    remove: () => '#',
+};
 
 const meta = {
     title: 'Coordinators/Share a deal and My files',
@@ -36,6 +43,11 @@ export const Shared: Story = {
 /** The brokerage approves coordinator shares first (A21.1). */
 export const WaitingForBroker: Story = {
     args: { initial: dealCoordinatorsWaiting },
+};
+
+/** A coordinator outside REOS, shared by email (A21.2). */
+export const ByEmail: Story = {
+    args: { initial: dealCoordinatorsByEmail },
 };
 
 export const NoCoordinators: Story = {
