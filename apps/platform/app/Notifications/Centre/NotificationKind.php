@@ -98,6 +98,9 @@ enum NotificationKind: string
     /** A split sheet to sign (A17.3). */
     case SplitSheet = 'split_sheet';
 
+    /** Something the person reported is fixed (S20 follow-up, after B19.4). */
+    case ProblemFixed = 'problem_fixed';
+
     public const INBOX = 'inbox';
 
     public const PUSH = 'push';
@@ -123,7 +126,7 @@ enum NotificationKind: string
             self::Announcement => [self::INBOX, self::PUSH],
             // A tap opens the brief; email would arrive after the morning has started.
             self::MorningBrief => [self::PUSH],
-            self::Celebration, self::AgentFeedback, self::InviteReward => [self::INBOX, self::PUSH],
+            self::Celebration, self::AgentFeedback, self::InviteReward, self::ProblemFixed => [self::INBOX, self::PUSH],
             default => [self::INBOX, self::PUSH, self::EMAIL],
         };
     }
@@ -166,7 +169,7 @@ enum NotificationKind: string
     public function group(): string
     {
         return match ($this) {
-            self::NewDevice, self::AccountDeletion, self::PrivacyRequest => 'account',
+            self::NewDevice, self::AccountDeletion, self::PrivacyRequest, self::ProblemFixed => 'account',
             self::PurchaseReceipt, self::PaymentFailed, self::MembershipLink => 'billing',
             self::Message, self::Announcement, self::MessagesReported, self::ProviderRequest => 'messages',
             self::SessionBooked, self::SessionStarting, self::ClassCheck, self::ClassReport, self::ExamReminder, self::PassNews, self::BrokerOffer, self::LicenceFound, self::CeRenewal, self::StateRulesChanged, self::StateWentLive, self::WeeklyReport, self::Challenge, self::StudentQuestion, self::InstructorAnswer, self::Mentoring, self::CourseAssigned => 'learning',
