@@ -15,7 +15,7 @@ type Story = StoryObj<typeof meta>;
 /** Web journey screen 64. */
 export const IntegrationsCatalogue: Story = {
     args: {
-        title: 'Integrations catalogue',
+        title: 'Integrations catalog',
         description:
             'Every tool agents, brokers and providers can connect · status, availability and health',
         actions: (

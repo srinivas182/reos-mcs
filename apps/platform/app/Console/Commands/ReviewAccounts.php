@@ -125,7 +125,7 @@ final class ReviewAccounts extends Command
     /** A review organisation, sandboxed, made on first use. */
     private static function organisation(string $key): Organisation
     {
-        [$name, $type] = self::ORGANISATIONS[$key] ?? throw new \InvalidArgumentException("Unknown review organisation {$key}");
+        [$name, $type] = self::ORGANISATIONS[$key] ?? throw new \InvalidArgumentException("Unknown review organization {$key}");
         $organisation = Organisation::query()->firstOrCreate(['name' => $name, 'type' => $type], ['states' => ['TX']]);
 
         if (! $organisation->sandbox) {

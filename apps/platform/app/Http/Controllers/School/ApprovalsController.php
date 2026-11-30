@@ -26,7 +26,7 @@ use Inertia\Inertia;
 use Inertia\Response;
 
 /**
- * Course catalogue and state approvals (school admin web screen 50, A7.1):
+ * Course catalog and state approvals (school admin web screen 50, A7.1):
  * every approval of the school's courses with type, state, number, hours,
  * expiry, delivery and status; Add approval, Add state and Renew. No CE or
  * qualifying label without a recorded approval.

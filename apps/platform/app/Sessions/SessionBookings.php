@@ -361,7 +361,7 @@ final readonly class SessionBookings
         }
 
         if ($byInstructor || self::refundOnCancel($booking)) {
-            $this->refund($booking, $by, $byInstructor ? 'Cancelled by the instructor' : 'Cancelled more than 24 hours ahead');
+            $this->refund($booking, $by, $byInstructor ? 'Canceled by the instructor' : 'Canceled more than 24 hours ahead');
         }
 
         return $booking->refresh();

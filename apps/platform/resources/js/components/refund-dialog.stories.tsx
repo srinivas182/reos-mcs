@@ -4,7 +4,7 @@ import { RefundDialog } from '@/components/refund-dialog';
 
 const order: RefundableOrder = {
     uuid: '9b1c2f7e-3a41-4f0e-9d2a-1c5e7b8a6f10',
-    product: 'Texas Pre-licence Complete',
+    product: 'Texas Pre-license Complete',
     buyer: { name: 'Sofia Reyes', email: 'sofia.reyes@demo.reos.test' },
     gateway: 'stripe',
     environment: 'simulator',

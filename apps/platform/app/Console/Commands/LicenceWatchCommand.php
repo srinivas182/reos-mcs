@@ -16,7 +16,7 @@ final class LicenceWatchCommand extends Command
 {
     public function handle(SwitchToAgent $switch): int
     {
-        $this->components->info($switch->watchDue().' licence(s) now active.');
+        $this->components->info($switch->watchDue().' license(s) now active.');
 
         return self::SUCCESS;
     }

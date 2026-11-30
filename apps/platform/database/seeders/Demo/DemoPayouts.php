@@ -19,7 +19,7 @@ use Illuminate\Support\Str;
 
 /**
  * Payouts as on school screen 53 and instructor screen 20 (B5.2b): Texas
- * Realty School sells Texas Pre-licence Complete and Exam Prep, Dr. Rachel
+ * Realty School sells Texas Pre-license Complete and Exam Prep, Dr. Rachel
  * Hughes gets 15% of the package, the school's payouts are set up on the
  * Simulator, and a few of this month's sales are paid.
  */
@@ -37,10 +37,10 @@ final readonly class DemoPayouts
             return;
         }
 
-        $products = Product::query()->whereIn('key', ['texas-pre-licence-complete', 'texas-exam-prep'])->get();
+        $products = Product::query()->whereIn('key', ['texas-pre-license-complete', 'texas-exam-prep'])->get();
         $products->each(static fn (Product $p) => $p->forceFill(['seller_organisation_id' => $school->id])->save());
 
-        $complete = $products->firstWhere('key', 'texas-pre-licence-complete');
+        $complete = $products->firstWhere('key', 'texas-pre-license-complete');
 
         if ($complete === null) {
             return;

@@ -6,7 +6,7 @@ const meta = {
     title: 'Billing/Order summary',
     component: OrderSummary,
     args: {
-        product: 'Texas Pre-licence Complete',
+        product: 'Texas Pre-license Complete',
         amount: 49900,
         discount: 10000,
         sponsor: 'Lone Star Realty',

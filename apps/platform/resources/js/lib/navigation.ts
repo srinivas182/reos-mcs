@@ -583,7 +583,7 @@ export function roleNavigation(
                 builderIndex(),
                 '/course-builder',
             ),
-            // Course catalogue and state approvals (A7.1, screen 50).
+            // Course catalog and state approvals (A7.1, screen 50).
             item(
                 'stateApprovals',
                 FileBadge,

@@ -23,7 +23,7 @@ const earnings = (overrides = {}) => ({
   pending: 10772,
   next_payout: '2026-11-23',
   account: { kind: 'express', state: 'ready', requirements: 0 },
-  lines: [line(1, 'Texas Pre-licence Complete', 5386), line(2, 'Texas Pre-licence Complete', 5386), line(3, 'Texas Exam Prep', 900, 'cancelled')],
+  lines: [line(1, 'Texas Pre-license Complete', 5386), line(2, 'Texas Pre-license Complete', 5386), line(3, 'Texas Exam Prep', 900, 'cancelled')],
   payouts: [],
   ...overrides,
 });
@@ -43,12 +43,12 @@ describe('Earnings (instructor screen 20, mentor screen 28)', () => {
 
     expect(await screen.findAllByText('$107.72')).toHaveLength(2);
     expect(screen.getByText(/Next payout Mon · \$107\.72 · Stripe/)).toBeTruthy();
-    expect(screen.getByText('Texas Pre-licence Complete (2)')).toBeTruthy();
+    expect(screen.getByText('Texas Pre-license Complete (2)')).toBeTruthy();
     // Refunded shares don't count.
     expect(screen.queryByText(/Texas Exam Prep/)).toBeNull();
     expect(screen.getByText(/managed on Stripe from the web/)).toBeTruthy();
 
-    await fireEvent.press(screen.getByRole('button', { name: /Texas Pre-licence Complete \(2\)/ }));
+    await fireEvent.press(screen.getByRole('button', { name: /Texas Pre-license Complete \(2\)/ }));
     expect(screen.getAllByText('Instructor share')).toHaveLength(2);
   });
 

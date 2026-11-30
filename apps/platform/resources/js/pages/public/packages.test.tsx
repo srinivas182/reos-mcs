@@ -18,7 +18,7 @@ const render = (ui: ReactElement) =>
 const packages = [
     {
         id: 3,
-        product: 'Texas Pre-licence Complete',
+        product: 'Texas Pre-license Complete',
         kind: 'package',
         description: 'Qualifying courses and exam prep',
         includes: ['180 hours of qualifying courses', 'Pass Promise'],
@@ -61,7 +61,7 @@ describe('packages on reos.com (A8.3b)', () => {
         ).toBeInTheDocument();
         expect(
             screen.getByRole('link', {
-                name: 'Buy Texas Pre-licence Complete',
+                name: 'Buy Texas Pre-license Complete',
             }),
         ).toHaveAttribute('href', '/checkout/3');
     });
@@ -74,7 +74,7 @@ describe('packages on reos.com (A8.3b)', () => {
                     data: {
                         code: 'TEX-7K2P',
                         sponsor: 'Texas Realty School',
-                        product: 'Texas Pre-licence Complete',
+                        product: 'Texas Pre-license Complete',
                         state: 'TX',
                         months: 12,
                         expires_at: null,
@@ -97,7 +97,7 @@ describe('packages on reos.com (A8.3b)', () => {
 
         expect(
             await screen.findByText(
-                'Texas Realty School covers Texas Pre-licence Complete.',
+                'Texas Realty School covers Texas Pre-license Complete.',
             ),
         ).toBeInTheDocument();
         expect(

@@ -912,7 +912,7 @@ Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:courses.m
     Route::get('/', [SchoolSettingsController::class, 'show'])->name('show');
     Route::put('/', [SchoolAdminController::class, 'saveSettings'])->middleware('throttle:20,1,school-settings')->name('update');
 });
-// Course catalogue and state approvals (A7.1, school admin screen 50).
+// Course catalog and state approvals (A7.1, school admin screen 50).
 Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:courses.manage'])->prefix('school/approvals')->name('school.approvals.')->group(function () {
     Route::get('/', [SchoolApprovalsController::class, 'index'])->name('index');
     Route::get('defaults', [SchoolApprovalsController::class, 'defaults'])->middleware('throttle:60,1,approval-defaults')->name('defaults');

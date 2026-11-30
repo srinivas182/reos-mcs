@@ -27,7 +27,7 @@ final class ProvidersRecheckCommand extends Command
             }
         });
 
-        $this->components->info("{$checked} provider licences re-checked.");
+        $this->components->info("{$checked} provider licenses re-checked.");
 
         return self::SUCCESS;
     }

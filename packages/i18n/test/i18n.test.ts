@@ -5,7 +5,7 @@ import { dirname, resolve } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { compare, flatten, placeholders, toLaravel, wording, type Tree } from '../scripts/lib.ts';
+import { compare, flatten, placeholders, sourceText, toLaravel, wording, type Tree } from '../scripts/lib.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const load = (locale: string): Tree => JSON.parse(readFileSync(resolve(root, `src/locales/${locale}.json`), 'utf8')) as Tree;
@@ -76,4 +76,24 @@ test('wording catches British spellings in English and the glossary’s banned w
     'es',
   ).map((p) => p.split(' says ')[0]);
   assert.deepEqual(es, ['es: "phone"', 'es: "informal"', 'es: "todo"', 'es: "courses.seats"']);
+});
+
+test('sourceText finds text people read in PHP and stories, and leaves code alone', () => {
+  const php = [
+    "    $steps[] = ['title' => 'Active licence', 'detail' => 'Enter your licence number.'];",
+    "    // A comment about the licence check",
+    "    ->where('status', 'cancelled')->get(['organisations.name as organisation', 'licence_journey'])",
+    "    $this->refund($booking, 'Cancelled by the instructor');",
+  ].join('\n');
+  const found = wording(sourceText('app/Example.php', php), 'en');
+  assert.deepEqual(found, [
+    'en: "app/Example.php:1" says "licence"; use license',
+    'en: "app/Example.php:4" says "Cancelled"; use canceled, canceling',
+  ]);
+
+  // Two strings on one line are both read.
+  assert.equal(sourceText('a.php', "['x' => 'One here', 'y' => 'the colour']")['a.php:1'], 'One here / the colour');
+
+  const story = ["    title: 'Candidate/Licence journey',", "    detail: 'The integrations catalogue',"].join('\n');
+  assert.deepEqual(Object.values(sourceText('x.stories.tsx', story)), ['The integrations catalogue']);
 });

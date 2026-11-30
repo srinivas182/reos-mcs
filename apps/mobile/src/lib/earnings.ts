@@ -14,7 +14,7 @@ type Json<P extends keyof paths> = paths[P] extends { get: { responses: { 200: {
 export type Earnings = Json<'/me/earnings'>;
 export type EarningLine = Earnings['lines'][number];
 
-/** A group of shares from the same product and role ("Texas Pre-licence Complete (31)"). */
+/** A group of shares from the same product and role ("Texas Pre-license Complete (31)"). */
 export type EarningGroup = { key: string; product: string; role: EarningLine['role']; count: number; amount: number; lines: EarningLine[] };
 
 export function useEarnings() {

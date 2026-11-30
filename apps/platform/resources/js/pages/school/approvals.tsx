@@ -14,7 +14,7 @@ import { PageHeader } from '@/components/page-header';
 import { Button } from '@/components/ui/button';
 
 /**
- * Course catalogue and state approvals (school admin web screen 50, A7.1):
+ * Course catalog and state approvals (school admin web screen 50, A7.1):
  * every approval of the school's courses, with Add approval, Add state and
  * Renew. No CE or qualifying label without a recorded approval.
  */

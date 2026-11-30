@@ -32,8 +32,8 @@ beforeEach(function () {
     $this->school = Organisation::factory()->ofType(OrganisationType::School)->create(['name' => 'Texas Realty School', 'slug' => 'texas-realty-school']);
     $this->sofia = User::factory()->withRole(Role::Candidate, $this->school)->create(['name' => 'Sofia Reyes']);
     app(DemoBilling::class)->seed();
-    $this->complete = Price::query()->whereHas('product', fn ($q) => $q->where('key', 'texas-pre-licence-complete'))->sole();
-    $this->monthly = Price::query()->whereHas('product', fn ($q) => $q->where('key', 'texas-pre-licence-monthly'))->sole();
+    $this->complete = Price::query()->whereHas('product', fn ($q) => $q->where('key', 'texas-pre-license-complete'))->sole();
+    $this->monthly = Price::query()->whereHas('product', fn ($q) => $q->where('key', 'texas-pre-license-monthly'))->sole();
 });
 
 /** Screen 66: PayPal serves Texas packages and is the default. */

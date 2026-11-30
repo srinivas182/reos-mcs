@@ -5,8 +5,8 @@ import { PriceHistoryDialog, SplitsDialog } from '@/components/plan-dialogs';
 const plans: PlanRow[] = [
     {
         id: 1,
-        key: 'texas-pre-licence-complete',
-        name: 'Texas Pre-licence Complete',
+        key: 'texas-pre-license-complete',
+        name: 'Texas Pre-license Complete',
         kind: 'package',
         buyer: 'candidate',
         description: null,

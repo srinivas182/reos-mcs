@@ -25,7 +25,7 @@ describe('OrderSummary', () => {
     it('shows the sponsor discount and that tax comes at payment', () => {
         render(
             <OrderSummary
-                product="Texas Pre-licence Complete"
+                product="Texas Pre-license Complete"
                 amount={49900}
                 discount={10000}
                 sponsor="Lone Star Realty"
@@ -68,7 +68,7 @@ describe('PlanCard', () => {
             <PlanCard
                 price={{
                     id: 4,
-                    product: 'Texas Pre-licence Complete',
+                    product: 'Texas Pre-license Complete',
                     kind: 'package',
                     description: null,
                     includes: ['All 6 qualifying courses'],

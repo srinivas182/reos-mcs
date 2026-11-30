@@ -24,7 +24,7 @@ beforeEach(function () {
     $this->school = Organisation::factory()->ofType(OrganisationType::School)->create(['name' => 'Texas Realty School', 'slug' => 'texas-realty-school']);
     $this->sofia = User::factory()->withRole(Role::Candidate, $this->school)->create(['name' => 'Sofia Reyes', 'email' => 'sofia@example.com']);
     app(DemoBilling::class)->seed();
-    $this->complete = Product::query()->where('key', 'texas-pre-licence-complete')->sole();
+    $this->complete = Product::query()->where('key', 'texas-pre-license-complete')->sole();
 });
 
 describe('the Membership screen (candidate screen 6)', function () {
@@ -64,7 +64,7 @@ describe('sponsor codes', function () {
         $code = app(SponsorCodes::class)->create($this->school, $this->complete, 'TX', 1, 12, null, $this->ops);
 
         $this->actingAs($this->sofia)->postJson('/api/v1/me/codes', ['code' => " {$code->code} "])->assertOk()
-            ->assertJson(['sponsor' => 'Texas Realty School', 'product' => 'Texas Pre-licence Complete', 'features' => ['learn.qualifying', 'learn.test_prep']]);
+            ->assertJson(['sponsor' => 'Texas Realty School', 'product' => 'Texas Pre-license Complete', 'features' => ['learn.qualifying', 'learn.test_prep']]);
         $this->getJson('/api/v1/me/entitlements')->assertJson(['active' => true]);
         $this->getJson('/api/v1/me/membership')->assertJson(['active' => true]);
 

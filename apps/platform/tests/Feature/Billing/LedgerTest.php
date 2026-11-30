@@ -49,7 +49,7 @@ beforeEach(function () {
     $this->sofia = User::factory()->withRole(Role::Candidate, $this->school)->create(['name' => 'Sofia Reyes']);
     $this->james = User::factory()->withRole(Role::Agent)->create(['name' => 'James Miller']);
     app(DemoBilling::class)->seed();
-    $this->complete = Price::query()->whereHas('product', fn ($q) => $q->where('key', 'texas-pre-licence-complete'))->sole();
+    $this->complete = Price::query()->whereHas('product', fn ($q) => $q->where('key', 'texas-pre-license-complete'))->sole();
     $this->ledger = app(Ledger::class);
 });
 

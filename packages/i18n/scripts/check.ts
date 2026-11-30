@@ -6,11 +6,11 @@
  *                                  US English or the Spanish glossary, or stale Laravel files
  *   node scripts/check.ts --write  check, then write apps/platform/lang/{locale}.json
  */
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { compare, flatten, toLaravel, wording, type Tree } from './lib.ts';
+import { compare, flatten, sourceText, toLaravel, wording, type Tree } from './lib.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const localesDir = resolve(root, 'src/locales');
@@ -22,10 +22,25 @@ const read = (locale: string): Record<string, string> =>
   flatten(JSON.parse(readFileSync(resolve(localesDir, `${locale}.json`), 'utf8')) as Tree);
 
 const source = read('en');
+
+/** Files whose text people read, outside the locale files (see sourceText). */
+const platform = resolve(root, '../../apps/platform');
+const walk = (dir: string, keep: (file: string) => boolean): string[] =>
+  readdirSync(dir).flatMap((name) => {
+    const path = join(dir, name);
+    if (name === 'node_modules' || name === 'vendor') return [];
+    return statSync(path).isDirectory() ? walk(path, keep) : keep(path) ? [path] : [];
+  });
+const sourceFiles = [
+  ...['app', 'database/seeders', 'resources/views'].flatMap((d) => walk(resolve(platform, d), (f) => f.endsWith('.php'))),
+  ...walk(resolve(platform, 'resources/js/components'), (f) => /(\.stories\.tsx|fixtures\.ts)$/.test(f)),
+];
 const problems = [
   ...locales.filter((l) => l !== 'en').flatMap((locale) => compare(source, read(locale), locale)),
   // US English on screen, and the Spanish glossary (A19.2b).
   ...locales.flatMap((locale) => wording(read(locale), locale)),
+  // Text in PHP and in fixtures and stories, which people read too (C20 follow-up).
+  ...wording(Object.assign({}, ...sourceFiles.map((f) => sourceText(relative(platform, f), readFileSync(f, 'utf8')))), 'en'),
   // Help centre articles are on-screen text too (B20.2a): both languages, same articles, same rules.
   ...locales.flatMap((locale) => {
     const dir = resolve(root, '../../apps/platform/resources/help', locale);
