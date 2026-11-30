@@ -73,4 +73,14 @@ final class Product extends Model
     {
         return $this->hasMany(ProductSplit::class);
     }
+
+    /**
+     * A seat at a paid event rather than a 1-on-1 booking: a community's
+     * expert session (B17.2) or an association event (C21.7). Both are
+     * sold as sessions, without a booking.
+     */
+    public function isEventSeat(): bool
+    {
+        return str_starts_with($this->key, 'community-session-') || str_starts_with($this->key, 'association-event-');
+    }
 }

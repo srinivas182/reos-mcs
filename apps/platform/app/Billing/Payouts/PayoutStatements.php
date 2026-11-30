@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Billing\Payouts;
 
+use App\Authorization\Role;
 use App\Billing\OrderStatus;
+use App\Enums\OrganisationType;
 use App\Models\ConnectedAccount;
 use App\Models\Order;
 use App\Models\Organisation;
@@ -14,6 +16,8 @@ use App\Models\Product;
 use App\Models\SponsorDiscount;
 use App\Models\State;
 use App\Models\User;
+use App\Schools\SchoolSettings;
+use App\Services\Authorization\Memberships;
 use Carbon\CarbonImmutable;
 
 /**
@@ -23,7 +27,7 @@ use Carbon\CarbonImmutable;
  */
 final readonly class PayoutStatements
 {
-    public function __construct(private ConnectedAccounts $accounts) {}
+    public function __construct(private ConnectedAccounts $accounts, private Memberships $memberships) {}
 
     /** The next weekly payout (Mondays). */
     public static function nextPayout(): CarbonImmutable
@@ -126,7 +130,24 @@ final readonly class PayoutStatements
                 'date' => $l->created_at?->toDateString(),
             ])->all()),
             'payouts' => $this->recentPayouts($user),
+            // An instructor's share at each school they teach for (C21.7): their own, or the school's default.
+            'shares' => $this->shares($user),
         ];
+    }
+
+    /** @return list<array{school: string, percent: int, own: bool}> */
+    private function shares(User $user): array
+    {
+        $out = [];
+
+        foreach ($this->memberships->of($user) as $membership) {
+            if ($membership->role === Role::Instructor && $membership->organisation->type === OrganisationType::School) {
+                $school = $membership->organisation;
+                $out[] = ['school' => $school->name, 'percent' => SchoolSettings::instructorShare($school, $user), 'own' => array_key_exists($user->id, SchoolSettings::shares($school))];
+            }
+        }
+
+        return $out;
     }
 
     /**

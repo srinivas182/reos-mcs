@@ -68,6 +68,7 @@ use App\Http\Controllers\Api\VirtualBroker\VirtualBrokerController;
 use App\Http\Controllers\AppLinksController;
 use App\Http\Controllers\Ask\AskPageController;
 use App\Http\Controllers\Associations\ActivitiesPagesController;
+use App\Http\Controllers\Associations\AssociationEventPageController;
 use App\Http\Controllers\Associations\MembersPagesController;
 use App\Http\Controllers\Auth\InviteController;
 use App\Http\Controllers\Auth\PhoneSignInController;
@@ -251,6 +252,8 @@ Route::middleware(['signed', 'throttle:30,1,farm-unsubscribe'])->group(function 
 });
 // Invite and earn (B14.3b): the invite link remembers who invited a new person.
 Route::get('join/{code}', [JoinController::class, 'show'])->where('code', '[A-Za-z2-9]{8}')->middleware('throttle:30,1,join')->name('join.show');
+// An association event's page (C21.7): the link it shares, with the member and public prices.
+Route::get('association-events/{event}', [AssociationEventPageController::class, 'show'])->whereUuid('event')->middleware('throttle:60,1,association-events')->name('association-events.show');
 // Universal links and App Links (C21.6): invite links open the app when it's installed.
 Route::get('.well-known/apple-app-site-association', [AppLinksController::class, 'apple'])->middleware('throttle:60,1,app-links')->name('app-links.apple');
 Route::get('apple-app-site-association', [AppLinksController::class, 'apple'])->middleware('throttle:60,1,app-links')->name('app-links.apple-root');
@@ -929,6 +932,8 @@ Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:courses.m
 Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:courses.manage'])->prefix('school/settings')->name('school.settings.')->group(function () {
     Route::get('/', [SchoolSettingsController::class, 'show'])->name('show');
     Route::put('/', [SchoolAdminController::class, 'saveSettings'])->middleware('throttle:20,1,school-settings')->name('update');
+    // A share per instructor (C21.7).
+    Route::put('instructors/{instructor}/share', [SchoolAdminController::class, 'setShare'])->whereNumber('instructor')->middleware('throttle:30,1,school-settings')->name('instructors.share');
 });
 // Course catalog and state approvals (A7.1, school admin screen 50).
 Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:courses.manage'])->prefix('school/approvals')->name('school.approvals.')->group(function () {

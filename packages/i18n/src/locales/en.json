@@ -2471,7 +2471,8 @@
         "coordinator.declined": "Sent back a coordinator share",
         "coordinator.guest_opened": "A coordinator outside REOS opened a shared file",
         "points_statement.closed": "Points statement closed",
-        "points_statement.paid": "Points statement marked paid"
+        "points_statement.paid": "Points statement marked paid",
+        "school.instructor_share_changed": "Changed an instructor's share"
       }
     }
   },
@@ -5166,7 +5167,10 @@
       "lines": "What you earned",
       "emptyTitle": "No earnings yet",
       "empty": "Your share of each course or session sale appears here as soon as it is paid.",
-      "held": "Plus {{amount}} for points sessions, paid once they happen."
+      "held": "Plus {{amount}} for points sessions, paid once they happen.",
+      "sharesTitle": "Your share",
+      "shareOwn": "Your share at {{school}}: {{percent}}% of each paid session (agreed with you).",
+      "shareDefault": "Your share at {{school}}: {{percent}}% of each paid session."
     },
     "roles": {
       "seller": "School sale",
@@ -12516,7 +12520,10 @@
       "notYet": "Attendance can be saved once the event has started.",
       "closed": "This event has already started or was canceled.",
       "full": "This is full.",
-      "programClosed": "This program isn't taking new members."
+      "programClosed": "This program isn't taking new members.",
+      "memberPrice": "The member price can't be more than the public price.",
+      "membersPrice": "This price is for members of the association.",
+      "tooLateToRefund": "It's less than {{hours}} hours before the event, so this seat can't be refunded."
     },
     "events": {
       "title": "Events",
@@ -12560,7 +12567,31 @@
       "saveAttendance": "Save attendance",
       "attendanceSaved": "Attendance saved: {{attended}} came, {{ce}} CE completions issued.",
       "empty": "No events yet",
-      "emptyHint": "Schedule an event; your members register from the app."
+      "emptyHint": "Schedule an event; your members register from the app.",
+      "memberProduct": "{{title}} (member price)",
+      "prices": {
+        "free": "Free for everyone",
+        "memberFree": "Free for members",
+        "member": "Members {{price}}",
+        "public": "Everyone else {{price}}",
+        "membersOnly": "Members only",
+        "membersOnlyHint": "This event is for members of the association.",
+        "refundRule": "You can cancel for a full refund up to 24 hours before the event.",
+        "finishPaying": "Finish paying {{price}}",
+        "letGo": "Give up the seat",
+        "registerFor": "Register for {{price}}",
+        "hint": "Prices are in dollars. Leave the member price empty to make it free for members. Leave the public price empty to keep the event for members only.",
+        "memberLabel": "Member price ($)",
+        "publicLabel": "Public price ($)"
+      },
+      "page": {
+        "by": "Hosted by {{association}}",
+        "purpose": "An event from {{association}}. Register here, member or not.",
+        "memberNote": "You're a member, so you pay the member price.",
+        "signIn": "Sign in to register",
+        "copy": "Copy the event link",
+        "copied": "Event link copied."
+      }
     },
     "programs": {
       "title": "Programs",
@@ -12657,7 +12688,19 @@
     "share": "Instructors' share of paid sessions (%)",
     "shareHint": "From 50 to 100. The school keeps the rest. It applies to session prices saved from now.",
     "save": "Save settings",
-    "saved": "Settings saved."
+    "saved": "Settings saved.",
+    "shares": {
+      "title": "Each instructor's share",
+      "purpose": "Agree a different share of paid sessions with an instructor. Everyone else takes the school's {{percent}}%. A change pays from the next sale.",
+      "none": "No instructors yet",
+      "noneHint": "Instructors you invite show here.",
+      "usesDefault": "The school's share: {{percent}}%",
+      "own": "Their own share: {{percent}}%",
+      "label": "Share for {{name}} (%)",
+      "save": "Save share",
+      "reset": "Use the school's share",
+      "saved": "Share saved."
+    }
   },
   "teaching": {
     "students": {

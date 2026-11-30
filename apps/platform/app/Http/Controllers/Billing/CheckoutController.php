@@ -71,7 +71,8 @@ final class CheckoutController extends Controller
     {
         $signup = self::signup($request->signup(), $user, $price);
         $booking = self::booking($request->booking(), $user, $price);
-        abort_if($price->product->kind === ProductKind::Session && $booking === null, 422);
+        // A 1-on-1 session needs its booking; a seat at a paid event doesn't.
+        abort_if($price->product->kind === ProductKind::Session && $booking === null && ! $price->product->isEventSeat(), 422);
         $started = $checkout->start($user, $price, static fn (Order $order): string => route('checkout.complete', $order).'?session_id={CHECKOUT_SESSION_ID}', $request->postalCode());
         $order = $started['order'];
 

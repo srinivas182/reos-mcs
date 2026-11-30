@@ -18,6 +18,6 @@ final class SettingsController extends Controller
     {
         $school = $settings->schoolOf($user);
 
-        return Inertia::render('school/settings', ['settings' => SchoolSettings::of($school), 'school' => $school->name]);
+        return Inertia::render('school/settings', ['settings' => SchoolSettings::of($school), 'school' => $school->name, 'instructors' => $settings->instructors($school)]);
     }
 }

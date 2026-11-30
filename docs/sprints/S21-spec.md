@@ -190,6 +190,34 @@ Items that wait on someone outside REOS stay in the AWS phase or with their owne
 - Associations sell events with a member price and a public price, through REOS billing. CE credit comes on attendance, as for free events.
 - Schools set a split per instructor, which their earnings and payouts use.
 - **Done when:** a non-member pays the public price and a member the member price, and an instructor's payout uses their own split.
+- **As built, C21.7** (ADR 0111):
+  - **Prices:** an association event can have a member price (empty: free for members) and a public price (empty: members only). A member price above the public price is refused.
+  - **Payment:** through REOS billing, with one product per price, sold by the association. Its payouts get each sale less REOS's fee.
+    - **Members only at the member price:** that price is refused at checkout for anyone who isn't an active member.
+    - **Held seats:** a seat is held while the person pays, counts against capacity, and is theirs once paid.
+    - **Refunds:** cancelling more than 24 hours before refunds in full. The association cancelling refunds everyone.
+    - **CE:** comes on attendance, as before.
+  - **Anyone can register** for an event with a public price, from its page `/association-events/{event}`. The association copies the link from its events list.
+    - Signed out, the page shows the prices and **Sign in to register**.
+    - Signed in, it shows the person's price and **Register**.
+  - **Phone:** My association shows the prices, and a paid seat opens checkout in the browser.
+  - **Fixed:** checkout refused any session without a booking, so a community's paid expert session couldn't be bought. Event seats (`Product::isEventSeat()`) now check out.
+  - **A share per instructor:** on Settings, the school agrees a share from 50% to 100% with one instructor, or puts them back on the default.
+    - It's audited with before and after.
+    - Their session products pay it from the next sale.
+    - Their earnings (web and phone) say their share at each school.
+  - **API:**
+    - `GET /api/v1/school/instructors` and `PUT /api/v1/school/instructors/{instructor}/share`;
+    - registering returns `status` and `checkout_url`;
+    - events carry `price`, `my_price`, `checkout_url` and `share_url`;
+    - earnings carry `shares`.
+  - **Data (expand only):**
+    - `association_events.member_price_cents`, `public_price_cents`, `product_id` and `member_product_id`;
+    - `association_event_registrations.price` and `order_id`.
+  - **Tests:**
+    - Pest: `Associations/PaidEventsTest` (3) and `Schools/InstructorSharesTest` (2), plus the audit case;
+    - web: association and school tests, plus four stories;
+    - phone: `association.test.ts` and `earnings.test.tsx`.
 
 ## 4. Definition of done (whole sprint)
 
@@ -205,13 +233,77 @@ Items that wait on someone outside REOS stay in the AWS phase or with their owne
 | A link for a coordinator outside REOS is forwarded | One-time, expiring sign-in to one file; read-only; ends at closing; every open audited |
 | Spanish phrase lists miss regional wording | Lists are data, reviewed like the English ones, and the AI second opinion still runs |
 | Time-zone changes move people's reminders | Each person's time zone is set from their state and shown in Settings; Texas stays Central |
-| Points billing surprises a brokerage | The invoice line lists each redemption, and the brokerage sees it on its billing page before the invoice |
+| Points billing surprises a brokerage | The statement lists each campaign and each mentor's sessions, and brokers see the month so far on Goals and rewards before it closes |
 
 ## 6. Decisions (recommended)
 
 1. **Coordinator approval** is a brokerage setting, off by default, so nothing changes for brokerages that don't want it.
 2. **Coordinators outside REOS** get a link to one file, not an account; a coordinator who needs more joins as a provider.
 3. **Releases after hypercare,** one item at a time.
+
+## 7. Sprint 21 wrap-up
+
+- **Built:**
+  - coordinator shares in the approvals queue (A21.1, #191);
+  - coordinators outside REOS by email, and sharing from the phone (A21.2, #192);
+  - Spanish advertising checks and brokerage time zones (A21.3, #193);
+  - provider results (B21.4, #194);
+  - team campaigns, the points statement and community points (B21.5, #195);
+  - invite links that open the app (C21.6, #196);
+  - paid association events and a share per instructor (C21.7).
+- **Done-whens:**
+  - **21.1:** with approval on, a share waits in the broker's queue, and the coordinator sees it only once it's approved.
+  - **21.2:** a coordinator outside REOS opens one file from an emailed link, only the parts the agent switched on, until closing.
+  - **21.3:** a Spanish post with fair-housing wording is held, with the fix in Spanish. Working hours and the brief follow the brokerage's zone.
+  - **21.4:** a provider's results match their requests and connections.
+  - **21.5:** a team campaign counts only its team, and the brokerage's statement shows the points its agents redeemed.
+  - **21.6:** the association files are served and checked, and the app routes an invite link to its screen. Opening one on a real phone needs the store accounts (§0).
+  - **21.7:** a non-member pays the public price and a member the member price, and an instructor's payout uses their own share.
+- **Definition of done:**
+  - every new endpoint is in `/api/v1` with Pest feature tests, and the api-client is regenerated;
+  - English and Spanish are complete and pass the wording check;
+  - every new shared component has stories with axe;
+  - ADRs 0105–0111 and each As built are written.
+- **Security tests:**
+  - a guest coordinator's link works once, for one file, and ends at closing;
+  - review accounts can't share by email (`Sandbox::guard`);
+  - campaign rows stay in the brokerage's tenant (row-level security), and team leaders reach only their team's campaigns, with the duty;
+  - only REOS marks a statement paid, once;
+  - the member price is refused at checkout for anyone who isn't a member;
+  - members-only events stay hidden;
+  - app links ignore other hosts, and claim only invite paths;
+  - every new admin action is audited, with before and after where a value changes.
+- **Screen-by-screen coverage check:**
+
+  | Journey screen | Surface | Where | Test |
+  | --- | --- | --- | --- |
+  | Broker web screen 41, the approvals queue (coordinator requests, time zone) | Web | `/organisation/approvals` | `CoordinatorApprovalTest`, `TimezonesTest` |
+  | Agent web screen 14, deal panel › Transaction coordinator (email form) | Web | `/deals/{deal}` | `GuestCoordinatorTest`, share panel tests |
+  | Agent phone screen 10, the deal › Transaction coordinator | Phone | `deals/[id]` | `coordinators.test.tsx` |
+  | Provider web screen 18, Results | Web | `/provider/results` | `ProviderResultsTest`, `results.test.tsx` |
+  | Provider phone, Me › Results | Phone | `provider/results` | `providerResults.test.tsx` |
+  | Broker web, Goals and rewards (team campaigns, points statement) | Web | `/organisation/rewards` | `TeamCampaignsAndStatementsTest`, `rewards.test.tsx` |
+  | Back office web screen 60, tenant › Plan (points statements) | Web | `/admin/tenants/{id}/plan` | `TeamCampaignsAndStatementsTest` |
+  | Web screen 17, community (leaderboard) | Web | `/communities/{id}` | `CommunitiesTest`, `communities.test.tsx` |
+  | Phone, community (leaderboard) | Phone | `communities/[uuid]` | `communityLeaderboard.test.tsx` |
+  | Phone, Me › Join another brokerage (from an invite link) | Phone | `invite/[token]` | `inviteLink.test.tsx`, `appLinks.test.ts` |
+  | Association web: Events (prices, share link) and My association | Web | `/association/events`, `/my-association` | `PaidEventsTest`, `activities.test.tsx` |
+  | An association event's page | Web | `/association-events/{event}` | `PaidEventsTest` |
+  | Phone, My association (prices, checkout) | Phone | `association` | `association.test.ts` |
+  | School admin web: Settings (each instructor's share) | Web | `/school/settings` | `InstructorSharesTest`, `school.test.tsx` |
+  | Instructor earnings (web screen 20, phone) | Both | `/earnings`, `earnings` | `InstructorSharesTest`, `earnings.test.tsx` |
+
+  The coordinator's shared file and the association event's public page have no journey page. They follow the client portal's and the public pages' patterns, and are noted for the next journey review.
+- **Carried forward:**
+  - **AWS and store phase:**
+    - setting `REOS_APPLE_TEAM_ID` and `REOS_ANDROID_SHA256` and passing `reos:mobile:app-links`;
+    - testing invite links on real phones.
+  - **Production billing:**
+    - charging points statements by card at the gateway (they're marked paid by hand for now);
+    - emailing the monthly statement.
+  - **Later:**
+    - associations' own refund policies for paid events (one 24-hour rule for now);
+    - app links on tenants' own domains (each needs an app release).
 
 ## Sources
 

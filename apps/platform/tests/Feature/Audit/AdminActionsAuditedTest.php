@@ -862,6 +862,13 @@ function adminActions(): array
 
             return auditCase($paul, 'PUT', '/school/settings', ['trec_provider_number' => '0518', 'ce_authority' => true, 'instructor_share' => 80], tenant: $school->id);
         },
+        // A share per instructor (C21.7).
+        'school.settings.instructors.share' => function () {
+            [$school, $paul] = auditSchoolCourse();
+            $rachel = User::factory()->withRole(Role::Instructor, $school)->create(['name' => 'Dr. Rachel Hughes']);
+
+            return auditCase($paul, 'PUT', "/school/settings/instructors/{$rachel->id}/share", ['percent' => 85], tenant: $school->id);
+        },
         // Teaching (A18.3): a nudge to the students who missed a topic.
         'teaching.nudge' => function () {
             $school = Organisation::factory()->ofType(OrganisationType::School)->create();
@@ -1407,6 +1414,6 @@ const CHANGES = [
     'integrations.mode.update', 'integrations.catalogue.update', 'integrations.pause', 'states.update', 'states.prepare', 'states.rules.publish',
     'tenants.update', 'tenants.status', 'branding.update', 'sso.update', 'sso.test-provider', 'invites.destroy',
     'compliance.privacy.update', 'content.courses.update', 'content.courses.status', 'content.modules.update', 'plans.update', 'plans.status', 'plans.prices.store', 'plans.prices.destroy', 'plans.ios-buy-link', 'tenants.codes.destroy',
-    'gateways.update', 'gateways.pause', 'gateways.resume', 'plans.splits', 'tenants.pool.fund', 'tenants.points-statements.paid', 'gateways.refund-policy', 'provider-categories.update', 'ai.update',
+    'gateways.update', 'gateways.pause', 'gateways.resume', 'plans.splits', 'tenants.pool.fund', 'tenants.points-statements.paid', 'school.settings.instructors.share', 'gateways.refund-policy', 'provider-categories.update', 'ai.update',
     'features.rollout', 'features.kill', 'features.restore', 'releases.store', 'people.consents.update', 'compliance.reports.resolve',
 ];

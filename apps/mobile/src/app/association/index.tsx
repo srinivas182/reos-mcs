@@ -4,12 +4,14 @@ import { Fragment, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking } from 'react-native';
 
-import { hasSeats, loadMyAssociations, setEnrolment, setRegistration, type AssociationEvent, type MyAssociation } from '@/lib/association';
+import { hasSeats, loadMyAssociations, priceKeys, setEnrolment, setRegistration, type AssociationEvent, type MyAssociation } from '@/lib/association';
 import { Callout, EmptyState, Icon, ListRow, Screen, SectionTitle, Text, TitleBar } from '@/ui';
 
 /**
  * My association on the phone (A18.1b): events with the CE they count for
  * (tap to register, or to join online once registered) and programs.
+ * Paid events (C21.7): the price is on the row, and a paid seat opens
+ * checkout in the browser.
  */
 export default function MyAssociationScreen() {
   const { t, i18n } = useTranslation();
@@ -24,7 +26,14 @@ export default function MyAssociationScreen() {
 
   const when = (iso: string, minutes: number) => t('associations.events.when', { date: new Date(iso).toLocaleString(i18n.language, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }), minutes });
   const ce = (e: AssociationEvent) => (e.ce === null ? t('associations.events.notCe') : t('associations.events.ceNote', { hours: e.ce.hours, course: e.ce.course_number }));
-  const act = (work: Promise<void>, text: string) =>
+  const money = (cents: number) => new Intl.NumberFormat(i18n.language, { style: 'currency', currency: 'USD', minimumFractionDigits: cents % 100 === 0 ? 0 : 2 }).format(cents / 100);
+  const prices = (e: AssociationEvent) => priceKeys(e)?.map((p) => t(p.key, { price: p.price === undefined ? '' : money(p.price) })).join(' · ');
+  const register = (e: AssociationEvent) =>
+    void setRegistration(e.id, true)
+      .then((r) => (r.status === 'held' && r.checkout_url ? Linking.openURL(r.checkout_url) : setNotice({ tone: 'success', text: t('associations.mine.registered') })))
+      .catch((err: Error) => setNotice({ tone: 'danger', text: err.message }))
+      .finally(load);
+  const act = (work: Promise<unknown>, text: string) =>
     void work
       .then(() => setNotice({ tone: 'success', text }))
       .catch((e: Error) => setNotice({ tone: 'danger', text: e.message }))
@@ -47,7 +56,23 @@ export default function MyAssociationScreen() {
               icon={CalendarDays}
               tone={e.mine === 'going' ? 'success' : 'info'}
               title={e.title}
-              subtitle={[when(e.starts_at, e.minutes), e.place, ce(e), e.mine === 'going' ? (e.join_url ? t('associations.mine.join') : t('associations.mine.registered')) : hasSeats(e) ? t('associations.mine.register') : t('associations.mine.full')]
+              subtitle={[
+                when(e.starts_at, e.minutes),
+                e.place,
+                ce(e),
+                prices(e),
+                e.mine === 'going'
+                  ? e.join_url
+                    ? t('associations.mine.join')
+                    : t('associations.mine.registered')
+                  : e.mine === 'held'
+                    ? t('associations.events.prices.finishPaying', { price: money(e.my_price ?? 0) })
+                    : !hasSeats(e)
+                      ? t('associations.mine.full')
+                      : (e.my_price ?? 0) > 0
+                        ? t('associations.events.prices.registerFor', { price: money(e.my_price ?? 0) })
+                        : t('associations.mine.register'),
+              ]
                 .filter(Boolean)
                 .join(' · ')}
               onPress={
@@ -55,9 +80,11 @@ export default function MyAssociationScreen() {
                   ? e.join_url
                     ? () => void Linking.openURL(e.join_url ?? '')
                     : () => act(setRegistration(e.id, false), t('associations.mine.unregistered'))
-                  : hasSeats(e)
-                    ? () => act(setRegistration(e.id, true), t('associations.mine.registered'))
-                    : undefined
+                  : e.mine === 'held' && e.checkout_url
+                    ? () => void Linking.openURL(e.checkout_url ?? '')
+                    : hasSeats(e)
+                      ? () => register(e)
+                      : undefined
               }
             />
           ))}

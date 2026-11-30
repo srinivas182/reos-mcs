@@ -752,6 +752,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('school/ce-completions/{completion}/ask', [SchoolAdminController::class, 'ask'])->whereNumber('completion')->middleware('throttle:30,1,api-school-ce')->name('api.school.ce-completions.ask');
     Route::get('school/settings', [SchoolAdminController::class, 'settings'])->name('api.school.settings.show');
     Route::put('school/settings', [SchoolAdminController::class, 'saveSettings'])->middleware('throttle:20,1,api-school-settings')->name('api.school.settings.update');
+    // A share per instructor (C21.7).
+    Route::get('school/instructors', [SchoolAdminController::class, 'instructors'])->name('api.school.instructors.index');
+    Route::put('school/instructors/{instructor}/share', [SchoolAdminController::class, 'setShare'])->whereNumber('instructor')->middleware('throttle:30,1,api-school-settings')->name('api.school.instructors.share');
     // QuickBooks Online (B17.3): connect, map the accounts, export split sheets and payouts.
     Route::get('organisation/accounting', [QuickBooksController::class, 'show'])->name('api.brokerage.accounting.show');
     Route::post('organisation/accounting/connect', [QuickBooksController::class, 'connect'])->middleware('throttle:10,1,api-accounting')->name('api.brokerage.accounting.connect');

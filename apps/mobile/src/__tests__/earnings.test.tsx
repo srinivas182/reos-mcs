@@ -25,6 +25,7 @@ const earnings = (overrides = {}) => ({
   account: { kind: 'express', state: 'ready', requirements: 0 },
   lines: [line(1, 'Texas Pre-license Complete', 5386), line(2, 'Texas Pre-license Complete', 5386), line(3, 'Texas Exam Prep', 900, 'cancelled')],
   payouts: [],
+  shares: [{ school: 'Texas Realty School', percent: 85, own: true }],
   ...overrides,
 });
 const wrap = (ui: React.ReactElement) =>
@@ -47,6 +48,8 @@ describe('Earnings (instructor screen 20, mentor screen 28)', () => {
     // Refunded shares don't count.
     expect(screen.queryByText(/Texas Exam Prep/)).toBeNull();
     expect(screen.getByText(/managed on Stripe from the web/)).toBeTruthy();
+    // C21.7: the share agreed with the school.
+    expect(screen.getByText('Your share at Texas Realty School: 85% of each paid session (agreed with you).')).toBeTruthy();
 
     await fireEvent.press(screen.getByRole('button', { name: /Texas Pre-license Complete \(2\)/ }));
     expect(screen.getAllByText('Instructor share')).toHaveLength(2);

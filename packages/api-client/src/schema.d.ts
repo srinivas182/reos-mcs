@@ -5079,10 +5079,13 @@ export interface paths {
         put?: never;
         /**
          * Register for an event
-         * @description 422 `event` when it's full or has started.
+         * @description Members register for any event; anyone else only for an event with a public price (C21.7). A paid seat comes back `held` with `checkout_url`, and is the person's once checkout is paid. 422 `event` when it's full or has started.
          */
         post: operations["me.associations.register"];
-        /** Cancel my registration */
+        /**
+         * Cancel my registration
+         * @description A paid seat is refunded in full up to 24 hours before the start (422 `event` after that).
+         */
         delete: operations["me.associations.unregister"];
         options?: never;
         head?: never;
@@ -7568,6 +7571,46 @@ export interface paths {
          * @description The instructors' share of paid sessions applies to session prices saved from now.
          */
         put: operations["school.settings.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/school/instructors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Instructors and their shares
+         * @description Each instructor's own share of paid sessions, or null when they take the school's default (C21.7).
+         */
+        get: operations["school.instructors.index"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/school/instructors/{instructor}/share": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Set an instructor's share
+         * @description `percent` from 0 to 100, or null to use the school's default. Their session products pay it from the next sale; it's audited.
+         */
+        put: operations["school.instructors.share"];
         post?: never;
         delete?: never;
         options?: never;
@@ -10145,6 +10188,9 @@ export interface components {
             ce_course_number?: string | null;
             ce_hours?: number | null;
             ce_course_code?: string | null;
+            /** @description Paid events (C21.7), in cents: empty member price is free for members; empty public price is members only. */
+            member_price_cents?: number | null;
+            public_price_cents?: number | null;
         };
         /** ExchangeSignInRequest */
         ExchangeSignInRequest: {
@@ -10335,6 +10381,13 @@ export interface components {
                 platform: "ios" | "android" | "web";
                 app_version?: string | null;
             };
+        };
+        /**
+         * InstructorShareRequest
+         * @description One instructor's own share of paid sessions (C21.7), or null for the school's default.
+         */
+        InstructorShareRequest: {
+            percent: number | null;
         };
         /**
          * InviteAgentRequest
@@ -11910,6 +11963,7 @@ export type SchemaHelpIndexResource = components['schemas']['HelpIndexResource']
 export type SchemaHistoryRange = components['schemas']['HistoryRange'];
 export type SchemaIdentityProvider = components['schemas']['IdentityProvider'];
 export type SchemaIdentitySignInRequest = components['schemas']['IdentitySignInRequest'];
+export type SchemaInstructorShareRequest = components['schemas']['InstructorShareRequest'];
 export type SchemaInviteAgentRequest = components['schemas']['InviteAgentRequest'];
 export type SchemaInviteCodeRequest = components['schemas']['InviteCodeRequest'];
 export type SchemaJoinRequest = components['schemas']['JoinRequest'];
@@ -12098,6 +12152,13 @@ export interface operations {
                             going: number;
                             attended: number;
                             mine: string | null;
+                            price: {
+                                member: number | null;
+                                public: number | null;
+                            };
+                            my_price: number | null;
+                            checkout_url: string | null;
+                            share_url: string | null;
                         }[];
                     };
                 };
@@ -23186,6 +23247,11 @@ export interface operations {
                             status: "sent" | "failed" | "sending";
                             date: string | null;
                         }[];
+                        shares: {
+                            school: string;
+                            percent: number;
+                            own: boolean;
+                        }[];
                     };
                 };
             };
@@ -27782,6 +27848,13 @@ export interface operations {
                                 going: number;
                                 attended: number;
                                 mine: string | null;
+                                price: {
+                                    member: number | null;
+                                    public: number | null;
+                                };
+                                my_price: number | null;
+                                checkout_url: string | null;
+                                share_url: string | null;
                             }[];
                             programs: {
                                 id: string;
@@ -27821,6 +27894,8 @@ export interface operations {
                 content: {
                     "application/json": {
                         going: boolean;
+                        status: string;
+                        checkout_url: string | null;
                     };
                 };
             };
@@ -35634,6 +35709,79 @@ export interface operations {
                             ce_authority_at: string | null;
                             instructor_share: number;
                         };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "school.instructors.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            user_id: number;
+                            name: string;
+                            share: number | null;
+                            effective: number;
+                        }[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+        };
+    };
+    "school.instructors.share": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                instructor: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InstructorShareRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            user_id: number;
+                            name: string;
+                            share: number | null;
+                            effective: number;
+                        }[];
                     };
                 };
             };

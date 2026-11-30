@@ -19,7 +19,7 @@ final class MyAssociationController extends Controller
      *
      * Each association the person is an active member of, with upcoming events and open programs, and their own registration and enrolment. A CE event says its course number and hours.
      *
-     * @response array{data: list<array{id: int, name: string, nrds_id: string, events: list<array{id: string, title: string, about: string|null, format: string, starts_at: string, minutes: int, place: string|null, join_url: string|null, capacity: int|null, ce: array{course_number: string, hours: float, course_code: string|null}|null, status: string, going: int, attended: int, mine: string|null}>, programs: list<array{id: string, title: string, about: string|null, audience: string, starts_on: string|null, ends_on: string|null, capacity: int|null, status: string, enrolled: int, completed: int, mine: string|null}>}>}
+     * @response array{data: list<array{id: int, name: string, nrds_id: string, events: list<array{id: string, title: string, about: string|null, format: string, starts_at: string, minutes: int, place: string|null, join_url: string|null, capacity: int|null, ce: array{course_number: string, hours: float, course_code: string|null}|null, status: string, going: int, attended: int, mine: string|null, price: array{member: int|null, public: int|null}, my_price: int|null, checkout_url: string|null, share_url: string|null}>, programs: list<array{id: string, title: string, about: string|null, audience: string, starts_on: string|null, ends_on: string|null, capacity: int|null, status: string, enrolled: int, completed: int, mine: string|null}>}>}
      */
     public function show(#[CurrentUser] User $user, AssociationActivities $activities): JsonResponse
     {
@@ -29,19 +29,21 @@ final class MyAssociationController extends Controller
     /**
      * Register for an event.
      *
-     * 422 `event` when it's full or has started.
+     * Members register for any event; anyone else only for an event with a public price (C21.7). A paid seat comes back `held` with `checkout_url`, and is the person's once checkout is paid. 422 `event` when it's full or has started.
      *
-     * @response array{going: bool}
+     * @response array{going: bool, status: string, checkout_url: string|null}
      */
     public function register(MembersActionRequest $request, string $event, #[CurrentUser] User $user, AssociationActivities $activities): JsonResponse
     {
-        $activities->register($user, $event, true);
+        $result = $activities->register($user, $event, true);
 
-        return response()->json(['going' => true]);
+        return response()->json(['going' => $result['status'] === 'going', ...$result]);
     }
 
     /**
      * Cancel my registration.
+     *
+     * A paid seat is refunded in full up to 24 hours before the start (422 `event` after that).
      *
      * @response array{going: bool}
      */

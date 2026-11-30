@@ -6,8 +6,10 @@ import {
     ProgramsPanel,
     ReportsView,
 } from './activities';
+import { EventDetails } from './event-page';
 import {
     avaAssociations,
+    publicConference,
     texasPrograms,
     texasReports,
     texasSponsorships,
@@ -103,4 +105,44 @@ export const NotAMember: Story = {
             onChanged={() => undefined}
         />
     ),
+};
+
+/** A paid event's page, for an agent who isn't a member (C21.7): the public price. */
+export const PaidEventPage: StoryObj<typeof EventDetails> = {
+    render: (args) => <EventDetails {...args} />,
+    args: {
+        association: 'Texas REALTORS®',
+        member: false,
+        event: publicConference,
+        url: '#',
+        onChanged: () => undefined,
+    },
+    play: async ({ canvasElement }) => {
+        const canvas = within(canvasElement);
+        await expect(
+            canvas.getByText('Members $45 · Everyone else $95'),
+        ).toBeInTheDocument();
+        await expect(
+            canvas.getByRole('button', { name: 'Register for $95' }),
+        ).toBeInTheDocument();
+    },
+};
+
+/** A member with a held seat: finish paying, or give it up. */
+export const HeldSeat: StoryObj<typeof EventDetails> = {
+    render: (args) => <EventDetails {...args} />,
+    args: {
+        association: 'Texas REALTORS®',
+        member: true,
+        event: { ...winterEvents[0], mine: 'held', checkout_url: '#' },
+        url: '#',
+        onChanged: () => undefined,
+    },
+    play: async ({ canvasElement }) => {
+        await expect(
+            within(canvasElement).getByRole('button', {
+                name: 'Finish paying $45',
+            }),
+        ).toBeInTheDocument();
+    },
 };

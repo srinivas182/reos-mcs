@@ -87,7 +87,16 @@ export type AssociationEventRow = {
     status: string;
     going: number;
     attended: number;
+    /** going, held (waiting for payment) or cancelled. */
     mine: string | null;
+    /** Paid events (C21.7), in cents: null member price is free; null public price is members only. */
+    price: { member: number | null; public: number | null };
+    /** What this person pays; null when they can't register. */
+    my_price: number | null;
+    /** Where to pay while a seat is held. */
+    checkout_url: string | null;
+    /** The event's page to share, when anyone can register. */
+    share_url: string | null;
 };
 
 export type ProgramRow = {
