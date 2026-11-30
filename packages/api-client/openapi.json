@@ -65161,6 +65161,147 @@
                 }
             }
         },
+        "/provider/results": {
+            "get": {
+                "operationId": "provider.results",
+                "description": "The last six months: requests you sent and how agents answered (yes, no, no answer, still waiting), agents who connected with you from the directory, the agents you're connected with now, your median reply time to an agent's first message (last 90 days), files shared with you, and your rating.",
+                "summary": "Your results",
+                "tags": [
+                    "Results"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "since": {
+                                                    "type": "string"
+                                                },
+                                                "totals": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "sent": {
+                                                            "type": "integer"
+                                                        },
+                                                        "accepted": {
+                                                            "type": "integer"
+                                                        },
+                                                        "declined": {
+                                                            "type": "integer"
+                                                        },
+                                                        "no_answer": {
+                                                            "type": "integer"
+                                                        },
+                                                        "waiting": {
+                                                            "type": "integer"
+                                                        },
+                                                        "connected": {
+                                                            "type": "integer"
+                                                        },
+                                                        "connections": {
+                                                            "type": "integer"
+                                                        },
+                                                        "files": {
+                                                            "type": "integer"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "sent",
+                                                        "accepted",
+                                                        "declined",
+                                                        "no_answer",
+                                                        "waiting",
+                                                        "connected",
+                                                        "connections",
+                                                        "files"
+                                                    ]
+                                                },
+                                                "rate": {
+                                                    "type": [
+                                                        "integer",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "reply_minutes": {
+                                                    "type": [
+                                                        "integer",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "rating": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "average": {
+                                                            "type": [
+                                                                "number",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "count": {
+                                                            "type": "integer"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "average",
+                                                        "count"
+                                                    ]
+                                                },
+                                                "months": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "month": {
+                                                                "type": "string"
+                                                            },
+                                                            "sent": {
+                                                                "type": "integer"
+                                                            },
+                                                            "accepted": {
+                                                                "type": "integer"
+                                                            },
+                                                            "connected": {
+                                                                "type": "integer"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "month",
+                                                            "sent",
+                                                            "accepted",
+                                                            "connected"
+                                                        ]
+                                                    }
+                                                }
+                                            },
+                                            "required": [
+                                                "since",
+                                                "totals",
+                                                "rate",
+                                                "reply_minutes",
+                                                "rating",
+                                                "months"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
         "/provider/reviews": {
             "get": {
                 "operationId": "provider.reviews",

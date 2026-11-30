@@ -3,6 +3,7 @@ import * as WebBrowser from 'expo-web-browser';
 import {
   ArrowLeftRight,
   Bell,
+  ChartColumn,
   CircleHelp,
   Building2,
   Camera,
@@ -135,6 +136,7 @@ export default function MeScreen() {
         {/* Agents in my areas and requests to connect (B16.1), for providers. */}
         {current?.role === 'provider' ? <MenuRow icon={Users} title={t('providers.agents.title')} onPress={() => router.push('/provider/agents')} /> : null}
         {current?.role === 'provider' ? <MenuRow icon={FolderOpen} title={t('coordinators.title')} onPress={() => router.push('/provider/files')} /> : null}
+        {current?.role === 'provider' ? <MenuRow icon={ChartColumn} title={t('providers.results.menu')} onPress={() => router.push('/provider/results')} /> : null}
         {current?.role === 'provider' || current?.role === 'agent' ? <MenuRow icon={UsersRound} title={t('communities.mineTitle')} onPress={() => router.push('/communities')} /> : null}
         {current?.role === 'agent' ? <MenuRow icon={Landmark} title={t('associations.mine.title')} onPress={() => router.push('/association')} /> : null}
         {/* Verified providers (B15.3), for agents and brokers. */}

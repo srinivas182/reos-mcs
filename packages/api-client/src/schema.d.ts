@@ -7090,6 +7090,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/provider/results": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Your results
+         * @description The last six months: requests you sent and how agents answered (yes, no, no answer, still waiting), agents who connected with you from the directory, the agents you're connected with now, your median reply time to an agent's first message (last 90 days), files shared with you, and your rating.
+         */
+        get: operations["provider.results"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/provider/reviews": {
         parameters: {
             query?: never;
@@ -33998,6 +34018,52 @@ export interface operations {
                                 count: number;
                                 volume: number;
                             };
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+        };
+    };
+    "provider.results": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            since: string;
+                            totals: {
+                                sent: number;
+                                accepted: number;
+                                declined: number;
+                                no_answer: number;
+                                waiting: number;
+                                connected: number;
+                                connections: number;
+                                files: number;
+                            };
+                            rate: number | null;
+                            reply_minutes: number | null;
+                            rating: {
+                                average: number | null;
+                                count: number;
+                            };
+                            months: {
+                                month: string;
+                                sent: number;
+                                accepted: number;
+                                connected: number;
+                            }[];
                         };
                     };
                 };

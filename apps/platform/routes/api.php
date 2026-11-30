@@ -89,6 +89,7 @@ use App\Http\Controllers\Api\Practice\SpeedRoundController;
 use App\Http\Controllers\Api\Practice\StudyGroupController;
 use App\Http\Controllers\Api\Practice\TopicPlanController;
 use App\Http\Controllers\Api\Privacy\ConsentController;
+use App\Http\Controllers\Api\Provider\ResultsController as ProviderResultsController;
 use App\Http\Controllers\Api\Provider\ReviewsController as ProviderReviewsController;
 use App\Http\Controllers\Api\Providers\AgentDirectoryController;
 use App\Http\Controllers\Api\Providers\AgentsInAreaController;
@@ -527,6 +528,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('provider/requests', [AgentsInAreaController::class, 'requests'])->name('api.provider.requests');
     // Reviews of my profile (B18.1a): Report one for REOS to decide.
     Route::get('provider/reviews', [ProviderReviewsController::class, 'index'])->name('api.provider.reviews');
+    Route::get('provider/results', [ProviderResultsController::class, 'index'])->name('api.provider.results');
     Route::post('provider/reviews/{review}/report', [ProviderReviewsController::class, 'report'])->whereUuid('review')->middleware('throttle:10,1,api-provider-review-report')->name('api.provider.reviews.report');
     Route::delete('provider/reviews/{review}/report', [ProviderReviewsController::class, 'unreport'])->whereUuid('review')->middleware('throttle:10,1,api-provider-review-report')->name('api.provider.reviews.unreport');
     Route::post('provider/requests', [AgentsInAreaController::class, 'send'])->middleware('throttle:20,1,api-provider-requests')->name('api.provider.requests.store');
