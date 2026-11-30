@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Api\School;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\School\CeReportRequest;
+use App\Http\Requests\School\InstructorShareRequest;
 use App\Http\Requests\School\LicenceFixRequest;
 use App\Http\Requests\School\SchoolActionRequest;
 use App\Http\Requests\School\SchoolSettingsRequest;
@@ -114,5 +115,29 @@ final class SchoolAdminController extends Controller
     public function saveSettings(SchoolSettingsRequest $request, #[CurrentUser] User $user, SchoolSettings $settings): JsonResponse
     {
         return response()->json(['data' => $settings->save($settings->schoolOf($user), $request->values(), $user)]);
+    }
+
+    /**
+     * Instructors and their shares.
+     *
+     * Each instructor's own share of paid sessions, or null when they take the school's default (C21.7).
+     *
+     * @response array{data: list<array{user_id: int, name: string, share: int|null, effective: int}>}
+     */
+    public function instructors(#[CurrentUser] User $user, SchoolSettings $settings): JsonResponse
+    {
+        return response()->json(['data' => $settings->instructors($settings->schoolOf($user))]);
+    }
+
+    /**
+     * Set an instructor's share.
+     *
+     * `percent` from 0 to 100, or null to use the school's default. Their session products pay it from the next sale; it's audited.
+     *
+     * @response array{data: list<array{user_id: int, name: string, share: int|null, effective: int}>}
+     */
+    public function setShare(InstructorShareRequest $request, int $instructor, #[CurrentUser] User $user, SchoolSettings $settings): JsonResponse
+    {
+        return response()->json(['data' => $settings->setShare($settings->schoolOf($user), $user, $instructor, $request->percent())]);
     }
 }

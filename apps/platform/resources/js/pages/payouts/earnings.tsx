@@ -36,6 +36,8 @@ export default function Earnings({
         account: PayoutAccount;
         lines: EarningLine[];
         payouts: PayoutRow[];
+        /** An instructor's share at each school (C21.7). */
+        shares?: { school: string; percent: number; own: boolean }[];
     };
 }) {
     const { t, i18n } = useTranslation();
@@ -83,6 +85,26 @@ export default function Earnings({
                         ) : null}
                     </div>
                 </div>
+                {statement.shares && statement.shares.length > 0 ? (
+                    <ul
+                        className="space-y-1 text-base"
+                        aria-label={t('payouts.earnings.sharesTitle')}
+                    >
+                        {statement.shares.map((share) => (
+                            <li key={share.school}>
+                                {t(
+                                    share.own
+                                        ? 'payouts.earnings.shareOwn'
+                                        : 'payouts.earnings.shareDefault',
+                                    {
+                                        school: share.school,
+                                        percent: share.percent,
+                                    },
+                                )}
+                            </li>
+                        ))}
+                    </ul>
+                ) : null}
                 <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
                     <section
                         aria-labelledby="lines"

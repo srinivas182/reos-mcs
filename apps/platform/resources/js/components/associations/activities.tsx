@@ -23,6 +23,7 @@ import type {
     ProgramRow,
     Sponsorships,
 } from './types';
+import { EventSignUp, usePriceLine } from './event-sign-up';
 
 const card = 'space-y-4 rounded-reos-lg border border-border bg-card p-5';
 const select =
@@ -93,6 +94,7 @@ export function EventsPanel({
     const ids = useId();
     const when = useWhen();
     const ce = useCeNote();
+    const priceLine = usePriceLine();
     const [v, setV] = useState({
         title: '',
         about: '',
@@ -105,6 +107,8 @@ export function EventsPanel({
         ce_course_number: '',
         ce_hours: '',
         ce_course_code: '',
+        member_price: '',
+        public_price: '',
     });
     const [roster, setRoster] = useState<{
         event: AssociationEventRow;
@@ -175,6 +179,15 @@ export function EventsPanel({
                             ce_hours:
                                 v.ce_hours === '' ? null : Number(v.ce_hours),
                             ce_course_code: v.ce_course_code || null,
+                            // Dollars on screen, cents to the server (C21.7).
+                            member_price_cents:
+                                v.member_price === ''
+                                    ? null
+                                    : Math.round(Number(v.member_price) * 100),
+                            public_price_cents:
+                                v.public_price === ''
+                                    ? null
+                                    : Math.round(Number(v.public_price) * 100),
                         });
                         toast.success(t('associations.events.scheduled'));
                         setV({ ...v, title: '', about: '', starts_at: '' });
@@ -258,6 +271,26 @@ export function EventsPanel({
                         'number',
                     )}
                     {field('ce_course_code', t('associations.events.ceCode'))}
+                </div>
+                <p
+                    id={`${ids}-pricehint`}
+                    className="text-body text-muted-foreground"
+                >
+                    {t('associations.events.prices.hint')}
+                </p>
+                <div className="grid gap-4 sm:grid-cols-2">
+                    {field(
+                        'member_price',
+                        t('associations.events.prices.memberLabel'),
+                        'number',
+                        `${ids}-pricehint`,
+                    )}
+                    {field(
+                        'public_price',
+                        t('associations.events.prices.publicLabel'),
+                        'number',
+                        `${ids}-pricehint`,
+                    )}
                 </div>
                 <InputError message={error ?? undefined} />
                 <Button
@@ -382,6 +415,27 @@ export function EventsPanel({
                                 </p>
                             </div>
                             <p className="text-body font-medium">{ce(e)}</p>
+                            {priceLine(e) ? (
+                                <p className="text-body">{priceLine(e)}</p>
+                            ) : null}
+                            {e.share_url ? (
+                                <Button
+                                    variant="outline"
+                                    onClick={() =>
+                                        void navigator.clipboard
+                                            .writeText(e.share_url ?? '')
+                                            .then(() =>
+                                                toast.success(
+                                                    t(
+                                                        'associations.events.page.copied',
+                                                    ),
+                                                ),
+                                            )
+                                    }
+                                >
+                                    {t('associations.events.page.copy')}
+                                </Button>
+                            ) : null}
                             <p className="text-body text-muted-foreground">
                                 {t('associations.events.going', {
                                     count: e.going,
@@ -965,8 +1019,32 @@ export function MyAssociationPanel({
     const { t } = useTranslation();
     const when = useWhen();
     const ce = useCeNote();
+    const priceLine = usePriceLine();
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    // Free: registered. Paid: the seat is held, and checkout opens (C21.7).
+    const registerFor = async (id: string) => {
+        setBusy(true);
+        setError(null);
+        try {
+            const r = await postJson<{
+                status: string;
+                checkout_url: string | null;
+            }>(routes.register(id));
+            if (r.status === 'going') {
+                toast.success(t('associations.mine.registered'));
+                onChanged();
+            }
+
+            return r;
+        } catch (e) {
+            setError(errorText(e));
+
+            return { status: 'error', checkout_url: null };
+        } finally {
+            setBusy(false);
+        }
+    };
     const run = async (work: () => Promise<void>, done: string) => {
         setBusy(true);
         setError(null);
@@ -1014,10 +1092,6 @@ export function MyAssociationPanel({
                         ) : null}
                         <ul className="space-y-4">
                             {a.events.map((e) => {
-                                const full =
-                                    e.capacity !== null &&
-                                    e.going >= e.capacity;
-
                                 return (
                                     <li key={e.id} className={card}>
                                         <div>
@@ -1039,84 +1113,32 @@ export function MyAssociationPanel({
                                         <p className="text-body font-medium">
                                             {ce(e)}
                                         </p>
-                                        <div className="flex flex-wrap gap-3">
-                                            {e.mine === 'going' ? (
-                                                <>
-                                                    <span className="inline-flex min-h-12 items-center font-medium">
-                                                        {t(
-                                                            'associations.mine.registered',
-                                                        )}
-                                                    </span>
-                                                    {e.join_url ? (
-                                                        <Button asChild>
-                                                            <a
-                                                                href={
-                                                                    e.join_url
-                                                                }
-                                                                rel="noreferrer"
-                                                                target="_blank"
-                                                            >
-                                                                {t(
-                                                                    'associations.mine.join',
-                                                                )}
-                                                            </a>
-                                                        </Button>
-                                                    ) : null}
-                                                    <Button
-                                                        variant="outline"
-                                                        disabled={busy}
-                                                        onClick={() =>
-                                                            void run(
-                                                                () =>
-                                                                    deleteJson(
-                                                                        routes.register(
-                                                                            e.id,
-                                                                        ),
-                                                                    ).then(
-                                                                        () =>
-                                                                            undefined,
-                                                                    ),
-                                                                t(
-                                                                    'associations.mine.unregistered',
-                                                                ),
-                                                            )
-                                                        }
-                                                    >
-                                                        {t(
-                                                            'associations.mine.unregister',
-                                                        )}
-                                                    </Button>
-                                                </>
-                                            ) : (
-                                                <Button
-                                                    disabled={busy || full}
-                                                    onClick={() =>
-                                                        void run(
-                                                            () =>
-                                                                postJson(
-                                                                    routes.register(
-                                                                        e.id,
-                                                                    ),
-                                                                ).then(
-                                                                    () =>
-                                                                        undefined,
-                                                                ),
-                                                            t(
-                                                                'associations.mine.registered',
+                                        {priceLine(e) ? (
+                                            <p className="text-body">
+                                                {priceLine(e)}
+                                            </p>
+                                        ) : null}
+                                        <EventSignUp
+                                            event={e}
+                                            busy={busy}
+                                            onRegister={() => registerFor(e.id)}
+                                            onCancel={() =>
+                                                void run(
+                                                    () =>
+                                                        deleteJson(
+                                                            routes.register(
+                                                                e.id,
                                                             ),
-                                                        )
-                                                    }
-                                                >
-                                                    {full
-                                                        ? t(
-                                                              'associations.mine.full',
-                                                          )
-                                                        : t(
-                                                              'associations.mine.register',
-                                                          )}
-                                                </Button>
-                                            )}
-                                        </div>
+                                                        ).then(() => undefined),
+                                                    t(
+                                                        'associations.mine.unregistered',
+                                                    ),
+                                                )
+                                            }
+                                            onPay={(url) =>
+                                                window.location.assign(url)
+                                            }
+                                        />
                                     </li>
                                 );
                             })}

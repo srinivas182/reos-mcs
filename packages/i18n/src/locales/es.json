@@ -2471,7 +2471,8 @@
         "coordinator.declined": "Devolvió una solicitud para compartir con un coordinador",
         "coordinator.guest_opened": "Un coordinador fuera de REOS abrió un expediente compartido",
         "points_statement.closed": "Estado de cuenta de puntos cerrado",
-        "points_statement.paid": "Estado de cuenta de puntos marcado como pagado"
+        "points_statement.paid": "Estado de cuenta de puntos marcado como pagado",
+        "school.instructor_share_changed": "Cambió la parte de un instructor"
       }
     }
   },
@@ -5166,7 +5167,10 @@
       "lines": "Lo que ganó",
       "emptyTitle": "Aún no hay ganancias",
       "empty": "Su parte de cada venta de curso o sesión aparece aquí en cuanto se paga.",
-      "held": "Más {{amount}} por sesiones pagadas con puntos, que se pagan cuando se realicen."
+      "held": "Más {{amount}} por sesiones pagadas con puntos, que se pagan cuando se realicen.",
+      "sharesTitle": "Su parte",
+      "shareOwn": "Su parte en {{school}}: {{percent}}% de cada sesión pagada (acordada con usted).",
+      "shareDefault": "Su parte en {{school}}: {{percent}}% de cada sesión pagada."
     },
     "roles": {
       "seller": "Venta de la escuela",
@@ -12516,7 +12520,10 @@
       "notYet": "La asistencia se guarda cuando el evento ya comenzó.",
       "closed": "Este evento ya comenzó o se canceló.",
       "full": "Está lleno.",
-      "programClosed": "Este programa no acepta miembros nuevos."
+      "programClosed": "Este programa no acepta miembros nuevos.",
+      "memberPrice": "El precio para miembros no puede ser mayor que el precio público.",
+      "membersPrice": "Este precio es para los miembros de la asociación.",
+      "tooLateToRefund": "Faltan menos de {{hours}} horas para el evento, así que este lugar no se puede reembolsar."
     },
     "events": {
       "title": "Eventos",
@@ -12560,7 +12567,31 @@
       "saveAttendance": "Guardar asistencia",
       "attendanceSaved": "Asistencia guardada: {{attended}} asistieron; se emitieron {{ce}} cursos de CE.",
       "empty": "Aún no hay eventos",
-      "emptyHint": "Programe un evento; sus miembros se inscriben desde la aplicación."
+      "emptyHint": "Programe un evento; sus miembros se inscriben desde la aplicación.",
+      "memberProduct": "{{title}} (precio para miembros)",
+      "prices": {
+        "free": "Gratis para todos",
+        "memberFree": "Gratis para miembros",
+        "member": "Miembros {{price}}",
+        "public": "Público general {{price}}",
+        "membersOnly": "Solo miembros",
+        "membersOnlyHint": "Este evento es para los miembros de la asociación.",
+        "refundRule": "Puede cancelar con reembolso completo hasta 24 horas antes del evento.",
+        "finishPaying": "Terminar de pagar {{price}}",
+        "letGo": "Liberar el lugar",
+        "registerFor": "Inscribirse por {{price}}",
+        "hint": "Los precios son en dólares. Deje vacío el precio para miembros si es gratis para ellos. Deje vacío el precio público si el evento es solo para miembros.",
+        "memberLabel": "Precio para miembros ($)",
+        "publicLabel": "Precio público ($)"
+      },
+      "page": {
+        "by": "Organizado por {{association}}",
+        "purpose": "Un evento de {{association}}. Inscríbase aquí, sea miembro o no.",
+        "memberNote": "Usted es miembro, así que paga el precio para miembros.",
+        "signIn": "Inicie sesión para inscribirse",
+        "copy": "Copiar el enlace del evento",
+        "copied": "Enlace del evento copiado."
+      }
     },
     "programs": {
       "title": "Programas",
@@ -12657,7 +12688,19 @@
     "share": "Parte de los instructores en las sesiones pagadas (%)",
     "shareHint": "De 50 a 100. La escuela se queda con el resto. Se aplica a los precios de sesiones guardados a partir de ahora.",
     "save": "Guardar configuración",
-    "saved": "Configuración guardada."
+    "saved": "Configuración guardada.",
+    "shares": {
+      "title": "La parte de cada instructor",
+      "purpose": "Acuerde con un instructor una parte distinta de las sesiones pagadas. Los demás reciben el {{percent}}% de la escuela. Un cambio se aplica desde la próxima venta.",
+      "none": "Todavía no hay instructores",
+      "noneHint": "Aquí aparecen los instructores que invite.",
+      "usesDefault": "La parte de la escuela: {{percent}}%",
+      "own": "Su propia parte: {{percent}}%",
+      "label": "Parte de {{name}} (%)",
+      "save": "Guardar la parte",
+      "reset": "Usar la parte de la escuela",
+      "saved": "Parte guardada."
+    }
   },
   "teaching": {
     "students": {

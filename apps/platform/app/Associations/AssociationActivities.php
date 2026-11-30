@@ -38,12 +38,16 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  * - **Reports:** members and sign-in, CE across members, events, programs
  *   and sponsorships.
  *
- * @phpstan-type EventRow array{id: string, title: string, about: string|null, format: string, starts_at: string, minutes: int, place: string|null, join_url: string|null, capacity: int|null, ce: array{course_number: string, hours: float, course_code: string|null}|null, status: string, going: int, attended: int, mine: string|null}
+ * - **Paid events** (C21.7): a member price and a public price, through
+ *   REOS billing (AssociationEventSales). With a public price, people who
+ *   aren't members can register too.
+ *
+ * @phpstan-type EventRow array{id: string, title: string, about: string|null, format: string, starts_at: string, minutes: int, place: string|null, join_url: string|null, capacity: int|null, ce: array{course_number: string, hours: float, course_code: string|null}|null, status: string, going: int, attended: int, mine: string|null, price: array{member: int|null, public: int|null}, my_price: int|null, checkout_url: string|null, share_url: string|null}
  * @phpstan-type ProgramRow array{id: string, title: string, about: string|null, audience: string, starts_on: string|null, ends_on: string|null, capacity: int|null, status: string, enrolled: int, completed: int, mine: string|null}
  */
 final readonly class AssociationActivities
 {
-    public function __construct(private AssociationMembers $members, private SponsorPools $pools, private Tenancy $tenancy, private AuditLogger $audit) {}
+    public function __construct(private AssociationMembers $members, private SponsorPools $pools, private Tenancy $tenancy, private AuditLogger $audit, private AssociationEventSales $sales) {}
 
     /**
      * Events for the association (admin): upcoming and the last 90 days.
@@ -57,7 +61,7 @@ final readonly class AssociationActivities
     }
 
     /**
-     * @param  array{title: string, about: string|null, format: string, starts_at: CarbonImmutable, minutes: int, place: string|null, join_url: string|null, capacity: int|null, ce_course_number: string|null, ce_hours: float|null, ce_course_code: string|null}  $values
+     * @param  array{title: string, about: string|null, format: string, starts_at: CarbonImmutable, minutes: int, place: string|null, join_url: string|null, capacity: int|null, ce_course_number: string|null, ce_hours: float|null, ce_course_code: string|null, member_price_cents?: int|null, public_price_cents?: int|null}  $values
      */
     public function schedule(Organisation $association, User $actor, array $values): AssociationEvent
     {
@@ -65,8 +69,20 @@ final readonly class AssociationActivities
             throw ValidationException::withMessages(['ce_hours' => __('associations.errors.ceBoth')]);
         }
 
+        $member = $values['member_price_cents'] ?? null;
+        $public = $values['public_price_cents'] ?? null;
+
+        if ($member !== null && $public !== null && $member > $public) {
+            throw ValidationException::withMessages(['member_price_cents' => __('associations.errors.memberPrice')]);
+        }
+
         $event = $this->platform(static fn () => AssociationEvent::query()->create([...$values, 'uuid' => (string) Str::uuid7(), 'organisation_id' => $association->id, 'status' => 'scheduled', 'created_by' => $actor->id]));
-        $this->record('association.event_scheduled', $association, ['event' => $event->uuid, 'ce' => $event->forCe()], $actor);
+
+        if (AssociationEventSales::paid($event)) {
+            $this->sales->stock($association, $event);
+        }
+
+        $this->record('association.event_scheduled', $association, ['event' => $event->uuid, 'ce' => $event->forCe(), 'member_price_cents' => $member, 'public_price_cents' => $public], $actor);
 
         return $event;
     }
@@ -75,7 +91,19 @@ final readonly class AssociationActivities
     {
         $event = $this->event($association, $uuid);
         $this->platform(static fn () => $event->forceFill(['status' => 'cancelled'])->save());
-        $this->record('association.event_cancelled', $association, ['event' => $event->uuid], $actor);
+        // Everyone who paid is refunded in full (C21.7), and nobody is left holding a seat.
+        $refunded = 0;
+
+        foreach ($this->platform(static fn () => AssociationEventRegistration::query()->where('association_event_id', $event->id)->whereIn('status', ['going', 'held'])->get()) as $registration) {
+            if ($registration->order_id !== null) {
+                $this->sales->refund($registration, $actor, 'event_cancelled');
+                $refunded++;
+            }
+
+            $this->platform(static fn () => $registration->forceFill(['status' => 'cancelled'])->save());
+        }
+
+        $this->record('association.event_cancelled', $association, ['event' => $event->uuid, 'refunded' => $refunded], $actor);
     }
 
     /** @return list<array{id: int, name: string, attended: bool}> */
@@ -258,23 +286,51 @@ final readonly class AssociationActivities
         return $out;
     }
 
-    public function register(User $user, string $uuid, bool $going): void
+    /**
+     * Register, or cancel. Members register for any event; anyone else only
+     * for one with a public price (C21.7). A paid seat is held until
+     * checkout is paid; cancelling a paid seat refunds it up to 24 hours
+     * before the start.
+     *
+     * @return array{status: string, checkout_url: string|null}
+     */
+    public function register(User $user, string $uuid, bool $going): array
     {
         $event = $this->platform(static fn () => AssociationEvent::query()->where('uuid', $uuid)->first()) ?? throw new NotFoundHttpException;
-        $this->memberOf($event->organisation_id, $user);
+        $price = $this->sales->priceFor($event, $user);
+
+        if ($price === null) {
+            // Members only, and not a member.
+            $this->memberOf($event->organisation_id, $user);
+        }
 
         if ($going && ($event->status !== 'scheduled' || $event->starts_at->isPast())) {
             throw ValidationException::withMessages(['event' => __('associations.errors.closed')]);
         }
 
-        $this->platform(static function () use ($event, $user, $going): void {
-            DB::transaction(static function () use ($event, $user, $going): void {
+        $current = $this->platform(static fn () => AssociationEventRegistration::query()->where('association_event_id', $event->id)->where('user_id', $user->id)->first());
+
+        if (! $going && $current?->order_id !== null && $current->status === 'going') {
+            if (! AssociationEventSales::refundable($event)) {
+                throw ValidationException::withMessages(['event' => __('associations.errors.tooLateToRefund', ['hours' => AssociationEventSales::REFUND_HOURS])]);
+            }
+
+            $this->sales->refund($current, $user, 'event_cancelled_by_attendee');
+        }
+
+        $status = $this->platform(static function () use ($event, $user, $going, $price): string {
+            return DB::transaction(static function () use ($event, $user, $going, $price): string {
                 // One registration at a time per event, so seats can't be oversold.
                 AssociationEvent::query()->whereKey($event->id)->lockForUpdate()->first();
                 $r = AssociationEventRegistration::query()->firstOrNew(['association_event_id' => $event->id, 'user_id' => $user->id]);
 
-                if ($going && $r->status !== 'going') {
-                    $taken = AssociationEventRegistration::query()->where('association_event_id', $event->id)->where('status', 'going')->count();
+                if ($going && in_array($r->status, ['going', 'held'], true)) {
+                    return $r->status;
+                }
+
+                if ($going) {
+                    // A held seat counts, so two people can't pay for the last one.
+                    $taken = AssociationEventRegistration::query()->where('association_event_id', $event->id)->whereIn('status', ['going', 'held'])->count();
 
                     if ($event->capacity !== null && $taken >= $event->capacity) {
                         throw ValidationException::withMessages(['event' => __('associations.errors.full')]);
@@ -282,10 +338,34 @@ final readonly class AssociationActivities
                 }
 
                 if ($r->exists || $going) {
-                    $r->forceFill(['organisation_id' => $event->organisation_id, 'status' => $going ? 'going' : 'cancelled'])->save();
+                    $r->forceFill(['organisation_id' => $event->organisation_id, 'status' => $going ? (($price ?? 0) > 0 ? 'held' : 'going') : 'cancelled'])->save();
                 }
+
+                return $r->status ?? 'cancelled';
             });
         });
+
+        return ['status' => $status, 'checkout_url' => $status === 'held' ? $this->sales->checkoutUrl($event, $user) : null];
+    }
+
+    /**
+     * One event, for its page (C21.7): its association, and the viewer's
+     * price. Members-only events are shown only to members.
+     *
+     * @return array{association: string, member: bool, event: EventRow}
+     */
+    public function page(string $uuid, ?User $user): array
+    {
+        $event = $this->platform(static fn () => AssociationEvent::query()->where('uuid', $uuid)->where('status', '!=', 'cancelled')->first()) ?? throw new NotFoundHttpException;
+        $member = $user !== null && $this->sales->isMember($event->organisation_id, $user);
+
+        if (! $member && $event->public_price_cents === null) {
+            throw new NotFoundHttpException;
+        }
+
+        $association = $this->platform(static fn () => Organisation::query()->findOrFail($event->organisation_id));
+
+        return ['association' => $association->name, 'member' => $member, 'event' => $this->platform(fn (): array => $this->eventRow($event, $user))];
     }
 
     public function enrol(User $user, string $uuid, bool $enrol): void
@@ -328,6 +408,12 @@ final readonly class AssociationActivities
             'place' => $e->place, 'join_url' => $user === null || $mine === 'going' ? $e->join_url : null, 'capacity' => $e->capacity,
             'ce' => $e->forCe() ? ['course_number' => (string) $e->ce_course_number, 'hours' => (float) $e->ce_hours, 'course_code' => $e->ce_course_code] : null,
             'status' => $e->status, 'going' => (clone $going)->count(), 'attended' => (clone $going)->whereNotNull('attended_at')->count(), 'mine' => is_string($mine) ? $mine : null,
+            // Paid events (C21.7): both prices, what this person pays, and where, while their seat is held.
+            'price' => AssociationEventSales::prices($e),
+            'my_price' => $user === null ? null : $this->sales->priceFor($e, $user),
+            'checkout_url' => $user !== null && $mine === 'held' ? $this->sales->checkoutUrl($e, $user) : null,
+            // The page to share: anyone can register for an event with a public price.
+            'share_url' => $e->public_price_cents === null ? null : route('association-events.show', $e->uuid),
         ];
     }
 

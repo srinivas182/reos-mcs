@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Billing;
 
+use App\Associations\AssociationEventSales;
 use App\Billing\Gateways\CheckoutSession;
 use App\Billing\Gateways\Gateways;
 use App\Billing\Gateways\PaymentGateway;
@@ -109,6 +110,11 @@ final readonly class Checkout
 
         if (! $price->isCurrent() || $price->product->status !== ProductStatus::Live) {
             throw ValidationException::withMessages(['price' => __('billing.errors.notForSale')]);
+        }
+
+        // An association event's member price is for its active members only (C21.7).
+        if (! app(AssociationEventSales::class)->mayBuy($buyer, $price->product)) {
+            throw ValidationException::withMessages(['price' => __('associations.errors.membersPrice')]);
         }
 
         $quote = $this->quote($buyer, $price);
@@ -229,6 +235,8 @@ final readonly class Checkout
                 app(SessionBookings::class)->paid($order);
                 // A paid expert session in a community (B17.2): the held RSVP is going.
                 app(Communities::class)->paid($order);
+                // A paid association event (C21.7): the held seat is theirs.
+                app(AssociationEventSales::class)->fulfilled($order);
             }
 
             if ($order->product->kind === ProductKind::CreditPack && $order->user !== null) {

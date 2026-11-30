@@ -15,7 +15,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $organisation_id
  * @property int $association_event_id
  * @property int $user_id
- * @property string $status going or cancelled
+ * @property string $status going, held (waiting for payment, C21.7) or cancelled
+ * @property string|null $price member or public, for a paid registration
+ * @property int|null $order_id
  * @property Carbon|null $attended_at
  * @property int|null $ce_completion_id
  * @property Carbon|null $created_at
@@ -24,7 +26,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 final class AssociationEventRegistration extends Model
 {
-    protected $fillable = ['organisation_id', 'association_event_id', 'user_id', 'status', 'attended_at', 'ce_completion_id'];
+    protected $fillable = ['organisation_id', 'association_event_id', 'user_id', 'status', 'price', 'order_id', 'attended_at', 'ce_completion_id'];
 
     protected function casts(): array
     {

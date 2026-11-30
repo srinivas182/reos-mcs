@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { RejectedFixes } from '@/components/ce/rejected-fixes';
+import { InstructorShares } from './instructor-shares';
 import { SchoolSettingsForm } from './settings-form';
 
 const meta = {
@@ -89,4 +90,24 @@ export const NothingRejected: Story = {
             onAsk={() => undefined}
         />
     ),
+};
+
+/** Each instructor's share (C21.7): Dr. Hughes has her own; Omar takes the school's. */
+export const InstructorSharesStory: StoryObj<typeof InstructorShares> = {
+    name: 'Instructor shares',
+    render: (args) => <InstructorShares {...args} />,
+    args: {
+        instructors: [
+            { user_id: 7, name: 'Dr. Rachel Hughes', share: 85, effective: 85 },
+            { user_id: 8, name: 'Omar Reyes', share: null, effective: 70 },
+        ],
+        fallback: 70,
+        url: () => '#',
+    },
+};
+
+/** No instructors yet. */
+export const NoInstructors: StoryObj<typeof InstructorShares> = {
+    render: (args) => <InstructorShares {...args} />,
+    args: { instructors: [], fallback: 70, url: () => '#' },
 };

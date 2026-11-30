@@ -27,7 +27,7 @@ final class ActivitiesController extends Controller
      *
      * Upcoming events and the last 90 days. `ce` is null for an event that isn't for CE.
      *
-     * @response array{data: list<array{id: string, title: string, about: string|null, format: string, starts_at: string, minutes: int, place: string|null, join_url: string|null, capacity: int|null, ce: array{course_number: string, hours: float, course_code: string|null}|null, status: string, going: int, attended: int, mine: string|null}>}
+     * @response array{data: list<array{id: string, title: string, about: string|null, format: string, starts_at: string, minutes: int, place: string|null, join_url: string|null, capacity: int|null, ce: array{course_number: string, hours: float, course_code: string|null}|null, status: string, going: int, attended: int, mine: string|null, price: array{member: int|null, public: int|null}, my_price: int|null, checkout_url: string|null, share_url: string|null}>}
      */
     public function events(#[CurrentUser] User $user, AssociationMembers $members, AssociationActivities $activities): JsonResponse
     {

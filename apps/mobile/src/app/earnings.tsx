@@ -42,6 +42,12 @@ export default function EarningsScreen() {
             <Text style={styles.muted}>{ready ? t('mobile.earnings.nextPayout', { day: nextDay, amount: money(earnings.pending, i18n.language) }) : t('mobile.earnings.notSetUp', { amount: money(earnings.pending, i18n.language) })}</Text>
             {/* Points sessions not held yet (A17.1). */}
             {earnings.held > 0 ? <Text style={styles.muted}>{t('mobile.earnings.held', { amount: money(earnings.held, i18n.language) })}</Text> : null}
+            {/* An instructor's share at each school (C21.7). */}
+            {earnings.shares.map((share) => (
+              <Text key={share.school} style={styles.muted}>
+                {t(share.own ? 'payouts.earnings.shareOwn' : 'payouts.earnings.shareDefault', { school: share.school, percent: share.percent })}
+              </Text>
+            ))}
           </HeroCard>
 
           {groups.length === 0 ? (

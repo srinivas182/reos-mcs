@@ -168,6 +168,45 @@
                                                             "string",
                                                             "null"
                                                         ]
+                                                    },
+                                                    "price": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "member": {
+                                                                "type": [
+                                                                    "integer",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "public": {
+                                                                "type": [
+                                                                    "integer",
+                                                                    "null"
+                                                                ]
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "member",
+                                                            "public"
+                                                        ]
+                                                    },
+                                                    "my_price": {
+                                                        "type": [
+                                                            "integer",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "checkout_url": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "share_url": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
                                                     }
                                                 },
                                                 "required": [
@@ -184,7 +223,11 @@
                                                     "status",
                                                     "going",
                                                     "attended",
-                                                    "mine"
+                                                    "mine",
+                                                    "price",
+                                                    "my_price",
+                                                    "checkout_url",
+                                                    "share_url"
                                                 ]
                                             }
                                         }
@@ -32296,6 +32339,28 @@
                                                     "date"
                                                 ]
                                             }
+                                        },
+                                        "shares": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "school": {
+                                                        "type": "string"
+                                                    },
+                                                    "percent": {
+                                                        "type": "integer"
+                                                    },
+                                                    "own": {
+                                                        "type": "boolean"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "school",
+                                                    "percent",
+                                                    "own"
+                                                ]
+                                            }
                                         }
                                     },
                                     "required": [
@@ -32307,7 +32372,8 @@
                                         "next_payout",
                                         "account",
                                         "lines",
-                                        "payouts"
+                                        "payouts",
+                                        "shares"
                                     ]
                                 }
                             }
@@ -45739,6 +45805,45 @@
                                                                         "string",
                                                                         "null"
                                                                     ]
+                                                                },
+                                                                "price": {
+                                                                    "type": "object",
+                                                                    "properties": {
+                                                                        "member": {
+                                                                            "type": [
+                                                                                "integer",
+                                                                                "null"
+                                                                            ]
+                                                                        },
+                                                                        "public": {
+                                                                            "type": [
+                                                                                "integer",
+                                                                                "null"
+                                                                            ]
+                                                                        }
+                                                                    },
+                                                                    "required": [
+                                                                        "member",
+                                                                        "public"
+                                                                    ]
+                                                                },
+                                                                "my_price": {
+                                                                    "type": [
+                                                                        "integer",
+                                                                        "null"
+                                                                    ]
+                                                                },
+                                                                "checkout_url": {
+                                                                    "type": [
+                                                                        "string",
+                                                                        "null"
+                                                                    ]
+                                                                },
+                                                                "share_url": {
+                                                                    "type": [
+                                                                        "string",
+                                                                        "null"
+                                                                    ]
                                                                 }
                                                             },
                                                             "required": [
@@ -45755,7 +45860,11 @@
                                                                 "status",
                                                                 "going",
                                                                 "attended",
-                                                                "mine"
+                                                                "mine",
+                                                                "price",
+                                                                "my_price",
+                                                                "checkout_url",
+                                                                "share_url"
                                                             ]
                                                         }
                                                     },
@@ -45855,7 +45964,7 @@
         "/me/associations/events/{event}/registration": {
             "post": {
                 "operationId": "me.associations.register",
-                "description": "422 `event` when it's full or has started.",
+                "description": "Members register for any event; anyone else only for an event with a public price (C21.7). A paid seat comes back `held` with `checkout_url`, and is the person's once checkout is paid. 422 `event` when it's full or has started.",
                 "summary": "Register for an event",
                 "tags": [
                     "MyAssociation"
@@ -45880,10 +45989,21 @@
                                     "properties": {
                                         "going": {
                                             "type": "boolean"
+                                        },
+                                        "status": {
+                                            "type": "string"
+                                        },
+                                        "checkout_url": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
                                         }
                                     },
                                     "required": [
-                                        "going"
+                                        "going",
+                                        "status",
+                                        "checkout_url"
                                     ]
                                 }
                             }
@@ -45918,6 +46038,7 @@
             },
             "delete": {
                 "operationId": "me.associations.unregister",
+                "description": "A paid seat is refunded in full up to 24 hours before the start (422 `event` after that).",
                 "summary": "Cancel my registration",
                 "tags": [
                     "MyAssociation"
@@ -69637,6 +69758,166 @@
                 }
             }
         },
+        "/school/instructors": {
+            "get": {
+                "operationId": "school.instructors.index",
+                "description": "Each instructor's own share of paid sessions, or null when they take the school's default (C21.7).",
+                "summary": "Instructors and their shares",
+                "tags": [
+                    "SchoolAdmin"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "user_id": {
+                                                        "type": "integer"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "share": {
+                                                        "type": [
+                                                            "integer",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "effective": {
+                                                        "type": "integer"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "user_id",
+                                                    "name",
+                                                    "share",
+                                                    "effective"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/school/instructors/{instructor}/share": {
+            "put": {
+                "operationId": "school.instructors.share",
+                "description": "`percent` from 0 to 100, or null to use the school's default. Their session products pay it from the next sale; it's audited.",
+                "summary": "Set an instructor's share",
+                "tags": [
+                    "SchoolAdmin"
+                ],
+                "parameters": [
+                    {
+                        "name": "instructor",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/InstructorShareRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "user_id": {
+                                                        "type": "integer"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "share": {
+                                                        "type": [
+                                                            "integer",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "effective": {
+                                                        "type": "integer"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "user_id",
+                                                    "name",
+                                                    "share",
+                                                    "effective"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
         "/organisation/seats": {
             "get": {
                 "operationId": "brokerage.seats",
@@ -88738,6 +89019,23 @@
                             "null"
                         ],
                         "maxLength": 40
+                    },
+                    "member_price_cents": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "description": "Paid events (C21.7), in cents: empty member price is free for members; empty public price is members only.",
+                        "minimum": 0,
+                        "maximum": 500000
+                    },
+                    "public_price_cents": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "minimum": 0,
+                        "maximum": 500000
                     }
                 },
                 "required": [
@@ -89368,6 +89666,24 @@
                     "device"
                 ],
                 "title": "IdentitySignInRequest"
+            },
+            "InstructorShareRequest": {
+                "type": "object",
+                "description": "One instructor's own share of paid sessions (C21.7), or null for the school's default.",
+                "properties": {
+                    "percent": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "minimum": 50,
+                        "maximum": 100
+                    }
+                },
+                "required": [
+                    "percent"
+                ],
+                "title": "InstructorShareRequest"
             },
             "InviteAgentRequest": {
                 "type": "object",

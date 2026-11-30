@@ -190,6 +190,34 @@ Items that wait on someone outside REOS stay in the AWS phase or with their owne
 - Associations sell events with a member price and a public price, through REOS billing. CE credit comes on attendance, as for free events.
 - Schools set a split per instructor, which their earnings and payouts use.
 - **Done when:** a non-member pays the public price and a member the member price, and an instructor's payout uses their own split.
+- **As built, C21.7** (ADR 0111):
+  - **Prices:** an association event can have a member price (empty: free for members) and a public price (empty: members only). A member price above the public price is refused.
+  - **Payment:** through REOS billing, with one product per price, sold by the association. Its payouts get each sale less REOS's fee.
+    - **Members only at the member price:** that price is refused at checkout for anyone who isn't an active member.
+    - **Held seats:** a seat is held while the person pays, counts against capacity, and is theirs once paid.
+    - **Refunds:** cancelling more than 24 hours before refunds in full. The association cancelling refunds everyone.
+    - **CE:** comes on attendance, as before.
+  - **Anyone can register** for an event with a public price, from its page `/association-events/{event}`. The association copies the link from its events list.
+    - Signed out, the page shows the prices and **Sign in to register**.
+    - Signed in, it shows the person's price and **Register**.
+  - **Phone:** My association shows the prices, and a paid seat opens checkout in the browser.
+  - **Fixed:** checkout refused any session without a booking, so a community's paid expert session couldn't be bought. Event seats (`Product::isEventSeat()`) now check out.
+  - **A share per instructor:** on Settings, the school agrees a share from 50% to 100% with one instructor, or puts them back on the default.
+    - It's audited with before and after.
+    - Their session products pay it from the next sale.
+    - Their earnings (web and phone) say their share at each school.
+  - **API:**
+    - `GET /api/v1/school/instructors` and `PUT /api/v1/school/instructors/{instructor}/share`;
+    - registering returns `status` and `checkout_url`;
+    - events carry `price`, `my_price`, `checkout_url` and `share_url`;
+    - earnings carry `shares`.
+  - **Data (expand only):**
+    - `association_events.member_price_cents`, `public_price_cents`, `product_id` and `member_product_id`;
+    - `association_event_registrations.price` and `order_id`.
+  - **Tests:**
+    - Pest: `Associations/PaidEventsTest` (3) and `Schools/InstructorSharesTest` (2), plus the audit case;
+    - web: association and school tests, plus four stories;
+    - phone: `association.test.ts` and `earnings.test.tsx`.
 
 ## 4. Definition of done (whole sprint)
 

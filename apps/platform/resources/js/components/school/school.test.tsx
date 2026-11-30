@@ -5,6 +5,7 @@ import { I18nextProvider } from 'react-i18next';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { RejectedFixes } from '@/components/ce/rejected-fixes';
 import { i18n } from '@/lib/i18n';
+import { InstructorShares } from './instructor-shares';
 import { SchoolSettingsForm } from './settings-form';
 
 const api = vi.hoisted(() => ({ putJson: vi.fn() }));
@@ -120,5 +121,53 @@ describe('School admin (A18.2)', () => {
         expect(
             await screen.findByText('Given by Paul Diaz on Nov 24, 2026'),
         ).toBeInTheDocument();
+    });
+});
+
+describe('A share per instructor (C21.7)', () => {
+    it("sets an instructor's own share, and puts them back on the school's", async () => {
+        const rows = [
+            {
+                user_id: 7,
+                name: 'Dr. Rachel Hughes',
+                share: null,
+                effective: 70,
+            },
+            { user_id: 8, name: 'Omar Reyes', share: 80, effective: 80 },
+        ];
+        api.putJson.mockResolvedValueOnce({
+            data: [{ ...rows[0], share: 85, effective: 85 }, rows[1]],
+        });
+        baseRender(
+            <I18nextProvider i18n={i18n}>
+                <InstructorShares
+                    instructors={rows}
+                    fallback={70}
+                    url={(id) => `/shares/${id}`}
+                />
+            </I18nextProvider>,
+        );
+        expect(screen.getByText("The school's share: 70%")).toBeInTheDocument();
+        await userEvent.type(
+            screen.getByLabelText('Share for Dr. Rachel Hughes (%)'),
+            '85',
+        );
+        await userEvent.click(
+            screen.getAllByRole('button', { name: 'Save share' })[0],
+        );
+        expect(api.putJson).toHaveBeenCalledWith('/shares/7', { percent: 85 });
+        expect(
+            await screen.findByText('Their own share: 85%'),
+        ).toBeInTheDocument();
+
+        api.putJson.mockResolvedValueOnce({ data: rows });
+        await userEvent.click(
+            screen.getAllByRole('button', {
+                name: "Use the school's share",
+            })[1],
+        );
+        expect(api.putJson).toHaveBeenLastCalledWith('/shares/8', {
+            percent: null,
+        });
     });
 });

@@ -140,6 +140,12 @@ export const winterEvents: AssociationEventRow[] = [
         going: 212,
         attended: 0,
         mine: null,
+        // Members $45, everyone else $95 (C21.7).
+        price: { member: 4500, public: 9500 },
+        my_price: 4500,
+        checkout_url: null,
+        share_url:
+            'https://texas-realtors.reos.com/association-events/01a2223d-9b3e-7ee5-91ce-c06e7eb2f501',
     },
     {
         id: 'e2',
@@ -156,8 +162,18 @@ export const winterEvents: AssociationEventRow[] = [
         going: 480,
         attended: 0,
         mine: 'going',
+        price: { member: null, public: null },
+        my_price: 0,
+        checkout_url: null,
+        share_url: null,
     },
 ];
+
+/** The conference as someone who isn't a member sees it (C21.7): the public price. */
+export const publicConference: AssociationEventRow = {
+    ...winterEvents[0],
+    my_price: 9500,
+};
 
 export const texasPrograms: ProgramRow[] = [
     {
