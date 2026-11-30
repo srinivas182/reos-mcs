@@ -189,6 +189,7 @@ Every Sprint 20 done-when happens outside the repository: Apple's and Google's r
   - **US English in PHP text and demo data** (carried from Sprint 19, s20.5):
     - **Fixed:** the Texas licensing steps and exam-day rules candidates read ("licence", "centre"), refund reasons ("Cancelled"), the role-play prompt ("practise"), command and error messages, and the demo products ("Texas Pre-license Complete", with keys `texas-pre-license-*`; "Course catalog" on the school plan).
     - **Guard:** the i18n check now also reads PHP strings in `app/`, `database/seeders/` and `resources/views/`, and the content of web fixtures and stories. It applies the US English rules to them, and skips keys, statuses, `table.column` and snake_case names, comments, and Storybook titles. Code names such as `Organisation` and `DemoLicences` keep their spelling.
+  - **Telling people their report is fixed** (carried from Sprint 19, s20.6): when the fix list first marks a report fixed, its reporter, and everyone whose report was marked the same problem, get `ProblemFixed`. Its kind is `problem_fixed`, in the account group, sent to the inbox and push by default. It quotes their own words, never the team's note, and links to the web page they reported from. Saving it as fixed again sends nothing, and the help article says so.
 
 ## Sources
 
