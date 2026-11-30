@@ -183,4 +183,50 @@ describe('Communities (B17.2)', () => {
             screen.queryByRole('button', { name: 'Join community' }),
         ).toBeNull();
     });
+
+    it('shows the leaderboard by month and all time, and leaves it (B21.5)', async () => {
+        const onChanged = vi.fn();
+        api.putJson.mockResolvedValueOnce({ on: false });
+        render(
+            <CommunityPanel
+                community={jamesView}
+                routes={{ ...routes, leaderboard: '/board' }}
+                onChanged={onChanged}
+            />,
+        );
+        expect(screen.getByText('James Miller (you)')).toBeInTheDocument();
+        expect(screen.getByText('22 points')).toBeInTheDocument();
+        expect(
+            screen.getByText(
+                "You're number 2 this month, with 22 points this month and 86 in all.",
+            ),
+        ).toBeInTheDocument();
+        await userEvent.click(screen.getByRole('button', { name: 'All time' }));
+        expect(screen.getByText('86 points')).toBeInTheDocument();
+        expect(
+            screen.getByRole('button', { name: 'All time' }),
+        ).toHaveAttribute('aria-pressed', 'true');
+
+        await userEvent.click(
+            screen.getByRole('switch', { name: 'Show me on the leaderboard' }),
+        );
+        expect(api.putJson).toHaveBeenCalledWith('/board', { on: false });
+        expect(onChanged).toHaveBeenCalled();
+    });
+
+    it('gives the owner the board without a place on it', () => {
+        render(
+            <CommunityPanel
+                community={mayaCommunity}
+                routes={routes}
+                onChanged={vi.fn()}
+            />,
+        );
+        expect(screen.getByText('Maria Garcia')).toBeInTheDocument();
+        expect(
+            screen.queryByRole('switch', {
+                name: 'Show me on the leaderboard',
+            }),
+        ).not.toBeInTheDocument();
+    });
 });

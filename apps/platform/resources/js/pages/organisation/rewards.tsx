@@ -8,31 +8,44 @@ import {
     CampaignList,
     ModeTargetsForm,
 } from '@/components/rewards/broker-rewards';
+import { PointsStatementCard } from '@/components/rewards/points-statement';
 import type {
     Campaign,
     GoalKey,
     Mode,
     ModeTargets,
+    PointsStatements,
+    TeamOption,
 } from '@/components/rewards/types';
 import { goals as saveGoals } from '@/routes/organisation/rewards';
 import { end, store } from '@/routes/organisation/rewards/campaigns';
 
 /**
  * Goals and rewards for the brokerage (A13.3a): daily goals per mode (they
- * replace REOS's for its agents) and bonus campaigns it funds.
+ * replace REOS's for its agents) and bonus campaigns it funds. B21.5:
+ * campaigns for one team (a team leader runs their own team's), and the
+ * monthly points statement.
  */
 export default function BrokerRewardsPage({
     brokerage,
+    team,
     goals,
     modes,
     campaigns,
+    teams,
+    can_run: canRun,
     multipliers,
+    statements,
 }: {
     brokerage: string;
+    team: string | null;
     goals: GoalKey[];
-    modes: ModeTargets;
+    modes: ModeTargets | null;
     campaigns: Campaign[];
+    teams: TeamOption[];
+    can_run: boolean;
     multipliers: number[];
+    statements: PointsStatements | null;
 }) {
     const { t } = useTranslation();
     const [busy, setBusy] = useState(false);
@@ -46,39 +59,48 @@ export default function BrokerRewardsPage({
                     title={t('rewards.broker.title')}
                     description={t('rewards.broker.purpose')}
                 />
-                <p className="text-base text-muted-foreground">{brokerage}</p>
-                <section aria-labelledby="targets-title" className="space-y-3">
-                    <div className="space-y-1">
-                        <h2
-                            id="targets-title"
-                            className="text-lg font-semibold"
-                        >
-                            {t('rewards.broker.targets')}
-                        </h2>
-                        <p className="text-base text-muted-foreground">
-                            {t('rewards.broker.targetsHint')}
-                        </p>
-                    </div>
-                    <div className="grid gap-4 lg:grid-cols-2">
-                        {(Object.keys(modes) as Mode[]).map((mode) => (
-                            <ModeTargetsForm
-                                key={mode}
-                                mode={mode}
-                                value={modes[mode]}
-                                goals={goals}
-                                busy={busy}
-                                onSave={(m, targets) => {
-                                    setBusy(true);
-                                    router.put(
-                                        saveGoals(m).url,
-                                        { targets },
-                                        done,
-                                    );
-                                }}
-                            />
-                        ))}
-                    </div>
-                </section>
+                <p className="text-base text-muted-foreground">
+                    {team
+                        ? t('rewards.broker.teamOf', { team, brokerage })
+                        : brokerage}
+                </p>
+                {modes ? (
+                    <section
+                        aria-labelledby="targets-title"
+                        className="space-y-3"
+                    >
+                        <div className="space-y-1">
+                            <h2
+                                id="targets-title"
+                                className="text-lg font-semibold"
+                            >
+                                {t('rewards.broker.targets')}
+                            </h2>
+                            <p className="text-base text-muted-foreground">
+                                {t('rewards.broker.targetsHint')}
+                            </p>
+                        </div>
+                        <div className="grid gap-4 lg:grid-cols-2">
+                            {(Object.keys(modes) as Mode[]).map((mode) => (
+                                <ModeTargetsForm
+                                    key={mode}
+                                    mode={mode}
+                                    value={modes[mode]}
+                                    goals={goals}
+                                    busy={busy}
+                                    onSave={(m, targets) => {
+                                        setBusy(true);
+                                        router.put(
+                                            saveGoals(m).url,
+                                            { targets },
+                                            done,
+                                        );
+                                    }}
+                                />
+                            ))}
+                        </div>
+                    </section>
+                ) : null}
                 <section
                     aria-labelledby="campaigns-title"
                     className="space-y-3"
@@ -94,23 +116,36 @@ export default function BrokerRewardsPage({
                             {t('rewards.campaignsAdmin.purpose')}
                         </p>
                     </div>
-                    <CampaignForm
-                        goals={goals}
-                        multipliers={multipliers}
-                        busy={busy}
-                        onCreate={(values, reset) => {
-                            setBusy(true);
-                            router.post(store().url, values, {
-                                ...done,
-                                onSuccess: () => reset(),
-                                onError: () =>
-                                    toast.error(t('rewards.errors.dates')),
-                            });
-                        }}
-                    />
+                    {canRun ? (
+                        <CampaignForm
+                            goals={goals}
+                            multipliers={multipliers}
+                            teams={teams}
+                            team={team}
+                            busy={busy}
+                            onCreate={(values, reset) => {
+                                setBusy(true);
+                                router.post(store().url, values, {
+                                    ...done,
+                                    onSuccess: () => reset(),
+                                    onError: (errors) =>
+                                        toast.error(
+                                            errors.team ??
+                                                errors.ends_on ??
+                                                t('rewards.errors.dates'),
+                                        ),
+                                });
+                            }}
+                        />
+                    ) : (
+                        <p className="rounded-reos-md border border-border bg-card p-4 text-base text-muted-foreground">
+                            {t('rewards.campaignsAdmin.askBroker')}
+                        </p>
+                    )}
                     <CampaignList
                         campaigns={campaigns}
                         busy={busy}
+                        canEnd={canRun}
                         onEnd={(c) => {
                             setBusy(true);
                             router.post(
@@ -129,6 +164,9 @@ export default function BrokerRewardsPage({
                         }}
                     />
                 </section>
+                {statements ? (
+                    <PointsStatementCard statements={statements} />
+                ) : null}
             </div>
         </>
     );

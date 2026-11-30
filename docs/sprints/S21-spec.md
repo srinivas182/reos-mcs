@@ -139,6 +139,28 @@ Items that wait on someone outside REOS stay in the AWS phase or with their owne
 - Points redeemed with mentors go on the brokerage's monthly invoice.
 - Communities earn points and have leaderboards.
 - **Done when:** a team campaign counts only its team, and a brokerage's invoice shows the points its agents redeemed.
+- **As built, B21.5** (ADR 0109):
+  - **Team campaigns:** a campaign can be for one team, and then counts only that team's agents. Brokers choose **Who it's for** (everyone, or one of the brokerage's teams). Team leaders run campaigns for their own team once the designated broker gives them the new **Run bonus campaigns** duty. Without it they see their team's campaigns read-only. The brokerage funds them all.
+  - **The points statement:** brokers see it on Goals and rewards.
+    - **What it shows:** this month so far, what's due, and closed months. There's one line per campaign (with its team) and one per mentor for agents' sessions, less refunds, at 1,000 points = $10.
+    - **Closing:** on the 1st, `reos:points:statements` closes last month once for each brokerage with something on it.
+    - **Paying:** REOS marks a statement paid on the tenant's Plan tab with a note. This brings the brokerage's points account back up, it's audited, and a statement can't be paid twice.
+  - **Community points:** 2 for a post that passes the check (three a day) and 10 for coming to a session. A post taken down or attendance unmarked takes them back.
+    - **The leaderboard:** this month and all time, the top 10, and the member's own place, on the web and the phone. The owner doesn't earn, and a member can leave the board and still earn.
+    - **Never money:** the points are a score only. They can't be redeemed or paid out, and they're separate from REOS points (RESPA).
+  - **API:**
+    - `GET /api/v1/organisation/rewards`, `POST …/rewards/campaigns` (with `team`) and `POST …/rewards/campaigns/{campaign}/end`;
+    - `PUT /api/v1/communities/{community}/leaderboard`;
+    - a community's view returns `leaderboard`.
+  - **Data (expand only):**
+    - `points_campaigns.team_id`;
+    - the `points_statements` and `community_points` tables;
+    - `community_members.on_leaderboard`.
+  - **Also fixed:** the "Campaign created" message showed its key instead of the text.
+  - **Tests:**
+    - Pest: `Rewards/TeamCampaignsAndStatementsTest` (4), community points in `Communities/CommunitiesTest`, and the admin audit case;
+    - web: rewards page and community tests, plus five stories;
+    - phone: `communityLeaderboard.test.tsx` (2).
 
 ### C21.6 Universal links for invite QR codes
 

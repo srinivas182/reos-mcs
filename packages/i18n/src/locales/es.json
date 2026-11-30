@@ -2469,7 +2469,9 @@
         "coordinator.requested": "Pidió al bróker aprobar compartir con un coordinador",
         "coordinator.approved": "Aprobó compartir con un coordinador",
         "coordinator.declined": "Devolvió una solicitud para compartir con un coordinador",
-        "coordinator.guest_opened": "Un coordinador fuera de REOS abrió un expediente compartido"
+        "coordinator.guest_opened": "Un coordinador fuera de REOS abrió un expediente compartido",
+        "points_statement.closed": "Estado de cuenta de puntos cerrado",
+        "points_statement.paid": "Estado de cuenta de puntos marcado como pagado"
       }
     }
   },
@@ -10622,7 +10624,8 @@
       "mode": "Elija un modo.",
       "dates": "Elija fechas con un máximo de tres meses de diferencia que no hayan pasado.",
       "goal": "Elija una meta.",
-      "option": "Eso no se puede pagar con puntos."
+      "option": "Eso no se puede pagar con puntos.",
+      "team": "Elija uno de los equipos de su agencia."
     },
     "broker": {
       "title": "Metas y recompensas",
@@ -10638,7 +10641,8 @@
         "grow": "Crecer",
         "lead": "Dirigir",
         "own": "Ser dueño"
-      }
+      },
+      "teamOf": "{{team}} en {{brokerage}}"
     },
     "campaignsAdmin": {
       "title": "Campañas de bono",
@@ -10662,7 +10666,12 @@
       "ended": "Terminada",
       "scheduled": "Empieza el {{date}}",
       "end": "Terminar ahora",
-      "endedToast": "Campaña terminada."
+      "endedToast": "Campaña terminada.",
+      "forYourTeam": "Esta campaña es para {{team}}. Su agencia la financia y aparece en su estado de cuenta de puntos.",
+      "who": "Para quién es",
+      "everyone": "Todos en la agencia",
+      "teamOnly": "Equipo: {{team}}",
+      "askBroker": "Para iniciar una campaña para su equipo, pida a su bróker designado el permiso Organizar campañas de bono."
     },
     "admin": {
       "title": "Puntos",
@@ -10674,6 +10683,37 @@
       "save": "Guardar",
       "saved": "Puntos guardados.",
       "respa": "Los puntos solo se ganan con la actividad propia del agente, nunca por elegir o recomendar a un proveedor de servicios."
+    },
+    "statements": {
+      "title": "Estado de cuenta de puntos",
+      "purpose": "Lo que su agencia debe a REOS por puntos: los puntos de bono de sus campañas y los puntos que sus agentes usaron con sus mentores. 1,000 puntos = $10.",
+      "owed": "Pendiente de pago: {{points}} puntos ({{dollars}})",
+      "none": "Todavía no hay nada en su estado de cuenta",
+      "noneHint": "Aquí aparecen los puntos de bono de las campañas y las sesiones de sus agentes con sus mentores.",
+      "soFar": "{{month}} hasta hoy",
+      "total": "{{points}} puntos ({{dollars}})",
+      "nothingYet": "Todavía no hay nada este mes.",
+      "what": "Concepto",
+      "count": "Cantidad",
+      "points": "Puntos",
+      "sessionsWith": "Sesiones con {{mentor}}",
+      "sessions_one": "{{count}} sesión",
+      "sessions_other": "{{count}} sesiones",
+      "agents_one": "{{count}} agente",
+      "agents_other": "{{count}} agentes",
+      "paidOn": "Pagado el {{date}}",
+      "due": "Pendiente",
+      "adminTitle": "Estados de cuenta de puntos",
+      "adminPurpose": "Lo que esta agencia debe por puntos: {{points}} puntos ({{dollars}}) pendientes. Marque un mes como pagado cuando se pague su factura.",
+      "adminNone": "Todavía no hay estados de cuenta",
+      "adminNoneHint": "El día 1 se cierra un estado de cuenta por cada mes con puntos de bono o sesiones con mentores.",
+      "paymentNote": "Nota del pago",
+      "paymentNotePlaceholder": "Número de factura o referencia del pago",
+      "markPaid": "Marcar como pagado",
+      "markedPaid": "Estado de cuenta marcado como pagado.",
+      "alreadyPaid": "Este estado de cuenta ya está pagado.",
+      "oldCampaign": "Una campaña que se eliminó",
+      "mentor": "Un mentor"
     }
   },
   "feedback": {
@@ -11550,7 +11590,8 @@
         "answer_escalations": "Responder preguntas de los agentes",
         "manage_policies": "Administrar políticas",
         "sponsor_agents": "Traer e invitar agentes",
-        "approve_coordinators": "Aprobar coordinadores"
+        "approve_coordinators": "Aprobar coordinadores",
+        "run_campaigns": "Organizar campañas de bono"
       },
       "team": "Equipo: {{team}}",
       "all": "Puede hacer todo",
@@ -12316,6 +12357,23 @@
       "referralPay": "Las comunidades no se pueden usar para pagar referidos: quite \"{{phrase}}\".",
       "contact": "Comparta sus datos de contacto mediante las conexiones, no en publicaciones: quite teléfonos, correos electrónicos y enlaces.",
       "wording": "Cambie \"{{phrase}}\": no cumple las reglas de publicidad."
+    },
+    "leaderboard": {
+      "title": "Clasificación",
+      "purpose": "Los miembros ganan {{post}} puntos por publicación (hasta {{posts}} al día) y {{attended}} por asistir a una sesión.",
+      "period": "Ver puntos de",
+      "month": "Este mes",
+      "all_time": "Desde el inicio",
+      "empty": "Todavía no hay puntos",
+      "emptyHint": "Publique o asista a una sesión para aparecer en la clasificación.",
+      "you": "{{name}} (usted)",
+      "points_one": "{{points}} punto",
+      "points_other": "{{points}} puntos",
+      "mine": "Usted ocupa el puesto {{rank}} este mes, con {{month}} puntos este mes y {{total}} en total.",
+      "mineUnranked": "Usted tiene {{month}} puntos este mes y {{total}} en total.",
+      "showMe": "Mostrarme en la clasificación",
+      "notMoney": "Los puntos de la comunidad miden su participación. No son dinero ni puntos de REOS, y no se pueden usar ni cobrar.",
+      "saved": "Se guardó su preferencia de clasificación."
     }
   },
   "accounting": {

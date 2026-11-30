@@ -2469,7 +2469,9 @@
         "coordinator.requested": "Asked the broker to approve a coordinator share",
         "coordinator.approved": "Approved a coordinator share",
         "coordinator.declined": "Sent back a coordinator share",
-        "coordinator.guest_opened": "A coordinator outside REOS opened a shared file"
+        "coordinator.guest_opened": "A coordinator outside REOS opened a shared file",
+        "points_statement.closed": "Points statement closed",
+        "points_statement.paid": "Points statement marked paid"
       }
     }
   },
@@ -10622,7 +10624,8 @@
       "mode": "Choose a mode.",
       "dates": "Choose dates up to three months apart that haven't passed.",
       "goal": "Choose a goal.",
-      "option": "That can't be paid with points."
+      "option": "That can't be paid with points.",
+      "team": "Choose one of your brokerage's teams."
     },
     "broker": {
       "title": "Goals and rewards",
@@ -10638,7 +10641,8 @@
         "grow": "Grow",
         "lead": "Lead",
         "own": "Own"
-      }
+      },
+      "teamOf": "{{team}} at {{brokerage}}"
     },
     "campaignsAdmin": {
       "title": "Bonus campaigns",
@@ -10662,7 +10666,12 @@
       "ended": "Ended",
       "scheduled": "Starts {{date}}",
       "end": "End now",
-      "endedToast": "Campaign ended."
+      "endedToast": "Campaign ended.",
+      "forYourTeam": "This campaign is for {{team}}. Your brokerage funds it, and it shows on the brokerage's points statement.",
+      "who": "Who it's for",
+      "everyone": "Everyone at the brokerage",
+      "teamOnly": "Team: {{team}}",
+      "askBroker": "To start a campaign for your team, ask your designated broker for Run bonus campaigns."
     },
     "admin": {
       "title": "Points",
@@ -10674,6 +10683,37 @@
       "save": "Save",
       "saved": "Points saved.",
       "respa": "Points are earned only from an agent's own activity, never from choosing or recommending a service provider."
+    },
+    "statements": {
+      "title": "Points statement",
+      "purpose": "What your brokerage owes REOS for points: bonus points from your campaigns, and points your agents spent with your mentors. 1,000 points = $10.",
+      "owed": "Due now: {{points}} points ({{dollars}})",
+      "none": "Nothing on your statement yet",
+      "noneHint": "Bonus points from campaigns and your agents' sessions with your mentors show here.",
+      "soFar": "{{month}} so far",
+      "total": "{{points}} points ({{dollars}})",
+      "nothingYet": "Nothing yet this month.",
+      "what": "What",
+      "count": "How many",
+      "points": "Points",
+      "sessionsWith": "Sessions with {{mentor}}",
+      "sessions_one": "{{count}} session",
+      "sessions_other": "{{count}} sessions",
+      "agents_one": "{{count}} agent",
+      "agents_other": "{{count}} agents",
+      "paidOn": "Paid {{date}}",
+      "due": "Due",
+      "adminTitle": "Points statements",
+      "adminPurpose": "What this brokerage owes for points: {{points}} points ({{dollars}}) due. Mark a month paid when its invoice is paid.",
+      "adminNone": "No statements yet",
+      "adminNoneHint": "A statement closes on the 1st for any month with bonus points or mentor sessions.",
+      "paymentNote": "Payment note",
+      "paymentNotePlaceholder": "Invoice number or payment reference",
+      "markPaid": "Mark paid",
+      "markedPaid": "Statement marked paid.",
+      "alreadyPaid": "This statement is already paid.",
+      "oldCampaign": "A campaign that was removed",
+      "mentor": "A mentor"
     }
   },
   "feedback": {
@@ -11550,7 +11590,8 @@
         "answer_escalations": "Answer agents' questions",
         "manage_policies": "Manage policies",
         "sponsor_agents": "Bring in and invite agents",
-        "approve_coordinators": "Approve coordinator shares"
+        "approve_coordinators": "Approve coordinator shares",
+        "run_campaigns": "Run bonus campaigns"
       },
       "team": "Team: {{team}}",
       "all": "Can do everything",
@@ -12316,6 +12357,23 @@
       "referralPay": "Communities can't be used to pay for referrals: remove \"{{phrase}}\".",
       "contact": "Share contacts through connections, not in posts: remove phone numbers, email addresses and links.",
       "wording": "Change \"{{phrase}}\": it breaks advertising rules."
+    },
+    "leaderboard": {
+      "title": "Leaderboard",
+      "purpose": "Members earn {{post}} points for a post (up to {{posts}} a day) and {{attended}} for coming to a session.",
+      "period": "Show points for",
+      "month": "This month",
+      "all_time": "All time",
+      "empty": "No points yet",
+      "emptyHint": "Post or come to a session to get on the board.",
+      "you": "{{name}} (you)",
+      "points_one": "{{points}} point",
+      "points_other": "{{points}} points",
+      "mine": "You're number {{rank}} this month, with {{month}} points this month and {{total}} in all.",
+      "mineUnranked": "You have {{month}} points this month and {{total}} in all.",
+      "showMe": "Show me on the leaderboard",
+      "notMoney": "Community points are a score for taking part. They aren't money or REOS points, and they can't be used or paid out.",
+      "saved": "Leaderboard setting saved."
     }
   },
   "accounting": {

@@ -19,6 +19,7 @@ use App\Models\Todo;
 use App\Models\User;
 use App\Notifications\Centre\NotificationCentre;
 use App\Services\Audit\AuditLogger;
+use App\Tenancy\Tenancy;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -47,6 +48,7 @@ final readonly class DailyGoals
         private NotificationCentre $centre,
         private Points $points,
         private AuditLogger $audit,
+        private Tenancy $tenancy,
     ) {}
 
     /**
@@ -66,7 +68,7 @@ final readonly class DailyGoals
             $bonus[$goal['key']] = 0;
         }
 
-        foreach ($brokerage === null ? [] : $this->campaigns($brokerage, $row->day) as $campaign) {
+        foreach ($brokerage === null ? [] : $this->campaigns($brokerage, $row->day, $agent) as $campaign) {
             foreach ($row->goals as $goal) {
                 if ($goal['met'] && ($campaign->goal === 'all' || $campaign->goal === $goal['key'])) {
                     $bonus[$goal['key']] += $this->goalPoints($goal['key']) * ($campaign->multiplier - 1);
@@ -89,7 +91,7 @@ final readonly class DailyGoals
             'best_streak' => $best,
             'balance' => $this->points->balance($agent),
             'campaigns' => array_map(static fn (PointsCampaign $c): array => ['id' => $c->uuid, 'title' => $c->title, 'goal' => $c->goal, 'multiplier' => $c->multiplier, 'ends_on' => $c->ends_on->toDateString()],
-                $brokerage === null ? [] : $this->campaigns($brokerage, $row->day)),
+                $brokerage === null ? [] : $this->campaigns($brokerage, $row->day, $agent)),
         ];
     }
 
@@ -137,18 +139,23 @@ final readonly class DailyGoals
             }
 
             // Brokerage campaigns: extra points it funds, up to its budget.
-            foreach ($brokerage === null ? [] : $this->campaigns($brokerage, $day) as $campaign) {
+            foreach ($brokerage === null ? [] : $this->campaigns($brokerage, $day, $agent) as $campaign) {
                 foreach ($met as $goal) {
                     if ($campaign->goal !== 'all' && $campaign->goal !== $goal['key']) {
                         continue;
                     }
-                    $locked = PointsCampaign::query()->whereKey($campaign->id)->lockForUpdate()->firstOrFail();
-                    $extra = min(($rates['points'][$goal['key']] ?? 0) * ($locked->multiplier - 1), max(0, $locked->budget - $locked->spent));
+                    $bonus += $this->tenancy->run($brokerage?->id, function () use ($campaign, $rates, $goal, $brokerage, $agent, $day): int {
+                        $locked = PointsCampaign::query()->whereKey($campaign->id)->lockForUpdate()->firstOrFail();
+                        $extra = min(($rates['points'][$goal['key']] ?? 0) * ($locked->multiplier - 1), max(0, $locked->budget - $locked->spent));
 
-                    if ($brokerage !== null && $this->points->bonus($brokerage, $agent, $extra, "campaign:{$locked->id}:{$day}:{$goal['key']}")) {
-                        $locked->forceFill(['spent' => $locked->spent + $extra])->save();
-                        $bonus += $extra;
-                    }
+                        if ($brokerage !== null && $this->points->bonus($brokerage, $agent, $extra, "campaign:{$locked->id}:{$day}:{$goal['key']}")) {
+                            $locked->forceFill(['spent' => $locked->spent + $extra])->save();
+
+                            return $extra;
+                        }
+
+                        return 0;
+                    });
                 }
             }
 
@@ -271,11 +278,20 @@ final readonly class DailyGoals
         return [$streak, max($best, $streak)];
     }
 
-    /** @return list<PointsCampaign> */
-    private function campaigns(Organisation $brokerage, string $day): array
+    /**
+     * The brokerage's campaigns running that day that count for this agent:
+     * brokerage-wide ones, and their own team's (B21.5).
+     *
+     * @return list<PointsCampaign>
+     */
+    private function campaigns(Organisation $brokerage, string $day, User $agent): array
     {
-        return array_values(PointsCampaign::query()->where('organisation_id', $brokerage->id)
-            ->whereDate('starts_on', '<=', $day)->whereDate('ends_on', '>=', $day)->whereColumn('spent', '<', 'budget')->orderBy('id')->get()->all());
+        $teams = $this->directory->teamsOf($agent, $brokerage);
+
+        // The brokerage's rows, also for an agent signed in to their team.
+        return $this->tenancy->run($brokerage->id, static fn (): array => array_values(PointsCampaign::query()->where('organisation_id', $brokerage->id)
+            ->where(static fn ($q) => $q->whereNull('team_id')->when($teams !== [], static fn ($q) => $q->orWhereIn('team_id', $teams)))
+            ->whereDate('starts_on', '<=', $day)->whereDate('ends_on', '>=', $day)->whereColumn('spent', '<', 'budget')->orderBy('id')->get()->all()));
     }
 
     private function goalPoints(string $key): int

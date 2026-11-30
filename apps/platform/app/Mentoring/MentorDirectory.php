@@ -62,6 +62,20 @@ final readonly class MentorDirectory
         return null;
     }
 
+    /** @return list<int> the teams inside the brokerage an agent is on (B21.5) */
+    public function teamsOf(User $agent, Organisation $brokerage): array
+    {
+        $ids = [];
+
+        foreach ($this->memberships->of($agent) as $membership) {
+            if ($membership->role === Role::Agent && $membership->organisation->parent_id === $brokerage->id) {
+                $ids[] = $membership->organisation->id;
+            }
+        }
+
+        return $ids;
+    }
+
     /** @return list<int> the brokerage's agents */
     public function agentsOf(Organisation $brokerage): array
     {

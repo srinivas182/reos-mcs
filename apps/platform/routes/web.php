@@ -599,6 +599,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::put('community/sessions/{session}/attendance', [CommunityController::class, 'attendance'])->whereUuid('session')->middleware('throttle:30,1,community')->name('community.sessions.attendance');
     Route::post('communities/join/{code}', [CommunityController::class, 'join'])->where('code', '[a-z0-9]{6,24}')->middleware('throttle:10,1,community-join')->name('communities.join.store');
     Route::delete('communities/{community}/membership', [CommunityController::class, 'leave'])->whereUuid('community')->middleware('throttle:20,1,community-join')->name('communities.leave');
+    Route::put('communities/{community}/leaderboard', [CommunityController::class, 'leaderboard'])->whereUuid('community')->middleware('throttle:20,1,community-join')->name('communities.leaderboard');
     Route::post('communities/{community}/posts', [CommunityController::class, 'post'])->whereUuid('community')->middleware('throttle:20,1,community-posts')->name('communities.posts.store');
     Route::delete('community-posts/{post}', [CommunityController::class, 'removePost'])->whereUuid('post')->middleware('throttle:30,1,community-posts')->name('community-posts.destroy');
     Route::put('community-posts/{post}/pin', [CommunityController::class, 'pin'])->whereUuid('post')->middleware('throttle:30,1,community-posts')->name('community-posts.pin');

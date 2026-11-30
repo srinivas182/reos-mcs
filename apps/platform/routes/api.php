@@ -28,6 +28,7 @@ use App\Http\Controllers\Api\Brokerage\OversightController;
 use App\Http\Controllers\Api\Brokerage\PoliciesController;
 use App\Http\Controllers\Api\Brokerage\RecruitingController as ApiRecruitingController;
 use App\Http\Controllers\Api\Brokerage\ReportsController;
+use App\Http\Controllers\Api\Brokerage\RewardsController as BrokerageRewardsController;
 use App\Http\Controllers\Api\Brokerage\RosterController;
 use App\Http\Controllers\Api\Brokerage\SeatsController;
 use App\Http\Controllers\Api\Brokerage\StaffController;
@@ -666,6 +667,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('communities/join/{code}', [CommunityController::class, 'join'])->where('code', '[a-z0-9]{6,24}')->middleware('throttle:10,1,api-community-join')->name('api.communities.join.store');
     Route::get('communities/{community}', [CommunityController::class, 'show'])->whereUuid('community')->name('api.communities.show');
     Route::delete('communities/{community}/membership', [CommunityController::class, 'leave'])->whereUuid('community')->middleware('throttle:20,1,api-community-join')->name('api.communities.leave');
+    Route::put('communities/{community}/leaderboard', [CommunityController::class, 'leaderboard'])->whereUuid('community')->middleware('throttle:20,1,api-community-join')->name('api.communities.leaderboard');
     Route::post('communities/{community}/posts', [CommunityController::class, 'post'])->whereUuid('community')->middleware('throttle:20,1,api-community-posts')->name('api.communities.posts.store');
     Route::delete('community-posts/{post}', [CommunityController::class, 'removePost'])->whereUuid('post')->middleware('throttle:30,1,api-community-posts')->name('api.community-posts.destroy');
     Route::put('community-posts/{post}/pin', [CommunityController::class, 'pin'])->whereUuid('post')->middleware('throttle:30,1,api-community-posts')->name('api.community-posts.pin');
@@ -775,6 +777,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('organisation/reports/closings', [ReportsController::class, 'closings'])->name('api.brokerage.reports.closings');
     Route::get('organisation/reports/training', [ReportsController::class, 'training'])->name('api.brokerage.reports.training');
     Route::get('organisation/brief', [ReportsController::class, 'brief'])->name('api.brokerage.brief');
+    // Bonus campaigns, for everyone or one team, and the points statement (A13.3a, B21.5).
+    Route::get('organisation/rewards', [BrokerageRewardsController::class, 'index'])->name('api.brokerage.rewards');
+    Route::post('organisation/rewards/campaigns', [BrokerageRewardsController::class, 'store'])->middleware('throttle:30,1,api-rewards-broker')->name('api.brokerage.rewards.campaigns.store');
+    Route::post('organisation/rewards/campaigns/{campaign}/end', [BrokerageRewardsController::class, 'end'])->whereUuid('campaign')->middleware('throttle:30,1,api-rewards-broker')->name('api.brokerage.rewards.campaigns.end');
     Route::get('organisation/approvals', [ApprovalsController::class, 'index'])->name('api.brokerage.approvals');
     Route::post('organisation/approvals/{kind}/{item}', [ApprovalsController::class, 'act'])->whereIn('kind', ['post', 'page', 'question', 'coordinator'])->where('item', '[A-Za-z0-9-]{1,80}')->middleware('throttle:60,1,api-approvals-act')->name('api.brokerage.approvals.act');
     Route::put('organisation/approvals/settings', [ApprovalsController::class, 'settings'])->middleware('throttle:20,1,api-approvals-settings')->name('api.brokerage.approvals.settings');

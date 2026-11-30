@@ -54,16 +54,20 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  *   an approval elsewhere), and is otherwise information only.
  * - **Results** for the owner: members, how they joined, posts, sessions,
  *   RSVPs and attendance.
+ * - **Points and a leaderboard** (B21.5): see CommunityPoints.
  *
  * @phpstan-type SessionRow array{id: string, title: string, about: string|null, format: string, starts_at: string, minutes: int, place: string|null, join_url: string|null, capacity: int|null, price_cents: int, ce_course: string|null, status: string, going: int, attended: int, mine: string|null}
+ *
+ * @phpstan-import-type Board from CommunityPoints
+ *
  * @phpstan-type PostRow array{id: string, author: string, body: string, pinned: bool, at: string, mine: bool}
- * @phpstan-type View array{id: string, name: string, about: string|null, owner: string, is_owner: bool, member: bool, members: int, invite_url: string|null, qr_url: string|null, posts: list<PostRow>, resources: list<array{id: string, title: string, url: string}>, sessions: list<SessionRow>}
+ * @phpstan-type View array{id: string, name: string, about: string|null, owner: string, is_owner: bool, member: bool, members: int, invite_url: string|null, qr_url: string|null, posts: list<PostRow>, resources: list<array{id: string, title: string, url: string}>, sessions: list<SessionRow>, leaderboard: Board}
  */
 final readonly class Communities
 {
     public const TIERS = ['pro', 'premium'];
 
-    public function __construct(private Memberships $memberships, private AuditLogger $audit, private Tenancy $tenancy) {}
+    public function __construct(private Memberships $memberships, private AuditLogger $audit, private Tenancy $tenancy, private CommunityPoints $points) {}
 
     /** The owner's community, set up on first use (Pro or Partner only). */
     public function forOwner(User $owner): Community
@@ -216,6 +220,7 @@ final readonly class Communities
             'id' => $community->uuid, 'name' => $community->name, 'about' => $community->about, 'owner' => (string) $community->owner->name, 'is_owner' => $owner, 'member' => true,
             'members' => self::memberCount($community), 'invite_url' => $owner ? self::inviteUrl($community) : null, 'qr_url' => $owner ? route('community.qr') : null,
             'posts' => $posts, 'resources' => $resources, 'sessions' => $sessions,
+            'leaderboard' => $this->points->board($community, $user),
         ];
     }
 
@@ -229,7 +234,22 @@ final readonly class Communities
             throw ValidationException::withMessages(['body' => self::message($issues)]);
         }
 
-        return CommunityPost::query()->create(['uuid' => (string) Str::uuid7(), 'community_id' => $community->id, 'author_id' => $user->id, 'body' => trim($body)]);
+        $post = CommunityPost::query()->create(['uuid' => (string) Str::uuid7(), 'community_id' => $community->id, 'author_id' => $user->id, 'body' => trim($body)]);
+        $this->points->posted($community, $post);
+
+        return $post;
+    }
+
+    /** A member shows on, or leaves, the community's leaderboard (B21.5). */
+    public function leaderboard(User $user, string $uuid, bool $on): void
+    {
+        $member = $this->membership($this->find($uuid), $user) ?? throw new NotFoundHttpException;
+
+        if ($member->role === 'owner') {
+            throw new NotFoundHttpException;
+        }
+
+        $this->points->show($member, $on);
     }
 
     /** The author or the owner takes a post down; the owner pins. */
@@ -242,6 +262,7 @@ final readonly class Communities
             throw new NotFoundHttpException;
         }
 
+        $this->points->removed($post);
         $post->delete();
         $this->record('community.post_removed', $community->uuid, ['author_id' => $post->author_id], $user, null);
     }
@@ -368,6 +389,8 @@ final readonly class Communities
         CommunityRsvp::query()->where('community_event_id', $event->id)->where('status', 'going')->whereIn('user_id', $userIds)->whereNull('attended_at')->update(['attended_at' => now()]);
         CommunityRsvp::query()->where('community_event_id', $event->id)->whereNotIn('user_id', $userIds)->update(['attended_at' => null]);
         $event->forceFill(['status' => 'done'])->save();
+        $came = CommunityRsvp::query()->where('community_event_id', $event->id)->whereNotNull('attended_at')->pluck('user_id')->all();
+        $this->points->attended($event, array_values(array_map(static fn (mixed $id): int => is_numeric($id) ? (int) $id : 0, $came)));
         $this->record('community.attendance', $event->community->uuid, ['session' => $event->uuid, 'attended' => count($userIds)], $owner, null);
 
         return $event;

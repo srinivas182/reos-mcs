@@ -2414,6 +2414,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/communities/{community}/leaderboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Show me on the leaderboard, or not
+         * @description Members earn community points for posts and for coming to sessions. They're a score only, never money or REOS points.
+         */
+        put: operations["communities.leaderboard"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/communities/{community}/posts": {
         parameters: {
             query?: never;
@@ -7211,6 +7231,63 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/organisation/rewards": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Campaigns and the points statement
+         * @description A team leader gets their team's campaigns and no statement.
+         */
+        get: operations["brokerage.rewards"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/organisation/rewards/campaigns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Start a campaign
+         * @description Extra points on a goal (or all goals) between two dates, up to a budget the brokerage funds. `team` aims it at one team; a team leader's is always for their team (403 without **Run bonus campaigns**).
+         */
+        post: operations["brokerage.rewards.campaigns.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/organisation/rewards/campaigns/{campaign}/end": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** End a campaign now */
+        post: operations["brokerage.rewards.campaigns.end"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/role-play": {
         parameters: {
             query?: never;
@@ -9633,6 +9710,24 @@ export interface components {
          * @enum {string}
          */
         CalendarMode: "full" | "busy" | "off";
+        /**
+         * CampaignRequest
+         * @description A bonus campaign (A13.3a), for the whole brokerage or one team (B21.5).
+         */
+        CampaignRequest: {
+            title: string;
+            /** @enum {string} */
+            goal: "conversations" | "ce_lesson" | "follow_ups" | "post" | "all";
+            /** @enum {integer} */
+            multiplier: "2" | "3";
+            /** Format: date */
+            starts_on: string;
+            /** Format: date */
+            ends_on: string;
+            budget: number;
+            /** @description A team of the brokerage (checked by BonusCampaigns); empty for everyone. */
+            team?: number | null;
+        };
         /** CatalogueItemResource */
         CatalogueItemResource: {
             /** @description The tool's register id, for example `follow-up-boss`. */
@@ -10029,7 +10124,7 @@ export interface components {
          * @description The duties an office admin or team leader has (A15.2).
          */
         DutiesRequest: {
-            duties: ("approve_posts" | "answer_escalations" | "manage_policies" | "sponsor_agents" | "approve_coordinators")[];
+            duties: ("approve_posts" | "answer_escalations" | "manage_policies" | "sponsor_agents" | "approve_coordinators" | "run_campaigns")[];
         };
         /**
          * EventRequest
@@ -10282,6 +10377,13 @@ export interface components {
             snippet: string;
             /** @enum {string} */
             match: "keyword" | "meaning" | "both";
+        };
+        /**
+         * LeaderboardRequest
+         * @description Show me on the community's leaderboard, or not (B21.5).
+         */
+        LeaderboardRequest: {
+            on: boolean;
         };
         /**
          * LibraryGroup
@@ -11763,6 +11865,7 @@ export type SchemaBrokerageRuleRequest = components['schemas']['BrokerageRuleReq
 export type SchemaBusinessDetailsRequest = components['schemas']['BusinessDetailsRequest'];
 export type SchemaCalendarEventResource = components['schemas']['CalendarEventResource'];
 export type SchemaCalendarMode = components['schemas']['CalendarMode'];
+export type SchemaCampaignRequest = components['schemas']['CampaignRequest'];
 export type SchemaCatalogueItemResource = components['schemas']['CatalogueItemResource'];
 export type SchemaCatalogueStatus = components['schemas']['CatalogueStatus'];
 export type SchemaCategoryRequestRequest = components['schemas']['CategoryRequestRequest'];
@@ -11809,6 +11912,7 @@ export type SchemaInviteAgentRequest = components['schemas']['InviteAgentRequest
 export type SchemaInviteCodeRequest = components['schemas']['InviteCodeRequest'];
 export type SchemaJoinRequest = components['schemas']['JoinRequest'];
 export type SchemaKnowledgeHitResource = components['schemas']['KnowledgeHitResource'];
+export type SchemaLeaderboardRequest = components['schemas']['LeaderboardRequest'];
 export type SchemaLibraryGroup = components['schemas']['LibraryGroup'];
 export type SchemaLicenceFixRequest = components['schemas']['LicenceFixRequest'];
 export type SchemaLicenceResource = components['schemas']['LicenceResource'];
@@ -19144,6 +19248,31 @@ export interface operations {
                                 attended: number;
                                 mine: string | null;
                             }[];
+                            leaderboard: {
+                                month: {
+                                    rank: number;
+                                    name: string;
+                                    points: number;
+                                    me: boolean;
+                                }[];
+                                all_time: {
+                                    rank: number;
+                                    name: string;
+                                    points: number;
+                                    me: boolean;
+                                }[];
+                                me: {
+                                    month: number;
+                                    all_time: number;
+                                    rank: number | null;
+                                    on_leaderboard: boolean;
+                                } | null;
+                                rules: {
+                                    post: number;
+                                    posts_a_day: number;
+                                    attended: number;
+                                };
+                            };
                         };
                         results: {
                             members: number;
@@ -19651,6 +19780,31 @@ export interface operations {
                                 attended: number;
                                 mine: string | null;
                             }[];
+                            leaderboard: {
+                                month: {
+                                    rank: number;
+                                    name: string;
+                                    points: number;
+                                    me: boolean;
+                                }[];
+                                all_time: {
+                                    rank: number;
+                                    name: string;
+                                    points: number;
+                                    me: boolean;
+                                }[];
+                                me: {
+                                    month: number;
+                                    all_time: number;
+                                    rank: number | null;
+                                    on_leaderboard: boolean;
+                                } | null;
+                                rules: {
+                                    post: number;
+                                    posts_a_day: number;
+                                    attended: number;
+                                };
+                            };
                         };
                     };
                 };
@@ -19676,6 +19830,47 @@ export interface operations {
                 content: {
                     "application/json": {
                         left: boolean;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "communities.leaderboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                community: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LeaderboardRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        on: boolean;
                     };
                 };
             };
@@ -34362,6 +34557,160 @@ export interface operations {
             };
             401: components["responses"]["AuthenticationException"];
             422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "brokerage.rewards": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            brokerage: string;
+                            team: string | null;
+                            can_run: boolean;
+                            teams: {
+                                id: number;
+                                name: string;
+                            }[];
+                            campaigns: {
+                                id: string;
+                                title: string;
+                                goal: string;
+                                multiplier: number;
+                                starts_on: string;
+                                ends_on: string;
+                                budget: number;
+                                spent: number;
+                                active: boolean;
+                                closed: boolean;
+                                team: string | null;
+                            }[];
+                            statements: {
+                                owed: number;
+                                current: {
+                                    month: string;
+                                    campaign_points: number;
+                                    session_points: number;
+                                    total_points: number;
+                                    lines: {
+                                        kind: string;
+                                        label: string;
+                                        team: string | null;
+                                        count: number;
+                                        points: number;
+                                    }[];
+                                };
+                                statements: {
+                                    id: string;
+                                    month: string;
+                                    campaign_points: number;
+                                    session_points: number;
+                                    total_points: number;
+                                    lines: {
+                                        kind: string;
+                                        label: string;
+                                        team: string | null;
+                                        count: number;
+                                        points: number;
+                                    }[];
+                                    status: string;
+                                    closed_at: string;
+                                    paid_at: string | null;
+                                    payment_note: string | null;
+                                }[];
+                            } | null;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+        };
+    };
+    "brokerage.rewards.campaigns.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CampaignRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "brokerage.rewards.campaigns.end": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                campaign: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        ended: boolean;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
             /** @description Too many requests */
             429: {
                 headers: {

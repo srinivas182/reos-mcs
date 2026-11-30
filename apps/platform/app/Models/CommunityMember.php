@@ -16,6 +16,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $user_id
  * @property string $role owner or member
  * @property string $via owner, link or qr
+ * @property bool $on_leaderboard whether the member shows on the leaderboard (B21.5)
  * @property Carbon $joined_at
  * @property Carbon|null $left_at
  * @property-read Community $community
@@ -25,11 +26,13 @@ final class CommunityMember extends Model
 {
     public $timestamps = false;
 
-    protected $fillable = ['community_id', 'user_id', 'role', 'via', 'joined_at', 'left_at'];
+    protected $attributes = ['on_leaderboard' => true];
+
+    protected $fillable = ['community_id', 'user_id', 'role', 'via', 'on_leaderboard', 'joined_at', 'left_at'];
 
     protected function casts(): array
     {
-        return ['joined_at' => 'datetime', 'left_at' => 'datetime'];
+        return ['on_leaderboard' => 'boolean', 'joined_at' => 'datetime', 'left_at' => 'datetime'];
     }
 
     /** @return BelongsTo<Community, $this> */

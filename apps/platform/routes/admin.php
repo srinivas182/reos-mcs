@@ -34,6 +34,7 @@ use App\Http\Controllers\Admin\ProviderLicenceReviewController;
 use App\Http\Controllers\Admin\StateController;
 use App\Http\Controllers\Admin\StateRuleController;
 use App\Http\Controllers\Admin\TenantController;
+use App\Http\Controllers\Admin\TenantPointsStatementController;
 use App\Http\Controllers\Admin\TenantSponsorCodeController;
 use App\Http\Controllers\Admin\TenantSupportController;
 use App\Http\Middleware\ConfirmIdentity;
@@ -150,6 +151,8 @@ Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:tenants.m
         Route::post('{tenant}/codes', [TenantSponsorCodeController::class, 'store'])->whereNumber('tenant')->middleware('throttle:30,1,admin-tenants-codes')->name('codes.store');
         // Sponsor pools (B5.3): credits and seats the tenant paid for.
         Route::post('{tenant}/pool', [TenantSponsorCodeController::class, 'fund'])->whereNumber('tenant')->middleware('throttle:30,1,admin-tenants-pool')->name('pool.fund');
+        // Points statements (B21.5): REOS marks a brokerage's statement paid.
+        Route::post('{tenant}/points-statements/{statement}/paid', [TenantPointsStatementController::class, 'paid'])->whereNumber('tenant')->whereUuid('statement')->middleware('throttle:30,1,admin-tenants-points')->name('points-statements.paid');
         Route::delete('{tenant}/codes/{code}', [TenantSponsorCodeController::class, 'destroy'])->whereNumber('tenant')->whereNumber('code')->middleware('throttle:30,1,admin-tenants-codes')->name('codes.destroy');
         Route::post('{tenant}/support/start', [TenantSupportController::class, 'start'])->whereNumber('tenant')->middleware('throttle:10,1,admin-tenants-support-start')->name('support.start');
     });
