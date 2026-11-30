@@ -38,7 +38,7 @@ final readonly class ApprovalFallbacks
     public function forBrokerage(Organisation $brokerage): int
     {
         $limit = ApprovalsQueue::fallbackHours($brokerage);
-        $overdue = array_filter($this->queue->items($brokerage, null, true, true, $limit), static fn (array $i): bool => $i['overdue']);
+        $overdue = array_filter($this->queue->items($brokerage, null, true, true, $limit, true), static fn (array $i): bool => $i['overdue']);
 
         if ($overdue === []) {
             return 0;
@@ -55,7 +55,11 @@ final readonly class ApprovalFallbacks
                 continue;
             }
 
-            $duty = $item['kind'] === 'question' ? 'answer_escalations' : 'approve_posts';
+            $duty = match ($item['kind']) {
+                'question' => 'answer_escalations',
+                'coordinator' => 'approve_coordinators',
+                default => 'approve_posts',
+            };
             $to = $users->filter(fn (User $u): bool => $this->staff->can($u, $brokerage, $duty));
 
             foreach ($to as $user) {

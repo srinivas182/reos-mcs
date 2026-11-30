@@ -1,13 +1,14 @@
 import type { ApprovalsQueueData } from './types';
 
-/** Lone Star Realty's queue on a Monday morning (A15.3): a post past the limit, a page and a question. */
+/** Lone Star Realty's queue on a Monday morning (A15.3): a post past the limit, a page, a question and a coordinator request (A21.1). */
 export const loneStarQueue: ApprovalsQueueData = {
     brokerage: 'Lone Star Realty',
     scope: 'brokerage',
     team: null,
     fallback_hours: 4,
-    can: { posts: true, questions: true, settings: true },
-    counts: { posts: 1, pages: 1, questions: 1, overdue: 1 },
+    coordinator_approval: true,
+    can: { posts: true, questions: true, coordinators: true, settings: true },
+    counts: { posts: 1, pages: 1, questions: 1, coordinators: 1, overdue: 1 },
     items: [
         {
             kind: 'post',
@@ -59,6 +60,29 @@ export const loneStarQueue: ApprovalsQueueData = {
                 answer: 'Referral fees go through the brokerage. A license holder may not pay an unlicensed person for a referral.',
                 reason: 'money',
                 deal: null,
+            },
+        },
+        {
+            kind: 'coordinator',
+            id: '01936f0e-0000-7000-8000-000000000004',
+            agent: 'James Miller',
+            summary: 'Brooks Closings · 1302 Live Oak St',
+            waiting_since: '2026-11-30T08:30:00-06:00',
+            hours: 0.5,
+            overdue: false,
+            detail: {
+                id: '01936f0e-0000-7000-8000-000000000004',
+                agent: 'James Miller',
+                coordinator: 'Tina Brooks',
+                business: 'Brooks Closings',
+                property: '1302 Live Oak St',
+                stage: 'under_contract',
+                switches: {
+                    dates: true,
+                    documents: true,
+                    parties: true,
+                    messages: false,
+                },
             },
         },
     ],

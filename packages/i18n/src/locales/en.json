@@ -2465,7 +2465,10 @@
         "privacy.appeal_decided": "Decided a privacy appeal",
         "integration.certified": "Ran an integration's certification",
         "integration.review_updated": "Updated a partner review",
-        "problem_report.triaged": "Triaged a problem report"
+        "problem_report.triaged": "Triaged a problem report",
+        "coordinator.requested": "Asked the broker to approve a coordinator share",
+        "coordinator.approved": "Approved a coordinator share",
+        "coordinator.declined": "Sent back a coordinator share"
       }
     }
   },
@@ -5878,8 +5881,8 @@
       "policy_question": "Agent questions for the broker",
       "policy_answer": "Your broker's answers",
       "contract_review": "Contract reviews",
-      "post_approval": "Post approvals",
-      "post_decision": "Your broker's decisions on posts",
+      "post_approval": "Approvals",
+      "post_decision": "Your broker's decisions",
       "celebration": "Celebration posts",
       "agent_feedback": "Feedback from agents",
       "new_lead": "New leads",
@@ -11508,7 +11511,8 @@
         "approve_posts": "Approve posts",
         "answer_escalations": "Answer agents' questions",
         "manage_policies": "Manage policies",
-        "sponsor_agents": "Bring in and invite agents"
+        "sponsor_agents": "Bring in and invite agents",
+        "approve_coordinators": "Approve coordinator shares"
       },
       "team": "Team: {{team}}",
       "all": "Can do everything",
@@ -11558,7 +11562,8 @@
         "all": "All",
         "post": "Posts",
         "page": "Pages",
-        "question": "Questions"
+        "question": "Questions",
+        "coordinator": "Coordinators"
       },
       "filterLabel": "Show",
       "counts": "{{posts}} posts · {{pages}} pages · {{questions}} questions",
@@ -11567,7 +11572,8 @@
       "kinds": {
         "post": "Post",
         "page": "Public page",
-        "question": "Question"
+        "question": "Question",
+        "coordinator": "Coordinator request"
       },
       "waited": "Waiting {{hours}} working hours",
       "waitedNew": "Just arrived",
@@ -11603,7 +11609,12 @@
         "hours": "Working hours to wait",
         "hoursHint": "Working hours are 8 AM to 6 PM Central, Monday to Friday.",
         "save": "Save",
-        "saved": "Fallback set to {{count}} working hours."
+        "saved": "Fallback set to {{count}} working hours.",
+        "coordinatorTitle": "Coordinator shares",
+        "coordinatorLabel": "Ask before an agent shares a deal with a transaction coordinator",
+        "coordinatorHint": "While this is on, the coordinator sees nothing until you, or an office admin who approves coordinator shares, approves it here.",
+        "coordinatorOn": "Coordinator shares now come to Approvals first.",
+        "coordinatorOff": "Agents share deals with coordinators without approval."
       },
       "errors": {
         "action": "That action doesn't fit this item.",
@@ -11614,7 +11625,8 @@
         "title": {
           "post": "{{agent}}'s post is still waiting",
           "page": "{{agent}}'s public page is still waiting",
-          "question": "{{agent}}'s question is still waiting"
+          "question": "{{agent}}'s question is still waiting",
+          "coordinator": "{{agent}}'s coordinator request is still waiting"
         },
         "body": "It has waited more than {{hours}} working hours. Open Approvals to clear it.",
         "open": "Open Approvals"
@@ -11625,7 +11637,12 @@
         "waiting_other": "{{count}} waiting",
         "review": "Review",
         "back": "Approvals"
-      }
+      },
+      "countsCoordinators_one": "{{count}} coordinator request",
+      "countsCoordinators_other": "{{count}} coordinator requests",
+      "coordinatorWants": "{{agent}} wants to share {{property}} with {{coordinator}} of {{business}}.",
+      "coordinatorParts": "They would see:",
+      "coordinatorRest": "Everything else stays hidden, and access ends at closing."
     },
     "oversight": {
       "title": "Agents and deals",
@@ -12059,11 +12076,24 @@
       "ended": {
         "closed": "Access ended at closing",
         "cancelled": "Access ended: the deal was canceled",
-        "removed": "Access ended: removed"
+        "removed": "Access ended: removed",
+        "declined": "Sent back by your broker"
       },
       "none": "No coordinators yet",
       "noneHint": "Connect with a transaction coordinator in Service providers, then share deals with them here.",
-      "closedNote": "Closed and canceled deals can't be shared."
+      "closedNote": "Closed and canceled deals can't be shared.",
+      "pending": "Waiting for your broker's approval",
+      "note": "Your broker's note: {{note}}",
+      "approvalNote": "Your brokerage approves coordinator shares first. The coordinator sees the deal once your broker approves.",
+      "requested": "Sent to your broker. {{name}} sees the deal once it's approved."
+    },
+    "approval": {
+      "requestedTitle": "{{agent}} wants to share a deal with a coordinator",
+      "requestedBody": "{{property}}, with {{coordinator}}. Approve it or send it back in Approvals.",
+      "review": "Review it",
+      "approvedTitle": "Your broker approved sharing {{property}}",
+      "approvedBody": "{{coordinator}} can see it now.",
+      "declinedTitle": "Your broker sent back sharing {{property}}"
     }
   },
   "communities": {

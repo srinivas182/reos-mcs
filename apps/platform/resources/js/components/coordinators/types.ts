@@ -6,13 +6,18 @@ export type ShareRow = {
     id: string;
     coordinator: string;
     switches: Switches;
-    status: string;
+    /** pending: waiting for the broker (A21.1); declined: sent back */
+    status: 'pending' | 'active' | 'ended' | 'declined';
     end_reason: string | null;
     ended_at: string | null;
+    /** The broker's note on a share they sent back. */
+    note: string | null;
 };
 
 export type DealCoordinators = {
     coordinators: { id: number; name: string; business: string }[];
+    /** The brokerage approves coordinator shares first (A21.1). */
+    approval: boolean;
     shares: ShareRow[];
 };
 

@@ -15,7 +15,7 @@ use Illuminate\Notifications\Messages\MailMessage;
  */
 final class ApprovalOverdue extends CentreNotification
 {
-    /** @param  'post'|'page'|'question'  $itemKind */
+    /** @param  'post'|'page'|'question'|'coordinator'  $itemKind */
     public function __construct(public readonly string $itemKind, public readonly string $agent, public readonly int $hours) {}
 
     public function kind(): NotificationKind

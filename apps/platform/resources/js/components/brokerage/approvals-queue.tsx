@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import { postJson, putJson } from '@/lib/content';
 import { cn } from '@/lib/utils';
@@ -115,6 +116,15 @@ export function ApprovalsQueue({
         ...(queue.can.questions
             ? [{ key: 'question' as const, count: queue.counts.questions }]
             : []),
+        ...(queue.can.coordinators &&
+        (queue.coordinator_approval || queue.counts.coordinators > 0)
+            ? [
+                  {
+                      key: 'coordinator' as const,
+                      count: queue.counts.coordinators,
+                  },
+              ]
+            : []),
     ];
 
     const choose = (item: ApprovalItem | null) => {
@@ -174,7 +184,12 @@ export function ApprovalsQueue({
     return (
         <div className="space-y-6">
             <p className="flex flex-wrap items-center gap-3 text-base text-muted-foreground">
-                <span>{t('brokerage.approvals.counts', queue.counts)}</span>
+                <span>
+                    {t('brokerage.approvals.counts', queue.counts)}
+                    {queue.counts.coordinators > 0
+                        ? ` · ${t('brokerage.approvals.countsCoordinators', { count: queue.counts.coordinators })}`
+                        : null}
+                </span>
                 {queue.counts.overdue > 0 ? (
                     <span className="inline-flex items-center gap-1 rounded-full bg-reos-tone-warning-bg px-3 py-1 text-reos-tone-warning-fg">
                         <TriangleAlert aria-hidden className="size-4" />
@@ -426,6 +441,51 @@ export function ApprovalsQueue({
                         </p>
                         <InputError message={errors.fallback_hours} />
                     </form>
+                    <div className="space-y-2 border-t border-border pt-4">
+                        <h3 className="font-medium">
+                            {t('brokerage.approvals.settings.coordinatorTitle')}
+                        </h3>
+                        <div className="flex min-h-12 items-center justify-between gap-4">
+                            <Label htmlFor={`${ids}-coordinators`}>
+                                {t(
+                                    'brokerage.approvals.settings.coordinatorLabel',
+                                )}
+                            </Label>
+                            <Switch
+                                id={`${ids}-coordinators`}
+                                checked={queue.coordinator_approval}
+                                disabled={busy}
+                                aria-describedby={`${ids}-coordinators-hint`}
+                                onCheckedChange={(on) => {
+                                    setBusy(true);
+                                    putJson<{ data: ApprovalsQueueData }>(
+                                        routes.settings,
+                                        { coordinator_approval: on },
+                                    )
+                                        .then((res) => {
+                                            setQueue(res.data);
+                                            toast.success(
+                                                t(
+                                                    on
+                                                        ? 'brokerage.approvals.settings.coordinatorOn'
+                                                        : 'brokerage.approvals.settings.coordinatorOff',
+                                                ),
+                                            );
+                                        })
+                                        .catch((err: unknown) =>
+                                            setErrors(errorOf(err)),
+                                        )
+                                        .finally(() => setBusy(false));
+                                }}
+                            />
+                        </div>
+                        <p
+                            id={`${ids}-coordinators-hint`}
+                            className="text-sm text-muted-foreground"
+                        >
+                            {t('brokerage.approvals.settings.coordinatorHint')}
+                        </p>
+                    </div>
                 </section>
             ) : null}
         </div>
@@ -492,6 +552,42 @@ function Detail({ item }: { item: ApprovalItem }) {
                         })}
                     </p>
                 ) : null}
+            </div>
+        );
+    }
+
+    if (item.kind === 'coordinator') {
+        const switches =
+            typeof d.switches === 'object' && d.switches !== null
+                ? (d.switches as Record<string, unknown>)
+                : {};
+        const parts = (['dates', 'documents', 'parties', 'messages'] as const)
+            .filter((p) => switches[p] === true)
+            .map((p) => t(`coordinators.share.parts.${p}`));
+
+        return (
+            <div className="space-y-3">
+                <p className="text-base">
+                    {t('brokerage.approvals.coordinatorWants', {
+                        agent: item.agent,
+                        property: text(d.property) ?? '',
+                        coordinator: text(d.coordinator) ?? '',
+                        business: text(d.business) ?? '',
+                    })}
+                </p>
+                <div className="space-y-1">
+                    <h3 className="font-medium">
+                        {t('brokerage.approvals.coordinatorParts')}
+                    </h3>
+                    <ul className="list-disc space-y-1 pl-5 text-base">
+                        {parts.map((p) => (
+                            <li key={p}>{p}</li>
+                        ))}
+                    </ul>
+                </div>
+                <p className="text-base text-muted-foreground">
+                    {t('brokerage.approvals.coordinatorRest')}
+                </p>
             </div>
         );
     }

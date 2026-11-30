@@ -1,16 +1,17 @@
 import { router, useFocusEffect } from 'expo-router';
-import { ClipboardCheck, FileText, Globe, MessageCircleQuestion, TriangleAlert } from 'lucide-react-native';
+import { ClipboardCheck, FileText, Globe, MessageCircleQuestion, TriangleAlert, UserCheck } from 'lucide-react-native';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { itemsFor, loadApprovals, type ApprovalKind, type Approvals } from '@/lib/brokerage';
 import { Callout, EmptyState, Icon, ListRow, PillGroup, Screen, Text, TitleBar } from '@/ui';
 
-const ICONS = { post: FileText, page: Globe, question: MessageCircleQuestion } as const;
+const ICONS = { post: FileText, page: Globe, question: MessageCircleQuestion, coordinator: UserCheck } as const;
 
 /**
  * Approvals on the phone (A15.3, broker journey screens 7 and 10): posts,
- * public pages and escalated questions, oldest first; tap one to review it.
+ * public pages, escalated questions and coordinator requests (A21.1), oldest
+ * first; tap one to review it.
  */
 export default function ApprovalsScreen() {
   const { t } = useTranslation();
@@ -33,6 +34,9 @@ export default function ApprovalsScreen() {
             ]
           : []),
         ...(queue.can.questions ? [{ value: 'question' as const, label: `${t('brokerage.approvals.filters.question')} (${queue.counts.questions})` }] : []),
+        ...(queue.can.coordinators && (queue.coordinator_approval || queue.counts.coordinators > 0)
+          ? [{ value: 'coordinator' as const, label: `${t('brokerage.approvals.filters.coordinator')} (${queue.counts.coordinators})` }]
+          : []),
       ]
     : [];
   const shown = queue ? itemsFor(queue, filter) : [];

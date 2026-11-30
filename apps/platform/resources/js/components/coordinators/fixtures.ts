@@ -6,6 +6,7 @@ export const dealCoordinators: DealCoordinators = {
         { id: 41, name: 'Tina Brooks', business: 'Brooks Closings' },
         { id: 42, name: 'Omar Diaz', business: 'Omar Diaz' },
     ],
+    approval: false,
     shares: [
         {
             id: '01a2223d-9b3e-7ee5-91ce-c06e7eb2f4ab',
@@ -19,6 +20,7 @@ export const dealCoordinators: DealCoordinators = {
             status: 'active',
             end_reason: null,
             ended_at: null,
+            note: null,
         },
         {
             id: '01a2223d-9b3e-7ee5-91ce-c06e7eb2f4ac',
@@ -32,6 +34,22 @@ export const dealCoordinators: DealCoordinators = {
             status: 'ended',
             end_reason: 'removed',
             ended_at: '2026-11-20T15:00:00Z',
+            note: null,
+        },
+    ],
+};
+
+/** Lone Star Realty approves coordinator shares first (A21.1): Tina waits for Linda; Omar was sent back. */
+export const dealCoordinatorsWaiting: DealCoordinators = {
+    ...dealCoordinators,
+    approval: true,
+    shares: [
+        { ...dealCoordinators.shares[0]!, status: 'pending' },
+        {
+            ...dealCoordinators.shares[1]!,
+            status: 'declined',
+            end_reason: 'declined',
+            note: 'Use our in-house coordinator for listings.',
         },
     ],
 };

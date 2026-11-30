@@ -11,7 +11,8 @@ const REASONS = ['unclear', 'money', 'legal', 'asked'] as const;
 /**
  * Review one item on the phone (A15.3, broker journey screens 8, 9, 11 and
  * 12): a post with its advertising checks, a public page, or an agent's
- * question with the virtual broker's answer.
+ * question with the virtual broker's answer, or a coordinator request with
+ * what the coordinator would see (A21.1).
  */
 export default function ReviewScreen() {
   const { t } = useTranslation();
@@ -51,6 +52,13 @@ export default function ReviewScreen() {
         })
       : [];
   };
+  // What the coordinator would see (A21.1).
+  const sharedParts = (current: ApprovalItem) => {
+    const v = current.detail.switches;
+    const on = typeof v === 'object' && v !== null ? (v as Record<string, unknown>) : {};
+
+    return (['dates', 'documents', 'parties', 'messages'] as const).filter((p) => on[p] === true);
+  };
   const reason = (current: ApprovalItem) => REASONS.find((r) => r === current.detail.reason) ?? null;
 
   return (
@@ -83,6 +91,23 @@ export default function ReviewScreen() {
               <>
                 <Text>{detailText(item, 'bio') ?? ''}</Text>
                 {detailText(item, 'url') ? <Button variant="secondary" label={t('brokerage.approvals.openPage')} onPress={() => void WebBrowser.openBrowserAsync(detailText(item, 'url') ?? '')} /> : null}
+              </>
+            ) : null}
+            {item.kind === 'coordinator' ? (
+              <>
+                <Text>
+                  {t('brokerage.approvals.coordinatorWants', {
+                    agent: item.agent,
+                    property: detailText(item, 'property') ?? '',
+                    coordinator: detailText(item, 'coordinator') ?? '',
+                    business: detailText(item, 'business') ?? '',
+                  })}
+                </Text>
+                <SectionTitle>{t('brokerage.approvals.coordinatorParts')}</SectionTitle>
+                {sharedParts(item).map((part) => (
+                  <Text key={part}>{`• ${t(`coordinators.share.parts.${part}`)}`}</Text>
+                ))}
+                <Text tone="muted">{t('brokerage.approvals.coordinatorRest')}</Text>
               </>
             ) : null}
             {item.kind === 'question' ? (

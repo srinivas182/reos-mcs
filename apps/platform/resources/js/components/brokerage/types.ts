@@ -130,7 +130,7 @@ export type StaffPerson = {
     editable: boolean;
 };
 
-export type ApprovalKind = 'post' | 'page' | 'question';
+export type ApprovalKind = 'post' | 'page' | 'question' | 'coordinator';
 
 export type ApprovalItem = {
     kind: ApprovalKind;
@@ -148,11 +148,19 @@ export type ApprovalsQueueData = {
     scope: 'brokerage' | 'team';
     team: string | null;
     fallback_hours: number;
-    can: { posts: boolean; questions: boolean; settings: boolean };
+    /** Coordinator shares need approval (A21.1). */
+    coordinator_approval: boolean;
+    can: {
+        posts: boolean;
+        questions: boolean;
+        coordinators: boolean;
+        settings: boolean;
+    };
     counts: {
         posts: number;
         pages: number;
         questions: number;
+        coordinators: number;
         overdue: number;
     };
     items: ApprovalItem[];

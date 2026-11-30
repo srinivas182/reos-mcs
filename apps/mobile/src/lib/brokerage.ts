@@ -108,14 +108,14 @@ export type ApprovalItem = Approvals['items'][number];
 export type ApprovalKind = ApprovalItem['kind'];
 export type ApprovalAction = 'approve' | 'return' | 'answer';
 
-/** One approvals queue (A15.3): posts, public pages and escalated questions, oldest first. */
+/** One approvals queue (A15.3): posts, public pages, escalated questions and coordinator requests (A21.1), oldest first. */
 export async function loadApprovals(): Promise<Approvals | null> {
   const { data } = await api().GET('/organisation/approvals');
 
   return data ? data.data : null;
 }
 
-/** Approve or send back a post or page, or answer a question; returns the queue. */
+/** Approve or send back a post, page or coordinator request, or answer a question; returns the queue. */
 export async function clearItem(item: Pick<ApprovalItem, 'kind' | 'id'>, action: ApprovalAction, text: string | null, addToKnowledge = false): Promise<Approvals> {
   const { data, error } = await api().POST('/organisation/approvals/{kind}/{item}', {
     params: { path: { kind: item.kind, item: item.id } },

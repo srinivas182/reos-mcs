@@ -656,7 +656,7 @@ Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:organisat
     Route::get('organisation/reports', ReportsPageController::class)->name('reports.index');
     // One approvals queue (A15.3): posts, public pages and escalated questions.
     Route::get('organisation/approvals', ApprovalsPageController::class)->name('approvals.index');
-    Route::post('organisation/approvals/{kind}/{item}', [ApprovalsController::class, 'act'])->whereIn('kind', ['post', 'page', 'question'])->where('item', '[A-Za-z0-9-]{1,80}')->middleware('throttle:60,1,approvals-act')->name('approvals.act');
+    Route::post('organisation/approvals/{kind}/{item}', [ApprovalsController::class, 'act'])->whereIn('kind', ['post', 'page', 'question', 'coordinator'])->where('item', '[A-Za-z0-9-]{1,80}')->middleware('throttle:60,1,approvals-act')->name('approvals.act');
     Route::put('organisation/approvals/settings', [ApprovalsController::class, 'settings'])->middleware('throttle:20,1,approvals-settings')->name('approvals.settings');
     Route::middleware('throttle:30,1,policy-rules')->group(function () {
         Route::post('organisation/policies/rules', [PoliciesController::class, 'store'])->name('policies.rules.store');

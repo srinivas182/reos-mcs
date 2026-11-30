@@ -1,0 +1,133 @@
+# Sprint 21 spec: The carried-forward backlog
+
+- **Dates:** plan Sep 13 – Sep 24, 2027; built from 30 November 2026.
+- **Phase:** 6, after the pilot launch.
+- **Sources:** the items carried forward from Sprints 15 to 18 (each spec's wrap-up), which need no AWS, vendor or regulator.
+- **Gate:** none. Each item is done when its done-when below passes in CI.
+
+## 0. When this ships
+
+Sprint 21 falls in the pilot's hypercare (Sep 14–27, `docs/operations/launch.md` §4), when only fixes reach production. Each item is built now and merged with "CI result" green, then released after hypercare ends, one at a time, with `reos:launch:check` after each.
+
+Items that wait on someone outside REOS stay in the AWS phase or with their owner, not in this sprint:
+
+| Item | Waiting on |
+| --- | --- |
+| Membership API drivers (RAMCO, Rapattoni, GrowthZone) | Partner sandboxes |
+| TREC's live CE Posting | TREC granting access |
+| Connector certification | Partner sandboxes and reviews |
+| Intuit's production assessment | Intuit |
+| `provider_network` by state | The RESPA counsel review |
+| Sponsorship changes outside Texas | Those states' regulator files |
+
+## 1. Dependencies
+
+- None outside the repo.
+- Coordinators (B17.1) and the approvals queue (A15.3) for A21.1–A21.2.
+- The compliance engine (B12.1) for A21.3.
+- The provider network (B15–B16) for B21.4.
+- Rewards and communities (A17.1, B17.2) and billing (B18) for B21.5.
+- Invites (A15.1, B17) for C21.6.
+- Association events (A18.1) and payouts (A10) for C21.7.
+
+## 2. Market leaders: what they do, where they fall short, what we do
+
+| Area | What leaders do | Where it falls short | REOS |
+| --- | --- | --- | --- |
+| Coordinators | dotloop gives transaction coordinators their own login and an admin account to act on behalf of agents. A coordinator submits files to the brokerage for approval on Business+ plans | The coordinator needs an account, and once they're in, the brokerage doesn't decide which deal data a coordinator outside it may see | **The broker approves a share** with an outside coordinator in the one approvals queue, with what will be shared beside it. **Coordinators not on REOS** get an email link to that one file, only the parts the agent switched on, ending at closing. Agents share from the phone too |
+| Advertising compliance | Fair-housing checkers (BrokerHalo, RealComply and MLS listing checkers) screen English listing text, often after it's live | Texas has many Spanish-speaking buyers and agents, but Spanish ads aren't checked | **Spanish posts are checked with the same Texas rules,** with Spanish phrase lists, before they're published, and agents get the fix in Spanish. Working hours follow each agent's time zone |
+| Provider results | Lenders and trades get leads or clicks from portals, reported as spend | Providers can't see what their profile and responses actually bring them | **Results**: requests, response times, connections and agents over time, from REOS's own data, with no referral fees counted (RESPA) |
+| Rewards | Brokerage-wide contests and leaderboards in CRMs | Teams can't run their own; mentors' redeemed points aren't billed to anyone | **Team bonus campaigns,** **redeemed points on the brokerage's invoice,** and **community points and leaderboards** |
+| Invites | QR codes open a web page, and the person installs the app and starts again | The link is lost between the web and the app | **Universal links** (iOS) and App Links (Android) open an invite in the app when it's installed, and the web page when it isn't |
+| Association events | Associations sell event tickets through Eventbrite, Square or Picatic, or their membership system's registration module, which AEs call hard to use. Data is typed back in by hand | Two systems, fees per ticket, and no CE credit or member price | **Paid events in REOS:** a member price and a public price, checkout through REOS billing, CE credit on attendance, and no re-typing |
+| School payouts | Schools split revenue with instructors by spreadsheet | One split for every instructor | **A split per instructor,** shown on their earnings and used in payouts |
+
+## 3. Sub-sprints
+
+### A21.1 Coordinator requests in the approvals queue
+
+- A brokerage chooses whether sharing a deal with a coordinator needs the broker's approval (off by default; designated broker only, audited).
+- While on, a new share is a request in the one approvals queue (A15.3): who, which deal, and which parts. The broker approves it or sends it back with a note. The coordinator sees nothing until it's approved.
+- **Done when:** with approval on, James's share of 1302 Live Oak St with Tina Brooks waits in Linda's queue, and Tina sees it only after Linda approves.
+- **As built, A21.1** (ADR 0105):
+  - **Setting:** **Coordinator shares** in Approvals' settings: "Ask before an agent shares a deal with a transaction coordinator". Off by default, designated broker only, audited.
+  - **Flow:** while the setting is on, a new share is `pending`. Brokers with the new **Approve coordinator shares** duty are told. The agent sees **Waiting for your broker's approval**, and the coordinator sees nothing.
+    - **Approving** makes it live and tells the coordinator.
+    - **Sending back** needs a note, which the agent sees on the deal and in a notification.
+    - **A deal that closes** ends a waiting share.
+  - **Queue:** a fourth kind, `coordinator`, on the web and the broker's phone. It shows the agent, the coordinator and business, the deal, and the parts they would see. It has a filter and a count. Team leaders see only their team's requests, and overdue ones go to the office admins with the duty.
+  - **API:**
+    - `PUT /api/v1/organisation/approvals/settings` takes `coordinator_approval`;
+    - `POST /api/v1/organisation/approvals/coordinator/{id}` approves or sends back;
+    - the queue has `coordinator_approval`, `can.coordinators` and `counts.coordinators`;
+    - a deal's coordinators have `approval` and each share's `note`;
+    - sharing returns `status`.
+  - **Data:** `deal_shares` gains `decided_by`, `decided_at` and `decision_note`, with statuses `pending` and `declined`. `approval_fallbacks.kind` is now 16 characters.
+  - **Other changes:** the notification kinds "Post approvals" and "Your broker's decisions on posts" are renamed "Approvals" and "Your broker's decisions". The duties request now accepts all five duties (it capped them at four). The deals help article explains it in both languages.
+  - **Tests:**
+    - Pest: `Coordinators/CoordinatorApprovalTest` (6);
+    - web: the approvals queue and the share panel, plus a story;
+    - phone: `approvals.test.tsx`.
+
+### A21.2 Coordinators outside REOS, and sharing from the phone
+
+- An agent can share with a coordinator who isn't on REOS, by email. The coordinator gets a link to that one file, read-only, with only the parts that are switched on. Access ends at closing, as for coordinators on REOS. The link is a one-time sign-in that expires.
+- Agents share, change and remove coordinators from the phone.
+- **Done when:** a coordinator with only an email opens the file from their link, and loses it when the deal closes.
+
+### A21.3 Spanish advertising compliance, and time zones beyond Texas
+
+- The compliance engine detects Spanish posts and checks them against the Texas rules with Spanish phrase lists, with each fix in Spanish.
+- Working hours, quiet hours and routing use each person's time zone, not Central for everyone.
+- **Done when:** a Spanish post with a steering phrase is held with a Spanish fix, and an agent in El Paso (Mountain time) isn't messaged at 8 a.m. Central.
+
+### B21.4 Provider results
+
+- Providers see results over time: requests received, response time, connections and the agents they work with. Referral fees are never counted (RESPA).
+- **Done when:** a provider's results match their requests and connections.
+
+### B21.5 Rewards: team campaigns, billing redeemed points, community points
+
+- Team leaders run bonus campaigns for their team.
+- Points redeemed with mentors go on the brokerage's monthly invoice.
+- Communities earn points and have leaderboards.
+- **Done when:** a team campaign counts only its team, and a brokerage's invoice shows the points its agents redeemed.
+
+### C21.6 Universal links for invite QR codes
+
+- Invite links and QR codes open the phone app when it's installed (iOS universal links, Android App Links), and the web page when it isn't.
+- **Done when:** the association files are served and checked, and the app routes an invite link to the invite screen.
+
+### C21.7 Paid association events, and a split per instructor
+
+- Associations sell events with a member price and a public price, through REOS billing. CE credit comes on attendance, as for free events.
+- Schools set a split per instructor, which their earnings and payouts use.
+- **Done when:** a non-member pays the public price and a member the member price, and an instructor's payout uses their own split.
+
+## 4. Definition of done (whole sprint)
+
+- Every endpoint is in `/api/v1` with Pest feature tests, and the api-client is regenerated.
+- Every string is in English and Spanish, and passes the wording check.
+- Every new shared component has a story passing axe, and every new page passes the page sweep.
+- ADRs and the "As built" sections are written.
+
+## 5. Risks
+
+| Risk | Mitigation |
+| --- | --- |
+| A link for a coordinator outside REOS is forwarded | One-time, expiring sign-in to one file; read-only; ends at closing; every open audited |
+| Spanish phrase lists miss regional wording | Lists are data, reviewed like the English ones, and the AI second opinion still runs |
+| Time-zone changes move people's reminders | Each person's time zone is set from their state and shown in Settings; Texas stays Central |
+| Points billing surprises a brokerage | The invoice line lists each redemption, and the brokerage sees it on its billing page before the invoice |
+
+## 6. Decisions (recommended)
+
+1. **Coordinator approval** is a brokerage setting, off by default, so nothing changes for brokerages that don't want it.
+2. **Coordinators outside REOS** get a link to one file, not an account; a coordinator who needs more joins as a provider.
+3. **Releases after hypercare,** one item at a time.
+
+## Sources
+
+- [dotloop: empower transaction coordinators](https://www.dotloop.com/blog/2021/05/empower-transaction-coordinators/)
+- [Lone Wolf: BrokerHalo fair housing compliance](https://lwolf.com/resources/aaron-kardell-brokerhalo-fair-housing-compliance)
+- [NAR REALTOR® AE: class and event registration software](https://www.nar.realtor/realtor-ae-magazine/class-event-registration-software)
