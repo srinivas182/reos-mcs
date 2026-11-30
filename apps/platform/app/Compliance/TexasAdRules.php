@@ -32,7 +32,11 @@ final class TexasAdRules
     public const UNLICENSED = [
         'just listed', 'for sale', 'open house', 'my listing', 'my listings', 'list your home', 'list with me', 'sell your home', 'buy or sell', 'buying or selling',
         'call me', 'text me', 'dm me', 'contact me', 'help you buy', 'help you sell', 'home valuation', 'price reduced', 'join my brokerage', 'join our brokerage',
-        'join my team', 'now hiring', 'recruiting agents', 'en venta', 'casa abierta', 'llámeme', 'comprar o vender', 'compre o venda', 'únase a mi agencia',
+        'join my team', 'now hiring', 'recruiting agents',
+        // Spanish (A21.3).
+        'en venta', 'se vende', 'casa abierta', 'recién listada', 'precio reducido', 'mi listado', 'mis listados', 'venda su casa', 'liste su casa',
+        'llámeme', 'llámame', 'escríbame', 'contácteme', 'mándeme un mensaje', 'comprar o vender', 'compre o venda', 'le ayudo a comprar', 'le ayudo a vender',
+        'valor de su casa', 'únase a mi agencia', 'únase a mi equipo', 'estamos contratando',
     ];
 
     /** Ads: posts and designs, videos, the public page and market update emails (B14.3c). Messages: emails and texts to contacts. */
@@ -82,5 +86,9 @@ final class TexasAdRules
     }
 
     /** Words a team name may not use (§535.154(e)). */
-    public const TEAM_WORDS = ['realty', 'realtors', 'brokerage', 'broker', 'brokers', 'real estate company', 'properties', 'homes inc', 'associates'];
+    public const TEAM_WORDS = [
+        'realty', 'realtors', 'brokerage', 'broker', 'brokers', 'real estate company', 'properties', 'homes inc', 'associates',
+        // Spanish (A21.3): "Grupo Inmobiliario Miller" sounds like a brokerage too.
+        'inmobiliaria', 'inmobiliario', 'bienes raíces', 'agencia', 'bróker', 'corredores', 'propiedades', 'asociados',
+    ];
 }

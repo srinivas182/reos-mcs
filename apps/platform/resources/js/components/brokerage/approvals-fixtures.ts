@@ -6,6 +6,7 @@ export const loneStarQueue: ApprovalsQueueData = {
     scope: 'brokerage',
     team: null,
     fallback_hours: 4,
+    timezone: 'America/Chicago',
     coordinator_approval: true,
     can: { posts: true, questions: true, coordinators: true, settings: true },
     counts: { posts: 1, pages: 1, questions: 1, coordinators: 1, overdue: 1 },

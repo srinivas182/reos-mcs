@@ -113,3 +113,37 @@ describe('the compliance engine (B13.1)', function () {
             ->and(TexasAdRules::rule('broker_size')->citation)->toBe('22 TAC §535.155(a)(2)');
     });
 });
+
+describe('Spanish advertising (A21.3)', function () {
+    it('holds a Spanish post with a steering phrase, with the fix in Spanish (the done-when)', function () {
+        $check = checkPost($this, $this->james, 'Casa perfecta para familias en un vecindario seguro de Katy.');
+        $fair = collect($check['checks'])->firstWhere('code', 'fair_housing');
+        expect($check['ok'])->toBeFalse()->and($fair)->toMatchArray(['ok' => false, 'citation' => '42 U.S.C. §3604(c)']);
+
+        $fixed = $this->postJson('/api/v1/social/posts/fix', ['body' => 'Casa perfecta para familias en un vecindario seguro de Katy.'])->assertOk()->json('data.body');
+        expect($fixed)->toBe('Casa con distribución amplia en un vecindario tranquilo de Katy.');
+    });
+
+    it('catches claims, Spanish team names that sound like a brokerage, and a sales agent as "su bróker"', function () {
+        $claims = collect(checkPost($this, $this->james, '¡Venta garantizada, el precio más bajo de Katy!')['checks'])->firstWhere('code', 'claims');
+        expect($claims['ok'])->toBeFalse();
+
+        $team = collect(checkPost($this, $this->james, 'El Grupo Inmobiliario Miller tiene una casa nueva en Katy.')['checks'])->firstWhere('code', 'team_name');
+        expect($team)->toMatchArray(['ok' => false, 'detail' => 'Grupo Inmobiliario Miller']);
+        // "Equipo Miller" with the broker's name on the attribution and no brokerage words is fine.
+        expect(collect(checkPost($this, $this->james, 'El Equipo Miller tiene una casa nueva en Katy.')['checks'])->firstWhere('code', 'team_name'))->toBeNull();
+
+        $title = collect(checkPost($this, $this->james, 'Como su bróker, le ayudo a encontrar su casa.')['checks'])->firstWhere('code', 'title');
+        expect($title['ok'])->toBeFalse();
+    });
+
+    it('never flags Spanish room names, asks about unclear Spanish wording, and keeps candidates from advertising services', function () {
+        expect(Wording::find('Amplio cuarto familiar y sala familiar con chimenea.'))->toBe([]);
+        expect(checkPost($this, $this->james, 'A poca distancia del parque y del mercado.')['review'])->toBe(['a poca distancia']);
+
+        $candidate = User::factory()->withRole(Role::Candidate)->create(['name' => 'Ana Torres']);
+        $unlicensed = collect(checkPost($this, $candidate, '¡Mi listado nuevo! Llámeme para verlo.')['checks'])->firstWhere('code', 'unlicensed');
+        expect($unlicensed['ok'])->toBeFalse();
+        expect(collect(checkPost($this, $candidate, 'Estoy estudiando para mi licencia de bienes raíces en Texas.')['checks'])->firstWhere('code', 'unlicensed')['ok'] ?? true)->toBeTrue();
+    });
+});

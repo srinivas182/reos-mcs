@@ -41,6 +41,7 @@ use Illuminate\Support\Str;
  * @property array{answerer_id?: int|null, reply_hours?: int}|null $virtual_broker Who answers virtual broker escalations and how fast (A12.1)
  * @property array<string, string|null>|null $brand Logo, colour, app label and email sender (see App\Tenancy\Brand)
  * @property string|null $trec_number The TREC brokerage licence a brokerage tenant stands for (A15.1a)
+ * @property string|null $timezone The brokerage's time zone for working hours, lead routing and the morning brief (A21.3); empty is Central
  * @property array{fallback_hours?: int, coordinator_approval?: bool}|null $approval_settings The approvals queue's office admin fallback, in working hours (A15.3), and whether coordinator shares need approval (A21.1)
  * @property array{quiet_days?: int, no_deal_days?: int, new_days?: int}|null $oversight_settings The brokerage's "needs help" thresholds (A16.1)
  * @property array<string, mixed>|null $lead_routing A team's lead routing rules (A17.3)

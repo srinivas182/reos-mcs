@@ -175,4 +175,29 @@ describe('Approvals queue (A15.3)', () => {
             coordinator_approval: false,
         });
     });
+
+    it('sets the brokerage’s time zone, and the working-hours hint follows it (A21.3)', async () => {
+        api.putJson.mockResolvedValue({
+            data: { ...loneStarQueue, timezone: 'America/Denver' },
+        });
+        render(<ApprovalsQueue queue={loneStarQueue} routes={routes} />);
+        expect(
+            screen.getByText(
+                'Working hours are 8 AM to 6 PM, Monday to Friday, Central time.',
+            ),
+        ).toBeInTheDocument();
+
+        await userEvent.selectOptions(
+            screen.getByLabelText("Your brokerage's time zone"),
+            'America/Denver',
+        );
+        expect(api.putJson).toHaveBeenCalledWith('/approvals/settings', {
+            timezone: 'America/Denver',
+        });
+        expect(
+            await screen.findByText(
+                'Working hours are 8 AM to 6 PM, Monday to Friday, Mountain time.',
+            ),
+        ).toBeInTheDocument();
+    });
 });

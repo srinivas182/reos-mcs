@@ -38,7 +38,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  *   for whoever holds the "approve coordinators" duty.
  *
  * @phpstan-type Item array{kind: 'post'|'page'|'question'|'coordinator', id: string, agent: string, summary: string, waiting_since: string|null, hours: float, overdue: bool, detail: array<string, mixed>}
- * @phpstan-type Queue array{brokerage: string, scope: 'brokerage'|'team', team: string|null, fallback_hours: int, coordinator_approval: bool, can: array{posts: bool, questions: bool, coordinators: bool, settings: bool}, counts: array{posts: int, pages: int, questions: int, coordinators: int, overdue: int}, items: list<Item>}
+ * @phpstan-type Queue array{brokerage: string, scope: 'brokerage'|'team', team: string|null, fallback_hours: int, timezone: string, coordinator_approval: bool, can: array{posts: bool, questions: bool, coordinators: bool, settings: bool}, counts: array{posts: int, pages: int, questions: int, coordinators: int, overdue: int}, items: list<Item>}
  */
 final readonly class ApprovalsQueue
 {
@@ -103,7 +103,7 @@ final readonly class ApprovalsQueue
         usort($items, static fn (array $a, array $b): int => [$b['hours']] <=> [$a['hours']]);
 
         return [
-            'brokerage' => $brokerage->name, 'scope' => $team === null ? 'brokerage' : 'team', 'team' => $team?->name, 'fallback_hours' => $limit,
+            'brokerage' => $brokerage->name, 'scope' => $team === null ? 'brokerage' : 'team', 'team' => $team?->name, 'fallback_hours' => $limit, 'timezone' => WorkingHours::zoneOf($brokerage),
             'coordinator_approval' => self::coordinatorApproval($brokerage),
             'can' => ['posts' => $canPosts, 'questions' => $canQuestions, 'coordinators' => $canCoordinators, 'settings' => $team === null && $this->staff->isDesignated($brokerage, $user)],
             'counts' => [
@@ -125,6 +125,7 @@ final readonly class ApprovalsQueue
     public function items(Organisation $brokerage, ?Organisation $team, bool $posts, bool $questions, int $limit, bool $coordinators = false): array
     {
         $now = CarbonImmutable::now();
+        $zone = WorkingHours::zoneOf($brokerage);
         $agents = $team === null ? null : $this->memberships->holdersIn(Role::Agent, $team)->pluck('id')->all();
 
         $items = [];
@@ -134,7 +135,7 @@ final readonly class ApprovalsQueue
 
             foreach ($this->posts->pending($brokerage) as $post) {
                 if ($names === null || in_array($post['agent'], $names, true)) {
-                    $items[] = self::item('post', $post['id'], $post['agent'], mb_strimwidth($post['body'], 0, 140, '…'), $post['requested_at'], $post, $now, $limit);
+                    $items[] = self::item('post', $post['id'], $post['agent'], mb_strimwidth($post['body'], 0, 140, '…'), $post['requested_at'], $post, $now, $limit, $zone);
                 }
             }
 
@@ -143,7 +144,7 @@ final readonly class ApprovalsQueue
                     continue;
                 }
 
-                $items[] = self::item('page', $page['id'], $page['agent'], mb_strimwidth((string) $page['bio'], 0, 140, '…'), $page['requested_at'], $page, $now, $limit);
+                $items[] = self::item('page', $page['id'], $page['agent'], mb_strimwidth((string) $page['bio'], 0, 140, '…'), $page['requested_at'], $page, $now, $limit, $zone);
             }
         }
 
@@ -154,13 +155,13 @@ final readonly class ApprovalsQueue
 
             foreach ($waiting as $question) {
                 $row = VirtualBroker::row($question);
-                $items[] = self::item('question', $question->uuid, (string) $question->user->name, mb_strimwidth($question->question, 0, 140, '…'), $question->escalated_at?->toIso8601String(), $row, $now, $limit);
+                $items[] = self::item('question', $question->uuid, (string) $question->user->name, mb_strimwidth($question->question, 0, 140, '…'), $question->escalated_at?->toIso8601String(), $row, $now, $limit, $zone);
             }
         }
 
         if ($coordinators) {
             foreach ($this->shares->pending($brokerage, $agents === null ? null : array_values(array_map(static fn (mixed $id): int => is_numeric($id) ? (int) $id : 0, $agents))) as $share) {
-                $items[] = self::item('coordinator', $share['id'], $share['agent'], "{$share['business']} · {$share['property']}", $share['requested_at'], $share, $now, $limit);
+                $items[] = self::item('coordinator', $share['id'], $share['agent'], "{$share['business']} · {$share['property']}", $share['requested_at'], $share, $now, $limit, $zone);
             }
         }
 
@@ -172,9 +173,9 @@ final readonly class ApprovalsQueue
      * @param  array<string, mixed>  $detail
      * @return Item
      */
-    private static function item(string $kind, string $id, string $agent, string $summary, ?string $since, array $detail, CarbonImmutable $now, int $limit): array
+    private static function item(string $kind, string $id, string $agent, string $summary, ?string $since, array $detail, CarbonImmutable $now, int $limit, string $zone): array
     {
-        $hours = $since === null ? 0.0 : WorkingHours::between(CarbonImmutable::parse($since), $now);
+        $hours = $since === null ? 0.0 : WorkingHours::between(CarbonImmutable::parse($since), $now, $zone);
 
         return ['kind' => $kind, 'id' => $id, 'agent' => $agent, 'summary' => $summary, 'waiting_since' => $since, 'hours' => $hours, 'overdue' => $hours >= $limit, 'detail' => $detail];
     }
@@ -242,6 +243,28 @@ final readonly class ApprovalsQueue
         $brokerage->approval_settings = [...($brokerage->approval_settings ?? []), 'coordinator_approval' => $on];
         $brokerage->save();
         $this->audit->record('approvals.settings', 'organisation', (string) $brokerage->id, ['before' => ['coordinator_approval' => $before], 'after' => ['coordinator_approval' => $on]], $user, $brokerage->id);
+
+        return $this->for($user);
+    }
+
+    /**
+     * The brokerage's time zone (A21.3): its working hours, lead routing and
+     * morning brief. The designated broker only.
+     *
+     * @return Queue
+     */
+    public function setTimezone(User $user, string $zone): array
+    {
+        [$brokerage, $team] = $this->place($user);
+
+        if ($team !== null) {
+            throw new NotFoundHttpException;
+        }
+
+        $this->staff->designatedOnly($brokerage, $user);
+        $before = WorkingHours::zoneOf($brokerage);
+        $brokerage->forceFill(['timezone' => $zone])->save();
+        $this->audit->record('approvals.settings', 'organisation', (string) $brokerage->id, ['before' => ['timezone' => $before], 'after' => ['timezone' => $zone]], $user, $brokerage->id);
 
         return $this->for($user);
     }

@@ -568,7 +568,7 @@ export interface paths {
         get?: never;
         /**
          * Set the queue's settings
-         * @description How many working hours (8 AM to 6 PM Central, Monday to Friday) an item may wait before the office admins are told, and whether sharing a deal with a transaction coordinator needs approval. The designated broker only.
+         * @description How many working hours (8 AM to 6 PM, Monday to Friday, in the brokerage's time zone) an item may wait before the office admins are told; whether sharing a deal with a transaction coordinator needs approval; and the brokerage's time zone. The designated broker only.
          */
         put: operations["brokerage.approvals.settings"];
         post?: never;
@@ -9398,6 +9398,11 @@ export interface components {
             fallback_hours?: number;
             /** @description Ask the broker before an agent shares a deal with a transaction coordinator. */
             coordinator_approval?: boolean;
+            /**
+             * @description The brokerage's time zone: working hours, lead routing and the morning brief (A21.3).
+             * @enum {string}
+             */
+            timezone?: "America/New_York" | "America/Chicago" | "America/Denver" | "America/Phoenix" | "America/Los_Angeles" | "America/Anchorage" | "Pacific/Honolulu";
         };
         /**
          * AskBrokerRequest
@@ -13388,6 +13393,7 @@ export interface operations {
                             scope: "brokerage" | "team";
                             team: string | null;
                             fallback_hours: number;
+                            timezone: string;
                             coordinator_approval: boolean;
                             can: {
                                 posts: boolean;
@@ -13450,6 +13456,7 @@ export interface operations {
                             scope: "brokerage" | "team";
                             team: string | null;
                             fallback_hours: number;
+                            timezone: string;
                             coordinator_approval: boolean;
                             can: {
                                 posts: boolean;
@@ -13522,6 +13529,7 @@ export interface operations {
                             scope: "brokerage" | "team";
                             team: string | null;
                             fallback_hours: number;
+                            timezone: string;
                             coordinator_approval: boolean;
                             can: {
                                 posts: boolean;

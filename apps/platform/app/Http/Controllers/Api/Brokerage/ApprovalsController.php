@@ -25,7 +25,7 @@ final class ApprovalsController extends Controller
      *
      * What the signed-in broker can clear: everything for the designated broker; an office admin's duties; a team leader's team. Each item says how many working hours it has waited and whether it's past the brokerage's limit.
      *
-     * @response array{data: array{brokerage: string, scope: 'brokerage'|'team', team: string|null, fallback_hours: int, coordinator_approval: bool, can: array{posts: bool, questions: bool, coordinators: bool, settings: bool}, counts: array{posts: int, pages: int, questions: int, coordinators: int, overdue: int}, items: list<array{kind: 'post'|'page'|'question'|'coordinator', id: string, agent: string, summary: string, waiting_since: string|null, hours: float, overdue: bool, detail: array<string, mixed>}>}}
+     * @response array{data: array{brokerage: string, scope: 'brokerage'|'team', team: string|null, fallback_hours: int, timezone: string, coordinator_approval: bool, can: array{posts: bool, questions: bool, coordinators: bool, settings: bool}, counts: array{posts: int, pages: int, questions: int, coordinators: int, overdue: int}, items: list<array{kind: 'post'|'page'|'question'|'coordinator', id: string, agent: string, summary: string, waiting_since: string|null, hours: float, overdue: bool, detail: array<string, mixed>}>}}
      */
     public function index(#[CurrentUser] User $user, ApprovalsQueue $queue): JsonResponse
     {
@@ -39,7 +39,7 @@ final class ApprovalsController extends Controller
      *
      * @param  'post'|'page'|'question'|'coordinator'  $kind
      *
-     * @response array{data: array{brokerage: string, scope: 'brokerage'|'team', team: string|null, fallback_hours: int, coordinator_approval: bool, can: array{posts: bool, questions: bool, coordinators: bool, settings: bool}, counts: array{posts: int, pages: int, questions: int, coordinators: int, overdue: int}, items: list<array{kind: 'post'|'page'|'question'|'coordinator', id: string, agent: string, summary: string, waiting_since: string|null, hours: float, overdue: bool, detail: array<string, mixed>}>}}
+     * @response array{data: array{brokerage: string, scope: 'brokerage'|'team', team: string|null, fallback_hours: int, timezone: string, coordinator_approval: bool, can: array{posts: bool, questions: bool, coordinators: bool, settings: bool}, counts: array{posts: int, pages: int, questions: int, coordinators: int, overdue: int}, items: list<array{kind: 'post'|'page'|'question'|'coordinator', id: string, agent: string, summary: string, waiting_since: string|null, hours: float, overdue: bool, detail: array<string, mixed>}>}}
      */
     public function act(ApprovalActionRequest $request, string $kind, string $item, #[CurrentUser] User $user, ApprovalsQueue $queue): JsonResponse
     {
@@ -51,9 +51,9 @@ final class ApprovalsController extends Controller
     /**
      * Set the queue's settings.
      *
-     * How many working hours (8 AM to 6 PM Central, Monday to Friday) an item may wait before the office admins are told, and whether sharing a deal with a transaction coordinator needs approval. The designated broker only.
+     * How many working hours (8 AM to 6 PM, Monday to Friday, in the brokerage's time zone) an item may wait before the office admins are told; whether sharing a deal with a transaction coordinator needs approval; and the brokerage's time zone. The designated broker only.
      *
-     * @response array{data: array{brokerage: string, scope: 'brokerage'|'team', team: string|null, fallback_hours: int, coordinator_approval: bool, can: array{posts: bool, questions: bool, coordinators: bool, settings: bool}, counts: array{posts: int, pages: int, questions: int, coordinators: int, overdue: int}, items: list<array{kind: 'post'|'page'|'question'|'coordinator', id: string, agent: string, summary: string, waiting_since: string|null, hours: float, overdue: bool, detail: array<string, mixed>}>}}
+     * @response array{data: array{brokerage: string, scope: 'brokerage'|'team', team: string|null, fallback_hours: int, timezone: string, coordinator_approval: bool, can: array{posts: bool, questions: bool, coordinators: bool, settings: bool}, counts: array{posts: int, pages: int, questions: int, coordinators: int, overdue: int}, items: list<array{kind: 'post'|'page'|'question'|'coordinator', id: string, agent: string, summary: string, waiting_since: string|null, hours: float, overdue: bool, detail: array<string, mixed>}>}}
      */
     public function settings(ApprovalSettingsRequest $request, #[CurrentUser] User $user, ApprovalsQueue $queue): JsonResponse
     {
@@ -61,6 +61,10 @@ final class ApprovalsController extends Controller
 
         if ($request->has('fallback_hours')) {
             $data = $queue->setFallbackHours($user, $request->integer('fallback_hours'));
+        }
+
+        if ($request->has('timezone')) {
+            $data = $queue->setTimezone($user, (string) $request->string('timezone'));
         }
 
         if ($request->has('coordinator_approval')) {

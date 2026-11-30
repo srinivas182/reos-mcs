@@ -11609,14 +11609,18 @@
         "title": "Respaldo de administradores de oficina",
         "purpose": "Si un elemento espera más que esto, REOS le avisa a usted y a los administradores de oficina que lo atienden.",
         "hours": "Horas hábiles de espera",
-        "hoursHint": "Las horas hábiles son de 8 a. m. a 6 p. m., hora del centro, de lunes a viernes.",
+        "hoursHint": "El horario laboral es de 8 AM a 6 PM, de lunes a viernes, {{zone}}.",
         "save": "Guardar",
         "saved": "Respaldo fijado en {{count}} horas hábiles.",
         "coordinatorTitle": "Compartir con coordinadores",
         "coordinatorLabel": "Preguntar antes de que un agente comparta una operación con un coordinador de transacciones",
         "coordinatorHint": "Mientras esté activado, el coordinador no ve nada hasta que usted, o un administrador de oficina que aprueba coordinadores, lo apruebe aquí.",
         "coordinatorOn": "Ahora las solicitudes de coordinador pasan primero por Aprobaciones.",
-        "coordinatorOff": "Los agentes comparten operaciones con coordinadores sin aprobación."
+        "coordinatorOff": "Los agentes comparten operaciones con coordinadores sin aprobación.",
+        "zoneTitle": "Zona horaria",
+        "zoneLabel": "La zona horaria de su agencia",
+        "zoneHint": "El horario laboral, las horas fuera de servicio de la asignación de clientes potenciales y su resumen de la mañana la siguen. El Paso y el condado de Hudspeth usan la hora de la Montaña.",
+        "zoneSaved": "Zona horaria: {{zone}}."
       },
       "errors": {
         "action": "Esa acción no corresponde a este elemento.",
@@ -11909,6 +11913,15 @@
       "atRisk_other": "{{count}} operaciones en riesgo",
       "ceDue_one": "{{count}} agente con CE pendiente",
       "ceDue_other": "{{count}} agentes con CE pendiente"
+    },
+    "zones": {
+      "eastern": "hora del Este",
+      "central": "hora del Centro",
+      "mountain": "hora de la Montaña",
+      "arizona": "hora de Arizona",
+      "pacific": "hora del Pacífico",
+      "alaska": "hora de Alaska",
+      "hawaii": "hora de Hawái"
     }
   },
   "teams": {

@@ -148,6 +148,8 @@ export type ApprovalsQueueData = {
     scope: 'brokerage' | 'team';
     team: string | null;
     fallback_hours: number;
+    /** The brokerage's time zone (A21.3), an IANA name such as America/Denver. */
+    timezone: string;
     /** Coordinator shares need approval (A21.1). */
     coordinator_approval: boolean;
     can: {

@@ -3937,6 +3937,9 @@
                                                 "fallback_hours": {
                                                     "type": "integer"
                                                 },
+                                                "timezone": {
+                                                    "type": "string"
+                                                },
                                                 "coordinator_approval": {
                                                     "type": "boolean"
                                                 },
@@ -4048,6 +4051,7 @@
                                                 "scope",
                                                 "team",
                                                 "fallback_hours",
+                                                "timezone",
                                                 "coordinator_approval",
                                                 "can",
                                                 "counts",
@@ -4134,6 +4138,9 @@
                                                 "fallback_hours": {
                                                     "type": "integer"
                                                 },
+                                                "timezone": {
+                                                    "type": "string"
+                                                },
                                                 "coordinator_approval": {
                                                     "type": "boolean"
                                                 },
@@ -4245,6 +4252,7 @@
                                                 "scope",
                                                 "team",
                                                 "fallback_hours",
+                                                "timezone",
                                                 "coordinator_approval",
                                                 "can",
                                                 "counts",
@@ -4290,7 +4298,7 @@
         "/organisation/approvals/settings": {
             "put": {
                 "operationId": "brokerage.approvals.settings",
-                "description": "How many working hours (8 AM to 6 PM Central, Monday to Friday) an item may wait before the office admins are told, and whether sharing a deal with a transaction coordinator needs approval. The designated broker only.",
+                "description": "How many working hours (8 AM to 6 PM, Monday to Friday, in the brokerage's time zone) an item may wait before the office admins are told; whether sharing a deal with a transaction coordinator needs approval; and the brokerage's time zone. The designated broker only.",
                 "summary": "Set the queue's settings",
                 "tags": [
                     "Approvals"
@@ -4333,6 +4341,9 @@
                                                 },
                                                 "fallback_hours": {
                                                     "type": "integer"
+                                                },
+                                                "timezone": {
+                                                    "type": "string"
                                                 },
                                                 "coordinator_approval": {
                                                     "type": "boolean"
@@ -4445,6 +4456,7 @@
                                                 "scope",
                                                 "team",
                                                 "fallback_hours",
+                                                "timezone",
                                                 "coordinator_approval",
                                                 "can",
                                                 "counts",
@@ -85893,6 +85905,19 @@
                     "coordinator_approval": {
                         "type": "boolean",
                         "description": "Ask the broker before an agent shares a deal with a transaction coordinator."
+                    },
+                    "timezone": {
+                        "type": "string",
+                        "description": "The brokerage's time zone: working hours, lead routing and the morning brief (A21.3).",
+                        "enum": [
+                            "America/New_York",
+                            "America/Chicago",
+                            "America/Denver",
+                            "America/Phoenix",
+                            "America/Los_Angeles",
+                            "America/Anchorage",
+                            "Pacific/Honolulu"
+                        ]
                     }
                 },
                 "title": "ApprovalSettingsRequest"

@@ -19,6 +19,7 @@ const queue = {
   scope: 'brokerage',
   team: null,
   fallback_hours: 4,
+  timezone: 'America/Chicago',
   coordinator_approval: true,
   can: { posts: true, questions: true, coordinators: true, settings: true },
   counts: { posts: 0, pages: 0, questions: 0, coordinators: 1, overdue: 0 },

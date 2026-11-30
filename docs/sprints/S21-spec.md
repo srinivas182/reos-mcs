@@ -96,7 +96,19 @@ Items that wait on someone outside REOS stay in the AWS phase or with their owne
 
 - The compliance engine detects Spanish posts and checks them against the Texas rules with Spanish phrase lists, with each fix in Spanish.
 - Working hours, quiet hours and routing use each person's time zone, not Central for everyone.
-- **Done when:** a Spanish post with a steering phrase is held with a Spanish fix, and an agent in El Paso (Mountain time) isn't messaged at 8 a.m. Central.
+- **Done when:** a Spanish post with a steering phrase is held with a Spanish fix, and an El Paso brokerage (Mountain time) counts its working hours and gets its morning brief on Mountain time, not Central.
+- **As built, A21.3** (ADR 0107):
+  - **Spanish advertising:** every phrase list has its Spanish entries (fair housing, claims, unclear wording, room and street names, team-name words, candidates' service wording), and every post is checked against both languages.
+    - Fixes read naturally: "Casa perfecta para familias en un vecindario seguro" becomes "Casa con distribución amplia en un vecindario tranquilo".
+    - Team names in Spanish order are found ("Grupo Inmobiliario Miller" is held; "Equipo Miller" with the broker's name is fine).
+    - A sales agent writing "como su bróker" is held.
+    - The AI second opinion answers in the sentence's language.
+  - **Time zones:** each brokerage picks its zone from seven US zones in Approvals' settings (designated broker, audited). Empty means Central, and a team follows its brokerage. Working hours, the queue's waiting hours and fallback, lead routing's off hours, and the broker's 7:30 morning brief all use it. The brief's job now runs every five minutes and sends once per broker per local day.
+  - **API:** `PUT /api/v1/organisation/approvals/settings` takes `timezone`, and the queue returns it.
+  - **Data:** `organisations.timezone`.
+  - **Tests:**
+    - Pest: Spanish cases in `Compliance/ComplianceEngineTest` (3) and `Brokerage/TimezonesTest` (3);
+    - web: the time-zone setting in the approvals queue.
 
 ### B21.4 Provider results
 
