@@ -125,7 +125,9 @@ final readonly class ComplianceEngine
         // A sales agent presented as a broker, owner or president.
         $licence = Licence::query()->where('user_id', $agent->id)->where('state_code', $this->states->current($agent))->first();
 
-        if ($licence?->type === LicenceType::SalesAgent && preg_match("/\\b(i am|i'm|as your|your)\\s+(real estate\\s+)?(broker|owner|president)\\b/i", $text) === 1) {
+        if ($licence?->type === LicenceType::SalesAgent && (preg_match("/\\b(i am|i'm|as your|your)\\s+(real estate\\s+)?(broker|owner|president)\\b/i", $text) === 1
+            // …and in Spanish (A21.3): "soy su bróker", "como su corredor", "soy el dueño".
+            || preg_match('/(?<![\\p{L}])(soy|como)\\s+(su|el|la)\\s+(br[oó]ker|corredora?|due[ñn][oa]|president[ea])(?![\\p{L}])/iu', $text) === 1)) {
             $issues[] = self::issue('title', null, null, null, 'rule');
         }
 
@@ -178,15 +180,17 @@ final readonly class ComplianceEngine
     }
 
     /**
-     * Team names in the text ("The Miller Team", "Bayou Home Group").
+     * Team names in the text ("The Miller Team", "Bayou Home Group"), and in
+     * Spanish order ("Equipo Miller", "Grupo Inmobiliario Bayou"; A21.3).
      *
      * @return list<string>
      */
     public static function teams(string $text): array
     {
         preg_match_all("/\\b((?:\\p{Lu}[\\p{L}'’&-]*\\s+){1,4})(Team|Group|Equipo|Grupo)\\b/u", $text, $m);
+        preg_match_all("/(?<![\\p{L}])(Equipo|Grupo)((?:\\s+(?:de\\s+)?\\p{Lu}[\\p{L}'’&-]*){1,4})/u", $text, $es);
 
-        return array_values(array_unique(array_map(static fn (string $t): string => trim($t), $m[0])));
+        return array_values(array_unique(array_map(static fn (string $t): string => trim($t), [...$m[0], ...$es[0]])));
     }
 
     /**

@@ -11609,14 +11609,18 @@
         "title": "Office admin fallback",
         "purpose": "If an item waits longer than this, REOS tells you and the office admins who handle it.",
         "hours": "Working hours to wait",
-        "hoursHint": "Working hours are 8 AM to 6 PM Central, Monday to Friday.",
+        "hoursHint": "Working hours are 8 AM to 6 PM, Monday to Friday, {{zone}}.",
         "save": "Save",
         "saved": "Fallback set to {{count}} working hours.",
         "coordinatorTitle": "Coordinator shares",
         "coordinatorLabel": "Ask before an agent shares a deal with a transaction coordinator",
         "coordinatorHint": "While this is on, the coordinator sees nothing until you, or an office admin who approves coordinator shares, approves it here.",
         "coordinatorOn": "Coordinator shares now come to Approvals first.",
-        "coordinatorOff": "Agents share deals with coordinators without approval."
+        "coordinatorOff": "Agents share deals with coordinators without approval.",
+        "zoneTitle": "Time zone",
+        "zoneLabel": "Your brokerage's time zone",
+        "zoneHint": "Working hours, lead routing's off hours and your morning brief follow it. El Paso and Hudspeth County are on Mountain time.",
+        "zoneSaved": "Time zone set to {{zone}}."
       },
       "errors": {
         "action": "That action doesn't fit this item.",
@@ -11909,6 +11913,15 @@
       "atRisk_other": "{{count}} deals at risk",
       "ceDue_one": "{{count}} agent due for CE",
       "ceDue_other": "{{count}} agents due for CE"
+    },
+    "zones": {
+      "eastern": "Eastern time",
+      "central": "Central time",
+      "mountain": "Mountain time",
+      "arizona": "Arizona time",
+      "pacific": "Pacific time",
+      "alaska": "Alaska time",
+      "hawaii": "Hawaii time"
     }
   },
   "teams": {

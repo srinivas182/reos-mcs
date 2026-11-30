@@ -12,6 +12,7 @@ use App\Notifications\BrokerBriefReady;
 use App\Services\Authorization\ActiveRole;
 use App\Services\Authorization\Memberships;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Facades\Cache;
 
 /**
  * The broker's morning brief (A16.3, ADR 0078): on weekday mornings, the
@@ -74,23 +75,29 @@ final readonly class BrokerBriefs
         return $m !== null && $m->role === Role::Broker && in_array($m->organisation->type, [OrganisationType::Brokerage, OrganisationType::Team], true);
     }
 
+    /** The brief is ready from this time, in the brokerage's own time zone (A21.3). */
+    public const AT = '07:30';
+
     /**
-     * Weekday mornings (7:30 Chicago): tells each broker their brief is
-     * ready, when there's something in it. Returns how many were told.
+     * Weekday mornings from 7:30 in each brokerage's time zone (A21.3):
+     * tells each broker their brief is ready, when there's something in it,
+     * once a day. Runs every few minutes, so brokerages in other zones get
+     * it at their own 7:30. Returns how many were told.
      */
     public function sendDue(?CarbonImmutable $now = null): int
     {
         $now ??= CarbonImmutable::now();
-
-        if ($now->setTimezone('America/Chicago')->isWeekend()) {
-            return 0;
-        }
-
         $sent = 0;
 
         foreach (Organisation::query()->where('type', OrganisationType::Brokerage)->get() as $brokerage) {
+            $local = $now->setTimezone(WorkingHours::zoneOf($brokerage));
+
+            if ($local->isWeekend() || $local->format('H:i') < self::AT) {
+                continue;
+            }
+
             foreach ($this->memberships->holdersInTree(Role::Broker, $brokerage) as $broker) {
-                if (! $this->shows($broker)) {
+                if (! $this->shows($broker) || ! Cache::add("broker-brief:{$broker->id}:{$local->toDateString()}", true, now()->addDays(2))) {
                     continue;
                 }
 

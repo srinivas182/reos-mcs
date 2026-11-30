@@ -6,6 +6,7 @@ namespace App\Teams;
 
 use App\Authorization\Role;
 use App\Brokerage\BrokerageAccess;
+use App\Brokerage\WorkingHours;
 use App\Leads\Leads;
 use App\Models\Organisation;
 use App\Models\RoutedLead;
@@ -111,7 +112,7 @@ final readonly class LeadRouting
     {
         $now ??= CarbonImmutable::now();
         $rules = self::rules($team);
-        $offHours = self::offHours($rules, $now);
+        $offHours = self::offHours($rules, $now, WorkingHours::zoneOf($team));
 
         return $this->tenancy->run($team->id, function () use ($team, $lead, $rules, $offHours, $now): RoutedLead {
             $routed = RoutedLead::query()->create([
@@ -238,10 +239,14 @@ final readonly class LeadRouting
         ];
     }
 
-    /** @param Rules $rules */
-    public static function offHours(array $rules, CarbonImmutable $now): bool
+    /**
+     * Whether it's off hours for the team, in its brokerage's time zone (A21.3).
+     *
+     * @param  Rules  $rules
+     */
+    public static function offHours(array $rules, CarbonImmutable $now, string $zone = self::TIMEZONE): bool
     {
-        $t = $now->setTimezone(self::TIMEZONE)->format('H:i');
+        $t = $now->setTimezone($zone)->format('H:i');
 
         return $rules['off_start'] > $rules['off_end'] ? ($t >= $rules['off_start'] || $t < $rules['off_end']) : ($t >= $rules['off_start'] && $t < $rules['off_end']);
     }

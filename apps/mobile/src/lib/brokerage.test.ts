@@ -70,6 +70,7 @@ describe('approvals on the phone (A15.3)', () => {
     scope: 'brokerage',
     team: null,
     fallback_hours: 4,
+    timezone: 'America/Chicago',
     coordinator_approval: false,
     can: { posts: true, questions: true, coordinators: true, settings: true },
     counts: { posts: 1, pages: 0, questions: 1, coordinators: 0, overdue: 1 },

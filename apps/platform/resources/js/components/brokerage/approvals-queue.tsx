@@ -23,6 +23,22 @@ type Filter = 'all' | ApprovalKind;
 
 const card = 'space-y-4 rounded-reos-lg border border-border bg-card p-5';
 
+/** The US zones a brokerage can work in (A21.3), with their label keys. */
+const ZONES = {
+    'America/New_York': 'eastern',
+    'America/Chicago': 'central',
+    'America/Denver': 'mountain',
+    'America/Phoenix': 'arizona',
+    'America/Los_Angeles': 'pacific',
+    'America/Anchorage': 'alaska',
+    'Pacific/Honolulu': 'hawaii',
+} as const;
+
+type Zone = keyof typeof ZONES;
+
+const zoneKey = (zone: string) =>
+    ZONES[(zone in ZONES ? zone : 'America/Chicago') as Zone];
+
 const text = (v: unknown): string | null =>
     typeof v === 'string' && v !== '' ? v : null;
 
@@ -437,10 +453,66 @@ export function ApprovalsQueue({
                             id={`${ids}-hours-hint`}
                             className="w-full text-sm text-muted-foreground"
                         >
-                            {t('brokerage.approvals.settings.hoursHint')}
+                            {t('brokerage.approvals.settings.hoursHint', {
+                                zone: t(
+                                    `brokerage.zones.${zoneKey(queue.timezone)}`,
+                                ),
+                            })}
                         </p>
                         <InputError message={errors.fallback_hours} />
                     </form>
+                    <div className="space-y-2 border-t border-border pt-4">
+                        <h3 className="font-medium">
+                            {t('brokerage.approvals.settings.zoneTitle')}
+                        </h3>
+                        <Label htmlFor={`${ids}-zone`}>
+                            {t('brokerage.approvals.settings.zoneLabel')}
+                        </Label>
+                        <select
+                            id={`${ids}-zone`}
+                            className="h-12 w-full max-w-sm rounded-reos-md border border-input bg-background px-3 text-base"
+                            value={queue.timezone}
+                            disabled={busy}
+                            aria-describedby={`${ids}-zone-hint`}
+                            onChange={(e) => {
+                                const zone = e.target.value;
+                                setBusy(true);
+                                putJson<{ data: ApprovalsQueueData }>(
+                                    routes.settings,
+                                    { timezone: zone },
+                                )
+                                    .then((res) => {
+                                        setQueue(res.data);
+                                        toast.success(
+                                            t(
+                                                'brokerage.approvals.settings.zoneSaved',
+                                                {
+                                                    zone: t(
+                                                        `brokerage.zones.${zoneKey(zone)}`,
+                                                    ),
+                                                },
+                                            ),
+                                        );
+                                    })
+                                    .catch((err: unknown) =>
+                                        setErrors(errorOf(err)),
+                                    )
+                                    .finally(() => setBusy(false));
+                            }}
+                        >
+                            {(Object.keys(ZONES) as Zone[]).map((zone) => (
+                                <option key={zone} value={zone}>
+                                    {t(`brokerage.zones.${ZONES[zone]}`)}
+                                </option>
+                            ))}
+                        </select>
+                        <p
+                            id={`${ids}-zone-hint`}
+                            className="text-sm text-muted-foreground"
+                        >
+                            {t('brokerage.approvals.settings.zoneHint')}
+                        </p>
+                    </div>
                     <div className="space-y-2 border-t border-border pt-4">
                         <h3 className="font-medium">
                             {t('brokerage.approvals.settings.coordinatorTitle')}

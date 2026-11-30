@@ -13,6 +13,10 @@ namespace App\Compliance;
  * **unclear** phrases that depend on how they're used ("walking distance",
  * "exclusive") — those get a second opinion instead of a block.
  *
+ * Every list has its Spanish (A21.3): Texas agents advertise in Spanish, and
+ * a post is checked against both languages at once, so a post that mixes
+ * them is covered too. Spanish fixes are in Spanish.
+ *
  * @phpstan-type Found array{code: 'fair_housing'|'claims'|'banned', phrase: string, fix: string}
  */
 final class Wording
@@ -23,13 +27,24 @@ final class Wording
         'great for kids' => 'big backyard', 'no children' => '', 'no kids' => '', 'adults only' => '', 'perfect for couples' => 'inviting home',
         'ideal for singles' => 'easy-care home', 'bachelor pad' => 'stylish home', 'empty nesters' => 'easy-care living', 'exclusive neighborhood' => 'established neighborhood',
         'safe neighborhood' => 'quiet street', 'walking distance to church' => 'close to local amenities', 'christian' => '', 'no section 8' => '',
-        'perfecta para familias' => 'distribución amplia', 'ideal para familias' => 'distribución amplia', 'sin niños' => '', 'solo adultos' => '', 'vecindario exclusivo' => 'vecindario establecido',
+        // Spanish (B13.1, completed in A21.3): the same preferences, in the words Texas agents use.
+        'perfecta para familias' => 'con distribución amplia', 'perfecto para familias' => 'con distribución amplia', 'ideal para familias' => 'con distribución amplia',
+        'ideal para niños' => 'con patio amplio', 'perfecta para niños' => 'con patio amplio', 'perfecto para niños' => 'con patio amplio',
+        'sin niños' => '', 'no se aceptan niños' => '', 'solo adultos' => '', 'solo para adultos' => '',
+        'ideal para parejas' => 'acogedora', 'perfecta para parejas' => 'acogedora', 'ideal para solteros' => 'fácil de mantener',
+        'vecindario exclusivo' => 'vecindario establecido', 'barrio exclusivo' => 'barrio establecido',
+        'vecindario seguro' => 'vecindario tranquilo', 'barrio seguro' => 'barrio tranquilo', 'colonia segura' => 'colonia tranquila',
+        'cerca de la iglesia' => 'cerca de servicios locales', 'a pasos de la iglesia' => 'cerca de servicios locales',
+        'cristiano' => '', 'cristiana' => '', 'ideal para hispanos' => '', 'ideal para latinos' => '',
+        'no sección 8' => '', 'sin sección 8' => '', 'no se acepta sección 8' => '',
     ];
 
     /** Claims an ad can't promise (22 TAC §535.155(d): no misleading advertising). */
     public const CLAIMS = [
         'guaranteed' => '', 'guarantee' => '', 'best price in town' => 'great value', 'lowest price' => 'great value', 'will sell fast' => 'just listed',
-        'garantizado' => '', 'el mejor precio' => 'excelente valor',
+        'garantizado' => '', 'garantizada' => '', 'garantizamos' => '', 'garantía de venta' => '',
+        'el mejor precio' => 'excelente valor', 'el precio más bajo' => 'excelente valor', 'precio más bajo' => 'excelente valor',
+        'se venderá rápido' => 'recién listada', 'se vende rápido' => 'recién listada',
     ];
 
     /**
@@ -39,7 +54,8 @@ final class Wording
     public const EXCEPTIONS = [
         'indian wells', 'indian hills', 'indian creek', 'indian springs', 'indian lake', 'indian trail', 'indian river',
         'christian street', 'christian st', 'christian county', 'christian brothers',
-        'family room', 'family rooms', 'family-room', 'sala familiar',
+        'family room', 'family rooms', 'family-room', 'sala familiar', 'cuarto familiar', 'cuarto de la familia',
+        'calle cristiano', 'avenida cristiano',
         'guaranteed rate', 'guaranteed rate field',
     ];
 
@@ -52,7 +68,8 @@ final class Wording
     public const UNCLEAR = [
         'walking distance', 'exclusive', 'private community', 'perfect for', 'ideal for', 'great for', 'mature', 'senior', 'seniors', 'student',
         'students', 'young professionals', 'retirees', 'handicap', 'able-bodied', 'master bedroom',
-        'perfecto para', 'ideal para', 'exclusivo',
+        'perfecto para', 'perfecta para', 'ideal para', 'exclusivo', 'exclusiva', 'a poca distancia', 'a pasos de', 'comunidad privada',
+        'personas mayores', 'tercera edad', 'estudiantes', 'jóvenes profesionales', 'jubilados', 'discapacitados',
     ];
 
     /**
