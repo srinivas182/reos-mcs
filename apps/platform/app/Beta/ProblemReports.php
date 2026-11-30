@@ -6,6 +6,7 @@ namespace App\Beta;
 
 use App\Models\ProblemReport;
 use App\Models\User;
+use App\Notifications\ProblemFixed;
 use App\Services\Audit\AuditLogger;
 use App\Services\Authorization\ActiveRole;
 use App\Services\Content\LessonFiles;
@@ -160,6 +161,7 @@ final readonly class ProblemReports
             : ProblemReport::query()->where('uuid', $triage['duplicate_of'])->whereKeyNot($report->id)->value('id');
         $status = $triage['status'];
         $now = CarbonImmutable::now();
+        $wasFixed = $report->fixed_at !== null;
 
         $report->forceFill([
             'severity' => $triage['severity'],
@@ -177,7 +179,24 @@ final readonly class ProblemReports
             'status' => $report->status, 'severity' => $report->severity, 'ease_of_use' => $report->ease_of_use,
         ]], $by);
 
+        if ($report->status === 'fixed' && ! $wasFixed) {
+            $this->tellReporters($report);
+        }
+
         return $report;
+    }
+
+    /**
+     * The reporter, and everyone whose report was marked as the same
+     * problem, hear it's fixed: once each, whatever triage says next.
+     */
+    private function tellReporters(ProblemReport $report): void
+    {
+        $reports = collect([$report])->concat($report->duplicates()->with('user')->get());
+
+        foreach ($reports->unique('user_id') as $reported) {
+            $reported->user->notify(ProblemFixed::for($reported));
+        }
     }
 
     /** The screenshot, for the fix list; never public. */

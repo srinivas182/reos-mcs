@@ -5889,7 +5889,8 @@
       "course_assigned": "Cursos que asigna su correduría",
       "sponsorship": "Cambios de patrocinio",
       "provider_request": "Solicitudes de contacto de proveedores",
-      "split_sheet": "Hojas de reparto para firmar"
+      "split_sheet": "Hojas de reparto para firmar",
+      "problem_fixed": "Problemas que usted reportó, corregidos"
     },
     "digest": {
       "subject": {
@@ -12877,6 +12878,11 @@
         "description": "No se reportó nada para esta vista."
       },
       "summaryTitle": "Cómo va la beta"
+    },
+    "fixed": {
+      "title": "Corregimos lo que usted reportó",
+      "body": "Usted nos dijo: “{{excerpt}}” Gracias por reportarlo.",
+      "action": "Verlo"
     }
   },
   "sandbox": {

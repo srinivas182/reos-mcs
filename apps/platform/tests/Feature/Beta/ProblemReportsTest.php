@@ -5,8 +5,11 @@ declare(strict_types=1);
 use App\Authorization\Role;
 use App\Models\ProblemReport;
 use App\Models\User;
+use App\Notifications\Centre\NotificationKind;
+use App\Notifications\ProblemFixed;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -125,6 +128,34 @@ describe('the fix list', function () {
 
         // A duplicate needs the report it repeats; an issue link must be https.
         $this->actingAs($this->ops)->patch("/admin/beta/{$again->uuid}", ['status' => 'duplicate', 'issue_url' => 'http://x.test'])->assertSessionHasErrors(['duplicate_of', 'issue_url']);
+    });
+
+    it('tells the reporter, and people who reported the same thing, once it’s fixed', function () {
+        Notification::fake();
+        $ana = User::factory()->withRole(Role::Candidate)->create(['locale' => 'es']);
+        $first = problemReport(['user_id' => $this->james->id, 'body' => "The exam date   isn't on Today.", 'context' => ['surface' => 'web', 'path' => '/today']]);
+        $same = problemReport(['user_id' => $ana->id, 'context' => ['surface' => 'phone', 'path' => '/today'], 'status' => 'duplicate', 'duplicate_of_id' => $first->id]);
+        $alsoJames = problemReport(['user_id' => $this->james->id, 'status' => 'duplicate', 'duplicate_of_id' => $first->id]);
+
+        $this->actingAs($this->ops)->patch("/admin/beta/{$first->uuid}", ['severity' => 'major', 'status' => 'triaged', 'triage_note' => 'Internal: Today query misses exams.'])->assertRedirect();
+        Notification::assertNothingSent();
+
+        $this->actingAs($this->ops)->patch("/admin/beta/{$first->uuid}", ['severity' => 'major', 'status' => 'fixed', 'triage_note' => 'Internal: Today query misses exams.'])->assertRedirect();
+
+        // James once (his two reports are one problem), Ana once; their own words, never the team's note.
+        Notification::assertSentToTimes($this->james, ProblemFixed::class, 1);
+        Notification::assertSentTo($this->james, ProblemFixed::class, function (ProblemFixed $n) {
+            $inbox = $n->inbox($this->james);
+
+            return $inbox['body'] === "You told us: “The exam date isn't on Today.” Thank you for reporting it." && str_ends_with((string) $inbox['url'], '/today')
+                && ! str_contains(json_encode($inbox), 'Internal');
+        });
+        Notification::assertSentTo($ana, ProblemFixed::class, fn (ProblemFixed $n) => $n->path === null && $n->appPath() === '/notifications');
+
+        // Saving it again as fixed doesn't send it again.
+        $this->actingAs($this->ops)->patch("/admin/beta/{$first->uuid}", ['severity' => 'major', 'status' => 'fixed'])->assertRedirect();
+        Notification::assertSentToTimes($this->james, ProblemFixed::class, 1);
+        expect(NotificationKind::ProblemFixed->group())->toBe('account')->and(NotificationKind::ProblemFixed->defaults())->toBe(['inbox', 'push']);
     });
 
     it('shows one day’s reports', function () {

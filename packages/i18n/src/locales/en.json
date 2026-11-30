@@ -5889,7 +5889,8 @@
       "course_assigned": "Courses your brokerage assigns",
       "sponsorship": "Sponsorship changes",
       "provider_request": "Requests to connect from providers",
-      "split_sheet": "Split sheets to sign"
+      "split_sheet": "Split sheets to sign",
+      "problem_fixed": "Problems you reported are fixed"
     },
     "digest": {
       "subject": {
@@ -12877,6 +12878,11 @@
         "description": "Nothing was reported for this view."
       },
       "summaryTitle": "Where the beta stands"
+    },
+    "fixed": {
+      "title": "We fixed what you reported",
+      "body": "You told us: “{{excerpt}}” Thank you for reporting it.",
+      "action": "See it"
     }
   },
   "sandbox": {
