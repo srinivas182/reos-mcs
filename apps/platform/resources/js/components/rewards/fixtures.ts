@@ -1,5 +1,7 @@
 import type {
     Campaign,
+    PointsStatements,
+    TeamOption,
     ModeTargets,
     Rates,
     RewardsSummary,
@@ -141,6 +143,20 @@ export const campaignsFixture = (): Campaign[] => [
         spent: 6250,
         active: true,
         closed: false,
+        team: null,
+    },
+    {
+        id: '5c3d4e5f-6a7b-4c8d-8e9f-1a2b3c4d5e6f',
+        title: 'Hill Country team: follow-up week',
+        goal: 'follow_ups',
+        multiplier: 2,
+        starts_on: '2026-11-16',
+        ends_on: '2099-11-22',
+        budget: 15000,
+        spent: 2400,
+        active: true,
+        closed: false,
+        team: 'Hill Country Team',
     },
     {
         id: '4b2c3d4e-5f6a-4b7c-9d8e-0f1a2b3c4d5e',
@@ -153,8 +169,99 @@ export const campaignsFixture = (): Campaign[] => [
         spent: 20000,
         active: false,
         closed: true,
+        team: null,
     },
 ];
+
+export const teamsFixture = (): TeamOption[] => [
+    { id: 41, name: 'Hill Country Team' },
+    { id: 42, name: 'Lakeway Luxury Group' },
+];
+
+export const statementsFixture = (
+    overrides: Partial<PointsStatements> = {},
+): PointsStatements => ({
+    owed: 23000,
+    current: {
+        month: '2026-11',
+        campaign_points: 8650,
+        session_points: 6000,
+        total_points: 14650,
+        lines: [
+            {
+                kind: 'campaign',
+                label: 'Double points on CE in November',
+                team: null,
+                count: 14,
+                points: 6250,
+            },
+            {
+                kind: 'campaign',
+                label: 'Hill Country team: follow-up week',
+                team: 'Hill Country Team',
+                count: 5,
+                points: 2400,
+            },
+            {
+                kind: 'sessions',
+                label: 'Dana Brooks',
+                team: null,
+                count: 4,
+                points: 6000,
+            },
+        ],
+    },
+    statements: [
+        {
+            id: '6d4e5f6a-7b8c-4d9e-9f0a-2b3c4d5e6f7a',
+            month: '2026-10',
+            campaign_points: 20000,
+            session_points: 3000,
+            total_points: 23000,
+            lines: [
+                {
+                    kind: 'campaign',
+                    label: 'October posting sprint',
+                    team: null,
+                    count: 22,
+                    points: 20000,
+                },
+                {
+                    kind: 'sessions',
+                    label: 'Dana Brooks',
+                    team: null,
+                    count: 2,
+                    points: 3000,
+                },
+            ],
+            status: 'due',
+            closed_at: '2026-11-01T07:40:00+00:00',
+            paid_at: null,
+            payment_note: null,
+        },
+        {
+            id: '7e5f6a7b-8c9d-4e0f-8a1b-3c4d5e6f7a8b',
+            month: '2026-09',
+            campaign_points: 4350,
+            session_points: 0,
+            total_points: 4350,
+            lines: [
+                {
+                    kind: 'campaign',
+                    label: 'September CE push',
+                    team: null,
+                    count: 9,
+                    points: 4350,
+                },
+            ],
+            status: 'paid',
+            closed_at: '2026-10-01T07:40:00+00:00',
+            paid_at: '2026-10-09T15:10:00+00:00',
+            payment_note: 'Invoice 2026-0931',
+        },
+    ],
+    ...overrides,
+});
 
 export const ratesFixture = (): Rates => ({
     points: { conversations: 20, ce_lesson: 25, follow_ups: 15, post: 15 },

@@ -20,6 +20,7 @@ use App\Models\Product;
 use App\Models\SponsorCode;
 use App\Models\State;
 use App\Models\User;
+use App\Rewards\PointsStatements;
 use App\Services\Tenancy\SupportAccess;
 use App\Services\Tenancy\Tenants;
 use App\Tenancy\TenantFeature;
@@ -132,6 +133,8 @@ final class TenantController extends Controller
                     ->map(static fn (Product $p): array => ['id' => $p->id, 'name' => $p->name])->values()->all(),
                 // Sponsor pools (B5.3).
                 'pools' => app(SponsorPools::class)->balances($tenant),
+                // Points statements (B21.5), for a brokerage.
+                'points' => $tenant->type === OrganisationType::Brokerage ? app(PointsStatements::class)->forBrokerage($tenant) : null,
             ] : null,
         ]);
     }

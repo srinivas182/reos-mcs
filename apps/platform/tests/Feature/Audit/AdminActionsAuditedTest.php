@@ -7,6 +7,7 @@ use App\Accounting\SimulatedQuickBooks;
 use App\Associations\AssociationActivities;
 use App\Authorization\Role;
 use App\Billing\Ledger\Ledger;
+use App\Billing\Ledger\Points;
 use App\Billing\Plans;
 use App\Billing\PriceInterval;
 use App\Billing\ProductStatus;
@@ -69,6 +70,7 @@ use App\Models\User;
 use App\Privacy\ConsentMethod;
 use App\Privacy\ConsentPurpose;
 use App\Rewards\PointRates;
+use App\Rewards\PointsStatements;
 use App\Services\Ai\AiSettings;
 use App\Services\Content\Courses;
 use App\Services\Content\LessonFiles;
@@ -422,6 +424,14 @@ function adminActions(): array
             return auditCase($ops, 'DELETE', '/admin/gateways/stripe/pause', confirmed: true);
         },
         // Sponsor pools (B5.3).
+        // Points statements (B21.5): REOS marks one paid.
+        'tenants.points-statements.paid' => function () {
+            [$lone] = auditBrokerage();
+            app(Points::class)->fundSession($lone, 4000, 'session:'.Str::uuid7());
+            $statement = app(PointsStatements::class)->close($lone, CarbonImmutable::now()) ?? throw new LogicException('No statement.');
+
+            return auditCase(auditOps(), 'POST', "/admin/tenants/{$lone->id}/points-statements/{$statement->uuid}/paid", ['note' => 'Invoice INV-1201'], $lone->id, true);
+        },
         'tenants.pool.fund' => function () {
             [$lone] = auditBrokerage();
 
@@ -1397,6 +1407,6 @@ const CHANGES = [
     'integrations.mode.update', 'integrations.catalogue.update', 'integrations.pause', 'states.update', 'states.prepare', 'states.rules.publish',
     'tenants.update', 'tenants.status', 'branding.update', 'sso.update', 'sso.test-provider', 'invites.destroy',
     'compliance.privacy.update', 'content.courses.update', 'content.courses.status', 'content.modules.update', 'plans.update', 'plans.status', 'plans.prices.store', 'plans.prices.destroy', 'plans.ios-buy-link', 'tenants.codes.destroy',
-    'gateways.update', 'gateways.pause', 'gateways.resume', 'plans.splits', 'tenants.pool.fund', 'gateways.refund-policy', 'provider-categories.update', 'ai.update',
+    'gateways.update', 'gateways.pause', 'gateways.resume', 'plans.splits', 'tenants.pool.fund', 'tenants.points-statements.paid', 'gateways.refund-policy', 'provider-categories.update', 'ai.update',
     'features.rollout', 'features.kill', 'features.restore', 'releases.store', 'people.consents.update', 'compliance.reports.resolve',
 ];

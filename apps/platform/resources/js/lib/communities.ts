@@ -12,6 +12,7 @@ import {
     store as sessionStore,
 } from '@/routes/community/sessions';
 import { rsvp } from '@/routes/community-sessions';
+import { leaderboard } from '@/routes/communities';
 import { store as postStore } from '@/routes/communities/posts';
 
 /** Where a community's actions go on the web (B17.2). */
@@ -28,5 +29,6 @@ export function communityRoutes(community: string): CommunityRoutes {
         roster: (id) => roster(id).url,
         attendance: (id) => attendance(id).url,
         newCode: newCode().url,
+        leaderboard: leaderboard(community).url,
     };
 }

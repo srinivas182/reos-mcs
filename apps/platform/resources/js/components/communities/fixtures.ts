@@ -79,6 +79,20 @@ export const mayaCommunity: CommunityView = {
             mine: null,
         },
     ],
+    leaderboard: {
+        month: [
+            { rank: 1, name: 'Maria Garcia', points: 34, me: false },
+            { rank: 2, name: 'James Miller', points: 22, me: false },
+            { rank: 3, name: 'Dana Brooks', points: 12, me: false },
+        ],
+        all_time: [
+            { rank: 1, name: 'James Miller', points: 86, me: false },
+            { rank: 2, name: 'Maria Garcia', points: 74, me: false },
+            { rank: 3, name: 'Dana Brooks', points: 40, me: false },
+        ],
+        me: null,
+        rules: { post: 2, posts_a_day: 3, attended: 10 },
+    },
 };
 
 /** The same community as James Miller, a member, sees it. */
@@ -92,6 +106,18 @@ export const jamesView: CommunityView = {
         mine: i === 0 ? 'going' : null,
         join_url: i === 0 ? s.join_url : null,
     })),
+    leaderboard: {
+        ...mayaCommunity.leaderboard,
+        month: mayaCommunity.leaderboard.month.map((l) => ({
+            ...l,
+            me: l.name === 'James Miller',
+        })),
+        all_time: mayaCommunity.leaderboard.all_time.map((l) => ({
+            ...l,
+            me: l.name === 'James Miller',
+        })),
+        me: { month: 22, all_time: 86, rank: 2, on_leaderboard: true },
+    },
 };
 
 export const mayaResults: CommunityResults = {
@@ -153,4 +179,5 @@ export const noRoutes: CommunityRoutes = {
     roster: () => '#',
     attendance: () => '#',
     newCode: '#',
+    leaderboard: '#',
 };

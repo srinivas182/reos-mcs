@@ -23,6 +23,7 @@ import type {
     CommunitySession,
     CommunityView,
 } from './types';
+import { LeaderboardCard } from './leaderboard';
 
 export const card =
     'space-y-4 rounded-reos-lg border border-border bg-card p-5';
@@ -455,6 +456,13 @@ export function CommunityPanel({
                         {t('communities.members', { count: community.members })}
                     </p>
                 </section>
+
+                <LeaderboardCard
+                    className={card}
+                    leaderboard={community.leaderboard}
+                    url={routes.leaderboard}
+                    onChanged={onChanged}
+                />
 
                 <section aria-labelledby={`${ids}-resources`} className={card}>
                     <h2

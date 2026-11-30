@@ -141,3 +141,55 @@ it('shows the community pages on the web', function () {
     $this->actingAs($this->maya)->get('/community/qr.svg')->assertOk()->assertHeader('Content-Type', 'image/svg+xml');
     $this->actingAs($this->maya)->get('/community/results')->assertOk()->assertInertia(fn (Assert $page) => $page->component('community/results'));
 });
+
+describe('community points and the leaderboard (B21.5)', function () {
+    it('gives points for posts and coming to sessions, ranks members, and lets one leave the board', function () {
+        $code = ($this->code)();
+        $james = User::factory()->withRole(Role::Agent, $this->lone)->create(['name' => 'James Miller']);
+        $maria = User::factory()->withRole(Role::Agent, $this->lone)->create(['name' => 'Maria Garcia']);
+        foreach ([$james, $maria] as $agent) {
+            $this->actingAs($agent, 'sanctum')->postJson("/api/v1/communities/join/{$code}")->assertOk();
+        }
+        $community = ($this->own)()->json('data.id');
+
+        // Posts: 2 points each, up to three a day. The owner doesn't earn.
+        foreach (range(1, 4) as $i) {
+            $this->actingAs($james, 'sanctum')->postJson("/api/v1/communities/{$community}/posts", ['body' => "Question {$i} about escrow for first-time buyers"])->assertCreated();
+        }
+        $this->actingAs($this->maya, 'sanctum')->postJson("/api/v1/communities/{$community}/posts", ['body' => 'Welcome to the community'])->assertCreated();
+        $post = $this->actingAs($maria, 'sanctum')->postJson("/api/v1/communities/{$community}/posts", ['body' => 'What do lenders ask for first?'])->assertCreated()->json('data.id');
+
+        // A session: 10 points each for coming.
+        $id = ($this->session)()->assertCreated()->json('data.id');
+        foreach ([$james, $maria] as $agent) {
+            $this->actingAs($agent, 'sanctum')->postJson("/api/v1/community-sessions/{$id}/rsvp")->assertOk();
+        }
+        $this->travelTo(CarbonImmutable::parse('2026-12-02 13:00', 'America/Chicago'));
+        $this->actingAs($this->maya, 'sanctum')->putJson("/api/v1/community/sessions/{$id}/attendance", ['user_ids' => [$james->id, $maria->id]])->assertOk();
+        // Marked again without Maria: her session points go.
+        $this->putJson("/api/v1/community/sessions/{$id}/attendance", ['user_ids' => [$james->id]])->assertOk();
+
+        $board = $this->actingAs($james, 'sanctum')->getJson("/api/v1/communities/{$community}")->assertOk()->json('data.leaderboard');
+        expect($board['all_time'])->toBe([
+            ['rank' => 1, 'name' => 'James Miller', 'points' => 16, 'me' => true],
+            ['rank' => 2, 'name' => 'Maria Garcia', 'points' => 2, 'me' => false],
+        ])->and($board['month'])->toBe([['rank' => 1, 'name' => 'James Miller', 'points' => 10, 'me' => true]])
+            ->and($board['me'])->toBe(['month' => 10, 'all_time' => 16, 'rank' => 1, 'on_leaderboard' => true])
+            ->and($board['rules'])->toBe(['post' => 2, 'posts_a_day' => 3, 'attended' => 10]);
+        $this->actingAs($this->maya, 'sanctum')->getJson('/api/v1/community')->assertJsonPath('data.leaderboard.me', null);
+
+        // A post taken down takes its points with it.
+        $this->actingAs($maria, 'sanctum')->deleteJson("/api/v1/community-posts/{$post}")->assertOk();
+        $this->actingAs($james, 'sanctum')->getJson("/api/v1/communities/{$community}")->assertJsonCount(1, 'data.leaderboard.all_time');
+
+        // James leaves the board: he still earns, but isn't shown or ranked.
+        $this->actingAs($james, 'sanctum')->putJson("/api/v1/communities/{$community}/leaderboard", ['on' => false])->assertOk()->assertJsonPath('on', false);
+        $this->postJson("/api/v1/communities/{$community}/posts", ['body' => 'Thanks for the session on loan estimates'])->assertCreated();
+        $this->getJson("/api/v1/communities/{$community}")->assertJsonPath('data.leaderboard.all_time', [])
+            ->assertJsonPath('data.leaderboard.me', ['month' => 12, 'all_time' => 18, 'rank' => null, 'on_leaderboard' => false]);
+
+        // Only members set it, and the owner has no place on the board.
+        $this->actingAs($this->maya, 'sanctum')->putJson("/api/v1/communities/{$community}/leaderboard", ['on' => true])->assertNotFound();
+        $this->actingAs(User::factory()->withRole(Role::Agent, $this->lone)->create(), 'sanctum')->putJson("/api/v1/communities/{$community}/leaderboard", ['on' => true])->assertNotFound();
+    });
+});

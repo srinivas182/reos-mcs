@@ -33,6 +33,8 @@ final readonly class Ledger
         'seats_issued' => Unit::Seat,
         'points_issued' => Unit::Point,
         'points_redeemed' => Unit::Point,
+        // What brokerages have paid against their points statements (B21.5).
+        'points_settled' => Unit::Point,
     ];
 
     public function platform(string $type): LedgerAccount

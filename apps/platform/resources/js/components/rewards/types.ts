@@ -66,6 +66,44 @@ export type Campaign = {
     spent: number;
     active: boolean;
     closed: boolean;
+    /** The team it's for (B21.5); null for the whole brokerage. */
+    team: string | null;
+};
+
+/** A team a broker can aim a campaign at (B21.5). */
+export type TeamOption = { id: number; name: string };
+
+/** One line of a points statement (B21.5): a campaign, or one mentor's sessions. */
+export type StatementLine = {
+    kind: string;
+    label: string;
+    team: string | null;
+    count: number;
+    points: number;
+};
+
+export type StatementTotals = {
+    campaign_points: number;
+    session_points: number;
+    total_points: number;
+    lines: StatementLine[];
+};
+
+/** A closed month (B21.5). */
+export type PointsStatementRow = StatementTotals & {
+    id: string;
+    month: string;
+    status: string;
+    closed_at: string;
+    paid_at: string | null;
+    payment_note: string | null;
+};
+
+/** What the brokerage owes for points, this month so far, and past months. */
+export type PointsStatements = {
+    owed: number;
+    current: StatementTotals & { month: string };
+    statements: PointsStatementRow[];
 };
 
 export type ModeTargets = Record<

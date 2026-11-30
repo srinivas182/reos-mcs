@@ -1,6 +1,8 @@
 import { SponsorCodesCard } from '@/components/sponsor-codes-card';
 import type { SponsorPools } from '@/components/sponsor-pool-card';
 import { SponsorPoolCard } from '@/components/sponsor-pool-card';
+import { StatementsAdminCard } from '@/components/rewards/points-statement';
+import type { PointsStatements } from '@/components/rewards/types';
 import type { SponsorCodeRow } from '@/components/sponsor-codes-card';
 import { Head, Link, router } from '@inertiajs/react';
 import { AlertTriangle, ArrowLeft } from 'lucide-react';
@@ -54,6 +56,8 @@ type Props = {
         codes: SponsorCodeRow[];
         products: { id: number; name: string }[];
         pools: SponsorPools;
+        /** A brokerage's points statements (B21.5). */
+        points: PointsStatements | null;
     } | null;
 };
 
@@ -505,6 +509,13 @@ export default function TenantShow({
                     <SponsorPoolCard
                         tenantId={tenant.id}
                         pools={sponsor.pools}
+                    />
+                ) : null}
+
+                {tab === 'plan' && sponsor?.points ? (
+                    <StatementsAdminCard
+                        tenantId={tenant.id}
+                        statements={sponsor.points}
                     />
                 ) : null}
 

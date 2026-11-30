@@ -1,15 +1,16 @@
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { CalendarDays, MessageSquare } from 'lucide-react-native';
+import { CalendarDays, MessageSquare, Trophy } from 'lucide-react-native';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking } from 'react-native';
 
-import { cancelRsvp, loadCommunity, postTo, rsvp, type CommunitySession, type CommunityView } from '@/lib/communities';
-import { Button, Callout, EmptyState, Icon, ListRow, Screen, SectionTitle, Text, TextField, TitleBar } from '@/ui';
+import { cancelRsvp, loadCommunity, postTo, rsvp, showOnLeaderboard, type CommunitySession, type CommunityView } from '@/lib/communities';
+import { Button, Callout, EmptyState, Icon, ListRow, PillGroup, Screen, SectionTitle, SwitchRow, Text, TextField, TitleBar } from '@/ui';
 
 /**
  * A community on the phone (B17.2, provider screen 17): sessions with RSVP
- * and the CE note, posts checked before they go up, and resources.
+ * and the CE note, posts checked before they go up, and resources. B21.5:
+ * the leaderboard, with points for posts and sessions (a score, never money).
  */
 export default function CommunityScreen() {
   const { t, i18n } = useTranslation();
@@ -17,6 +18,7 @@ export default function CommunityScreen() {
   const [community, setCommunity] = useState<CommunityView | null>(null);
   const [body, setBody] = useState('');
   const [notice, setNotice] = useState<{ tone: 'success' | 'danger'; text: string } | null>(null);
+  const [period, setPeriod] = useState<'month' | 'all_time'>('month');
 
   const load = useCallback(() => {
     void loadCommunity(uuid).then(setCommunity);
@@ -97,6 +99,43 @@ export default function CommunityScreen() {
       {community?.posts.map((p) => (
         <ListRow key={p.id} icon={MessageSquare} tone={p.pinned ? 'warning' : 'info'} title={p.author} subtitle={p.pinned ? `${t('communities.posts.pinned')} · ${p.body}` : p.body} />
       ))}
+
+      {community ? (
+        <>
+          <SectionTitle>{t('communities.leaderboard.title')}</SectionTitle>
+          <Text tone="muted">{t('communities.leaderboard.purpose', { post: community.leaderboard.rules.post, posts: community.leaderboard.rules.posts_a_day, attended: community.leaderboard.rules.attended })}</Text>
+          <PillGroup
+            label={t('communities.leaderboard.period')}
+            value={period}
+            options={[
+              { value: 'month' as const, label: t('communities.leaderboard.month') },
+              { value: 'all_time' as const, label: t('communities.leaderboard.all_time') },
+            ]}
+            onChange={setPeriod}
+          />
+          {community.leaderboard[period].length === 0 ? <EmptyState icon={<Icon icon={Trophy} color="action" size={32} />} title={t('communities.leaderboard.empty')} description={t('communities.leaderboard.emptyHint')} /> : null}
+          {community.leaderboard[period].map((row) => (
+            <ListRow
+              key={`${row.rank}-${row.name}`}
+              icon={Trophy}
+              tone={row.me ? 'success' : 'info'}
+              title={`${row.rank}. ${row.me ? t('communities.leaderboard.you', { name: row.name }) : row.name}`}
+              subtitle={t('communities.leaderboard.points', { count: row.points, points: row.points.toLocaleString(i18n.language) })}
+            />
+          ))}
+          {community.leaderboard.me ? (
+            <>
+              <Text>
+                {community.leaderboard.me.rank !== null
+                  ? t('communities.leaderboard.mine', { rank: community.leaderboard.me.rank, month: community.leaderboard.me.month, total: community.leaderboard.me.all_time })
+                  : t('communities.leaderboard.mineUnranked', { month: community.leaderboard.me.month, total: community.leaderboard.me.all_time })}
+              </Text>
+              <SwitchRow label={t('communities.leaderboard.showMe')} value={community.leaderboard.me.on_leaderboard} onValueChange={(on) => void say(showOnLeaderboard(uuid, on), t('communities.leaderboard.saved'))} />
+            </>
+          ) : null}
+          <Text tone="muted">{t('communities.leaderboard.notMoney')}</Text>
+        </>
+      ) : null}
 
       {community && community.resources.length > 0 ? <SectionTitle>{t('communities.resources.title')}</SectionTitle> : null}
       {community?.resources.map((r) => (

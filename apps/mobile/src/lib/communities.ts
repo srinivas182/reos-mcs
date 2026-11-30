@@ -12,6 +12,7 @@ export type CommunityCard = Got<'/communities'>['data'][number];
 export type CommunityView = Got<'/communities/{community}'>['data'];
 export type CommunitySession = CommunityView['sessions'][number];
 export type CommunityInvite = Got<'/communities/join/{code}'>['data'];
+export type CommunityLeaderboard = CommunityView['leaderboard'];
 
 const fail = (error: unknown): never => {
   const e = (error as { errors?: Record<string, string[]>; message?: string } | undefined) ?? {};
@@ -61,6 +62,15 @@ export async function cancelRsvp(session: string): Promise<void> {
 /** Checked first: the reason comes back as the error. */
 export async function postTo(community: string, body: string): Promise<void> {
   const { error } = await api().POST('/communities/{community}/posts', { params: { path: { community } }, body: { body } });
+
+  if (error) {
+    fail(error);
+  }
+}
+
+/** Show me on the community's leaderboard, or not (B21.5). */
+export async function showOnLeaderboard(community: string, on: boolean): Promise<void> {
+  const { error } = await api().PUT('/communities/{community}/leaderboard', { params: { path: { community } }, body: { on } });
 
   if (error) {
     fail(error);

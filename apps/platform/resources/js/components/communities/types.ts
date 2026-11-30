@@ -43,6 +43,31 @@ export type CommunityView = {
     posts: CommunityPost[];
     resources: CommunityResource[];
     sessions: CommunitySession[];
+    leaderboard: CommunityLeaderboard;
+};
+
+/** One row of a community's leaderboard (B21.5). */
+export type Leader = {
+    rank: number;
+    name: string;
+    points: number;
+    me: boolean;
+};
+
+/**
+ * Community points (B21.5): a score for taking part, never money or REOS
+ * points. `me` is null for the owner, who doesn't earn.
+ */
+export type CommunityLeaderboard = {
+    month: Leader[];
+    all_time: Leader[];
+    me: {
+        month: number;
+        all_time: number;
+        rank: number | null;
+        on_leaderboard: boolean;
+    } | null;
+    rules: { post: number; posts_a_day: number; attended: number };
 };
 
 export type CommunityResults = {
@@ -90,4 +115,5 @@ export type CommunityRoutes = {
     roster: (id: string) => string;
     attendance: (id: string) => string;
     newCode: string;
+    leaderboard: string;
 };

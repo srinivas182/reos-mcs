@@ -10,6 +10,7 @@ use App\Http\Requests\Communities\AttendanceRequest;
 use App\Http\Requests\Communities\CommunityActionRequest;
 use App\Http\Requests\Communities\CommunityRequest;
 use App\Http\Requests\Communities\JoinRequest;
+use App\Http\Requests\Communities\LeaderboardRequest;
 use App\Http\Requests\Communities\PinRequest;
 use App\Http\Requests\Communities\PostRequest;
 use App\Http\Requests\Communities\ResourceRequest;
@@ -40,7 +41,7 @@ final class CommunityController extends Controller
      *
      * Set up on first use, for Pro and Partner providers (422 `plan` otherwise). With the invite link and results.
      *
-     * @response array{data: array{id: string, name: string, about: string|null, owner: string, is_owner: bool, member: bool, members: int, invite_url: string|null, qr_url: string|null, posts: list<array{id: string, author: string, body: string, pinned: bool, at: string, mine: bool}>, resources: list<array{id: string, title: string, url: string}>, sessions: list<array{id: string, title: string, about: string|null, format: string, starts_at: string, minutes: int, place: string|null, join_url: string|null, capacity: int|null, price_cents: int, ce_course: string|null, status: string, going: int, attended: int, mine: string|null}>}, results: array{members: int, joined_30: int, via: array{link: int, qr: int}, posts_30: int, sessions: int, rsvps: int, attended: int, show_rate: int, top: list<array{title: string, going: int, attended: int}>}}
+     * @response array{data: array{id: string, name: string, about: string|null, owner: string, is_owner: bool, member: bool, members: int, invite_url: string|null, qr_url: string|null, posts: list<array{id: string, author: string, body: string, pinned: bool, at: string, mine: bool}>, resources: list<array{id: string, title: string, url: string}>, sessions: list<array{id: string, title: string, about: string|null, format: string, starts_at: string, minutes: int, place: string|null, join_url: string|null, capacity: int|null, price_cents: int, ce_course: string|null, status: string, going: int, attended: int, mine: string|null}>, leaderboard: array{month: list<array{rank: int, name: string, points: int, me: bool}>, all_time: list<array{rank: int, name: string, points: int, me: bool}>, me: array{month: int, all_time: int, rank: int|null, on_leaderboard: bool}|null, rules: array{post: int, posts_a_day: int, attended: int}}}, results: array{members: int, joined_30: int, via: array{link: int, qr: int}, posts_30: int, sessions: int, rsvps: int, attended: int, show_rate: int, top: list<array{title: string, going: int, attended: int}>}}
      */
     public function own(#[CurrentUser] User $user, Communities $communities): JsonResponse
     {
@@ -103,7 +104,7 @@ final class CommunityController extends Controller
      *
      * Members only: posts (pinned first), resources and sessions. A session's join link shows once you're going.
      *
-     * @response array{data: array{id: string, name: string, about: string|null, owner: string, is_owner: bool, member: bool, members: int, invite_url: string|null, qr_url: string|null, posts: list<array{id: string, author: string, body: string, pinned: bool, at: string, mine: bool}>, resources: list<array{id: string, title: string, url: string}>, sessions: list<array{id: string, title: string, about: string|null, format: string, starts_at: string, minutes: int, place: string|null, join_url: string|null, capacity: int|null, price_cents: int, ce_course: string|null, status: string, going: int, attended: int, mine: string|null}>}}
+     * @response array{data: array{id: string, name: string, about: string|null, owner: string, is_owner: bool, member: bool, members: int, invite_url: string|null, qr_url: string|null, posts: list<array{id: string, author: string, body: string, pinned: bool, at: string, mine: bool}>, resources: list<array{id: string, title: string, url: string}>, sessions: list<array{id: string, title: string, about: string|null, format: string, starts_at: string, minutes: int, place: string|null, join_url: string|null, capacity: int|null, price_cents: int, ce_course: string|null, status: string, going: int, attended: int, mine: string|null}>, leaderboard: array{month: list<array{rank: int, name: string, points: int, me: bool}>, all_time: list<array{rank: int, name: string, points: int, me: bool}>, me: array{month: int, all_time: int, rank: int|null, on_leaderboard: bool}|null, rules: array{post: int, posts_a_day: int, attended: int}}}}
      */
     public function show(string $community, #[CurrentUser] User $user, Communities $communities): JsonResponse
     {
@@ -120,6 +121,20 @@ final class CommunityController extends Controller
         $communities->leave($user, $community);
 
         return response()->json(['left' => true]);
+    }
+
+    /**
+     * Show me on the leaderboard, or not.
+     *
+     * Members earn community points for posts and for coming to sessions. They're a score only, never money or REOS points.
+     *
+     * @response array{on: bool}
+     */
+    public function leaderboard(LeaderboardRequest $request, string $community, #[CurrentUser] User $user, Communities $communities): JsonResponse
+    {
+        $communities->leaderboard($user, $community, $request->boolean('on'));
+
+        return response()->json(['on' => $request->boolean('on')]);
     }
 
     /**

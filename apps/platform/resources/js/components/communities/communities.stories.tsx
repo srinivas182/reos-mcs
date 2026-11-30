@@ -40,13 +40,34 @@ export const Owner: Story = {
     },
 };
 
-/** James Miller, a member: going to one session, a paid one to RSVP. */
-export const Member: Story = { args: { community: jamesView } };
+/** James Miller, a member: going to one session, a paid one to RSVP, and second on the leaderboard (B21.5). */
+export const Member: Story = {
+    args: { community: jamesView },
+    play: async ({ canvasElement }) => {
+        const canvas = within(canvasElement);
+        await expect(
+            canvas.getByText('James Miller (you)'),
+        ).toBeInTheDocument();
+        await expect(
+            canvas.getByRole('switch', { name: 'Show me on the leaderboard' }),
+        ).toBeChecked();
+    },
+};
 
 /** A new community: nothing yet. */
 export const Empty: Story = {
     args: {
-        community: { ...mayaCommunity, posts: [], resources: [], sessions: [] },
+        community: {
+            ...mayaCommunity,
+            posts: [],
+            resources: [],
+            sessions: [],
+            leaderboard: {
+                ...mayaCommunity.leaderboard,
+                month: [],
+                all_time: [],
+            },
+        },
     },
 };
 

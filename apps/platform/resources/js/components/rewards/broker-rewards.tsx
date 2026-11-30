@@ -13,7 +13,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select';
-import type { Campaign, GoalKey, Mode, ModeTargets } from './types';
+import type { Campaign, GoalKey, Mode, ModeTargets, TeamOption } from './types';
 
 /** Daily targets for one mode (0 turns a goal off). */
 export function ModeTargetsForm({
@@ -87,17 +87,25 @@ export type CampaignValues = {
     starts_on: string;
     ends_on: string;
     budget: number;
+    /** One team (B21.5), or null for everyone. */
+    team: number | null;
 };
 
 /** A new bonus campaign the brokerage funds. */
 export function CampaignForm({
     goals,
     multipliers,
+    teams = [],
+    team,
     busy = false,
     onCreate,
 }: {
     goals: GoalKey[];
     multipliers: number[];
+    /** Teams a broker can aim a campaign at (B21.5). */
+    teams?: TeamOption[];
+    /** A team leader's own team: every campaign is for it. */
+    team?: string | null;
     busy?: boolean;
     onCreate: (values: CampaignValues, reset: () => void) => void;
 }) {
@@ -109,6 +117,7 @@ export function CampaignForm({
         starts_on: '',
         ends_on: '',
         budget: 10000,
+        team: null,
     };
     const [v, setV] = useState<CampaignValues>(blank);
     const ready =
@@ -129,7 +138,45 @@ export function CampaignForm({
             <h3 id="new-campaign" className="text-base font-semibold">
                 {t('rewards.campaignsAdmin.new')}
             </h3>
+            {team ? (
+                <p className="text-base text-muted-foreground">
+                    {t('rewards.campaignsAdmin.forYourTeam', { team })}
+                </p>
+            ) : null}
             <div className="grid gap-4 md:grid-cols-2">
+                {teams.length > 0 ? (
+                    <div className="space-y-2 md:col-span-2">
+                        <Label htmlFor="campaign-team">
+                            {t('rewards.campaignsAdmin.who')}
+                        </Label>
+                        <Select
+                            value={v.team === null ? 'all' : String(v.team)}
+                            onValueChange={(w) =>
+                                setV({
+                                    ...v,
+                                    team: w === 'all' ? null : Number(w),
+                                })
+                            }
+                        >
+                            <SelectTrigger id="campaign-team">
+                                <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="all">
+                                    {t('rewards.campaignsAdmin.everyone')}
+                                </SelectItem>
+                                {teams.map((option) => (
+                                    <SelectItem
+                                        key={option.id}
+                                        value={String(option.id)}
+                                    >
+                                        {option.name}
+                                    </SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                    </div>
+                ) : null}
                 <div className="space-y-2">
                     <Label htmlFor="campaign-title">
                         {t('rewards.campaignsAdmin.name')}
@@ -251,10 +298,13 @@ export function CampaignForm({
 export function CampaignList({
     campaigns,
     busy = false,
+    canEnd = true,
     onEnd,
 }: {
     campaigns: Campaign[];
     busy?: boolean;
+    /** False for a team leader without Run bonus campaigns. */
+    canEnd?: boolean;
     onEnd: (c: Campaign) => void;
 }) {
     const { t, i18n } = useTranslation();
@@ -286,6 +336,13 @@ export function CampaignList({
                     <div className="space-y-1">
                         <p className="text-base font-semibold">{c.title}</p>
                         <p className="text-sm text-muted-foreground">
+                            {c.team
+                                ? t('rewards.campaignsAdmin.teamOnly', {
+                                      team: c.team,
+                                  })
+                                : t('rewards.campaignsAdmin.everyone')}
+                        </p>
+                        <p className="text-sm text-muted-foreground">
                             {`${c.multiplier}× · ${c.goal === 'all' ? t('rewards.allGoals') : t(`rewards.goals.${c.goal as 'post'}`)} · ${day(c.starts_on)} – ${day(c.ends_on)}`}
                         </p>
                         <p className="text-sm">
@@ -305,7 +362,7 @@ export function CampaignList({
                                     })
                                   : t('rewards.campaignsAdmin.ended')}
                         </Badge>
-                        {!c.closed ? (
+                        {canEnd && !c.closed ? (
                             <Button
                                 variant="outline"
                                 disabled={busy}

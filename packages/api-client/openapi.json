@@ -21374,6 +21374,117 @@
                                                             "mine"
                                                         ]
                                                     }
+                                                },
+                                                "leaderboard": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "month": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "rank": {
+                                                                        "type": "integer"
+                                                                    },
+                                                                    "name": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "points": {
+                                                                        "type": "integer"
+                                                                    },
+                                                                    "me": {
+                                                                        "type": "boolean"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "rank",
+                                                                    "name",
+                                                                    "points",
+                                                                    "me"
+                                                                ]
+                                                            }
+                                                        },
+                                                        "all_time": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "rank": {
+                                                                        "type": "integer"
+                                                                    },
+                                                                    "name": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "points": {
+                                                                        "type": "integer"
+                                                                    },
+                                                                    "me": {
+                                                                        "type": "boolean"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "rank",
+                                                                    "name",
+                                                                    "points",
+                                                                    "me"
+                                                                ]
+                                                            }
+                                                        },
+                                                        "me": {
+                                                            "type": [
+                                                                "object",
+                                                                "null"
+                                                            ],
+                                                            "properties": {
+                                                                "month": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "all_time": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "rank": {
+                                                                    "type": [
+                                                                        "integer",
+                                                                        "null"
+                                                                    ]
+                                                                },
+                                                                "on_leaderboard": {
+                                                                    "type": "boolean"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "month",
+                                                                "all_time",
+                                                                "rank",
+                                                                "on_leaderboard"
+                                                            ]
+                                                        },
+                                                        "rules": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "post": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "posts_a_day": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "attended": {
+                                                                    "type": "integer"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "post",
+                                                                "posts_a_day",
+                                                                "attended"
+                                                            ]
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "month",
+                                                        "all_time",
+                                                        "me",
+                                                        "rules"
+                                                    ]
                                                 }
                                             },
                                             "required": [
@@ -21388,7 +21499,8 @@
                                                 "qr_url",
                                                 "posts",
                                                 "resources",
-                                                "sessions"
+                                                "sessions",
+                                                "leaderboard"
                                             ]
                                         },
                                         "results": {
@@ -22529,6 +22641,117 @@
                                                             "mine"
                                                         ]
                                                     }
+                                                },
+                                                "leaderboard": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "month": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "rank": {
+                                                                        "type": "integer"
+                                                                    },
+                                                                    "name": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "points": {
+                                                                        "type": "integer"
+                                                                    },
+                                                                    "me": {
+                                                                        "type": "boolean"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "rank",
+                                                                    "name",
+                                                                    "points",
+                                                                    "me"
+                                                                ]
+                                                            }
+                                                        },
+                                                        "all_time": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "rank": {
+                                                                        "type": "integer"
+                                                                    },
+                                                                    "name": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "points": {
+                                                                        "type": "integer"
+                                                                    },
+                                                                    "me": {
+                                                                        "type": "boolean"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "rank",
+                                                                    "name",
+                                                                    "points",
+                                                                    "me"
+                                                                ]
+                                                            }
+                                                        },
+                                                        "me": {
+                                                            "type": [
+                                                                "object",
+                                                                "null"
+                                                            ],
+                                                            "properties": {
+                                                                "month": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "all_time": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "rank": {
+                                                                    "type": [
+                                                                        "integer",
+                                                                        "null"
+                                                                    ]
+                                                                },
+                                                                "on_leaderboard": {
+                                                                    "type": "boolean"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "month",
+                                                                "all_time",
+                                                                "rank",
+                                                                "on_leaderboard"
+                                                            ]
+                                                        },
+                                                        "rules": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "post": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "posts_a_day": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "attended": {
+                                                                    "type": "integer"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "post",
+                                                                "posts_a_day",
+                                                                "attended"
+                                                            ]
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "month",
+                                                        "all_time",
+                                                        "me",
+                                                        "rules"
+                                                    ]
                                                 }
                                             },
                                             "required": [
@@ -22543,7 +22766,8 @@
                                                 "qr_url",
                                                 "posts",
                                                 "resources",
-                                                "sessions"
+                                                "sessions",
+                                                "leaderboard"
                                             ]
                                         }
                                     },
@@ -22591,6 +22815,81 @@
                                     },
                                     "required": [
                                         "left"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/communities/{community}/leaderboard": {
+            "put": {
+                "operationId": "communities.leaderboard",
+                "description": "Members earn community points for posts and for coming to sessions. They're a score only, never money or REOS points.",
+                "summary": "Show me on the leaderboard, or not",
+                "tags": [
+                    "Community"
+                ],
+                "parameters": [
+                    {
+                        "name": "community",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LeaderboardRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "on": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "on"
                                     ]
                                 }
                             }
@@ -66145,6 +66444,429 @@
                 }
             }
         },
+        "/organisation/rewards": {
+            "get": {
+                "operationId": "brokerage.rewards",
+                "description": "A team leader gets their team's campaigns and no statement.",
+                "summary": "Campaigns and the points statement",
+                "tags": [
+                    "Rewards"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "brokerage": {
+                                                    "type": "string"
+                                                },
+                                                "team": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "can_run": {
+                                                    "type": "boolean"
+                                                },
+                                                "teams": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "id": {
+                                                                "type": "integer"
+                                                            },
+                                                            "name": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "id",
+                                                            "name"
+                                                        ]
+                                                    }
+                                                },
+                                                "campaigns": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "id": {
+                                                                "type": "string"
+                                                            },
+                                                            "title": {
+                                                                "type": "string"
+                                                            },
+                                                            "goal": {
+                                                                "type": "string"
+                                                            },
+                                                            "multiplier": {
+                                                                "type": "integer"
+                                                            },
+                                                            "starts_on": {
+                                                                "type": "string"
+                                                            },
+                                                            "ends_on": {
+                                                                "type": "string"
+                                                            },
+                                                            "budget": {
+                                                                "type": "integer"
+                                                            },
+                                                            "spent": {
+                                                                "type": "integer"
+                                                            },
+                                                            "active": {
+                                                                "type": "boolean"
+                                                            },
+                                                            "closed": {
+                                                                "type": "boolean"
+                                                            },
+                                                            "team": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "id",
+                                                            "title",
+                                                            "goal",
+                                                            "multiplier",
+                                                            "starts_on",
+                                                            "ends_on",
+                                                            "budget",
+                                                            "spent",
+                                                            "active",
+                                                            "closed",
+                                                            "team"
+                                                        ]
+                                                    }
+                                                },
+                                                "statements": {
+                                                    "type": [
+                                                        "object",
+                                                        "null"
+                                                    ],
+                                                    "properties": {
+                                                        "owed": {
+                                                            "type": "integer"
+                                                        },
+                                                        "current": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "month": {
+                                                                    "type": "string"
+                                                                },
+                                                                "campaign_points": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "session_points": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "total_points": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "lines": {
+                                                                    "type": "array",
+                                                                    "items": {
+                                                                        "type": "object",
+                                                                        "properties": {
+                                                                            "kind": {
+                                                                                "type": "string"
+                                                                            },
+                                                                            "label": {
+                                                                                "type": "string"
+                                                                            },
+                                                                            "team": {
+                                                                                "type": [
+                                                                                    "string",
+                                                                                    "null"
+                                                                                ]
+                                                                            },
+                                                                            "count": {
+                                                                                "type": "integer"
+                                                                            },
+                                                                            "points": {
+                                                                                "type": "integer"
+                                                                            }
+                                                                        },
+                                                                        "required": [
+                                                                            "kind",
+                                                                            "label",
+                                                                            "team",
+                                                                            "count",
+                                                                            "points"
+                                                                        ]
+                                                                    }
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "month",
+                                                                "campaign_points",
+                                                                "session_points",
+                                                                "total_points",
+                                                                "lines"
+                                                            ]
+                                                        },
+                                                        "statements": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "id": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "month": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "campaign_points": {
+                                                                        "type": "integer"
+                                                                    },
+                                                                    "session_points": {
+                                                                        "type": "integer"
+                                                                    },
+                                                                    "total_points": {
+                                                                        "type": "integer"
+                                                                    },
+                                                                    "lines": {
+                                                                        "type": "array",
+                                                                        "items": {
+                                                                            "type": "object",
+                                                                            "properties": {
+                                                                                "kind": {
+                                                                                    "type": "string"
+                                                                                },
+                                                                                "label": {
+                                                                                    "type": "string"
+                                                                                },
+                                                                                "team": {
+                                                                                    "type": [
+                                                                                        "string",
+                                                                                        "null"
+                                                                                    ]
+                                                                                },
+                                                                                "count": {
+                                                                                    "type": "integer"
+                                                                                },
+                                                                                "points": {
+                                                                                    "type": "integer"
+                                                                                }
+                                                                            },
+                                                                            "required": [
+                                                                                "kind",
+                                                                                "label",
+                                                                                "team",
+                                                                                "count",
+                                                                                "points"
+                                                                            ]
+                                                                        }
+                                                                    },
+                                                                    "status": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "closed_at": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "paid_at": {
+                                                                        "type": [
+                                                                            "string",
+                                                                            "null"
+                                                                        ]
+                                                                    },
+                                                                    "payment_note": {
+                                                                        "type": [
+                                                                            "string",
+                                                                            "null"
+                                                                        ]
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "id",
+                                                                    "month",
+                                                                    "campaign_points",
+                                                                    "session_points",
+                                                                    "total_points",
+                                                                    "lines",
+                                                                    "status",
+                                                                    "closed_at",
+                                                                    "paid_at",
+                                                                    "payment_note"
+                                                                ]
+                                                            }
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "owed",
+                                                        "current",
+                                                        "statements"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "brokerage",
+                                                "team",
+                                                "can_run",
+                                                "teams",
+                                                "campaigns",
+                                                "statements"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/organisation/rewards/campaigns": {
+            "post": {
+                "operationId": "brokerage.rewards.campaigns.store",
+                "description": "Extra points on a goal (or all goals) between two dates, up to a budget the brokerage funds. `team` aims it at one team; a team leader's is always for their team (403 without **Run bonus campaigns**).",
+                "summary": "Start a campaign",
+                "tags": [
+                    "Rewards"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CampaignRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "id"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/organisation/rewards/campaigns/{campaign}/end": {
+            "post": {
+                "operationId": "brokerage.rewards.campaigns.end",
+                "summary": "End a campaign now",
+                "tags": [
+                    "Rewards"
+                ],
+                "parameters": [
+                    {
+                        "name": "campaign",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "ended": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "ended"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
         "/role-play": {
             "get": {
                 "operationId": "role-play.index",
@@ -86656,6 +87378,63 @@
                 ],
                 "title": "CalendarMode"
             },
+            "CampaignRequest": {
+                "type": "object",
+                "description": "A bonus campaign (A13.3a), for the whole brokerage or one team (B21.5).",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "minLength": 3,
+                        "maxLength": 120
+                    },
+                    "goal": {
+                        "type": "string",
+                        "enum": [
+                            "conversations",
+                            "ce_lesson",
+                            "follow_ups",
+                            "post",
+                            "all"
+                        ]
+                    },
+                    "multiplier": {
+                        "type": "integer",
+                        "enum": [
+                            "2",
+                            "3"
+                        ]
+                    },
+                    "starts_on": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "ends_on": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "budget": {
+                        "type": "integer",
+                        "minimum": 100,
+                        "maximum": 10000000
+                    },
+                    "team": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "description": "A team of the brokerage (checked by BonusCampaigns); empty for everyone."
+                    }
+                },
+                "required": [
+                    "title",
+                    "goal",
+                    "multiplier",
+                    "starts_on",
+                    "ends_on",
+                    "budget"
+                ],
+                "title": "CampaignRequest"
+            },
             "CatalogueItemResource": {
                 "type": "object",
                 "properties": {
@@ -87873,10 +88652,11 @@
                                 "answer_escalations",
                                 "manage_policies",
                                 "sponsor_agents",
-                                "approve_coordinators"
+                                "approve_coordinators",
+                                "run_campaigns"
                             ]
                         },
-                        "maxItems": 5
+                        "maxItems": 6
                     }
                 },
                 "required": [
@@ -88714,6 +89494,19 @@
                     "match"
                 ],
                 "title": "KnowledgeHitResource"
+            },
+            "LeaderboardRequest": {
+                "type": "object",
+                "description": "Show me on the community's leaderboard, or not (B21.5).",
+                "properties": {
+                    "on": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "on"
+                ],
+                "title": "LeaderboardRequest"
             },
             "LibraryGroup": {
                 "type": "string",
