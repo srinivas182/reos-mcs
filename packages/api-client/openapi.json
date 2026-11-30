@@ -45344,13 +45344,12 @@
         "/me/moves/preview": {
             "post": {
                 "operationId": "me.moves.preview",
-                "description": "Who invites me and as what, and \u2014 when I'm an agent at another brokerage or team \u2014 what moves with me, what stays with the old brokerage and what ends. 422 when the code is unknown, closed or for someone else.",
-                "summary": "Check an invite code",
+                "description": "Send `code` (typed) or `token` (from an invite link the app opened). Who invites me and as what, and \u2014 when I'm an agent at another brokerage or team \u2014 what moves with me, what stays with the old brokerage and what ends. 422 when the code is unknown, closed or for someone else.",
+                "summary": "Check an invite code or link",
                 "tags": [
                     "Move"
                 ],
                 "requestBody": {
-                    "required": true,
                     "content": {
                         "application/json": {
                             "schema": {
@@ -45560,7 +45559,6 @@
                     "Move"
                 ],
                 "requestBody": {
-                    "required": true,
                     "content": {
                         "application/json": {
                             "schema": {
@@ -90301,19 +90299,26 @@
             },
             "MoveRequest": {
                 "type": "object",
-                "description": "An invite code to join another brokerage or team (A14.3), and the agent's confirmation.",
+                "description": "An invite code to join another brokerage or team (A14.3), or the token from\nan invite link the app opened (C21.6), and the agent's confirmation.",
                 "properties": {
                     "code": {
-                        "type": "string",
+                        "type": [
+                            "string",
+                            "null"
+                        ],
                         "maxLength": 20
+                    },
+                    "token": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "pattern": "^[A-Za-z0-9]{48}$"
                     },
                     "confirm": {
                         "type": "boolean"
                     }
                 },
-                "required": [
-                    "code"
-                ],
                 "title": "MoveRequest"
             },
             "NotificationSettingsRequest": {

@@ -92,6 +92,12 @@ return [
         'bundle_id' => env('REOS_MOBILE_BUNDLE_ID', 'com.reos.app'),
         // Where browser sign-in returns to the app (scheme in apps/mobile/app.json).
         'redirect' => env('REOS_MOBILE_REDIRECT', 'reos://auth'),
+        // Universal links and App Links for invites (C21.6, App\Mobile\AppLinks). Public values
+        // from the store accounts: the Apple team id, and the SHA-256 fingerprints (comma-separated)
+        // of the certificates that sign the Android app (upload key and Play app signing).
+        'apple_team_id' => env('REOS_APPLE_TEAM_ID', ''),
+        'android_package' => env('REOS_ANDROID_PACKAGE', 'com.reos.app'),
+        'android_sha256' => env('REOS_ANDROID_SHA256', ''),
     ],
 
     'ai' => [

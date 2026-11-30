@@ -11,6 +11,7 @@ use App\Console\Commands\IndexCheck;
 use App\Console\Commands\ReviewAccounts;
 use App\Integrations\Catalogue;
 use App\Integrations\IntegrationMode;
+use App\Mobile\AppLinksCheck;
 use App\Models\BackupRun;
 use App\Models\Organisation;
 use App\Models\PlatformAlert;
@@ -98,6 +99,7 @@ final readonly class LaunchReadiness
         $mail = config()->string('mail.default');
         $queue = config()->string('queue.default');
         $cache = config()->string('cache.default');
+        $links = app(AppLinksCheck::class)->run();
 
         return [
             self::check('Configuration', 'Production mode', config('app.env') === 'production' && ! config()->boolean('app.debug'), 'APP_ENV is '.config()->string('app.env').', debug '.(config()->boolean('app.debug') ? 'on' : 'off'), 'deploy-rollback'),
@@ -106,6 +108,8 @@ final readonly class LaunchReadiness
             self::check('Configuration', 'Email is sent', ! in_array($mail, ['log', 'array'], true), "Mail goes through {$mail}", 'integration'),
             self::check('Configuration', 'Queues', $queue === 'redis' ? 'pass' : ($queue === 'sync' ? 'fail' : 'warn'), "Jobs run on {$queue}".($queue === 'redis' ? '' : '; production uses redis'), 'queue'),
             self::check('Configuration', 'Cache', $cache === 'redis' ? 'pass' : ($cache === 'array' ? 'fail' : 'warn'), "Cache is {$cache}".($cache === 'redis' ? '' : '; production uses redis'), 'service'),
+            // Invite links open the app (C21.6): a warning until the store accounts' values are set.
+            self::check('Configuration', 'App links', $links['result'], $links['result'] === 'pass' ? 'Invite links open the app on reos.com and tenant addresses' : $links['notes'][0], 'deploy-rollback'),
         ];
     }
 

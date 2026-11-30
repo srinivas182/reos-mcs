@@ -5676,6 +5676,8 @@
     "moves.phone.code": "Código de invitación",
     "moves.phone.invited": ":tenant lo invita.",
     "moves.phone.joinOnly": "Unirse a :tenant",
+    "moves.phone.linkPurpose": "Aquí verá quién lo invita. Si es agente en otra agencia, verá lo que se traslada con usted antes de unirse.",
+    "moves.phone.linkTitle": "Su invitación",
     "moves.phone.purpose": "Escriba el código de invitación de su nueva agencia o equipo. Verá qué se muda con usted antes de confirmar.",
     "moves.phone.team": "Equipo: :team",
     "moves.phone.title": "Unirse a otra agencia o equipo",

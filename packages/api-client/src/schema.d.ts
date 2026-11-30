@@ -5018,8 +5018,8 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Check an invite code
-         * @description Who invites me and as what, and — when I'm an agent at another brokerage or team — what moves with me, what stays with the old brokerage and what ends. 422 when the code is unknown, closed or for someone else.
+         * Check an invite code or link
+         * @description Send `code` (typed) or `token` (from an invite link the app opened). Who invites me and as what, and — when I'm an agent at another brokerage or team — what moves with me, what stays with the old brokerage and what ends. 422 when the code is unknown, closed or for someone else.
          */
         post: operations["me.moves.preview"];
         delete?: never;
@@ -10626,10 +10626,12 @@ export interface components {
         };
         /**
          * MoveRequest
-         * @description An invite code to join another brokerage or team (A14.3), and the agent's confirmation.
+         * @description An invite code to join another brokerage or team (A14.3), or the token from
+         *     an invite link the app opened (C21.6), and the agent's confirmation.
          */
         MoveRequest: {
-            code: string;
+            code?: string | null;
+            token?: string | null;
             confirm?: boolean;
         };
         /**
@@ -27637,7 +27639,7 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
-        requestBody: {
+        requestBody?: {
             content: {
                 "application/json": components["schemas"]["MoveRequest"];
             };
@@ -27707,7 +27709,7 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
-        requestBody: {
+        requestBody?: {
             content: {
                 "application/json": components["schemas"]["MoveRequest"];
             };

@@ -166,6 +166,24 @@ Items that wait on someone outside REOS stay in the AWS phase or with their owne
 
 - Invite links and QR codes open the phone app when it's installed (iOS universal links, Android App Links), and the web page when it isn't.
 - **Done when:** the association files are served and checked, and the app routes an invite link to the invite screen.
+- **As built, C21.6** (ADR 0110):
+  - **The files:**
+    - **Served:** `/.well-known/apple-app-site-association` (and the root copy Apple tries) and `/.well-known/assetlinks.json`, on reos.com and every `<slug>.reos.com`. Both are JSON with no redirect, cached for an hour.
+    - **What they claim:** only `/invite/*`, `/join/community/*` and `/join/*`.
+    - **Where the values come from:** `REOS_APPLE_TEAM_ID` and `REOS_ANDROID_SHA256`, public values from the store accounts. Until they're set the files answer 404 and invite links open on the web.
+  - **Checked:** `reos:mobile:app-links` fetches both files on reos.com and a tenant address and checks the status, type and contents. The launch check's **App links** line warns until the values are set and fails if a file is wrong.
+  - **The app:**
+    - **Declared:** `applinks:reos.com` and `applinks:*.reos.com`, plus verified Android intent filters for `/invite/` and `/join/`.
+    - **Routing:** `+native-intent` routes a link to its screen and ignores other hosts.
+    - **Signed out:** an invite opened while signed out waits through sign-in and the setup, then opens.
+  - **The screens:**
+    - `/invite/{token}` opens the join screen, checked at once with no code to type. `POST /api/v1/me/moves(/preview)` takes `token` beside `code`.
+    - `/join/community/{code}` opens the community invite and keeps `via=qr`.
+    - `/join/{code}` opens Referrals with the code filled in.
+  - **Not covered:** a tenant's own domain isn't in the app's build, so its links stay on the web.
+  - **Tests:**
+    - Pest: `Mobile/AppLinksTest` (3), the token case in `Agents/BrokerageMoveTest`, and the launch check;
+    - phone: `appLinks.test.ts` (3) and `inviteLink.test.tsx` (2).
 
 ### C21.7 Paid association events, and a split per instructor
 

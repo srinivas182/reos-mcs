@@ -11107,7 +11107,9 @@
       "check": "Revisar el código",
       "invited": "{{tenant}} lo invita.",
       "team": "Equipo: {{team}}",
-      "joinOnly": "Unirse a {{tenant}}"
+      "joinOnly": "Unirse a {{tenant}}",
+      "linkTitle": "Su invitación",
+      "linkPurpose": "Aquí verá quién lo invita. Si es agente en otra agencia, verá lo que se traslada con usted antes de unirse."
     }
   },
   "cards": {

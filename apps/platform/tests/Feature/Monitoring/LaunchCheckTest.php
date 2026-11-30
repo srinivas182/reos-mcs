@@ -32,6 +32,8 @@ function launchReady(): string
         'session.secure' => true, 'mail.default' => 'ses', 'queue.default' => 'redis', 'reos.backups.expected' => true,
         // Tests have no Redis cache; a file cache is the closest that works here.
         'cache.default' => 'file',
+        // Invite links open the app (C21.6): the store accounts' public values.
+        'reos.mobile.apple_team_id' => 'A1B2C3D4E5', 'reos.mobile.android_sha256' => '14:6D:E9:83:C5:73:06:50:D8:EE:B9:95:2F:34:FC:64:16:A0:83:42:E6:1D:BE:A8:8A:04:96:B2:3F:CF:44:E5',
     ]);
 
     DB::table('health_checks')->insert(['checked_at' => now(), 'ok' => true, 'parts' => json_encode(['database' => ['ok' => true, 'ms' => 2]])]);
