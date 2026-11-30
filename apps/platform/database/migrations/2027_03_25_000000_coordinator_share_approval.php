@@ -19,6 +19,8 @@ return new class extends Migration
             $table->foreignId('decided_by')->nullable()->after('end_reason')->constrained('users')->nullOnDelete();
             $table->timestamp('decided_at')->nullable()->after('decided_by');
             $table->string('decision_note', 500)->nullable()->after('decided_at');
+            // Every foreign key is indexed (A19.1, reos:db:index-check).
+            $table->index('decided_by');
         });
 
         // "coordinator" is the queue's fourth kind, and longer than the others.
