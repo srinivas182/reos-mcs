@@ -5,6 +5,9 @@ export type Switches = Record<SharePart, boolean>;
 export type ShareRow = {
     id: string;
     coordinator: string;
+    /** A coordinator outside REOS, reached by email (A21.2). */
+    guest: boolean;
+    email: string | null;
     switches: Switches;
     /** pending: waiting for the broker (A21.1); declined: sent back */
     status: 'pending' | 'active' | 'ended' | 'declined';

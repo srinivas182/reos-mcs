@@ -93,6 +93,7 @@ use App\Http\Controllers\Connections\DocuSignSimulatorController;
 use App\Http\Controllers\Connections\OAuthCallbackController;
 use App\Http\Controllers\Connections\SimulatorSignInController;
 use App\Http\Controllers\Contracts\ContractsPageController;
+use App\Http\Controllers\Coordinators\SharedFileController;
 use App\Http\Controllers\Crm\ContactImportsController;
 use App\Http\Controllers\Crm\ContactsPageController;
 use App\Http\Controllers\DashboardController;
@@ -216,6 +217,13 @@ Route::middleware('throttle:60,1,agent-pages')->group(function () {
     Route::get('agent/{handle}/contact.vcf', [AgentPublicPageController::class, 'vcard'])->where('handle', '[a-z0-9-]{1,80}')->name('agent-pages.vcard');
     Route::get('agent/{handle}/qr.svg', [AgentPublicPageController::class, 'qr'])->where('handle', '[a-z0-9-]{1,80}')->name('agent-pages.qr');
 });
+// A shared file for a coordinator outside REOS (A21.2): a one-time link, no account.
+Route::middleware('throttle:30,1,shared-files')->group(function () {
+    Route::get('shared-files/{share}/open/{token}', [SharedFileController::class, 'open'])->whereUuid('share')->where('token', '[A-Za-z0-9]{48}')->name('shared-files.open');
+    Route::get('shared-files/{share}', [SharedFileController::class, 'show'])->whereUuid('share')->name('shared-files.show');
+    Route::post('shared-files/{share}/link', [SharedFileController::class, 'resend'])->whereUuid('share')->middleware('throttle:3,10,shared-files-link')->name('shared-files.link');
+});
+
 // The client portal (B14.2): one private link per client, no account.
 Route::middleware('throttle:60,1,portal')->group(function () {
     Route::get('portal/{token}', [PortalController::class, 'show'])->where('token', '[A-Za-z0-9]{48}')->name('portal.show');
@@ -606,6 +614,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('provider/files/{share}/messages', [CoordinatorController::class, 'message'])->whereUuid('share')->middleware('throttle:20,1,coordinator-files')->name('provider-files.message');
     Route::get('deals/{deal}/coordinators', [CoordinatorController::class, 'forDeal'])->whereUuid('deal')->name('deals.coordinators.index');
     Route::post('deals/{deal}/coordinators', [CoordinatorController::class, 'share'])->whereUuid('deal')->middleware('throttle:20,1,coordinators')->name('deals.coordinators.store');
+    Route::post('deals/{deal}/coordinators/email', [CoordinatorController::class, 'shareByEmail'])->whereUuid('deal')->middleware('throttle:10,1,coordinators-email')->name('deals.coordinators.email');
     Route::put('deal-shares/{share}', [CoordinatorController::class, 'switches'])->whereUuid('share')->middleware('throttle:30,1,coordinators')->name('deal-shares.update');
     Route::delete('deal-shares/{share}', [CoordinatorController::class, 'remove'])->whereUuid('share')->middleware('throttle:30,1,coordinators')->name('deal-shares.destroy');
     Route::get('provider/agents', AgentsPageController::class)->name('provider-agents.index');

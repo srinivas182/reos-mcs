@@ -24,7 +24,8 @@ jest.mock('@/lib/api', () => ({ api: () => mockApi }));
 
 const ok = (data: unknown) => ({ data, error: undefined, response: { ok: true, status: 200 } });
 /** The deal screen also reads the deal's client links (B14.2): none here. */
-const dealOr = (deal: unknown) => (path: string) => Promise.resolve(path.endsWith('/portals') ? ok({ data: [] }) : deal);
+const dealOr = (deal: unknown) => (path: string) =>
+  Promise.resolve(path.endsWith('/portals') ? ok({ data: [] }) : path.endsWith('/coordinators') ? ok({ data: { coordinators: [], approval: false, shares: [] } }) : deal);
 const wrap = (ui: React.ReactElement) => (
   <I18nextProvider i18n={i18n}>
     <ToastProvider>{ui}</ToastProvider>

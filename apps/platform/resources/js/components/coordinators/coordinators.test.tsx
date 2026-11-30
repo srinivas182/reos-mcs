@@ -7,6 +7,7 @@ import { i18n } from '@/lib/i18n';
 import { FilePanel, FilesBoard } from './files-board';
 import {
     dealCoordinators,
+    dealCoordinatorsByEmail,
     dealCoordinatorsWaiting,
     fileDetail,
     filesBoard,
@@ -30,6 +31,7 @@ const render = (ui: ReactElement) =>
 const routes = {
     list: '/deals/d/coordinators',
     share: '/deals/d/coordinators',
+    shareByEmail: '/deals/d/coordinators/email',
     update: (id: string) => `/deal-shares/${id}`,
     remove: (id: string) => `/deal-shares/${id}`,
 };
@@ -150,6 +152,52 @@ describe('Coordinators (B17.1)', () => {
         expect(
             await screen.findByText("Waiting for your broker's approval"),
         ).toBeInTheDocument();
+    });
+
+    it('shares by email with a coordinator outside REOS, with messages off (A21.2)', async () => {
+        api.postJson.mockResolvedValue({ data: { id: 'g', status: 'active' } });
+        api.getJson.mockResolvedValue({ data: dealCoordinatorsByEmail });
+        render(
+            <SharePanel
+                routes={routes}
+                closed={false}
+                initial={{ ...dealCoordinators, shares: [] }}
+            />,
+        );
+
+        await userEvent.type(
+            screen.getByLabelText("Coordinator's name"),
+            'Grace Hill',
+        );
+        await userEvent.type(
+            screen.getByLabelText("Coordinator's email"),
+            'grace@hillclosings.example',
+        );
+        await userEvent.selectOptions(
+            screen.getByLabelText('Language for their email'),
+            'es',
+        );
+        await userEvent.click(
+            screen.getByRole('button', { name: 'Share by email' }),
+        );
+        expect(api.postJson).toHaveBeenCalledWith(
+            '/deals/d/coordinators/email',
+            {
+                name: 'Grace Hill',
+                email: 'grace@hillclosings.example',
+                locale: 'es',
+                switches: { dates: true, documents: true, parties: false },
+            },
+        );
+        expect(toast.success).toHaveBeenCalledWith(
+            'Emailed Grace Hill a link to this file.',
+        );
+        expect(await screen.findByText(/By email/)).toBeInTheDocument();
+        expect(
+            screen.getByRole('switch', {
+                name: 'Messages to you for Grace Hill',
+            }),
+        ).toBeDisabled();
     });
 
     it('says when nobody is connected, and when the deal is closed', () => {

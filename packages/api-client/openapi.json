@@ -28105,6 +28105,15 @@
                                                             "coordinator": {
                                                                 "type": "string"
                                                             },
+                                                            "guest": {
+                                                                "type": "boolean"
+                                                            },
+                                                            "email": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
                                                             "switches": {
                                                                 "type": "object",
                                                                 "properties": {
@@ -28153,6 +28162,8 @@
                                                         "required": [
                                                             "id",
                                                             "coordinator",
+                                                            "guest",
+                                                            "email",
                                                             "switches",
                                                             "status",
                                                             "end_reason",
@@ -28204,6 +28215,121 @@
                         "application/json": {
                             "schema": {
                                 "$ref": "#/components/schemas/ShareDealRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "string"
+                                                },
+                                                "status": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "pending",
+                                                        "active"
+                                                    ]
+                                                },
+                                                "switches": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "dates": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "documents": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "parties": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "messages": {
+                                                            "type": "boolean"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "dates",
+                                                        "documents",
+                                                        "parties",
+                                                        "messages"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "id",
+                                                "status",
+                                                "switches"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/deals/{deal}/coordinators/email": {
+            "post": {
+                "operationId": "deals.coordinators.email",
+                "description": "By email, for a coordinator who isn't on REOS. They get a one-time link to this file only, read-only, with the parts that are on. Messages need an account, so they're off. Where the brokerage approves coordinator shares first, the share is `pending` and no email goes out until the broker approves. 422 when the address belongs to a coordinator the agent is already connected with on REOS, or the deal is closed.",
+                "summary": "Share a deal with a coordinator outside REOS",
+                "tags": [
+                    "Coordinator"
+                ],
+                "parameters": [
+                    {
+                        "name": "deal",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ShareByEmailRequest"
                             }
                         }
                     }
@@ -91611,6 +91737,51 @@
                     "price_cents"
                 ],
                 "title": "SessionRequest"
+            },
+            "ShareByEmailRequest": {
+                "type": "object",
+                "description": "Sharing a deal with a coordinator who isn't on REOS, by email (A21.2).",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "description": "The coordinator's name, as the email greets them.",
+                        "maxLength": 120
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "description": "Where the link goes. Only this address can ask for a new one.",
+                        "maxLength": 255
+                    },
+                    "locale": {
+                        "type": "string",
+                        "description": "The language of their email and page.",
+                        "enum": [
+                            "en",
+                            "es"
+                        ]
+                    },
+                    "switches": {
+                        "type": "object",
+                        "properties": {
+                            "dates": {
+                                "type": "boolean"
+                            },
+                            "documents": {
+                                "type": "boolean"
+                            },
+                            "parties": {
+                                "type": "boolean"
+                            }
+                        }
+                    }
+                },
+                "required": [
+                    "name",
+                    "email",
+                    "switches"
+                ],
+                "title": "ShareByEmailRequest"
             },
             "ShareContactsRequest": {
                 "type": "object",

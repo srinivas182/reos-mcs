@@ -15,7 +15,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $uuid
  * @property int $deal_id
  * @property int $agent_id
- * @property int $coordinator_id
+ * @property int|null $coordinator_id Empty for a coordinator outside REOS (A21.2)
+ * @property string|null $guest_name A coordinator outside REOS, by name and email (A21.2)
+ * @property string|null $guest_email
+ * @property string|null $guest_locale en or es: the language of their emails and page
+ * @property string|null $guest_token_hash The one-time link's hash; empty once used
+ * @property Carbon|null $guest_token_expires_at
+ * @property Carbon|null $guest_link_sent_at
+ * @property Carbon|null $guest_opened_at
  * @property array{dates: bool, documents: bool, parties: bool, messages: bool} $switches
  * @property list<string>|null $checklist
  * @property string $status pending (waiting for the broker, A21.1), active, ended or declined
@@ -28,7 +35,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property Carbon|null $updated_at
  * @property-read Deal $deal
  * @property-read User $agent
- * @property-read User $coordinator
+ * @property-read User|null $coordinator
  */
 final class DealShare extends Model
 {
@@ -40,11 +47,11 @@ final class DealShare extends Model
     /** Shares still open: waiting for the broker, or live. */
     public const OPEN = ['pending', 'active'];
 
-    protected $fillable = ['uuid', 'deal_id', 'agent_id', 'coordinator_id', 'switches', 'checklist', 'status', 'ended_at', 'end_reason', 'decided_by', 'decided_at', 'decision_note'];
+    protected $fillable = ['uuid', 'deal_id', 'agent_id', 'coordinator_id', 'switches', 'checklist', 'status', 'ended_at', 'end_reason', 'decided_by', 'decided_at', 'decision_note', 'guest_name', 'guest_email', 'guest_locale'];
 
     protected function casts(): array
     {
-        return ['switches' => 'array', 'checklist' => 'array', 'ended_at' => 'datetime', 'decided_at' => 'datetime'];
+        return ['switches' => 'array', 'checklist' => 'array', 'ended_at' => 'datetime', 'decided_at' => 'datetime', 'guest_token_expires_at' => 'datetime', 'guest_link_sent_at' => 'datetime', 'guest_opened_at' => 'datetime'];
     }
 
     /** @return BelongsTo<Deal, $this> */
@@ -57,6 +64,18 @@ final class DealShare extends Model
     public function agent(): BelongsTo
     {
         return $this->belongsTo(User::class, 'agent_id');
+    }
+
+    /** A coordinator outside REOS, reached by email (A21.2). */
+    public function guest(): bool
+    {
+        return $this->coordinator_id === null;
+    }
+
+    /** The coordinator's name, on REOS or not. */
+    public function coordinatorName(): string
+    {
+        return $this->guest() ? (string) $this->guest_name : (string) $this->coordinator?->name;
     }
 
     /** @return BelongsTo<User, $this> */

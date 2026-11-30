@@ -24,6 +24,7 @@ import {
     update as shareUpdate,
 } from '@/routes/deal-shares';
 import {
+    email as coordinatorsEmail,
     index as coordinatorsIndex,
     store as coordinatorsStore,
 } from '@/routes/deals/coordinators';
@@ -238,6 +239,7 @@ export function DealPanel({
                 routes={{
                     list: coordinatorsIndex(deal.uuid).url,
                     share: coordinatorsStore(deal.uuid).url,
+                    shareByEmail: coordinatorsEmail(deal.uuid).url,
                     update: (id) => shareUpdate(id).url,
                     remove: (id) => shareDestroy(id).url,
                 }}

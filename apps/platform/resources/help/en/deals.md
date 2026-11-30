@@ -16,6 +16,8 @@ In a deal's panel, share it with a transaction coordinator you're connected with
 
 If your brokerage approves coordinator shares first, the share shows **Waiting for your broker's approval** until your broker approves it in **Approvals**. If your broker sends it back, you see their note.
 
+**Not on REOS?** Share by email with a coordinator who isn't on REOS. They get a link to that one file, read-only, that works once; they can ask for a new link sent to the same address. Messages need a REOS account, so they stay off. You can share from your phone too, on the deal's screen.
+
 Brokers turn this on in **Approvals**, under **Coordinator shares**. Office admins and team leaders decide once they have the **Approve coordinator shares** duty.
 
 ## Calendar
