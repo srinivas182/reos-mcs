@@ -114,6 +114,24 @@ Items that wait on someone outside REOS stay in the AWS phase or with their owne
 
 - Providers see results over time: requests received, response time, connections and the agents they work with. Referral fees are never counted (RESPA).
 - **Done when:** a provider's results match their requests and connections.
+- **As built, B21.4** (ADR 0108):
+  - **Results** for the last six months:
+    - requests the provider sent, and how agents answered (yes, no, no answer in 14 days, still waiting), with the yes rate of answered requests;
+    - agents who connected first from the directory;
+    - the agents they work with now;
+    - their median reply time to an agent's first message (last 90 days);
+    - files shared with them, and their rating;
+    - month by month: sent, yes, and connected.
+
+    The page says that referral payments aren't allowed (RESPA), so REOS never records them.
+  - **Where:**
+    - **Web:** the sidebar's **Results** now opens `/provider/results`, with their community's results below.
+    - **Phone:** Me › Results.
+    - **API:** `GET /api/v1/provider/results`. Someone without a provider profile gets a 404.
+  - **Tests:**
+    - Pest: `Providers/ProviderResultsTest` (3);
+    - web: `results.test.tsx` (2), plus two stories;
+    - phone: `providerResults.test.tsx` (2).
 
 ### B21.5 Rewards: team campaigns, billing redeemed points, community points
 

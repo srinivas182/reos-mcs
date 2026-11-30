@@ -276,3 +276,27 @@ export type ProviderNetworkInfo = {
     review_from: string | null;
     my_review: { rating: number; body: string | null } | null;
 };
+
+/** A provider's results over six months (B21.4). Never referral fees or closings (RESPA). */
+export type ProviderResults = {
+    since: string;
+    totals: {
+        sent: number;
+        accepted: number;
+        declined: number;
+        no_answer: number;
+        waiting: number;
+        connected: number;
+        connections: number;
+        files: number;
+    };
+    rate: number | null;
+    reply_minutes: number | null;
+    rating: { average: number | null; count: number };
+    months: {
+        month: string;
+        sent: number;
+        accepted: number;
+        connected: number;
+    }[];
+};

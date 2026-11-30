@@ -155,6 +155,7 @@ use App\Http\Controllers\Provider\JoinPageController;
 use App\Http\Controllers\Provider\ProfilePagesController;
 use App\Http\Controllers\Provider\ProviderPhotoController;
 use App\Http\Controllers\Provider\ProviderRequestsPageController;
+use App\Http\Controllers\Provider\ResultsPageController as ProviderResultsPageController;
 use App\Http\Controllers\Provider\ReviewsPageController as ProviderReviewsPageController;
 use App\Http\Controllers\Recruiting\RecruitingController;
 use App\Http\Controllers\Rewards\RewardsPageController;
@@ -607,6 +608,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('provider/files', [FilesPageController::class, 'index'])->name('provider-files.index');
     // Reviews of my profile (B18.1a): Report one for REOS to decide.
     Route::get('provider/reviews', [ProviderReviewsPageController::class, 'index'])->name('provider-reviews.index');
+    // Results (B21.4): requests, connections and replies over time, and the community's.
+    Route::get('provider/results', [ProviderResultsPageController::class, 'index'])->name('provider-results.index');
     Route::post('provider/reviews/{review}/report', [ProviderReviewsPageController::class, 'report'])->whereUuid('review')->middleware('throttle:10,1,provider-review-report')->name('provider-reviews.report');
     Route::delete('provider/reviews/{review}/report', [ProviderReviewsPageController::class, 'unreport'])->whereUuid('review')->middleware('throttle:10,1,provider-review-report')->name('provider-reviews.unreport');
     Route::get('provider/files/{share}', [FilesPageController::class, 'show'])->whereUuid('share')->name('provider-files.show');

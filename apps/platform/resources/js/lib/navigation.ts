@@ -114,10 +114,7 @@ import { index as approvalsIndex } from '@/routes/approvals';
 import { index as ceComplianceIndex } from '@/routes/ce-compliance';
 import { index as providerAgents } from '@/routes/provider-agents';
 import { index as providerFiles } from '@/routes/provider-files';
-import {
-    results as communityResults,
-    show as communityShow,
-} from '@/routes/community';
+import { show as communityShow } from '@/routes/community';
 import { index as communitiesIndex } from '@/routes/communities';
 import { index as providerNetworkIndex } from '@/routes/provider-network';
 import { index as reportsIndex } from '@/routes/reports';
@@ -134,6 +131,7 @@ import { index as podIndex } from '@/routes/pod';
 import { index as instructorQuestions } from '@/routes/instructor/questions';
 import { index as betaIndex } from '@/routes/beta';
 import { index as moderationIndex } from '@/routes/moderation';
+import { index as providerResults } from '@/routes/provider-results';
 import { index as providerReviews } from '@/routes/provider-reviews';
 import {
     insights as teachingInsights,
@@ -425,11 +423,12 @@ export function roleNavigation(
             item('profile', IdCard, providerProfile(), '/provider/profile'),
             // Communities (B17.2, provider screens 16–18): sessions, posts, invites and results.
             item('community', UsersRound, communityShow(), '/community'),
+            // Results (B21.4): the network's, and the community's beneath.
             item(
                 'results',
                 ChartColumn,
-                communityResults(),
-                '/community/results',
+                providerResults(),
+                '/provider/results',
             ),
             item(
                 'planAndBilling',
