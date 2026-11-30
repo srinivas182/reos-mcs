@@ -3937,6 +3937,9 @@
                                                 "fallback_hours": {
                                                     "type": "integer"
                                                 },
+                                                "coordinator_approval": {
+                                                    "type": "boolean"
+                                                },
                                                 "can": {
                                                     "type": "object",
                                                     "properties": {
@@ -3946,6 +3949,9 @@
                                                         "questions": {
                                                             "type": "boolean"
                                                         },
+                                                        "coordinators": {
+                                                            "type": "boolean"
+                                                        },
                                                         "settings": {
                                                             "type": "boolean"
                                                         }
@@ -3953,6 +3959,7 @@
                                                     "required": [
                                                         "posts",
                                                         "questions",
+                                                        "coordinators",
                                                         "settings"
                                                     ]
                                                 },
@@ -3968,6 +3975,9 @@
                                                         "questions": {
                                                             "type": "integer"
                                                         },
+                                                        "coordinators": {
+                                                            "type": "integer"
+                                                        },
                                                         "overdue": {
                                                             "type": "integer"
                                                         }
@@ -3976,6 +3986,7 @@
                                                         "posts",
                                                         "pages",
                                                         "questions",
+                                                        "coordinators",
                                                         "overdue"
                                                     ]
                                                 },
@@ -3989,7 +4000,8 @@
                                                                 "enum": [
                                                                     "post",
                                                                     "page",
-                                                                    "question"
+                                                                    "question",
+                                                                    "coordinator"
                                                                 ]
                                                             },
                                                             "id": {
@@ -4036,6 +4048,7 @@
                                                 "scope",
                                                 "team",
                                                 "fallback_hours",
+                                                "coordinator_approval",
                                                 "can",
                                                 "counts",
                                                 "items"
@@ -4058,7 +4071,7 @@
         "/organisation/approvals/{kind}/{item}": {
             "post": {
                 "operationId": "brokerage.approvals.act",
-                "description": "Approve or return (with a note) a post or page; answer a question, optionally adding the answer to the brokerage's knowledge. Returns the queue.",
+                "description": "Approve or return (with a note) a post, page or coordinator request; answer a question, optionally adding the answer to the brokerage's knowledge. Returns the queue.",
                 "summary": "Clear one item",
                 "tags": [
                     "Approvals"
@@ -4121,6 +4134,9 @@
                                                 "fallback_hours": {
                                                     "type": "integer"
                                                 },
+                                                "coordinator_approval": {
+                                                    "type": "boolean"
+                                                },
                                                 "can": {
                                                     "type": "object",
                                                     "properties": {
@@ -4130,6 +4146,9 @@
                                                         "questions": {
                                                             "type": "boolean"
                                                         },
+                                                        "coordinators": {
+                                                            "type": "boolean"
+                                                        },
                                                         "settings": {
                                                             "type": "boolean"
                                                         }
@@ -4137,6 +4156,7 @@
                                                     "required": [
                                                         "posts",
                                                         "questions",
+                                                        "coordinators",
                                                         "settings"
                                                     ]
                                                 },
@@ -4152,6 +4172,9 @@
                                                         "questions": {
                                                             "type": "integer"
                                                         },
+                                                        "coordinators": {
+                                                            "type": "integer"
+                                                        },
                                                         "overdue": {
                                                             "type": "integer"
                                                         }
@@ -4160,6 +4183,7 @@
                                                         "posts",
                                                         "pages",
                                                         "questions",
+                                                        "coordinators",
                                                         "overdue"
                                                     ]
                                                 },
@@ -4173,7 +4197,8 @@
                                                                 "enum": [
                                                                     "post",
                                                                     "page",
-                                                                    "question"
+                                                                    "question",
+                                                                    "coordinator"
                                                                 ]
                                                             },
                                                             "id": {
@@ -4220,6 +4245,7 @@
                                                 "scope",
                                                 "team",
                                                 "fallback_hours",
+                                                "coordinator_approval",
                                                 "can",
                                                 "counts",
                                                 "items"
@@ -4264,13 +4290,12 @@
         "/organisation/approvals/settings": {
             "put": {
                 "operationId": "brokerage.approvals.settings",
-                "description": "How many working hours (8 AM to 6 PM Central, Monday to Friday) an item may wait before the office admins are told. The designated broker only.",
-                "summary": "Set the fallback limit",
+                "description": "How many working hours (8 AM to 6 PM Central, Monday to Friday) an item may wait before the office admins are told, and whether sharing a deal with a transaction coordinator needs approval. The designated broker only.",
+                "summary": "Set the queue's settings",
                 "tags": [
                     "Approvals"
                 ],
                 "requestBody": {
-                    "required": true,
                     "content": {
                         "application/json": {
                             "schema": {
@@ -4309,6 +4334,9 @@
                                                 "fallback_hours": {
                                                     "type": "integer"
                                                 },
+                                                "coordinator_approval": {
+                                                    "type": "boolean"
+                                                },
                                                 "can": {
                                                     "type": "object",
                                                     "properties": {
@@ -4318,6 +4346,9 @@
                                                         "questions": {
                                                             "type": "boolean"
                                                         },
+                                                        "coordinators": {
+                                                            "type": "boolean"
+                                                        },
                                                         "settings": {
                                                             "type": "boolean"
                                                         }
@@ -4325,6 +4356,7 @@
                                                     "required": [
                                                         "posts",
                                                         "questions",
+                                                        "coordinators",
                                                         "settings"
                                                     ]
                                                 },
@@ -4340,6 +4372,9 @@
                                                         "questions": {
                                                             "type": "integer"
                                                         },
+                                                        "coordinators": {
+                                                            "type": "integer"
+                                                        },
                                                         "overdue": {
                                                             "type": "integer"
                                                         }
@@ -4348,6 +4383,7 @@
                                                         "posts",
                                                         "pages",
                                                         "questions",
+                                                        "coordinators",
                                                         "overdue"
                                                     ]
                                                 },
@@ -4361,7 +4397,8 @@
                                                                 "enum": [
                                                                     "post",
                                                                     "page",
-                                                                    "question"
+                                                                    "question",
+                                                                    "coordinator"
                                                                 ]
                                                             },
                                                             "id": {
@@ -4408,6 +4445,7 @@
                                                 "scope",
                                                 "team",
                                                 "fallback_hours",
+                                                "coordinator_approval",
                                                 "can",
                                                 "counts",
                                                 "items"
@@ -28053,6 +28091,9 @@
                                                         ]
                                                     }
                                                 },
+                                                "approval": {
+                                                    "type": "boolean"
+                                                },
                                                 "shares": {
                                                     "type": "array",
                                                     "items": {
@@ -28101,6 +28142,12 @@
                                                                     "string",
                                                                     "null"
                                                                 ]
+                                                            },
+                                                            "note": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
                                                             }
                                                         },
                                                         "required": [
@@ -28109,13 +28156,15 @@
                                                             "switches",
                                                             "status",
                                                             "end_reason",
-                                                            "ended_at"
+                                                            "ended_at",
+                                                            "note"
                                                         ]
                                                     }
                                                 }
                                             },
                                             "required": [
                                                 "coordinators",
+                                                "approval",
                                                 "shares"
                                             ]
                                         }
@@ -28134,7 +28183,7 @@
             },
             "post": {
                 "operationId": "deals.coordinators.store",
-                "description": "Only a transaction coordinator the agent is connected with. Documents and dates are on unless switched off; parties and messages are off unless switched on. Access ends at closing. 422 on a closed or cancelled deal.",
+                "description": "Only a transaction coordinator the agent is connected with. Documents and dates are on unless switched off; parties and messages are off unless switched on. Access ends at closing. 422 on a closed or cancelled deal. Where the brokerage approves coordinator shares first, the share is `pending` until the broker decides, and the coordinator sees nothing until then.",
                 "summary": "Share a deal with a coordinator",
                 "tags": [
                     "Coordinator"
@@ -28173,6 +28222,13 @@
                                                 "id": {
                                                     "type": "string"
                                                 },
+                                                "status": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "pending",
+                                                        "active"
+                                                    ]
+                                                },
                                                 "switches": {
                                                     "type": "object",
                                                     "properties": {
@@ -28199,6 +28255,7 @@
                                             },
                                             "required": [
                                                 "id",
+                                                "status",
                                                 "switches"
                                             ]
                                         }
@@ -75337,7 +75394,7 @@
         "/organisation/staff/{member}": {
             "put": {
                 "operationId": "brokerage.staff.update",
-                "description": "Approve posts, answer escalated questions, manage policies, sponsor agents. The designated broker only.",
+                "description": "Approve posts, answer escalated questions, manage policies, sponsor agents, approve coordinator shares. The designated broker only.",
                 "summary": "Change someone's duties",
                 "tags": [
                     "Staff"
@@ -85700,17 +85757,18 @@
             },
             "ApprovalSettingsRequest": {
                 "type": "object",
-                "description": "How many working hours an item may wait before the office admins are told (A15.3).",
+                "description": "How many working hours an item may wait before the office admins are told (A15.3), and whether coordinator shares need approval (A21.1). Send either or both.",
                 "properties": {
                     "fallback_hours": {
                         "type": "integer",
                         "minimum": 1,
                         "maximum": 40
+                    },
+                    "coordinator_approval": {
+                        "type": "boolean",
+                        "description": "Ask the broker before an agent shares a deal with a transaction coordinator."
                     }
                 },
-                "required": [
-                    "fallback_hours"
-                ],
                 "title": "ApprovalSettingsRequest"
             },
             "AskBrokerRequest": {
@@ -87522,10 +87580,11 @@
                                 "approve_posts",
                                 "answer_escalations",
                                 "manage_policies",
-                                "sponsor_agents"
+                                "sponsor_agents",
+                                "approve_coordinators"
                             ]
                         },
-                        "maxItems": 4
+                        "maxItems": 5
                     }
                 },
                 "required": [

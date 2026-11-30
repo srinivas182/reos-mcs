@@ -28,7 +28,7 @@ final class CoordinatorController extends Controller
      *
      * The agent's connected transaction coordinators, and who this deal is (or was) shared with, with the switches and when access ended.
      *
-     * @response array{data: array{coordinators: list<array{id: int, name: string, business: string}>, shares: list<array{id: string, coordinator: string, switches: array{dates: bool, documents: bool, parties: bool, messages: bool}, status: string, end_reason: string|null, ended_at: string|null}>}}
+     * @response array{data: array{coordinators: list<array{id: int, name: string, business: string}>, approval: bool, shares: list<array{id: string, coordinator: string, switches: array{dates: bool, documents: bool, parties: bool, messages: bool}, status: string, end_reason: string|null, ended_at: string|null, note: string|null}>}}
      */
     public function forDeal(string $deal, #[CurrentUser] User $user, DealShares $shares): JsonResponse
     {
@@ -38,17 +38,17 @@ final class CoordinatorController extends Controller
     /**
      * Share a deal with a coordinator.
      *
-     * Only a transaction coordinator the agent is connected with. Documents and dates are on unless switched off; parties and messages are off unless switched on. Access ends at closing. 422 on a closed or cancelled deal.
+     * Only a transaction coordinator the agent is connected with. Documents and dates are on unless switched off; parties and messages are off unless switched on. Access ends at closing. 422 on a closed or cancelled deal. Where the brokerage approves coordinator shares first, the share is `pending` until the broker decides, and the coordinator sees nothing until then.
      *
      * @status 201
      *
-     * @response array{data: array{id: string, switches: array{dates: bool, documents: bool, parties: bool, messages: bool}}}
+     * @response array{data: array{id: string, status: 'pending'|'active', switches: array{dates: bool, documents: bool, parties: bool, messages: bool}}}
      */
     public function share(ShareDealRequest $request, string $deal, #[CurrentUser] User $user, DealShares $shares): JsonResponse
     {
         $share = $shares->share($user, $deal, $request->integer('coordinator_id'), $request->switches());
 
-        return response()->json(['data' => ['id' => $share->uuid, 'switches' => DealShares::switches($share)]], 201);
+        return response()->json(['data' => ['id' => $share->uuid, 'status' => $share->status === 'pending' ? 'pending' : 'active', 'switches' => DealShares::switches($share)]], 201);
     }
 
     /**

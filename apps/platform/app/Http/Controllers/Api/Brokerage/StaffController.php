@@ -32,7 +32,7 @@ final class StaffController extends Controller
     /**
      * Change someone's duties.
      *
-     * Approve posts, answer escalated questions, manage policies, sponsor agents. The designated broker only.
+     * Approve posts, answer escalated questions, manage policies, sponsor agents, approve coordinator shares. The designated broker only.
      *
      * @response array{data: array{people: list<array{user_id: int, name: string, title: 'designated_broker'|'office_admin'|'team_leader', team: string|null, duties: list<string>, editable: bool}>, designated: bool}}
      */

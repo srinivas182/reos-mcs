@@ -5,7 +5,12 @@ import { I18nextProvider } from 'react-i18next';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { i18n } from '@/lib/i18n';
 import { FilePanel, FilesBoard } from './files-board';
-import { dealCoordinators, fileDetail, filesBoard } from './fixtures';
+import {
+    dealCoordinators,
+    dealCoordinatorsWaiting,
+    fileDetail,
+    filesBoard,
+} from './fixtures';
 import { SharePanel } from './share-panel';
 
 const api = vi.hoisted(() => ({
@@ -79,7 +84,7 @@ describe('Coordinators (B17.1)', () => {
     });
 
     it('shares with a connected coordinator using the default switches', async () => {
-        api.postJson.mockResolvedValue({ data: { id: 'x' } });
+        api.postJson.mockResolvedValue({ data: { id: 'x', status: 'active' } });
         api.getJson.mockResolvedValue({ data: dealCoordinators });
         render(
             <SharePanel
@@ -107,12 +112,52 @@ describe('Coordinators (B17.1)', () => {
         });
     });
 
+    it('says when a share waits for the broker, and shows the note on one sent back (A21.1)', async () => {
+        api.postJson.mockResolvedValue({
+            data: { id: 'y', status: 'pending' },
+        });
+        api.getJson.mockResolvedValue({ data: dealCoordinatorsWaiting });
+        render(
+            <SharePanel
+                routes={routes}
+                closed={false}
+                initial={{
+                    ...dealCoordinatorsWaiting,
+                    shares: dealCoordinatorsWaiting.shares.slice(1),
+                }}
+            />,
+        );
+
+        expect(
+            screen.getByText(/approves coordinator shares first/),
+        ).toBeInTheDocument();
+        expect(
+            screen.getByText(
+                "Your broker's note: Use our in-house coordinator for listings.",
+            ),
+        ).toBeInTheDocument();
+
+        await userEvent.selectOptions(
+            screen.getByLabelText('Coordinator'),
+            '41',
+        );
+        await userEvent.click(
+            screen.getByRole('button', { name: 'Share deal' }),
+        );
+        expect(toast.success).toHaveBeenCalledWith(
+            "Sent to your broker. Tina Brooks sees the deal once it's approved.",
+        );
+        expect(
+            await screen.findByText("Waiting for your broker's approval"),
+        ).toBeInTheDocument();
+    });
+
     it('says when nobody is connected, and when the deal is closed', () => {
         const { unmount } = render(
             <SharePanel
                 routes={routes}
                 closed={false}
-                initial={{ coordinators: [], shares: [] }}
+                initial={{ coordinators: [], approval: false, shares: [] }}
             />,
         );
         expect(screen.getByText('No coordinators yet')).toBeInTheDocument();

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Brokerage;
 
 use App\Authorization\Role;
+use App\Coordinators\DealShares;
 use App\Enums\OrganisationType;
 use App\Mls\AgentPages;
 use App\Models\BrokerQuestion;
@@ -32,11 +33,12 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  *   in working hours (default 4) is marked, and the fallback passes it to
  *   the office admins (ApprovalFallbacks).
  *
- * Coordinator requests join the queue when transaction coordinators arrive
- * with the provider network.
+ * - **Coordinator requests** (A21.1, ADR 0105): where the brokerage asks for
+ *   it, an agent's share of a deal with a transaction coordinator waits here
+ *   for whoever holds the "approve coordinators" duty.
  *
- * @phpstan-type Item array{kind: 'post'|'page'|'question', id: string, agent: string, summary: string, waiting_since: string|null, hours: float, overdue: bool, detail: array<string, mixed>}
- * @phpstan-type Queue array{brokerage: string, scope: 'brokerage'|'team', team: string|null, fallback_hours: int, can: array{posts: bool, questions: bool, settings: bool}, counts: array{posts: int, pages: int, questions: int, overdue: int}, items: list<Item>}
+ * @phpstan-type Item array{kind: 'post'|'page'|'question'|'coordinator', id: string, agent: string, summary: string, waiting_since: string|null, hours: float, overdue: bool, detail: array<string, mixed>}
+ * @phpstan-type Queue array{brokerage: string, scope: 'brokerage'|'team', team: string|null, fallback_hours: int, coordinator_approval: bool, can: array{posts: bool, questions: bool, coordinators: bool, settings: bool}, counts: array{posts: int, pages: int, questions: int, coordinators: int, overdue: int}, items: list<Item>}
  */
 final readonly class ApprovalsQueue
 {
@@ -50,6 +52,7 @@ final readonly class ApprovalsQueue
         private AgentPages $pages,
         private VirtualBroker $broker,
         private AuditLogger $audit,
+        private DealShares $shares,
     ) {}
 
     /** @return array{0: Organisation, 1: Organisation|null} the brokerage, and the team for a team leader */
@@ -81,24 +84,33 @@ final readonly class ApprovalsQueue
         return is_int($hours) && $hours >= 1 ? $hours : self::DEFAULT_HOURS;
     }
 
+    /** Whether sharing a deal with a coordinator needs approval (A21.1). Off unless the brokerage turns it on. */
+    public static function coordinatorApproval(Organisation $brokerage): bool
+    {
+        return ($brokerage->approval_settings['coordinator_approval'] ?? false) === true;
+    }
+
     /** @return Queue */
     public function for(User $user): array
     {
         [$brokerage, $team] = $this->place($user);
         $canPosts = $this->staff->can($user, $brokerage, 'approve_posts');
         $canQuestions = $this->staff->can($user, $brokerage, 'answer_escalations');
+        $canCoordinators = $this->staff->can($user, $brokerage, 'approve_coordinators');
         $limit = self::fallbackHours($brokerage);
-        $items = $this->items($brokerage, $team, $canPosts, $canQuestions, $limit);
+        $items = $this->items($brokerage, $team, $canPosts, $canQuestions, $limit, $canCoordinators);
 
         usort($items, static fn (array $a, array $b): int => [$b['hours']] <=> [$a['hours']]);
 
         return [
             'brokerage' => $brokerage->name, 'scope' => $team === null ? 'brokerage' : 'team', 'team' => $team?->name, 'fallback_hours' => $limit,
-            'can' => ['posts' => $canPosts, 'questions' => $canQuestions, 'settings' => $team === null && $this->staff->isDesignated($brokerage, $user)],
+            'coordinator_approval' => self::coordinatorApproval($brokerage),
+            'can' => ['posts' => $canPosts, 'questions' => $canQuestions, 'coordinators' => $canCoordinators, 'settings' => $team === null && $this->staff->isDesignated($brokerage, $user)],
             'counts' => [
                 'posts' => count(array_filter($items, static fn (array $i): bool => $i['kind'] === 'post')),
                 'pages' => count(array_filter($items, static fn (array $i): bool => $i['kind'] === 'page')),
                 'questions' => count(array_filter($items, static fn (array $i): bool => $i['kind'] === 'question')),
+                'coordinators' => count(array_filter($items, static fn (array $i): bool => $i['kind'] === 'coordinator')),
                 'overdue' => count(array_filter($items, static fn (array $i): bool => $i['overdue'])),
             ],
             'items' => $items,
@@ -110,7 +122,7 @@ final readonly class ApprovalsQueue
      *
      * @return list<Item>
      */
-    public function items(Organisation $brokerage, ?Organisation $team, bool $posts, bool $questions, int $limit): array
+    public function items(Organisation $brokerage, ?Organisation $team, bool $posts, bool $questions, int $limit, bool $coordinators = false): array
     {
         $now = CarbonImmutable::now();
         $agents = $team === null ? null : $this->memberships->holdersIn(Role::Agent, $team)->pluck('id')->all();
@@ -146,11 +158,17 @@ final readonly class ApprovalsQueue
             }
         }
 
+        if ($coordinators) {
+            foreach ($this->shares->pending($brokerage, $agents === null ? null : array_values(array_map(static fn (mixed $id): int => is_numeric($id) ? (int) $id : 0, $agents))) as $share) {
+                $items[] = self::item('coordinator', $share['id'], $share['agent'], "{$share['business']} · {$share['property']}", $share['requested_at'], $share, $now, $limit);
+            }
+        }
+
         return $items;
     }
 
     /**
-     * @param  'post'|'page'|'question'  $kind
+     * @param  'post'|'page'|'question'|'coordinator'  $kind
      * @param  array<string, mixed>  $detail
      * @return Item
      */
@@ -179,7 +197,7 @@ final readonly class ApprovalsQueue
         }
 
         $valid = match ($kind) {
-            'post', 'page' => in_array($action, ['approve', 'return'], true),
+            'post', 'page', 'coordinator' => in_array($action, ['approve', 'return'], true),
             default => $action === 'answer',
         };
 
@@ -195,11 +213,35 @@ final readonly class ApprovalsQueue
             $kind === 'post' && $action === 'approve' => $this->posts->approve($user, $brokerage, $id),
             $kind === 'post' => $this->posts->sendBack($user, $brokerage, $id, trim((string) $text)),
             $kind === 'page' => $this->pages->decide($user, $brokerage, $id, $action === 'approve', $action === 'return' ? trim((string) $text) : null),
+            $kind === 'coordinator' => $this->shares->decide($user, $brokerage, $id, $action === 'approve', $action === 'return' ? trim((string) $text) : null),
             default => $this->broker->reply(
                 BrokerQuestion::query()->where('organisation_id', $brokerage->id)->where('uuid', $id)->firstOrFail(),
                 $user, trim((string) $text), $addToKnowledge,
             ),
         };
+
+        return $this->for($user);
+    }
+
+    /**
+     * Whether sharing a deal with a coordinator needs approval (A21.1). The
+     * designated broker only; shares already waiting stay in the queue.
+     *
+     * @return Queue
+     */
+    public function setCoordinatorApproval(User $user, bool $on): array
+    {
+        [$brokerage, $team] = $this->place($user);
+
+        if ($team !== null) {
+            throw new NotFoundHttpException;
+        }
+
+        $this->staff->designatedOnly($brokerage, $user);
+        $before = self::coordinatorApproval($brokerage);
+        $brokerage->approval_settings = [...($brokerage->approval_settings ?? []), 'coordinator_approval' => $on];
+        $brokerage->save();
+        $this->audit->record('approvals.settings', 'organisation', (string) $brokerage->id, ['before' => ['coordinator_approval' => $before], 'after' => ['coordinator_approval' => $on]], $user, $brokerage->id);
 
         return $this->for($user);
     }

@@ -549,7 +549,7 @@ export interface paths {
         put?: never;
         /**
          * Clear one item
-         * @description Approve or return (with a note) a post or page; answer a question, optionally adding the answer to the brokerage's knowledge. Returns the queue.
+         * @description Approve or return (with a note) a post, page or coordinator request; answer a question, optionally adding the answer to the brokerage's knowledge. Returns the queue.
          */
         post: operations["brokerage.approvals.act"];
         delete?: never;
@@ -567,8 +567,8 @@ export interface paths {
         };
         get?: never;
         /**
-         * Set the fallback limit
-         * @description How many working hours (8 AM to 6 PM Central, Monday to Friday) an item may wait before the office admins are told. The designated broker only.
+         * Set the queue's settings
+         * @description How many working hours (8 AM to 6 PM Central, Monday to Friday) an item may wait before the office admins are told, and whether sharing a deal with a transaction coordinator needs approval. The designated broker only.
          */
         put: operations["brokerage.approvals.settings"];
         post?: never;
@@ -3121,7 +3121,7 @@ export interface paths {
         put?: never;
         /**
          * Share a deal with a coordinator
-         * @description Only a transaction coordinator the agent is connected with. Documents and dates are on unless switched off; parties and messages are off unless switched on. Access ends at closing. 422 on a closed or cancelled deal.
+         * @description Only a transaction coordinator the agent is connected with. Documents and dates are on unless switched off; parties and messages are off unless switched on. Access ends at closing. 422 on a closed or cancelled deal. Where the brokerage approves coordinator shares first, the share is `pending` until the broker decides, and the coordinator sees nothing until then.
          */
         post: operations["deals.coordinators.store"];
         delete?: never;
@@ -8032,7 +8032,7 @@ export interface paths {
         get?: never;
         /**
          * Change someone's duties
-         * @description Approve posts, answer escalated questions, manage policies, sponsor agents. The designated broker only.
+         * @description Approve posts, answer escalated questions, manage policies, sponsor agents, approve coordinator shares. The designated broker only.
          */
         put: operations["brokerage.staff.update"];
         post?: never;
@@ -9372,10 +9372,12 @@ export interface components {
         };
         /**
          * ApprovalSettingsRequest
-         * @description How many working hours an item may wait before the office admins are told (A15.3).
+         * @description How many working hours an item may wait before the office admins are told (A15.3), and whether coordinator shares need approval (A21.1). Send either or both.
          */
         ApprovalSettingsRequest: {
-            fallback_hours: number;
+            fallback_hours?: number;
+            /** @description Ask the broker before an agent shares a deal with a transaction coordinator. */
+            coordinator_approval?: boolean;
         };
         /**
          * AskBrokerRequest
@@ -9982,7 +9984,7 @@ export interface components {
          * @description The duties an office admin or team leader has (A15.2).
          */
         DutiesRequest: {
-            duties: ("approve_posts" | "answer_escalations" | "manage_policies" | "sponsor_agents")[];
+            duties: ("approve_posts" | "answer_escalations" | "manage_policies" | "sponsor_agents" | "approve_coordinators")[];
         };
         /**
          * EventRequest
@@ -13342,20 +13344,23 @@ export interface operations {
                             scope: "brokerage" | "team";
                             team: string | null;
                             fallback_hours: number;
+                            coordinator_approval: boolean;
                             can: {
                                 posts: boolean;
                                 questions: boolean;
+                                coordinators: boolean;
                                 settings: boolean;
                             };
                             counts: {
                                 posts: number;
                                 pages: number;
                                 questions: number;
+                                coordinators: number;
                                 overdue: number;
                             };
                             items: {
                                 /** @enum {string} */
-                                kind: "post" | "page" | "question";
+                                kind: "post" | "page" | "question" | "coordinator";
                                 id: string;
                                 agent: string;
                                 summary: string;
@@ -13401,20 +13406,23 @@ export interface operations {
                             scope: "brokerage" | "team";
                             team: string | null;
                             fallback_hours: number;
+                            coordinator_approval: boolean;
                             can: {
                                 posts: boolean;
                                 questions: boolean;
+                                coordinators: boolean;
                                 settings: boolean;
                             };
                             counts: {
                                 posts: number;
                                 pages: number;
                                 questions: number;
+                                coordinators: number;
                                 overdue: number;
                             };
                             items: {
                                 /** @enum {string} */
-                                kind: "post" | "page" | "question";
+                                kind: "post" | "page" | "question" | "coordinator";
                                 id: string;
                                 agent: string;
                                 summary: string;
@@ -13452,7 +13460,7 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
-        requestBody: {
+        requestBody?: {
             content: {
                 "application/json": components["schemas"]["ApprovalSettingsRequest"];
             };
@@ -13470,20 +13478,23 @@ export interface operations {
                             scope: "brokerage" | "team";
                             team: string | null;
                             fallback_hours: number;
+                            coordinator_approval: boolean;
                             can: {
                                 posts: boolean;
                                 questions: boolean;
+                                coordinators: boolean;
                                 settings: boolean;
                             };
                             counts: {
                                 posts: number;
                                 pages: number;
                                 questions: number;
+                                coordinators: number;
                                 overdue: number;
                             };
                             items: {
                                 /** @enum {string} */
-                                kind: "post" | "page" | "question";
+                                kind: "post" | "page" | "question" | "coordinator";
                                 id: string;
                                 agent: string;
                                 summary: string;
@@ -21660,6 +21671,7 @@ export interface operations {
                                 name: string;
                                 business: string;
                             }[];
+                            approval: boolean;
                             shares: {
                                 id: string;
                                 coordinator: string;
@@ -21672,6 +21684,7 @@ export interface operations {
                                 status: string;
                                 end_reason: string | null;
                                 ended_at: string | null;
+                                note: string | null;
                             }[];
                         };
                     };
@@ -21703,6 +21716,8 @@ export interface operations {
                     "application/json": {
                         data: {
                             id: string;
+                            /** @enum {string} */
+                            status: "pending" | "active";
                             switches: {
                                 dates: boolean;
                                 documents: boolean;

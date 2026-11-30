@@ -68,8 +68,8 @@ describe('the approvals queue (A15.3)', function () {
         $question = waitingQuestion($this, $this->james, 'Can I pay a referral fee to my cousin?');
 
         $queue = $this->actingAs($this->linda)->getJson('/api/v1/organisation/approvals')->assertOk()->json('data');
-        expect($queue)->toMatchArray(['brokerage' => 'Lone Star Realty', 'scope' => 'brokerage', 'fallback_hours' => 4, 'can' => ['posts' => true, 'questions' => true, 'settings' => true]])
-            ->and($queue['counts'])->toBe(['posts' => 1, 'pages' => 1, 'questions' => 1, 'overdue' => 0])
+        expect($queue)->toMatchArray(['brokerage' => 'Lone Star Realty', 'scope' => 'brokerage', 'fallback_hours' => 4, 'coordinator_approval' => false, 'can' => ['posts' => true, 'questions' => true, 'coordinators' => true, 'settings' => true]])
+            ->and($queue['counts'])->toBe(['posts' => 1, 'pages' => 1, 'questions' => 1, 'coordinators' => 0, 'overdue' => 0])
             // Oldest first; Friday's hours before 8 AM don't count.
             ->and(array_column($queue['items'], 'kind'))->toBe(['post', 'page', 'question'])
             ->and($queue['items'][0]['agent'])->toBe('James Miller')
@@ -103,7 +103,7 @@ describe('the approvals queue (A15.3)', function () {
         $question = waitingQuestion($this, $this->james, 'Can I pay a referral fee to my cousin?');
 
         $none = $this->actingAs($this->ana)->getJson('/api/v1/organisation/approvals')->assertOk()->json('data');
-        expect($none['items'])->toBe([])->and($none['can'])->toBe(['posts' => false, 'questions' => false, 'settings' => false]);
+        expect($none['items'])->toBe([])->and($none['can'])->toBe(['posts' => false, 'questions' => false, 'coordinators' => false, 'settings' => false]);
         $this->postJson("/api/v1/organisation/approvals/question/{$question}", ['action' => 'answer', 'text' => 'No.'])->assertNotFound();
 
         $this->actingAs($this->linda)->putJson("/api/v1/organisation/staff/{$this->ana->id}", ['duties' => ['answer_escalations']])->assertOk();

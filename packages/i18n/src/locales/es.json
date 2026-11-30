@@ -2465,7 +2465,10 @@
         "privacy.appeal_decided": "Resolvió una apelación de privacidad",
         "integration.certified": "Ejecutó la certificación de una integración",
         "integration.review_updated": "Actualizó una revisión de socio",
-        "problem_report.triaged": "Clasificó un reporte de problema"
+        "problem_report.triaged": "Clasificó un reporte de problema",
+        "coordinator.requested": "Pidió al bróker aprobar compartir con un coordinador",
+        "coordinator.approved": "Aprobó compartir con un coordinador",
+        "coordinator.declined": "Devolvió una solicitud para compartir con un coordinador"
       }
     }
   },
@@ -5878,8 +5881,8 @@
       "policy_question": "Preguntas de agentes para el bróker",
       "policy_answer": "Respuestas de su bróker",
       "contract_review": "Revisiones de contratos",
-      "post_approval": "Aprobación de publicaciones",
-      "post_decision": "Decisiones de su bróker sobre publicaciones",
+      "post_approval": "Aprobaciones",
+      "post_decision": "Decisiones de su bróker",
       "celebration": "Publicaciones de celebración",
       "agent_feedback": "Opiniones de agentes",
       "new_lead": "Nuevos clientes potenciales",
@@ -11509,7 +11512,8 @@
         "approve_posts": "Aprobar publicaciones",
         "answer_escalations": "Responder preguntas de los agentes",
         "manage_policies": "Administrar políticas",
-        "sponsor_agents": "Traer e invitar agentes"
+        "sponsor_agents": "Traer e invitar agentes",
+        "approve_coordinators": "Aprobar coordinadores"
       },
       "team": "Equipo: {{team}}",
       "all": "Puede hacer todo",
@@ -11559,7 +11563,8 @@
         "all": "Todo",
         "post": "Publicaciones",
         "page": "Páginas",
-        "question": "Preguntas"
+        "question": "Preguntas",
+        "coordinator": "Coordinadores"
       },
       "filterLabel": "Mostrar",
       "counts": "{{posts}} publicaciones · {{pages}} páginas · {{questions}} preguntas",
@@ -11568,7 +11573,8 @@
       "kinds": {
         "post": "Publicación",
         "page": "Página pública",
-        "question": "Pregunta"
+        "question": "Pregunta",
+        "coordinator": "Solicitud de coordinador"
       },
       "waited": "Lleva {{hours}} horas hábiles esperando",
       "waitedNew": "Recién llegado",
@@ -11604,7 +11610,12 @@
         "hours": "Horas hábiles de espera",
         "hoursHint": "Las horas hábiles son de 8 a. m. a 6 p. m., hora del centro, de lunes a viernes.",
         "save": "Guardar",
-        "saved": "Respaldo fijado en {{count}} horas hábiles."
+        "saved": "Respaldo fijado en {{count}} horas hábiles.",
+        "coordinatorTitle": "Compartir con coordinadores",
+        "coordinatorLabel": "Preguntar antes de que un agente comparta una operación con un coordinador de transacciones",
+        "coordinatorHint": "Mientras esté activado, el coordinador no ve nada hasta que usted, o un administrador de oficina que aprueba coordinadores, lo apruebe aquí.",
+        "coordinatorOn": "Ahora las solicitudes de coordinador pasan primero por Aprobaciones.",
+        "coordinatorOff": "Los agentes comparten operaciones con coordinadores sin aprobación."
       },
       "errors": {
         "action": "Esa acción no corresponde a este elemento.",
@@ -11615,7 +11626,8 @@
         "title": {
           "post": "La publicación de {{agent}} sigue esperando",
           "page": "La página pública de {{agent}} sigue esperando",
-          "question": "La pregunta de {{agent}} sigue esperando"
+          "question": "La pregunta de {{agent}} sigue esperando",
+          "coordinator": "La solicitud de coordinador de {{agent}} sigue esperando"
         },
         "body": "Lleva más de {{hours}} horas hábiles esperando. Abra Aprobaciones para atenderla.",
         "open": "Abrir Aprobaciones"
@@ -11626,7 +11638,12 @@
         "waiting_other": "{{count}} pendientes",
         "review": "Revisar",
         "back": "Aprobaciones"
-      }
+      },
+      "countsCoordinators_one": "{{count}} solicitud de coordinador",
+      "countsCoordinators_other": "{{count}} solicitudes de coordinador",
+      "coordinatorWants": "{{agent}} quiere compartir {{property}} con {{coordinator}} de {{business}}.",
+      "coordinatorParts": "Vería:",
+      "coordinatorRest": "Todo lo demás queda oculto, y el acceso termina al cierre."
     },
     "oversight": {
       "title": "Agentes y operaciones",
@@ -12060,11 +12077,24 @@
       "ended": {
         "closed": "El acceso terminó al cierre",
         "cancelled": "El acceso terminó: la operación se canceló",
-        "removed": "El acceso terminó: se quitó"
+        "removed": "El acceso terminó: se quitó",
+        "declined": "Su bróker lo devolvió"
       },
       "none": "Aún no hay coordinadores",
       "noneHint": "Conéctese con un coordinador de transacciones en Proveedores de servicios y luego comparta operaciones con él aquí.",
-      "closedNote": "Las operaciones cerradas o canceladas no se pueden compartir."
+      "closedNote": "Las operaciones cerradas o canceladas no se pueden compartir.",
+      "pending": "Esperando la aprobación de su bróker",
+      "note": "Nota de su bróker: {{note}}",
+      "approvalNote": "Su agencia aprueba primero lo que se comparte con coordinadores. El coordinador verá la operación cuando su bróker la apruebe.",
+      "requested": "Enviado a su bróker. {{name}} verá la operación cuando se apruebe."
+    },
+    "approval": {
+      "requestedTitle": "{{agent}} quiere compartir una operación con un coordinador",
+      "requestedBody": "{{property}}, con {{coordinator}}. Apruébela o devuélvala en Aprobaciones.",
+      "review": "Revisarla",
+      "approvedTitle": "Su bróker aprobó compartir {{property}}",
+      "approvedBody": "{{coordinator}} ya puede verla.",
+      "declinedTitle": "Su bróker devolvió la solicitud para compartir {{property}}"
     }
   },
   "communities": {

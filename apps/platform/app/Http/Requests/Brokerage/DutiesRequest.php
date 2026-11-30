@@ -20,7 +20,7 @@ final class DutiesRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'duties' => ['present', 'array', 'max:4'],
+            'duties' => ['present', 'array', 'max:'.count(BrokerageStaff::DUTIES)],
             'duties.*' => ['string', Rule::in(BrokerageStaff::DUTIES)],
         ];
     }

@@ -4,13 +4,21 @@ declare(strict_types=1);
 
 namespace App\Coordinators;
 
+use App\Authorization\Role;
+use App\Brokerage\ApprovalsQueue;
+use App\Brokerage\BrokerageStaff;
+use App\Enums\OrganisationType;
 use App\Messaging\Conversations;
 use App\Models\Deal;
 use App\Models\DealShare;
+use App\Models\Organisation;
 use App\Models\ProviderRequest;
 use App\Models\User;
+use App\Notifications\CoordinatorShareDecided;
+use App\Notifications\CoordinatorShareRequested;
 use App\Notifications\DealShared;
 use App\Services\Audit\AuditLogger;
+use App\Services\Authorization\Memberships;
 use App\Tenancy\Tenancy;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Str;
@@ -42,7 +50,13 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  */
 final readonly class DealShares
 {
-    public function __construct(private Tenancy $tenancy, private Conversations $conversations, private AuditLogger $audit) {}
+    public function __construct(
+        private Tenancy $tenancy,
+        private Conversations $conversations,
+        private AuditLogger $audit,
+        private Memberships $memberships,
+        private BrokerageStaff $staff,
+    ) {}
 
     /**
      * Coordinators the agent can share with: connected, in the coordinator category.
@@ -64,7 +78,7 @@ final readonly class DealShares
     /**
      * The deal's shares, for its agent.
      *
-     * @return array{coordinators: list<array{id: int, name: string, business: string}>, shares: list<array{id: string, coordinator: string, switches: Switches, status: string, end_reason: string|null, ended_at: string|null}>}
+     * @return array{coordinators: list<array{id: int, name: string, business: string}>, approval: bool, shares: list<array{id: string, coordinator: string, switches: Switches, status: string, end_reason: string|null, ended_at: string|null, note: string|null}>}
      */
     public function forDeal(User $agent, string $dealUuid): array
     {
@@ -72,10 +86,12 @@ final readonly class DealShares
         $shares = [];
 
         foreach (DealShare::query()->where('deal_id', $deal->id)->with('coordinator')->latest('id')->get() as $s) {
-            $shares[] = ['id' => $s->uuid, 'coordinator' => (string) $s->coordinator->name, 'switches' => self::switches($s), 'status' => $s->status, 'end_reason' => $s->end_reason, 'ended_at' => $s->ended_at?->toIso8601String()];
+            $shares[] = ['id' => $s->uuid, 'coordinator' => (string) $s->coordinator->name, 'switches' => self::switches($s), 'status' => $s->status, 'end_reason' => $s->end_reason, 'ended_at' => $s->ended_at?->toIso8601String(), 'note' => $s->decision_note];
         }
 
-        return ['coordinators' => $this->coordinatorsFor($agent), 'shares' => $shares];
+        $brokerage = $this->brokerageOf($deal);
+
+        return ['coordinators' => $this->coordinatorsFor($agent), 'approval' => $brokerage !== null && ApprovalsQueue::coordinatorApproval($brokerage), 'shares' => $shares];
     }
 
     /** @param array<string, bool> $switches */
@@ -91,9 +107,26 @@ final readonly class DealShares
             throw ValidationException::withMessages(['deal' => __('coordinators.errors.closed')]);
         }
 
-        $share = DealShare::query()->where('deal_id', $deal->id)->where('coordinator_id', $coordinatorId)->where('status', 'active')->first()
-            ?? DealShare::query()->create(['uuid' => (string) Str::uuid7(), 'deal_id' => $deal->id, 'agent_id' => $agent->id, 'coordinator_id' => $coordinatorId, 'switches' => DealShare::DEFAULTS, 'status' => 'active']);
+        // A21.1: where the brokerage asks for it, a new share waits for the broker.
+        $brokerage = $this->brokerageOf($deal);
+        $approval = $brokerage !== null && ApprovalsQueue::coordinatorApproval($brokerage);
+        $existing = DealShare::query()->where('deal_id', $deal->id)->where('coordinator_id', $coordinatorId)->whereIn('status', DealShare::OPEN)->first();
+        $share = $existing ?? DealShare::query()->create(['uuid' => (string) Str::uuid7(), 'deal_id' => $deal->id, 'agent_id' => $agent->id, 'coordinator_id' => $coordinatorId, 'switches' => DealShare::DEFAULTS, 'status' => $approval ? 'pending' : 'active']);
         $share->forceFill(['switches' => self::clean($switches)])->save();
+
+        if ($existing !== null) {
+            return $share;
+        }
+
+        if ($share->status === 'pending' && $brokerage !== null) {
+            foreach ($this->approvers($brokerage) as $broker) {
+                $broker->notify(new CoordinatorShareRequested($share->load('deal', 'agent', 'coordinator')));
+            }
+            $this->record('coordinator.requested', $share->uuid, ['coordinator_id' => $coordinatorId, 'switches' => $share->switches], $agent, $deal->organisation_id);
+
+            return $share;
+        }
+
         User::query()->findOrFail($coordinatorId)->notify(new DealShared($share->load('deal', 'agent')));
         $this->record('coordinator.shared', $share->uuid, ['coordinator_id' => $coordinatorId, 'switches' => $share->switches], $agent, $deal->organisation_id);
 
@@ -103,7 +136,7 @@ final readonly class DealShares
     /** @param array<string, bool> $switches */
     public function setSwitches(User $agent, string $uuid, array $switches): DealShare
     {
-        $share = DealShare::query()->where('agent_id', $agent->id)->where('uuid', $uuid)->where('status', 'active')->with('deal')->first() ?? throw new NotFoundHttpException;
+        $share = DealShare::query()->where('agent_id', $agent->id)->where('uuid', $uuid)->whereIn('status', DealShare::OPEN)->with('deal')->first() ?? throw new NotFoundHttpException;
         $before = self::switches($share);
         $share->forceFill(['switches' => self::clean($switches)])->save();
         $this->record('coordinator.switches', $share->uuid, ['before' => $before, 'after' => $share->switches], $agent, $share->deal->organisation_id);
@@ -113,7 +146,7 @@ final readonly class DealShares
 
     public function remove(User $agent, string $uuid): void
     {
-        $share = DealShare::query()->where('agent_id', $agent->id)->where('uuid', $uuid)->where('status', 'active')->with('deal')->first() ?? throw new NotFoundHttpException;
+        $share = DealShare::query()->where('agent_id', $agent->id)->where('uuid', $uuid)->whereIn('status', DealShare::OPEN)->with('deal')->first() ?? throw new NotFoundHttpException;
         $this->end($share, 'removed', $agent);
     }
 
@@ -124,7 +157,7 @@ final readonly class DealShares
             return;
         }
 
-        foreach (DealShare::query()->where('deal_id', $deal->id)->where('status', 'active')->with('deal')->get() as $share) {
+        foreach (DealShare::query()->where('deal_id', $deal->id)->whereIn('status', DealShare::OPEN)->with('deal')->get() as $share) {
             $this->end($share, $deal->stage === 'closed' ? 'closed' : 'cancelled', null);
         }
     }
@@ -134,7 +167,7 @@ final readonly class DealShares
     {
         $count = 0;
 
-        foreach (DealShare::query()->where('status', 'active')->with('deal')->get() as $share) {
+        foreach (DealShare::query()->whereIn('status', DealShare::OPEN)->with('deal')->get() as $share) {
             $deal = $this->tenancy->asPlatform(static fn () => Deal::query()->find($share->deal_id));
 
             if ($deal === null || in_array($deal->stage, ['closed', 'cancelled'], true)) {
@@ -251,6 +284,97 @@ final readonly class DealShares
         }
 
         return $out;
+    }
+
+    /**
+     * Shares waiting for a brokerage's broker (A21.1), oldest first, for the
+     * approvals queue: who asked, which coordinator, which deal and parts.
+     *
+     * @param  list<int>|null  $agents  only these agents' shares (a team leader's team)
+     * @return list<array{id: string, agent: string, requested_at: string|null, coordinator: string, business: string, property: string, stage: string, switches: Switches}>
+     */
+    public function pending(Organisation $brokerage, ?array $agents = null): array
+    {
+        $rows = [];
+        $shares = DealShare::query()->where('status', 'pending')->when($agents !== null, static fn ($q) => $q->whereIn('agent_id', $agents))
+            ->with(['agent:id,name', 'coordinator:id,name'])->oldest('created_at')->limit(100)->get();
+
+        foreach ($shares as $share) {
+            $deal = $this->dealOf($share);
+            if ($this->brokerageOf($deal)?->id !== $brokerage->id) {
+                continue;
+            }
+            $business = ProviderRequest::query()->where('agent_id', $share->agent_id)->where('provider_id', $share->coordinator_id)->with('profile')->first()?->profile?->business_name;
+            $rows[] = [
+                'id' => $share->uuid,
+                'agent' => (string) $share->agent->name,
+                'requested_at' => $share->created_at?->toIso8601String(),
+                'coordinator' => (string) $share->coordinator->name,
+                'business' => (string) ($business ?? $share->coordinator->name),
+                'property' => (string) $deal->property,
+                'stage' => (string) $deal->stage,
+                'switches' => self::switches($share),
+            ];
+        }
+
+        return $rows;
+    }
+
+    /**
+     * The broker's decision (A21.1): approved, the coordinator gets the file
+     * as if it had been shared then; sent back, it ends with the note, which
+     * the agent sees.
+     */
+    public function decide(User $broker, Organisation $brokerage, string $uuid, bool $approve, ?string $note): DealShare
+    {
+        $share = DealShare::query()->where('uuid', $uuid)->where('status', 'pending')->with(['agent', 'coordinator'])->first() ?? throw new NotFoundHttpException;
+        $deal = $this->dealOf($share);
+
+        if ($this->brokerageOf($deal)?->id !== $brokerage->id) {
+            throw new NotFoundHttpException;
+        }
+
+        if (in_array($deal->stage, ['closed', 'cancelled'], true)) {
+            $this->end($share, $deal->stage === 'closed' ? 'closed' : 'cancelled', null);
+
+            throw ValidationException::withMessages(['action' => __('coordinators.errors.closed')]);
+        }
+
+        $share->forceFill([
+            'status' => $approve ? 'active' : 'declined',
+            'decided_by' => $broker->id,
+            'decided_at' => now(),
+            'decision_note' => $approve ? null : $note,
+            ...($approve ? [] : ['ended_at' => now(), 'end_reason' => 'declined']),
+        ])->save();
+        $share->setRelation('deal', $deal);
+
+        if ($approve) {
+            $share->coordinator->notify(new DealShared($share));
+        }
+        $share->agent->notify(new CoordinatorShareDecided($share));
+        $this->record($approve ? 'coordinator.approved' : 'coordinator.declined', $share->uuid, ['note' => $share->decision_note], $broker, $deal->organisation_id);
+
+        return $share;
+    }
+
+    /** The brokerage a deal belongs to: its own organisation, or a team's brokerage. */
+    private function brokerageOf(Deal $deal): ?Organisation
+    {
+        $org = $this->tenancy->asPlatform(static fn () => Organisation::query()->with('parent')->find($deal->organisation_id));
+
+        return match (true) {
+            $org?->type === OrganisationType::Brokerage => $org,
+            $org?->type === OrganisationType::Team && $org->parent?->type === OrganisationType::Brokerage => $org->parent,
+            default => null,
+        };
+    }
+
+    /** @return list<User> the brokers who can decide coordinator shares */
+    private function approvers(Organisation $brokerage): array
+    {
+        return array_values($this->memberships->holdersIn(Role::Broker, $brokerage)
+            ->filter(fn (User $u): bool => $this->staff->can($u, $brokerage, 'approve_coordinators'))->all());
     }
 
     private function end(DealShare $share, string $reason, ?User $actor): void

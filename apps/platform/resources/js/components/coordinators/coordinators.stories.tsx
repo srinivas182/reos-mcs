@@ -1,7 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, within } from 'storybook/test';
 import { FilePanel, FilesBoard } from './files-board';
-import { dealCoordinators, fileDetail, filesBoard } from './fixtures';
+import {
+    dealCoordinators,
+    dealCoordinatorsWaiting,
+    fileDetail,
+    filesBoard,
+} from './fixtures';
 import { SharePanel } from './share-panel';
 
 const routes = { list: '#', share: '#', update: () => '#', remove: () => '#' };
@@ -28,8 +33,13 @@ export const Shared: Story = {
 };
 
 /** No coordinators connected yet. */
+/** The brokerage approves coordinator shares first (A21.1). */
+export const WaitingForBroker: Story = {
+    args: { initial: dealCoordinatorsWaiting },
+};
+
 export const NoCoordinators: Story = {
-    args: { initial: { coordinators: [], shares: [] } },
+    args: { initial: { coordinators: [], approval: false, shares: [] } },
 };
 
 /** The deal closed: access ended, nothing new can be shared. */

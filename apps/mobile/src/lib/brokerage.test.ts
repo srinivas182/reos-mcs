@@ -70,8 +70,9 @@ describe('approvals on the phone (A15.3)', () => {
     scope: 'brokerage',
     team: null,
     fallback_hours: 4,
-    can: { posts: true, questions: true, settings: true },
-    counts: { posts: 1, pages: 0, questions: 1, overdue: 1 },
+    coordinator_approval: false,
+    can: { posts: true, questions: true, coordinators: true, settings: true },
+    counts: { posts: 1, pages: 0, questions: 1, coordinators: 0, overdue: 1 },
     items: [
       { kind: 'post', id: 'p1', agent: 'James Miller', summary: 'Open house Saturday.', waiting_since: null, hours: 7, overdue: true, detail: { body: 'Open house Saturday.' } },
       { kind: 'question', id: 'q1', agent: 'James Miller', summary: 'Can I pay a referral fee?', waiting_since: null, hours: 0, overdue: false, detail: { question: 'Can I pay a referral fee?', answer: '' } },

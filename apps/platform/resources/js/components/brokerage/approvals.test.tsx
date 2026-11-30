@@ -111,7 +111,12 @@ describe('Approvals queue (A15.3)', () => {
             <ApprovalsQueue
                 queue={{
                     ...loneStarQueue,
-                    can: { posts: false, questions: true, settings: false },
+                    can: {
+                        posts: false,
+                        questions: true,
+                        coordinators: false,
+                        settings: false,
+                    },
                     items: [],
                 }}
                 routes={routes}
@@ -124,5 +129,50 @@ describe('Approvals queue (A15.3)', () => {
             screen.queryByRole('button', { name: /Posts/ }),
         ).not.toBeInTheDocument();
         expect(screen.getByText('Nothing waiting')).toBeInTheDocument();
+    });
+
+    it('shows what a coordinator would see, approves the share, and turns the setting off (A21.1)', async () => {
+        api.postJson.mockResolvedValue({
+            data: { ...loneStarQueue, items: [] },
+        });
+        api.putJson.mockResolvedValue({
+            data: { ...loneStarQueue, coordinator_approval: false },
+        });
+        render(<ApprovalsQueue queue={loneStarQueue} routes={routes} />);
+
+        expect(screen.getByText(/1 coordinator request$/)).toBeInTheDocument();
+        await userEvent.click(
+            screen.getByRole('button', { name: 'Coordinators (1)' }),
+        );
+        await userEvent.click(
+            within(screen.getByRole('list', { name: 'Approvals' })).getByRole(
+                'button',
+                { name: /Brooks Closings/ },
+            ),
+        );
+        expect(
+            screen.getByText(
+                'James Miller wants to share 1302 Live Oak St with Tina Brooks of Brooks Closings.',
+            ),
+        ).toBeInTheDocument();
+        const parts = screen.getByText('They would see:').nextElementSibling;
+        expect(parts).toHaveTextContent('Key dates');
+        expect(parts).toHaveTextContent('Parties and contacts');
+        expect(parts).not.toHaveTextContent('Messages to you');
+
+        await userEvent.click(screen.getByRole('button', { name: 'Approve' }));
+        expect(api.postJson).toHaveBeenCalledWith(
+            '/approvals/coordinator/01936f0e-0000-7000-8000-000000000004',
+            { action: 'approve', text: null, add_to_knowledge: false },
+        );
+
+        await userEvent.click(
+            screen.getByRole('switch', {
+                name: 'Ask before an agent shares a deal with a transaction coordinator',
+            }),
+        );
+        expect(api.putJson).toHaveBeenCalledWith('/approvals/settings', {
+            coordinator_approval: false,
+        });
     });
 });

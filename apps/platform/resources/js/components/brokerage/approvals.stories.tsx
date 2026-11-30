@@ -38,8 +38,19 @@ export const Cleared: Story = {
     args: {
         queue: {
             ...loneStarQueue,
-            can: { posts: false, questions: true, settings: false },
-            counts: { posts: 0, pages: 0, questions: 0, overdue: 0 },
+            can: {
+                posts: false,
+                questions: true,
+                coordinators: false,
+                settings: false,
+            },
+            counts: {
+                posts: 0,
+                pages: 0,
+                questions: 0,
+                coordinators: 0,
+                overdue: 0,
+            },
             items: [],
         },
     },

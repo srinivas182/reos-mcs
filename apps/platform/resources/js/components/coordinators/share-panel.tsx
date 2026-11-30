@@ -53,6 +53,8 @@ function useEndedLabel() {
                 return t('coordinators.share.ended.cancelled');
             case 'removed':
                 return t('coordinators.share.ended.removed');
+            case 'declined':
+                return t('coordinators.share.ended.declined');
             default:
                 return t('coordinators.share.ended.closed');
         }
@@ -90,8 +92,14 @@ export function SharePanel({
 
     const load = () =>
         getJson<{ data: DealCoordinators }>(routes.list)
-            .then((r) => setView(r.data ?? { coordinators: [], shares: [] }))
-            .catch(() => setView({ coordinators: [], shares: [] }));
+            .then((r) =>
+                setView(
+                    r.data ?? { coordinators: [], approval: false, shares: [] },
+                ),
+            )
+            .catch(() =>
+                setView({ coordinators: [], approval: false, shares: [] }),
+            );
 
     useEffect(() => {
         if (initial === null) {
@@ -116,8 +124,13 @@ export function SharePanel({
         return null;
     }
 
-    const active = view.shares.filter((s) => s.status === 'active');
-    const ended = view.shares.filter((s) => s.status !== 'active');
+    // Open shares: live, or waiting for the broker (A21.1).
+    const active = view.shares.filter(
+        (s) => s.status === 'active' || s.status === 'pending',
+    );
+    const ended = view.shares.filter(
+        (s) => s.status === 'ended' || s.status === 'declined',
+    );
     const available = view.coordinators.filter(
         (c) => !active.some((s) => s.coordinator === c.name),
     );
@@ -156,7 +169,9 @@ export function SharePanel({
                         <div>
                             <p className="font-medium">{row.coordinator}</p>
                             <p className="text-body text-muted-foreground">
-                                {t('coordinators.share.active')}
+                                {row.status === 'pending'
+                                    ? t('coordinators.share.pending')
+                                    : t('coordinators.share.active')}
                             </p>
                         </div>
                         <Button
@@ -231,14 +246,19 @@ export function SharePanel({
                             return;
                         }
                         void run(async () => {
-                            await postJson(routes.share, {
+                            const res = await postJson<{
+                                data: { status: 'pending' | 'active' };
+                            }>(routes.share, {
                                 coordinator_id: coordinator.id,
                                 switches,
                             });
                             toast.success(
-                                t('coordinators.share.shared', {
-                                    name: coordinator.name,
-                                }),
+                                t(
+                                    res.data.status === 'pending'
+                                        ? 'coordinators.share.requested'
+                                        : 'coordinators.share.shared',
+                                    { name: coordinator.name },
+                                ),
                             );
                             setChosen('');
                             setSwitches(DEFAULT_SWITCHES);
@@ -246,6 +266,11 @@ export function SharePanel({
                         });
                     }}
                 >
+                    {view.approval ? (
+                        <p className="text-body text-muted-foreground">
+                            {t('coordinators.share.approvalNote')}
+                        </p>
+                    ) : null}
                     <div className="space-y-2">
                         <Label htmlFor={`${ids}-who`}>
                             {t('coordinators.share.coordinator')}
@@ -301,6 +326,13 @@ export function SharePanel({
                             className="text-body text-muted-foreground"
                         >
                             {row.coordinator} · {endedLabel(row.end_reason)}
+                            {row.note ? (
+                                <span className="block">
+                                    {t('coordinators.share.note', {
+                                        note: row.note,
+                                    })}
+                                </span>
+                            ) : null}
                         </li>
                     ))}
                 </ul>

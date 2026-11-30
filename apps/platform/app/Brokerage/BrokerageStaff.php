@@ -35,7 +35,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  */
 final readonly class BrokerageStaff
 {
-    public const DUTIES = ['approve_posts', 'answer_escalations', 'manage_policies', 'sponsor_agents'];
+    public const DUTIES = ['approve_posts', 'answer_escalations', 'manage_policies', 'sponsor_agents', 'approve_coordinators'];
 
     public const TITLES = ['designated_broker', 'office_admin', 'team_leader'];
 
