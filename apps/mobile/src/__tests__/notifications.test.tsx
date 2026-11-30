@@ -16,7 +16,7 @@ jest.mock('@/lib/notifications', () => ({
       unread: 1,
       items: [
         { id: 'n-1', kind: 'announcement', title: 'Office closed Friday afternoon', body: 'The office closes at 1 PM.', url: 'http://localhost/messages', read: false, at: new Date().toISOString() },
-        { id: 'n-2', kind: 'purchase_receipt', title: 'Your receipt for Texas Pre-licence', body: null, url: null, read: true, at: new Date().toISOString() },
+        { id: 'n-2', kind: 'purchase_receipt', title: 'Your receipt for Texas Pre-license', body: null, url: null, read: true, at: new Date().toISOString() },
       ],
     },
     read: mockRead,

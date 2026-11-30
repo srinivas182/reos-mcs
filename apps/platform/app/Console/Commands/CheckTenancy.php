@@ -26,17 +26,17 @@ final class CheckTenancy extends Command
      * @var array<string, string>
      */
     public const EXEMPT = [
-        'roles' => 'Role names per organisation (Spatie teams); read to check any permission.',
-        'model_has_roles' => 'Who holds which role where; the role switcher lists all of a person\'s organisations.',
-        'model_has_permissions' => 'Direct permissions per organisation; same as model_has_roles.',
+        'roles' => 'Role names per organization (Spatie teams); read to check any permission.',
+        'model_has_roles' => 'Who holds which role where; the role switcher lists all of a person\'s organizations.',
+        'model_has_permissions' => 'Direct permissions per organization; same as model_has_roles.',
         'conversations' => 'Messages (B6.1, ADR 0023): a conversation spans tenants (a team agent and the brokerage\'s broker); only its participants can open it, checked in Conversations and on the live channel. organisation_id is only where it started.',
-        'quiz_questions' => 'Question bank (A8.1, ADR 0031): a school\'s approved questions are practised by its learners in any tenant, like its courses; reviewing and editing is checked against the owner school in QuestionBank. organisation_id is the owner, empty for REOS\'s bank.',
+        'quiz_questions' => 'Question bank (A8.1, ADR 0031): a school\'s approved questions are practiced by its learners in any tenant, like its courses; reviewing and editing is checked against the owner school in QuestionBank. organisation_id is the owner, empty for REOS\'s bank.',
         'courses' => 'Courses (A7.1, ADR 0025): a school\'s courses are sold to learners in any tenant (an agent at a brokerage takes a school\'s CE course); editing is checked against the owner school in CourseApprovals and the course builder. organisation_id is the owner, empty for REOS courses.',
         'study_groups' => 'Study groups (A9.3c, ADR 0036): a group spans tenants (a school\'s class group joined by candidates studying through REOS or the school), found by its unguessable invite link; membership is checked in StudyGroups, and a school sees only its own groups\' member counts. organisation_id is the school that made it, empty for a candidate\'s own group.',
         'ce_reports' => 'CE reporting (A11.3, ADR 0045): a school reports completions by learners in any tenant (an agent at a brokerage took the school\'s CE course), and each learner sees their own completion\'s status and TREC reference in their CE wallet. The school\'s list, file, reference and rejections are checked against organisation_id in CeReporting and CeReportsController. organisation_id is the reporting school.',
         'referrals' => 'Referrals (B14.3b, ADR 0067): a referral goes from an agent at one brokerage to an agent at another (or outside REOS), so it spans tenants; only the sending and receiving agents can open it, checked in Referrals. organisation_id is only where it started.',
         'provider_profiles' => 'Provider profiles (B15.2, ADR 0074): a provider\'s profile is found by agents in every brokerage, and is started before the provider business exists (organisation_id is empty until the plan is bought). Each person edits only their own profile, checked in ProviderOnboarding and ProviderJoining; organisation_id is only the business that pays.',
-        'video_sessions' => 'Video sessions (B6.3, ADR 0024): a session spans tenants (a school\'s instructor and a brokerage\'s agent); only its participants can open it, checked in VideoSessions and when minting the room token. organisation_id is only the host\'s organisation.',
+        'video_sessions' => 'Video sessions (B6.3, ADR 0024): a session spans tenants (a school\'s instructor and a brokerage\'s agent); only its participants can open it, checked in VideoSessions and when minting the room token. organisation_id is only the host\'s organization.',
     ];
 
     public function handle(): int

@@ -18,7 +18,7 @@ beforeEach(function () {
     $this->ops = User::factory()->superAdmin()->create();
     $this->school = Organisation::factory()->ofType(OrganisationType::School)->create(['name' => 'Texas Realty School', 'slug' => 'texas-realty-school']);
     app(DemoBilling::class)->seed();
-    $this->complete = Product::query()->where('key', 'texas-pre-licence-complete')->sole();
+    $this->complete = Product::query()->where('key', 'texas-pre-license-complete')->sole();
 });
 
 describe('packages on reos.com (A8.3b)', function () {
@@ -28,7 +28,7 @@ describe('packages on reos.com (A8.3b)', function () {
             ->where('state.code', 'TX')
             ->where('signedIn', false)
             ->has('packages', 3)
-            ->where('packages.2.product', 'Texas Pre-licence Complete')
+            ->where('packages.2.product', 'Texas Pre-license Complete')
             ->where('packages.2.amount', 49900)
             ->where('packages.2.charge', null)
             ->where('packages.2.discounts.0', ['sponsor' => 'Texas Realty School', 'amount' => 10000]));
@@ -52,7 +52,7 @@ describe('packages on reos.com (A8.3b)', function () {
 
         $this->postJson('/packages/code', ['code' => strtolower($code->code)])->assertOk()
             ->assertJsonPath('data.sponsor', 'Texas Realty School')
-            ->assertJsonPath('data.product', 'Texas Pre-licence Complete')
+            ->assertJsonPath('data.product', 'Texas Pre-license Complete')
             ->assertJsonPath('data.months', 12);
         expect($code->refresh()->used)->toBe(0);
 

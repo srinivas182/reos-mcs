@@ -73,7 +73,7 @@ describe('Membership (candidate screen 6)', () => {
 
   it('unlocks a sponsored seat with a code', async () => {
     mockApi.GET.mockResolvedValueOnce(ok(membership())).mockResolvedValue(ok(membership({ active: true })));
-    mockApi.POST.mockResolvedValue(ok({ sponsor: 'Texas Realty School', product: 'Texas Pre-licence Complete', features: ['learn.qualifying'] }));
+    mockApi.POST.mockResolvedValue(ok({ sponsor: 'Texas Realty School', product: 'Texas Pre-license Complete', features: ['learn.qualifying'] }));
 
     await wrap(<MembershipScreen />);
     await fireEvent.press(await screen.findByRole('button', { name: 'Enter a code' }));
@@ -81,7 +81,7 @@ describe('Membership (candidate screen 6)', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Use code' }));
 
     expect(mockApi.POST).toHaveBeenCalledWith('/me/codes', { body: { code: 'tex-7k4m2q' } });
-    expect(await screen.findByText('Texas Pre-licence Complete from Texas Realty School is unlocked.')).toBeTruthy();
+    expect(await screen.findByText('Texas Pre-license Complete from Texas Realty School is unlocked.')).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Start learning' }));
     expect(router.replace).toHaveBeenCalledWith('/learn');
   });

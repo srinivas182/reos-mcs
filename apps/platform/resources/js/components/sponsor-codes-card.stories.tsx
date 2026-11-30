@@ -7,13 +7,13 @@ const meta = {
     component: SponsorCodesCard,
     args: {
         tenantId: 3,
-        products: [{ id: 1, name: 'Texas Pre-licence Complete' }],
+        products: [{ id: 1, name: 'Texas Pre-license Complete' }],
         states: [{ code: 'TX', name: 'Texas' }],
         codes: [
             {
                 id: 1,
                 code: 'TEX-7K4M2Q',
-                product: 'Texas Pre-licence Complete',
+                product: 'Texas Pre-license Complete',
                 state: 'TX',
                 seats: 25,
                 used: 2,

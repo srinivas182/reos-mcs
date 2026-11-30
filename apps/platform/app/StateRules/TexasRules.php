@@ -67,7 +67,7 @@ final class TexasRules
             ['key' => 'licensing.steps', 'value' => ['steps' => self::steps()], 'citation' => 'TREC: Become a Real Estate Sales Agent', 'source_url' => self::SALES_AGENT, 'effective_from' => '2023-08-29'],
             ['key' => 'licensing.application_months', 'value' => ['number' => 12], 'citation' => 'TREC: "Your application expires one year from the date it is filed."', 'source_url' => self::SALES_AGENT, 'effective_from' => '2023-08-29'],
             ['key' => 'exam.attempts', 'value' => ['number' => 3], 'citation' => 'Pearson VUE Texas candidate handbook: three attempts to pass both portions before the application expires; then 30 more hours of qualifying education (60 if both portions failed)', 'source_url' => self::HANDBOOK, 'effective_from' => '2023-08-29'],
-            ['key' => 'exam.day_rules', 'value' => ['text' => 'Bring two current IDs with your signature; the first must be government-issued with your photo, and the names must match your registration exactly. Arrive 30 minutes early. No phones, watches, wallets or bags in the testing room. A hand-held financial calculator without letters is allowed; the centre doesn\'t provide one.'], 'citation' => 'Pearson VUE Texas candidate handbook: identification, arrival and personal items', 'source_url' => self::HANDBOOK, 'effective_from' => '2023-08-29'],
+            ['key' => 'exam.day_rules', 'value' => ['text' => 'Bring two current IDs with your signature; the first must be government-issued with your photo, and the names must match your registration exactly. Arrive 30 minutes early. No phones, watches, wallets or bags in the testing room. A hand-held financial calculator without letters is allowed; the center doesn\'t provide one.'], 'citation' => 'Pearson VUE Texas candidate handbook: identification, arrival and personal items', 'source_url' => self::HANDBOOK, 'effective_from' => '2023-08-29'],
             ...self::exam(),
             // Agent modes (A11.1a): REOS's defaults from the Agent Modes Journey; Own follows TREC's broker experience rule.
             ['key' => 'agents.grow_closings', 'value' => ['number' => 1], 'citation' => 'REOS default (Agent Modes Journey): suggest Grow after the first verified closing', 'source_url' => null, 'effective_from' => '2026-11-24'],
@@ -114,12 +114,12 @@ final class TexasRules
     public static function steps(): array
     {
         return [
-            ['code' => 'education', 'title' => 'Qualifying education', 'detail' => 'Finish the six 30-hour qualifying courses (180 hours) with an approved provider. Create your REALM account first and give the provider your pre-licence education number.', 'url' => self::SALES_AGENT],
+            ['code' => 'education', 'title' => 'Qualifying education', 'detail' => 'Finish the six 30-hour qualifying courses (180 hours) with an approved provider. Create your REALM account first and give the provider your pre-license education number.', 'url' => self::SALES_AGENT],
             ['code' => 'application', 'title' => 'Application', 'detail' => 'Apply online in REALM (Sales Agent Application) and upload your course completions. The application expires one year from the date you file it.', 'url' => 'https://www.trec.texas.gov/article/realm-portal-real-estate-applicants'],
-            ['code' => 'fingerprints', 'title' => 'Fingerprints', 'detail' => 'When your application is In Review, TREC emails how to schedule fingerprints with IdentoGO. You need to pass the background check before a licence is issued.', 'url' => self::SALES_AGENT],
+            ['code' => 'fingerprints', 'title' => 'Fingerprints', 'detail' => 'When your application is In Review, TREC emails how to schedule fingerprints with IdentoGO. You need to pass the background check before a license is issued.', 'url' => self::SALES_AGENT],
             ['code' => 'exam', 'title' => 'Exam', 'detail' => 'After TREC reviews your education, it emails how to schedule the national and state portions with Pearson VUE. Both must be passed before the application expires.', 'url' => self::PEARSON_VUE],
-            ['code' => 'sponsor', 'title' => 'Sponsoring broker', 'detail' => 'Your licence is issued inactive. A licensed broker sponsors you in REALM so you can practice.', 'url' => self::SALES_AGENT],
-            ['code' => 'active', 'title' => 'Active licence', 'detail' => 'Once a broker sponsors you, your licence is active. Enter your licence number in REOS to switch to agent.', 'url' => 'https://www.trec.texas.gov/apps/license-holder-search/'],
+            ['code' => 'sponsor', 'title' => 'Sponsoring broker', 'detail' => 'Your license is issued inactive. A licensed broker sponsors you in REALM so you can practice.', 'url' => self::SALES_AGENT],
+            ['code' => 'active', 'title' => 'Active license', 'detail' => 'Once a broker sponsors you, your license is active. Enter your license number in REOS to switch to agent.', 'url' => 'https://www.trec.texas.gov/apps/license-holder-search/'],
         ];
     }
 

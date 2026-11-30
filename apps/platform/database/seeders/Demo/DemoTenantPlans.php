@@ -22,7 +22,7 @@ final readonly class DemoTenantPlans
         $plans = [
             ['brokerage-starter', 'Brokerage Starter', Buyer::Broker, 25, 19900, ['Up to 25 agents', 'Agent onboarding and approvals', 'CE compliance for every agent', 'Your brand and domain'], ['broker.core']],
             ['brokerage-growth', 'Brokerage Growth', Buyer::Broker, 100, 59900, ['Up to 100 agents', 'Teams and routing', 'Mentor program', 'Everything in Starter'], ['broker.core', 'broker.teams']],
-            ['school-essentials', 'School Essentials', Buyer::School, 200, 29900, ['Up to 200 students', 'Course catalogue and state approvals', 'CE reporting', 'Sales and payouts'], ['school.core']],
+            ['school-essentials', 'School Essentials', Buyer::School, 200, 29900, ['Up to 200 students', 'Course catalog and state approvals', 'CE reporting', 'Sales and payouts'], ['school.core']],
         ];
 
         foreach ($plans as [$key, $name, $buyer, $seats, $cents, $includes, $features]) {

@@ -18,9 +18,9 @@ use App\Models\User;
 
 /**
  * Plans and prices as on web journey screen 67 (B5.1): the Texas candidate
- * packages (Pre-licence Complete $499, Monthly $79, Exam Prep only $129),
+ * packages (Pre-license Complete $499, Monthly $79, Exam Prep only $129),
  * Louisiana as a draft, Agent Core for agents, the provider plans and a
- * credit pack. Texas Realty School pays $100 of Pre-licence Complete for
+ * credit pack. Texas Realty School pays $100 of Pre-license Complete for
  * its students (screen 3), and James Miller has Agent Core. Safe to run
  * again; prices aren't duplicated.
  */
@@ -30,12 +30,12 @@ final readonly class DemoBilling
 
     public function seed(): void
     {
-        $complete = $this->product('texas-pre-licence-complete', 'Texas Pre-licence Complete', ProductKind::Package, Buyer::Candidate,
+        $complete = $this->product('texas-pre-license-complete', 'Texas Pre-license Complete', ProductKind::Package, Buyer::Candidate,
             ['All 6 qualifying courses (180 hours), TREC approved', 'Exam success course, test prep, full simulations', 'Free answers from your course content', '2 instructor sessions included', 'Pass Promise: retake plan if you don’t pass'],
             ['learn.qualifying', 'learn.test_prep'], 'Course answers free · sponsor fallback', ProductStatus::Live);
         $this->price($complete, 'TX', PriceInterval::Once, 49900, 29900);
 
-        $monthly = $this->product('texas-pre-licence-monthly', 'Texas Pre-licence Monthly', ProductKind::Plan, Buyer::Candidate,
+        $monthly = $this->product('texas-pre-license-monthly', 'Texas Pre-license Monthly', ProductKind::Plan, Buyer::Candidate,
             ['All courses while subscribed'], ['learn.qualifying', 'learn.test_prep'], 'Course answers free', ProductStatus::Live);
         $this->price($monthly, 'TX', PriceInterval::Month, 7900, null);
 
@@ -43,7 +43,7 @@ final readonly class DemoBilling
             ['Test prep, simulations, exam success'], ['learn.test_prep'], 'Course answers free', ProductStatus::Live);
         $this->price($prep, 'TX', PriceInterval::Once, 12900, null);
 
-        $this->product('louisiana-pre-licence', 'Louisiana Pre-licence', ProductKind::Package, Buyer::Candidate, [], ['learn.qualifying'], null, ProductStatus::Draft);
+        $this->product('louisiana-pre-license', 'Louisiana Pre-license', ProductKind::Package, Buyer::Candidate, [], ['learn.qualifying'], null, ProductStatus::Draft);
 
         $core = $this->product('agent-core', 'Agent Core', ProductKind::Plan, Buyer::Agent,
             ['CE for your license, tracked to renewal', 'Electives', 'AI help: 500 credits a month'], ['learn.ce', 'learn.elective', 'agent.core'], '500 AI credits a month', ProductStatus::Live, 500);

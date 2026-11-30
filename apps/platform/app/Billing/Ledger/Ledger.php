@@ -71,7 +71,7 @@ final readonly class Ledger
             'usd' => ['tenant_earnings', Unit::Usd],
             // Bonus points a brokerage funds for its agents (A13.3a); it goes negative by what was given.
             'points' => ['brokerage_points_funded', Unit::Point],
-            default => throw new InvalidArgumentException("Unknown organisation account {$kind}."),
+            default => throw new InvalidArgumentException("Unknown organization account {$kind}."),
         };
 
         return $this->account("organisation:{$organisation->id}:{$kind}", $type, $unit, 'organisation', $organisation->id);

@@ -42,8 +42,8 @@ beforeEach(function () {
     $this->school = Organisation::factory()->ofType(OrganisationType::School)->create(['name' => 'Texas Realty School', 'slug' => 'texas-realty-school']);
     $this->sofia = User::factory()->withRole(Role::Candidate, $this->school)->create(['name' => 'Sofia Reyes']);
     app(DemoBilling::class)->seed();
-    $this->complete = Price::query()->whereHas('product', fn ($q) => $q->where('key', 'texas-pre-licence-complete'))->sole();
-    $this->monthly = Price::query()->whereHas('product', fn ($q) => $q->where('key', 'texas-pre-licence-monthly'))->sole();
+    $this->complete = Price::query()->whereHas('product', fn ($q) => $q->where('key', 'texas-pre-license-complete'))->sole();
+    $this->monthly = Price::query()->whereHas('product', fn ($q) => $q->where('key', 'texas-pre-license-monthly'))->sole();
 });
 
 function stripeSandbox(): void
@@ -151,7 +151,7 @@ describe('checkout on the Simulator (screen 3)', function () {
     });
 
     it('does not sell draft plans or ended prices', function () {
-        $draft = Product::query()->where('key', 'louisiana-pre-licence')->sole();
+        $draft = Product::query()->where('key', 'louisiana-pre-license')->sole();
         $price = Price::query()->create(['product_id' => $draft->id, 'state_code' => 'LA', 'amount_cents' => 100, 'interval' => 'once', 'starts_at' => now()]);
 
         $this->actingAs($this->sofia)->get("/checkout/{$price->id}")->assertNotFound();

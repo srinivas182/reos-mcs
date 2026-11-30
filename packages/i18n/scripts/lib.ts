@@ -110,3 +110,24 @@ export function wording(strings: Record<string, string>, locale: string, rules: 
   }
   return problems;
 }
+
+/**
+ * Text in source files that people read (C20 follow-up): PHP strings in the
+ * app and the demo seeders (state rules, refund reasons, AI prompts, demo
+ * names), and the content of web fixtures and stories. Only strings with a
+ * space count, so keys and statuses ("cancelled") are left alone, and
+ * table.column and snake_case names are code, not words. Comments and
+ * Storybook titles (which mirror code paths) are skipped.
+ */
+export function sourceText(path: string, content: string): Record<string, string> {
+  const strings: Record<string, string> = {};
+  content.split('\n').forEach((line, i) => {
+    if (/^\s*(\/\/|\*|\/\*|#)/.test(line) || /^\s*title:\s*['"][^'"]*\/[^'"]*['"]/.test(line)) return;
+    for (const m of line.matchAll(/'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"/g)) {
+      const text = (m[1] ?? m[2] ?? '').replace(/\b\w+\.\w+(?:\s+as\s+\w+)?\b|\b[a-z0-9]+(?:_[a-z0-9]+)+\b/g, '');
+      const key = `${path}:${i + 1}`;
+      if (/\s/.test(text) && /[a-z]/i.test(text)) strings[key] = key in strings ? `${strings[key]} / ${text}` : text;
+    }
+  });
+  return strings;
+}

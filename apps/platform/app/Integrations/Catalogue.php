@@ -46,13 +46,13 @@ final class Catalogue
         $contents = @file_get_contents($this->path);
 
         if ($contents === false) {
-            throw new RuntimeException("Integration catalogue not found at {$this->path}. Run `pnpm integrations:render`.");
+            throw new RuntimeException("Integration catalog not found at {$this->path}. Run `pnpm integrations:render`.");
         }
 
         try {
             $data = json_decode($contents, true, 32, JSON_THROW_ON_ERROR);
         } catch (JsonException $exception) {
-            throw new RuntimeException('The integration catalogue is not valid JSON.', 0, $exception);
+            throw new RuntimeException('The integration catalog is not valid JSON.', 0, $exception);
         }
 
         $entries = is_array($data) && is_array($data['entries'] ?? null) ? $data['entries'] : [];
@@ -124,7 +124,7 @@ final class Catalogue
         $value = $data[$key] ?? null;
 
         if (! is_string($value)) {
-            throw new RuntimeException("The integration catalogue is missing \"{$key}\".");
+            throw new RuntimeException("The integration catalog is missing \"{$key}\".");
         }
 
         return $value;

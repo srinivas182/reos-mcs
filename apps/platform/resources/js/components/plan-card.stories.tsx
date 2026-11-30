@@ -8,7 +8,7 @@ const meta = {
     args: {
         price: {
             id: 1,
-            product: 'Texas Pre-licence Complete',
+            product: 'Texas Pre-license Complete',
             kind: 'package',
             description: 'Everything to get licensed in Texas.',
             includes: [
@@ -34,7 +34,7 @@ export const Monthly: Story = {
     args: {
         price: {
             id: 2,
-            product: 'Texas Pre-licence Monthly',
+            product: 'Texas Pre-license Monthly',
             kind: 'plan',
             description: null,
             includes: ['All courses while subscribed'],

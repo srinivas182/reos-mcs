@@ -64,7 +64,7 @@ export const reports: ProblemRow[] = [
         assignee: null,
         issue_url: null,
         triage_note:
-            'Exam date lives under Licence journey › Exam. Add a link from Today.',
+            'Exam date lives under License journey › Exam. Add a link from Today.',
     },
 ];
 

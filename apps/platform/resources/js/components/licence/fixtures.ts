@@ -46,8 +46,8 @@ export const journey = (over: Partial<Journey> = {}): Journey => ({
         },
         {
             code: 'active',
-            title: 'Active licence',
-            detail: 'Enter your licence number in REOS to switch to agent.',
+            title: 'Active license',
+            detail: 'Enter your license number in REOS to switch to agent.',
             url: 'https://www.trec.texas.gov/apps/license-holder-search/',
             done_on: null,
             auto: false,

@@ -39,7 +39,7 @@ beforeEach(function () {
     $this->rachel = User::factory()->withRole(Role::Instructor, $this->school)->create(['name' => 'Dr. Rachel Hughes', 'email' => 'rachel.hughes@demo.reos.test']);
     $this->sofia = User::factory()->withRole(Role::Candidate, $this->school)->create(['name' => 'Sofia Reyes']);
     app(DemoBilling::class)->seed();
-    $this->complete = Price::query()->whereHas('product', fn ($q) => $q->where('key', 'texas-pre-licence-complete'))->sole();
+    $this->complete = Price::query()->whereHas('product', fn ($q) => $q->where('key', 'texas-pre-license-complete'))->sole();
     $this->product = $this->complete->product;
 });
 
@@ -183,7 +183,7 @@ describe('sales and payouts (school screen 53)', function () {
 
         $this->actingAs($this->paul)->get('/organisation/sales')->assertOk()->assertInertia(fn (Assert $page) => $page
             ->component('payouts/sales')
-            ->where('statement.products.0.product', 'Texas Pre-licence Complete')
+            ->where('statement.products.0.product', 'Texas Pre-license Complete')
             ->where('statement.products.0.sold', 1)
             ->where('statement.totals', ['gross' => 49900, 'discounts' => 10000, 'platform_fee' => 3990, 'payees' => 5386, 'net' => 30524])
             ->where('statement.fee_percent', 10)
@@ -260,7 +260,7 @@ describe('earnings (instructors and mentors)', function () {
             ->component('payouts/earnings')
             ->where('statement.net_this_month', 5386)
             ->where('statement.pending', 5386)
-            ->where('statement.lines.0.product', 'Texas Pre-licence Complete')
+            ->where('statement.lines.0.product', 'Texas Pre-license Complete')
             ->where('statement.lines.0.role', 'instructor'));
 
         $this->getJson('/api/v1/me/earnings')->assertOk()->assertJson(['net_this_month' => 5386, 'fee_percent' => 10, 'account' => null]);
