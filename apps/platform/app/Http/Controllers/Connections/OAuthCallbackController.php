@@ -44,7 +44,7 @@ final class OAuthCallbackController extends Controller
             // The app opens "Connected with smart defaults" for this connection.
             $app = [...$summary, 'connection' => $result['connection']?->id];
 
-            return redirect()->away('reos://connections?'.http_build_query(array_filter($app)));
+            return redirect()->away('realpod://connections?'.http_build_query(array_filter($app)));
         }
 
         Inertia::flash('toast', [

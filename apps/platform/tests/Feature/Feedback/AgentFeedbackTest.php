@@ -73,7 +73,7 @@ describe('feedback from agents (A13.3b)', function () {
         $this->getJson('/api/v1/feedback')->assertJsonCount(0, 'data.to_rate');
     });
 
-    it('rates only after a verified closing with a REOS agent on the parties', function () {
+    it('rates only after a verified closing with a RealPod agent on the parties', function () {
         $james = User::factory()->withRole(Role::Agent, $this->lone)->create(['name' => 'James Miller']);
         $open = closedWith($james, $this->priya, 'under_contract');
         $client = User::factory()->create(['name' => 'Ana Lopez', 'email' => 'ana@example.test']);

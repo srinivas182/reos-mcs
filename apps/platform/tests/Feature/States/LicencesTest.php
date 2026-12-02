@@ -39,7 +39,7 @@ describe('adding a licence (agent journey screen 149)', function () {
         $response = $this->postJson('/api/v1/me/licences', ['state' => 'tx', 'number' => '0798765'])->assertCreated();
 
         expect($response->json('check'))->toBe('verified')
-            ->and($response->json('source'))->toBe('Checked with REOS demo license records (Simulator).')
+            ->and($response->json('source'))->toBe('Checked with RealPod demo license records (Simulator).')
             ->and($response->json('data'))->toMatchArray([
                 'state' => ['code' => 'TX', 'name' => 'Texas', 'live' => true],
                 'type' => 'sales_agent',
@@ -275,7 +275,7 @@ describe('checking a number before adding it (agent journey screen 149)', functi
         $this->postJson('/api/v1/me/licences/check', ['state' => 'tx', 'number' => '0798765'])->assertOk()->assertExactJson([
             'check' => 'verified',
             'record' => ['name' => 'James Miller', 'type' => 'sales_agent', 'status' => 'active', 'expires_on' => '2027-03-31'],
-            'source' => 'Checked with REOS demo license records (Simulator).',
+            'source' => 'Checked with RealPod demo license records (Simulator).',
         ]);
         $this->postJson('/api/v1/me/licences/check', ['state' => 'TX', 'number' => '0798888'])->assertJsonPath('check', 'name_mismatch')->assertJsonPath('record.name', 'Pat Jordan');
         $this->postJson('/api/v1/me/licences/check', ['state' => 'TX', 'number' => '0790000'])->assertJsonPath('check', 'not_found')->assertJsonPath('record', null);

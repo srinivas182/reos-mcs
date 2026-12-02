@@ -65,7 +65,7 @@ final readonly class AuthorizeNetGateway implements PaymentGateway
             'hostedPaymentSettings' => ['setting' => [
                 ['settingName' => 'hostedPaymentReturnOptions', 'settingValue' => json_encode(['showReceipt' => false, 'url' => $returnUrl, 'urlText' => __('billing.hosted.continue'), 'cancelUrl' => $returnUrl, 'cancelUrlText' => __('billing.hosted.cancel')], JSON_THROW_ON_ERROR)],
                 ['settingName' => 'hostedPaymentButtonOptions', 'settingValue' => json_encode(['text' => __('billing.hosted.pay')], JSON_THROW_ON_ERROR)],
-                ['settingName' => 'hostedPaymentOrderOptions', 'settingValue' => json_encode(['show' => true, 'merchantName' => 'REOS'], JSON_THROW_ON_ERROR)],
+                ['settingName' => 'hostedPaymentOrderOptions', 'settingValue' => json_encode(['show' => true, 'merchantName' => 'RealPod'], JSON_THROW_ON_ERROR)],
             ]],
         ]);
 

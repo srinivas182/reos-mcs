@@ -1,22 +1,22 @@
 {
   "expo": {
-    "name": "REOS",
-    "slug": "reos",
+    "name": "RealPod",
+    "slug": "realpod",
     "version": "0.1.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "reos",
+    "scheme": "realpod",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon",
-      "bundleIdentifier": "com.reos.app",
+      "bundleIdentifier": "app.realpod",
       "usesAppleSignIn": true,
       "infoPlist": {
         "CFBundleAllowMixedLocalizations": true
       },
       "associatedDomains": [
-        "applinks:reos.com",
-        "applinks:*.reos.com"
+        "applinks:realpod.app",
+        "applinks:*.realpod.app"
       ]
     },
     "android": {
@@ -27,7 +27,7 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.reos.app",
+      "package": "app.realpod",
       "intentFilters": [
         {
           "action": "VIEW",
@@ -35,22 +35,22 @@
           "data": [
             {
               "scheme": "https",
-              "host": "reos.com",
+              "host": "realpod.app",
               "pathPrefix": "/invite/"
             },
             {
               "scheme": "https",
-              "host": "reos.com",
+              "host": "realpod.app",
               "pathPrefix": "/join/"
             },
             {
               "scheme": "https",
-              "host": "*.reos.com",
+              "host": "*.realpod.app",
               "pathPrefix": "/invite/"
             },
             {
               "scheme": "https",
-              "host": "*.reos.com",
+              "host": "*.realpod.app",
               "pathPrefix": "/join/"
             }
           ],
@@ -81,15 +81,15 @@
       [
         "expo-local-authentication",
         {
-          "faceIDPermission": "REOS uses Face ID so you can open the app quickly and securely. Your face data stays on your phone."
+          "faceIDPermission": "RealPod uses Face ID so you can open the app quickly and securely. Your face data stays on your phone."
         }
       ],
       "expo-notifications",
       [
         "expo-speech-recognition",
         {
-          "microphonePermission": "REOS uses the microphone in video sessions with your instructor or mentor, when you record a practice video, when you hold the mic to add a to-do, and to hear your answers in the hands-free voice quiz.",
-          "speechRecognitionPermission": "REOS turns what you say into a to-do, a quiz answer or the words of a practice video, on your phone. Nothing is saved until you check it, and no audio leaves your phone.",
+          "microphonePermission": "RealPod uses the microphone in video sessions with your instructor or mentor, when you record a practice video, when you hold the mic to add a to-do, and to hear your answers in the hands-free voice quiz.",
+          "speechRecognitionPermission": "RealPod turns what you say into a to-do, a quiz answer or the words of a practice video, on your phone. Nothing is saved until you check it, and no audio leaves your phone.",
           "androidSpeechServicePackages": [
             "com.google.android.googlequicksearchbox"
           ]
@@ -98,7 +98,7 @@
       [
         "expo-contacts",
         {
-          "contactsPermission": "REOS reads your contacts only when you ask: to find a name you say (\"call Maria\") for a to-do, or when you tap Add phone contacts, which copies them to your REOS contacts. REOS never changes your phone's contacts."
+          "contactsPermission": "RealPod reads your contacts only when you ask: to find a name you say (\"call Maria\") for a to-do, or when you tap Add phone contacts, which copies them to your RealPod contacts. RealPod never changes your phone's contacts."
         }
       ],
       "expo-quick-actions",
@@ -107,8 +107,8 @@
       [
         "@config-plugins/react-native-webrtc",
         {
-          "cameraPermission": "REOS uses the camera in video sessions with your instructor or mentor, and when you record a practice video. You can turn it off at any time in a session, and practice videos stay on your phone.",
-          "microphonePermission": "REOS uses the microphone in video sessions with your instructor or mentor, when you record a practice video, when you hold the mic to add a to-do, and to hear your answers in the hands-free voice quiz."
+          "cameraPermission": "RealPod uses the camera in video sessions with your instructor or mentor, and when you record a practice video. You can turn it off at any time in a session, and practice videos stay on your phone.",
+          "microphonePermission": "RealPod uses the microphone in video sessions with your instructor or mentor, when you record a practice video, when you hold the mic to add a to-do, and to hear your answers in the hands-free voice quiz."
         }
       ],
       [
@@ -116,15 +116,15 @@
         {
           "enableBackgroundPlayback": true,
           "enableBackgroundRecording": true,
-          "microphonePermission": "REOS uses the microphone in video sessions with your instructor or mentor, when you record a practice video, when you hold the mic to add a to-do, and to hear your answers in the hands-free voice quiz."
+          "microphonePermission": "RealPod uses the microphone in video sessions with your instructor or mentor, when you record a practice video, when you hold the mic to add a to-do, and to hear your answers in the hands-free voice quiz."
         }
       ],
       "./plugins/with-quiz-shortcut",
       [
         "expo-camera",
         {
-          "cameraPermission": "REOS uses the camera in video sessions with your instructor or mentor, and when you record a practice video. You can turn it off at any time in a session, and practice videos stay on your phone.",
-          "microphonePermission": "REOS uses the microphone in video sessions with your instructor or mentor, when you record a practice video, when you hold the mic to add a to-do, and to hear your answers in the hands-free voice quiz.",
+          "cameraPermission": "RealPod uses the camera in video sessions with your instructor or mentor, and when you record a practice video. You can turn it off at any time in a session, and practice videos stay on your phone.",
+          "microphonePermission": "RealPod uses the microphone in video sessions with your instructor or mentor, when you record a practice video, when you hold the mic to add a to-do, and to hear your answers in the hands-free voice quiz.",
           "recordAudioAndroid": true
         }
       ]

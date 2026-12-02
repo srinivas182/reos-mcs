@@ -28,7 +28,7 @@ final class FlagCatalogue
         'spanish_ui' => ['name' => 'Spanish', 'description' => 'The web app and the phone in Spanish.', 'owner' => 'Team A', 'stage' => RolloutStage::Everyone, 'tenant' => true],
         'messages' => ['name' => 'Messages', 'description' => 'Conversations and announcements, live on the web and the phone (B6.1).', 'owner' => 'Team B', 'stage' => RolloutStage::Internal, 'tenant' => false],
         'notification_centre' => ['name' => 'Notification center', 'description' => 'Push, email, SMS and the inbox with preferences and quiet hours (B6.2).', 'owner' => 'Team B', 'stage' => RolloutStage::Internal, 'tenant' => false],
-        'video_rooms' => ['name' => 'Video rooms', 'description' => 'Sessions and live classes inside REOS with a whiteboard (B6.3).', 'owner' => 'Team B', 'stage' => RolloutStage::Internal, 'tenant' => false],
+        'video_rooms' => ['name' => 'Video rooms', 'description' => 'Sessions and live classes inside RealPod with a whiteboard (B6.3).', 'owner' => 'Team B', 'stage' => RolloutStage::Internal, 'tenant' => false],
     ];
 
     /** @return list<string> */

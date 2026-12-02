@@ -18,7 +18,7 @@ vi.mock('@inertiajs/react', async (original) => ({
 const render = (ui: ReactElement) =>
     baseRender(<I18nextProvider i18n={i18n}>{ui}</I18nextProvider>);
 
-const base = 'https://texas-realtors.reos.com/sso/texas-realtors';
+const base = 'https://texas-realtors.realpod.app/sso/texas-realtors';
 const empty: SsoScreen = {
     settings: null,
     service_provider: {
@@ -88,12 +88,12 @@ describe('SsoCard', () => {
         ).toBeInTheDocument();
     });
 
-    it('offers the REOS test identity provider outside production', async () => {
+    it('offers the RealPod test identity provider outside production', async () => {
         render(<SsoCard sso={empty} tenant="Texas REALTORS®" />);
 
         await userEvent.click(
             screen.getByRole('button', {
-                name: 'Use the REOS test identity provider',
+                name: 'Use the RealPod test identity provider',
             }),
         );
         expect(router.post).toHaveBeenCalledWith(

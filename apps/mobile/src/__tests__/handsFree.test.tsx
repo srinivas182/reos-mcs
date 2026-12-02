@@ -88,7 +88,7 @@ describe('hands-free mode (screen 51)', () => {
     expect(screen.getByText('Not for driving')).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Start the voice quiz' }));
     expect(mockApi.POST).toHaveBeenCalledWith('/practice/tests', { body: { kind: 'drill', topic: null, mode: 'practice' } });
-    expect(audio.__playlist.setActiveForLockScreen).toHaveBeenCalledWith(true, { title: 'Hands-free mode', artist: 'REOS' }, expect.objectContaining({ showNextTrack: true }));
+    expect(audio.__playlist.setActiveForLockScreen).toHaveBeenCalledWith(true, { title: 'Hands-free mode', artist: 'RealPod' }, expect.objectContaining({ showNextTrack: true }));
     expect(voice.__spoken[0]).toContain('Question 1 of 2. When must borrower-paid PMI end automatically?');
 
     await flush();
@@ -138,14 +138,14 @@ describe('hands-free mode (screen 51)', () => {
   });
 });
 
-describe('"Hey Siri, quiz me with REOS" and the Android App Action', () => {
+describe('"Hey Siri, quiz me with RealPod" and the Android App Action', () => {
   const plugin = jest.requireActual<{ swift: () => string; shortcutsXml: (pkg: string) => string }>('../../plugins/with-quiz-shortcut');
 
   it('opens the hands-free quiz, and is not a driving feature', () => {
     expect(plugin.swift()).toContain('"Quiz me with \\(.applicationName)"');
-    expect(plugin.swift()).toContain('reos://practice/hands-free');
-    expect(plugin.shortcutsXml('com.reos.app')).toContain('actions.intent.OPEN_APP_FEATURE');
-    expect(plugin.shortcutsXml('com.reos.app')).toContain('reos://practice/hands-free{?feature}');
-    expect(`${plugin.swift()}${plugin.shortcutsXml('com.reos.app')}`).not.toMatch(/carplay|android\.auto|driving mode/i);
+    expect(plugin.swift()).toContain('realpod://practice/hands-free');
+    expect(plugin.shortcutsXml('app.realpod')).toContain('actions.intent.OPEN_APP_FEATURE');
+    expect(plugin.shortcutsXml('app.realpod')).toContain('realpod://practice/hands-free{?feature}');
+    expect(`${plugin.swift()}${plugin.shortcutsXml('app.realpod')}`).not.toMatch(/carplay|android\.auto|driving mode/i);
   });
 });

@@ -186,7 +186,7 @@ it('applies changes from the delta link, and starts again when it expires (410)'
     expect($deltas->last())->toContain('startDateTime=');
 });
 
-it('adds an event REOS made with a repeatable transaction id, and lists guests only when they should be invited', function () {
+it('adds an event RealPod made with a repeatable transaction id, and lists guests only when they should be invited', function () {
     $state = [];
     fakeOutlook($state);
     $dana = User::factory()->create();
@@ -218,7 +218,7 @@ it('adds an event REOS made with a repeatable transaction id, and lists guests o
         && $r['start'] === ['dateTime' => '2026-11-27T00:00:00', 'timeZone' => 'UTC'] && $r['end']['dateTime'] === '2026-11-28T00:00:00');
 });
 
-it('changes only the version REOS saw; Outlook\'s newer change stays and REOS\'s can be undone', function () {
+it('changes only the version RealPod saw; Outlook\'s newer change stays and RealPod\'s can be undone', function () {
     $state = [];
     fakeOutlook($state);
     $dana = User::factory()->create();
@@ -228,15 +228,15 @@ it('changes only the version REOS saw; Outlook\'s newer change stays and REOS\'s
     $this->travel(1)->hour();
     $state['patch'] = [Http::response(outlookJson('precondition-failed'), 412)];
     $state['get'] = Http::response(outlookJson('event-changed', ['PLACEHOLDER_UPDATED' => now()->addMinutes(5)->utc()->format('Y-m-d\TH:i:s.0000000\Z')]));
-    app(CalendarEvents::class)->update($event, ['title' => 'Showing — 2218 Elm St (REOS)']);
+    app(CalendarEvents::class)->update($event, ['title' => 'Showing — 2218 Elm St (RealPod)']);
 
     Http::assertSent(fn (Request $r) => $r->method() === 'PATCH' && str_ends_with(rawurldecode((string) parse_url($r->url(), PHP_URL_PATH)), '/me/events/AAMkAGI2TGuLNEW=') && $r->hasHeader('If-Match', 'W/"DwAAABYAAABS/NhmmNy2TqjuB2zQxIpXAAAAAA1E"'));
     expect($event->fresh())->title->toBe('Showing — 2218 Elm St (Dana moved it in Outlook)')->push_state->toBeNull()
         ->and(CalendarConflict::query()->sole())->kept->toBe('tool')
-        ->and(CalendarConflict::query()->sole()->losing['title'])->toBe('Showing — 2218 Elm St (REOS)');
+        ->and(CalendarConflict::query()->sole()->losing['title'])->toBe('Showing — 2218 Elm St (RealPod)');
 
     $this->actingAs($dana)->postJson('/api/v1/calendar/conflicts/'.CalendarConflict::query()->sole()->id.'/undo')->assertOk()
-        ->assertJsonPath('data.title', 'Showing — 2218 Elm St (REOS)');
+        ->assertJsonPath('data.title', 'Showing — 2218 Elm St (RealPod)');
     Http::assertSent(fn (Request $r) => $r->method() === 'PATCH' && $r->hasHeader('If-Match', 'W/"DwAAABYAAABS/NhmmNy2TqjuB2zQxIpXAAAAAA5555"'));
 });
 

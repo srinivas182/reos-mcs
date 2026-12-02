@@ -72,7 +72,7 @@ describe('referrals between agents (B14.3b)', function () {
         $this->actingAs($this->maria)->postJson("/api/v1/referrals/{$sent['id']}/close")->assertOk()->assertJsonPath('data.status', 'closed');
     });
 
-    it('emails an agent outside REOS, never refers to yourself, and needs the client\'s agreement', function () {
+    it('emails an agent outside RealPod, never refers to yourself, and needs the client\'s agreement', function () {
         $sent = refer($this, ['to_name' => 'Pat Kim', 'to_email' => 'pat@coastal.example', 'to_brokerage' => 'Coastal Realty', 'client_email' => null, 'client_phone' => '512 555 0101']);
         expect($sent['status'])->toBe('emailed')->and($sent['to'])->toMatchArray(['on_reos' => false, 'broker' => 'Coastal Realty']);
         Notification::assertSentTo(new AnonymousNotifiable, ReferralEmail::class, function (ReferralEmail $n, array $channels, AnonymousNotifiable $to) {
@@ -100,7 +100,7 @@ describe('invite and earn (B14.3b)', function () {
         expect($code)->toMatch('/^[A-HJ-NP-Z2-9]{8}$/');
         auth()->forgetGuards();
 
-        $this->get("/join/{$code}")->assertOk()->assertSee('Maria invited you to REOS')->assertSee($code);
+        $this->get("/join/{$code}")->assertOk()->assertSee('Maria invited you to RealPod')->assertSee($code);
         $this->post('/register', ['name' => 'Ana Ruiz', 'email' => 'ana@example.com', 'password' => 'a-Strong-passw0rd-2026', 'password_confirmation' => 'a-Strong-passw0rd-2026', 'terms' => '1'])->assertRedirect();
         $ana = User::query()->where('email', 'ana@example.com')->sole();
         expect($ana->invited_by_id)->toBe($this->maria->id);

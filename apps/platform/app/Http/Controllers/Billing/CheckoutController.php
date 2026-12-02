@@ -30,7 +30,7 @@ use Inertia\Inertia;
 use Inertia\Response;
 
 /**
- * Checkout on reos.com (web journey screen 3, B5.1): the product and what's
+ * Checkout on realpod.app (web journey screen 3, B5.1): the product and what's
  * included, the order summary with the sponsor discount, and the gateway's
  * own payment fields (card data never touches REOS). Paying shows the
  * receipt and unlocks the web and the app at once.

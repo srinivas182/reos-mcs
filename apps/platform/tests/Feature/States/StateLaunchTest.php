@@ -75,7 +75,7 @@ describe('launching a state (web journey screen 61)', function () {
     it('writes the go-live email in the person\'s language', function () {
         $mail = (new StateWentLive(State::query()->findOrFail('LA')))->toMail(User::factory()->make());
 
-        expect($mail->subject)->toBe('REOS is now live in Louisiana');
+        expect($mail->subject)->toBe('RealPod is now live in Louisiana');
     });
 
     it('validates the details', function () {

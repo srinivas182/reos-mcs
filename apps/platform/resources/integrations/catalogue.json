@@ -164,7 +164,7 @@
             "secret": false,
             "required": true,
             "kind": "text",
-            "default": "tenants.reos.com"
+            "default": "tenants.realpod.app"
           }
         ]
       }
@@ -642,7 +642,7 @@
             "secret": false,
             "required": true,
             "kind": "email",
-            "default": "hello@reos.com"
+            "default": "hello@realpod.app"
           },
           {
             "key": "sns_topic_arn",

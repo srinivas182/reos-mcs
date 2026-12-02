@@ -17,7 +17,7 @@ final readonly class CustomHostnamesFactory
 {
     public const INTEGRATION = 'cloudflare-saas';
 
-    public const DEFAULT_TARGET = 'tenants.reos.com';
+    public const DEFAULT_TARGET = 'tenants.realpod.app';
 
     public function __construct(
         private Container $container,

@@ -125,7 +125,7 @@ final readonly class ResoWebApi implements ResoSource
         $token = $response->json('access_token');
 
         if (! $response->successful() || ! is_string($token) || $token === '') {
-            throw $response->status() >= 500 ? new VendorUnavailable("{$this->integration} token endpoint failed.") : new AccessRevoked("{$this->integration} refused REOS's client credentials.");
+            throw $response->status() >= 500 ? new VendorUnavailable("{$this->integration} token endpoint failed.") : new AccessRevoked("{$this->integration} refused RealPod's client credentials.");
         }
 
         $expires = $response->json('expires_in');
@@ -208,7 +208,7 @@ final readonly class ResoWebApi implements ResoSource
         if (in_array($response->status(), [401, 403], true)) {
             $this->cache->forget($this->tokenKey());
 
-            throw new AccessRevoked("{$this->integration} refused REOS's keys ({$response->status()}).");
+            throw new AccessRevoked("{$this->integration} refused RealPod's keys ({$response->status()}).");
         }
 
         throw new VendorUnavailable("{$this->integration} answered {$response->status()}.");
@@ -223,6 +223,6 @@ final readonly class ResoWebApi implements ResoSource
 
     private function request(): PendingRequest
     {
-        return $this->http->connectTimeout(10)->timeout(60)->acceptJson()->withUserAgent('REOS-MLS/1.0');
+        return $this->http->connectTimeout(10)->timeout(60)->acceptJson()->withUserAgent('RealPod-MLS/1.0');
     }
 }

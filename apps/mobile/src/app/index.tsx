@@ -39,7 +39,7 @@ type State = { kind: 'loading' } | { kind: 'ok'; health: Health } | { kind: 'err
  * for your role (A6.2), a live check
  * of the platform API and, in development, the component gallery.
  *
- * `/?capture=voice` (the "Add a to-do" shortcut and `reos://voice`) opens
+ * `/?capture=voice` (the "Add a to-do" shortcut and `realpod://voice`) opens
  * voice capture at once.
  */
 export default function HomeScreen() {

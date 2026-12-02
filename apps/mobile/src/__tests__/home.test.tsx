@@ -45,7 +45,7 @@ const mockPushPrompt = { show: false, answer: jest.fn() };
 jest.mock('@/lib/push', () => ({ usePushPrompt: () => mockPushPrompt }));
 
 jest.mock('@/lib/api', () => ({
-  fetchHealth: jest.fn().mockResolvedValue({ status: 'ok', app: 'REOS', version: '0.1.0-dev', time: 'now' }),
+  fetchHealth: jest.fn().mockResolvedValue({ status: 'ok', app: 'RealPod', version: '0.1.0-dev', time: 'now' }),
 }));
 
 const renderHome = () =>
@@ -62,8 +62,8 @@ describe('HomeScreen', () => {
 
   it('shows the API connection in English', async () => {
     await renderHome();
-    await waitFor(() => expect(screen.getByText('Connected to REOS · version 0.1.0-dev')).toBeOnTheScreen());
-    expect(screen.getByRole('header', { name: 'REOS' })).toBeOnTheScreen();
+    await waitFor(() => expect(screen.getByText('Connected to RealPod · version 0.1.0-dev')).toBeOnTheScreen());
+    expect(screen.getByRole('header', { name: 'RealPod' })).toBeOnTheScreen();
   });
 
   it('opens Me from the initials, top right', async () => {
@@ -102,7 +102,7 @@ describe('HomeScreen', () => {
     expect(screen.getByLabelText('What to do')).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Close' }));
 
-    // reos://voice and the "Add a to-do" home-screen shortcut land on /?capture=voice.
+    // realpod://voice and the "Add a to-do" home-screen shortcut land on /?capture=voice.
     mockParams.current = { capture: 'voice' };
     await renderHome();
     await waitFor(() => expect(ExpoSpeechRecognitionModule.start).toHaveBeenCalled());
@@ -116,15 +116,15 @@ describe('HomeScreen', () => {
   it('speaks Spanish when the phone does', async () => {
     await i18n.changeLanguage('es');
     await renderHome();
-    await waitFor(() => expect(screen.getByText('Conectado a REOS · versión 0.1.0-dev')).toBeOnTheScreen());
+    await waitFor(() => expect(screen.getByText('Conectado a RealPod · versión 0.1.0-dev')).toBeOnTheScreen());
   });
 
   it("shows What's new for the role once, and dismisses it", async () => {
     const dismiss = jest.fn();
-    mockWhatsNew.current = { item: { id: 3, version: '6.2.0', released_on: '2026-11-22', note: 'Messages are here: talk to your broker and team in REOS.' }, dismiss };
+    mockWhatsNew.current = { item: { id: 3, version: '6.2.0', released_on: '2026-11-22', note: 'Messages are here: talk to your broker and team in RealPod.' }, dismiss };
     await renderHome();
     expect(screen.getByText("What's new in 6.2.0")).toBeOnTheScreen();
-    expect(screen.getByText('Messages are here: talk to your broker and team in REOS.')).toBeOnTheScreen();
+    expect(screen.getByText('Messages are here: talk to your broker and team in RealPod.')).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: "Dismiss what's new in 6.2.0" }));
     expect(dismiss).toHaveBeenCalled();
     mockWhatsNew.current = { item: null, dismiss: jest.fn() };

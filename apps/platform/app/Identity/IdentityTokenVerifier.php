@@ -76,7 +76,7 @@ final readonly class IdentityTokenVerifier
         }
 
         if (! in_array($payload['aud'] ?? null, $audiences, true)) {
-            throw SignInFailed::invalidToken('Token not issued for REOS');
+            throw SignInFailed::invalidToken('Token not issued for RealPod');
         }
 
         if ($nonce !== null && ! hash_equals($nonce, is_string($payload['nonce'] ?? null) ? $payload['nonce'] : '')) {

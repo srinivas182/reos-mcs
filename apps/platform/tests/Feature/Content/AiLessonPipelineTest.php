@@ -354,7 +354,7 @@ describe('Claude writes and translates', function () {
 });
 
 it('keeps library courses (no school) out of AI generation', function () {
-    $library = Course::query()->create(['title' => 'REOS library course', 'slug' => 'library', 'type' => 'qualifying', 'states' => ['TX'], 'status' => CourseStatus::Draft]);
+    $library = Course::query()->create(['title' => 'RealPod library course', 'slug' => 'library', 'type' => 'qualifying', 'states' => ['TX'], 'status' => CourseStatus::Draft]);
     $module = CourseModule::query()->create(['course_id' => $library->id, 'title' => 'Agency', 'position' => 1]);
 
     expect(fn () => app(LessonPipeline::class)->generate($library, $module, 15, $this->paul))->toThrow(ValidationException::class);

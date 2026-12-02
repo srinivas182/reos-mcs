@@ -163,15 +163,15 @@ describe('Add a connection (screens 2–4)', () => {
 });
 
 describe('Consent, then connected with smart defaults (screens 5–7)', () => {
-  it('says what REOS can and never does, then signs in and shows the defaults', async () => {
+  it('says what RealPod can and never does, then signs in and shows the defaults', async () => {
     mockParams.tool = 'google-calendar';
     mockApi.POST.mockResolvedValue({ data: { authorization_url: 'https://accounts.example/auth' }, response: { ok: true } });
-    jest.mocked(WebBrowser.openAuthSessionAsync).mockResolvedValue({ type: 'success', url: 'reos://connections?outcome=connected&connection=7' });
+    jest.mocked(WebBrowser.openAuthSessionAsync).mockResolvedValue({ type: 'success', url: 'realpod://connections?outcome=connected&connection=7' });
     await renderScreen(<ConsentScreen />);
 
     expect(screen.getByText('Connect Google Calendar')).toBeOnTheScreen();
     expect(screen.getByText('See the events on your calendar')).toBeOnTheScreen();
-    expect(screen.getByText('Add the appointments, showings and deadlines you make in REOS to the calendar you choose, and save your changes there')).toBeOnTheScreen();
+    expect(screen.getByText('Add the appointments, showings and deadlines you make in RealPod to the calendar you choose, and save your changes there')).toBeOnTheScreen();
     expect(screen.getByText('Never delete events you made in your calendar')).toBeOnTheScreen();
     expect(screen.getByText('Never email your guests unless you ask')).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Continue to Google Calendar' }));
@@ -200,7 +200,7 @@ describe('Consent, then connected with smart defaults (screens 5–7)', () => {
     expect(router().back).toHaveBeenCalled();
   });
 
-  it('chooses which calendars REOS reads, and where REOS events go (screen 16)', async () => {
+  it('chooses which calendars RealPod reads, and where RealPod events go (screen 16)', async () => {
     mockParams.id = '7';
     await renderScreen(<SyncSettings />);
 
@@ -252,15 +252,15 @@ describe('Consent, then connected with smart defaults (screens 5–7)', () => {
     await waitFor(() => expect(screen.getByText('Profiles saved. Your loops are syncing again.')).toBeOnTheScreen());
   });
 
-  it('shows why REOS refused a choice', async () => {
+  it('shows why RealPod refused a choice', async () => {
     mockParams.id = '7';
-    mockApi.PATCH.mockResolvedValue({ response: { ok: false }, error: { errors: { write_calendar: ['To add REOS events to a calendar, set it to Read + write.'] } } });
+    mockApi.PATCH.mockResolvedValue({ response: { ok: false }, error: { errors: { write_calendar: ['To add RealPod events to a calendar, set it to Read + write.'] } } });
     await renderScreen(<SyncSettings />);
 
-    await fireEvent.press(screen.getByRole('radio', { name: 'Nowhere (keep them in REOS)' }));
+    await fireEvent.press(screen.getByRole('radio', { name: 'Nowhere (keep them in RealPod)' }));
     await fireEvent.press(screen.getByRole('button', { name: 'Save' }));
 
-    await waitFor(() => expect(screen.getByText('To add REOS events to a calendar, set it to Read + write.')).toBeOnTheScreen());
+    await waitFor(() => expect(screen.getByText('To add RealPod events to a calendar, set it to Read + write.')).toBeOnTheScreen());
     expect(router().back).not.toHaveBeenCalled();
   });
 });
@@ -275,7 +275,7 @@ describe('A connected tool', () => {
     await waitFor(() => expect(screen.getByText('Syncing now.')).toBeOnTheScreen());
 
     await fireEvent.press(screen.getByRole('button', { name: 'Disconnect' }));
-    expect(screen.getByText('REOS stops syncing and removes the Google Calendar data it copied. Nothing is deleted in Google Calendar itself.')).toBeOnTheScreen();
+    expect(screen.getByText('RealPod stops syncing and removes the Google Calendar data it copied. Nothing is deleted in Google Calendar itself.')).toBeOnTheScreen();
     await fireEvent.press(screen.getAllByRole('button', { name: 'Disconnect' }).at(-1)!);
 
     await waitFor(() => expect(mockApi.DELETE).toHaveBeenCalledWith('/connections/{connection}', { params: { path: { connection: 7 } } }));

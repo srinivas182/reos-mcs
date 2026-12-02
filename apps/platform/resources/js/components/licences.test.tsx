@@ -95,7 +95,9 @@ describe('Licences (web screen 23, A5.1)', () => {
         expect(texas).toHaveTextContent('CE this cycle9/18');
         expect(texas).toHaveTextContent('What you still need');
         expect(louisiana).toHaveTextContent('Coming soon');
-        expect(louisiana).toHaveTextContent("REOS isn't live in Louisiana yet");
+        expect(louisiana).toHaveTextContent(
+            "RealPod isn't live in Louisiana yet",
+        );
         expect(louisiana).toHaveTextContent('A reviewer is checking');
     });
 
@@ -143,7 +145,7 @@ describe('Licences (web screen 23, A5.1)', () => {
         });
         expect(within(dialog).getByLabelText('State')).toHaveValue('TX');
         expect(
-            within(dialog).getByRole('group', { name: 'Live on REOS' }),
+            within(dialog).getByRole('group', { name: 'Live on RealPod' }),
         ).toBeInTheDocument();
         expect(within(dialog).getByLabelText('License number')).toBeRequired();
     });

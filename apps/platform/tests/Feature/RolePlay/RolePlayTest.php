@@ -116,7 +116,7 @@ describe('role-play (A14.1a)', function () {
             ->and($done['fixes'][0]['text'])->toBe(__('roleplay.fixes.'.$done['fixes'][0]['dimension'].'.text', [], 'es'));
     });
 
-    it('lets Claude play the persona and score it, and falls back to REOS if Claude fails', function () {
+    it('lets Claude play the persona and score it, and falls back to RealPod if Claude fails', function () {
         $mock = new MockHandler;
         rolePlayClaude($mock);
         $mock->append(rolePlayTool('reply', ['text' => 'Thirty thousand more? Show me why your number is right.']));

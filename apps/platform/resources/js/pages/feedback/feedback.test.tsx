@@ -86,7 +86,7 @@ describe('feedback from agents on the web (A13.3b)', () => {
         expect(undo).toHaveBeenCalledWith(
             expect.objectContaining({
                 message:
-                    "Reported. It's left out of your average while REOS support looks.",
+                    "Reported. It's left out of your average while RealPod support looks.",
             }),
         );
         await userEvent.click(

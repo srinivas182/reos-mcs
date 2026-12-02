@@ -48,7 +48,7 @@ describe('Ask home for agents (A12.3: screens 59 and 60)', () => {
 
   it('asks for permission, then answers "What should I do today?" with each item\'s source', async () => {
     mockApi.GET.mockResolvedValue(home(false));
-    mockApi.POST.mockResolvedValueOnce(ok({ data: chat({ kind: 'permission', body: 'To answer from your CRM, deals and calendar, REOS needs your permission.' }) }));
+    mockApi.POST.mockResolvedValueOnce(ok({ data: chat({ kind: 'permission', body: 'To answer from your CRM, deals and calendar, RealPod needs your permission.' }) }));
     await render(wrap(<AgentAssistant />));
 
     expect(await screen.findByText('Use my CRM, deals and calendar')).toBeTruthy();

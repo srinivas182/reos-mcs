@@ -77,7 +77,7 @@ it('sells only the plans for that kind of tenant', function () {
         ->assertSessionHasErrors('price');
 });
 
-it('leaves associations to the REOS team', function () {
+it('leaves associations to the RealPod team', function () {
     $this->actingAs($this->owner)->get('/start/association')->assertNotFound();
 });
 

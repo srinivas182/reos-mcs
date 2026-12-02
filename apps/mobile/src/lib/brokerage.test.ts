@@ -37,7 +37,7 @@ const found = {
 describe('brokerage setup on the phone (A15.1)', () => {
   beforeEach(() => jest.clearAllMocks());
 
-  it('picks the first brokerage not already on REOS, and trims the license', async () => {
+  it('picks the first brokerage not already on RealPod, and trims the license', async () => {
     expect(firstOpen(found)).toBe('0600123');
     mockApi.POST.mockResolvedValueOnce({ data: { data: found } });
     await lookupLicence(' 9033333 ');

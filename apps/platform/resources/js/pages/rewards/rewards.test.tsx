@@ -59,7 +59,7 @@ describe('goals and rewards on the web (A13.3a)', () => {
             screen.getByText('45 points today · +25 bonus points'),
         ).toBeInTheDocument();
         expect(
-            screen.getByText('3,120 points · worth $31.20 inside REOS'),
+            screen.getByText('3,120 points · worth $31.20 inside RealPod'),
         ).toBeInTheDocument();
         await userEvent.click(
             screen.getByRole('button', { name: 'Use 1500 points' }),
@@ -88,7 +88,7 @@ describe('goals and rewards on the web (A13.3a)', () => {
             screen.getByRole('button', { name: 'Share my streak' }),
         );
         expect(writeText).toHaveBeenCalledWith(
-            "I'm on a 4-day streak of meeting my daily goals on REOS.",
+            "I'm on a 4-day streak of meeting my daily goals on RealPod.",
         );
     });
 

@@ -254,7 +254,7 @@ describe('Starter bank tab (screen 45, A9.1)', () => {
         );
     });
 
-    it('lets a school admin approve, retire and undo REOS starter questions', async () => {
+    it('lets a school admin approve, retire and undo RealPod starter questions', async () => {
         const user = userEvent.setup();
         render(
             <QuestionBankPage

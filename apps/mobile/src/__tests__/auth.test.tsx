@@ -88,7 +88,7 @@ describe('Google in the browser', () => {
     jest.mocked(WebBrowser.openAuthSessionAsync).mockImplementation(async (url) => {
       opened = url;
 
-      return { type: 'success', url: 'reos://auth?code=one-time-code' };
+      return { type: 'success', url: 'realpod://auth?code=one-time-code' };
     });
     const { result, calls } = await setup({ 'POST /auth/exchange': () => json(signInBody()) });
     await waitFor(() => expect(result.current.status).toBe('signedOut'));
@@ -112,7 +112,7 @@ describe('Google in the browser', () => {
   });
 
   it('goes to the new-phone screen first on a new device', async () => {
-    jest.mocked(WebBrowser.openAuthSessionAsync).mockResolvedValue({ type: 'success', url: 'reos://auth?code=c' });
+    jest.mocked(WebBrowser.openAuthSessionAsync).mockResolvedValue({ type: 'success', url: 'realpod://auth?code=c' });
     const { result } = await setup({ 'POST /auth/exchange': () => json(signInBody({ new_device: true })) });
 
     await act(async () => {
@@ -135,7 +135,7 @@ describe('Google in the browser', () => {
   });
 
   it('explains a failure the server sent back', async () => {
-    jest.mocked(WebBrowser.openAuthSessionAsync).mockResolvedValue({ type: 'success', url: 'reos://auth?error=identity.errors.unavailable' });
+    jest.mocked(WebBrowser.openAuthSessionAsync).mockResolvedValue({ type: 'success', url: 'realpod://auth?error=identity.errors.unavailable' });
     const { result } = await setup({});
 
     let outcome;

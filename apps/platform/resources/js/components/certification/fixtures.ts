@@ -38,7 +38,7 @@ export const board: CertBoard = {
                     steps: [
                         passed(
                             'connect',
-                            'REOS pilot · Follow Up Boss sandbox',
+                            'RealPod pilot · Follow Up Boss sandbox',
                         ),
                         passed('read', 'people: 3, tasks: 1'),
                         passed('write', 'note 88'),
@@ -69,7 +69,7 @@ export const board: CertBoard = {
             pilots: [
                 {
                     id: 31,
-                    label: 'REOS pilot · Follow Up Boss sandbox',
+                    label: 'RealPod pilot · Follow Up Boss sandbox',
                     mode: 'sandbox',
                 },
             ],

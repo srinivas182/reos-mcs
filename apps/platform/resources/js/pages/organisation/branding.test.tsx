@@ -27,7 +27,7 @@ const props = {
         id: 5,
         name: 'Texas REALTORS®',
         type: 'association' as const,
-        address: 'texas-realtors.reos.com',
+        address: 'texas-realtors.realpod.app',
         parent: null,
     },
     brand: {
@@ -47,13 +47,13 @@ const props = {
         settings: null,
         service_provider: {
             entity_id:
-                'https://texas-realtors.reos.com/sso/texas-realtors/metadata',
+                'https://texas-realtors.realpod.app/sso/texas-realtors/metadata',
             acs_url:
-                'https://texas-realtors.reos.com/sso/texas-realtors/callback',
+                'https://texas-realtors.realpod.app/sso/texas-realtors/callback',
             metadata_url:
-                'https://texas-realtors.reos.com/sso/texas-realtors/metadata',
+                'https://texas-realtors.realpod.app/sso/texas-realtors/metadata',
             redirect_uri:
-                'https://texas-realtors.reos.com/sso/texas-realtors/callback',
+                'https://texas-realtors.realpod.app/sso/texas-realtors/callback',
         },
         members: 0,
         test_provider_available: false,
@@ -84,11 +84,11 @@ describe('Branding and domain (screen 57)', () => {
         );
         expect(
             screen.getByText(
-                'Until then, your members sign in at texas-realtors.reos.com.',
+                'Until then, your members sign in at texas-realtors.realpod.app.',
             ),
         ).toBeInTheDocument();
         expect(
-            screen.getByText('Texas REALTORS® · powered by REOS'),
+            screen.getByText('Texas REALTORS® · powered by RealPod'),
         ).toBeInTheDocument();
         expect(screen.getByRole('status')).toHaveTextContent(
             'Readable: 10.4:1',

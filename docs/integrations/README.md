@@ -50,7 +50,7 @@ Credentials rules: [credentials policy](credentials-policy.md). Lead times are p
 | 11 Jan 2027 | [Claude on Amazon Bedrock](#aws-bedrock-claude) | Client | Self-serve | 1 wk | S4 (18 Jan 2027) | Not started |
 | 11 Jan 2027 | [Cloudflare](#cloudflare) | Client | Self-serve | 1 wk | S4 (18 Jan 2027) | Not started |
 | 11 Jan 2027 | [Cloudflare for SaaS (tenant custom domains)](#cloudflare-saas) | Client | Self-serve | 1 wk | S4 (18 Jan 2027) | Not started |
-| 11 Jan 2027 | [Product domain (reos.com)](#product-domain) | Client | Self-serve | 1 wk | S4 (18 Jan 2027) | Not started |
+| 11 Jan 2027 | [Product domain (realpod.app)](#product-domain) | Client | Self-serve | 1 wk | S4 (18 Jan 2027) | Not started |
 | 11 Jan 2027 | [Authorize.net](#authorize-net) | Client | Partner application | 3 wk | S5 (1 Feb 2027) | Not started |
 | 18 Jan 2027 | [PayPal](#paypal) | Client | Self-serve | 2 wk | S5 (1 Feb 2027) | Not started |
 | 18 Jan 2027 | [Stripe Connect (payouts)](#stripe-connect) | Client | Self-serve | 2 wk | S5 (1 Feb 2027) | Not started |
@@ -240,9 +240,9 @@ Accounts the build and release process needs.
 | Item | Purpose | Owner | Needed by | Status |
 | --- | --- | --- | --- | --- |
 | [GitHub repository and Actions](#github) | Source code, pull requests and CI. | Client | S1 (7 Dec 2026) | Approved |
-| [Product domain (reos.com)](#product-domain) | Web app, API, email sender and tenant custom domains. | Client | S4 (18 Jan 2027) | Not started |
+| [Product domain (realpod.app)](#product-domain) | Web app, API, email sender and tenant custom domains. | Client | S4 (18 Jan 2027) | Not started |
 | [AWS organisation](#aws-organisation) | Sandbox access for AWS services from Sprint 6 (SES, Bedrock, Textract, speech); staging and production cells in us-east-2 before the pilot. | Client | S6 (15 Feb 2027) | Not started |
-| [Cloudflare](#cloudflare) | DNS for reos.com (domain verification, public privacy page) from Sprint 4; WAF and tenant custom domains when staging is built. | Client | S4 (18 Jan 2027) | Not started |
+| [Cloudflare](#cloudflare) | DNS for realpod.app (domain verification, public privacy page) from Sprint 4; WAF and tenant custom domains when staging is built. | Client | S4 (18 Jan 2027) | Not started |
 | [Apple Developer Program (organisation)](#apple-developer) | TestFlight and App Store releases; push notification key. | Client | S19 (16 Aug 2027) | Not started |
 | [Google Play Console (organisation)](#google-play) | Android internal testing and Play Store releases. | Client | S19 (16 Aug 2027) | Not started |
 | [Expo organisation (EAS)](#expo) | Mobile builds, store submission and over-the-air updates. | Mayura | S19 (16 Aug 2027) | Not started |
@@ -314,8 +314,8 @@ Tenants' own domains (learn.example.com) with automatic SSL, verified from Brand
 - **Sandbox:** A staging zone with Cloudflare for SaaS enabled; 100 custom hostnames free.
 - **Credentials:** REOS app keys · **Personal data:** no
 - **Cost:** 100 custom hostnames free on every plan, then $0.10 each per month (decision 2 in the Sprint 4 spec).
-- **Notes:** The API token needs the SSL and Certificates edit permission on the reos.com zone. Runs on the Simulator until the account exists; the Simulator verifies a domain on the first check.
-- **Fallback:** Tenants use their <slug>.reos.com address.
+- **Notes:** The API token needs the SSL and Certificates edit permission on the realpod.app zone. Runs on the Simulator until the account exists; the Simulator verifies a domain on the first check.
+- **Fallback:** Tenants use their <slug>.realpod.app address.
 - **Sources:** [1](https://developers.cloudflare.com/cloudflare-for-platforms/cloudflare-for-saas/plans/)
 
 ### Google Calendar
@@ -531,7 +531,7 @@ Transactional email, digests and the morning brief.
 - **Sandbox:** SES sandbox (verified recipients only).
 - **Credentials:** REOS app keys · **Personal data:** yes (vendor needs a data-processing agreement)
 - **Cost:** Per 1,000 emails.
-- **Notes:** Request production access; set up SPF, DKIM and DMARC on the product domain. B6.2d sends all mail through it when MAIL_MAILER=reos (keys resolved from here at send time; the log until set up) and reads bounces and complaints from an SNS topic subscribed to https://reos.com/webhooks/ses (SNS-signed; pin the topic ARN here). Hard bounces and complaints stop email to that address until the person resumes it.
+- **Notes:** Request production access; set up SPF, DKIM and DMARC on the product domain. B6.2d sends all mail through it when MAIL_MAILER=reos (keys resolved from here at send time; the log until set up) and reads bounces and complaints from an SNS topic subscribed to https://realpod.app/webhooks/ses (SNS-signed; pin the topic ARN here). Hard bounces and complaints stop email to that address until the person resumes it.
 
 ### Twilio SMS
 <a id="twilio-sms"></a>
@@ -545,7 +545,7 @@ SMS alerts and codes, with quiet hours.
 - **Sandbox:** Twilio test credentials and a trial number.
 - **Credentials:** REOS app keys · **Personal data:** yes (vendor needs a data-processing agreement)
 - **Cost:** Per message plus one-off and monthly 10DLC registration fees.
-- **Notes:** US A2P 10DLC brand registration (up to about a week) and campaign vetting (8–10 business days per submission; a rejection restarts it). Needs a live privacy policy and terms on the product domain first. A4.3a already sends invite texts through it (Programmable Messaging); until it is set up, the simulator writes them to the log and invites by text are offered only outside production. B6.2c sends text alerts through it (only with recorded SMS consent) and receives replies at https://reos.com/webhooks/twilio-sms (set as the number's or Messaging Service's incoming webhook): STOP, START and HELP, signed with the auth token. Keep Advanced Opt-Out on.
+- **Notes:** US A2P 10DLC brand registration (up to about a week) and campaign vetting (8–10 business days per submission; a rejection restarts it). Needs a live privacy policy and terms on the product domain first. A4.3a already sends invite texts through it (Programmable Messaging); until it is set up, the simulator writes them to the log and invites by text are offered only outside production. B6.2c sends text alerts through it (only with recorded SMS consent) and receives replies at https://realpod.app/webhooks/twilio-sms (set as the number's or Messaging Service's incoming webhook): STOP, START and HELP, signed with the auth token. Keep Advanced Opt-Out on.
 - **Sources:** [1](https://help.justcall.io/en/articles/15516614-what-are-the-timelines-and-processes-for-10dlc-approval)
 
 ### LiveKit Cloud
@@ -560,7 +560,7 @@ Mentor sessions and live classes (rooms, whiteboard, consented recording).
 - **Sandbox:** Free tier project.
 - **Credentials:** REOS app keys · **Personal data:** yes (vendor needs a data-processing agreement)
 - **Cost:** Per participant-minute.
-- **Notes:** B6.3a mints room tokens (one person, one room, until the booked end) and closes rooms at the end through the RoomService API. Until set up, rooms are simulated outside production and refused in production. B6.3c records with egress to the content bucket (needs that bucket's access key) and reads https://reos.com/webhooks/livekit (set it as the project's webhook URL) for finished recordings and who is in each room.
+- **Notes:** B6.3a mints room tokens (one person, one room, until the booked end) and closes rooms at the end through the RoomService API. Until set up, rooms are simulated outside production and refused in production. B6.3c records with egress to the content bucket (needs that bucket's access key) and reads https://realpod.app/webhooks/livekit (set it as the project's webhook URL) for finished recordings and who is in each room.
 
 ### Mux Video
 <a id="mux"></a>
@@ -1179,7 +1179,7 @@ Source code, pull requests and CI.
 - **Cost:** Free; GitHub Pro or Team needed for rulesets to be enforced once the repository is private.
 - **Notes:** Repository srinivas182/reos-mcs with CI, Lefthook, Renovate and a `main` ruleset.
 
-### Product domain (reos.com)
+### Product domain (realpod.app)
 <a id="product-domain"></a>
 
 **Vendor account** · Platform · built in B4.1 (sprint 4)
@@ -1191,7 +1191,7 @@ Web app, API, email sender and tenant custom domains.
 - **Sandbox:** Not needed.
 - **Credentials:** None · **Personal data:** no
 - **Cost:** Domain registration.
-- **Notes:** Decided 20 Nov 2026: reos.com is the working domain; Nelle may change it before launch. Ownership is not confirmed yet. Every four-letter .com is registered, so confirm the client owns or can buy reos.com. Google, Meta and the MLSs verify ownership through DNS, and each needs a live public page with a privacy policy and terms before review.
+- **Notes:** Decided 20 Nov 2026: realpod.app is the working domain; Nelle may change it before launch. Ownership is not confirmed yet. Every four-letter .com is registered, so confirm the client owns or can buy realpod.app. Google, Meta and the MLSs verify ownership through DNS, and each needs a live public page with a privacy policy and terms before review.
 
 ### AWS organisation
 <a id="aws-organisation"></a>
@@ -1212,7 +1212,7 @@ Sandbox access for AWS services from Sprint 6 (SES, Bedrock, Textract, speech); 
 
 **Vendor account** · Platform · built in B4.1 (sprint 4)
 
-DNS for reos.com (domain verification, public privacy page) from Sprint 4; WAF and tenant custom domains when staging is built.
+DNS for realpod.app (domain verification, public privacy page) from Sprint 4; WAF and tenant custom domains when staging is built.
 
 - **Owner:** Client
 - **Access:** Self-serve, about 1 week; needed by S4 (18 Jan 2027); apply by 11 Jan 2027. Status: Not started.

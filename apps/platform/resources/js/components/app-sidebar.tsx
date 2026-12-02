@@ -45,9 +45,11 @@ export function AppSidebar() {
                         aria-hidden
                         className="flex size-9 items-center justify-center rounded-reos-sm bg-sidebar-primary text-sm font-bold text-sidebar-primary-foreground"
                     >
-                        RE
+                        RP
                     </span>
-                    <span className="text-lg font-bold">REOS</span>
+                    <span className="text-lg font-bold">
+                        {t('common.appName')}
+                    </span>
                 </Link>
 
                 {showOrganisation ? (

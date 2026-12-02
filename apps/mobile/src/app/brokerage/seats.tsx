@@ -9,7 +9,7 @@ import { Button, Callout, Card, OptionGroup, Screen, SwitchRow, Text, TitleBar, 
 
 /**
  * Seats and plan on the phone (A15.1b, broker journey screen 4): who pays
- * and pooled AI credits. More seats are bought on reos.com; nothing is sold
+ * and pooled AI credits. More seats are bought on realpod.app; nothing is sold
  * in the app.
  */
 export default function SeatsScreen() {

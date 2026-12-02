@@ -33,7 +33,7 @@ const roles = [
 
 export const Roles: Story = {
     args: {
-        label: 'What brings you to REOS?',
+        label: 'What brings you to RealPod?',
         value: 'candidate',
         options: roles,
         onChange: () => undefined,

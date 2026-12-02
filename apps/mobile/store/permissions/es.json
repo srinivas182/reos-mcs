@@ -1,13 +1,13 @@
 {
   "ios": {
-    "CFBundleDisplayName": "REOS",
-    "NSContactsUsageDescription": "REOS lee sus contactos solo cuando usted lo pide: para encontrar un nombre que dice (\"llamar a María\") para una tarea, o cuando toca Agregar contactos del teléfono, que los copia a sus contactos de REOS. REOS nunca cambia los contactos de su teléfono.",
-    "NSMicrophoneUsageDescription": "REOS usa el micrófono en las sesiones por video con su instructor o mentor, cuando graba un video de práctica, cuando mantiene presionado el micrófono para agregar una tarea y para escuchar sus respuestas en el cuestionario por voz.",
-    "NSCameraUsageDescription": "REOS usa la cámara en las sesiones por video con su instructor o mentor, y cuando graba un video de práctica. Puede apagarla en cualquier momento de una sesión, y los videos de práctica se quedan en su teléfono.",
-    "NSSpeechRecognitionUsageDescription": "REOS convierte lo que dice en una tarea, una respuesta de cuestionario o el texto de un video de práctica, en su teléfono. No se guarda nada hasta que usted lo revisa, y ningún audio sale de su teléfono.",
-    "NSFaceIDUsageDescription": "REOS usa Face ID para que pueda abrir la aplicación de forma rápida y segura. Los datos de su rostro se quedan en su teléfono."
+    "CFBundleDisplayName": "RealPod",
+    "NSContactsUsageDescription": "RealPod lee sus contactos solo cuando usted lo pide: para encontrar un nombre que dice (\"llamar a María\") para una tarea, o cuando toca Agregar contactos del teléfono, que los copia a sus contactos de RealPod. RealPod nunca cambia los contactos de su teléfono.",
+    "NSMicrophoneUsageDescription": "RealPod usa el micrófono en las sesiones por video con su instructor o mentor, cuando graba un video de práctica, cuando mantiene presionado el micrófono para agregar una tarea y para escuchar sus respuestas en el cuestionario por voz.",
+    "NSCameraUsageDescription": "RealPod usa la cámara en las sesiones por video con su instructor o mentor, y cuando graba un video de práctica. Puede apagarla en cualquier momento de una sesión, y los videos de práctica se quedan en su teléfono.",
+    "NSSpeechRecognitionUsageDescription": "RealPod convierte lo que dice en una tarea, una respuesta de cuestionario o el texto de un video de práctica, en su teléfono. No se guarda nada hasta que usted lo revisa, y ningún audio sale de su teléfono.",
+    "NSFaceIDUsageDescription": "RealPod usa Face ID para que pueda abrir la aplicación de forma rápida y segura. Los datos de su rostro se quedan en su teléfono."
   },
   "android": {
-    "app_name": "REOS"
+    "app_name": "RealPod"
   }
 }

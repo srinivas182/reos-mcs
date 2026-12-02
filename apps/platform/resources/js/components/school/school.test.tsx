@@ -97,7 +97,7 @@ describe('School admin (A18.2)', () => {
         );
         await userEvent.click(
             screen.getByLabelText(
-                'REOS may submit our CE completions to TREC for us',
+                'RealPod may submit our CE completions to TREC for us',
             ),
         );
         await userEvent.clear(

@@ -1,12 +1,12 @@
 {
-  "$comment": "What the REOS phone app collects, for App Store Connect's App Privacy and Google Play's Data safety (A20.1, ADR 0101). Each entry names where it comes from in the code, so a change there updates this file in the same PR. scripts/store-check.mjs validates it.",
+  "$comment": "What the RealPod phone app collects, for App Store Connect's App Privacy and Google Play's Data safety (A20.1, ADR 0101). Each entry names where it comes from in the code, so a change there updates this file in the same PR. scripts/store-check.mjs validates it.",
   "tracking": false,
   "encryptedInTransit": true,
   "deletionInApp": "Me › Privacy and my data › Delete account",
   "data": [
     { "name": "Name, email address and phone number", "apple": "Contact Info", "google": "Personal info", "linked": true, "purposes": ["App functionality"], "source": "Sign-in and profile (/api/v1/me)" },
-    { "name": "User ID", "apple": "Identifiers", "google": "Personal info", "linked": true, "purposes": ["App functionality", "Analytics"], "source": "Account; PostHog identify() by REOS id only (src/lib/monitoring.ts)" },
-    { "name": "Device ID (random, made by REOS on install)", "apple": "Identifiers", "google": "Device or other IDs", "linked": true, "purposes": ["App functionality"], "source": "Signed-in devices (src/lib/session.ts)" },
+    { "name": "User ID", "apple": "Identifiers", "google": "Personal info", "linked": true, "purposes": ["App functionality", "Analytics"], "source": "Account; PostHog identify() by RealPod id only (src/lib/monitoring.ts)" },
+    { "name": "Device ID (random, made by RealPod on install)", "apple": "Identifiers", "google": "Device or other IDs", "linked": true, "purposes": ["App functionality"], "source": "Signed-in devices (src/lib/session.ts)" },
     { "name": "Contacts the person chooses to add", "apple": "Contacts", "google": "Contacts", "linked": true, "purposes": ["App functionality"], "source": "Phone contacts, only after tapping Add (src/app/connections/phone.tsx)" },
     { "name": "Messages", "apple": "User Content", "google": "Messages", "linked": true, "purposes": ["App functionality"], "source": "Messages (src/lib/messages.ts)" },
     { "name": "Photos, documents and screenshots the person attaches", "apple": "User Content", "google": "Photos and videos", "linked": true, "purposes": ["App functionality"], "source": "Certificates, message files, Report a problem" },
@@ -19,9 +19,9 @@
   "notCollected": [
     "Precise or coarse location",
     "Health and fitness",
-    "Browsing history outside REOS",
+    "Browsing history outside RealPod",
     "Audio from the microphone (speech is turned into text on the phone; no audio leaves it)",
     "Face data (Face ID stays on the phone)",
-    "Payment card numbers (entered with Stripe, never seen by REOS)"
+    "Payment card numbers (entered with Stripe, never seen by RealPod)"
   ]
 }

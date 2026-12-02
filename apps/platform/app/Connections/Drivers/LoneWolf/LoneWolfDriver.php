@@ -232,7 +232,7 @@ final readonly class LoneWolfDriver implements ConnectorDriver, ConnectsWithApiK
         }
 
         return match (true) {
-            $response->status() === 401, $response->status() === 403 => throw new AccessRevoked('Lone Wolf refused REOS\'s access.'),
+            $response->status() === 401, $response->status() === 403 => throw new AccessRevoked('Lone Wolf refused RealPod\'s access.'),
             $response->status() === 429 => throw new VendorRateLimited(60),
             $response->failed() => throw new VendorUnavailable('Lone Wolf answered '.$response->status().'.'),
             default => (array) $response->json(),

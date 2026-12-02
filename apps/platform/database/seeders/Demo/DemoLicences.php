@@ -49,7 +49,7 @@ final readonly class DemoLicences
             ['Real estate contracts', 'contracts', 3, '2026-05-18'],
             ['Negotiating offers in a shifting market', null, 2, '2026-09-03'],
         ] as [$title, $code, $hours, $on]) {
-            CeCompletion::query()->create(['user_id' => $user->id, 'state_code' => 'TX', 'title' => $title, 'course_code' => $code, 'hours' => $hours, 'provider' => 'REOS', 'source' => 'reos', 'completed_on' => $on]);
+            CeCompletion::query()->create(['user_id' => $user->id, 'state_code' => 'TX', 'title' => $title, 'course_code' => $code, 'hours' => $hours, 'provider' => 'RealPod', 'source' => 'reos', 'completed_on' => $on]);
         }
     }
 

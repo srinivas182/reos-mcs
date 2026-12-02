@@ -31,7 +31,7 @@ const group: StudyGroup = {
   id: 3,
   uuid: '0b6d5b8e-7f43-4c1e-a2f1-5d3e9c8b7a61',
   name: 'Night owls',
-  link: 'https://reos.com/groups/0b6d5b8e-7f43-4c1e-a2f1-5d3e9c8b7a61',
+  link: 'https://realpod.app/groups/0b6d5b8e-7f43-4c1e-a2f1-5d3e9c8b7a61',
   school: null,
   members: 2,
   max: 20,

@@ -137,7 +137,7 @@ final readonly class RegulatorImports
             throw new RuntimeException('No room for the download.');
         }
 
-        $response = $this->http->connectTimeout(15)->timeout(900)->withUserAgent('REOS-licence-lookup/1.0')->sink($path)->get($url);
+        $response = $this->http->connectTimeout(15)->timeout(900)->withUserAgent('RealPod-licence-lookup/1.0')->sink($path)->get($url);
 
         if (! $response->successful()) {
             @unlink($path);

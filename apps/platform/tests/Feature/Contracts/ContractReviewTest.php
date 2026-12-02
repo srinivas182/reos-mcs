@@ -130,7 +130,7 @@ describe('contract review (A12.2)', function () {
         $left = app(AiCredits::class)->left($this->james);
         $blank = UploadedFile::fake()->createWithContent('Scan.pdf', SimplePdf::pages(['']));
         $failed = $this->post('/api/v1/contracts', ['file' => $blank], ['Accept' => 'application/json'])->assertCreated()->json('data');
-        expect($failed['status'])->toBe('failed')->and($failed['error'])->toContain('no text REOS can read')
+        expect($failed['status'])->toBe('failed')->and($failed['error'])->toContain('no text RealPod can read')
             ->and(app(AiCredits::class)->left($this->james))->toBe($left);
 
         config(['reos.ai.monthly_credits' => 10]);

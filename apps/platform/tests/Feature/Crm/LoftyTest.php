@@ -49,7 +49,7 @@ describe('Lofty on demo data (the B8.1 done-when)', function () {
             ->and(Todo::query()->sole()->title)->toBe('Send Sugar Land listings to Priya');
     });
 
-    it('sends a note written in REOS to Lofty, and brings one written in Lofty into REOS', function () {
+    it('sends a note written in RealPod to Lofty, and brings one written in Lofty into RealPod', function () {
         loftyOn(IntegrationMode::Simulator);
         $connection = loftyConnect($this);
         $priya = Contact::query()->where('first_name', 'Priya')->sole();

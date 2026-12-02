@@ -223,7 +223,7 @@ final class TestIdentityProvider
     public static function newKeyPair(): array
     {
         $key = openssl_pkey_new(['private_key_bits' => 2048, 'private_key_type' => OPENSSL_KEYTYPE_RSA]) ?: throw new RuntimeException('No key');
-        $csr = openssl_csr_new(['commonName' => 'REOS test identity provider'], $key, ['digest_alg' => 'sha256']);
+        $csr = openssl_csr_new(['commonName' => 'RealPod test identity provider'], $key, ['digest_alg' => 'sha256']);
         $x509 = $csr === false || $csr === true ? false : openssl_csr_sign($csr, null, $key, 3650, ['digest_alg' => 'sha256']);
 
         if ($x509 === false || ! openssl_pkey_export($key, $pem) || ! openssl_x509_export($x509, $certificate)) {

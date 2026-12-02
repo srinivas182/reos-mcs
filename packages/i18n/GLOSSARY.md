@@ -1,6 +1,6 @@
 # Spanish glossary
 
-REOS Spanish is for people in Texas and the US, many of whom also use English apps every day. Use the words they already see in Google, Apple, Microsoft, banking apps and Texas real estate. Pick the term from this table, and add new terms here in the same change that first uses them.
+RealPod Spanish is for people in Texas and the US, many of whom also use English apps every day. Use the words they already see in Google, Apple, Microsoft, banking apps and Texas real estate. Pick the term from this table, and add new terms here in the same change that first uses them.
 
 **Register:** use the formal *usted* everywhere ("Elija", "su cuenta"), on the web, in the phone app and in emails. Use the neutral Latin American Spanish common in the US; avoid terms specific to Spain ("ordenador", "móvil" for a phone, "vale").
 
@@ -43,7 +43,7 @@ REOS Spanish is for people in Texas and the US, many of whom also use English ap
 | School admin | Administrador de la escuela | |
 | Association admin | Administrador de la asociación | |
 | Service provider | Proveedor de servicios | |
-| REOS super admin | Superadministrador de REOS | |
+| RealPod super admin | Superadministrador de RealPod | |
 | License | Licencia | |
 | Continuing education (CE) | Educación continua (CE) | Keep "CE" and "TREC" as in English |
 | Integration | Integración | |

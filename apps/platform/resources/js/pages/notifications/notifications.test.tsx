@@ -122,14 +122,14 @@ describe('Notifications (B6.2)', () => {
             />,
         );
         expect(
-            screen.getByText(/Push goes to 1 phone with the REOS app\./),
+            screen.getByText(/Push goes to 1 phone with the RealPod app\./),
         ).toBeInTheDocument();
         // Texts need a number and consent before any kind can go by text.
         expect(
             screen.getByRole('switch', { name: 'Announcements by Text' }),
         ).toBeDisabled();
         expect(
-            screen.getByRole('switch', { name: /Get texts from REOS/ }),
+            screen.getByRole('switch', { name: /Get texts from RealPod/ }),
         ).toBeDisabled();
         await userEvent.click(
             screen.getByRole('switch', { name: 'Announcements by Email' }),

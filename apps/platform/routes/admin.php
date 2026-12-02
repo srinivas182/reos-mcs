@@ -42,7 +42,7 @@ use App\Http\Middleware\EnsureAdminTwoStep;
 use Illuminate\Support\Facades\Route;
 
 /*
-| REOS super admin back office (web journey screens 58–71): its own menu in
+| RealPod super admin back office (web journey screens 58–71): its own menu in
 | the sidebar, not part of personal Settings. Each area checks its permission.
 */
 

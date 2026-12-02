@@ -16,7 +16,7 @@ use Illuminate\Validation\ValidationException;
 /**
  * Provisions a pilot tenant from its file (B20.2b, ADR 0103; docs/pilot).
  *
- *   php artisan reos:tenants:provision docs/pilot/tenants/texas-realtors.json --as=ops@reos.com --dry-run
+ *   php artisan reos:tenants:provision docs/pilot/tenants/texas-realtors.json --as=ops@realpod.app --dry-run
  *
  * --dry-run shows each step and keeps nothing. Without it, the same preview
  * runs first and the tenant is provisioned only if every step can be done.

@@ -1,8 +1,10 @@
-# REOS: Real Estate OS
+# RealPod
 
-REOS is one platform for the whole real estate career in Texas: pre-licensing, exam prep, licensing, continuing education, compliance, brokerage operations and growth. It serves candidates, agents, brokers and team leaders, instructors and mentors, service providers, and association administrators.
+RealPod (realpod.app) is one platform for the whole real estate career in Texas: pre-licensing, exam prep, licensing, continuing education, compliance, brokerage operations and growth. It serves candidates, agents, brokers and team leaders, instructors and mentors, service providers, and association administrators.
 
 This is a private, proprietary repository owned by Mayura Consultancy Services.
+
+The product was called REOS while it was built, and the code keeps that name: the `Reos` and `reos:` names, the `@reos/` packages, `config/reos.php`, the `REOS_` settings and data values such as `source = 'reos'`. Everything people see says RealPod (ADR 0112).
 
 ## Repository layout
 

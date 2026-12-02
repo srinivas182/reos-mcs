@@ -88,7 +88,7 @@ describe('phone contacts (B7.1)', () => {
 
     fireEvent.press(screen.getByRole('button', { name: 'Add phone contacts' }));
 
-    expect(await screen.findByText(/Allow Contacts for REOS/)).toBeOnTheScreen();
+    expect(await screen.findByText(/Allow Contacts for RealPod/)).toBeOnTheScreen();
     expect(mockApi.POST).not.toHaveBeenCalled();
   });
 });

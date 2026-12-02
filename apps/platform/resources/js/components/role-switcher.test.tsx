@@ -69,7 +69,7 @@ describe('RoleSwitcher', () => {
                             role: 'candidate',
                             organisation: {
                                 id: 1,
-                                name: 'REOS',
+                                name: 'RealPod',
                                 type: 'platform',
                             },
                             admin: false,

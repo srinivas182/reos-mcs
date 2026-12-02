@@ -4,16 +4,16 @@ Paste the section for each store into App Store Connect (App Review Information)
 
 ## Sign-in
 
-REOS is for people in Texas real estate. Accounts come from a school, brokerage or association, so the app needs sign-in. Use these review accounts (same password for all). Each shows the app as one role:
+RealPod is for people in Texas real estate. Accounts come from a school, brokerage or association, so the app needs sign-in. Use these review accounts (same password for all). Each shows the app as one role:
 
 | Role | Email | What to look at |
 | --- | --- | --- |
-| Candidate | review.candidate@reos.com | Today, Learn, Practice (a timed simulation), License journey |
-| Agent | review.agent@reos.com | Today, Contacts, Deals, Messages, CE wallet |
-| Broker | review.broker@reos.com | Today, approvals, announcements; switch to Agent from Me |
-| Mentor | review.mentor@reos.com | Mentoring, sessions |
-| Instructor | review.instructor@reos.com | Teaching, insights, sessions |
-| Service provider | review.provider@reos.com | Profile, agents in your area |
+| Candidate | review.candidate@realpod.app | Today, Learn, Practice (a timed simulation), License journey |
+| Agent | review.agent@realpod.app | Today, Contacts, Deals, Messages, CE wallet |
+| Broker | review.broker@realpod.app | Today, approvals, announcements; switch to Agent from Me |
+| Mentor | review.mentor@realpod.app | Mentoring, sessions |
+| Instructor | review.instructor@realpod.app | Teaching, insights, sessions |
+| Service provider | review.provider@realpod.app | Profile, agents in your area |
 
 The review accounts are sandboxed. They see and reach only each other, so nothing you do reaches a real person.
 

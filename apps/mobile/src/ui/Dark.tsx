@@ -9,14 +9,14 @@ import { Text } from './Text';
 /** The REOS mark and name at the top of the dark first-run screens. */
 export function BrandMark() {
   return (
-    <View accessible accessibilityRole="header" accessibilityLabel="REOS" style={styles.brand}>
+    <View accessible accessibilityRole="header" accessibilityLabel="RealPod" style={styles.brand}>
       <View style={styles.mark}>
         <Text weight="bold" style={styles.onAction}>
-          RE
+          RP
         </Text>
       </View>
       <Text variant="title" heading={false} style={styles.light}>
-        REOS
+        RealPod
       </Text>
     </View>
   );

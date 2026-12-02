@@ -54,7 +54,7 @@ describe('the Exam success course (screen 23, A9.2f)', function () {
         }
     });
 
-    it('installs REOS\'s course as lessons waiting for review on screen 44, once', function () {
+    it('installs RealPod\'s course as lessons waiting for review on screen 44, once', function () {
         $this->artisan('reos:content:exam-success', ['--reviewer' => ['nelle@demo.reos.test']])->assertSuccessful();
         $this->artisan('reos:content:exam-success', ['--reviewer' => ['nelle@demo.reos.test']])->assertSuccessful();
 

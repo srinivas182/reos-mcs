@@ -47,7 +47,7 @@ describe('Support session banner (A4.1c)', () => {
 
         expect(
             screen.getByText(
-                "You're in Lone Star Realty as REOS support · 42 minutes left · every page is logged",
+                "You're in Lone Star Realty as RealPod support · 42 minutes left · every page is logged",
             ),
         ).toBeInTheDocument();
         await userEvent.click(

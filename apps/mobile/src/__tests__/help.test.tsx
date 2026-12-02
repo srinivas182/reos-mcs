@@ -10,7 +10,7 @@ import { ToastProvider } from '@/ui';
 const mockApi = { GET: jest.fn(), POST: jest.fn() };
 const summary = (slug: string, title: string, roles: string[]) => ({ slug, title, summary: `${title} in a sentence.`, roles });
 const index = {
-  mine: [summary('agent-today', 'Your Today screen', ['agent']), summary('getting-started', 'Getting started with REOS', ['all'])],
+  mine: [summary('agent-today', 'Your Today screen', ['agent']), summary('getting-started', 'Getting started with RealPod', ['all'])],
   others: [summary('broker-roster', 'Your agents and their licenses', ['broker'])],
   results: null,
 };

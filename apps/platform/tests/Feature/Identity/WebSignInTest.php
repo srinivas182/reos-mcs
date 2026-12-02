@@ -157,7 +157,7 @@ it('treats each browser as a device and emails about new ones', function () {
     Notification::assertNothingSent();
 
     $this->post(route('logout'));
-    $this->defaultCookies = []; // a different browser has no REOS cookie
+    $this->defaultCookies = []; // a different browser has no RealPod cookie
     $this->withHeader('User-Agent', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Gecko/20100101 Firefox/133.0')
         ->post(route('login.store'), ['email' => $user->email, 'password' => 'password']);
     Notification::assertSentTo($user, NewDeviceSignIn::class, fn (NewDeviceSignIn $n) => $n->device->name === 'Firefox · Windows');

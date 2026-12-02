@@ -16,7 +16,7 @@ export const mayaCommunity: CommunityView = {
     is_owner: true,
     member: true,
     members: 19,
-    invite_url: 'https://reos.com/join/community/k3v9q2m7tz',
+    invite_url: 'https://realpod.app/join/community/k3v9q2m7tz',
     qr_url: null,
     posts: [
         {

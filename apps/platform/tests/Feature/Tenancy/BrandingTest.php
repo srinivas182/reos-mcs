@@ -34,7 +34,7 @@ describe('Branding and domain (screen 57)', function () {
             ->component('organisation/branding')
             ->where('tenant.name', 'Texas REALTORS®')
             ->where('tenant.type', 'association')
-            ->where('tenant.address', 'texas-realtors.reos.com')
+            ->where('tenant.address', 'texas-realtors.realpod.app')
             ->where('brand.primary', '#1E3A8A')
             ->where('brand.app_label', 'Texas REALTORS® Learning')
             ->where('inherited', null));
@@ -129,7 +129,7 @@ describe('which brand people see', function () {
         $this->actingAs($agent)->get('/connections')->assertInertia(fn (Assert $page) => $page->where('brand.name', 'Lone Star Realty')->where('brand.primary', '#0F766E'));
     });
 
-    it('shows REOS to super admins and to people without a tenant brand', function () {
+    it('shows RealPod to super admins and to people without a tenant brand', function () {
         $this->actingAs(User::factory()->superAdmin()->create())->get('/dashboard')->assertInertia(fn (Assert $page) => $page->where('brand', null));
         $this->actingAs(User::factory()->withRole(Role::Agent)->create())->get('/connections')->assertInertia(fn (Assert $page) => $page->where('brand', null));
     });
@@ -137,13 +137,13 @@ describe('which brand people see', function () {
     it('brands sign-in on the tenant’s address (journey screen 2)', function () {
         texasRealtors(['primary' => '#1E3A8A']);
 
-        $this->get('http://texas-realtors.reos.com/login')->assertOk()->assertInertia(fn (Assert $page) => $page
+        $this->get('http://texas-realtors.realpod.app/login')->assertOk()->assertInertia(fn (Assert $page) => $page
             ->component('auth/login')
             ->where('brand.name', 'Texas REALTORS®')
             ->where('brand.type', 'association'));
-        $this->get('http://nobody.reos.com/login')->assertInertia(fn (Assert $page) => $page->where('brand', null));
-        $this->get('http://a.texas-realtors.reos.com/login')->assertInertia(fn (Assert $page) => $page->where('brand', null));
-        $this->get('http://reos.com/login')->assertInertia(fn (Assert $page) => $page->where('brand', null));
+        $this->get('http://nobody.realpod.app/login')->assertInertia(fn (Assert $page) => $page->where('brand', null));
+        $this->get('http://a.texas-realtors.realpod.app/login')->assertInertia(fn (Assert $page) => $page->where('brand', null));
+        $this->get('http://realpod.app/login')->assertInertia(fn (Assert $page) => $page->where('brand', null));
     });
 });
 

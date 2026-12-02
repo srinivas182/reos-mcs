@@ -18,7 +18,7 @@ final class ExchangeSignInController extends Controller
      *
      * The app opens `/auth/{google|apple}/redirect?app_challenge=…` in the
      * system browser. When the person has signed in, the browser returns to
-     * `reos://auth?code=…`. Send that code with the PKCE verifier. Codes work
+     * `realpod://auth?code=…`. Send that code with the PKCE verifier. Codes work
      * once, for two minutes.
      *
      * @unauthenticated

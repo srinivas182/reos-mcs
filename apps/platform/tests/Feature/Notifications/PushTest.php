@@ -139,7 +139,7 @@ describe('sending', function () {
         $state = State::query()->firstOrCreate(['code' => 'LA'], ['name' => 'Louisiana', 'status' => 'live']);
 
         $this->james->notify(new StateWentLive($state));
-        expect(outbox()[0])->toMatchArray(['title' => 'REOS is now live in Louisiana', 'badge' => 1, 'channelId' => 'alerts', 'priority' => 'default'])
+        expect(outbox()[0])->toMatchArray(['title' => 'RealPod is now live in Louisiana', 'badge' => 1, 'channelId' => 'alerts', 'priority' => 'default'])
             ->and(outbox()[0]['data']['path'])->toBe('/notifications');
 
         // In a group, someone who blocked the sender gets no push from them.
@@ -209,7 +209,7 @@ describe('privacy', function () {
         $this->james->notify(new StateWentLive($state));
 
         $export = app(DataExport::class)->for($this->james);
-        expect($export['notifications']['inbox'][0]['notification']['title'])->toBe('REOS is now live in Louisiana')
+        expect($export['notifications']['inbox'][0]['notification']['title'])->toBe('RealPod is now live in Louisiana')
             ->and($export['notifications']['phones'])->toHaveCount(1)
             ->and(json_encode($export))->not->toContain('jamesIphone0001');
 

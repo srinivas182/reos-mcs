@@ -56,7 +56,7 @@ export const loneStar: TenantDetail = {
     plan: 'brokerage',
     seats: 142,
     members: 131,
-    domain: 'lone-star-realty.reos.com',
+    domain: 'lone-star-realty.realpod.app',
     cell: 'cell-1',
     status: 'active',
     trial_days_left: null,

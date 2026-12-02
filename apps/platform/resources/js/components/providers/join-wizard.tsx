@@ -77,7 +77,7 @@ const firstOpen = (o: Onboarding): StepKey =>
 
 /**
  * Joining the provider network (B15.2, provider screens 1–6): welcome,
- * category, licence or business details, service areas, plan on reos.com,
+ * category, licence or business details, service areas, plan on realpod.app,
  * and the network rules. The profile goes live when every step is done and
  * the licence is verified.
  */

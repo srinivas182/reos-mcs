@@ -125,7 +125,7 @@ use App\Http\Middleware\ResolveTenant;
 use Illuminate\Support\Facades\Route;
 
 /*
-| REOS API v1. Every route here is served under /api/v1 and is used by the
+| RealPod API v1. Every route here is served under /api/v1 and is used by the
 | web app, the mobile app and partners alike (see docs/adr/0003-api-contracts.md).
 */
 

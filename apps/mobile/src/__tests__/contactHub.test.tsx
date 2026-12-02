@@ -124,7 +124,7 @@ describe('using two CRMs and adding a contact (B8.3b)', () => {
     mockApi.PUT.mockResolvedValue(ok({ data: crms.map((c) => ({ ...c, is_default: c.connection === 2 })) }));
     await render(wrap(<CrmsScreen />));
 
-    expect(await screen.findByText('BoldTrail (kvCORE): Can\'t take new contacts from REOS')).toBeTruthy();
+    expect(await screen.findByText('BoldTrail (kvCORE): Can\'t take new contacts from RealPod')).toBeTruthy();
     await fireEvent.press(screen.getByText('Lofty'));
     await waitFor(() => expect(mockApi.PUT).toHaveBeenCalledWith('/contacts/crms/default', { body: { connection: 2 } }));
     expect(await screen.findByText('Saved. New contacts go there from now on.')).toBeTruthy();

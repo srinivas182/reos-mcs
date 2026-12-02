@@ -1,7 +1,7 @@
 /**
  * Setting up a brokerage on the phone (A15.1, broker journey screens 2–4):
  * verify the broker license with TREC, bring in every sponsored agent, and
- * choose who pays for seats. The plan itself is bought on reos.com.
+ * choose who pays for seats. The plan itself is bought on realpod.app.
  */
 import type { paths } from '@reos/api-client';
 

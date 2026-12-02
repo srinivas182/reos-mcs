@@ -34,7 +34,7 @@ php artisan reos:dr:verify /path/to/last-nightly-fingerprint.json   # nothing mi
 
 ## 5. DNS (minutes 45–50)
 
-Point reos.com, the apex and `*.reos.com`, and tenant custom domains at the us-west-2 load balancer (AWS phase: Route 53 failover records).
+Point realpod.app, the apex and `*.realpod.app`, and tenant custom domains at the us-west-2 load balancer (AWS phase: Route 53 failover records).
 
 ## 6. Smoke test (minutes 50–60)
 

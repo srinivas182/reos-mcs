@@ -9,7 +9,7 @@ namespace App\Mobile;
  *
  * An invite link or QR code opens the REOS app when it's installed, and the
  * web page when it isn't. That needs two files on every REOS address
- * (reos.com and each tenant's <slug>.reos.com):
+ * (realpod.app and each tenant's <slug>.realpod.app):
  *
  * - `/.well-known/apple-app-site-association` names the app (Apple team id
  *   and bundle id) and the paths it opens;
@@ -55,11 +55,11 @@ final class AppLinks
         }
 
         if (preg_match('/^[a-z][a-z0-9_]*(\.[a-z0-9_]+)+$/i', self::bundleId()) !== 1) {
-            $problems[] = 'REOS_MOBILE_BUNDLE_ID should look like com.reos.app';
+            $problems[] = 'REOS_MOBILE_BUNDLE_ID should look like app.realpod';
         }
 
         if (preg_match('/^[a-z][a-z0-9_]*(\.[a-z0-9_]+)+$/i', self::package()) !== 1) {
-            $problems[] = 'REOS_ANDROID_PACKAGE should look like com.reos.app';
+            $problems[] = 'REOS_ANDROID_PACKAGE should look like app.realpod';
         }
 
         foreach (self::fingerprints() as $fingerprint) {

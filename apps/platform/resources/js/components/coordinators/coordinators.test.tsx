@@ -154,7 +154,7 @@ describe('Coordinators (B17.1)', () => {
         ).toBeInTheDocument();
     });
 
-    it('shares by email with a coordinator outside REOS, with messages off (A21.2)', async () => {
+    it('shares by email with a coordinator outside RealPod, with messages off (A21.2)', async () => {
         api.postJson.mockResolvedValue({ data: { id: 'g', status: 'active' } });
         api.getJson.mockResolvedValue({ data: dealCoordinatorsByEmail });
         render(

@@ -15,7 +15,7 @@ use Illuminate\Console\Command;
  * paused or needed reconnecting when they were made).
  */
 #[Signature('reos:calendar:catch-up {--minutes=5 : Changes waiting at least this long}')]
-#[Description('Write REOS calendar changes still waiting for the tool (B4.1)')]
+#[Description('Write RealPod calendar changes still waiting for the tool (B4.1)')]
 final class CalendarCatchUpCommand extends Command
 {
     public function handle(): int

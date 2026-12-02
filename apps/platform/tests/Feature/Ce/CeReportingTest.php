@@ -70,7 +70,7 @@ describe('CE reporting to TREC (A11.3)', function () {
             ->and(AuditEvent::query()->whereIn('action', ['ce_report.created', 'ce_report.reported'])->count())->toBe(2);
     });
 
-    it('lets REOS submit with the school\'s authority, and returns a rejected completion to Ready', function () {
+    it('lets RealPod submit with the school\'s authority, and returns a rejected completion to Ready', function () {
         $done = schoolCompletion($this->james, $this->course, '2026-11-10');
         $this->actingAs($this->paul)->withSession(['auth.password_confirmed_at' => now()->timestamp]);
 

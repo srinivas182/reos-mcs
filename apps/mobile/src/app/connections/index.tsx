@@ -42,7 +42,7 @@ const stateTone = {
  * Connections: one place (Connections and Sync journey, screen 12). Every
  * connected tool grouped by type, with its status and last sync. "+" adds one.
  * Contacts (B7.1): phone contacts and Sync activity (screen 23).
- * Also where `reos://connections` lands after a tool's sign-in.
+ * Also where `realpod://connections` lands after a tool's sign-in.
  */
 export default function ConnectionsHub() {
   const { t, i18n } = useTranslation();

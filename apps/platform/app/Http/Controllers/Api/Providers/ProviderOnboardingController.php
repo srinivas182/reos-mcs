@@ -83,7 +83,7 @@ final class ProviderOnboardingController extends Controller
     }
 
     /**
-     * Buy a plan on reos.com.
+     * Buy a plan on realpod.app.
      *
      * Listed, Pro or Partner at the category's flat monthly price in my state. Returns the checkout page to open in the browser.
      *

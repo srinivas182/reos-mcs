@@ -71,7 +71,7 @@ describe('rollouts', function () {
             ->and(flagsNow()->forUser($this->linda, 'messages'))->toBeFalse();
     });
 
-    it('steps from REOS staff to states, a share of tenants and everyone', function () {
+    it('steps from RealPod staff to states, a share of tenants and everyone', function () {
         expect(flagsNow()->forUser($this->ops, 'video_rooms'))->toBeTrue()
             ->and(flagsNow()->forUser($this->james, 'video_rooms'))->toBeFalse();
 
@@ -255,12 +255,12 @@ describe('features and releases (screen 70)', function () {
         $this->actingAs($this->ops)->post('/admin/releases', [
             'version' => '6.2.0',
             'released_on' => now()->toDateString(),
-            'notes' => ['agent' => 'Messages are here: talk to your broker and team in REOS.', 'broker' => ''],
+            'notes' => ['agent' => 'Messages are here: talk to your broker and team in RealPod.', 'broker' => ''],
             'flags' => ['messages'],
         ])->assertRedirect()->assertSessionHasNoErrors();
 
         $release = Release::query()->where('version', '6.2.0')->firstOrFail();
-        expect($release->notes)->toBe(['agent' => 'Messages are here: talk to your broker and team in REOS.'])
+        expect($release->notes)->toBe(['agent' => 'Messages are here: talk to your broker and team in RealPod.'])
             ->and(FeatureFlag::query()->where('key', 'messages')->value('stage'))->toBe(RolloutStage::Everyone)
             ->and(AuditEvent::query()->where('action', 'release.published')->exists())->toBeTrue()
             ->and(flagsNow()->forUser($this->linda, 'messages'))->toBeTrue();
@@ -268,7 +268,7 @@ describe('features and releases (screen 70)', function () {
         // What's new on the web, for agents only, until dismissed.
         $this->actingAs($this->james)->get('/dashboard')->assertInertia(fn (Assert $page) => $page
             ->where('whatsNew.version', '6.2.0')
-            ->where('whatsNew.note', 'Messages are here: talk to your broker and team in REOS.'));
+            ->where('whatsNew.note', 'Messages are here: talk to your broker and team in RealPod.'));
         $broker = User::factory()->withRole(Role::Broker, $this->summit)->create();
         $this->actingAs($broker)->get('/dashboard')->assertInertia(fn (Assert $page) => $page->where('whatsNew', null));
 

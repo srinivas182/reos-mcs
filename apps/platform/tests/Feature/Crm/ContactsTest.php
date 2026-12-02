@@ -98,7 +98,7 @@ describe('conflicts and echoes', function () {
             ->and($texts)->toContain('Follow Up Boss had an older stage for Maria Lopez (“Nurture”), so the newer “Active client” was kept.');
     })->skip(fn () => app(Catalogue::class)->find('boldtrail') === null, 'BoldTrail is not in the register');
 
-    it('never reads REOS\'s own write back as a change', function () {
+    it('never reads RealPod\'s own write back as a change', function () {
         $contact = crmRecord($this, 'follow-up-boss', ['external_id' => '1001', 'first_name' => 'Maria', 'last_name' => 'Lopez', 'stage' => 'Lead']);
         $link = $contact->links()->sole();
         $written = ['external_id' => '1001', 'first_name' => 'Maria', 'last_name' => 'Lopez', 'stage' => 'Under contract'];

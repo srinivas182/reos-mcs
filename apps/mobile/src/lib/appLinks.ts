@@ -1,7 +1,7 @@
 /**
  * Invite links that open the app (C21.6, ADR 0110). Universal links (iOS)
- * and App Links (Android) bring https://reos.com/... and
- * https://<tenant>.reos.com/... invite links here. Each is routed to its
+ * and App Links (Android) bring https://realpod.app/... and
+ * https://<tenant>.realpod.app/... invite links here. Each is routed to its
  * screen, and kept through sign-in, so the link isn't lost between the web
  * and the app.
  */
@@ -16,12 +16,12 @@ const INVITES: { pattern: RegExp; route: (m: RegExpExecArray, query: URLSearchPa
   { pattern: /^\/join\/([A-Za-z2-9]{8})\/?$/, route: (m) => `/join/${m[1] ?? ''}` },
 ];
 
-/** REOS's own addresses: reos.com and every tenant on it. */
-const REOS_HOST = /^([a-z0-9-]+\.)*reos\.com$/;
+/** REOS's own addresses: realpod.app and every tenant on it. */
+const REOS_HOST = /^([a-z0-9-]+\.)*realpod\.app$/;
 
 /**
  * The app route for a link, or null when it isn't an invite. Takes a full
- * https link, a reos:// link, or a path the router already has.
+ * https link, a realpod:// link, or a path the router already has.
  */
 export function routeForLink(link: string): string | null {
   let path = link;
@@ -35,7 +35,7 @@ export function routeForLink(link: string): string | null {
         return null;
       }
 
-      // reos://invite/abc puts "invite" in the host.
+      // realpod://invite/abc puts "invite" in the host.
       path = url.protocol === 'https:' ? url.pathname : `/${url.host}${url.pathname}`;
       query = url.searchParams;
     } catch {

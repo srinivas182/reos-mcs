@@ -13,7 +13,7 @@ import { Button, Card, Chip, Icon, Screen, Sheet, Text, TextField, TitleBar } fr
 /**
  * Membership (candidate app journey screen 6, B5.1b): shown when free
  * limits are used. No price in the app. iPhone: "Email me the link" (or
- * Continue on reos.com when REOS switches it on); Android shows the same
+ * Continue on realpod.app when REOS switches it on); Android shows the same
  * words without a link. A school, brokerage or association's code unlocks a
  * sponsored seat at once. A purchase on the web unlocks this screen within
  * seconds of coming back to the app.

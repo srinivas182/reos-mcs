@@ -64,7 +64,7 @@ describe('Goals and rewards on the phone (A13.3a: screens 111 and 112)', () => {
     expect(screen.getByText('5 of 5 · 20 points')).toBeTruthy();
     expect(screen.getByText('Meet every goal for a 25-point bonus and keep your streak going.')).toBeTruthy();
     await fireEvent.press(screen.getByLabelText('Share my streak'));
-    expect(share).toHaveBeenCalledWith({ message: "I'm on a 4-day streak of meeting my daily goals on REOS." });
+    expect(share).toHaveBeenCalledWith({ message: "I'm on a 4-day streak of meeting my daily goals on RealPod." });
     await fireEvent.press(screen.getByText('Your points'));
     expect(router.push).toHaveBeenCalledWith('/rewards');
   });
@@ -75,9 +75,9 @@ describe('Goals and rewards on the phone (A13.3a: screens 111 and 112)', () => {
     await render(wrap(<RewardsScreen />));
 
     expect(await screen.findByText('Daily goal: Conversations')).toBeTruthy();
-    expect(screen.getByText('3,120 points · worth $31.20 inside REOS')).toBeTruthy();
+    expect(screen.getByText('3,120 points · worth $31.20 inside RealPod')).toBeTruthy();
     await fireEvent.press(screen.getByLabelText('Use 1500 points'));
     await waitFor(() => expect(mockApi.POST).toHaveBeenCalledWith('/rewards/redeem', { body: { price: 11 } }));
-    expect(await screen.findByText('1,620 points · worth $16.20 inside REOS')).toBeTruthy();
+    expect(await screen.findByText('1,620 points · worth $16.20 inside RealPod')).toBeTruthy();
   });
 });

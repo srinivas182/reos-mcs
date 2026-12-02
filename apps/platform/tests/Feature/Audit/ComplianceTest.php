@@ -185,14 +185,14 @@ describe('the audit log (screen 71)', function () {
             ->properties->toBe(['filters' => ['group' => 'brand']]);
     });
 
-    it('is for REOS super admins with a recent password confirmation', function () {
+    it('is for RealPod super admins with a recent password confirmation', function () {
         $this->actingAs(User::factory()->withRole(Role::Broker)->withTwoFactor()->create())->withSession(['auth.password_confirmed_at' => time()])
             ->get('/admin/compliance')->assertForbidden();
         $this->actingAs(complianceOps())->withSession(['auth.password_confirmed_at' => null])->get('/admin/compliance')->assertRedirect();
     });
 });
 
-it('has a label for every audit action REOS records', function () {
+it('has a label for every audit action RealPod records', function () {
     $labels = json_decode((string) file_get_contents(base_path('../../packages/i18n/src/locales/en.json')), true)['tenants']['audit']['actions'];
     $missing = [];
 

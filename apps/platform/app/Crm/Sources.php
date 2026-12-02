@@ -17,7 +17,7 @@ final readonly class Sources
     {
         return match (true) {
             $source === Contacts::PHONE => __('crm.sources.phone'),
-            $source === Contacts::REOS => 'REOS',
+            $source === Contacts::REOS => 'RealPod',
             str_starts_with($source, 'csv-') => $this->csv((int) substr($source, 4)),
             default => $this->catalogue->find($source)->name ?? $source,
         };

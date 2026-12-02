@@ -209,7 +209,7 @@ describe('Authorize.net (sandbox)', function () {
         $this->actingAs($this->ops)->put('/admin/gateways/authorize-net', ['states' => ['TX'], 'used_for' => ['package'], 'is_default' => true, 'tenant_accounts' => false]);
     });
 
-    it('posts the buyer to the Accept Hosted page with its token (card data never touches REOS)', function () {
+    it('posts the buyer to the Accept Hosted page with its token (card data never touches RealPod)', function () {
         Http::fake(['apitest.authorize.net/*' => Http::response("\xEF\xBB\xBF".json_encode(['token' => 'tok_123', 'messages' => ['resultCode' => 'Ok']]))]);
 
         $this->actingAs($this->sofia)->postJson("/checkout/{$this->complete->id}", ['postal_code' => '78701'])->assertCreated()

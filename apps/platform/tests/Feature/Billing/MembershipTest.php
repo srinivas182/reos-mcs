@@ -39,7 +39,7 @@ describe('the Membership screen (candidate screen 6)', function () {
         Notification::assertSentTo($this->sofia, MembershipLink::class);
     });
 
-    it('links to reos.com once the super admin switches it on, without an app release', function () {
+    it('links to realpod.app once the super admin switches it on, without an app release', function () {
         $this->actingAs($this->ops)->put('/admin/plans/ios-buy-link', ['mode' => 'link'])->assertRedirect();
         expect(AuditEvent::query()->where('action', 'platform.setting_changed')->sole()->properties)->toBe(['from' => 'email', 'to' => 'link']);
 
@@ -48,7 +48,7 @@ describe('the Membership screen (candidate screen 6)', function () {
 });
 
 describe('sponsor codes', function () {
-    it('lets REOS issue a code on the tenant Plan tab, and shows who used it', function () {
+    it('lets RealPod issue a code on the tenant Plan tab, and shows who used it', function () {
         $this->actingAs($this->ops)->withSession(['auth.password_confirmed_at' => time()])->post("/admin/tenants/{$this->school->id}/codes", ['product_id' => $this->complete->id, 'state' => 'TX', 'seats' => 2, 'access_months' => 12])->assertRedirect();
         $code = SponsorCode::query()->sole();
         expect($code->code)->toStartWith('TEX-')->and(strlen($code->code))->toBe(10);

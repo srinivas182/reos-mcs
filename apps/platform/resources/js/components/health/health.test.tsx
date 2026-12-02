@@ -29,7 +29,7 @@ describe('Platform health (B18.2)', () => {
         expect(
             screen.getByText('Paused for everyone: SkySlope'),
         ).toBeInTheDocument();
-        expect(screen.getByText('Paused by REOS')).toBeInTheDocument();
+        expect(screen.getByText('Paused by RealPod')).toBeInTheDocument();
         expect(screen.getByText(/2 failures in a row/)).toBeInTheDocument();
         expect(
             screen.getByRole('link', { name: 'Manage Follow Up Boss' }),

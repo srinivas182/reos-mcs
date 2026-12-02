@@ -65,7 +65,7 @@ export default function Billing({
     }[];
 }) {
     const { t, i18n } = useTranslation();
-    // A code checked on reos.com/packages comes here filled in (A8.3b).
+    // A code checked on realpod.app/packages comes here filled in (A8.3b).
     const prefill =
         new URLSearchParams(usePage().url.split('?')[1] ?? '').get('code') ??
         undefined;

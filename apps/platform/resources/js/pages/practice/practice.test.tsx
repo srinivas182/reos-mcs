@@ -755,7 +755,7 @@ describe('Ask why and the weekly report (screens 45 and 55, A9.2e)', () => {
                 reply({
                     ...reportShares,
                     school: true,
-                    link: 'https://reos.com/reports/1b6e',
+                    link: 'https://realpod.app/reports/1b6e',
                 }),
             );
         render(
@@ -790,7 +790,7 @@ describe('Ask why and the weekly report (screens 45 and 55, A9.2e)', () => {
             }),
         );
         expect(
-            await screen.findByText('https://reos.com/reports/1b6e'),
+            await screen.findByText('https://realpod.app/reports/1b6e'),
         ).toBeInTheDocument();
         expect(
             screen.getByRole('button', { name: 'Copy the link' }),

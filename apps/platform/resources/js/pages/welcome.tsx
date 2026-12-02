@@ -4,7 +4,7 @@ import { RolePicker } from '@/components/role-picker';
 import { liveStateWording } from '@/lib/live-states';
 
 /**
- * reos.com home page (web journey screen 1): what REOS is, the role picker,
+ * realpod.app home page (web journey screen 1): what REOS is, the role picker,
  * a sample AI lesson and key numbers.
  */
 export default function Welcome() {

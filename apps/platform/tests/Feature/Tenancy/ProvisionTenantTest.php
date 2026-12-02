@@ -47,7 +47,7 @@ function associationSpec(array $overrides = []): array
         'type' => 'association',
         'plan' => 'association',
         'states' => ['TX'],
-        'brand' => ['app_label' => 'Gulf Coast REALTORS®', 'email_from_name' => 'Gulf Coast REALTORS® on REOS'],
+        'brand' => ['app_label' => 'Gulf Coast REALTORS®', 'email_from_name' => 'Gulf Coast REALTORS® on RealPod'],
         'domain' => 'learn.gulfcoastrealtors.org',
         'members' => 'members.csv',
         'invite' => [['role' => 'association_admin', 'file' => 'admins.csv']],
@@ -76,14 +76,14 @@ function counts(): array
 }
 
 beforeEach(function () {
-    $this->ops = User::factory()->withRole(Role::SuperAdmin)->create(['email' => 'ops@reos.com']);
+    $this->ops = User::factory()->withRole(Role::SuperAdmin)->create(['email' => 'ops@realpod.app']);
 });
 
 it('previews a new tenant step by step, keeping nothing and sending nothing', function () {
     Notification::fake();
     $before = counts();
 
-    $this->artisan('reos:tenants:provision', ['file' => tenantFile(associationSpec(), associationFiles()), '--as' => 'ops@reos.com', '--dry-run' => true])
+    $this->artisan('reos:tenants:provision', ['file' => tenantFile(associationSpec(), associationFiles()), '--as' => 'ops@realpod.app', '--dry-run' => true])
         ->expectsOutputToContain('Would create association "Gulf Coast REALTORS®" at gulf-coast-realtors.')
         ->expectsOutputToContain('Would update app_label, email_from_name')
         ->expectsOutputToContain('Would add learn.gulfcoastrealtors.org')
@@ -99,7 +99,7 @@ it('previews a new tenant step by step, keeping nothing and sending nothing', fu
 it('provisions it with the back office’s own services, audited as the super admin', function () {
     Notification::fake();
 
-    $this->artisan('reos:tenants:provision', ['file' => tenantFile(associationSpec(), associationFiles()), '--as' => 'ops@reos.com'])
+    $this->artisan('reos:tenants:provision', ['file' => tenantFile(associationSpec(), associationFiles()), '--as' => 'ops@realpod.app'])
         ->expectsOutputToContain('Created association "Gulf Coast REALTORS®"')
         ->expectsOutputToContain('Added learn.gulfcoastrealtors.org')
         ->expectsOutputToContain('Invited 1')
@@ -120,10 +120,10 @@ it('provisions it with the back office’s own services, audited as the super ad
 it('changes only what differs when a file runs again', function () {
     Notification::fake();
     $file = tenantFile(associationSpec(), associationFiles());
-    $this->artisan('reos:tenants:provision', ['file' => $file, '--as' => 'ops@reos.com'])->assertSuccessful();
+    $this->artisan('reos:tenants:provision', ['file' => $file, '--as' => 'ops@realpod.app'])->assertSuccessful();
     $before = counts();
 
-    $this->artisan('reos:tenants:provision', ['file' => $file, '--as' => 'ops@reos.com'])
+    $this->artisan('reos:tenants:provision', ['file' => $file, '--as' => 'ops@realpod.app'])
         ->expectsOutputToContain('exists (#')
         ->expectsOutputToContain('Plan, states, features and limits match the file')
         ->expectsOutputToContain('learn.gulfcoastrealtors.org is added')
@@ -139,9 +139,9 @@ it('changes only what differs when a file runs again', function () {
 it('provisions nothing when any step would fail', function () {
     Notification::fake();
     $before = counts();
-    $spec = associationSpec(['domain' => 'gulf.reos.com']);
+    $spec = associationSpec(['domain' => 'gulf.realpod.app']);
 
-    $this->artisan('reos:tenants:provision', ['file' => tenantFile($spec, associationFiles()), '--as' => 'ops@reos.com'])
+    $this->artisan('reos:tenants:provision', ['file' => tenantFile($spec, associationFiles()), '--as' => 'ops@realpod.app'])
         ->expectsOutputToContain(__('domains.errors.reos'))
         ->expectsOutputToContain('Nothing was provisioned')
         ->assertFailed();
@@ -156,31 +156,31 @@ it('says which seats, people and lines are the problem before anything runs', fu
         'invite' => [['role' => 'agent', 'people' => ['Ana Torres, ana@example.com', 'Ben Ortiz, ben@example.com']]],
     ];
 
-    $this->artisan('reos:tenants:provision', ['file' => tenantFile($spec), '--as' => 'ops@reos.com', '--dry-run' => true])
+    $this->artisan('reos:tenants:provision', ['file' => tenantFile($spec), '--as' => 'ops@realpod.app', '--dry-run' => true])
         ->expectsOutputToContain('Invite agent')
         ->assertFailed();
 
     $spec['invite'][0]['people'][] = 'just a name';
     $spec['seats'] = 10;
-    $this->artisan('reos:tenants:provision', ['file' => tenantFile($spec), '--as' => 'ops@reos.com', '--dry-run' => true])
+    $this->artisan('reos:tenants:provision', ['file' => tenantFile($spec), '--as' => 'ops@realpod.app', '--dry-run' => true])
         ->expectsOutputToContain('1 lines have no email or phone: just a name')
         ->assertFailed();
 });
 
 it('refuses a file with unknown settings, missing files or the wrong person', function () {
-    $this->artisan('reos:tenants:provision', ['file' => tenantFile([...associationSpec(), 'colour' => 'blue', 'members' => 'missing.csv']), '--as' => 'ops@reos.com', '--dry-run' => true])
+    $this->artisan('reos:tenants:provision', ['file' => tenantFile([...associationSpec(), 'colour' => 'blue', 'members' => 'missing.csv']), '--as' => 'ops@realpod.app', '--dry-run' => true])
         ->expectsOutputToContain("colour isn't a tenant setting.")
         ->expectsOutputToContain("Can't read missing.csv next to the tenant file.")
         ->assertFailed();
 
     $brokerage = ['name' => 'Bayou Realty', 'type' => 'brokerage', 'plan' => 'brokerage', 'states' => ['TX'], 'members' => 'members.csv'];
-    $this->artisan('reos:tenants:provision', ['file' => tenantFile($brokerage, associationFiles()), '--as' => 'ops@reos.com', '--dry-run' => true])
+    $this->artisan('reos:tenants:provision', ['file' => tenantFile($brokerage, associationFiles()), '--as' => 'ops@realpod.app', '--dry-run' => true])
         ->expectsOutputToContain('members:')
         ->assertFailed();
 
     $broker = User::factory()->withRole(Role::Broker)->create(['email' => 'linda@example.com']);
     $this->artisan('reos:tenants:provision', ['file' => tenantFile(associationSpec(), associationFiles()), '--as' => $broker->email, '--dry-run' => true])
-        ->expectsOutputToContain("linda@example.com isn't a REOS super admin.")
+        ->expectsOutputToContain("linda@example.com isn't a RealPod super admin.")
         ->assertFailed();
     $this->artisan('reos:tenants:provision', ['file' => tenantFile(associationSpec(), associationFiles()), '--dry-run' => true])
         ->expectsOutputToContain('--as=')

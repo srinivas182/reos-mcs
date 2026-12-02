@@ -45,7 +45,7 @@ Production runs in **us-east-1**, and recovery runs in **us-west-2**. Items mark
 | 5–35 | Restore PostgreSQL in us-west-2 from the replicated backups, to the latest restorable time. Note that time: it is the RPO | On-call |
 | 5–25 | **At the same time:** bring up the us-west-2 stack from infrastructure code, with the replicated images and secrets, pointed at the replica bucket | On-call (second) |
 | 35–45 | Check the restored database: `php artisan reos:dr:verify` against the last nightly fingerprint, `migrate:status`, then `reos:tenancy:check` | On-call |
-| 45–50 | Move DNS (reos.com and tenant domains) to us-west-2. Records carry a 60-second TTL so the move takes effect quickly (AWS phase) | On-call |
+| 45–50 | Move DNS (realpod.app and tenant domains) to us-west-2. Records carry a 60-second TTL so the move takes effect quickly (AWS phase) | On-call |
 | 50–60 | Smoke test as each role (sign in, open a deal, take a lesson). Start the scheduler and workers. Watch `/api/v1/health/scheduler` | On-call |
 | 60 | Post "restored" on the status page. Record the drill or incident with `reos:backup:record drill --detail='{"rto_seconds": …, "rpo_seconds": …}'` | Incident lead |
 

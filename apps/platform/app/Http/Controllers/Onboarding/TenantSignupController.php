@@ -19,7 +19,7 @@ use Inertia\Inertia;
 use Inertia\Response;
 
 /**
- * "Start your brokerage" and "Start your school" on reos.com (A6.1b, the
+ * "Start your brokerage" and "Start your school" on realpod.app (A6.1b, the
  * Sprint 6 gate): name the organisation, pick its states and a plan, then
  * pay on the web; the tenant is ready the moment the payment lands.
  */

@@ -13,7 +13,7 @@
       "distribution": "internal",
       "channel": "preview",
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://preview.reos.com"
+        "EXPO_PUBLIC_API_URL": "https://preview.realpod.app"
       },
       "android": {
         "buildType": "apk"
@@ -23,7 +23,7 @@
       "autoIncrement": true,
       "channel": "production",
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://reos.com"
+        "EXPO_PUBLIC_API_URL": "https://realpod.app"
       }
     }
   },

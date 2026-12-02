@@ -33,7 +33,7 @@ final readonly class SponsorCodes
 
     public function create(Organisation $sponsor, Product $product, string $state, int $seats, ?int $accessMonths, ?CarbonInterface $expiresAt, User $actor): SponsorCode
     {
-        $prefix = Str::upper(Str::substr((string) preg_replace('/[^A-Za-z]/', '', $sponsor->name), 0, 3)) ?: 'REOS';
+        $prefix = Str::upper(Str::substr((string) preg_replace('/[^A-Za-z]/', '', $sponsor->name), 0, 3)) ?: 'RealPod';
 
         do {
             $code = $prefix.'-'.collect(range(1, 6))->map(static fn (): string => self::ALPHABET[random_int(0, strlen(self::ALPHABET) - 1)])->implode('');
@@ -70,7 +70,7 @@ final readonly class SponsorCodes
     /** "Enter a code": the person gets the product's access, once per code, while seats last. */
     /**
      * What a code covers, before signing in to use it ("Have a code?" on
-     * reos.com, A8.3b; screen 11's facts). Nothing is used up.
+     * realpod.app, A8.3b; screen 11's facts). Nothing is used up.
      *
      * @return array{code: string, sponsor: string, product: string, state: string, months: int|null, expires_at: string|null}
      *

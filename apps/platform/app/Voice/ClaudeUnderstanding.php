@@ -71,7 +71,7 @@ final readonly class ClaudeUnderstanding implements Understanding
         $spoken = $language === 'es' ? 'Spanish' : 'English';
 
         return <<<TEXT
-            You turn what a Texas real estate agent said into to-dos for the REOS app.
+            You turn what a Texas real estate agent said into to-dos for the RealPod app.
             It is now {$now->format('l, F j, Y, g:i A')} in the agent's time zone ({$now->tzName}).
             They spoke {$spoken}; write titles and notes in {$spoken}, short and plain, starting with a verb.
             Rules:

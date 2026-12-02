@@ -72,11 +72,11 @@ describe('The morning brief on the phone (A11.1c: screen 184)', () => {
     expect(router.push).toHaveBeenCalledWith({ pathname: '/deals/[uuid]', params: { uuid: 'd-oak' } });
   });
 
-  it('opens from "Hey Siri/Google, play my REOS brief"', () => {
+  it('opens from "Hey Siri/Google, play my RealPod brief"', () => {
     const plugin = jest.requireActual<{ swift: () => string; shortcutsXml: (pkg: string) => string }>('../../plugins/with-quiz-shortcut');
     expect(plugin.swift()).toContain('"Play my \\(.applicationName) brief"');
-    expect(plugin.swift()).toContain('reos://agent/brief');
-    expect(plugin.shortcutsXml('com.reos.app')).toContain('android:data="reos://agent/brief"');
+    expect(plugin.swift()).toContain('realpod://agent/brief');
+    expect(plugin.shortcutsXml('app.realpod')).toContain('android:data="realpod://agent/brief"');
   });
 
   it('changes the time and what it covers', async () => {

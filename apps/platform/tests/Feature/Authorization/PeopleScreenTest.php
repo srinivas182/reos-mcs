@@ -20,7 +20,7 @@ uses(RefreshDatabase::class);
 /** A super admin with two-step who confirmed their password just now. */
 function peopleAdmin(object $test): User
 {
-    $admin = User::factory()->superAdmin()->create(['name' => 'REOS Operations']);
+    $admin = User::factory()->superAdmin()->create(['name' => 'RealPod Operations']);
     $test->actingAs($admin)->withSession(['auth.password_confirmed_at' => time()]);
 
     return $admin;
@@ -70,7 +70,7 @@ describe('People screen', function () {
                 ->where('roleOptions.0.organisationTypes', ['school', 'platform'])
                 ->has('activity', 1)
                 ->where('activity.0.action', 'role.granted')
-                ->where('activity.0.actor', 'REOS Operations'));
+                ->where('activity.0.actor', 'RealPod Operations'));
     });
 
     it('grants and removes roles, audited with who did it', function () {

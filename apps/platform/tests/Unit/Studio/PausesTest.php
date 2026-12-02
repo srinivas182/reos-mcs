@@ -17,6 +17,6 @@ it('keeps everything when there are no pauses, or when it would leave almost not
         ->and(Pauses::keep("silence_start: 3.0\n", 4.0))->toBe([[0.0, 3.15]]);
 });
 
-it('has REOS-made tracks and none', function () {
+it('has RealPod-made tracks and none', function () {
     expect(Music::expression('calm'))->toContain('sin(')->and(Music::expression('bright'))->toContain('exp(')->and(Music::expression('none'))->toBeNull();
 });

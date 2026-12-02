@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Schema;
 
 /**
  * The agent's public page (B10.2b): their MLS listings with each MLS's
- * display rules applied, at reos.com/agent/{handle}. Off until the agent
+ * display rules applied, at realpod.app/agent/{handle}. Off until the agent
  * publishes it.
  */
 return new class extends Migration

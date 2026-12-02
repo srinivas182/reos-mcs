@@ -10,7 +10,7 @@ use App\Models\User;
 use Illuminate\Contracts\Session\Session;
 
 /**
- * What a visitor chose on reos.com before having an account: their path, state
+ * What a visitor chose on realpod.app before having an account: their path, state
  * and free-quiz answers. It lives in the session (the phone keeps the same
  * draft on the device) and is saved to the account at the first sign-in or
  * sign-up, then forgotten.

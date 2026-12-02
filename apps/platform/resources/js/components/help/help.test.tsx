@@ -100,7 +100,7 @@ describe('Help centre (B20.2a)', () => {
             'STRONG',
         );
         expect(
-            screen.getByRole('link', { name: /Getting started with REOS/ }),
+            screen.getByRole('link', { name: /Getting started with RealPod/ }),
         ).toBeInTheDocument();
     });
 });

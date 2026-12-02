@@ -67,7 +67,7 @@ export default function AskScreen() {
   const messages = thread?.messages ?? [];
   const lastAnswer = [...messages].reverse().find((m) => m.role === 'answer');
   const purpose = pack?.candidate ? t('ask.purposeCandidate') : t('ask.purpose');
-  // Screen k10: free monthly credits for questions beyond the course, then the sponsor, then credits bought on reos.com.
+  // Screen k10: free monthly credits for questions beyond the course, then the sponsor, then credits bought on realpod.app.
   const credits =
     pack?.candidate && pack.free_monthly !== null
       ? [t('ask.beyondLeft', { left: pack.free_left ?? 0, monthly: pack.free_monthly }), pack.sponsor ? t('ask.sponsorNext', { sponsor: pack.sponsor }) : null, pack.credits_left > 0 ? t('ask.ownLeft', { credits: pack.credits_left }) : null]

@@ -24,7 +24,7 @@ function browserSignIn(object $test, string $challenge, string $email = 'sofia.r
     $final = $test->get($back->headers->get('Location'));
 
     $location = $final->headers->get('Location');
-    expect($location)->toStartWith('reos://auth?code=');
+    expect($location)->toStartWith('realpod://auth?code=');
     parse_str(parse_url($location, PHP_URL_QUERY), $app);
 
     return $app['code'];
@@ -87,7 +87,7 @@ it('sends failures back to the app with a reason', function () {
     $this->get('/auth/google/redirect?app_challenge='.$challenge);
 
     $this->get('/integrations/google-sign-in/callback?state=forged')
-        ->assertRedirect('reos://auth?error=identity.errors.invalidToken');
+        ->assertRedirect('realpod://auth?error=identity.errors.invalidToken');
 });
 
 it('tells the app which sign-in buttons to show', function () {

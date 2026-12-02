@@ -60,7 +60,7 @@ describe('Me › Privacy (A6.3)', () => {
     await waitFor(() => expect(screen.getByText('AI help with your own data: consent withdrawn.')).toBeOnTheScreen());
   });
 
-  it('opens the terms and privacy notice on reos.com', async () => {
+  it('opens the terms and privacy notice on realpod.app', async () => {
     const { openLegal } = jest.requireMock('@/lib/consents') as { openLegal: jest.Mock };
     await renderScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Privacy notice' }));

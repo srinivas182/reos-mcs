@@ -185,7 +185,7 @@ final readonly class SalesforceDriver implements ConnectorDriver, CreatesTasks, 
         [$instance] = self::split($token);
         $base = $instance.'/services/data/'.self::VERSION.'/sobjects';
         $note = $this->json($this->http($token)->post($base.'/ContentNote', [
-            'Title' => mb_substr((string) strtok(trim($body), "\n"), 0, 80) ?: 'REOS note',
+            'Title' => mb_substr((string) strtok(trim($body), "\n"), 0, 80) ?: 'RealPod note',
             'Content' => base64_encode(nl2br(htmlspecialchars($body, ENT_QUOTES | ENT_HTML5), false)),
         ]));
         $id = $note['id'] ?? null;

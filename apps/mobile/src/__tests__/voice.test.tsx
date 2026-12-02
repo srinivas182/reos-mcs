@@ -149,7 +149,7 @@ describe('Voice capture and the confirm card (agent app journey, Today; B4.3b)',
     ]);
     expect(Notifications.scheduleNotificationAsync).toHaveBeenCalledWith({
       identifier: `reos.todo.${saved.body.client_id}`,
-      content: expect.objectContaining({ title: 'REOS to-do', body: 'Call Maria', categoryIdentifier: TODO_CATEGORY, data: { kind: 'todo', clientId: saved.body.client_id, id: 7, title: 'Call Maria' } }),
+      content: expect.objectContaining({ title: 'RealPod to-do', body: 'Call Maria', categoryIdentifier: TODO_CATEGORY, data: { kind: 'todo', clientId: saved.body.client_id, id: 7, title: 'Call Maria' } }),
       trigger: { type: 'date', date: new Date('2026-11-21T22:00:00Z'), channelId: 'todos' },
     });
     expect(await screen.findByText('To-do saved.')).toBeOnTheScreen();
@@ -194,7 +194,7 @@ describe('Voice capture and the confirm card (agent app journey, Today; B4.3b)',
     await wrap(<VoiceCaptureSheet mode="voice" onClose={jest.fn()} onSaved={jest.fn()} />);
     await say('Remind me to call Maria at 4');
 
-    await waitFor(() => expect(screen.getByText(/No signal: REOS read this on your phone/)).toBeOnTheScreen());
+    await waitFor(() => expect(screen.getByText(/No signal: RealPod read this on your phone/)).toBeOnTheScreen());
     await fireEvent.press(screen.getByRole('button', { name: 'Save to-do' }));
 
     await waitFor(() => expect(queued()).toHaveLength(1));
@@ -221,7 +221,7 @@ describe('Voice capture and the confirm card (agent app journey, Today; B4.3b)',
     speech.ExpoSpeechRecognitionModule.requestPermissionsAsync!.mockResolvedValueOnce({ granted: false });
     await wrap(<VoiceCaptureSheet mode="voice" onClose={jest.fn()} onSaved={jest.fn()} />);
 
-    expect(await screen.findByText(/REOS needs the microphone and speech recognition/)).toBeOnTheScreen();
+    expect(await screen.findByText(/RealPod needs the microphone and speech recognition/)).toBeOnTheScreen();
     expect(speech.ExpoSpeechRecognitionModule.start).not.toHaveBeenCalled();
     await fireEvent.press(screen.getByRole('button', { name: 'Type it instead' }));
     expect(screen.getByLabelText('What to do')).toBeOnTheScreen();
@@ -327,7 +327,7 @@ describe('The "Add a to-do" home-screen shortcut (B4.3b)', () => {
 
     await rerender({ signedIn: true });
     expect(QuickActions.setItems).toHaveBeenLastCalledWith([
-      { id: 'reos.voice', title: 'Add a to-do', subtitle: 'Say it, REOS saves it', icon: 'symbol:mic.fill', params: { href: '/voice' } },
+      { id: 'reos.voice', title: 'Add a to-do', subtitle: 'Say it, RealPod saves it', icon: 'symbol:mic.fill', params: { href: '/voice' } },
       { id: 'reos.quiz', title: 'Quiz me', subtitle: 'Hands-free voice quiz', icon: 'symbol:headphones', params: { href: '/practice/hands-free' } },
     ]);
   });

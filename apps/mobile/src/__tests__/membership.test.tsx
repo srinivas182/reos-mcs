@@ -44,30 +44,30 @@ describe('Membership (candidate screen 6)', () => {
 
     expect(await screen.findByText('180 hours of qualifying courses')).toBeTruthy();
     expect(screen.queryByText(/\$/)).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Continue on reos.com' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Continue on realpod.app' })).toBeNull();
 
     await fireEvent.press(screen.getByRole('button', { name: 'Email me the link' }));
     expect(mockApi.POST).toHaveBeenCalledWith('/me/membership/email-link');
     expect(await screen.findByText('Sent to sofia@example.com. Open it on any device to choose a plan.')).toBeTruthy();
   });
 
-  it('links to reos.com when REOS switches it on', async () => {
-    mockApi.GET.mockResolvedValue(ok(membership({ ios_buy_link: 'link', buy_url: 'https://reos.com/packages/TX' })));
+  it('links to realpod.app when RealPod switches it on', async () => {
+    mockApi.GET.mockResolvedValue(ok(membership({ ios_buy_link: 'link', buy_url: 'https://realpod.app/packages/TX' })));
 
     await wrap(<MembershipScreen />);
-    await fireEvent.press(await screen.findByRole('button', { name: 'Continue on reos.com' }));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Continue on realpod.app' }));
 
-    expect(WebBrowser.openBrowserAsync).toHaveBeenCalledWith('https://reos.com/packages/TX');
+    expect(WebBrowser.openBrowserAsync).toHaveBeenCalledWith('https://realpod.app/packages/TX');
   });
 
   it('shows the same words without a link on Android', async () => {
     setOs('android');
-    mockApi.GET.mockResolvedValue(ok(membership({ ios_buy_link: 'link', buy_url: 'https://reos.com/packages/TX' })));
+    mockApi.GET.mockResolvedValue(ok(membership({ ios_buy_link: 'link', buy_url: 'https://realpod.app/packages/TX' })));
 
     await wrap(<MembershipScreen />);
 
-    expect(await screen.findByText(/Plans are chosen on reos.com in any browser/)).toBeTruthy();
-    expect(screen.queryByRole('button', { name: 'Continue on reos.com' })).toBeNull();
+    expect(await screen.findByText(/Plans are chosen on realpod.app in any browser/)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Continue on realpod.app' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Email me the link' })).toBeNull();
   });
 

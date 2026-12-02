@@ -119,7 +119,7 @@ describe('the phone player (screen 25)', () => {
     });
 
     expect(await screen.findByText('1 h 12 m of 2 h counted')).toBeTruthy();
-    expect(screen.getByText("REOS isn't on screen, so time isn't counting. Come back to keep going.")).toBeTruthy();
+    expect(screen.getByText("RealPod isn't on screen, so time isn't counting. Come back to keep going.")).toBeTruthy();
     expect(mockApi.POST).toHaveBeenCalledWith('/learn/lessons/{lesson}/heartbeat', expect.objectContaining({ params: { path: { lesson: 7 } }, body: expect.objectContaining({ playing: false, visible: true }) }));
   });
 

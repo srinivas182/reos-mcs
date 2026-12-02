@@ -51,7 +51,7 @@ describe('ToolCard (web journey screen 19)', () => {
         );
     });
 
-    it('asks to sign in again when the tool stopped accepting REOS', () => {
+    it('asks to sign in again when the tool stopped accepting RealPod', () => {
         render(
             <ToolCard
                 tool={tool({ connected: 1 })}

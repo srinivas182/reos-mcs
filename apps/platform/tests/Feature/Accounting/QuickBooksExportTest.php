@@ -110,7 +110,7 @@ it('posts a journal entry to Intuit with a fresh token', function () {
         'sandbox-quickbooks.api.intuit.com/*' => Http::response(['JournalEntry' => ['Id' => '146']]),
     ]);
     $connection = new AccountingConnection(['realm_id' => '4620816365', 'refresh_token' => 'old-refresh', 'token_expires_at' => now()->subMinute()]);
-    $entry = new JournalEntry(CarbonImmutable::parse('2026-11-20'), 'REOS-1', 'Split sheet', [
+    $entry = new JournalEntry(CarbonImmutable::parse('2026-11-20'), 'RealPod-1', 'Split sheet', [
         ['account' => '35', 'posting' => 'Debit', 'cents' => 1000, 'description' => 'In'],
         ['account' => '81', 'posting' => 'Credit', 'cents' => 1000, 'description' => 'Out'],
     ]);

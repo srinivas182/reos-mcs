@@ -115,7 +115,7 @@ final class FollowUpBossSimulator implements ConnectorDriver, ConnectsWithApiKey
     {
         $this->authorise($connection);
 
-        return self::write($connection, 'notes', null, ['personId' => $personId, 'subject' => 'REOS', 'body' => $body])->external_id;
+        return self::write($connection, 'notes', null, ['personId' => $personId, 'subject' => 'RealPod', 'body' => $body])->external_id;
     }
 
     public function createPerson(Connection $connection, string $token, array $person): string

@@ -29,7 +29,7 @@ use Tests\TestCase;
 uses(RefreshDatabase::class);
 
 /** Single sign-on (A4.2c, journey screens 2 and 57). */
-const TR = 'http://texas-realtors.reos.com';
+const TR = 'http://texas-realtors.realpod.app';
 
 function ssoAssociation(): Organisation
 {
@@ -109,7 +109,7 @@ function oidcAnswer(TestCase $test, string $authorizeUrl, string $email, ?string
 }
 
 describe('setting it up (screen 57)', function () {
-    it('saves SAML from an uploaded metadata file, shows REOS’s values, and audits without secrets', function () {
+    it('saves SAML from an uploaded metadata file, shows RealPod’s values, and audits without secrets', function () {
         $tr = ssoAssociation();
         $karen = ssoAdmin($tr);
         $xml = app(TestIdentityProvider::class)->samlMetadata();
@@ -205,7 +205,7 @@ describe('setting it up (screen 57)', function () {
         expect(ssoSettings($tr))->toBeNull();
     });
 
-    it('publishes REOS’s SAML metadata for the provider’s admin', function () {
+    it('publishes RealPod’s SAML metadata for the provider’s admin', function () {
         ssoAssociation();
 
         $this->get(TR.'/sso/texas-realtors/metadata')->assertOk()
@@ -273,8 +273,8 @@ describe('signing in (journey screen 2)', function () {
         $this->get(TR.'/login')->assertInertia(fn (Assert $page) => $page
             ->where('sso.name', 'Texas REALTORS®')
             ->where('sso.url', TR.'/sso/texas-realtors/start'));
-        $this->get('http://lone-star.reos.com/login')->assertInertia(fn (Assert $page) => $page->where('sso.url', 'http://lone-star.reos.com/sso/texas-realtors/start'));
-        $this->get('http://reos.com/login')->assertInertia(fn (Assert $page) => $page->where('sso', null));
+        $this->get('http://lone-star.realpod.app/login')->assertInertia(fn (Assert $page) => $page->where('sso.url', 'http://lone-star.realpod.app/sso/texas-realtors/start'));
+        $this->get('http://realpod.app/login')->assertInertia(fn (Assert $page) => $page->where('sso', null));
     });
 
     it('creates a member account on a first SAML sign-in, then signs the same person in again', function () {
@@ -306,13 +306,13 @@ describe('signing in (journey screen 2)', function () {
         ssoOn($this, $tr, SsoProtocol::Oidc);
 
         // Starts on the brokerage's address, hops to the association's for the provider.
-        $hop = $this->get('http://lone-star.reos.com/sso/texas-realtors/start');
+        $hop = $this->get('http://lone-star.realpod.app/sso/texas-realtors/start');
         expect((string) $hop->headers->get('Location'))->toStartWith(TR.'/sso/texas-realtors/start?hop=');
         $toIdp = followSso($this, $hop);
 
         $back = oidcAnswer($this, (string) $toIdp->headers->get('Location'), 'JAMES@lonestar.example', 'James Carter');
         $ticket = (string) $back->headers->get('Location');
-        expect($ticket)->toStartWith('http://lone-star.reos.com/sso/complete/');
+        expect($ticket)->toStartWith('http://lone-star.realpod.app/sso/complete/');
 
         $this->get($ticket)->assertRedirect();
         $this->assertAuthenticatedAs($james);

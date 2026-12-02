@@ -33,7 +33,7 @@ export const Today: Story = {
             canvas.getByRole('button', { name: 'Share my streak' }),
         );
         await expect(args.onShare).toHaveBeenCalledWith(
-            "I'm on a 4-day streak of meeting my daily goals on REOS.",
+            "I'm on a 4-day streak of meeting my daily goals on RealPod.",
         );
     },
 };

@@ -1,7 +1,7 @@
 /**
  * Joining the provider network on the phone (B15.1, provider screen 2):
  * the categories, their licence step and profile fields come from the super
- * admin's settings on reos.com.
+ * admin's settings on realpod.app.
  */
 import type { paths } from '@reos/api-client';
 
@@ -123,7 +123,7 @@ export async function removeArea(id: number): Promise<Onboarding> {
   return data ? data.data : fail(error);
 }
 
-/** Starts the plan's checkout; the phone opens it on reos.com. */
+/** Starts the plan's checkout; the phone opens it on realpod.app. */
 export async function startPlan(tier: Plan['tier']): Promise<string> {
   const { data, error } = await api().POST('/provider/join/plan', { body: { tier } });
 

@@ -93,7 +93,7 @@ describe('consent', function () {
 
         $this->james->fresh()?->notify(new StateWentLive($this->state));
         expect(texts()[0])->toMatchArray(['to' => '+15125550100'])
-            ->and(texts()[0]['body'])->toBe('REOS: REOS is now live in Louisiana. Reply STOP to stop.');
+            ->and(texts()[0]['body'])->toBe('RealPod: RealPod is now live in Louisiana. Reply STOP to stop.');
 
         // STOP by text withdraws consent; nothing more goes.
         $this->post('/webhooks/twilio-sms', ['From' => '+15125550100', 'Body' => 'Stop'])->assertOk()->assertSee('<Response></Response>', false);
@@ -113,7 +113,7 @@ describe('consent', function () {
     it('answers HELP', function () {
         $this->post('/webhooks/twilio-sms', ['From' => '+15125550100', 'Body' => 'help'])->assertOk()
             ->assertHeader('Content-Type', 'text/xml; charset=utf-8')
-            ->assertSee('<Message>REOS alerts: get help at reos.com/help', false);
+            ->assertSee('<Message>RealPod alerts: get help at realpod.app/help', false);
     });
 
     it('turns texts on from the phone, and from Privacy too', function () {

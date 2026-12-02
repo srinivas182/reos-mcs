@@ -39,7 +39,7 @@ final class ConnectionController extends Controller
      *
      * Returns the tool's sign-in address. Open it in a secure browser sheet;
      * after signing in, the tool comes back to REOS, which returns to
-     * `reos://connections?outcome=connected|cancelled|failed&integration=…`.
+     * `realpod://connections?outcome=connected|cancelled|failed&integration=…`.
      *
      * Tools connected with the person's own API key (Follow Up Boss) take
      * `api_key` instead: the key is checked with the tool at once and the

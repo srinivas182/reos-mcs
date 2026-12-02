@@ -35,7 +35,7 @@ afterEach(async () => {
 describe('PublicHeader', () => {
     it('shows the audiences, the state chip, Sign in and Get started to visitors', () => {
         render(
-            <PublicHeader name="REOS" liveStates={texas} signedIn={false} />,
+            <PublicHeader name="RealPod" liveStates={texas} signedIn={false} />,
         );
 
         const nav = screen.getByRole('navigation', { name: 'Main' });
@@ -55,7 +55,7 @@ describe('PublicHeader', () => {
     it('counts the states once more than one is live', () => {
         render(
             <PublicHeader
-                name="REOS"
+                name="RealPod"
                 liveStates={{
                     single: null,
                     list: 'Florida and Texas',
@@ -67,12 +67,12 @@ describe('PublicHeader', () => {
 
         expect(screen.getByText('2 states')).toHaveAttribute(
             'title',
-            'REOS is live in Florida and Texas',
+            'RealPod is live in Florida and Texas',
         );
     });
 
     it('offers the dashboard instead once signed in', () => {
-        render(<PublicHeader name="REOS" liveStates={texas} signedIn />);
+        render(<PublicHeader name="RealPod" liveStates={texas} signedIn />);
 
         expect(
             screen.getByRole('link', { name: 'Go to dashboard' }),

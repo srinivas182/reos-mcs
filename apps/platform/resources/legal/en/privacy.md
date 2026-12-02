@@ -1,6 +1,6 @@
 # Privacy notice
 
-This notice explains what REOS keeps about you, why, and the choices you have. REOS is run by Mayura Consultancy Services. A lawyer reviews this notice before launch; we will ask you again if the wording changes.
+This notice explains what RealPod keeps about you, why, and the choices you have. RealPod is run by Mayura Consultancy Services. A lawyer reviews this notice before launch; we will ask you again if the wording changes.
 
 ## What we keep
 
@@ -8,11 +8,11 @@ Your name, email or phone, language and state; your roles in brokerages, schools
 
 ## Why
 
-To run REOS for you: sign-in, learning, licenses, your work with your broker, school or association, payments, security and support. We never sell your data, and customer data is never used to train AI models.
+To run RealPod for you: sign-in, learning, licenses, your work with your broker, school or association, payments, security and support. We never sell your data, and customer data is never used to train AI models.
 
 ## AI help
 
-Some features send your own words to Claude on Amazon Bedrock to help you (for example, turning a spoken note into to-dos). It is never stored by the AI service or used for training. You can turn this off in your privacy settings; REOS then uses its built-in helper.
+Some features send your own words to Claude on Amazon Bedrock to help you (for example, turning a spoken note into to-dos). It is never stored by the AI service or used for training. You can turn this off in your privacy settings; RealPod then uses its built-in helper.
 
 ## Text messages
 
@@ -20,11 +20,11 @@ If you agree to texts, we send account and service messages only (codes, reminde
 
 ## Who sees your data
 
-People in your organization see what each screen says they see. Service providers you connect with see your contact details only after you both agree. Our vendors (hosting, email, texts, payments, video) handle data only to run REOS.
+People in your organization see what each screen says they see. Service providers you connect with see your contact details only after you both agree. Our vendors (hosting, email, texts, payments, video) handle data only to run RealPod.
 
 ## Your choices and rights
 
-Under the Texas Data Privacy and Security Act you can see, correct, download and delete your data, and opt out of uses you don't want. Use Settings › Privacy on the web or Me › Privacy in the app, or write to privacy@reos.com. We answer within 45 days.
+Under the Texas Data Privacy and Security Act you can see, correct, download and delete your data, and opt out of uses you don't want. Use Settings › Privacy on the web or Me › Privacy in the app, or write to privacy@realpod.app. We answer within 45 days.
 
 ## Keeping data
 

@@ -35,7 +35,7 @@ function dlDeal(): array
     ];
 }
 
-describe('deals tracked in REOS (B9.1)', function () {
+describe('deals tracked in RealPod (B9.1)', function () {
     it('makes every key date a to-do on that day, on the calendar; moving a date moves it; removing it removes it', function () {
         $made = $this->actingAs($this->maria)->postJson('/api/v1/deals', dlDeal())->assertCreated()->json('data');
         expect($made)->toMatchArray(['property' => '1418 Elm St', 'stage' => 'under_contract', 'read_only' => false, 'source' => 'reos'])

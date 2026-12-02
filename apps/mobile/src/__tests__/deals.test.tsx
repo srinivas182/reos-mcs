@@ -120,7 +120,7 @@ describe('deals on the phone (Agent App screens 9 and 10, B9.1)', () => {
                 filed_in: 'lone-wolf',
               },
             ],
-            kept_files: [{ uuid: '0b8e6d1c-4f2a-4e5b-9c3d-7a1f2e3d4c5b', kind: 'signed', name: "Seller's Disclosure (signed).pdf", size: 182400, added_at: null, scan: 'clean', url: 'https://reos.com/deals/files/0b8e?signature=x' }],
+            kept_files: [{ uuid: '0b8e6d1c-4f2a-4e5b-9c3d-7a1f2e3d4c5b', kind: 'signed', name: "Seller's Disclosure (signed).pdf", size: 182400, added_at: null, scan: 'clean', url: 'https://realpod.app/deals/files/0b8e?signature=x' }],
           },
         }),
       ),
@@ -131,7 +131,7 @@ describe('deals on the phone (Agent App screens 9 and 10, B9.1)', () => {
     expect(screen.getByText('Dan Whitfield · Signed')).toBeTruthy();
     expect(screen.getByText('Also filed in Lone Wolf')).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: "Seller's Disclosure (signed).pdf" }));
-    expect(jest.requireMock<{ openBrowserAsync: jest.Mock }>('expo-web-browser').openBrowserAsync).toHaveBeenCalledWith('https://reos.com/deals/files/0b8e?signature=x');
+    expect(jest.requireMock<{ openBrowserAsync: jest.Mock }>('expo-web-browser').openBrowserAsync).toHaveBeenCalledWith('https://realpod.app/deals/files/0b8e?signature=x');
   });
 });
 

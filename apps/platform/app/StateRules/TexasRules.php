@@ -70,8 +70,8 @@ final class TexasRules
             ['key' => 'exam.day_rules', 'value' => ['text' => 'Bring two current IDs with your signature; the first must be government-issued with your photo, and the names must match your registration exactly. Arrive 30 minutes early. No phones, watches, wallets or bags in the testing room. A hand-held financial calculator without letters is allowed; the center doesn\'t provide one.'], 'citation' => 'Pearson VUE Texas candidate handbook: identification, arrival and personal items', 'source_url' => self::HANDBOOK, 'effective_from' => '2023-08-29'],
             ...self::exam(),
             // Agent modes (A11.1a): REOS's defaults from the Agent Modes Journey; Own follows TREC's broker experience rule.
-            ['key' => 'agents.grow_closings', 'value' => ['number' => 1], 'citation' => 'REOS default (Agent Modes Journey): suggest Grow after the first verified closing', 'source_url' => null, 'effective_from' => '2026-11-24'],
-            ['key' => 'agents.lead_closings', 'value' => ['number' => 12], 'citation' => 'REOS default (Agent Modes Journey): suggest Lead at about 12 closings in 12 months', 'source_url' => null, 'effective_from' => '2026-11-24'],
+            ['key' => 'agents.grow_closings', 'value' => ['number' => 1], 'citation' => 'RealPod default (Agent Modes Journey): suggest Grow after the first verified closing', 'source_url' => null, 'effective_from' => '2026-11-24'],
+            ['key' => 'agents.lead_closings', 'value' => ['number' => 12], 'citation' => 'RealPod default (Agent Modes Journey): suggest Lead at about 12 closings in 12 months', 'source_url' => null, 'effective_from' => '2026-11-24'],
             ['key' => 'agents.own_years', 'value' => ['number' => 4], 'citation' => "TREC: a broker applicant needs four years' active experience as a sales agent or broker in the 60 months before applying", 'source_url' => self::BROKER, 'effective_from' => '2026-11-24'],
             $ce('ce.period_months', ['number' => 24], '22 TAC §535.92(a); TREC renewal requirements', self::RENEWAL),
             $ce('ce.hours', ['number' => 18], '22 TAC §535.92(a)'),
@@ -119,7 +119,7 @@ final class TexasRules
             ['code' => 'fingerprints', 'title' => 'Fingerprints', 'detail' => 'When your application is In Review, TREC emails how to schedule fingerprints with IdentoGO. You need to pass the background check before a license is issued.', 'url' => self::SALES_AGENT],
             ['code' => 'exam', 'title' => 'Exam', 'detail' => 'After TREC reviews your education, it emails how to schedule the national and state portions with Pearson VUE. Both must be passed before the application expires.', 'url' => self::PEARSON_VUE],
             ['code' => 'sponsor', 'title' => 'Sponsoring broker', 'detail' => 'Your license is issued inactive. A licensed broker sponsors you in REALM so you can practice.', 'url' => self::SALES_AGENT],
-            ['code' => 'active', 'title' => 'Active license', 'detail' => 'Once a broker sponsors you, your license is active. Enter your license number in REOS to switch to agent.', 'url' => 'https://www.trec.texas.gov/apps/license-holder-search/'],
+            ['code' => 'active', 'title' => 'Active license', 'detail' => 'Once a broker sponsors you, your license is active. Enter your license number in RealPod to switch to agent.', 'url' => 'https://www.trec.texas.gov/apps/license-holder-search/'],
         ];
     }
 
@@ -134,8 +134,8 @@ final class TexasRules
         return [
             ['code' => 'ce_reported', 'title' => 'CE reported', 'detail' => 'Finish your CE at least 10 days before your license expires, so the providers can report it to TREC in time. TREC also accepts a CE deferral fee.', 'url' => self::RENEWAL],
             ['code' => 'sponsor', 'title' => 'Sponsoring broker', 'detail' => 'An active sales agent license needs a sponsoring broker on your TREC record.', 'url' => 'https://www.trec.texas.gov/apps/license-holder-search/'],
-            ['code' => 'renew', 'title' => 'Renew with TREC', 'detail' => 'TREC sends a renewal notice about 90 days before your license expires; renew in REALM once you have it. The renewal fee is paid to TREC, not REOS.', 'url' => self::REALM],
-            ['code' => 'confirm', 'title' => 'Confirmed', 'detail' => "REOS checks TREC's record each night and marks this done when your new expiry date appears.", 'url' => null],
+            ['code' => 'renew', 'title' => 'Renew with TREC', 'detail' => 'TREC sends a renewal notice about 90 days before your license expires; renew in REALM once you have it. The renewal fee is paid to TREC, not RealPod.', 'url' => self::REALM],
+            ['code' => 'confirm', 'title' => 'Confirmed', 'detail' => "RealPod checks TREC's record each night and marks this done when your new expiry date appears.", 'url' => null],
         ];
     }
 

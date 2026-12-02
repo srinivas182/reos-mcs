@@ -180,7 +180,7 @@ it('backs off when Google rate-limits', function () {
     expect(fn () => app(SyncEngine::class)->run(Connection::query()->sole(), 'events', SyncTrigger::First))->toThrow(VendorRateLimited::class);
 });
 
-it('subscribes to push changes when REOS has a public address, and accepts only genuine pushes', function () {
+it('subscribes to push changes when RealPod has a public address, and accepts only genuine pushes', function () {
     URL::forceRootUrl('https://app.reos.test');
     URL::forceScheme('https');
     Http::fake([
@@ -328,7 +328,7 @@ describe('two-way', function () {
             ->and(app(CalendarEvents::class)->editable($family))->toBeFalse();
     });
 
-    it('writes an event made in REOS to the chosen calendar, once, with REOS\'s id and without emailing guests', function () {
+    it('writes an event made in RealPod to the chosen calendar, once, with RealPod\'s id and without emailing guests', function () {
         $state = [];
         fakeGoogle($state);
         $maria = User::factory()->create();
@@ -365,7 +365,7 @@ describe('two-way', function () {
         Http::assertSent(fn (Request $r) => $r->method() === 'GET' && str_ends_with((string) parse_url($r->url(), PHP_URL_PATH), '/events/'.$event->external_id));
     });
 
-    it('changes only the version REOS saw; when Google\'s change is newer, Google\'s stays and REOS\'s can be undone', function () {
+    it('changes only the version RealPod saw; when Google\'s change is newer, Google\'s stays and RealPod\'s can be undone', function () {
         $state = [];
         fakeGoogle($state);
         $maria = User::factory()->create();
@@ -379,7 +379,7 @@ describe('two-way', function () {
             'PLACEHOLDER_ID' => (string) $event->external_id, 'PLACEHOLDER_REOS_ID' => (string) $event->id, 'PLACEHOLDER_UPDATED' => now()->addMinutes(5)->toIso8601String(),
         ]));
         $this->actingAs($maria)->putJson("/api/v1/calendar/events/{$event->id}", [
-            'title' => 'Showing — 2218 Elm St (REOS)', 'starts_at' => '2026-11-24T12:00:00-06:00', 'ends_at' => '2026-11-24T12:45:00-06:00',
+            'title' => 'Showing — 2218 Elm St (RealPod)', 'starts_at' => '2026-11-24T12:00:00-06:00', 'ends_at' => '2026-11-24T12:45:00-06:00',
         ])->assertOk();
 
         Http::assertSent(fn (Request $r) => $r->method() === 'PATCH' && $r->hasHeader('If-Match', '"3471200000000000"'));
@@ -387,24 +387,24 @@ describe('two-way', function () {
         $conflict = CalendarConflict::query()->sole();
         expect($event->fresh())->title->toBe('Showing — 2218 Elm St (Maria moved it in Google)')->push_state->toBeNull()->etag->toBe('"3471200000005555"')
             ->and($conflict)->kept->toBe('tool')->reason->toBe('edited_both')
-            ->and($conflict->losing['title'])->toBe('Showing — 2218 Elm St (REOS)');
+            ->and($conflict->losing['title'])->toBe('Showing — 2218 Elm St (RealPod)');
 
         $from = '2026-11-24T00:00:00-06:00';
         $this->actingAs($maria)->getJson('/api/v1/calendar/events?'.http_build_query(['from' => $from, 'to' => '2026-11-25T00:00:00-06:00']))
             ->assertOk()
             ->assertJsonPath('data.0.conflict.kept', 'tool')
-            ->assertJsonPath('data.0.conflict.losing.title', 'Showing — 2218 Elm St (REOS)')
+            ->assertJsonPath('data.0.conflict.losing.title', 'Showing — 2218 Elm St (RealPod)')
             ->assertJsonPath('data.0.conflict.until', $conflict->created_at?->addDays(30)->toIso8601String());
 
         // Undo: REOS's version becomes the newest change and goes to Google over Google's version.
         $this->actingAs($maria)->postJson("/api/v1/calendar/conflicts/{$conflict->id}/undo")->assertOk()
-            ->assertJsonPath('data.title', 'Showing — 2218 Elm St (REOS)')
+            ->assertJsonPath('data.title', 'Showing — 2218 Elm St (RealPod)')
             ->assertJsonPath('data.conflict', null);
-        Http::assertSent(fn (Request $r) => $r->method() === 'PATCH' && $r->hasHeader('If-Match', '"3471200000005555"') && $r['summary'] === 'Showing — 2218 Elm St (REOS)');
+        Http::assertSent(fn (Request $r) => $r->method() === 'PATCH' && $r->hasHeader('If-Match', '"3471200000005555"') && $r['summary'] === 'Showing — 2218 Elm St (RealPod)');
         expect($conflict->fresh()?->undone_at)->not->toBeNull()->and($event->fresh()?->push_state)->toBeNull();
     });
 
-    it('writes REOS\'s change over Google\'s when REOS\'s is newer, and keeps Google\'s version', function () {
+    it('writes RealPod\'s change over Google\'s when RealPod\'s is newer, and keeps Google\'s version', function () {
         $state = [];
         fakeGoogle($state);
         $maria = User::factory()->create();
@@ -416,18 +416,18 @@ describe('two-way', function () {
         $state['get'] = Http::response(googleJson('event-changed-in-google', [
             'PLACEHOLDER_ID' => (string) $event->external_id, 'PLACEHOLDER_REOS_ID' => (string) $event->id, 'PLACEHOLDER_UPDATED' => now()->subMinutes(5)->toIso8601String(),
         ]));
-        app(CalendarEvents::class)->update($event, ['title' => 'Showing — 2218 Elm St (REOS)']);
+        app(CalendarEvents::class)->update($event, ['title' => 'Showing — 2218 Elm St (RealPod)']);
 
         $patches = Http::recorded(fn (Request $r) => $r->method() === 'PATCH')->map(fn (array $pair) => $pair[0])->values();
         expect($patches)->toHaveCount(2)
             ->and($patches[1]->header('If-Match'))->toBe(['"3471200000005555"'])
-            ->and($patches[1]['summary'])->toBe('Showing — 2218 Elm St (REOS)')
+            ->and($patches[1]['summary'])->toBe('Showing — 2218 Elm St (RealPod)')
             ->and($event->fresh())->push_state->toBeNull()->etag->toBe('"3471200000000999"')
             ->and(CalendarConflict::query()->sole())->kept->toBe('reos')
             ->and(CalendarConflict::query()->sole()->losing['title'])->toBe('Showing — 2218 Elm St (Maria moved it in Google)');
     });
 
-    it('deletes only what REOS made, in Google too, and Undo puts it back', function () {
+    it('deletes only what RealPod made, in Google too, and Undo puts it back', function () {
         $state = [];
         fakeGoogle($state);
         $maria = User::factory()->create();
@@ -435,7 +435,7 @@ describe('two-way', function () {
         $event = showing($maria);
         $google = CalendarEvent::query()->create(['user_id' => $maria->id, 'connection_id' => Connection::query()->sole()->id, 'source' => 'google-calendar', 'calendar_id' => 'primary', 'external_id' => 'g1', 'title' => 'Team meeting', 'starts_at' => now(), 'ends_at' => now()->addHour()]);
 
-        $this->actingAs($maria)->deleteJson("/api/v1/calendar/events/{$google->id}")->assertUnprocessable()->assertJsonValidationErrors(['event' => 'REOS only deletes events made in REOS.']);
+        $this->actingAs($maria)->deleteJson("/api/v1/calendar/events/{$google->id}")->assertUnprocessable()->assertJsonValidationErrors(['event' => 'RealPod only deletes events made in RealPod.']);
         $this->actingAs($maria)->deleteJson("/api/v1/calendar/events/{$event->id}")->assertNoContent();
 
         Http::assertSent(fn (Request $r) => $r->method() === 'DELETE' && str_contains($r->url(), '/events/'.$event->external_id.'?sendUpdates=none'));

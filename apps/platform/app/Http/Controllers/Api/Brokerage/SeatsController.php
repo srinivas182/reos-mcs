@@ -19,7 +19,7 @@ final class SeatsController extends Controller
     /**
      * Seats and who pays.
      *
-     * The plan's seats and how many are used or invited, who pays, AI credits per seat and whether they're pooled, the candidate sponsorship pool and teams. Seat counts are bought on reos.com.
+     * The plan's seats and how many are used or invited, who pays, AI credits per seat and whether they're pooled, the candidate sponsorship pool and teams. Seat counts are bought on realpod.app.
      *
      * @response array{data: array{seats: int|null, used: int, pending: int, left: int|null, payer: 'organisation'|'member'|'split', credits_per_seat: int, credits_pooled: bool, pool: int|null, candidate_pool: int, teams: int, chosen: bool}}
      */

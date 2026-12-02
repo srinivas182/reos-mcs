@@ -58,7 +58,7 @@ describe('instructors (screen 52)', function () {
     });
 
     it('assigns only the school\'s own courses, to its own instructors', function () {
-        $other = Course::query()->create(['title' => 'REOS course', 'slug' => 'reos', 'type' => 'elective']);
+        $other = Course::query()->create(['title' => 'RealPod course', 'slug' => 'reos', 'type' => 'elective']);
         $this->actingAs($this->paul)->put("/school/instructors/{$this->rachel->id}/courses", ['courses' => [$this->course->id, $other->id]])->assertRedirect();
         expect($this->course->instructors()->pluck('users.id')->all())->toBe([$this->rachel->id])
             ->and($other->instructors()->count())->toBe(0);

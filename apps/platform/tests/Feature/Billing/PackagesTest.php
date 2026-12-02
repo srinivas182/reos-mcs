@@ -21,7 +21,7 @@ beforeEach(function () {
     $this->complete = Product::query()->where('key', 'texas-pre-license-complete')->sole();
 });
 
-describe('packages on reos.com (A8.3b)', function () {
+describe('packages on realpod.app (A8.3b)', function () {
     it('lists the candidate packages for Texas with what they include and the sponsor discounts, to anyone', function () {
         $this->get('/packages')->assertOk()->assertInertia(fn (Assert $page) => $page
             ->component('public/packages')

@@ -35,7 +35,7 @@ uses(RefreshDatabase::class);
  * linked on sign-in with association credentials, and their CE.
  */
 
-const TRA = 'http://texas-realtors.reos.com';
+const TRA = 'http://texas-realtors.realpod.app';
 
 function memberRecords(Organisation $tr): Collection
 {

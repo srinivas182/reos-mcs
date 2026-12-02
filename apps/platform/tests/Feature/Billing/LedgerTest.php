@@ -183,7 +183,7 @@ describe('sponsor pools and points', function () {
     });
 });
 
-describe('refunds from REOS (screen 66)', function () {
+describe('refunds from RealPod (screen 66)', function () {
     it('refunds in full within the policy: access ends and the ledger reverses', function () {
         $order = buy($this, $this->sofia, $this->complete);
 

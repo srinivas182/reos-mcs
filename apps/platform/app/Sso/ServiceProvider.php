@@ -7,7 +7,7 @@ namespace App\Sso;
 /**
  * REOS's side of a tenant's single sign-on: the addresses its identity
  * provider admin registers. They live on the tenant's own address (live
- * custom domain, else `<slug>.reos.com`), so they never change with the
+ * custom domain, else `<slug>.realpod.app`), so they never change with the
  * page a member started on.
  */
 final readonly class ServiceProvider

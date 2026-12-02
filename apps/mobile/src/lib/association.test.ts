@@ -23,8 +23,8 @@ describe('my association on the phone (A18.1b)', () => {
   });
 
   it('holds a paid seat with where to pay, and names the prices (C21.7)', async () => {
-    mockApi.POST.mockResolvedValueOnce({ data: { going: false, status: 'held', checkout_url: 'https://texas-realtors.reos.com/checkout/9' } });
-    await expect(setRegistration('e1', true)).resolves.toEqual({ status: 'held', checkout_url: 'https://texas-realtors.reos.com/checkout/9' });
+    mockApi.POST.mockResolvedValueOnce({ data: { going: false, status: 'held', checkout_url: 'https://texas-realtors.realpod.app/checkout/9' } });
+    await expect(setRegistration('e1', true)).resolves.toEqual({ status: 'held', checkout_url: 'https://texas-realtors.realpod.app/checkout/9' });
 
     expect(priceKeys({ price: { member: 4500, public: 9500 } })).toEqual([
       { key: 'associations.events.prices.member', price: 4500 },

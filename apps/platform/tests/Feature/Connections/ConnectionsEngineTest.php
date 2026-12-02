@@ -110,7 +110,7 @@ describe('vendor sign-in (OAuth with PKCE) on demo data', function () {
         expect(Connection::query()->exists())->toBeFalse();
     });
 
-    it('only shows the demo sign-in for a genuine sign-in to REOS’s own callback', function () {
+    it('only shows the demo sign-in for a genuine sign-in to RealPod’s own callback', function () {
         $maria = User::factory()->create();
         $start = $this->actingAs($maria)->get('/connections/'.CALENDAR.'/connect');
         parse_str((string) parse_url((string) $start->headers->get('Location'), PHP_URL_QUERY), $query);
@@ -130,7 +130,7 @@ describe('vendor sign-in (OAuth with PKCE) on demo data', function () {
         parse_str((string) parse_url((string) $url, PHP_URL_QUERY), $query);
         $answer = $this->post('/connections/simulator/'.CALENDAR, [...$query, 'allow' => '1']);
         $this->get((string) $answer->headers->get('Location'))
-            ->assertRedirect('reos://connections?outcome=connected&integration='.CALENDAR.'&connection='.Connection::query()->sole()->id);
+            ->assertRedirect('realpod://connections?outcome=connected&integration='.CALENDAR.'&connection='.Connection::query()->sole()->id);
 
         expect(Connection::query()->sole()->owner_id)->toBe($maria->id);
     });
@@ -369,7 +369,7 @@ describe('reconnect prompts (B3.1b)', function () {
 });
 
 describe('the phone screens’ data (B3.2b)', function () {
-    it('says what REOS can and never does, and what syncs with how many records', function () {
+    it('says what RealPod can and never does, and what syncs with how many records', function () {
         $maria = User::factory()->create();
         connectOnWeb($this, $maria);
 

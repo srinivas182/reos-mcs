@@ -63,7 +63,7 @@ final class Organisation extends Model
 
     protected static function booted(): void
     {
-        // Every tenant gets a unique slug for `<slug>.reos.com`.
+        // Every tenant gets a unique slug for `<slug>.realpod.app`.
         self::creating(static function (self $organisation): void {
             if (($organisation->attributes['slug'] ?? null) === null) {
                 $base = Str::limit(Str::slug($organisation->name) ?: 'tenant', 50, '');
@@ -111,7 +111,7 @@ final class Organisation extends Model
     {
         return self::query()->firstOrCreate(
             ['type' => OrganisationType::Platform, 'parent_id' => null],
-            ['name' => 'REOS platform'],
+            ['name' => 'RealPod platform'],
         );
     }
 

@@ -123,7 +123,7 @@ final readonly class SimulatedMls implements ResoSource
             'ListAgentKey' => "{$prefix}-M{$agent}", 'ListAgentFullName' => $member[0],
             'CoListAgentKey' => $coAgent === null ? null : "{$prefix}-M{$coAgent}",
             'ListOfficeKey' => "{$prefix}-O{$member[2]}", 'ListOfficeName' => $office[0],
-            'PublicRemarks' => "Sample listing for the REOS demo: a {$beds}-bedroom home in {$city}. Not a real property.",
+            'PublicRemarks' => "Sample listing for the RealPod demo: a {$beds}-bedroom home in {$city}. Not a real property.",
             'ListingContractDate' => $this->today->subDays($daysListed)->toDateString(),
             'Media' => $photos, 'ModificationTimestamp' => $modified,
         ], static fn (mixed $value): bool => $value !== null);

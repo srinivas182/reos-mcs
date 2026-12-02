@@ -125,7 +125,7 @@ describe('report and block', function () {
         $this->actingAs($this->james, 'sanctum')->postJson("/api/v1/messages/{$conversation->uuid}", ['body' => 'Back again'])->assertCreated();
     });
 
-    it('sends a report with a copy of the messages to the tenant admins and REOS', function () {
+    it('sends a report with a copy of the messages to the tenant admins and RealPod', function () {
         Notification::fake();
         $ops = User::factory()->superAdmin()->create(['name' => 'Ops Srini']);
         $conversation = app(Conversations::class)->start($this->dana, [$this->james->id], 'Buy my course for $500');

@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "REOS",
+    "appName": "RealPod",
     "undo": "Undo",
     "undone": "Undone",
     "next": "Next",
@@ -173,10 +173,10 @@
     "language": "Language",
     "languages": {
       "en": {
-        "description": "Use REOS in English"
+        "description": "Use RealPod in English"
       },
       "es": {
-        "description": "Use REOS en español"
+        "description": "Use RealPod en español"
       },
       "device": {
         "label": "My phone's language",
@@ -189,7 +189,7 @@
     "eyebrow": "REAL ESTATE OS",
     "tagline": "Learn, get licensed, stay compliant and grow, all in one app.",
     "connected": "Connected to {{app}} · version {{version}}",
-    "unreachable": "Can't reach the REOS server right now.",
+    "unreachable": "Can't reach the RealPod server right now.",
     "signIn": {
       "welcomeBack": "Welcome back",
       "subtitle": "Sign in the same way you did before.",
@@ -216,19 +216,19 @@
       }
     },
     "biometric": {
-      "title": "Use Face ID to open REOS?",
-      "titleAndroid": "Use your fingerprint or face to open REOS?",
+      "title": "Use Face ID to open RealPod?",
+      "titleAndroid": "Use your fingerprint or face to open RealPod?",
       "body": "Faster than signing in. Your face data stays on your phone.",
       "use": "Use Face ID",
       "useAndroid": "Use fingerprint or face",
       "notNow": "Not now",
       "androidNote": "Android uses fingerprint or face unlock the same way.",
-      "prompt": "Open REOS",
-      "locked": "REOS is locked",
+      "prompt": "Open RealPod",
+      "locked": "RealPod is locked",
       "unlock": "Unlock",
       "otherWay": "Sign in another way",
       "setting": "Use Face ID or fingerprint",
-      "settingHint": "Open REOS without signing in each time."
+      "settingHint": "Open RealPod without signing in each time."
     },
     "newDevice": {
       "title": "Signed in on a new phone",
@@ -252,10 +252,10 @@
     },
     "deleteAccount": {
       "title": "Delete account",
-      "intro": "This deletes your REOS account and its data. You have 30 days to change your mind: just sign in again.",
+      "intro": "This deletes your RealPod account and its data. You have 30 days to change your mind: just sign in again.",
       "beforeYouGo": "Before you go",
       "download": "Download your certificates and progress",
-      "membership": "Cancel your membership on reos.com",
+      "membership": "Cancel your membership on realpod.app",
       "kept": "Records we must keep by law (such as CE completions reported to TREC) are kept, and nothing else.",
       "delete": "Delete my account",
       "keep": "Keep my account",
@@ -275,7 +275,7 @@
       "switchRole": "Switch role",
       "signOut": "Sign out",
       "twoStepTitle": "Set up two-step to use {{role}}",
-      "twoStepBody": "Admin roles need a second step when you sign in. Set it up on the REOS website in Settings › Security. It takes about a minute.",
+      "twoStepBody": "Admin roles need a second step when you sign in. Set it up on the RealPod website in Settings › Security. It takes about a minute.",
       "openWeb": "Open the website",
       "connections": "Connections",
       "licences": "My licenses",
@@ -291,7 +291,7 @@
     "roles": {
       "title": "Switch role",
       "intro": "Your account, progress and data stay the same in every role.",
-      "switched": "You're now using REOS as {{role}}."
+      "switched": "You're now using RealPod as {{role}}."
     },
     "privacy": {
       "title": "Privacy and my data",
@@ -313,7 +313,7 @@
       "approvedOn": "approved {{date}}",
       "footer": "Licenses are checked with each state's regulator.",
       "emptyTitle": "Add your first license",
-      "emptyBody": "REOS checks the number with the state's regulator. Your CE and renewal date follow from it.",
+      "emptyBody": "RealPod checks the number with the state's regulator. Your CE and renewal date follow from it.",
       "detailTitle": "{{state}} license",
       "choose": "Choose a state",
       "check": "Check number",
@@ -341,12 +341,12 @@
       "includes": "Membership includes",
       "sponsorTitle": "Is your school, brokerage or association paying?",
       "sponsorBody": "Enter their code and you're in.",
-      "continue": "Continue on reos.com",
+      "continue": "Continue on realpod.app",
       "emailMe": "Email me the link",
       "sent": "Sent to {{email}}. Open it on any device to choose a plan.",
       "noEmail": "Add an email in Settings to get the link.",
-      "android": "Plans are chosen on reos.com in any browser. Your access appears here as soon as you're in.",
-      "iosNote": "Plans are chosen on reos.com. The app unlocks within seconds.",
+      "android": "Plans are chosen on realpod.app in any browser. Your access appears here as soon as you're in.",
+      "iosNote": "Plans are chosen on realpod.app. The app unlocks within seconds.",
       "enterCode": "Enter a code",
       "codeTitle": "Enter your code",
       "useCode": "Use code",
@@ -364,7 +364,7 @@
       "empty": "Your share of each session or course sale appears here as soon as it is paid.",
       "group_one": "{{product}} ({{count}})",
       "group_other": "{{product}} ({{count}})",
-      "stripeNote": "Shares are after REOS's {{percent}}% platform fee. Tax forms and bank details are managed on Stripe from the web.",
+      "stripeNote": "Shares are after RealPod's {{percent}}% platform fee. Tax forms and bank details are managed on Stripe from the web.",
       "roles": {
         "seller": "School sale",
         "instructor": "Instructor share",
@@ -441,7 +441,7 @@
       "mathQ": "How do I prorate $3,650 in property taxes at a June 15 closing?"
     },
     "fromCourseShort": "From your course content",
-    "limitedNoCredits": "That isn't covered in your :state course, and this month's credits for questions beyond it are used up. Ask your instructor, book a short session, or add credits on reos.com.",
+    "limitedNoCredits": "That isn't covered in your :state course, and this month's credits for questions beyond it are used up. Ask your instructor, book a short session, or add credits on realpod.app.",
     "beyondLeft": "{{left}} of {{monthly}} free credits left this month for questions beyond your course.",
     "sponsorNext": "After that, {{sponsor}} sponsors more.",
     "ownLeft": "Credits you added: {{credits}}.",
@@ -485,12 +485,12 @@
   },
   "chat": {
     "you": "You",
-    "assistant": "REOS study mate",
+    "assistant": "RealPod study mate",
     "source": "Source: {{source}}"
   },
   "integrations": {
     "title": "Integrations",
-    "description": "Connect the services REOS uses. Each one runs on demo data until you add keys and switch it on.",
+    "description": "Connect the services RealPod uses. Each one runs on demo data until you add keys and switch it on.",
     "searchLabel": "Search integrations",
     "searchPlaceholder": "Search by name or purpose",
     "summary": "{{configured}} of {{total}} have keys",
@@ -573,7 +573,7 @@
       "savedToast": "Keys saved",
       "remove": "Remove keys",
       "removeTitle": "Remove these keys?",
-      "removeBody": "REOS stops using them straight away. If the service was using them, it goes back to demo data. To reconnect, paste the keys again.",
+      "removeBody": "RealPod stops using them straight away. If the service was using them, it goes back to demo data. To reconnect, paste the keys again.",
       "removedToast": "Keys removed",
       "noneNeeded": "No keys needed. This service uses public data.",
       "encrypted": "Keys are encrypted. After saving, only the last four characters are shown.",
@@ -587,7 +587,7 @@
       "copied": "Copied"
     },
     "accounts": {
-      "platform": "Uses REOS's own account.",
+      "platform": "Uses RealPod's own account.",
       "user": "After you save these keys, each person connects their own account from their settings.",
       "tenant": "After you save these keys, each brokerage or school connects its own account from their settings."
     },
@@ -608,7 +608,7 @@
       "emptyDescription": "Changes to keys and how this service runs appear here, with who made them.",
       "checked": "{{actor}} tested the {{environment}} keys: {{outcome}}",
       "resumed": "{{actor}} switched it back on with a passing test",
-      "paused": "REOS paused it after {{count}} failed health checks",
+      "paused": "RealPod paused it after {{count}} failed health checks",
       "outcomes": {
         "passed": "connected",
         "failed": "failed",
@@ -688,13 +688,13 @@
     },
     "paused": {
       "title": "Paused after repeated failures",
-      "body": "Health checks kept failing, so REOS stopped using this service at {{time}}. Features that need it are hidden. Test the keys it runs on to switch it back on.",
+      "body": "Health checks kept failing, so RealPod stopped using this service at {{time}}. Features that need it are hidden. Test the keys it runs on to switch it back on.",
       "resumed": "Back on"
     },
     "notifications": {
       "paused": {
         "subject": "{{name}} was paused",
-        "body": "REOS paused {{name}} after {{count}} failed health checks in a row. Features that use it are hidden until it works again.",
+        "body": "RealPod paused {{name}} after {{count}} failed health checks in a row. Features that use it are hidden until it works again.",
         "reason": "Last result: {{reason}}",
         "action": "Open the integration",
         "resume": "Fix the keys if needed, then press Test connection. A passing test switches it back on."
@@ -748,14 +748,14 @@
       "recentSignInRequired": "For your safety, please sign in again, then delete your account."
     },
     "newDevice": {
-      "subject": "New sign-in to your REOS account",
+      "subject": "New sign-in to your RealPod account",
       "body": "Your account was just signed in on {{device}}.",
       "when": "When: {{time}}",
-      "notYou": "If this wasn't you, open REOS, go to Settings › Your devices and sign that device out, then contact support."
+      "notYou": "If this wasn't you, open RealPod, go to Settings › Your devices and sign that device out, then contact support."
     },
     "deletion": {
-      "subject": "Your REOS account will be deleted",
-      "body": "You asked us to delete your REOS account. We've signed you out everywhere, and the account and its data will be deleted on {{date}}.",
+      "subject": "Your RealPod account will be deleted",
+      "body": "You asked us to delete your RealPod account. We've signed you out everywhere, and the account and its data will be deleted on {{date}}.",
       "changeMind": "Changed your mind? Just sign in again before then and your account stays."
     },
     "devices": {
@@ -771,14 +771,14 @@
       "description": "{{provider}} sign-in runs on demo data here. Choose who to sign in as."
     },
     "brand": {
-      "poweredBy": "{{name}} · powered by REOS",
+      "poweredBy": "{{name}} · powered by RealPod",
       "welcomeBack": "Welcome back to your learning and business hub.",
       "welcomeNew": "One account for learning, your business and your whole team.",
       "welcome": {
         "association": "Welcome back to your association's learning hub.",
         "brokerage": "Welcome back to your brokerage's learning and business hub.",
         "school": "Welcome back to your school.",
-        "provider_business": "Welcome back to your business on REOS.",
+        "provider_business": "Welcome back to your business on RealPod.",
         "team": "Welcome back to your team's learning and business hub."
       }
     },
@@ -801,7 +801,7 @@
       "submit": "Sign in",
       "forgot": "Forgot password?",
       "remember": "Keep me signed in on this device",
-      "noAccount": "New to REOS?",
+      "noAccount": "New to RealPod?",
       "createAccount": "Create an account",
       "securityNote": "Two-step sign-in is required for brokers, school and association admins. New devices are confirmed by email.",
       "haveCode": "Have an invite code?"
@@ -849,7 +849,7 @@
     },
     "confirm": {
       "title": "Confirm it's you",
-      "description": "This part of REOS holds sensitive settings. Enter your password to continue.",
+      "description": "This part of RealPod holds sensitive settings. Enter your password to continue.",
       "passkey": "Confirm with a passkey",
       "orPassword": "or use your password",
       "submit": "Confirm"
@@ -865,7 +865,7 @@
     },
     "sso": "Sign in with {{name}} (single sign-on)",
     "testIdp": {
-      "title": "REOS test identity provider",
+      "title": "RealPod test identity provider",
       "description": "This stands in for your organization's member login, outside production only. Choose who signs in.",
       "protocol": "Answers with {{protocol}}"
     }
@@ -885,9 +885,9 @@
       "passwordSaved": "Password saved.",
       "devices": {
         "title": "Your devices",
-        "description": "Phones and tablets signed in to REOS. Sign out any you don't recognize.",
+        "description": "Phones and tablets signed in to RealPod. Sign out any you don't recognize.",
         "empty": "No phones or tablets yet",
-        "emptyDescription": "When you sign in on the REOS app, the device appears here.",
+        "emptyDescription": "When you sign in on the RealPod app, the device appears here.",
         "lastUsed": "Last used {{time}}",
         "signedIn": "Signed in {{time}}",
         "thisDevice": "This device",
@@ -994,7 +994,7 @@
       "school_admin": "School admin",
       "provider": "Service provider",
       "association_admin": "Association admin",
-      "super_admin": "REOS super admin"
+      "super_admin": "RealPod super admin"
     },
     "organisationTypes": {
       "platform": "On my own",
@@ -1008,15 +1008,15 @@
       "notHeld": "You don't have that role. Ask your administrator if you need it.",
       "twoStepRequired": "Set up two-step sign-in to use this role. It takes about a minute.",
       "wrongOrganisation": "That role can't be held in this kind of organization.",
-      "lastSuperAdmin": "REOS needs at least one super admin. Add another before removing this one."
+      "lastSuperAdmin": "RealPod needs at least one super admin. Add another before removing this one."
     },
     "switcher": {
       "label": "Your role",
-      "current": "Using REOS as {{role}} at {{organisation}}",
+      "current": "Using RealPod as {{role}} at {{organisation}}",
       "menuTitle": "Switch role",
       "onOwn": "{{role}} · on your own",
       "needsTwoStep": "Needs two-step",
-      "switched": "You're now using REOS as {{role}}."
+      "switched": "You're now using RealPod as {{role}}."
     },
     "twoStepNotice": {
       "title": "Set up two-step to use {{role}}",
@@ -1085,10 +1085,10 @@
   },
   "dashboard": {
     "greeting": "Hi {{name}}",
-    "greetingNoName": "Welcome to REOS",
-    "description": "You're using REOS as {{role}}.",
+    "greetingNoName": "Welcome to RealPod",
+    "description": "You're using RealPod as {{role}}.",
     "comingTitle": "Your dashboard is on its way",
-    "comingDescription": "Your plan, progress and the things that need you will appear here as each part of REOS goes live."
+    "comingDescription": "Your plan, progress and the things that need you will appear here as each part of RealPod goes live."
   },
   "states": {
     "title": "States",
@@ -1146,8 +1146,8 @@
       "openRules": "{{state}} rules"
     },
     "liveMail": {
-      "subject": "REOS is now live in {{state}}",
-      "body": "You asked us to tell you when REOS opens in {{state}}. It's open now.",
+      "subject": "RealPod is now live in {{state}}",
+      "body": "You asked us to tell you when RealPod opens in {{state}}. It's open now.",
       "action": "Get started",
       "bonus": "Your waitlist bonus credits are added to your first membership."
     },
@@ -1157,7 +1157,7 @@
   },
   "onboarding": {
     "path": {
-      "title": "What brings you to REOS?",
+      "title": "What brings you to RealPod?",
       "subtitle": "Pick one. You can add another role later.",
       "become_agent": {
         "title": "I want to become an agent",
@@ -1181,9 +1181,9 @@
       },
       "code": "I have a code or invite",
       "signIn": "Sign in",
-      "brokerTitle": "Set up your team on reos.com",
+      "brokerTitle": "Set up your team on realpod.app",
       "brokerBody": "Brokerages, teams and associations are set up on the website, where you add seats and invite your agents. Then sign in here with the same account.",
-      "openWebsite": "Open reos.com"
+      "openWebsite": "Open realpod.app"
     },
     "state": {
       "step": "Step {{step}} of {{total}}",
@@ -1194,12 +1194,12 @@
       "liveDetail": "Courses, exam prep and CE available",
       "live": "Live",
       "comingSoon": "Coming soon",
-      "note": "REOS is live in Texas first. Other states open one by one.",
+      "note": "RealPod is live in Texas first. Other states open one by one.",
       "continue": "Continue with {{state}}",
       "noResults": "No state matches “{{search}}”"
     },
     "waitlist": {
-      "title": "REOS isn't in {{state}} yet",
+      "title": "RealPod isn't in {{state}} yet",
       "body": "We're live in Texas first. Join the waitlist and we'll tell you the day {{state}} opens.",
       "youGet": "You get",
       "early": "Early access before public launch",
@@ -1320,12 +1320,12 @@
       "menu": "Menu",
       "statesChip_one": "{{count}} state",
       "statesChip_other": "{{count}} states",
-      "statesChipLabel": "REOS is live in {{states}}"
+      "statesChipLabel": "RealPod is live in {{states}}"
     },
     "footer": {
       "language": "Language",
       "tagline": "Learning, compliance and business tools for real estate careers.",
-      "copyright": "© {{year}} REOS"
+      "copyright": "© {{year}} RealPod"
     },
     "home": {
       "title": "Real estate careers",
@@ -1367,7 +1367,7 @@
         "tagAny": "Sample AI lesson · Contracts"
       },
       "stats": {
-        "label": "REOS in numbers",
+        "label": "RealPod in numbers",
         "agentsValue": "140k+",
         "agents": "{{state}} sales agents",
         "aiValue": "24/7",
@@ -1435,7 +1435,7 @@
           "p2": "Member sync with your association system",
           "p3": "Events with CE credit"
         },
-        "note": "Associations join REOS with our team. If you've been invited, sign in to continue."
+        "note": "Associations join RealPod with our team. If you've been invited, sign in to continue."
       },
       "service-providers": {
         "eyebrow": "For service providers",
@@ -1460,7 +1460,7 @@
       "signUpEmail": "Sign up with email",
       "setupTitle": "Your plan",
       "examMonth": "Exam month",
-      "reminderHelp": "Reminders come from the REOS app on your phone.",
+      "reminderHelp": "Reminders come from the RealPod app on your phone.",
       "reminderTime": "Reminder time",
       "planTitle": "Your plan is ready",
       "toDashboard": "Go to my dashboard",
@@ -1497,7 +1497,7 @@
       "cancelled": "You didn't allow access, so nothing was connected.",
       "refused": "The tool didn't accept the sign-in. Please connect again.",
       "vendorUnavailable": "We couldn't reach the tool. Please try again in a few minutes.",
-      "modeChanged": "REOS changed how it connects to this tool. Please connect again.",
+      "modeChanged": "RealPod changed how it connects to this tool. Please connect again.",
       "keyNeeded": "Enter your API key.",
       "keyRefused": "The tool didn't accept that API key. Check it and try again."
     },
@@ -1507,26 +1507,26 @@
       "failed": "{{tool}} wasn't connected."
     },
     "reconnect": {
-      "subject": "Reconnect {{tool}} to REOS",
-      "body": "{{tool}} stopped accepting REOS's access for {{account}}, so syncing has paused. Nothing was deleted.",
+      "subject": "Reconnect {{tool}} to RealPod",
+      "body": "{{tool}} stopped accepting RealPod's access for {{account}}, so syncing has paused. Nothing was deleted.",
       "action": "Reconnect {{tool}}",
-      "safe": "If you removed REOS's access on purpose, you can ignore this email."
+      "safe": "If you removed RealPod's access on purpose, you can ignore this email."
     },
     "simulator": {
       "title": "Demo sign-in",
       "eyebrow": "Demo data · Simulator",
-      "body": "This page stands in for the real {{tool}} sign-in while REOS runs on demo data. Nothing is sent to the tool.",
+      "body": "This page stands in for the real {{tool}} sign-in while RealPod runs on demo data. Nothing is sent to the tool.",
       "account": "Signing in as {{account}}",
-      "wants": "REOS would like to:",
+      "wants": "RealPod would like to:",
       "readCalendar": "See the events on your calendar",
-      "never": "REOS never changes or deletes your events.",
+      "never": "RealPod never changes or deletes your events.",
       "allow": "Allow",
       "deny": "Don't allow"
     },
     "alert": {
       "label": "Connections that stopped syncing",
       "title": "{{tool}} stopped syncing",
-      "body": "{{ago}}. Your {{tool}} data in REOS may be out of date.",
+      "body": "{{ago}}. Your {{tool}} data in RealPod may be out of date.",
       "action": "Reconnect · 30 seconds"
     },
     "reconnectScreen": {
@@ -1535,13 +1535,13 @@
       "chip": "Reconnect",
       "why": {
         "refused": "Usually after a password change, or when {{tool}} asks you to sign in again.",
-        "modeChanged": "REOS changed how it connects to {{tool}}, so it needs your sign-in again.",
-        "other": "{{tool}} stopped accepting REOS's sign-in."
+        "modeChanged": "RealPod changed how it connects to {{tool}}, so it needs your sign-in again.",
+        "other": "{{tool}} stopped accepting RealPod's sign-in."
       },
       "nextTitle": "What happens next",
       "next1": "Sign in to {{tool}} again",
-      "next2": "REOS catches up on everything since {{date}}",
-      "next3": "Your data in REOS refreshes automatically",
+      "next2": "RealPod catches up on everything since {{date}}",
+      "next3": "Your data in RealPod refreshes automatically",
       "signIn": "Sign in to {{tool}}",
       "working": "This connection is working again."
     },
@@ -1549,7 +1549,7 @@
       "title": "Connections",
       "add": "Add a connection",
       "empty": "No tools connected yet",
-      "emptyBody": "Connect the calendar, CRM and transaction tools you already use. REOS works with them, so there's nothing new to learn.",
+      "emptyBody": "Connect the calendar, CRM and transaction tools you already use. RealPod works with them, so there's nothing new to learn.",
       "groups": {
         "crm": "CRM",
         "deals": "Deals",
@@ -1596,24 +1596,24 @@
     },
     "consent": {
       "title": "Connect {{tool}}",
-      "body": "You'll sign in on {{tool}}'s own page. REOS never sees your password.",
-      "willBeAbleTo": "REOS will be able to",
+      "body": "You'll sign in on {{tool}}'s own page. RealPod never sees your password.",
+      "willBeAbleTo": "RealPod will be able to",
       "can": {
         "read_events": "See the events on your calendar",
-        "write_events": "Add the appointments, showings and deadlines you make in REOS to the calendar you choose, and save your changes there",
+        "write_events": "Add the appointments, showings and deadlines you make in RealPod to the calendar you choose, and save your changes there",
         "change_alerts": "Get notified when something changes",
         "read_people": "See your contacts, notes and tasks",
-        "write_notes": "Add the notes you write in REOS",
-        "write_tasks": "Mark tasks done when you finish them in REOS",
-        "write_stage": "Update a contact's stage when you change it in REOS",
+        "write_notes": "Add the notes you write in RealPod",
+        "write_tasks": "Mark tasks done when you finish them in RealPod",
+        "write_stage": "Update a contact's stage when you change it in RealPod",
         "read_campaigns": "See each contact's smart campaign and its status",
         "read_deals": "See your transactions: property, parties, stage and key dates",
         "read_documents": "See which documents each transaction has",
         "prepare_envelopes": "Prepare envelopes from your deals for you to check and send",
-        "read_envelopes": "See each signer's progress on the envelopes sent from REOS",
+        "read_envelopes": "See each signer's progress on the envelopes sent from RealPod",
         "file_signed": "File the signed copy and certificate on the deal",
         "list_pages": "See the Pages and Instagram accounts you manage",
-        "publish_posts": "Publish the posts you create or schedule in REOS",
+        "publish_posts": "Publish the posts you create or schedule in RealPod",
         "read_insights": "Read reach, likes, comments and clicks on those posts"
       },
       "never": {
@@ -1631,7 +1631,7 @@
       "footer": "Disconnect any time from Connections. Your data stays yours.",
       "continue": "Continue to {{tool}}",
       "cancel": "Cancel",
-      "keyBody": "Connect with your own {{tool}} API key. REOS keeps it encrypted and never shows it again.",
+      "keyBody": "Connect with your own {{tool}} API key. RealPod keeps it encrypted and never shows it again.",
       "keyLabel": "{{tool}} API key",
       "keyHint": "In {{tool}}: Admin › API.",
       "connectKey": "Connect {{tool}}",
@@ -1654,8 +1654,8 @@
         "envelopes": "Envelopes and signers"
       },
       "directions": {
-        "read": "REOS reads",
-        "write": "REOS writes",
+        "read": "RealPod reads",
+        "write": "RealPod writes",
         "both": "Both ways"
       },
       "history": "History",
@@ -1671,7 +1671,7 @@
       "title": "What to sync",
       "signedInAs": "{{tool}} · signed in as {{account}}",
       "howFar": "How far back",
-      "privacy": "Only you see this data in REOS.",
+      "privacy": "Only you see this data in RealPod.",
       "save": "Save",
       "saved": "Saved. Syncing from the new start date."
     },
@@ -1687,13 +1687,13 @@
       "disconnect": "Disconnect",
       "demo": "Demo data",
       "confirmTitle": "Disconnect {{tool}}?",
-      "confirmBody": "REOS stops syncing and removes the {{tool}} data it copied. Nothing is deleted in {{tool}} itself.",
+      "confirmBody": "RealPod stops syncing and removes the {{tool}} data it copied. Nothing is deleted in {{tool}} itself.",
       "confirm": "Disconnect",
       "keep": "Keep connected",
       "disconnected": "{{tool}} is disconnected."
     },
     "web": {
-      "purpose": "Tools available to agents in {{state}} · managed by REOS",
+      "purpose": "Tools available to agents in {{state}} · managed by RealPod",
       "requestTool": "Request a tool",
       "tabsLabel": "Tool types",
       "all": "All",
@@ -1704,9 +1704,9 @@
       "connectTool": "Connect {{tool}}",
       "backSoon": "Back soon",
       "brokerage": "Set up by your brokerage",
-      "note": "Which tools appear, and whether they show as available, beta or coming soon, is set by REOS for each state, role and plan. Your brokerage can hide tools it doesn't allow.",
+      "note": "Which tools appear, and whether they show as available, beta or coming soon, is set by RealPod for each state, role and plan. Your brokerage can hide tools it doesn't allow.",
       "emptyTitle": "No tools to show yet",
-      "emptyBody": "REOS adds tools for your state and role as they're ready. Tell us which ones you use and we'll count your vote.",
+      "emptyBody": "RealPod adds tools for your state and role as they're ready. Tell us which ones you use and we'll count your vote.",
       "manageIntro": "Signed in as {{account}}.",
       "lastSync": "Last sync",
       "records": "Synced so far",
@@ -1727,26 +1727,26 @@
       "explain": "Your brokerage sets this up once for all its agents.",
       "mail": {
         "subject": "{{person}} asked you to set up {{tool}}",
-        "body": "{{person}} would like to use {{tool}} in REOS. Your brokerage connects it once for all its agents.",
-        "next": "REOS will tell you when it's ready to connect under Integrations."
+        "body": "{{person}} would like to use {{tool}} in RealPod. Your brokerage connects it once for all its agents.",
+        "next": "RealPod will tell you when it's ready to connect under Integrations."
       }
     },
     "calendars": {
       "title": "Calendars",
-      "intro": "Choose what REOS reads. Busy only shares the times and nothing else.",
+      "intro": "Choose what RealPod reads. Busy only shares the times and nothing else.",
       "modes": {
         "full": "Read + write",
         "read": "Read",
         "busy": "Busy only",
         "off": "Off"
       },
-      "modeFor": "How REOS reads {{calendar}}",
+      "modeFor": "How RealPod reads {{calendar}}",
       "main": "Main calendar",
       "readOnly": "Read only: you can't add events here",
-      "writeTo": "Add REOS events to",
-      "writeHint": "Showings, appointments, deadlines, sessions and CE dates you add in REOS go here.",
-      "writeNone": "Nowhere (keep them in REOS)",
-      "reads": "What REOS reads",
+      "writeTo": "Add RealPod events to",
+      "writeHint": "Showings, appointments, deadlines, sessions and CE dates you add in RealPod go here.",
+      "writeNone": "Nowhere (keep them in RealPod)",
+      "reads": "What RealPod reads",
       "readsBody": "Your events and free time, so Today plans around your meetings.",
       "saved": "Saved. Syncing your calendars now."
     },
@@ -1760,19 +1760,19 @@
     },
     "phone": {
       "title": "Phone contacts",
-      "intro": "Add the people in your phone's contacts to REOS, so each person shows up once with what your CRMs know about them.",
-      "never": "REOS reads names, emails, phone numbers and birthdays. It never changes or deletes anything on your phone.",
+      "intro": "Add the people in your phone's contacts to RealPod, so each person shows up once with what your CRMs know about them.",
+      "never": "RealPod reads names, emails, phone numbers and birthdays. It never changes or deletes anything on your phone.",
       "match": "People are matched on email or phone number, never on a name alone.",
       "add": "Add phone contacts",
       "again": "Add them again",
       "adding": "Adding…",
       "added_one": "{{count}} contact added from your phone.",
       "added_other": "{{count}} contacts added from your phone.",
-      "denied": "REOS can't see your contacts. Allow Contacts for REOS in your phone's Settings.",
+      "denied": "RealPod can't see your contacts. Allow Contacts for RealPod in your phone's Settings.",
       "failed": "The contacts couldn't be added. Try again.",
       "stop": "Stop using phone contacts",
-      "stopBody": "Contacts that only came from your phone are removed from REOS. Your phone isn't changed.",
-      "stopped": "Phone contacts removed from REOS.",
+      "stopBody": "Contacts that only came from your phone are removed from RealPod. Your phone isn't changed.",
+      "stopped": "Phone contacts removed from RealPod.",
       "keep": "Keep them"
     },
     "activity": {
@@ -1803,7 +1803,7 @@
     },
     "profiles": {
       "title": "Profiles",
-      "intro": "Choose whose loops come into REOS: your own, a team's, or both.",
+      "intro": "Choose whose loops come into RealPod: your own, a team's, or both.",
       "atLeastOne": "Choose at least one profile.",
       "saved": "Profiles saved. Your loops are syncing again."
     },
@@ -1816,7 +1816,7 @@
       "signers": "Signers",
       "order": "Order {{order}}",
       "send": "Send",
-      "cancel": "Back to REOS without sending"
+      "cancel": "Back to RealPod without sending"
     }
   },
   "catalogue": {
@@ -1925,7 +1925,7 @@
       "title": "Credentials and health",
       "auth": "Sign-in",
       "auths": {
-        "oauth2": "OAuth · REOS partner app",
+        "oauth2": "OAuth · RealPod partner app",
         "api_key": "API key",
         "aws": "AWS keys",
         "none": "No keys needed"
@@ -1934,7 +1934,7 @@
       "accountTypes": {
         "user": "Each person's own",
         "tenant": "The organization's",
-        "platform": "REOS's own"
+        "platform": "RealPod's own"
       },
       "runsOn": "Runs on",
       "sync": "Sync",
@@ -2140,12 +2140,12 @@
       "address": "Sign-in address",
       "custom": "Custom domain",
       "customNote": "The tenant connects its own domain on Branding and domain. Its status shows here once it's set up.",
-      "teamNote": "Teams and provider businesses sign in through the REOS app and their parent's address."
+      "teamNote": "Teams and provider businesses sign in through the RealPod app and their parent's address."
     },
     "privacy": {
       "region": "Data region",
       "cell": "Cell",
-      "cellNote": "Each cell is a separate copy of REOS's servers. A tenant can be moved to its own cell without downtime.",
+      "cellNote": "Each cell is a separate copy of RealPod's servers. A tenant can be moved to its own cell without downtime.",
       "logs": "Keep logs for (years)",
       "deleted": "Keep deleted people for (days)",
       "logsHint": "At least 4 years, for state record-keeping rules."
@@ -2156,7 +2156,7 @@
       "when": "When",
       "who": "Who",
       "what": "What",
-      "system": "REOS",
+      "system": "RealPod",
       "changed": "Changed: {{fields}}",
       "actions": {
         "tenant.created": "Created the tenant",
@@ -2469,7 +2469,7 @@
         "coordinator.requested": "Asked the broker to approve a coordinator share",
         "coordinator.approved": "Approved a coordinator share",
         "coordinator.declined": "Sent back a coordinator share",
-        "coordinator.guest_opened": "A coordinator outside REOS opened a shared file",
+        "coordinator.guest_opened": "A coordinator outside RealPod opened a shared file",
         "points_statement.closed": "Points statement closed",
         "points_statement.paid": "Points statement marked paid",
         "school.instructor_share_changed": "Changed an instructor's share"
@@ -2487,8 +2487,8 @@
       "twoStep": "Set up two-step before approving: Settings › Security. You can still decline."
     },
     "mail": {
-      "subject": "REOS support asks to sign in to {{tenant}}",
-      "body": "{{person}} from REOS support asks to sign in to {{tenant}} to help.",
+      "subject": "RealPod support asks to sign in to {{tenant}}",
+      "body": "{{person}} from RealPod support asks to sign in to {{tenant}} to help.",
       "reason": "Reason: {{reason}}",
       "terms": "If you approve, support works inside {{tenant}} for {{minutes}} minutes at most. Every page they open is in your audit log, and you can end it at any time. They never see anyone's personal connections.",
       "action": "Review the request",
@@ -2501,7 +2501,7 @@
     },
     "page": {
       "title": "Support sign-in request",
-      "purpose": "REOS support asks to work inside {{tenant}} to help. You decide.",
+      "purpose": "RealPod support asks to work inside {{tenant}} to help. You decide.",
       "who": "Who asks",
       "why": "Why",
       "how": "What support can do",
@@ -2544,7 +2544,7 @@
     },
     "banner": {
       "label": "Support session",
-      "text": "You're in {{tenant}} as REOS support · {{left}} left · every page is logged",
+      "text": "You're in {{tenant}} as RealPod support · {{left}} left · every page is logged",
       "end": "End support session",
       "minutes_one": "{{count}} minute",
       "minutes_other": "{{count}} minutes"
@@ -2556,11 +2556,11 @@
     "errors": {
       "colour": "Enter a color as six hex digits, like #1E3A8A.",
       "contrast": "White text on this color is hard to read ({{ratio}}:1; it needs 4.5:1). Try {{suggestion}}, a little darker.",
-      "logo": "This file isn't an image REOS can read. Use a PNG, JPEG or WebP."
+      "logo": "This file isn't an image RealPod can read. Use a PNG, JPEG or WebP."
     },
     "page": {
       "title": "Branding and domain",
-      "purpose": "One REOS app, shown with your organization's brand to its members",
+      "purpose": "One RealPod app, shown with your organization's brand to its members",
       "save": "Save",
       "saving": "Saving…",
       "brand": "Brand",
@@ -2573,7 +2573,7 @@
       "appLabel": "App label",
       "appLabelHint": "What the app is called for your members, for example \"Texas REALTORS® Learning\".",
       "emailFrom": "Email sender name",
-      "emailFromHint": "Emails come from REOS's address with this name.",
+      "emailFromHint": "Emails come from RealPod's address with this name.",
       "replyTo": "Reply-to address",
       "logo": "Logo",
       "uploadLogo": "Upload logo",
@@ -2598,7 +2598,7 @@
       "previewSignIn": "Sign-in page",
       "previewEmail": "Email",
       "previewButton": "Continue",
-      "poweredBy": "{{name}} · powered by REOS",
+      "poweredBy": "{{name}} · powered by RealPod",
       "emailGreeting": "Hi Maria,",
       "emailBody": "Your CE course starts Monday.",
       "from": "From: {{name}}"
@@ -2607,14 +2607,14 @@
   "domains": {
     "added": "Domain added. Add the two records at your DNS provider, then press Verify DNS.",
     "live": "{{domain}} is live, with SSL.",
-    "waiting": "Not there yet. DNS changes can take up to an hour; REOS keeps checking every 10 minutes.",
-    "removed": "{{domain}} is removed. Your members sign in at your REOS address again.",
+    "waiting": "Not there yet. DNS changes can take up to an hour; RealPod keeps checking every 10 minutes.",
+    "removed": "{{domain}} is removed. Your members sign in at your RealPod address again.",
     "errors": {
       "format": "Enter an address like learn.yourbrokerage.com (three parts or more).",
-      "reos": "Use your own domain. Your REOS address already works.",
+      "reos": "Use your own domain. Your RealPod address already works.",
       "one": "Remove the current domain before adding another.",
       "taken": "Another organization already uses this domain.",
-      "provider": "REOS couldn't set up the domain just now. Try again in a few minutes."
+      "provider": "RealPod couldn't set up the domain just now. Try again in a few minutes."
     },
     "card": {
       "title": "Custom domain",
@@ -2636,7 +2636,7 @@
       "verify": "Verify DNS",
       "checking": "Checking…",
       "remove": "Remove domain",
-      "pendingNote": "Add these records at your DNS provider. DNS can take up to an hour; REOS checks every 10 minutes.",
+      "pendingNote": "Add these records at your DNS provider. DNS can take up to an hour; RealPod checks every 10 minutes.",
       "liveNote": "SSL certificate issued automatically. Members see your brand on the web, in email and in the app.",
       "lastChecked": "Last checked {{when}}",
       "removeTitle": "Remove {{domain}}?",
@@ -2672,14 +2672,14 @@
     },
     "brand": "Brand",
     "editBrand": "Edit brand",
-    "noBrand": "No brand yet: members see REOS's colors.",
+    "noBrand": "No brand yet: members see RealPod's colors.",
     "colour": "Primary color",
     "appLabel": "App label",
     "inviteAdmins": "Invite admins"
   },
   "sso": {
     "saved": "Single sign-on settings saved. Run a test sign-in next.",
-    "testProviderUsed": "The REOS test identity provider is set up. Run a test sign-in next.",
+    "testProviderUsed": "The RealPod test identity provider is set up. Run a test sign-in next.",
     "enabled": "Single sign-on is on. {{name}} members now see it on the sign-in page.",
     "disabled": "Single sign-on is off. Members sign in with their other sign-in methods.",
     "test": {
@@ -2689,17 +2689,17 @@
       "secret": "Enter the client secret from your identity provider.",
       "address": "Use an https:// address on the public internet.",
       "metadataNeeded": "Enter the metadata URL or upload the metadata file.",
-      "discovery": "REOS couldn't read this provider's settings. Check the issuer URL.",
-      "unreachable": "REOS couldn't reach the identity provider. Try again in a few minutes.",
-      "metadata": "This isn't usable SAML metadata. REOS needs the entity ID, a sign-in address and a signing certificate.",
-      "rejected": "The identity provider's answer didn't pass REOS's security checks, so you weren't signed in.",
+      "discovery": "RealPod couldn't read this provider's settings. Check the issuer URL.",
+      "unreachable": "RealPod couldn't reach the identity provider. Try again in a few minutes.",
+      "metadata": "This isn't usable SAML metadata. RealPod needs the entity ID, a sign-in address and a signing certificate.",
+      "rejected": "The identity provider's answer didn't pass RealPod's security checks, so you weren't signed in.",
       "replayed": "This sign-in was already used. Please start again.",
       "expired": "This sign-in took too long or was already used. Please start again.",
       "notOn": "Single sign-on isn't turned on here.",
       "notSetUp": "Single sign-on isn't set up yet.",
       "cancelled": "Sign-in was canceled at the identity provider.",
-      "noEmail": "The identity provider didn't send an email address, so REOS can't find your account. Ask your organization to include it.",
-      "emailInUse": "A REOS account with this email already exists and isn't part of this organization. Sign in with your password, Google or Apple instead.",
+      "noEmail": "The identity provider didn't send an email address, so RealPod can't find your account. Ask your organization to include it.",
+      "emailInUse": "A RealPod account with this email already exists and isn't part of this organization. Sign in with your password, Google or Apple instead.",
       "testFirst": "Run a test sign-in that passes before turning single sign-on on.",
       "notMember": "Your association membership isn't active, so you can't sign in with it. Please contact your association."
     },
@@ -2731,7 +2731,7 @@
       "giveProvider": "Give your identity provider these values",
       "entityId": "Entity ID (audience)",
       "acsUrl": "Reply URL (ACS)",
-      "spMetadata": "REOS metadata",
+      "spMetadata": "RealPod metadata",
       "redirectUri": "Redirect URI",
       "copy": "Copy {{label}}",
       "copied": "Copied",
@@ -2740,9 +2740,9 @@
       "test": "Test sign-in",
       "enable": "Turn on for members",
       "disable": "Turn off",
-      "testProvider": "Use the REOS test identity provider",
+      "testProvider": "Use the RealPod test identity provider",
       "testProviderHint": "Outside production only: try single sign-on with demo people before your provider is ready.",
-      "testProviderInUse": "Using the REOS test identity provider (demo data).",
+      "testProviderInUse": "Using the RealPod test identity provider (demo data).",
       "lastTestPassed": "{{when}}: test sign-in passed for {{detail}}",
       "lastTestFailed": "{{when}}: test sign-in failed. {{detail}}",
       "changeNote": "Saving new settings turns single sign-on off until a test sign-in passes.",
@@ -2772,23 +2772,23 @@
       "nobody": "Add at least one email address or mobile number.",
       "closed": "This invite has expired, was withdrawn or was already used.",
       "otherPerson": "This invite was sent to someone else.",
-      "haveAccount": "You already have a REOS account. Sign in to join.",
+      "haveAccount": "You already have a RealPod account. Sign in to join.",
       "code": "That code doesn't match an invite. Check it and try again."
     },
     "mail": {
-      "subject": "{{inviter}} invited you to {{tenant}} on REOS",
+      "subject": "{{inviter}} invited you to {{tenant}} on RealPod",
       "reminderSubject": "Reminder: {{inviter}} invited you to {{tenant}}",
       "greeting": "Hello,",
-      "body": "{{inviter}} invited you to join {{tenant}} on REOS as {{role}}.",
-      "bodyTeam": "{{inviter}} invited you to join {{tenant}} on REOS as {{role}} in {{team}}.",
+      "body": "{{inviter}} invited you to join {{tenant}} on RealPod as {{role}}.",
+      "bodyTeam": "{{inviter}} invited you to join {{tenant}} on RealPod as {{role}} in {{team}}.",
       "action": "Join {{tenant}}",
-      "code": "Or open the REOS app and enter the code {{code}}.",
+      "code": "Or open the RealPod app and enter the code {{code}}.",
       "expires": "This invite works until {{date}}.",
       "ignore": "If you weren't expecting this, you can ignore this email."
     },
     "text": {
-      "body": "{{inviter}} invited you to {{tenant}} on REOS as {{role}}. Join: {{link}} (code {{code}}). Works until {{date}}.",
-      "reminder": "Reminder: {{inviter}} invited you to {{tenant}} on REOS. Join: {{link}} (code {{code}}). Works until {{date}}."
+      "body": "{{inviter}} invited you to {{tenant}} on RealPod as {{role}}. Join: {{link}} (code {{code}}). Works until {{date}}.",
+      "reminder": "Reminder: {{inviter}} invited you to {{tenant}} on RealPod. Join: {{link}} (code {{code}}). Works until {{date}}."
     },
     "seatsMail": {
       "subject": "More seats requested for {{tenant}}",
@@ -2822,7 +2822,7 @@
         "member": "Each person pays for their own seat",
         "split": "{{tenant}} pays the seat; each person pays their extras"
       },
-      "noText": "Invites by text start when REOS turns on text messages. Use email for now.",
+      "noText": "Invites by text start when RealPod turns on text messages. Use email for now.",
       "send": "Send invites",
       "sending": "Sending…",
       "askSeats": "Ask for more seats",
@@ -2981,7 +2981,7 @@
     },
     "plan": {
       "title": "My 90-day plan",
-      "description": "Thirteen weeks toward your goal. Tick tasks off as you go; REOS ticks some for you.",
+      "description": "Thirteen weeks toward your goal. Tick tasks off as you go; RealPod ticks some for you.",
       "week": "Week {{week}} of {{weeks}}",
       "progress": "{{done}} of {{total}} tasks done",
       "phase": "Phase: {{phase}}",
@@ -2989,7 +2989,7 @@
       "phaseWeeks": "Weeks {{from}}–{{to}}",
       "thisWeek": "This week",
       "targets": "Weekly targets",
-      "auto": "REOS ticks this when it happens",
+      "auto": "RealPod ticks this when it happens",
       "repeats": "Every week",
       "open": "Open",
       "done": "Done",
@@ -3000,7 +3000,7 @@
       "emptyBody": "Every task for this week is done. Next week’s tasks appear on Monday.",
       "promise": {
         "title": "The First-Closing Promise",
-        "body": "Follow the plan for 90 days and REOS stays with you until your first closing.",
+        "body": "Follow the plan for 90 days and RealPod stays with you until your first closing.",
         "action": "I’m in",
         "made": "Promise made. We’re with you until your first closing."
       },
@@ -3188,7 +3188,7 @@
     "joining": "Joining…",
     "other": "This invite was sent to {{contact}}, and you're signed in as {{account}}. Sign out, then open the link again.",
     "signOut": "Sign out",
-    "existing": "You already have a REOS account with {{contact}}.",
+    "existing": "You already have a RealPod account with {{contact}}.",
     "signInToJoin": "Sign in to join",
     "createTitle": "Create your account",
     "createFor": "For {{contact}}",
@@ -3215,12 +3215,12 @@
   },
   "privacy": {
     "title": "Your data",
-    "description": "Under Texas privacy law you can see the data REOS holds about you, ask for a correction, or delete your account.",
+    "description": "Under Texas privacy law you can see the data RealPod holds about you, ask for a correction, or delete your account.",
     "download": "Download my data",
     "correct": "Ask for a correction",
     "whatToCorrect": "What should we correct?",
     "send": "Send request",
-    "promise": "REOS answers within 45 days, usually much sooner, and tells you by email.",
+    "promise": "RealPod answers within 45 days, usually much sooner, and tells you by email.",
     "yourRequests": "Your requests",
     "answerBy": "We'll answer by {{date}}",
     "asked": "Asked {{date}}",
@@ -3242,7 +3242,7 @@
     "sent": {
       "access": "Your data file is ready. We emailed you the link.",
       "correct": "Request sent. We'll email you when it's done.",
-      "opt_out": "Request sent. REOS doesn't sell your data or use it for targeted ads, and we'll confirm that in writing."
+      "opt_out": "Request sent. RealPod doesn't sell your data or use it for targeted ads, and we'll confirm that in writing."
     },
     "errors": {
       "kind": "Choose what you'd like us to do.",
@@ -3274,7 +3274,7 @@
         "subject": "We couldn't complete your request: {{kind}}",
         "body": "We're sorry we couldn't do this. You can appeal within {{days}} days from Settings › Profile › Your data."
       },
-      "note": "Note from REOS: {{note}}",
+      "note": "Note from RealPod: {{note}}",
       "download": "Download my data",
       "linkDays": "The link works for {{days}} days.",
       "appealed": {
@@ -3296,11 +3296,11 @@
       "updated": "Your privacy request was updated"
     },
     "optOut": "Opt out of targeted ads, sale or profiling",
-    "optOutHint": "REOS doesn't sell personal data or use it for targeted advertising. You can still ask, and we'll confirm in writing.",
+    "optOutHint": "RealPod doesn't sell personal data or use it for targeted advertising. You can still ask, and we'll confirm in writing.",
     "appeal": "Appeal this decision",
-    "appealLabel": "Why should REOS reconsider?",
+    "appealLabel": "Why should RealPod reconsider?",
     "appealSend": "Send appeal",
-    "appealSent": "Appeal sent. REOS will answer in writing within {{days}} days.",
+    "appealSent": "Appeal sent. RealPod will answer in writing within {{days}} days.",
     "appealHint": "You can appeal within {{days}} days of the decision.",
     "appealStatuses": {
       "open": "Appeal received · we'll answer by {{date}}",
@@ -3467,7 +3467,7 @@
     "sendAnyway": "Send as written",
     "fixedNote": "We changed wording that Texas or fair housing rules don't allow: {{phrases}}.",
     "profileLinks": "Links for your social profiles",
-    "profileLinksHint": "Texas requires these two links on your website and every social profile (22 TAC §531.18, §531.20). Your REOS page already has them.",
+    "profileLinksHint": "Texas requires these two links on your website and every social profile (22 TAC §531.18, §531.20). Your RealPod page already has them.",
     "iabs": "Information About Brokerage Services (IABS)",
     "cpn": "Consumer Protection Notice",
     "copy": "Copy link",
@@ -3541,14 +3541,14 @@
   },
   "calendar": {
     "errors": {
-      "busyOnly": "This event comes from a calendar shared as busy only, so it can't be changed in REOS.",
+      "busyOnly": "This event comes from a calendar shared as busy only, so it can't be changed in RealPod.",
       "readOnly": "This calendar doesn't let you change its events. Change it in your calendar app.",
-      "notOurs": "REOS only deletes events made in REOS. Delete this one in your calendar app.",
+      "notOurs": "RealPod only deletes events made in RealPod. Delete this one in your calendar app.",
       "undoExpired": "This can no longer be undone.",
       "notSaved": "Not saved to your calendar yet.",
       "unknownCalendar": "That calendar isn't in this account. Refresh and try again.",
       "notWritable": "You can't add events to that calendar. Choose another one.",
-      "writeNeedsFull": "To add REOS events to a calendar, set it to Read + write.",
+      "writeNeedsFull": "To add RealPod events to a calendar, set it to Read + write.",
       "notACalendar": "Only calendar tools have calendars to choose."
     },
     "today": "Today",
@@ -3556,7 +3556,7 @@
     "what": "What",
     "from": "From",
     "when": "When",
-    "reos": "REOS",
+    "reos": "RealPod",
     "allDay": "All day",
     "busy": "Busy",
     "untitled": "(No title)",
@@ -3591,7 +3591,7 @@
       "guestsHint": "Email addresses, separated by commas.",
       "notes": "Notes",
       "notifyGuests": "Email the guests an invitation",
-      "notifyHint": "Off unless you turn it on: REOS never sends messages for you."
+      "notifyHint": "Off unless you turn it on: RealPod never sends messages for you."
     },
     "durations": {
       "30": "30 min",
@@ -3611,16 +3611,16 @@
     "delete": "Delete",
     "cancel": "Cancel",
     "saved": "Added: {{title}}.",
-    "savedLocal": "Saved in REOS.",
+    "savedLocal": "Saved in RealPod.",
     "updated": "Saved.",
     "deleted": "Deleted {{title}}.",
     "retrying": "Trying again.",
     "writeTo": "Goes to {{calendar}} in {{tool}}.",
-    "writeToNone": "Stays in REOS. Choose a calendar in Connections to add it there too.",
+    "writeToNone": "Stays in RealPod. Choose a calendar in Connections to add it there too.",
     "sync": {
       "pending": "Saving to {{tool}}…",
       "failed": "Not saved to {{tool}} yet.",
-      "local": "Only in REOS",
+      "local": "Only in RealPod",
       "short": "Not saved"
     },
     "tryAgain": "Try again",
@@ -3628,13 +3628,13 @@
     "inCalendar": "{{calendar}} · {{tool}}",
     "readOnly": {
       "busy": "From a calendar shared as busy only, so only the time is shown.",
-      "calendar": "This calendar can't be changed from REOS.",
+      "calendar": "This calendar can't be changed from RealPod.",
       "notOurs": "Made in {{tool}}: delete it there if you need to."
     },
     "conflict": {
       "keptTool": "Changed in {{tool}} too. That change was newer, so it was kept.",
-      "keptReos": "Changed in {{tool}} too. Your REOS change was newer, so it was kept.",
-      "deletedInReos": "You deleted this in REOS, but it changed in {{tool}} afterwards, so it was kept.",
+      "keptReos": "Changed in {{tool}} too. Your RealPod change was newer, so it was kept.",
+      "deletedInReos": "You deleted this in RealPod, but it changed in {{tool}} afterwards, so it was kept.",
       "other": "The other version: {{title}}, {{when}}.",
       "otherDeleted": "The other version: deleted.",
       "until": "You can undo this until {{date}}.",
@@ -3644,7 +3644,7 @@
     },
     "removed": {
       "title": "Deleted in your calendar app",
-      "body": "{{title}} was deleted there after you changed it in REOS. Your version is kept until {{date}}.",
+      "body": "{{title}} was deleted there after you changed it in RealPod. Your version is kept until {{date}}.",
       "bringBack": "Bring it back"
     }
   },
@@ -3655,14 +3655,14 @@
     "listening": "Listening",
     "heard": "You said: “{{text}}”",
     "nothingHeard": "Nothing heard. Hold the mic and try again.",
-    "noPermission": "REOS needs the microphone and speech recognition to hear you. You can allow them in your phone's settings.",
+    "noPermission": "RealPod needs the microphone and speech recognition to hear you. You can allow them in your phone's settings.",
     "unavailable": "Speech recognition isn't available on this phone. Type the to-do instead.",
     "typeInstead": "Type it instead",
     "typeLabel": "What to do",
     "understand": "Continue",
     "confirmTitle_one": "Save this to-do?",
     "confirmTitle_other": "Save these {{count}} to-dos?",
-    "offline": "No signal: REOS read this on your phone. It's saved here and syncs when you're back online.",
+    "offline": "No signal: RealPod read this on your phone. It's saved here and syncs when you're back online.",
     "byParser": "Read without AI. Check the date and time.",
     "noDue": "No date",
     "dueOn": "Due",
@@ -3682,7 +3682,7 @@
     "saved_other": "{{count}} to-dos saved.",
     "savedOffline": "Saved on your phone. It syncs when you're back online.",
     "shortcut": "Add a to-do",
-    "shortcutSubtitle": "Say it, REOS saves it",
+    "shortcutSubtitle": "Say it, RealPod saves it",
     "screenTitle": "Add a to-do",
     "screenHint": "Say what to do and when: “Remind me to call Maria at 4.”",
     "askPlaceholder": "Add a to-do: say it or type it",
@@ -3691,9 +3691,9 @@
     "time": "Time",
     "notes": "Notes",
     "item": "To-do {{n}}",
-    "nothingUnderstood": "REOS couldn't find a to-do in that. Try again, or type it.",
+    "nothingUnderstood": "RealPod couldn't find a to-do in that. Try again, or type it.",
     "saveFailed": "This to-do couldn't be saved: {{title}}. Check it and try again.",
-    "reminderOff": "Reminders are off for REOS. You can turn them on in your phone's settings."
+    "reminderOff": "Reminders are off for RealPod. You can turn them on in your phone's settings."
   },
   "todos": {
     "title": "To-dos",
@@ -3704,7 +3704,7 @@
     "waiting": "Waiting to sync",
     "with": "With {{name}}",
     "reminder": {
-      "title": "REOS to-do",
+      "title": "RealPod to-do",
       "done": "Done",
       "snooze": "Snooze 10 min",
       "channel": "To-do reminders",
@@ -3718,7 +3718,7 @@
     "heading": "Licenses",
     "description": "Every state license you hold. Each is checked with that state's regulator.",
     "emptyTitle": "Your licenses live here",
-    "emptyDescription": "Add your license number and REOS checks it with the state's regulator. Your CE and renewal date follow from it.",
+    "emptyDescription": "Add your license number and RealPod checks it with the state's regulator. Your CE and renewal date follow from it.",
     "add": "Add a state license",
     "title": "{{state}} · {{type}}",
     "types": {
@@ -3727,7 +3727,7 @@
     },
     "verifiedBy": {
       "regulator": "checked with the regulator {{date}}",
-      "reviewer": "approved by REOS {{date}}"
+      "reviewer": "approved by RealPod {{date}}"
     },
     "comingSoon": "Coming soon",
     "statuses": {
@@ -3739,7 +3739,7 @@
     },
     "sponsor": "Sponsoring broker",
     "renewal": "Renewal",
-    "trackedOnly": "REOS isn't live in {{state}} yet. We track your renewal date and remind you; courses and CE arrive when the state opens.",
+    "trackedOnly": "RealPod isn't live in {{state}} yet. We track your renewal date and remind you; courses and CE arrive when the state opens.",
     "waiting": "A reviewer is checking this license. It counts once approved. {{note}}",
     "rejectedNote": "This license wasn't approved: {{note}}",
     "role": "Who you supervise",
@@ -3754,16 +3754,16 @@
     "addTitle": "Add a state license",
     "addIntro": "Choose the state and enter your license number.",
     "state": "State",
-    "liveStates": "Live on REOS",
+    "liveStates": "Live on RealPod",
     "laterStates": "Coming soon (tracked for renewal)",
     "number": "License number",
     "askReview": "My number is right: send it to a reviewer",
-    "howChecked": "REOS checks the number with the state's public license records. The name must match your account; if it doesn't, a reviewer checks it.",
+    "howChecked": "RealPod checks the number with the state's public license records. The name must match your account; if it doesn't, a reviewer checks it.",
     "addButton": "Add license",
     "added": "Your {{state}} license is checked and added.",
     "sentForReview": "Your {{state}} license was sent for review. It counts once approved.",
     "source": {
-      "simulator": "Checked with REOS demo license records (Simulator).",
+      "simulator": "Checked with RealPod demo license records (Simulator).",
       "trec": "Checked with the Texas Real Estate Commission's public license data."
     },
     "errors": {
@@ -3898,7 +3898,7 @@
       "addStep": "Add a step"
     },
     "errors": {
-      "unknown": "That isn't a rule REOS knows.",
+      "unknown": "That isn't a rule RealPod knows.",
       "notDraft": "Only drafts can be discarded."
     },
     "features": {
@@ -4032,7 +4032,7 @@
       "subject": "{{state}} CE rules are changing",
       "body": "{{state}}'s continuing education rules change from {{date}}:",
       "action": "See what you still need",
-      "next": "Your CE card in REOS already counts with the new rules from that date."
+      "next": "Your CE card in RealPod already counts with the new rules from that date."
     }
   },
   "ce": {
@@ -4065,14 +4065,14 @@
       "electives": "Electives",
       "completions": "Completions this period",
       "emptyTitle": "No CE yet this period",
-      "emptyBody": "Take a REOS CE course, or add a certificate from another provider.",
+      "emptyBody": "Take a RealPod CE course, or add a certificate from another provider.",
       "status": {
-        "reos_reported": "Reported by REOS",
+        "reos_reported": "Reported by RealPod",
         "self_reported": "Self-reported",
         "on_record": "On TREC’s record"
       },
       "statusHint": {
-        "self_reported": "Counts toward your renewal now. REOS checks TREC’s record each night and marks it confirmed when it appears."
+        "self_reported": "Counts toward your renewal now. RealPod checks TREC’s record each night and marks it confirmed when it appears."
       },
       "trec": {
         "title": "TREC’s record",
@@ -4103,7 +4103,7 @@
         "undoRenewed": "Undo",
         "confirmed": "Renewed through {{date}}",
         "open": "Open",
-        "fees": "Renewal fees are paid to TREC, not REOS.",
+        "fees": "Renewal fees are paid to TREC, not RealPod.",
         "steps": "Renewal checklist",
         "done": "Done",
         "todo": "To do"
@@ -4203,7 +4203,7 @@
       },
       "emptyReports": {
         "title": "No reports yet",
-        "body": "Submit a report for a date range: download TREC’s file to upload yourself, or let REOS submit it."
+        "body": "Submit a report for a date range: download TREC’s file to upload yourself, or let RealPod submit it."
       },
       "submit": {
         "title": "Submit a report",
@@ -4212,11 +4212,11 @@
         "method": "How to report",
         "file": "Download TREC’s file",
         "fileHint": "Upload it in TREC’s CE Posting System, then enter TREC’s reference here.",
-        "reos": "Let REOS submit",
-        "reosHint": "REOS submits it to TREC for your school and records the reference.",
-        "reosUnavailable": "REOS can’t submit to TREC yet. Download the file instead.",
+        "reos": "Let RealPod submit",
+        "reosHint": "RealPod submits it to TREC for your school and records the reference.",
+        "reosUnavailable": "RealPod can’t submit to TREC yet. Download the file instead.",
         "reosSimulated": "Test mode: TREC’s reference comes back at once.",
-        "authorise": "I authorize REOS to submit these completions to TREC on behalf of my school.",
+        "authorise": "I authorize RealPod to submit these completions to TREC on behalf of my school.",
         "action": "Submit",
         "created": "Report created",
         "download": "Download file"
@@ -4231,7 +4231,7 @@
       },
       "methods": {
         "file": "TREC file",
-        "reos": "REOS submitted"
+        "reos": "RealPod submitted"
       },
       "reference": {
         "label": "TREC reference",
@@ -4250,7 +4250,7 @@
       "logged": "Every submission is logged.",
       "errors": {
         "nothing": "No ready completions in that date range.",
-        "reosUnavailable": "REOS can’t submit to TREC yet. Download the file instead.",
+        "reosUnavailable": "RealPod can’t submit to TREC yet. Download the file instead.",
         "askedToday": "You already asked today. Try again tomorrow."
       },
       "trec": {
@@ -4267,7 +4267,7 @@
       },
       "ask": {
         "title": "{{school}}: please check your license number",
-        "body": "TREC couldn't post your CE for {{course}}. Check your license number in REOS so your school can send it again.",
+        "body": "TREC couldn't post your CE for {{course}}. Check your license number in RealPod so your school can send it again.",
         "button": "Ask {{name}} to check",
         "asked": "Asked {{date}}",
         "sent": "We asked the student to check their license."
@@ -4287,7 +4287,7 @@
     "save": "Save",
     "library": {
       "title": "Content library",
-      "description": "REOS courses and lessons. Every course is tagged to a state and checked before it's live.",
+      "description": "RealPod courses and lessons. Every course is tagged to a state and checked before it's live.",
       "emptyTitle": "No courses yet",
       "empty": "Add a course, then its lessons, videos and slides. The knowledge base reads them so learners can search.",
       "back": "Content and approvals"
@@ -4500,7 +4500,7 @@
         "checks": "Checks",
         "status": "Status"
       },
-      "reos": "REOS",
+      "reos": "RealPod",
       "emptyTitle": "Nothing waiting for review",
       "empty": "Courses sent for review appear here with their checks.",
       "approve": "Approve and publish",
@@ -4641,7 +4641,7 @@
       "postalCode": "Enter a five-digit ZIP code.",
       "tax": "We couldn't work out the sales tax. Check the ZIP code and try again."
     },
-    "membershipRequired": "This lesson is part of a plan. See the plans on reos.com.",
+    "membershipRequired": "This lesson is part of a plan. See the plans on realpod.app.",
     "noPortal": "Card and invoice settings aren't available yet.",
     "features": {
       "learn": {
@@ -4658,7 +4658,7 @@
     "receipt": {
       "subject": "Your receipt: {{product}}",
       "body": "Thank you. You bought {{product}} for {{total}}, tax included.",
-      "unlocked": "It's unlocked on the web and in the REOS app now.",
+      "unlocked": "It's unlocked on the web and in the RealPod app now.",
       "action": "View receipt",
       "billing": "Plan and billing"
     },
@@ -4668,9 +4668,9 @@
       "action": "Update my card"
     },
     "checkout": {
-      "title": "REOS checkout",
+      "title": "RealPod checkout",
       "secure": "Secure payment",
-      "setBy": "Set by REOS for {{state}}",
+      "setBy": "Set by RealPod for {{state}}",
       "includes": "What's included",
       "summary": "Order summary",
       "discount": "Sponsor discount · {{sponsor}}",
@@ -4680,7 +4680,7 @@
       "totalBeforeTax": "Total before tax",
       "pay": "Pay {{amount}}",
       "webOnly": "Bought on the web only. The app unlocks within seconds; there are no purchases inside the iPhone or Android app.",
-      "processedBy": "Payments are processed by {{gateway}}, the gateway enabled for {{state}} in the REOS back office. Card details never touch REOS servers.",
+      "processedBy": "Payments are processed by {{gateway}}, the gateway enabled for {{state}} in the RealPod back office. Card details never touch RealPod servers.",
       "paymentMethod": "Payment method",
       "simulator": "Simulator: no real payment. Use it to try checkout before Stripe is connected.",
       "testCard": "Test card",
@@ -4717,7 +4717,7 @@
       "description": "Your plan, what it includes, and every receipt.",
       "plansTitle": "Plans for {{state}}",
       "noPlansTitle": "No plans for your role here yet",
-      "noPlans": "Plans appear here as soon as REOS sets them for your state.",
+      "noPlans": "Plans appear here as soon as RealPod sets them for your state.",
       "choose": "Choose plan",
       "access": "What you have now",
       "noAccess": "Nothing yet. The first lesson of every course is free.",
@@ -4725,7 +4725,7 @@
         "order": "Bought",
         "subscription": "Plan",
         "sponsor": "Sponsored",
-        "admin": "Given by REOS"
+        "admin": "Given by RealPod"
       },
       "until": "until {{date}}",
       "forever": "no end date",
@@ -4746,7 +4746,7 @@
         "refunded": "Refunded"
       },
       "sponsorPays": "{{sponsor}} pays part",
-      "noOrdersBody": "Receipts for everything you buy on reos.com appear here."
+      "noOrdersBody": "Receipts for everything you buy on realpod.app appear here."
     },
     "locked": {
       "title": "Part of a plan",
@@ -4781,21 +4781,21 @@
     },
     "membership": {
       "mail": {
-        "subject": "Your REOS plans link",
-        "body": "Here are the plans for your state on reos.com. Choose one on any device.",
+        "subject": "Your RealPod plans link",
+        "body": "Here are the plans for your state on realpod.app. Choose one on any device.",
         "action": "See plans",
         "unlock": "The app unlocks within seconds of buying; there's nothing to buy in the app."
       }
     },
     "hosted": {
-      "continue": "Back to REOS",
+      "continue": "Back to RealPod",
       "cancel": "Cancel",
       "pay": "Pay"
     },
     "pools": {
       "title": "Sponsor pools",
       "intro": "AI credits this tenant's people use (candidates are never charged), and seats its sponsor codes draw on.",
-      "notFunded": "Nothing added yet. Until seats are added, codes are issued by REOS outright.",
+      "notFunded": "Nothing added yet. Until seats are added, codes are issued by RealPod outright.",
       "credits": "AI credits",
       "seats": "Seats",
       "addCredits": "Add credits",
@@ -4813,7 +4813,7 @@
     },
     "credits": {
       "title": "AI credits",
-      "sponsored": "As a candidate you are never charged credits: your AI help is covered by your school or REOS.",
+      "sponsored": "As a candidate you are never charged credits: your AI help is covered by your school or RealPod.",
       "monthly": "This month",
       "ofAllowance": "{{left}} of {{allowance}} left",
       "topup": "Top-ups",
@@ -4825,7 +4825,7 @@
       "search": "Email or order number",
       "find": "Find",
       "noOrdersTitle": "No orders found",
-      "noOrders": "Paid orders appear here as soon as someone buys on reos.com.",
+      "noOrders": "Paid orders appear here as soon as someone buys on realpod.app.",
       "columns": {
         "product": "Product",
         "buyer": "Buyer",
@@ -4869,7 +4869,7 @@
       },
       "windowDays": "Refund window (days)",
       "maxProgress": "Most of a course done (%)",
-      "noneHelp": "REOS won't refund orders. A refund made at the gateway itself still ends access.",
+      "noneHelp": "RealPod won't refund orders. A refund made at the gateway itself still ends access.",
       "savePolicy": "Save policy",
       "fullOnlyNote": "The refund policy allows full refunds only: everything left is refunded."
     },
@@ -4894,7 +4894,7 @@
   },
   "plans": {
     "title": "Plans and pricing",
-    "description": "Prices per state · what each plan includes · sold on reos.com",
+    "description": "Prices per state · what each plan includes · sold on realpod.app",
     "new": "New plan",
     "history": "Price history",
     "historyIntro": "Every price each plan has had, with when it started and ended. Subscribers keep their price until they renew.",
@@ -4927,7 +4927,7 @@
     },
     "candidatesNote": "Candidates are never charged AI credits. Brokerages and associations can sponsor extra AI help from their own credit pools.",
     "emptyTitle": "No plans here yet",
-    "empty": "Add a plan, then set its price in each state. It goes on sale on reos.com when it's live.",
+    "empty": "Add a plan, then set its price in each state. It goes on sale on realpod.app when it's live.",
     "fields": {
       "name": "Plan name",
       "kind": "Kind",
@@ -4939,8 +4939,8 @@
       "credits": "AI credits",
       "seats": "Seats",
       "seller": "Sold by",
-      "sellerReos": "REOS",
-      "sellerHelp": "A school's sales are paid out to the school weekly, after REOS's {{percent}}% platform fee."
+      "sellerReos": "RealPod",
+      "sellerHelp": "A school's sales are paid out to the school weekly, after RealPod's {{percent}}% platform fee."
     },
     "kinds": {
       "plan": "Plan",
@@ -4979,17 +4979,17 @@
     "iosBuyLink": {
       "title": "Buying from the iPhone app",
       "email": "Email me the link (no link in the app)",
-      "link": "Link to reos.com",
+      "link": "Link to realpod.app",
       "help": "The app never shows prices. Android always shows the words without a link. Change this without an app release."
     },
     "soldBy": "Sold by {{name}}",
     "splits": {
       "open": "Revenue split",
       "title": "Revenue split: {{name}}",
-      "help": "Instructors' and mentors' shares, as a percent of what's left after REOS's {{percent}}% platform fee. {{school}} keeps the rest.",
+      "help": "Instructors' and mentors' shares, as a percent of what's left after RealPod's {{percent}}% platform fee. {{school}} keeps the rest.",
       "none": "No shares yet: the school keeps everything after the platform fee.",
       "payee": "Payee {{number}}",
-      "email": "REOS email",
+      "email": "RealPod email",
       "role": "Role",
       "percent": "Percent",
       "remove": "Remove",
@@ -5053,7 +5053,7 @@
       "default": "Default gateway",
       "defaultHelp": "Checkout tries this gateway first.",
       "tenantAccounts": "Tenants may connect their own account",
-      "tenantAccountsHelp": "REOS still keeps its platform fee.",
+      "tenantAccountsHelp": "RealPod still keeps its platform fee.",
       "tenantAccountsNo": "Only Stripe and Authorize.net let tenants connect their own account."
     },
     "fees": {
@@ -5063,7 +5063,7 @@
       "providerPlans": "Provider plans",
       "salesTax": "Sales tax",
       "refunds": "Refund window",
-      "allReos": "100% REOS",
+      "allReos": "100% RealPod",
       "stripeTax": "Stripe Tax · state rules",
       "refundRule_one": "{{count}} day, under {{percent}}% of a course done",
       "refundRule_other": "{{count}} days, under {{percent}}% of a course done"
@@ -5071,10 +5071,10 @@
     "rules": {
       "title": "Rules",
       "routing": "Each state and product uses the default gateway that serves it, then the next one",
-      "tenantAccounts": "Tenants may connect their own Stripe account; REOS keeps its platform fee",
+      "tenantAccounts": "Tenants may connect their own Stripe account; RealPod keeps its platform fee",
       "killSwitch": "Kill switch per gateway; checkout moves on or shows \"Purchases are paused\"",
       "tax": "Every gateway charges the same sales tax, worked out by Stripe Tax",
-      "pci": "Card data never touches REOS servers (PCI SAQ A)"
+      "pci": "Card data never touches RealPod servers (PCI SAQ A)"
     },
     "names": {
       "stripe": "Stripe",
@@ -5091,14 +5091,14 @@
     }
   },
   "payouts": {
-    "transferDescription": "REOS payout",
+    "transferDescription": "RealPod payout",
     "recent": "Recent payouts",
     "noPayouts": "No payouts yet. They go out every Monday once payouts are set up.",
     "failed": "failed, retried next week",
     "ownConnected": "Your Stripe account is connected. Payouts go there from now on.",
     "errors": {
       "unavailable": "Payouts aren't available right now. Try again soon.",
-      "ownNotAllowed": "REOS hasn't turned on own Stripe accounts yet.",
+      "ownNotAllowed": "RealPod hasn't turned on own Stripe accounts yet.",
       "expired": "That link expired. Start again from Sales and payouts.",
       "noSeller": "Choose the school that sells this plan first.",
       "over100": "Shares add up to more than 100%."
@@ -5110,7 +5110,7 @@
         "onboarding": "Setting up",
         "needsInfo": "Stripe needs information"
       },
-      "none": "Set up payouts on Stripe. Bank and tax details are kept by Stripe, never by REOS.",
+      "none": "Set up payouts on Stripe. Bank and tax details are kept by Stripe, never by RealPod.",
       "ready": "Payouts go to your Stripe account every Monday.",
       "readyOwn": "Payouts go to your school's own Stripe account every Monday.",
       "notReady_one": "Stripe needs {{count}} more detail before payouts can start. Earnings keep adding up.",
@@ -5123,21 +5123,21 @@
     "breakdown": {
       "gross": "Gross sales",
       "discounts": "Sponsor discounts",
-      "fee": "REOS platform fee ({{percent}}%, card fees included)",
+      "fee": "RealPod platform fee ({{percent}}%, card fees included)",
       "payees": "Instructor and mentor payouts",
       "net": "Net to school"
     },
     "sales": {
       "title": "Sales and payouts",
       "description": "Collected through {{collected}} · school payout weekly",
-      "reosStripe": "REOS Stripe",
+      "reosStripe": "RealPod Stripe",
       "ownStripe": "your own Stripe",
       "export": "Export",
       "products": "Products and prices",
       "payouts": "Payouts this month",
       "emptyTitle": "No products for sale yet",
-      "empty": "Products appear here once REOS lists them as sold by your school, with a price for each state.",
-      "note": "{{amount}} goes out on {{date}}. Prices are set within the limits REOS sets for each state; candidate package prices shown in the app come from here.",
+      "empty": "Products appear here once RealPod lists them as sold by your school, with a price for each state.",
+      "note": "{{amount}} goes out on {{date}}. Prices are set within the limits RealPod sets for each state; candidate package prices shown in the app come from here.",
       "columns": {
         "product": "Product",
         "state": "State",
@@ -5161,7 +5161,7 @@
     },
     "earnings": {
       "title": "Earnings",
-      "description": "What you've earned from sessions and courses, after REOS's {{percent}}% platform fee",
+      "description": "What you've earned from sessions and courses, after RealPod's {{percent}}% platform fee",
       "netThisMonth": "Net this month",
       "nextPayout": "Next payout · {{date}}",
       "lines": "What you earned",
@@ -5189,7 +5189,7 @@
       "title": "Payout setup (demo)",
       "body": "This stands in for Stripe's payout setup until Stripe Connect is connected. No bank details are asked for and no money moves.",
       "finish": "Finish setup",
-      "later": "Back to REOS"
+      "later": "Back to RealPod"
     }
   },
   "overview": {
@@ -5269,9 +5269,9 @@
     }
   },
   "status": {
-    "title": "REOS status",
+    "title": "RealPod status",
     "allGood": "Everything is working",
-    "problem": "Some parts of REOS have a problem. We are on it.",
+    "problem": "Some parts of RealPod have a problem. We are on it.",
     "parts": {
       "database": "Accounts and data",
       "cache": "Fast answers",
@@ -5292,7 +5292,7 @@
     "settings": "{{name}} · settings",
     "save": "Save category",
     "emptyTitle": "No categories yet",
-    "empty": "Add the kinds of service providers agents can find in REOS, such as loan officers or home inspectors.",
+    "empty": "Add the kinds of service providers agents can find in RealPod, such as loan officers or home inspectors.",
     "respa": "RESPA: provider fees are flat fees for listing and advertising. Never per referral, lead or closed loan.",
     "requested_one": "Requested ×{{count}}",
     "requested_other": "Requested ×{{count}}",
@@ -5375,7 +5375,7 @@
       "general_ai": "General AI",
       "instructor_booking": "Instructor booking",
       "escalate_broker": "Escalate to broker",
-      "reos_support": "REOS support"
+      "reos_support": "RealPod support"
     },
     "model": "Answer model",
     "models": {
@@ -5399,34 +5399,34 @@
     },
     "monthly": "Default per seat, each month",
     "creditPack": "Credit pack",
-    "creditPackValue": "{{credits}} for {{amount}} · reos.com",
+    "creditPackValue": "{{credits}} for {{amount}} · realpod.app",
     "abuseLimit": "Abuse limit (actions per hour per person)",
-    "candidates": "Candidates are never charged credits: their AI help draws on their sponsor, else REOS.",
+    "candidates": "Candidates are never charged credits: their AI help draws on their sponsor, else RealPod.",
     "candidateMonthly": "Candidates: free credits each month for Ask beyond the course"
   },
   "signup": {
     "brokerage": {
-      "title": "Start your brokerage on REOS",
+      "title": "Start your brokerage on RealPod",
       "intro": "Name your brokerage, pick its states and a plan, and pay on the web. Your brokerage is ready the moment the payment lands, with you as its broker.",
       "name": "Brokerage name",
       "cta": "Start your brokerage"
     },
     "school": {
-      "title": "Start your school on REOS",
+      "title": "Start your school on RealPod",
       "intro": "Name your school, pick its states and a plan, and pay on the web. Your school is ready the moment the payment lands, with you as its administrator.",
       "name": "School name",
       "cta": "Start your school"
     },
     "states": "States you work in",
-    "statesHelp": "Only states where REOS is live. Add more later from your settings.",
+    "statesHelp": "Only states where RealPod is live. Add more later from your settings.",
     "plansFor": "Plans for {{state}}",
     "priceState": "Prices for",
     "seats_one": "{{count}} seat",
     "seats_other": "{{count}} seats",
     "noPlansTitle": "No plans here yet",
-    "noPlans": "REOS sets plans for each state. Talk to the REOS team to get started.",
+    "noPlans": "RealPod sets plans for each state. Talk to the RealPod team to get started.",
     "continue": "Continue to payment",
-    "webOnly": "Payment happens on reos.com; card details never touch REOS.",
+    "webOnly": "Payment happens on realpod.app; card details never touch RealPod.",
     "checkoutFor": "For {{name}}",
     "ready": "{{name}} is ready. You are its admin, and your team can join now.",
     "open": "Open {{name}}",
@@ -5436,7 +5436,7 @@
   },
   "features": {
     "title": "Features and releases",
-    "purpose": "Roll out safely: REOS staff first, then a few tenants, a state, a share of tenants and everyone.",
+    "purpose": "Roll out safely: RealPod staff first, then a few tenants, a state, a share of tenants and everyone.",
     "flagsTitle": "Feature flags",
     "columns": {
       "feature": "Feature",
@@ -5447,7 +5447,7 @@
     },
     "stages": {
       "off": "Off",
-      "internal": "REOS staff",
+      "internal": "RealPod staff",
       "tenants": "Named tenants",
       "states": "States",
       "percent": "Share of tenants",
@@ -5455,8 +5455,8 @@
     },
     "stageHints": {
       "off": "No one has it.",
-      "internal": "Only REOS staff.",
-      "tenants": "REOS staff and the tenants you name.",
+      "internal": "Only RealPod staff.",
+      "tenants": "RealPod staff and the tenants you name.",
       "states": "Also every tenant working in these states.",
       "percent": "Also this share of all tenants (the same ones as it grows).",
       "everyone": "Every tenant and person."
@@ -5530,7 +5530,7 @@
     "notifications": {
       "rolledBack": {
         "subject": "{{name}} was rolled back",
-        "body": "Errors for {{name}} stayed at {{rate}} per 100 uses for 10 minutes, so REOS stepped its rollout back from {{from}} to {{to}}.",
+        "body": "Errors for {{name}} stayed at {{rate}} per 100 uses for 10 minutes, so RealPod stepped its rollout back from {{from}} to {{to}}.",
         "action": "Open Features and releases",
         "next": "Fix the cause, then change the rollout again when it's ready."
       }
@@ -5545,7 +5545,7 @@
   "consents": {
     "title": "Privacy",
     "switchesTitle": "Privacy switches",
-    "switchesDescription": "Choose what REOS may do with your data. You can change these at any time.",
+    "switchesDescription": "Choose what RealPod may do with your data. You can change these at any time.",
     "byDefault": "Default for your role. Turning it on or off records your choice.",
     "chosenOn": "Your choice, {{date}}",
     "switchFor": "{{purpose}} for {{person}}",
@@ -5555,11 +5555,11 @@
     "purposes": {
       "terms": {
         "title": "Terms of use",
-        "body": "The rules for using REOS."
+        "body": "The rules for using RealPod."
       },
       "privacy_notice": {
         "title": "Privacy notice",
-        "body": "What REOS keeps about you and why."
+        "body": "What RealPod keeps about you and why."
       },
       "marketing_email": {
         "title": "News and offers by email",
@@ -5579,7 +5579,7 @@
       },
       "ai_personal_data": {
         "title": "AI help with your own data",
-        "body": "Your own words go to Claude on Amazon Bedrock to help you (for example, voice to-dos). Never stored by the AI service or used for training. Off: REOS uses its built-in helper."
+        "body": "Your own words go to Claude on Amazon Bedrock to help you (for example, voice to-dos). Never stored by the AI service or used for training. Off: RealPod uses its built-in helper."
       },
       "provider_network": {
         "title": "Provider network",
@@ -5597,7 +5597,7 @@
     "methods": {
       "web": "On the web",
       "app": "In the app",
-      "admin": "By REOS for you",
+      "admin": "By RealPod for you",
       "sms": "By text reply"
     },
     "history": {
@@ -5708,7 +5708,7 @@
     "report": {
       "action": "Report",
       "title": "Report this conversation",
-      "description": "A copy of their recent messages goes to your organization's admins and REOS. They won't be told who reported them.",
+      "description": "A copy of their recent messages goes to your organization's admins and RealPod. They won't be told who reported them.",
       "who": "Who are you reporting?",
       "why": "What's wrong?",
       "details": "Anything else we should know (optional)",
@@ -5723,7 +5723,7 @@
         "other": "Something else"
       },
       "mail": {
-        "subject": "Messages were reported in REOS",
+        "subject": "Messages were reported in RealPod",
         "body": "{{reporter}} reported {{reported}} for: {{reason}}. {{count}} recent messages are copied below as they were when reported.",
         "details": "Their note: {{details}}",
         "someone": "someone in a group",
@@ -5774,7 +5774,7 @@
     },
     "mail": {
       "from": "From {{from}}",
-      "open": "Open in REOS"
+      "open": "Open in RealPod"
     },
     "receipts": {
       "open": "See who's read it",
@@ -5797,7 +5797,7 @@
   },
   "notifications": {
     "title": "Notifications",
-    "purpose": "Everything REOS told you, newest first.",
+    "purpose": "Everything RealPod told you, newest first.",
     "bell": "Notifications",
     "bellUnread_one": "Notifications, {{count}} unread",
     "bellUnread_other": "Notifications, {{count}} unread",
@@ -5820,7 +5820,7 @@
     },
     "kinds": {
       "title": "What you hear about",
-      "description": "Choose where each kind goes. The inbox is the bell in REOS; it never makes a sound.",
+      "description": "Choose where each kind goes. The inbox is the bell in RealPod; it never makes a sound.",
       "kind": "Notification",
       "digest": "Digest",
       "locked": "Can't be turned off",
@@ -5904,10 +5904,10 @@
     },
     "digest": {
       "subject": {
-        "daily_one": "Your daily REOS digest: {{count}} update",
-        "daily_other": "Your daily REOS digest: {{count}} updates",
-        "weekly_one": "Your weekly REOS digest: {{count}} update",
-        "weekly_other": "Your weekly REOS digest: {{count}} updates"
+        "daily_one": "Your daily RealPod digest: {{count}} update",
+        "daily_other": "Your daily RealPod digest: {{count}} updates",
+        "weekly_one": "Your weekly RealPod digest: {{count}} update",
+        "weekly_other": "Your weekly RealPod digest: {{count}} updates"
       },
       "intro": {
         "daily": "Here's what happened since yesterday.",
@@ -5927,23 +5927,23 @@
       "files_other": "Sent {{count}} files"
     },
     "phones": {
-      "none": "Push goes to the REOS app on your phone. Turn on notifications in the app to get it.",
-      "some_one": "Push goes to {{count}} phone with the REOS app.",
-      "some_other": "Push goes to {{count}} phones with the REOS app."
+      "none": "Push goes to the RealPod app on your phone. Turn on notifications in the app to get it.",
+      "some_one": "Push goes to {{count}} phone with the RealPod app.",
+      "some_other": "Push goes to {{count}} phones with the RealPod app."
     },
     "thisPhone": {
       "title": "Push on this phone",
       "on": "Notifications are on for this phone.",
-      "off": "Turn on notifications to get messages and alerts on this phone, even when REOS is closed.",
+      "off": "Turn on notifications to get messages and alerts on this phone, even when RealPod is closed.",
       "turnOn": "Turn on notifications",
-      "blocked": "Notifications for REOS are off in your phone’s settings.",
+      "blocked": "Notifications for RealPod are off in your phone’s settings.",
       "openSettings": "Open phone settings",
       "turnOff": "Turn off on this phone",
       "failed": "We couldn’t turn on notifications. Try again."
     },
     "prompt": {
       "title": "Get messages on this phone",
-      "body": "Turn on notifications so messages and alerts reach you, even when REOS is closed. Quiet hours still apply.",
+      "body": "Turn on notifications so messages and alerts reach you, even when RealPod is closed. Quiet hours still apply.",
       "action": "Turn on",
       "later": "Not now"
     },
@@ -5961,8 +5961,8 @@
       "verified": "Mobile number verified.",
       "change": "Change number",
       "remove": "Remove number",
-      "on": "Get texts from REOS",
-      "onDescription": "By turning this on, you agree to receive text alerts from REOS at this number. Message frequency varies. Message and data rates may apply. Reply HELP for help, STOP to stop.",
+      "on": "Get texts from RealPod",
+      "onDescription": "By turning this on, you agree to receive text alerts from RealPod at this number. Message frequency varies. Message and data rates may apply. Reply HELP for help, STOP to stop.",
       "turnedOn": "Texts are on. Choose which alerts come by text below.",
       "turnedOff": "Texts are off.",
       "unavailable": "Texts aren’t available yet.",
@@ -5971,19 +5971,19 @@
         "wrongCode": "That code isn’t right or has expired.",
         "locked": "Too many wrong codes. Try again in {{minutes}} minutes.",
         "usOnly": "Enter a US mobile number, starting with +1.",
-        "taken": "That number belongs to another REOS account.",
+        "taken": "That number belongs to another RealPod account.",
         "noPhone": "Add and verify your mobile number first.",
         "signInPhone": "You sign in with this number, so it can’t be removed."
       },
       "sms": {
-        "alert": "REOS: {{text}} Reply STOP to stop.",
-        "welcome": "REOS: You’re signed up for REOS alerts. Msg frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to cancel.",
-        "help": "REOS alerts: get help at reos.com/help or support@reos.com. Msg frequency varies. Msg & data rates may apply. Reply STOP to cancel."
+        "alert": "RealPod: {{text}} Reply STOP to stop.",
+        "welcome": "RealPod: You’re signed up for RealPod alerts. Msg frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to cancel.",
+        "help": "RealPod alerts: get help at realpod.app/help or support@realpod.app. Msg frequency varies. Msg & data rates may apply. Reply STOP to cancel."
       }
     },
     "email": {
-      "bounce": "Email to {{email}} bounced on {{date}}, so REOS stopped emailing you. Check the address or your mailbox, then resume email.",
-      "complaint": "An email from REOS to {{email}} was marked as spam on {{date}}, so REOS stopped emailing you. Resume email if you want it again.",
+      "bounce": "Email to {{email}} bounced on {{date}}, so RealPod stopped emailing you. Check the address or your mailbox, then resume email.",
+      "complaint": "An email from RealPod to {{email}} was marked as spam on {{date}}, so RealPod stopped emailing you. Resume email if you want it again.",
       "resume": "Resume email",
       "resumed": "Email resumed."
     }
@@ -6091,7 +6091,7 @@
         "title": "{{host}} canceled “{{title}}”"
       },
       "when": "{{when}} · {{minutes}} minutes",
-      "joinWhen": "You can join from five minutes before the start, on the web or in the REOS app.",
+      "joinWhen": "You can join from five minutes before the start, on the web or in the RealPod app.",
       "open": "Open the session",
       "starting": {
         "title": "“{{title}}” starts soon",
@@ -6178,7 +6178,7 @@
   "preview": {
     "label": "Preview",
     "title": "Preview for testing.",
-    "text": "Nothing here is real, and no texts or emails go out. Any code REOS asks for is {{code}}."
+    "text": "Nothing here is real, and no texts or emails go out. Any code RealPod asks for is {{code}}."
   },
   "approvals": {
     "title": "Course catalog and state approvals",
@@ -6265,7 +6265,7 @@
       "expired": "{{course}} · {{state}}: expired {{date}}, no label"
     },
     "errors": {
-      "state": "Pick a state REOS knows.",
+      "state": "Pick a state RealPod knows.",
       "duplicate": "This course already has an approval in that state for that delivery. Renew or edit it instead.",
       "number": "An approved approval needs the regulator's number.",
       "expiry": "The expiry date must be after the approval date.",
@@ -6273,7 +6273,7 @@
     },
     "mail": {
       "subject": "{{course}}: the {{state}} approval expires in {{days}} days",
-      "body": "Approval {{number}} for {{course}} in {{state}} expires on {{date}}. Renew it with the regulator and record the new date in REOS, or the course loses its label there.",
+      "body": "Approval {{number}} for {{course}} in {{state}} expires on {{date}}. Renew it with the regulator and record the new date in RealPod, or the course loses its label there.",
       "expiredSubject": "{{course}}: the {{state}} approval has expired",
       "expiredBody": "Approval {{number}} for {{course}} in {{state}} expired on {{date}}. The course stays visible but can't be called CE or qualifying, or sold for credit, in {{state}} until it's renewed.",
       "action": "Open state approvals",
@@ -6347,11 +6347,11 @@
     "description": "Your consent for an AI avatar of you at {{school}}.",
     "templateTitle": "What you agree to (version {{version}})",
     "terms": {
-      "school": "Your avatar is used only by {{school}}, never by REOS or another school.",
+      "school": "Your avatar is used only by {{school}}, never by RealPod or another school.",
       "approve": "It appears only in lessons you have approved line by line.",
       "vendor": "It is made by the school's AI video provider (HeyGen or Synthesia) from your sample, and deleted there when consent ends.",
       "withdraw": "You can withdraw at any time. Your sample is deleted at once, and the school has 30 days to unpublish or re-record lessons that use your avatar.",
-      "pay": "Any payment for your likeness is agreed with your school, not set by REOS."
+      "pay": "Any payment for your likeness is agreed with your school, not set by RealPod."
     },
     "sampleTitle": "Your 2-minute sample",
     "sampleHint": "Record about 2 minutes looking at the camera, in good light, speaking naturally. MP4, MOV or WebM, up to 500 MB.",
@@ -6463,7 +6463,7 @@
       "waiting_other": "{{count}} files are still being read.",
       "left": "The school has {{credits}} credits.",
       "simulated": "HeyGen and Synthesia aren't connected yet, so the videos will be placeholders.",
-      "short": "Not enough credits. Ask REOS to add credits to the school's plan.",
+      "short": "Not enough credits. Ask RealPod to add credits to the school's plan.",
       "generate": "Generate module",
       "generating": "Generating…"
     },
@@ -6536,7 +6536,7 @@
       "noSchool": "This course has no school to ask.",
       "generating": "Lessons are already being generated here. Wait until they're ready.",
       "noSources": "Add source material first: AI lessons are written only from it.",
-      "credits": "This needs :credits credits and the school has :left. Ask REOS to add credits to the school's plan.",
+      "credits": "This needs :credits credits and the school has :left. Ask RealPod to add credits to the school's plan.",
       "notAi": "This lesson wasn't made with AI.",
       "noTwin": "This instructor's avatar isn't set up at the vendor yet. Add its id on Instructors."
     },
@@ -6563,7 +6563,7 @@
         "draft": "The script couldn't be written. Try again in a few minutes.",
         "render": "The video couldn't be made. Try again, or pick the other vendor in Settings.",
         "timeout": "The video took more than a day, so it was stopped. Try again.",
-        "copy": "The finished video couldn't be copied into REOS. Try again."
+        "copy": "The finished video couldn't be copied into RealPod. Try again."
       },
       "statuses": {
         "drafting": "Writing",
@@ -6616,7 +6616,7 @@
       "linked": ":source matched :name to a contact you already had.",
       "changed": ":source changed the :field of :name to “:value”. The earlier value from :previousSource was “:previous”.",
       "kept": ":source had an older :field for :name (“:previous”), so the newer “:value” was kept.",
-      "removed": ":name was removed in :source. The contact stays in REOS.",
+      "removed": ":name was removed in :source. The contact stays in RealPod.",
       "merged": ":other was merged into :name.",
       "split": ":other was split from :name again."
     },
@@ -6727,7 +6727,7 @@
         "body": "Connect a CRM or add your phone's contacts in Connections."
       },
       "taskSentTo": "Task saved and sent to {{tool}}.",
-      "added": "Contact saved in REOS.",
+      "added": "Contact saved in RealPod.",
       "addedTo": "Contact saved and added to {{tool}}.",
       "addFailed": "Check the email and phone, then try again."
     },
@@ -6752,7 +6752,7 @@
     "add": {
       "action": "Add contact",
       "title": "Add a contact",
-      "description": "Saved in REOS at once. If you already have them by email or phone, they're joined, not duplicated.",
+      "description": "Saved in RealPod at once. If you already have them by email or phone, they're joined, not duplicated.",
       "firstName": "First name",
       "lastName": "Last name",
       "email": "Email",
@@ -6760,18 +6760,18 @@
       "stage": "Stage (optional)",
       "save": "Save contact",
       "goesTo": "New contacts go to",
-      "stayInReos": "Only REOS",
+      "stayInReos": "Only RealPod",
       "noCrm": "Connect a CRM to send new contacts to it.",
       "rule": "The same person in two CRMs is shown once, and the newest change wins.",
-      "saved": "Contact saved in REOS.",
+      "saved": "Contact saved in RealPod.",
       "sent": "Contact saved and added to :tool.",
       "defaultSaved": "Saved. New contacts go there from now on.",
-      "cannotDefault": "That CRM can't take new contacts from REOS."
+      "cannotDefault": "That CRM can't take new contacts from RealPod."
     },
     "import": {
       "action": "Import CSV",
       "title": "Import contacts from a CSV",
-      "description": "The last resort for a tool REOS can't connect to: upload, match the columns, check, then import. You can undo it.",
+      "description": "The last resort for a tool RealPod can't connect to: upload, match the columns, check, then import. You can undo it.",
       "upload": {
         "label": "CSV file",
         "hint": "Up to {{max}} rows and 5 MB. The first row names the columns.",
@@ -6779,7 +6779,7 @@
       },
       "map": {
         "title": "Match the columns",
-        "intro": "{{file}}: {{rows}} rows. Tell REOS what each column holds.",
+        "intro": "{{file}}: {{rows}} rows. Tell RealPod what each column holds.",
         "column": "Column",
         "field": "Holds",
         "preview": "Check the matches"
@@ -6836,10 +6836,10 @@
       "description": "Pick where new contacts go. The same person in both is merged into one.",
       "rule": "One simple rule for conflicts: the newest change wins, and Sync activity shows the value it replaced.",
       "default": "Default",
-      "cantTake": "Can't take new contacts from REOS",
+      "cantTake": "Can't take new contacts from RealPod",
       "none": "No CRM connected yet",
       "noneBody": "Connect a CRM in Connections, and new contacts can go there.",
-      "stayInReos": "Keep new contacts only in REOS",
+      "stayInReos": "Keep new contacts only in RealPod",
       "saved": "Saved. New contacts go there from now on.",
       "row": "New contacts go to {{tool}}"
     }
@@ -6998,8 +6998,8 @@
       "empty": "When a learner reports a question, it shows up here."
     },
     "starter": {
-      "title": "REOS starter bank",
-      "description": "300 Texas questions REOS wrote so every practice test can draw new ones: 200 national and 100 Texas, in English and Spanish. Until you approve a question it counts in tests and simulations as a sample. Approve the ones you trust, edit any that need it, and retire the rest.",
+      "title": "RealPod starter bank",
+      "description": "300 Texas questions RealPod wrote so every practice test can draw new ones: 200 national and 100 Texas, in English and Spanish. Until you approve a question it counts in tests and simulations as a sample. Approve the ones you trust, edit any that need it, and retire the rest.",
       "progress": "{{toReview}} to review · {{approved}} approved · {{retired}} retired",
       "filter": "Topic",
       "all": "All topics ({{count}})",
@@ -7036,11 +7036,11 @@
       "hidden": "This tab isn't in front, so time isn't counting. Come back to keep going.",
       "checkin_due": "Answer the check-in to keep counting time.",
       "daily_max": "You've reached today's limit for this course. Time counts again tomorrow.",
-      "hiddenApp": "REOS isn't on screen, so time isn't counting. Come back to keep going.",
+      "hiddenApp": "RealPod isn't on screen, so time isn't counting. Come back to keep going.",
       "audio_not_allowed": "Listening doesn't count for this course yet. Your school has to confirm audio-only study first."
     },
     "errors": {
-      "heartbeat": "We couldn't reach REOS, so time isn't counting. Check your connection.",
+      "heartbeat": "We couldn't reach RealPod, so time isn't counting. Check your connection.",
       "checkin": "We couldn't send your answer. Please try again."
     },
     "checkin": {
@@ -7067,11 +7067,11 @@
       "badSignature": "This offline time couldn't be checked, so it wasn't counted.",
       "badPayload": "This offline time couldn't be read, so it wasn't counted.",
       "ended": "Your access to this course has ended, so the saved lesson was removed.",
-      "phoneOnly": "Lessons can be saved only in the REOS app on your phone.",
+      "phoneOnly": "Lessons can be saved only in the RealPod app on your phone.",
       "recording": "You're offline. Your time is kept on this phone and sent when you're back online."
     },
     "audioOnly": "Audio only",
-    "audioOnlyHint": "Keeps playing with the screen locked. Seat time counts only while REOS is on screen.",
+    "audioOnlyHint": "Keeps playing with the screen locked. Seat time counts only while RealPod is on screen.",
     "audioOnlyOn": "Audio only is on. The video is hidden to save data.",
     "downloads": {
       "title": "Downloads",
@@ -7283,7 +7283,7 @@
       "goal_other": "Weekly goal: {{count}} minutes",
       "catchUp": "Miss a day and its quizzes are spread over the next three days, within your minutes. Your exam date never moves.",
       "onCalendar": "The next two weeks are on your calendar ({{calendar}}).",
-      "reosCalendar": "The next two weeks are on your REOS calendar.",
+      "reosCalendar": "The next two weeks are on your RealPod calendar.",
       "connect": "Add your Google or Outlook calendar",
       "moveTo": "Move {{task}} to",
       "moved": "Task moved.",
@@ -7295,7 +7295,7 @@
     },
     "calendar": {
       "title": "Study: {{minutes}} min",
-      "description": "Your REOS study plan for today."
+      "description": "Your RealPod study plan for today."
     },
     "errors": {
       "noQuestions": "There aren't enough questions for this test yet.",
@@ -7690,7 +7690,7 @@
         "open": "See your week"
       },
       "sharedTitle": "{{name}}'s week",
-      "sharedBody": "A weekly progress report shared from REOS.",
+      "sharedBody": "A weekly progress report shared from RealPod.",
       "students": {
         "title": "Students",
         "description": "Weekly progress reports your candidates have shared with you.",
@@ -7730,7 +7730,7 @@
       "stop": "Stop",
       "score": "{{correct}} of {{total}} right",
       "stopped": "Quiz stopped",
-      "lockTitle": "REOS voice quiz · question {{n}} of {{total}}",
+      "lockTitle": "RealPod voice quiz · question {{n}} of {{total}}",
       "shortcut": "Quiz me",
       "shortcutSubtitle": "Hands-free voice quiz",
       "say": {
@@ -7780,7 +7780,7 @@
       "testTitle": "Challenge",
       "hint": "Hint (costs 5 points)",
       "share": "Share the challenge",
-      "shareMessage": "I challenge you to 10 Texas exam questions on REOS: {{link}}",
+      "shareMessage": "I challenge you to 10 Texas exam questions on RealPod: {{link}}",
       "hub": "Challenge a friend with the same 10 questions."
     },
     "groups": {
@@ -7812,7 +7812,7 @@
       "copy": "Copy the invite link",
       "copied": "Invite link copied.",
       "share": "Share the invite",
-      "shareMessage": "Join my REOS study group “{{name}}”: {{link}}",
+      "shareMessage": "Join my RealPod study group “{{name}}”: {{link}}",
       "challenge": "Challenge the group",
       "leave": "Leave the group",
       "left": "You left the group.",
@@ -7834,7 +7834,7 @@
     "title": "Integrations",
     "description": "Accounts {{brokerage}} connects once for everyone, and the tools your agents may use.",
     "ownTitle": "Brokerage accounts",
-    "ownIntro": "Connect these once. REOS matches each record to the agent who owns it, by email.",
+    "ownIntro": "Connect these once. RealPod matches each record to the agent who owns it, by email.",
     "agentsTitle": "Tools for your agents",
     "columns": {
       "tool": "Tool",
@@ -7854,11 +7854,11 @@
     "people": "People synced",
     "agentsWith": "Agents with people",
     "privacy": "You see counts only. Each agent's people stay private to that agent.",
-    "unmatched_one": "{{count}} record owner has no REOS account, so their records were skipped: {{owners}}. Invite them, or change the owner in your CRM.",
-    "unmatched_other": "{{count}} record owners have no REOS account, so their records were skipped: {{owners}}. Invite them, or change the owner in your CRM.",
+    "unmatched_one": "{{count}} record owner has no RealPod account, so their records were skipped: {{owners}}. Invite them, or change the owner in your CRM.",
+    "unmatched_other": "{{count}} record owners have no RealPod account, so their records were skipped: {{owners}}. Invite them, or change the owner in your CRM.",
     "mapping": {
       "title": "Where you keep a person's stage",
-      "intro": "Pick the fields REOS reads and updates for a contact's and a lead's stage. A new sync starts when you save.",
+      "intro": "Pick the fields RealPod reads and updates for a contact's and a lead's stage. A new sync starts when you save.",
       "common": "Use the usual setup",
       "offline": "We can't read your fields right now, so only the saved ones are shown.",
       "contact": "Contact stage field",
@@ -7876,13 +7876,13 @@
     },
     "connected": "Connected. Deals sync now, and every 15 minutes.",
     "keyLabel": "Your {{tool}} client ID",
-    "keyHint": "Your {{tool}} administrator finds it in the account settings. REOS uses it to read your agents' transactions; it never changes them.",
+    "keyHint": "Your {{tool}} administrator finds it in the account settings. RealPod uses it to read your agents' transactions; it never changes them.",
     "deals": "Open deals",
     "dealCounts": "{{count}} · {{due}} deadlines this week",
     "dealsPrivacy": "You see counts and deadlines only. Each agent sees their own deals; documents stay with them.",
     "accessKeyLabel": "{{tool}} access key",
     "secretLabel": "{{tool}} access secret",
-    "accessKeyHint": "A {{tool}} broker or admin user creates the key and secret under My Account › API keys. REOS uses them to read your agents' sales and listings; it never changes them."
+    "accessKeyHint": "A {{tool}} broker or admin user creates the key and secret under My Account › API keys. RealPod uses them to read your agents' sales and listings; it never changes them."
   },
   "deals": {
     "title": "Deals",
@@ -7929,7 +7929,7 @@
     "missingDocs_one": "{{count}} document missing",
     "missingDocs_other": "{{count}} documents missing",
     "from": "From {{tool}}",
-    "tracked": "Tracked in REOS",
+    "tracked": "Tracked in RealPod",
     "readOnly": "Read only: changes are made in {{tool}}.",
     "openIn": "Open in {{tool}}",
     "add": "Add a deal",
@@ -7997,7 +7997,7 @@
     },
     "signatures": {
       "title": "Signatures",
-      "intro": "Send documents from this deal through your own DocuSign. You place the signature fields and press Send in DocuSign; REOS follows each signer and files the signed copy here.",
+      "intro": "Send documents from this deal through your own DocuSign. You place the signature fields and press Send in DocuSign; RealPod follows each signer and files the signed copy here.",
       "send": "Send for signature",
       "connect": "Connect DocuSign",
       "connectHint": "Connect your DocuSign account to send documents from your deals.",
@@ -8035,7 +8035,7 @@
         "signed": "Signed",
         "declined": "Declined"
       },
-      "kept": "Files in REOS",
+      "kept": "Files in RealPod",
       "kinds": {
         "upload": "Added",
         "signed": "Signed copy",
@@ -8062,7 +8062,7 @@
   },
   "bookings": {
     "title": "Book an instructor",
-    "purpose": "A live 1-on-1 session in REOS when AI isn't enough. It ends at the booked time.",
+    "purpose": "A live 1-on-1 session in RealPod when AI isn't enough. It ends at the booked time.",
     "mine": "Your sessions",
     "instructors": "Instructors",
     "emptyTitle": "No instructors taking bookings yet",
@@ -8108,7 +8108,7 @@
       "active": "Taking bookings",
       "price_one": "{{count}}-minute session (US dollars)",
       "price_other": "{{count}}-minute session (US dollars)",
-      "priceHint": "0 means included: free to book. Paid sessions are paid out to you after REOS's platform fee, like courses.",
+      "priceHint": "0 means included: free to book. Paid sessions are paid out to you after RealPod's platform fee, like courses.",
       "week": "Weekly hours ({{zone}})",
       "from": "{{day}} from",
       "to": "{{day}} to",
@@ -8400,7 +8400,7 @@
     },
     "result": {
       "title": "Enter your result",
-      "purpose": "Tell REOS how it went, so your next step is ready.",
+      "purpose": "Tell RealPod how it went, so your next step is ready.",
       "prompt": "How did your exam go?",
       "notYet": "You can enter your result after your exam date.",
       "answers": {
@@ -8457,7 +8457,7 @@
       "groupHint": "They get a notification now.",
       "school": "My school",
       "schoolHint": "Your instructors and school are told now.",
-      "state": "{{state}} candidates on REOS",
+      "state": "{{state}} candidates on RealPod",
       "stateHint": "Shown in Passes with your first name and city.",
       "city": "City (optional)",
       "tip": "A tip for others (optional)",
@@ -8495,7 +8495,7 @@
         "passed": ":name passed the :state exam!",
         "passedCity": ":name from :city passed the :state exam!",
         "congrats": ":name sent you congrats",
-        "open": "Open REOS"
+        "open": "Open RealPod"
       }
     },
     "offers": {
@@ -8541,14 +8541,14 @@
         "accepted": ":name accepted your offer",
         "acceptedBody": "Email: :email. Phone: :phone.",
         "declined": ":name declined your offer",
-        "open": "Open REOS"
+        "open": "Open RealPod"
       },
       "purposeShort": "Offers from brokerages in your state, best fit first: an office in your city, their mentors’ rating, then the terms.",
       "aiHelp": "Includes sponsored AI study help"
     },
     "switch": {
       "title": "Enter your license number",
-      "purpose": "Switch to agent in seconds, on the same account. REOS checks TREC's public record; no upload needed.",
+      "purpose": "Switch to agent in seconds, on the same account. RealPod checks TREC's public record; no upload needed.",
       "cta": "I'm licensed",
       "number": "TREC license number",
       "check": "Check",
@@ -8579,7 +8579,7 @@
         "name_mismatch": "Found under another name",
         "no_lookup": "We can't check this state yet"
       },
-      "watching": "REOS checks every morning and tells you as soon as it's active.",
+      "watching": "RealPod checks every morning and tells you as soon as it's active.",
       "mismatchBody": "TREC has it under {{name}}. The name must match your account; contact support if it's yours.",
       "noLookupBody": "Add your license from your profile, and a reviewer will check it.",
       "done": "You're an agent now",
@@ -8592,7 +8592,7 @@
       },
       "mail": {
         "title": "Your license is active",
-        "body": "TREC shows license :number as active. Switch to agent in REOS.",
+        "body": "TREC shows license :number as active. Switch to agent in RealPod.",
         "open": "Switch to agent"
       }
     }
@@ -8680,7 +8680,7 @@
     "description": "Your MLS listings, where you're the listing or co-listing agent. Updated every 15 minutes.",
     "deals": "Deals",
     "sample": "Sample data",
-    "sampleNote": "These are sample listings until REOS's MLS feed is licensed.",
+    "sampleNote": "These are sample listings until RealPod's MLS feed is licensed.",
     "updated": "Updated {{time}}",
     "found": {
       "title": "Is this you?",
@@ -8697,7 +8697,7 @@
     },
     "noLicence": {
       "title": "Add your license to see your listings",
-      "description": "REOS finds your MLS membership by your TREC license number.",
+      "description": "RealPod finds your MLS membership by your TREC license number.",
       "action": "Add a license"
     },
     "notFound": {
@@ -8841,7 +8841,7 @@
       "listingsTitle": "Listings",
       "noListings": "No listings to show right now.",
       "license": "{{state}} license #{{number}}",
-      "sampleNote": "Sample data: these listings are made up for the REOS demo.",
+      "sampleNote": "Sample data: these listings are made up for the RealPod demo.",
       "cpn": "TREC Consumer Protection Notice",
       "iabs": "Texas Real Estate Commission Information About Brokerage Services",
       "metaDescription": "{{name}}'s listings{{brokerage}}. Listing data from the MLS."
@@ -8850,7 +8850,7 @@
   "providers": {
     "licences": {
       "title": "Your professional license",
-      "description": "REOS checks it before your profile goes live: TREC inspector and TDI licenses in seconds, NMLS IDs by our team.",
+      "description": "RealPod checks it before your profile goes live: TREC inspector and TDI licenses in seconds, NMLS IDs by our team.",
       "kind": "License",
       "kinds": {
         "trec_inspector": "TREC inspector license",
@@ -8871,7 +8871,7 @@
       "via": {
         "trec-licence": "Checked with TREC's public license data.",
         "tdi-lookup": "Checked with TDI's public license data.",
-        "reviewer": "Checked by the REOS team."
+        "reviewer": "Checked by the RealPod team."
       },
       "empty": "No license added yet.",
       "notes": {
@@ -8890,7 +8890,7 @@
       }
     },
     "join": {
-      "title": "Join the REOS provider network",
+      "title": "Join the RealPod provider network",
       "purpose": "Choose what you do. Agents find you by category, and each category has its own checks.",
       "categoryTitle": "What do you do?",
       "categoryHint": "Pick one. You can change it until you buy a plan.",
@@ -8899,7 +8899,7 @@
       "from": "From {{price}} a month",
       "noPrice": "Prices coming soon in your state",
       "licence": {
-        "nmls": "NMLS ID, checked by a REOS reviewer",
+        "nmls": "NMLS ID, checked by a RealPod reviewer",
         "trec_inspector": "TREC inspector license, checked in seconds",
         "tdi": "Texas Department of Insurance license, checked in seconds",
         "business": "Business details and a photo ID"
@@ -8915,7 +8915,7 @@
       "missing_other": "{{count}} questions left",
       "complete": "All questions answered.",
       "emptyTitle": "No categories yet",
-      "empty": "REOS is adding provider categories. Ask for yours below.",
+      "empty": "RealPod is adding provider categories. Ask for yours below.",
       "request": {
         "title": "Don't see what you do?",
         "hint": "Ask us to add it. We open a category when enough providers ask.",
@@ -8934,7 +8934,7 @@
       }
     },
     "onboarding": {
-      "title": "Join the REOS provider network",
+      "title": "Join the RealPod provider network",
       "purpose": "Six steps, about ten minutes. Your profile goes live when they're done and your license is checked.",
       "progress": "{{done}} of {{total}} done",
       "steps": {
@@ -8960,7 +8960,7 @@
       },
       "welcome": {
         "title": "Welcome",
-        "body": "Agents in Texas use REOS every day. Join to be found by the agents in your area, with a verified profile and a flat monthly fee. REOS never charges per lead, referral or closing.",
+        "body": "Agents in Texas use RealPod every day. Join to be found by the agents in your area, with a verified profile and a flat monthly fee. RealPod never charges per lead, referral or closing.",
         "points": {
           "verified": "A verified badge from your license check",
           "areas": "Found in the cities and ZIP codes you serve",
@@ -8970,7 +8970,7 @@
       },
       "licence": {
         "title": "Your license",
-        "nmls": "Your NMLS ID. A REOS reviewer checks it on NMLS Consumer Access, usually within one business day.",
+        "nmls": "Your NMLS ID. A RealPod reviewer checks it on NMLS Consumer Access, usually within one business day.",
         "trec_inspector": "Your TREC inspector license number. We check it against TREC's records in seconds.",
         "tdi": "Your Texas Department of Insurance license number. We check it against TDI's records in seconds.",
         "number": "License number",
@@ -8984,7 +8984,7 @@
         "name": "Business name",
         "address": "Business address",
         "id": "Photo ID (driver's license or passport)",
-        "idHint": "JPEG, PNG or PDF, up to 10 MB. Only the REOS review team sees it.",
+        "idHint": "JPEG, PNG or PDF, up to 10 MB. Only the RealPod review team sees it.",
         "idOnFile": "Photo ID received. Choose a new file only to replace it.",
         "save": "Send for review",
         "reviewNote": "Check the photo ID matches the account name, and the business details."
@@ -9018,12 +9018,12 @@
       },
       "plan": {
         "title": "Choose your plan",
-        "hint": "A flat monthly fee for your listing and advertising in REOS. You pay on reos.com.",
+        "hint": "A flat monthly fee for your listing and advertising in RealPod. You pay on realpod.app.",
         "areas_one": "{{count}} service area",
         "areas_other": "{{count}} service areas",
         "monthly": "{{price}} a month",
         "current": "Your plan",
-        "buy": "Continue to payment on reos.com",
+        "buy": "Continue to payment on realpod.app",
         "none": "Plans for your category aren't priced in your state yet.",
         "errors": {
           "areasFirst": "Add a service area first.",
@@ -9040,7 +9040,7 @@
         "title": "Network rules",
         "hint": "Every provider follows these rules. We ask again when they change.",
         "items": {
-          "flat_fee": "You pay REOS a flat fee for listing and advertising, never per lead, referral or closing.",
+          "flat_fee": "You pay RealPod a flat fee for listing and advertising, never per lead, referral or closing.",
           "no_payments": "You never pay or give gifts to agents or brokers for sending you business.",
           "consent": "You contact an agent's client only when the client has agreed to it.",
           "advertising": "Your profile and messages follow Texas advertising rules and your license's rules.",
@@ -9066,7 +9066,7 @@
       "photoHint": "JPEG, PNG or WebP, up to 5 MB.",
       "bio": "Short bio",
       "bioEs": "Bio in Spanish",
-      "bioHint": "Two or three sentences. No phone numbers, emails or web addresses: agents reach you through REOS.",
+      "bioHint": "Two or three sentences. No phone numbers, emails or web addresses: agents reach you through RealPod.",
       "write": "Write it for me",
       "writing": "Writing…",
       "written": "Draft written in English and Spanish. Check it, then save.",
@@ -9100,13 +9100,13 @@
         "response": "We aim to reply within {{hours}} hours."
       },
       "errors": {
-        "contact": "Take out phone numbers, emails and web addresses. Agents reach you through REOS.",
+        "contact": "Take out phone numbers, emails and web addresses. Agents reach you through RealPod.",
         "https": "Use a link that starts with https://."
       }
     },
     "directory": {
       "title": "Verified providers",
-      "purpose": "Loan officers, inspectors and other providers whose licenses REOS has checked.",
+      "purpose": "Loan officers, inspectors and other providers whose licenses RealPod has checked.",
       "category": "Category",
       "allCategories": "All categories",
       "place": "City or ZIP code",
@@ -9174,7 +9174,7 @@
     },
     "agents": {
       "title": "Agents in my areas",
-      "purpose": "REOS agents working in your service areas, by how active they are. Ask the ones you'd like to work with to connect.",
+      "purpose": "RealPod agents working in your service areas, by how active they are. Ask the ones you'd like to work with to connect.",
       "privacy": "You see first names and how active agents are. Contact details are shared only when you both agree.",
       "levels": {
         "new": "New agent",
@@ -9217,7 +9217,7 @@
       "expires": "Expires {{date}}",
       "sentOn": "Sent {{date}}",
       "empty": "No agents found in these areas yet",
-      "emptyHint": "Agents show here once they list or close in your areas on REOS. Add areas or change the filters.",
+      "emptyHint": "Agents show here once they list or close in your areas on RealPod. Add areas or change the filters.",
       "sentTitle": "My requests",
       "sentEmpty": "No requests yet",
       "sentEmptyHint": "Requests you send show here with their status. Unanswered requests expire after 14 days.",
@@ -9286,7 +9286,7 @@
     },
     "results": {
       "title": "Results",
-      "purpose": "What your profile and your work bring you over the last six months: requests, connections and replies. REOS never counts referral fees or closings.",
+      "purpose": "What your profile and your work bring you over the last six months: requests, connections and replies. RealPod never counts referral fees or closings.",
       "sent": "Requests you sent",
       "accepted": "Agents who said yes",
       "declined": "Agents who said no",
@@ -9315,7 +9315,7 @@
       "monthAccepted": "Said yes",
       "monthConnected": "Connected with you",
       "community": "Your community",
-      "respa": "Results count requests, connections and replies only. Payments for referrals aren’t allowed (RESPA), so REOS never records them.",
+      "respa": "Results count requests, connections and replies only. Payments for referrals aren’t allowed (RESPA), so RealPod never records them.",
       "emptyTitle": "No results yet",
       "empty": "Send requests to agents in your areas, or wait for agents to connect from the directory. Results appear here.",
       "menu": "Results"
@@ -9324,7 +9324,7 @@
   "certificates": {
     "add": "Add a certificate",
     "title": "Add a CE certificate",
-    "description": "Upload a certificate from a course you took elsewhere. REOS reads it; you check the details before saving.",
+    "description": "Upload a certificate from a course you took elsewhere. RealPod reads it; you check the details before saving.",
     "file": "Certificate (photo or one-page PDF, up to 10 MB)",
     "read": "Read certificate",
     "reading": "Reading…",
@@ -9367,7 +9367,7 @@
       "instagramNote": "Instagram posts directly only from business or creator accounts; personal accounts use the share sheet.",
       "shareSheet": "Share sheet for anything else",
       "emptyTitle": "No social accounts connected",
-      "emptyBody": "Connect Instagram and Facebook to publish from REOS."
+      "emptyBody": "Connect Instagram and Facebook to publish from RealPod."
     },
     "channels": {
       "facebook": "Facebook",
@@ -9603,7 +9603,7 @@
       "conflicts_other": "{{count}} conflicts with TREC rules",
       "trecWins": "When the manual and a TREC rule disagree, the TREC rule wins in every answer.",
       "noConflicts": "No conflicts found",
-      "noConflictsBody": "Nothing in the manual contradicts the Texas rules REOS checks: trust money, compensation, the broker name in ads and contract forms.",
+      "noConflictsBody": "Nothing in the manual contradicts the Texas rules RealPod checks: trust money, compensation, the broker name in ads and contract forms.",
       "faq": "Brokerage FAQ",
       "noFaq": "No FAQ entries yet",
       "noFaqBody": "Answer an agent with Add to policy knowledge on, and every agent gets that answer next time.",
@@ -9618,8 +9618,8 @@
       "sent": "Answer sent to the agent."
     },
     "errors": {
-      "noText": "REOS couldn't find any text in that file. Upload a PDF with text (not a scan), a Word file or a text file.",
-      "unreadable": "REOS couldn't read that file. Try a PDF, Word or text file.",
+      "noText": "RealPod couldn't find any text in that file. Upload a PDF with text (not a scan), a Word file or a text file.",
+      "unreadable": "RealPod couldn't read that file. Try a PDF, Word or text file.",
       "deal": "That deal isn't one of yours.",
       "answered": "This question has already been answered.",
       "answerer": "Choose a broker of your brokerage."
@@ -9688,8 +9688,8 @@
     },
     "findings": {
       "general": {
-        "title": "Not a TREC form REOS knows yet",
-        "detail": "REOS reviews TREC promulgated forms first. This document gets a general review: check the terms with your broker."
+        "title": "Not a TREC form RealPod knows yet",
+        "detail": "RealPod reviews TREC promulgated forms first. This document gets a general review: check the terms with your broker."
       },
       "no_effective_date": {
         "title": "No Effective Date",
@@ -9747,7 +9747,7 @@
     "page": "page {{page}}",
     "broker": {
       "question": "Please review the {{form}} for {{property}} before I respond.",
-      "source": "REOS contract review"
+      "source": "RealPod contract review"
     },
     "ask": {
       "none": "I couldn't find that in this contract's pages. Ask your broker.",
@@ -9759,15 +9759,15 @@
       "credits": "A review takes {{credits}} credits, and you don't have enough left. Get more credits in Membership.",
       "deal": "That isn't one of your deals.",
       "nothing": "Choose a PDF, photos of the pages or a deal's document.",
-      "unreadable": "REOS couldn't read this contract. Try the PDF from your transaction tool.",
-      "noText": "This PDF has no text REOS can read (it may be a scan). Upload the PDF from your transaction tool, or photos once AI review is on.",
+      "unreadable": "RealPod couldn't read this contract. Try the PDF from your transaction tool.",
+      "noText": "This PDF has no text RealPod can read (it may be a scan). Upload the PDF from your transaction tool, or photos once AI review is on.",
       "photos": "Photos of pages are read once AI review is on. Upload the PDF instead.",
       "notReady": "The review isn't finished yet."
     },
     "notify": {
       "readyTitle": "Your contract review is ready",
       "readyBody": "[0] {{file}}: nothing High.|{1} {{file}}: 1 High finding.|[2,*] {{file}}: {{count}} High findings.",
-      "failedTitle": "REOS couldn't review your contract",
+      "failedTitle": "RealPod couldn't review your contract",
       "failedBody": "{{file}}: open it to see why.",
       "open": "Open the review"
     },
@@ -9782,7 +9782,7 @@
       "review": "Review",
       "cost": "{{credits}} credits per review · {{left}} left",
       "empty": "No reviews yet",
-      "emptyBody": "Upload a TREC contract and REOS lists the key terms, dated deadlines and anything to check, with pages.",
+      "emptyBody": "Upload a TREC contract and RealPod lists the key terms, dated deadlines and anything to check, with pages.",
       "reviews": "Your reviews",
       "open": "Open",
       "steps": {
@@ -9792,7 +9792,7 @@
         "compare": "Comparing with the earlier version",
         "done": "Done"
       },
-      "reviewing": "Reviewing… about 20–40 seconds. You can leave; REOS lets you know when it's done.",
+      "reviewing": "Reviewing… about 20–40 seconds. You can leave; RealPod lets you know when it's done.",
       "status": {
         "reviewing": "Reviewing",
         "done": "Done",
@@ -9803,7 +9803,7 @@
       "was": "was {{value}}",
       "findings": "Findings",
       "noFindings": "Nothing to flag",
-      "noFindingsBody": "REOS's checks found nothing High or to check. Your broker still reviews before you respond.",
+      "noFindingsBody": "RealPod's checks found nothing High or to check. Your broker still reviews before you respond.",
       "deadlines": "Deadlines",
       "addDeadlines": "Add deadlines to my calendar",
       "deadlinesAdded": "Deadlines added",
@@ -9838,7 +9838,7 @@
   },
   "assistant": {
     "permission": {
-      "ask": "To answer from your CRM, deals and calendar, REOS needs your permission. Allow it below; you can turn it off any time."
+      "ask": "To answer from your CRM, deals and calendar, RealPod needs your permission. Allow it below; you can turn it off any time."
     },
     "today": {
       "empty": "Nothing is due today. Your CRM, deals and calendar are clear, so it's a good day to call your sphere.",
@@ -9881,8 +9881,8 @@
       },
       "subject": "Checking in, from {{agent}}",
       "intro": {
-        "email": "Here's an email to {{name}}. Edit it in Mail before you send it; REOS never sends it for you.",
-        "text": "Here's a text to {{name}}. Edit it in Messages before you send it; REOS never sends it for you."
+        "email": "Here's an email to {{name}}. Edit it in Mail before you send it; RealPod never sends it for you.",
+        "text": "Here's a text to {{name}}. Edit it in Messages before you send it; RealPod never sends it for you."
       }
     },
     "policy": {
@@ -10039,7 +10039,7 @@
     },
     "notify": {
       "requestedTitle": "{{agent}} has a post for you to approve",
-      "requestedBody": "It passed REOS's checks and waits for your approval.",
+      "requestedBody": "It passed RealPod's checks and waits for your approval.",
       "review": "Review",
       "approvedTitle": "Your broker approved your post",
       "returnedTitle": "Your broker sent your post back",
@@ -10053,7 +10053,7 @@
       "returned": "Sent back to the agent.",
       "texas": "Texas rules (always on)",
       "texasBody": "Every post carries the agent and broker on one line at the same size, and is checked for titles a sales agent may not use.",
-      "checks": "REOS also checks {{fairHousing}} fair housing phrases and {{claims}} misleading claims.",
+      "checks": "RealPod also checks {{fairHousing}} fair housing phrases and {{claims}} misleading claims.",
       "brokerage": "Your brokerage's rules",
       "newAgents": "Approve posts from agents in their first 90 days",
       "all": "Approve every post",
@@ -10063,10 +10063,10 @@
       "brand": "Brand kit",
       "brandBody": "Designs use your brokerage's color and logo, set in Brokerage settings.",
       "brandLink": "Open Brokerage settings",
-      "noColour": "Not set: designs use REOS navy.",
+      "noColour": "Not set: designs use RealPod navy.",
       "pending": "Posts waiting for approval",
       "noPending": "Nothing waiting",
-      "noPendingBody": "Posts from agents who need approval appear here once they pass REOS's checks.",
+      "noPendingBody": "Posts from agents who need approval appear here once they pass RealPod's checks.",
       "approve": "Approve",
       "sendBack": "Send back",
       "note": "What should the agent change?",
@@ -10204,7 +10204,7 @@
         "bright": "Bright",
         "none": "No music"
       },
-      "musicNote": "REOS-made music, free to use anywhere.",
+      "musicNote": "RealPod-made music, free to use anywhere.",
       "brandOn": "Brand color on the frame",
       "brandNote": "Your name and your broker's name always show (Texas rule).",
       "issues": "Fix these before rendering",
@@ -10388,7 +10388,7 @@
       "who": "Who can book",
       "whoEveryone": "Everyone at the brokerage",
       "whoAssigned": "Assigned mentees only",
-      "priceNote": "Prices are set by the brokerage; mentors set their own hours. Points spent on sessions are paid to the mentor by REOS.",
+      "priceNote": "Prices are set by the brokerage; mentors set their own hours. Points spent on sessions are paid to the mentor by RealPod.",
       "assign": "Assign",
       "reassign": "Change mentor",
       "assigned": "Mentor assigned. Both have been told.",
@@ -10570,7 +10570,7 @@
   },
   "rewards": {
     "title": "Goals and rewards",
-    "purpose": "Meet today's goals to earn points. 1,000 points are worth $10 inside REOS.",
+    "purpose": "Meet today's goals to earn points. 1,000 points are worth $10 inside RealPod.",
     "today": "Today's goals",
     "goals": {
       "conversations": "Conversations",
@@ -10591,14 +10591,14 @@
     "bestStreak": "Best: {{count}} days",
     "noStreak": "Meet every goal today to start a streak.",
     "share": "Share my streak",
-    "shareText": "I'm on a {{count}}-day streak of meeting my daily goals on REOS.",
+    "shareText": "I'm on a {{count}}-day streak of meeting my daily goals on RealPod.",
     "copied": "Copied. Paste it wherever you like.",
     "campaigns": "Bonus from your brokerage",
     "campaignLine": "{{title}}: {{multiplier}}× points on {{goal}} until {{date}}",
     "allGoals": "every goal",
     "balance": "Your points",
-    "balanceValue": "{{points}} points · worth {{value}} inside REOS",
-    "noCash": "Points pay for things inside REOS. They have no cash value and are never earned from choosing a service provider.",
+    "balanceValue": "{{points}} points · worth {{value}} inside RealPod",
+    "noCash": "Points pay for things inside RealPod. They have no cash value and are never earned from choosing a service provider.",
     "use": "Use points",
     "mentorSessions": "Mentor sessions",
     "mentorSessionsHint": "Choose Reward points when you book a mentor.",
@@ -10635,9 +10635,9 @@
       "title": "Goals and rewards",
       "purpose": "Set your agents' daily goals for each mode and fund bonus campaigns. Points come only from agents' own activity.",
       "targets": "Daily goals by mode",
-      "targetsHint": "Leave a goal at 0 to turn it off. Your targets replace REOS's for your agents.",
+      "targetsHint": "Leave a goal at 0 to turn it off. Your targets replace RealPod's for your agents.",
       "own": "Your targets",
-      "reos": "REOS targets",
+      "reos": "RealPod targets",
       "save": "Save",
       "saved": "Daily goals saved.",
       "modes": {
@@ -10679,18 +10679,18 @@
     },
     "admin": {
       "title": "Points",
-      "purpose": "What daily goals earn and REOS's targets for each mode. 1,000 points = $10 inside REOS, with no cash value.",
+      "purpose": "What daily goals earn and RealPod's targets for each mode. 1,000 points = $10 inside RealPod, with no cash value.",
       "points": "Points per goal",
       "allDone": "Bonus for every goal",
       "dailyCap": "Most points in a day",
-      "targets": "REOS targets by mode",
+      "targets": "RealPod targets by mode",
       "save": "Save",
       "saved": "Points saved.",
       "respa": "Points are earned only from an agent's own activity, never from choosing or recommending a service provider."
     },
     "statements": {
       "title": "Points statement",
-      "purpose": "What your brokerage owes REOS for points: bonus points from your campaigns, and points your agents spent with your mentors. 1,000 points = $10.",
+      "purpose": "What your brokerage owes RealPod for points: bonus points from your campaigns, and points your agents spent with your mentors. 1,000 points = $10.",
       "owed": "Due now: {{points}} points ({{dollars}})",
       "none": "Nothing on your statement yet",
       "noneHint": "Bonus points from campaigns and your agents' sessions with your mentors show here.",
@@ -10726,7 +10726,7 @@
     "toRate": "Agents to rate",
     "toRateHint": "After a closing, rate the other side's agent. They see nothing until three agents have rated them, so your rating can't be traced to you.",
     "noneToRate": "No one to rate right now",
-    "noneToRateHint": "When you close a deal with another REOS agent on it, you can rate them here.",
+    "noneToRateHint": "When you close a deal with another RealPod agent on it, you can rate them here.",
     "closed": "Closed {{date}}",
     "rate": "Rate {{name}}",
     "dimensions": {
@@ -10756,7 +10756,7 @@
     "report": "Report",
     "reportReason": "Why are you reporting this?",
     "reportSend": "Report it",
-    "reported": "Reported. It's left out of your average while REOS support looks.",
+    "reported": "Reported. It's left out of your average while RealPod support looks.",
     "reportedBadge": "Reported",
     "month": "{{month}}",
     "tips": {
@@ -10773,7 +10773,7 @@
     "errors": {
       "notVerified": "You can rate an agent only after a closing they were on.",
       "already": "You've already rated this agent for this deal.",
-      "decided": "REOS already decided this report."
+      "decided": "RealPod already decided this report."
     }
   },
   "roleplay": {
@@ -10975,7 +10975,7 @@
     "allPractice": "All practice",
     "engine": {
       "claude": "Played and scored by Claude.",
-      "script": "Played and scored by REOS."
+      "script": "Played and scored by RealPod."
     },
     "them": "Client",
     "part": "{{label}}: {{score}} of 20",
@@ -11001,7 +11001,7 @@
     "transcript": "What you said",
     "transcriptHint": "Check the words and correct anything that was misheard.",
     "noWords": "No words were recognized. Type what you said, or record again.",
-    "noCamera": "The camera isn't available in this browser. Try the REOS phone app.",
+    "noCamera": "The camera isn't available in this browser. Try the RealPod phone app.",
     "getReview": "Get my review",
     "again": "Record again",
     "yourRecording": "Your recording",
@@ -11061,7 +11061,7 @@
     "allPractice": "All video practice",
     "engine": {
       "claude": "Reviewed by Claude.",
-      "script": "Reviewed by REOS."
+      "script": "Reviewed by RealPod."
     },
     "errors": {
       "short": "That's too short to review. Record at least 10 seconds and 20 words."
@@ -11333,10 +11333,10 @@
         "client": "How to reach them: {{contact}}",
         "fee": "Proposed referral fee: {{fee}}, paid broker to broker at closing, as your brokers agree.",
         "note": "Their note: “{{note}}”",
-        "reply": "Reply to this email to accept or to ask a question. Sent through REOS, which takes no referral fee."
+        "reply": "Reply to this email to accept or to ask a question. Sent through RealPod, which takes no referral fee."
       },
       "title": "Referrals and invites",
-      "purpose": "Refer clients to agents in other areas, answer referrals sent to you, and invite people to REOS.",
+      "purpose": "Refer clients to agents in other areas, answer referrals sent to you, and invite people to RealPod.",
       "send": "Refer a client",
       "toName": "Agent's name",
       "toEmail": "Agent's email",
@@ -11349,7 +11349,7 @@
       "areaHint": "Where they want to buy or sell.",
       "noteLabel": "Note for the agent",
       "fee": "Referral fee (%)",
-      "feeHint": "As your brokers agree. Paid broker to broker at closing; REOS takes no fee.",
+      "feeHint": "As your brokers agree. Paid broker to broker at closing; RealPod takes no fee.",
       "agreed": "My client agreed to be referred",
       "sent": "Referrals you sent",
       "received": "Referrals to you",
@@ -11391,20 +11391,20 @@
       "code": "Invite code",
       "claim": "Save",
       "claimed": "Saved. Thanks!",
-      "pointsNote": "Points have no cash value and are spent inside REOS.",
+      "pointsNote": "Points have no cash value and are spent inside RealPod.",
       "notify": {
         "title": "{{name}} got their license: you earned {{points}} points",
-        "body": "Thanks for inviting them to REOS.",
+        "body": "Thanks for inviting them to RealPod.",
         "open": "See your invites"
       },
       "join": {
-        "title": "{{name}} invited you to REOS",
+        "title": "{{name}} invited you to RealPod",
         "purpose": "Study for your real estate license, then grow your business, all in one place.",
         "create": "Create an account",
         "app": "Using the app? Enter this code under Me, then Referrals and invites:",
         "codeLabel": "Invite code",
         "signedIn": "You already have an account.",
-        "open": "Open REOS"
+        "open": "Open RealPod"
       }
     },
     "farm": {
@@ -11479,7 +11479,7 @@
   "brokerage": {
     "verify": {
       "title": "Verify your brokerage",
-      "purpose": "Only the designated broker can set up a brokerage on REOS. We check your broker license against TREC's records.",
+      "purpose": "Only the designated broker can set up a brokerage on RealPod. We check your broker license against TREC's records.",
       "licence": "Your TREC broker license number",
       "lookup": "Check with TREC",
       "checking": "Checking…",
@@ -11495,7 +11495,7 @@
       "individual": "Your own license (you sponsor agents yourself)",
       "sponsored_one": "{{count}} agent sponsored on TREC",
       "sponsored_other": "{{count}} agents sponsored on TREC",
-      "onReos": "Already on REOS",
+      "onReos": "Already on RealPod",
       "role": "Your role",
       "roles": {
         "designated_broker": "Designated broker",
@@ -11505,12 +11505,12 @@
       "continue": "Continue",
       "verified": "Verified: {{name}}, {{count}} agents on TREC.",
       "change": "Check another license",
-      "askBroker": "Office admins and team leaders are invited by the designated broker. Ask {{brokerage}}'s designated broker to invite you from REOS.",
+      "askBroker": "Office admins and team leaders are invited by the designated broker. Ask {{brokerage}}'s designated broker to invite you from RealPod.",
       "notFound": "TREC has no license with that number. Check the number and try again.",
       "notBroker": "That's not a broker license. Only a designated broker can set up a brokerage; ask yours to invite you.",
-      "otherName": "The name on this license is {{name}}. If that's you, update the name on your account, or contact REOS support to check it.",
+      "otherName": "The name on this license is {{name}}. If that's you, update the name on your account, or contact RealPod support to check it.",
       "notYours": "TREC doesn't list you as the designated broker of that brokerage.",
-      "claimed": "{{name}} is already on REOS. Ask its designated broker to invite you.",
+      "claimed": "{{name}} is already on RealPod. Ask its designated broker to invite you.",
       "needed": "Verify your brokerage with TREC first.",
       "texas": "A brokerage verified with TREC includes Texas."
     },
@@ -11537,7 +11537,7 @@
       "states": {
         "member": "In your brokerage",
         "invited": "Invited",
-        "on_reos": "On REOS",
+        "on_reos": "On RealPod",
         "contact": "Ready to invite",
         "needs_contact": "Needs an email or phone"
       },
@@ -11564,7 +11564,7 @@
     },
     "seats": {
       "title": "Seats and who pays",
-      "purpose": "Choose who pays for agents' seats and how AI credits are shared. Seats are bought on reos.com.",
+      "purpose": "Choose who pays for agents' seats and how AI credits are shared. Seats are bought on realpod.app.",
       "usage": "{{used}} of {{seats}} seats used · {{pending}} invited",
       "usageNoLimit": "{{used}} agents · {{pending}} invited",
       "payer": "Who pays for seats",
@@ -11581,7 +11581,7 @@
       "teams_other": "{{count}} teams",
       "save": "Save",
       "saved": "Saved",
-      "more": "Buy more seats on reos.com"
+      "more": "Buy more seats on realpod.app"
     },
     "staff": {
       "title": "People and permissions",
@@ -11690,7 +11690,7 @@
       "answered": "Answer sent to {{agent}}.",
       "settings": {
         "title": "Office admin fallback",
-        "purpose": "If an item waits longer than this, REOS tells you and the office admins who handle it.",
+        "purpose": "If an item waits longer than this, RealPod tells you and the office admins who handle it.",
         "hours": "Working hours to wait",
         "hoursHint": "Working hours are 8 AM to 6 PM, Monday to Friday, {{zone}}.",
         "save": "Save",
@@ -11740,7 +11740,7 @@
       "counts": "{{needHelp}} of {{agents}} agents may need help · {{deals}} deals at risk",
       "needHelp": "Agents who may need help",
       "allGood": "Everyone is on track",
-      "allGoodHint": "No agent has a signal right now. REOS checks again every day.",
+      "allGoodHint": "No agent has a signal right now. RealPod checks again every day.",
       "risk": "Deals at risk",
       "noRisk": "No deals at risk",
       "noRiskHint": "Deals show here when a key date is close or missed, or nothing has moved for 30 days.",
@@ -11928,7 +11928,7 @@
       "byTeam": "By team",
       "byMonth": "By month",
       "empty": "No closings in this period",
-      "emptyHint": "Closings show here when a deal closes in REOS or in your transaction tool.",
+      "emptyHint": "Closings show here when a deal closes in RealPod or in your transaction tool.",
       "match": {
         "title": "Matched to your transaction tool",
         "synced": "Last synced {{date}}",
@@ -11936,7 +11936,7 @@
         "stale": "Not synced in the last day, so these numbers may be behind.",
         "noTool": "No transaction tool connected",
         "noToolHint": "Connect SkySlope, dotloop or Lone Wolf in Integrations to check these closings against it.",
-        "differences": "Closed only in REOS ({{count}})",
+        "differences": "Closed only in RealPod ({{count}})",
         "differencesHint": "These closings aren't in your transaction tool. Add them there, or check the deal with the agent.",
         "matched": "Every closing is in your transaction tool.",
         "difference": "{{property}} · {{agent}} · {{price}} · closed {{date}}",
@@ -12152,7 +12152,7 @@
       "notConnected": "Share with a transaction coordinator you're connected with.",
       "closed": "This deal is closed, so it can't be shared.",
       "messagesOff": "The agent hasn't turned on messages for this file.",
-      "onReos": "That coordinator is on REOS: choose them from the list instead."
+      "onReos": "That coordinator is on RealPod: choose them from the list instead."
     },
     "share": {
       "title": "Transaction coordinator",
@@ -12186,8 +12186,8 @@
       "approvalNote": "Your brokerage approves coordinator shares first. The coordinator sees the deal once your broker approves.",
       "requested": "Sent to your broker. {{name}} sees the deal once it's approved.",
       "byEmail": {
-        "title": "Not on REOS?",
-        "hint": "Share by email with a coordinator who isn't on REOS. They get a link to this file only, read-only. Messages need a REOS account, so they're off.",
+        "title": "Not on RealPod?",
+        "hint": "Share by email with a coordinator who isn't on RealPod. They get a link to this file only, read-only. Messages need a RealPod account, so they're off.",
         "name": "Coordinator's name",
         "email": "Coordinator's email",
         "language": "Language for their email",
@@ -12211,7 +12211,7 @@
       "agent": "The agent",
       "email": "Email {{agent}}",
       "private": "This page is private to you. Its link worked once; if you need to open it again, ask for a new link and we'll email it to you.",
-      "join": "Coordinate many files? Join REOS as a transaction coordinator to message agents and keep checklists.",
+      "join": "Coordinate many files? Join RealPod as a transaction coordinator to message agents and keep checklists.",
       "expiredTitle": "Open your shared file",
       "expiredBody": "Your link has been used or has expired. Enter the email address the agent shared the file with, and we'll send a new link if the file is still open.",
       "yourEmail": "Your email",
@@ -12221,7 +12221,7 @@
       "mail": {
         "subject": "{{agent}} shared {{property}} with you",
         "greeting": "Hello, {{name}}",
-        "body": "{{agent}} shared the file for {{property}} with you on REOS. You'll see the parts they switched on, until closing.",
+        "body": "{{agent}} shared the file for {{property}} with you on RealPod. You'll see the parts they switched on, until closing.",
         "action": "Open the file",
         "once": "This link works once, for 14 days. Keep it to yourself: if it's been used, you can ask for a new one from the page."
       }
@@ -12343,7 +12343,7 @@
     },
     "join": {
       "title": "Join {{name}}",
-      "purpose": "{{owner}}'s community on REOS.",
+      "purpose": "{{owner}}'s community on RealPod.",
       "join": "Join community",
       "joined": "You joined {{name}}.",
       "already": "You're already a member.",
@@ -12378,7 +12378,7 @@
       "mine": "You're number {{rank}} this month, with {{month}} points this month and {{total}} in all.",
       "mineUnranked": "You have {{month}} points this month and {{total}} in all.",
       "showMe": "Show me on the leaderboard",
-      "notMoney": "Community points are a score for taking part. They aren't money or REOS points, and they can't be used or paid out.",
+      "notMoney": "Community points are a score for taking part. They aren't money or RealPod points, and they can't be used or paid out.",
       "saved": "Leaderboard setting saved."
     }
   },
@@ -12386,7 +12386,7 @@
     "title": "QuickBooks",
     "purpose": "Post signed split sheets and payouts to your QuickBooks Online company. Map your accounts once.",
     "connect": "Connect QuickBooks",
-    "connectHint": "You sign in to Intuit and choose your company. REOS only posts journal entries.",
+    "connectHint": "You sign in to Intuit and choose your company. RealPod only posts journal entries.",
     "connected": "QuickBooks is connected.",
     "company": "Connected to {{company}}",
     "simulated": "Simulated: nothing is sent to Intuit.",
@@ -12440,7 +12440,7 @@
         "active": "Active",
         "suspended": "Suspended",
         "dropped": "Dropped",
-        "linked": "Signed in to REOS",
+        "linked": "Signed in to RealPod",
         "unlinked": "Not signed in yet"
       },
       "lastSync": "Last sync {{date}}: {{added}} added, {{updated}} updated, {{dropped}} dropped, {{linked}} linked.",
@@ -12503,7 +12503,7 @@
       "nudged": "Nudged {{date}}",
       "nudgedResult": "Nudged {{sent}}. {{skipped}} skipped (nudged this week, or not behind).",
       "empty": "No members here",
-      "emptyHint": "Members show here once they sign in to REOS with their association login.",
+      "emptyHint": "Members show here once they sign in to RealPod with their association login.",
       "filterAll": "Everyone"
     },
     "nudge": {
@@ -12631,13 +12631,13 @@
       "codeRow": "{{code}} · {{used}} of {{seats}} used",
       "inactive": "Inactive",
       "none": "No sponsorship yet",
-      "noneHint": "Ask REOS to set up a sponsor pool and codes for your candidates."
+      "noneHint": "Ask RealPod to set up a sponsor pool and codes for your candidates."
     },
     "reports": {
       "title": "Reports",
-      "purpose": "How your members use REOS: sign-in, CE, events, programs and sponsorships.",
+      "purpose": "How your members use RealPod: sign-in, CE, events, programs and sponsorships.",
       "members": "Members",
-      "signedIn": "Signed in to REOS",
+      "signedIn": "Signed in to RealPod",
       "signInRate": "Sign-in rate",
       "rate": "{{rate}}%",
       "ce": "Member CE",
@@ -12677,13 +12677,13 @@
   },
   "schoolSettings": {
     "title": "School settings",
-    "purpose": "Your TREC provider details, REOS's authority to submit CE, contacts, and the instructors' share of paid sessions.",
+    "purpose": "Your TREC provider details, RealPod's authority to submit CE, contacts, and the instructors' share of paid sessions.",
     "provider": "TREC provider number",
     "contactName": "Contact name",
     "contactEmail": "Contact email",
     "contactPhone": "Contact phone",
-    "authority": "REOS may submit our CE completions to TREC for us",
-    "authorityHint": "Lets you choose \"REOS submits\" for each batch. You can turn it off at any time.",
+    "authority": "RealPod may submit our CE completions to TREC for us",
+    "authorityHint": "Lets you choose \"RealPod submits\" for each batch. You can turn it off at any time.",
     "authorityBy": "Given by {{name}} on {{date}}",
     "share": "Instructors' share of paid sessions (%)",
     "shareHint": "From 50 to 100. The school keeps the rest. It applies to session prices saved from now.",
@@ -12818,23 +12818,23 @@
       "decided": "This report was already decided."
     },
     "notice": {
-      "kept": "REOS reviewed your report: the rating stays",
-      "removed": "REOS reviewed your report: the rating was removed"
+      "kept": "RealPod reviewed your report: the rating stays",
+      "removed": "RealPod reviewed your report: the rating was removed"
     },
     "provider": {
       "title": "Reviews",
-      "purpose": "What agents said about working with you. Report a review that breaks the rules; it stays up until REOS decides.",
+      "purpose": "What agents said about working with you. Report a review that breaks the rules; it stays up until RealPod decides.",
       "average": "{{average}} average · {{count}} reviews",
       "report": "Report",
       "reasonLabel": "Why are you reporting this review by {{name}}?",
       "send": "Send report",
       "cancel": "Cancel",
       "undo": "Take report back",
-      "pending": "Reported · waiting for REOS",
-      "kept": "REOS kept this review",
-      "removed": "REOS removed this review",
+      "pending": "Reported · waiting for RealPod",
+      "kept": "RealPod kept this review",
+      "removed": "RealPod removed this review",
       "stars": "{{count}} of 5 stars",
-      "reported": "Report sent. REOS will decide and tell you.",
+      "reported": "Report sent. RealPod will decide and tell you.",
       "empty": {
         "title": "No reviews yet",
         "description": "Agents can review you 30 days after you connect."
@@ -12881,7 +12881,7 @@
       "check": "Last check",
       "usage": "Use",
       "paused": {
-        "kill_switch": "Paused by REOS",
+        "kill_switch": "Paused by RealPod",
         "health": "Paused by health checks"
       },
       "modes": {
@@ -12991,7 +12991,7 @@
       "noPerson": "No person came back to add a note to.",
       "publicPost": "Not run on a pilot account: it would post publicly.",
       "readOnly": "This connector only reads.",
-      "polls": "This tool has no webhooks; REOS checks it on a schedule."
+      "polls": "This tool has no webhooks; RealPod checks it on a schedule."
     }
   },
   "problems": {
@@ -13007,7 +13007,7 @@
     "kindHints": {
       "broken": "An error, or something that doesn't work",
       "hard": "It works, but it was hard to find or understand",
-      "idea": "Something you'd like REOS to do"
+      "idea": "Something you'd like RealPod to do"
     },
     "body": "What happened?",
     "bodyHint": "What you were trying to do, and what you saw.",
@@ -13018,7 +13018,7 @@
     "sentWithPhone": "The screen you were on, your role and organization, the app version, your phone, language and text size.",
     "send": "Send report",
     "sending": "Sending…",
-    "sent": "Thanks. Your report reached the REOS team.",
+    "sent": "Thanks. Your report reached the RealPod team.",
     "errors": {
       "failed": "Your report didn't send. Check your connection and try again."
     },
@@ -13113,11 +13113,11 @@
     "searchButton": "Search",
     "resultsFor": "Results for “{{query}}”",
     "noResults": "No articles match",
-    "noResultsHint": "Try other words, or report a problem and the REOS team will help.",
+    "noResultsHint": "Try other words, or report a problem and the RealPod team will help.",
     "forYou": "For you",
     "everything": "Everything else",
     "related": "Related",
-    "stillStuck": "Didn't find the answer? Tell the REOS team.",
+    "stillStuck": "Didn't find the answer? Tell the RealPod team.",
     "back": "Help"
   }
 }

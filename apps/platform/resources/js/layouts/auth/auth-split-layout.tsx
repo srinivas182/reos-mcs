@@ -9,7 +9,7 @@ import type { AuthLayoutProps } from '@/types';
 /**
  * Sign-in and sign-up (journey screen 2, "Sign in (branded)"): a brand
  * panel on large screens and the form on the right. On a tenant's address
- * (`<slug>.reos.com`, or its own domain from A4.2b) the panel shows that
+ * (`<slug>.realpod.app`, or its own domain from A4.2b) the panel shows that
  * brokerage, school or association, "powered by REOS", in its colour.
  */
 export default function AuthSplitLayout({

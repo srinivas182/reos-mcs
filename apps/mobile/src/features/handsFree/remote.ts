@@ -34,11 +34,11 @@ export async function startRemote(title: string, onRepeat: () => void, onSkip: (
     wasPlaying = playing;
   });
 
-  playlist.setActiveForLockScreen(true, { title, artist: 'REOS' }, { showNextTrack: true, showPreviousTrack: false, showSeekBackward: false, showSeekForward: false });
+  playlist.setActiveForLockScreen(true, { title, artist: 'RealPod' }, { showNextTrack: true, showPreviousTrack: false, showSeekBackward: false, showSeekForward: false });
   playlist.play();
 
   return {
-    title: (text) => playlist.updateLockScreenMetadata({ title: text, artist: 'REOS' }),
+    title: (text) => playlist.updateLockScreenMetadata({ title: text, artist: 'RealPod' }),
     stop: () => {
       stopping = true;
       track.remove();

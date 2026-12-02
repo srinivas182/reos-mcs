@@ -11,7 +11,7 @@ use Throwable;
 /**
  * Checks that the association files are served the way Apple and Google
  * fetch them (C21.6): HTTPS, 200 with no redirect, JSON, and naming the app
- * and the invite paths. Run on reos.com and a tenant address
+ * and the invite paths. Run on realpod.app and a tenant address
  * (`reos:mobile:app-links`, and the launch check).
  */
 final readonly class AppLinksCheck

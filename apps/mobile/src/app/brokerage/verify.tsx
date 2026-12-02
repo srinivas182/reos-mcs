@@ -11,7 +11,7 @@ import { Button, Callout, Card, ListRow, OptionGroup, Screen, SectionTitle, Text
 /**
  * Verify your brokerage on the phone (A15.1a, broker journey screen 2): the
  * TREC check, the brokerage and the role. A designated broker then chooses
- * the plan on reos.com (nothing is sold in the app).
+ * the plan on realpod.app (nothing is sold in the app).
  */
 export default function VerifyBrokerageScreen() {
   const { t } = useTranslation();

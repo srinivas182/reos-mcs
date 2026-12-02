@@ -92,7 +92,7 @@ export function useConnections() {
 /**
  * Connect (or reconnect) a tool (B3.1): REOS hands back the tool's sign-in
  * page, which opens in a secure browser sheet. After signing in, the tool
- * returns to REOS, which sends the sheet back to `reos://connections`.
+ * returns to REOS, which sends the sheet back to `realpod://connections`.
  */
 export async function connectTool(integration: string, apiKey?: string): Promise<ConnectOutcome> {
   // The id comes from the server's own connection list.
@@ -115,7 +115,7 @@ export async function connectTool(integration: string, apiKey?: string): Promise
     return { outcome: 'failed', reason: null, connectionId: null };
   }
 
-  const result = await WebBrowser.openAuthSessionAsync(data.authorization_url, 'reos://connections');
+  const result = await WebBrowser.openAuthSessionAsync(data.authorization_url, 'realpod://connections');
 
   if (result.type !== 'success') {
     return { outcome: 'cancelled', reason: null, connectionId: null };

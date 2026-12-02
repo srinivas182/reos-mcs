@@ -11,8 +11,8 @@ export const mine: HelpSummary[] = [
     },
     {
         slug: 'getting-started',
-        title: 'Getting started with REOS',
-        summary: 'REOS is one place for your real estate work in Texas.',
+        title: 'Getting started with RealPod',
+        summary: 'RealPod is one place for your real estate work in Texas.',
         roles: ['all'],
     },
 ];
@@ -22,7 +22,7 @@ export const others: HelpSummary[] = [
         slug: 'exam-prep',
         title: 'Studying for the exam',
         summary:
-            'REOS helps you study what you need, see how ready you are, and know when to book the exam.',
+            'RealPod helps you study what you need, see how ready you are, and know when to book the exam.',
         roles: ['candidate'],
     },
 ];
@@ -40,7 +40,7 @@ export const article: HelpArticle = {
             ordered: true,
             items: [
                 [
-                    { text: 'On the REOS website, open ', bold: false },
+                    { text: 'On the RealPod website, open ', bold: false },
                     { text: 'Settings › Security', bold: true },
                     { text: '.', bold: false },
                 ],
