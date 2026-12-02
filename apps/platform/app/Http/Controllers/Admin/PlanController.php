@@ -147,7 +147,7 @@ final class PlanController extends Controller
         return back();
     }
 
-    /** "Email me the link" (default) or a link to reos.com from the iPhone app's Membership screen. */
+    /** "Email me the link" (default) or a link to realpod.app from the iPhone app's Membership screen. */
     public function iosBuyLink(Request $request, #[CurrentUser] User $actor, Membership $membership): RedirectResponse
     {
         $mode = $request->validate(['mode' => ['required', Rule::in([Membership::EMAIL, Membership::LINK])]])['mode'];

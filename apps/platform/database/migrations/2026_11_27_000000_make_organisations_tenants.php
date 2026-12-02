@@ -18,7 +18,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('organisations', function (Blueprint $table): void {
-            // `<slug>.reos.com`, and the tenant's name in links.
+            // `<slug>.realpod.app`, and the tenant's name in links.
             $table->string('slug', 63)->nullable()->unique()->after('name');
             $table->string('status', 20)->default('active')->index()->after('slug');
             // Where it operates (two-letter state codes).

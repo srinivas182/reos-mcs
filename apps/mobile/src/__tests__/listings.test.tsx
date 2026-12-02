@@ -46,8 +46,8 @@ const listing = (over: Partial<Listing> = {}): Listing => ({
   baths: 3,
   area: 2850,
   price_per_sqft: 172,
-  photo: { url: 'https://reos.com/demo/listings/2.svg', caption: 'Front' },
-  photos: [{ url: 'https://reos.com/demo/listings/2.svg', caption: 'Front' }],
+  photo: { url: 'https://realpod.app/demo/listings/2.svg', caption: 'Front' },
+  photos: [{ url: 'https://realpod.app/demo/listings/2.svg', caption: 'Front' }],
   listed_on: '2026-11-11',
   days_on_market: 12,
   office: 'Lone Star Realty',
@@ -70,7 +70,7 @@ const overview = (over: Partial<ListingsOverview> = {}): ListingsOverview => ({
   ...over,
 });
 
-const page = { handle: 'james-miller', published: true, bio: null, url: 'https://reos.com/agent/james-miller', waiting: false, note: null };
+const page = { handle: 'james-miller', published: true, bio: null, url: 'https://realpod.app/agent/james-miller', waiting: false, note: null };
 /** GET answers by path: the public page's settings, or `data` for everything else. */
 const answer = (data: unknown) => (path: string) => Promise.resolve(ok({ data: path === '/listings/page' ? page : data }));
 
@@ -119,7 +119,7 @@ describe('My listings on the phone (B10.1)', () => {
 });
 
 describe('A listing post on the phone (B10.2)', () => {
-  const photos = [1, 2, 3].map((n) => ({ url: `https://reos.com/demo/listings/${n}.svg`, caption: null }));
+  const photos = [1, 2, 3].map((n) => ({ url: `https://realpod.app/demo/listings/${n}.svg`, caption: null }));
   const draft: PostDraft = {
     listing: 'l1',
     address: '2418 Willow Bend Dr, Katy, TX 77494',
@@ -160,7 +160,7 @@ describe('CMA and the public page on the phone (B10.2b)', () => {
     mockApi.GET.mockImplementation(answer(overview()));
     await render(wrap(<ListingsScreen />));
 
-    expect(await screen.findByText('https://reos.com/agent/james-miller')).toBeTruthy();
+    expect(await screen.findByText('https://realpod.app/agent/james-miller')).toBeTruthy();
     fireEvent.press(screen.getAllByLabelText('CMA for 2418 Willow Bend Dr, Katy, TX 77494')[0]!);
     expect(router.push).toHaveBeenCalledWith({ pathname: '/deals/listings/[uuid]/cma', params: { uuid: 'l1' } });
   });

@@ -1,10 +1,10 @@
 /**
  * "Hey Siri, quiz me with REOS" and the Android App Action (A9.3, screen 51),
  * and "Hey Siri/Google, play my REOS brief" for agents (A11.1c, screen 184),
- * which opens `reos://agent/brief`.
+ * which opens `realpod://agent/brief`.
  *
  * iOS: an App Shortcut (App Intents, iOS 18+) in the app itself, no extension.
- * Saying the phrase opens `reos://practice/hands-free`.
+ * Saying the phrase opens `realpod://practice/hands-free`.
  *
  * Android: a `shortcuts.xml` capability for Google Assistant's "open app
  * feature" ("Hey Google, open voice quiz on REOS"), opening the same link.
@@ -16,8 +16,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { IOSConfig, withAndroidManifest, withDangerousMod, withStringsXml, withXcodeProject, AndroidConfig } = require('expo/config-plugins');
 
-const LINK = 'reos://practice/hands-free';
-const BRIEF_LINK = 'reos://agent/brief';
+const LINK = 'realpod://practice/hands-free';
+const BRIEF_LINK = 'realpod://agent/brief';
 const SWIFT_FILE = 'ReosQuizShortcut.swift';
 
 function swift() {
@@ -138,7 +138,7 @@ function withAndroid(config) {
     (c) => {
       const res = path.join(c.modRequest.platformProjectRoot, 'app', 'src', 'main', 'res');
       fs.mkdirSync(path.join(res, 'xml'), { recursive: true });
-      fs.writeFileSync(path.join(res, 'xml', 'reos_shortcuts.xml'), shortcutsXml(c.android?.package ?? 'com.reos.app'));
+      fs.writeFileSync(path.join(res, 'xml', 'reos_shortcuts.xml'), shortcutsXml(c.android?.package ?? 'app.realpod'));
       fs.writeFileSync(path.join(res, 'values', 'reos_quiz_arrays.xml'), ARRAYS);
 
       return c;

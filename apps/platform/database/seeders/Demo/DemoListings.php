@@ -39,7 +39,7 @@ final readonly class DemoListings
             }
         }
 
-        // James's public page, published (B10.2b): reos.com/agent/james-miller.
+        // James's public page, published (B10.2b): realpod.app/agent/james-miller.
         $james = User::query()->where('email', 'james.miller@'.Personas::DOMAIN)->first();
 
         if ($james !== null) {

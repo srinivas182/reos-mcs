@@ -79,7 +79,7 @@ describe('InviteSheet', () => {
         expect(screen.getByRole('radio', { name: 'Broker' })).toBeChecked();
         expect(
             screen.getByText(
-                /Invites by text start when REOS turns on text messages/,
+                /Invites by text start when RealPod turns on text messages/,
             ),
         ).toBeInTheDocument();
         await userEvent.click(screen.getByRole('radio', { name: 'Mentor' }));

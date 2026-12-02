@@ -232,11 +232,11 @@ final readonly class AgentAssistant
         }
 
         $contact = $event->related_type === 'contact' && $event->related_id !== null ? $this->contacts($agent)->where('uuid', $event->related_id)->with('insight')->first() : null;
-        $items = [['title' => (string) ($event->title ?? self::line('assistant.prep.appointment')), 'detail' => $event->location, 'source' => $event->source === CalendarEvent::SOURCE_REOS ? 'REOS' : $event->source, 'at' => $event->starts_at->toIso8601String(), 'link' => null]];
+        $items = [['title' => (string) ($event->title ?? self::line('assistant.prep.appointment')), 'detail' => $event->location, 'source' => $event->source === CalendarEvent::SOURCE_REOS ? 'RealPod' : $event->source, 'at' => $event->starts_at->toIso8601String(), 'link' => null]];
 
         if ($contact !== null) {
             if ($contact->insight !== null) {
-                $items[] = ['title' => self::line('assistant.prep.summary'), 'detail' => $contact->insight->summary.' '.$contact->insight->next_step, 'source' => 'REOS', 'at' => null, 'link' => '/contacts/'.$contact->uuid];
+                $items[] = ['title' => self::line('assistant.prep.summary'), 'detail' => $contact->insight->summary.' '.$contact->insight->next_step, 'source' => 'RealPod', 'at' => null, 'link' => '/contacts/'.$contact->uuid];
             }
 
             foreach (ContactNote::query()->where('contact_id', $contact->id)->latest('id')->limit(2)->get() as $note) {
@@ -253,7 +253,7 @@ final readonly class AgentAssistant
                 ->first(static fn (Deal $d): bool => collect($d->parties)->contains(static fn (array $p): bool => mb_strtolower($p['name']) === mb_strtolower($contact->name())));
 
             if ($deal !== null) {
-                $items[] = ['title' => self::line('assistant.prep.deal'), 'detail' => $deal->property.' · '.self::line('assistant.deal.stages.'.$deal->stage), 'source' => $deal->source === 'reos' ? 'REOS' : $deal->source, 'at' => null, 'link' => '/deals?deal='.$deal->uuid];
+                $items[] = ['title' => self::line('assistant.prep.deal'), 'detail' => $deal->property.' · '.self::line('assistant.deal.stages.'.$deal->stage), 'source' => $deal->source === 'reos' ? 'RealPod' : $deal->source, 'at' => null, 'link' => '/deals?deal='.$deal->uuid];
             }
         }
 
@@ -284,7 +284,7 @@ final readonly class AgentAssistant
         $items = [];
 
         foreach ($deal->dates->whereNull('done_at')->sortBy('due_on') as $date) {
-            $items[] = ['title' => Deals::dateName($date, $agent), 'detail' => null, 'source' => $deal->source === 'reos' ? 'REOS' : $deal->source, 'at' => $date->due_on->toDateString(), 'link' => '/deals?deal='.$deal->uuid];
+            $items[] = ['title' => Deals::dateName($date, $agent), 'detail' => null, 'source' => $deal->source === 'reos' ? 'RealPod' : $deal->source, 'at' => $date->due_on->toDateString(), 'link' => '/deals?deal='.$deal->uuid];
         }
 
         return ['body' => self::line('assistant.deal.intro', ['property' => $deal->property, 'stage' => self::line('assistant.deal.stages.'.$deal->stage)]), 'kind' => 'deal', 'items' => $items, 'draft' => null, 'broker_question' => null, 'engine' => 'data'];

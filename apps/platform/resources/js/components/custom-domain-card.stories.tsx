@@ -11,7 +11,7 @@ const pending: TenantDomain = {
         {
             type: 'CNAME',
             name: 'learn.lonestarrealty.com',
-            value: 'tenants.reos.com',
+            value: 'tenants.realpod.app',
             verified: false,
         },
         {
@@ -30,7 +30,7 @@ const pending: TenantDomain = {
 const meta = {
     title: 'Branding/Custom domain',
     component: CustomDomainCard,
-    args: { domain: null, address: 'lone-star.reos.com' },
+    args: { domain: null, address: 'lone-star.realpod.app' },
 } satisfies Meta<typeof CustomDomainCard>;
 
 export default meta;

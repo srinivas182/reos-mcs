@@ -10,7 +10,7 @@ use App\Models\State;
 use App\Models\User;
 
 /**
- * The candidate's packages on reos.com (A8.3b; web journey screen 3, the
+ * The candidate's packages on realpod.app (A8.3b; web journey screen 3, the
  * Membership screen's link): live plans for candidates in a state with
  * their current prices (screen 67), what's included, the sponsor discounts
  * schools offer, and, for someone signed in, their own price. The phone app

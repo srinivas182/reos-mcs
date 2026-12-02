@@ -30,7 +30,7 @@ const wrap = (ui: React.ReactElement) => (
 );
 const board: ChallengeBoard = {
   uuid: '6c1f0f3e-58a4-4a63-9a8e-2d7f1c0b9e21',
-  link: 'https://reos.com/challenges/6c1f0f3e-58a4-4a63-9a8e-2d7f1c0b9e21',
+  link: 'https://realpod.app/challenges/6c1f0f3e-58a4-4a63-9a8e-2d7f1c0b9e21',
   from: 'Sofia',
   mine: true,
   questions: 10,
@@ -50,7 +50,7 @@ describe('challenges (screen 52, A9.3b)', () => {
   it('shows each board by points, first names only, and challenges a friend through the share sheet', async () => {
     const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: 'sharedAction', activityType: undefined });
     mockApi.GET.mockResolvedValue(ok({ data: [board] }));
-    mockApi.POST.mockResolvedValue(ok({ data: { ...board, uuid: 'b2', link: 'https://reos.com/challenges/b2', attempt_id: 72, submitted: false, entries: [] } }));
+    mockApi.POST.mockResolvedValue(ok({ data: { ...board, uuid: 'b2', link: 'https://realpod.app/challenges/b2', attempt_id: 72, submitted: false, entries: [] } }));
     await render(wrap(<ChallengesScreen />));
 
     expect(await screen.findByText('85 points · 9 of 10 right')).toBeTruthy();
@@ -58,7 +58,7 @@ describe('challenges (screen 52, A9.3b)', () => {
 
     await fireEvent.press(screen.getByRole('button', { name: 'Challenge a friend' }));
     expect(mockApi.POST).toHaveBeenCalledWith('/practice/challenges');
-    expect(share).toHaveBeenCalledWith({ message: 'I challenge you to 10 Texas exam questions on REOS: https://reos.com/challenges/b2' });
+    expect(share).toHaveBeenCalledWith({ message: 'I challenge you to 10 Texas exam questions on RealPod: https://realpod.app/challenges/b2' });
     expect(router.push).toHaveBeenCalledWith({ pathname: '/practice/[id]', params: { id: '72' } });
   });
 

@@ -30,7 +30,7 @@ const packages = [
     },
 ];
 
-describe('packages on reos.com (A8.3b)', () => {
+describe('packages on realpod.app (A8.3b)', () => {
     let fetchMock: ReturnType<typeof vi.fn>;
 
     beforeEach(() => {

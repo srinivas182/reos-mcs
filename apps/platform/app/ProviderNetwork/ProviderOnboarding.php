@@ -23,7 +23,7 @@ use Illuminate\Validation\ValidationException;
 /**
  * Joining the provider network in about ten minutes (B15.2, provider screens
  * 1–6, ADR 0074): welcome, category (B15.1), licence or business details
- * and an ID, service areas, a plan bought on reos.com, and the network
+ * and an ID, service areas, a plan bought on realpod.app, and the network
  * rules. The profile goes live when every step is done, the licence is
  * verified, and the network is open in the state (decision 5: the
  * `provider_network` flag, off until the RESPA review is signed off).
@@ -160,7 +160,7 @@ final readonly class ProviderOnboarding
     }
 
     /**
-     * Starts paying for a plan on reos.com; returns the checkout page.
+     * Starts paying for a plan on realpod.app; returns the checkout page.
      *
      * @return array{checkout_url: string}
      */

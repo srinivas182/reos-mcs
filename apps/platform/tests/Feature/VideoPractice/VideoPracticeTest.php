@@ -77,7 +77,7 @@ describe('video practice (A14.1b)', function () {
         expect(VideoPractice::query()->count())->toBe(0);
     });
 
-    it('lets Claude review it, and falls back to REOS when Claude fails', function () {
+    it('lets Claude review it, and falls back to RealPod when Claude fails', function () {
         app(CredentialVault::class)->put('aws-bedrock-claude', CredentialEnvironment::Sandbox, [
             'access_key_id' => 'AKIATESTTESTTEST', 'secret_access_key' => 'test-secret', 'region' => 'us-east-2', 'model_id' => 'us.anthropic.claude-test',
         ], null);

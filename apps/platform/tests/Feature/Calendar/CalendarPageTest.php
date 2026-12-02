@@ -57,7 +57,7 @@ it('adds, changes, deletes and restores appointments from the website', function
         'title' => 'Buyer consultation — Ana Torres', 'kind' => 'appointment',
         'starts_at' => '2026-11-23T16:00:00.000Z', 'ends_at' => '2026-11-23T17:00:00.000Z',
         'attendees' => ['ana.torres@example.com'], 'notify_guests' => false,
-    ])->assertRedirect('/dashboard')->assertInertiaFlash('toast.message', 'Saved in REOS.');
+    ])->assertRedirect('/dashboard')->assertInertiaFlash('toast.message', 'Saved in RealPod.');
 
     $event = CalendarEvent::query()->sole();
     expect($event)->title->toBe('Buyer consultation — Ana Torres')->attendees->toBe(['ana.torres@example.com'])->source->toBe('reos');
@@ -76,7 +76,7 @@ it('adds, changes, deletes and restores appointments from the website', function
     expect(CalendarEvent::query()->sole()->id)->toBe($event->id);
 });
 
-it('refuses what REOS never does, and other people\'s events', function () {
+it('refuses what RealPod never does, and other people\'s events', function () {
     $james = dashboardAgent();
     $google = CalendarEvent::query()->create(['user_id' => $james->id, 'source' => 'google-calendar', 'title' => 'Team meeting', 'starts_at' => now(), 'ends_at' => now()->addHour()]);
     $busy = CalendarEvent::query()->create(['user_id' => $james->id, 'source' => 'google-calendar', 'busy' => true, 'starts_at' => now(), 'ends_at' => now()->addHour()]);

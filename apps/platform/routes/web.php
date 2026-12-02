@@ -440,7 +440,7 @@ Route::middleware(['auth', 'verified', EnsureOnboarded::class])->group(function 
         Route::delete('{import}', 'undo')->whereUuid('import')->middleware('throttle:10,1,contacts-import-undo')->name('undo');
     });
 
-    // Plan and billing (B5.1, screen 29 and each role's equivalent) and checkout on reos.com (screen 3).
+    // Plan and billing (B5.1, screen 29 and each role's equivalent) and checkout on realpod.app (screen 3).
     Route::get('settings/billing', [BillingController::class, 'index'])->name('billing.index');
     Route::post('settings/billing/portal', [BillingController::class, 'portal'])->middleware('throttle:10,1,billing-portal')->name('billing.portal');
     Route::post('settings/billing/codes', [BillingController::class, 'redeem'])->middleware('throttle:10,10,billing-codes')->name('billing.codes');

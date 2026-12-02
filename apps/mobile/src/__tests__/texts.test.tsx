@@ -63,7 +63,7 @@ describe('Texts on the phone (B6.2c)', () => {
     expect(screen.getByText('Texts go to ••• ••• 0100.')).toBeOnTheScreen();
     expect(screen.getByRole('switch', { name: 'Session starting by Text' })).toBeDisabled();
 
-    await fireEvent(screen.getByRole('switch', { name: 'Get texts from REOS' }), 'valueChange', true);
+    await fireEvent(screen.getByRole('switch', { name: 'Get texts from RealPod' }), 'valueChange', true);
     expect(mockTurn).toHaveBeenCalledWith(true);
 
     mockTexts.current = { phone: '••• ••• 0100', on: true, available: true };
@@ -80,7 +80,7 @@ describe('Texts on the phone (B6.2c)', () => {
   it('says why email stopped and resumes it (B6.2d)', async () => {
     mockEmail.current = { address: 'james.miller@lonestar.example', stopped: { reason: 'complaint', at: '2026-11-24T18:00:00Z' } };
     await wrap(<NotificationSettingsScreen />);
-    expect(screen.getByText(/An email from REOS to james\.miller@lonestar\.example was marked as spam/)).toBeOnTheScreen();
+    expect(screen.getByText(/An email from RealPod to james\.miller@lonestar\.example was marked as spam/)).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Resume email' }));
     expect(mockResume).toHaveBeenCalled();
     mockEmail.current = { address: 'james.miller@lonestar.example', stopped: null };

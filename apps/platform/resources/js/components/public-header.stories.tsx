@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { PublicHeader } from '@/components/public-header';
 
-/** The reos.com top bar (web journey screen 1). */
+/** The realpod.app top bar (web journey screen 1). */
 const meta = {
     title: 'Public site/Top bar',
     component: PublicHeader,
     parameters: { layout: 'fullscreen' },
     args: {
-        name: 'REOS',
+        name: 'RealPod',
         liveStates: { single: 'Texas', list: 'Texas', count: 1 },
         signedIn: false,
     },

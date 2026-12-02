@@ -5,7 +5,7 @@
  * - Apple on iPhone: native sheet, ID token to `/auth/apple`.
  * - Google, and Apple on Android or on demo data: the web sign-in in the
  *   system browser with a PKCE challenge; the browser returns to
- *   `reos://auth?code=…` and only this app (holding the verifier) can swap the
+ *   `realpod://auth?code=…` and only this app (holding the verifier) can swap the
  *   code for a token at `/auth/exchange`.
  * - Phone: a texted code, `/auth/phone/start` then `/auth/phone/verify`.
  */
@@ -173,7 +173,7 @@ export function AuthProvider({ children, client = api() }: { children: ReactNode
   const signInWithBrowser = useCallback(
     async (provider: 'google' | 'apple'): Promise<Outcome> => {
       const { verifier, challenge } = await pkcePair();
-      const result = await WebBrowser.openAuthSessionAsync(`${webBaseUrl()}/auth/${provider}/redirect?app_challenge=${challenge}`, 'reos://auth');
+      const result = await WebBrowser.openAuthSessionAsync(`${webBaseUrl()}/auth/${provider}/redirect?app_challenge=${challenge}`, 'realpod://auth');
 
       if (result.type !== 'success') {
         return { ok: false, cancelled: true };

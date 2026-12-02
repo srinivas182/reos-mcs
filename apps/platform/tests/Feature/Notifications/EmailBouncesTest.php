@@ -137,7 +137,7 @@ describe('SNS', function () {
 
         // With the topic pinned in Settings › Integrations, other topics are refused.
         IntegrationSetting::query()->create(['integration_id' => 'amazon-ses', 'mode' => IntegrationMode::Sandbox]);
-        app(CredentialVault::class)->put('amazon-ses', CredentialEnvironment::Sandbox, ['access_key_id' => 'AKIATEST', 'secret_access_key' => 'secret', 'region' => 'us-east-2', 'from_email' => 'hello@reos.com', 'sns_topic_arn' => 'arn:aws:sns:us-east-2:123456789012:other'], null);
+        app(CredentialVault::class)->put('amazon-ses', CredentialEnvironment::Sandbox, ['access_key_id' => 'AKIATEST', 'secret_access_key' => 'secret', 'region' => 'us-east-2', 'from_email' => 'hello@realpod.app', 'sns_topic_arn' => 'arn:aws:sns:us-east-2:123456789012:other'], null);
         postSns($this, $body)->assertForbidden();
     });
 });
@@ -147,12 +147,12 @@ describe('the reos mailer', function () {
         expect(app(SesMailer::class)->transport())->not->toBeInstanceOf(SesV2Transport::class);
 
         IntegrationSetting::query()->create(['integration_id' => 'amazon-ses', 'mode' => IntegrationMode::Sandbox]);
-        app(CredentialVault::class)->put('amazon-ses', CredentialEnvironment::Sandbox, ['access_key_id' => 'AKIATEST', 'secret_access_key' => 'secret', 'region' => 'us-west-2', 'from_email' => 'hello@reos.com'], null);
+        app(CredentialVault::class)->put('amazon-ses', CredentialEnvironment::Sandbox, ['access_key_id' => 'AKIATEST', 'secret_access_key' => 'secret', 'region' => 'us-west-2', 'from_email' => 'hello@realpod.app'], null);
 
         $transport = app(SesMailer::class)->transport();
         expect($transport)->toBeInstanceOf(SesV2Transport::class)
             ->and((string) $transport)->toBe('ses-v2')
             ->and($transport->ses()->getRegion())->toBe('us-west-2')
-            ->and(app(SesMailer::class)->fromAddress())->toBe('hello@reos.com');
+            ->and(app(SesMailer::class)->fromAddress())->toBe('hello@realpod.app');
     });
 });

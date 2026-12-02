@@ -63,7 +63,7 @@ describe('where new contacts go (screen 24)', function () {
         $this->actingAs($other)->putJson('/api/v1/contacts/crms/default', ['connection' => $fub->id])->assertStatus(422);
     });
 
-    it('adds a contact in REOS and in the default CRM, and reads it back as the same person', function () {
+    it('adds a contact in RealPod and in the default CRM, and reads it back as the same person', function () {
         $lofty = crmConnect($this, 'lofty', 'lofty-demo-key');
 
         $response = $this->actingAs($this->james)->postJson('/api/v1/contacts', ['first_name' => 'Nora', 'last_name' => 'Patel', 'email' => 'nora.patel@example.com', 'phone' => '(713) 555-0166'])
@@ -87,7 +87,7 @@ describe('where new contacts go (screen 24)', function () {
             ->and(SimulatorRecord::query()->where('stream', 'people')->get()->filter(fn ($r) => ($r->data['firstName'] ?? null) === 'Maria'))->toHaveCount(1);
     });
 
-    it('keeps a contact in REOS when no CRM takes new people', function () {
+    it('keeps a contact in RealPod when no CRM takes new people', function () {
         $this->actingAs($this->james)->postJson('/api/v1/contacts', ['first_name' => 'Aunt Rosa', 'phone' => '713-555-0111'])->assertCreated()->assertJsonPath('sent_to', null);
         $this->postJson('/api/v1/contacts', [])->assertUnprocessable()->assertJsonValidationErrors('first_name');
         $this->postJson('/api/v1/contacts', ['phone' => 'call me'])->assertUnprocessable()->assertJsonValidationErrors('phone');
@@ -115,7 +115,7 @@ describe('the real drivers create people (documented formats)', function () {
         $connection = new Connection(['integration_id' => 'x']);
         $person = ['first_name' => 'Nora', 'last_name' => str_repeat('P', 40), 'emails' => ['nora@example.com'], 'phones' => ['+17135550166'], 'stage' => 'Open house sign-in'];
 
-        expect((new FollowUpBossDriver('REOS', 'sys-key-1'))->createPerson($connection, 'key', $person))->toBe('501')
+        expect((new FollowUpBossDriver('RealPod', 'sys-key-1'))->createPerson($connection, 'key', $person))->toBe('501')
             ->and((new LoftyDriver)->createPerson($connection, 'key', $person))->toBe('9001');
 
         Http::assertSent(fn (Request $r) => str_contains($r->url(), 'people?deduplicate=true') && $r['emails'] === [['value' => 'nora@example.com', 'type' => 'home']] && $r['stage'] === 'Open house sign-in');

@@ -27,7 +27,7 @@ use Inertia\Testing\AssertableInertia as Assert;
 uses(RefreshDatabase::class);
 
 /** Invitations, seats, several tenants and "Ask my broker" (A4.3a; web screens 32 and 41). */
-const LS = 'http://lone-star.reos.com';
+const LS = 'http://lone-star.realpod.app';
 
 function inviteBrokerage(int $seats = 25): Organisation
 {

@@ -41,17 +41,17 @@ describe('adding a domain', function () {
         expect($domain?->hostname)->toBe('learn.lonestarrealty.com')
             ->and($domain?->live())->toBeFalse()
             ->and($domain?->records)->toHaveCount(2)
-            ->and($domain?->records[0])->toMatchArray(['type' => 'CNAME', 'name' => 'learn.lonestarrealty.com', 'value' => 'tenants.reos.com'])
+            ->and($domain?->records[0])->toMatchArray(['type' => 'CNAME', 'name' => 'learn.lonestarrealty.com', 'value' => 'tenants.realpod.app'])
             ->and($domain?->records[1]['name'])->toBe('_reos-verify.learn.lonestarrealty.com');
         expect(AuditEvent::query()->where('action', 'domain.added')->sole()->organisation_id)->toBe($lone->id);
     });
 
-    it('refuses addresses that aren’t domains, REOS addresses, a second domain and taken ones', function () {
+    it('refuses addresses that aren’t domains, RealPod addresses, a second domain and taken ones', function () {
         $lone = loneStar();
         $linda = brokerOf($lone);
 
         $this->actingAs($linda)->post('/organisation/domain', ['hostname' => 'lonestar'])->assertSessionHasErrors('hostname');
-        $this->actingAs($linda)->post('/organisation/domain', ['hostname' => 'learn.reos.com'])->assertSessionHasErrors(['hostname' => __('domains.errors.reos')]);
+        $this->actingAs($linda)->post('/organisation/domain', ['hostname' => 'learn.realpod.app'])->assertSessionHasErrors(['hostname' => __('domains.errors.reos')]);
 
         $other = Organisation::factory()->ofType(OrganisationType::Brokerage)->create();
         $this->actingAs(brokerOf($other))->post('/organisation/domain', ['hostname' => 'learn.lonestarrealty.com']);
@@ -128,7 +128,7 @@ describe('Brokerage settings (screen 41)', function () {
         $this->actingAs($linda)->get('/organisation/settings')->assertOk()->assertInertia(fn (Assert $page) => $page
             ->component('organisation/settings')
             ->where('tenant.name', 'Lone Star Realty')
-            ->where('tenant.address', 'lone-star.reos.com')
+            ->where('tenant.address', 'lone-star.realpod.app')
             ->where('domain.hostname', 'learn.lonestarrealty.com')
             ->where('domain.live', false)
             ->where('brand.app_label', 'Lone Star Learning')
@@ -152,7 +152,7 @@ it('shows the live custom domain as the tenant’s address on Brokerage settings
     $lone = loneStar();
     $linda = brokerOf($lone);
     $this->actingAs($linda)->post('/organisation/domain', ['hostname' => 'learn.lonestarrealty.com']);
-    $this->actingAs($linda)->get('/organisation/settings')->assertInertia(fn (Assert $page) => $page->where('tenant.live_address', 'lone-star.reos.com'));
+    $this->actingAs($linda)->get('/organisation/settings')->assertInertia(fn (Assert $page) => $page->where('tenant.live_address', 'lone-star.realpod.app'));
 
     $this->actingAs($linda)->post('/organisation/domain/verify');
     $this->actingAs($linda)->get('/organisation/settings')->assertInertia(fn (Assert $page) => $page->where('tenant.live_address', 'learn.lonestarrealty.com'));

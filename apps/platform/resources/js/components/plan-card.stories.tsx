@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { PlanCard } from '@/components/plan-card';
 
-/** A plan on Plan and billing (screen 29), opening checkout on reos.com. */
+/** A plan on Plan and billing (screen 29), opening checkout on realpod.app. */
 const meta = {
     title: 'Billing/Plan card',
     component: PlanCard,

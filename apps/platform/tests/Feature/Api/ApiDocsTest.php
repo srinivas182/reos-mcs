@@ -7,7 +7,7 @@ it('serves the OpenAPI document locally with the versioned health endpoint', fun
 
     $this->getJson('/docs/api.json')
         ->assertOk()
-        ->assertJsonPath('info.title', 'REOS API')
+        ->assertJsonPath('info.title', 'RealPod API')
         ->assertJsonPath('servers.0.url', 'http://localhost:8000/api/v1')
         ->assertJsonPath('paths./health.get.operationId', 'health')
         ->assertJsonPath('components.schemas.HealthResource.required', ['status', 'app', 'version', 'time']);

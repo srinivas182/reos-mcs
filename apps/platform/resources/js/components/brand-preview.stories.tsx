@@ -11,7 +11,7 @@ const meta = {
         type: 'association',
         logoUrl: null,
         colour: '#1E3A8A',
-        address: 'texas-realtors.reos.com',
+        address: 'texas-realtors.realpod.app',
         sender: 'Texas REALTORS®',
     },
 } satisfies Meta<typeof BrandPreview>;
@@ -27,7 +27,7 @@ export const LoneStarRealty: Story = {
         name: 'Lone Star Realty',
         type: 'brokerage',
         colour: '#0F766E',
-        address: 'lone-star-realty.reos.com',
+        address: 'lone-star-realty.realpod.app',
         sender: 'Lone Star Realty',
     },
 };

@@ -88,7 +88,7 @@ describe('asking', function () {
         askSupport($this, supportAdmin(), $lone);
 
         $mail = (new SupportAccessRequested(SupportAccessGrant::query()->sole()))->toMail($linda);
-        expect($mail->subject)->toBe('REOS support asks to sign in to Lone Star Realty')
+        expect($mail->subject)->toBe('RealPod support asks to sign in to Lone Star Realty')
             ->and(implode(' ', $mail->introLines))->toContain('Reason: Linda asked us to check her calendar sync')
             ->toContain('60 minutes at most')
             ->toContain("never see anyone's personal connections");
@@ -179,7 +179,7 @@ describe('the support session', function () {
         $this->actingAs($admin)->withSession(['auth.password_confirmed_at' => time()])->get('/admin/tenants')->assertForbidden();
     });
 
-    it('ends after 60 minutes, back to the REOS role', function () {
+    it('ends after 60 minutes, back to the RealPod role', function () {
         [, , $admin, $grant] = supportSession($this);
 
         $this->travel(61)->minutes();

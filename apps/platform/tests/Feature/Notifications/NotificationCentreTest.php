@@ -126,7 +126,7 @@ describe('digests', function () {
         $this->artisan('reos:notifications:digests')->assertSuccessful();
         $this->artisan('reos:notifications:digests')->assertSuccessful();
         Notification::assertSentToTimes($this->james, Digest::class, 1);
-        Notification::assertSentTo($this->james, Digest::class, fn (Digest $d) => $d->frequency === 'daily' && $d->items[0]['title'] === 'REOS is now live in Louisiana');
+        Notification::assertSentTo($this->james, Digest::class, fn (Digest $d) => $d->frequency === 'daily' && $d->items[0]['title'] === 'RealPod is now live in Louisiana');
     });
 });
 

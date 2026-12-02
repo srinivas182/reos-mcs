@@ -26,7 +26,7 @@ const link = (over: Partial<PortalLink> = {}): PortalLink => ({
     id: 'p1',
     name: 'Priya Shah',
     email: 'priya.shah@example.com',
-    url: 'https://reos.com/portal/abc',
+    url: 'https://realpod.app/portal/abc',
     opened_at: '2026-11-24T10:00:00-06:00',
     sent_at: null,
     expires_at: '2027-05-23T10:00:00-06:00',

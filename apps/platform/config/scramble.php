@@ -56,11 +56,11 @@ return [
         /*
          * Description rendered on the home page of the API documentation (`/docs/api`).
          */
-        'description' => 'The REOS REST API used by the mobile app and partner integrations. Version 1 lives under `/api/v1`; breaking changes go to a new version (see ADR 0003).',
+        'description' => 'The RealPod REST API used by the mobile app and partner integrations. Version 1 lives under `/api/v1`; breaking changes go to a new version (see ADR 0003).',
     ],
 
     'ui' => [
-        'title' => 'REOS API',
+        'title' => 'RealPod API',
     ],
 
     /*

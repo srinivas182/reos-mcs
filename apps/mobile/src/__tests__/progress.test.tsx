@@ -56,7 +56,7 @@ describe('weekly progress (screen 55, A9.2e)', () => {
     mockApi.GET.mockImplementation((_path: string, init?: { params?: { query?: { week?: string } } }) =>
       Promise.resolve(ok({ data: init?.params?.query?.week ? { ...week, report: { ...week.report, week_start: init.params.query.week, minutes: 30 } } : week })),
     );
-    mockApi.POST.mockResolvedValueOnce(ok({ data: { ...week.shares, school: true } })).mockResolvedValueOnce(ok({ data: { ...week.shares, school: true, link: 'https://reos.com/reports/1b6e' } }));
+    mockApi.POST.mockResolvedValueOnce(ok({ data: { ...week.shares, school: true } })).mockResolvedValueOnce(ok({ data: { ...week.shares, school: true, link: 'https://realpod.app/reports/1b6e' } }));
 
     await render(wrap(<ProgressScreen />));
 
@@ -71,7 +71,7 @@ describe('weekly progress (screen 55, A9.2e)', () => {
     expect(await screen.findByText('Shared with your school')).toBeTruthy();
 
     await fireEvent.press(screen.getByRole('button', { name: 'Make a link for a study buddy' }));
-    expect(share).toHaveBeenCalledWith({ message: 'https://reos.com/reports/1b6e' });
+    expect(share).toHaveBeenCalledWith({ message: 'https://realpod.app/reports/1b6e' });
     expect(await screen.findByRole('button', { name: 'Copy the link' })).toBeTruthy();
 
     await fireEvent.press(screen.getByRole('button', { name: 'Previous week' }));

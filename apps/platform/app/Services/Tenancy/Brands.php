@@ -28,7 +28,7 @@ use Illuminate\Validation\ValidationException;
  *   inside brokerage areas and members of a brokerage without a brand see
  *   their association's;
  * - signed out (sign-in, sign-up): the tenant whose address this is,
- *   `<slug>.reos.com` (A4.2b adds the tenant's own domain);
+ *   `<slug>.realpod.app` (A4.2b adds the tenant's own domain);
  * - REOS super admins and everyone else: REOS.
  */
 final readonly class Brands

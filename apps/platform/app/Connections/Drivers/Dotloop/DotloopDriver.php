@@ -214,7 +214,7 @@ final readonly class DotloopDriver implements AcceptsDocuments, ConnectorDriver,
     }
 
     /** The folder REOS files signed copies in, made in the loop the first time. */
-    public const SIGNED_FOLDER = 'Signed (REOS)';
+    public const SIGNED_FOLDER = 'Signed (RealPod)';
 
     /**
      * The signed copy into the loop (B9.3): the loop is found among the

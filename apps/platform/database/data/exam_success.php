@@ -32,7 +32,7 @@ return [
             ]],
             ['heading' => ['en' => 'What\'s on it', 'es' => 'Qué temas incluye'], 'lines' => [
                 ['en' => 'Each portion follows a content outline with a share of questions per topic. Agency, contracts and finance carry a lot of weight on the national portion.', 'es' => 'Cada parte sigue un temario con una proporción de preguntas por tema. Representación, contratos y financiamiento pesan mucho en la parte nacional.'],
-                ['en' => 'Your REOS readiness map uses those same weights, so the topics it asks you to fix are the ones worth the most points.', 'es' => 'Su mapa de preparación en REOS usa esos mismos pesos, así que los temas que le pide reforzar son los que valen más puntos.'],
+                ['en' => 'Your RealPod readiness map uses those same weights, so the topics it asks you to fix are the ones worth the most points.', 'es' => 'Su mapa de preparación en RealPod usa esos mismos pesos, así que los temas que le pide reforzar son los que valen más puntos.'],
                 ['en' => 'Every question has four options and one best answer. There is no penalty for a wrong answer, so never leave one blank.', 'es' => 'Cada pregunta tiene cuatro opciones y una sola mejor respuesta. Una respuesta incorrecta no resta puntos, así que nunca deje una en blanco.'],
             ]],
             ['heading' => ['en' => 'If a portion doesn\'t go your way', 'es' => 'Si una parte no sale bien'], 'lines' => [
@@ -68,7 +68,7 @@ return [
                 ['en' => 'If you are behind, speed up on the next few questions rather than rushing at the very end.', 'es' => 'Si va atrasado, acelere en las siguientes preguntas en lugar de apurarse al final.'],
             ]],
             ['heading' => ['en' => 'Practise the clock', 'es' => 'Practique con el reloj'], 'lines' => [
-                ['en' => 'Take the REOS simulations in Exam mode. The timer runs like the real one and doesn\'t pause.', 'es' => 'Haga los simulacros de REOS en modo examen. El temporizador funciona como el real y no se detiene.'],
+                ['en' => 'Take the RealPod simulations in Exam mode. The timer runs like the real one and doesn\'t pause.', 'es' => 'Haga los simulacros de RealPod en modo examen. El temporizador funciona como el real y no se detiene.'],
                 ['en' => 'After each simulation, look at your time per question on the results. If math questions eat your time, the math lab is your next stop.', 'es' => 'Después de cada simulacro, revise su tiempo por pregunta en los resultados. Si las preguntas de matemáticas le consumen el tiempo, su siguiente paso es el laboratorio de matemáticas.'],
                 ['en' => 'Leave at least 15 minutes at the end of each portion for your flagged questions.', 'es' => 'Deje al menos 15 minutos al final de cada parte para sus preguntas marcadas.'],
             ]],
@@ -139,7 +139,7 @@ return [
                 ['en' => 'Don\'t change an answer just because it feels too easy. Many questions are simply easy.', 'es' => 'No cambie una respuesta solo porque le parece demasiado fácil. Muchas preguntas simplemente son fáciles.'],
             ]],
             ['heading' => ['en' => 'Practise it', 'es' => 'Practíquelo'], 'lines' => [
-                ['en' => 'In the REOS test screens, use Hint to strike out one wrong option during a drill. Then try striking out options yourself before you answer.', 'es' => 'En las pantallas de prueba de REOS, use Pista para tachar una opción incorrecta durante un ejercicio. Después intente tachar opciones usted mismo antes de responder.'],
+                ['en' => 'In the RealPod test screens, use Hint to strike out one wrong option during a drill. Then try striking out options yourself before you answer.', 'es' => 'En las pantallas de prueba de RealPod, use Pista para tachar una opción incorrecta durante un ejercicio. Después intente tachar opciones usted mismo antes de responder.'],
                 ['en' => 'On answer review, read why each wrong option is wrong, not just why the right one is right.', 'es' => 'En la revisión de respuestas, lea por qué cada opción incorrecta es incorrecta, no solo por qué la correcta es correcta.'],
             ]],
         ],
@@ -176,7 +176,7 @@ return [
             ['heading' => ['en' => 'Taxes and prorations', 'es' => 'Impuestos y prorrateos'], 'lines' => [
                 ['en' => 'Property tax is the assessed value times the tax rate. A mill is one tenth of a cent, so 25 mills is 0.025.', 'es' => 'El impuesto a la propiedad es el valor tasado por la tasa del impuesto. Un mil es la décima parte de un centavo, así que 25 mils es 0.025.'],
                 ['en' => 'For a proration, find the cost per day, then multiply by the days each side owns. Use a 365-day or a 360-day year as the question says.', 'es' => 'Para un prorrateo, calcule el costo por día y multiplíquelo por los días que corresponden a cada parte. Use un año de 365 o de 360 días según indique la pregunta.'],
-                ['en' => 'The REOS math lab walks you through each of these step by step, with a new problem every time you finish one.', 'es' => 'El laboratorio de matemáticas de REOS le guía paso a paso en cada uno de estos, con un problema nuevo cada vez que termina uno.'],
+                ['en' => 'The RealPod math lab walks you through each of these step by step, with a new problem every time you finish one.', 'es' => 'El laboratorio de matemáticas de RealPod le guía paso a paso en cada uno de estos, con un problema nuevo cada vez que termina uno.'],
             ]],
         ],
         'questions' => [
@@ -231,7 +231,7 @@ return [
         'title' => ['en' => 'Your last 7 days', 'es' => 'Sus últimos 7 días'],
         'sections' => [
             ['heading' => ['en' => 'Book when you\'re ready', 'es' => 'Programe cuando esté listo'], 'lines' => [
-                ['en' => 'REOS suggests booking your exam when your readiness is at 90 percent on both portions and you have passed two full simulations.', 'es' => 'REOS le sugiere programar su examen cuando su preparación esté en el 90 por ciento en ambas partes y haya aprobado dos simulacros completos.'],
+                ['en' => 'RealPod suggests booking your exam when your readiness is at 90 percent on both portions and you have passed two full simulations.', 'es' => 'RealPod le sugiere programar su examen cuando su preparación esté en el 90 por ciento en ambas partes y haya aprobado dos simulacros completos.'],
                 ['en' => 'Once you have a date, your study plan counts down to it. Here is the shape of the last week.', 'es' => 'Una vez que tenga fecha, su plan de estudio cuenta los días hasta ella. Así se ve la última semana.'],
             ]],
             ['heading' => ['en' => 'Days 7 to 5', 'es' => 'Días 7 a 5'], 'lines' => [
@@ -251,8 +251,8 @@ return [
         ],
         'questions' => [
             ['topic' => 'state_rules', 'correct' => 0,
-                'en' => ['prompt' => 'What does REOS suggest before you book your exam?', 'options' => ['90 percent readiness on both portions and two passed simulations', 'Finishing every flashcard', 'One diagnostic test', '70 percent on the national portion only'], 'explanation' => 'The booking line is 90 percent on both portions, with two full simulations passed.'],
-                'es' => ['prompt' => '¿Qué sugiere REOS antes de programar su examen?', 'options' => ['El 90 por ciento de preparación en ambas partes y dos simulacros aprobados', 'Terminar todas las tarjetas de estudio', 'Una prueba de diagnóstico', 'El 70 por ciento solo en la parte nacional'], 'explanation' => 'La línea para programar es el 90 por ciento en ambas partes, con dos simulacros completos aprobados.']],
+                'en' => ['prompt' => 'What does RealPod suggest before you book your exam?', 'options' => ['90 percent readiness on both portions and two passed simulations', 'Finishing every flashcard', 'One diagnostic test', '70 percent on the national portion only'], 'explanation' => 'The booking line is 90 percent on both portions, with two full simulations passed.'],
+                'es' => ['prompt' => '¿Qué sugiere RealPod antes de programar su examen?', 'options' => ['El 90 por ciento de preparación en ambas partes y dos simulacros aprobados', 'Terminar todas las tarjetas de estudio', 'Una prueba de diagnóstico', 'El 70 por ciento solo en la parte nacional'], 'explanation' => 'La línea para programar es el 90 por ciento en ambas partes, con dos simulacros completos aprobados.']],
             ['topic' => 'state_rules', 'correct' => 1,
                 'en' => ['prompt' => 'What is the best plan for the day before the exam?', 'options' => ['No sleep, more study', 'Light review, check the logistics and sleep', 'A full simulation late at night', 'Learning a new topic'], 'explanation' => 'The last day is for light review, checking the center and your ID, and a full night\'s sleep.'],
                 'es' => ['prompt' => '¿Cuál es el mejor plan para el día anterior al examen?', 'options' => ['No dormir y estudiar más', 'Repaso ligero, confirmar la logística y dormir', 'Un simulacro completo de noche', 'Aprender un tema nuevo'], 'explanation' => 'El último día es para un repaso ligero, confirmar el centro y su identificación, y dormir toda la noche.']],
@@ -275,8 +275,8 @@ return [
                 ['en' => 'If your mind goes blank, take your hands off the keyboard, breathe once, and read the question again slowly.', 'es' => 'Si se queda en blanco, retire las manos del teclado, respire una vez y vuelva a leer la pregunta despacio.'],
             ]],
             ['heading' => ['en' => 'After the exam', 'es' => 'Después del examen'], 'lines' => [
-                ['en' => 'You get your score report at the test center. If you passed, your next steps toward your license are in REOS.', 'es' => 'Recibe su informe de calificación en el centro de examen. Si aprobó, sus siguientes pasos hacia su licencia están en REOS.'],
-                ['en' => 'If you didn\'t pass a portion, the report shows how you did by topic. Keep studying in REOS, where your plan keeps working on your weakest topics, and retake only that portion.', 'es' => 'Si no aprobó una parte, el informe muestra cómo le fue por tema. Siga estudiando en REOS, donde su plan sigue trabajando sus temas más débiles, y vuelva a presentar solo esa parte.'],
+                ['en' => 'You get your score report at the test center. If you passed, your next steps toward your license are in RealPod.', 'es' => 'Recibe su informe de calificación en el centro de examen. Si aprobó, sus siguientes pasos hacia su licencia están en RealPod.'],
+                ['en' => 'If you didn\'t pass a portion, the report shows how you did by topic. Keep studying in RealPod, where your plan keeps working on your weakest topics, and retake only that portion.', 'es' => 'Si no aprobó una parte, el informe muestra cómo le fue por tema. Siga estudiando en RealPod, donde su plan sigue trabajando sus temas más débiles, y vuelva a presentar solo esa parte.'],
                 ['en' => 'Many good agents needed more than one try. What matters is what you do next.', 'es' => 'Muchos buenos agentes necesitaron más de un intento. Lo que importa es lo que haga después.'],
             ]],
         ],

@@ -97,7 +97,7 @@ describe('Today on the agent dashboard (web journey screen 12)', () => {
         );
     });
 
-    it('opens an item; deleting one REOS made offers Undo instead of asking', async () => {
+    it('opens an item; deleting one RealPod made offers Undo instead of asking', async () => {
         const user = userEvent.setup();
         router.delete.mockImplementation(
             (_url: string, options: { onSuccess: () => void }) =>
@@ -183,7 +183,7 @@ describe('Today on the agent dashboard (web journey screen 12)', () => {
 
         expect(
             screen.getByText(
-                'Changed in Google Calendar too. Your REOS change was newer, so it was kept.',
+                'Changed in Google Calendar too. Your RealPod change was newer, so it was kept.',
             ),
         ).toBeInTheDocument();
         await user.click(
@@ -265,7 +265,7 @@ describe('Today on the agent dashboard (web journey screen 12)', () => {
         ).toHaveAttribute('href', '/connections');
         expect(
             screen.getByText(
-                'Stays in REOS. Choose a calendar in Connections to add it there too.',
+                'Stays in RealPod. Choose a calendar in Connections to add it there too.',
             ),
         ).toBeInTheDocument();
         await user.click(screen.getByRole('button', { name: 'Bring it back' }));

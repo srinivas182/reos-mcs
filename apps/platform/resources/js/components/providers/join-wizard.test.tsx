@@ -38,10 +38,12 @@ const routes = {
 describe('Joining the provider network (B15.2)', () => {
     beforeEach(() => vi.clearAllMocks());
 
-    it('opens at the first step left, and buys the plan that fits the areas on reos.com', async () => {
+    it('opens at the first step left, and buys the plan that fits the areas on realpod.app', async () => {
         const onCheckout = vi.fn();
         api.postJson.mockResolvedValue({
-            data: { checkout_url: 'https://reos.com/checkout/12?signup=abc' },
+            data: {
+                checkout_url: 'https://realpod.app/checkout/12?signup=abc',
+            },
         });
         render(
             <JoinWizard
@@ -60,12 +62,12 @@ describe('Joining the provider network (B15.2)', () => {
         expect(screen.getByRole('radio', { name: /Pro/ })).toBeChecked();
         await userEvent.click(
             screen.getByRole('button', {
-                name: 'Continue to payment on reos.com',
+                name: 'Continue to payment on realpod.app',
             }),
         );
         expect(api.postJson).toHaveBeenCalledWith('/plan', { tier: 'pro' });
         expect(onCheckout).toHaveBeenCalledWith(
-            'https://reos.com/checkout/12?signup=abc',
+            'https://realpod.app/checkout/12?signup=abc',
         );
     });
 

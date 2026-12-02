@@ -104,11 +104,11 @@ describe('Brokerage integrations (screen 40)', () => {
         expect(screen.getByText('214')).toBeInTheDocument();
         expect(screen.getByText('38')).toBeInTheDocument();
         expect(
-            screen.getByText(/1 record owner has no REOS account/),
+            screen.getByText(/1 record owner has no RealPod account/),
         ).toHaveTextContent('assistant@lonestar.example');
     });
 
-    it('hides a tool from agents, and never one REOS needs everyone to have', async () => {
+    it('hides a tool from agents, and never one RealPod needs everyone to have', async () => {
         render(<BrokerageIntegrations {...props} />);
 
         await userEvent.click(

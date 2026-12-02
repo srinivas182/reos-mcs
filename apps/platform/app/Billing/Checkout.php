@@ -31,7 +31,7 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Checkout on reos.com (B5.1; screen 3, ADR 0021). The order summary shows
+ * Checkout on realpod.app (B5.1; screen 3, ADR 0021). The order summary shows
  * the sponsor discount (automatic, never below the price's floor); the
  * gateway's own fields take the card and work out tax. On return REOS asks
  * the gateway directly and unlocks at once (addition 5); the webhook and

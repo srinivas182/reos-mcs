@@ -86,13 +86,13 @@ describe('the joining steps on the phone (B15.2)', () => {
     expect(areaParts(onboarding.areas[0])).toEqual({ kind: 'radius', value: '77494', miles: 15 });
   });
 
-  it('adds an area, starts the plan on reos.com and accepts the rules at their version', async () => {
+  it('adds an area, starts the plan on realpod.app and accepts the rules at their version', async () => {
     mockApi.POST.mockResolvedValueOnce({ data: { data: onboarding } });
     await addArea({ kind: 'city', city: 'Katy' });
     expect(mockApi.POST).toHaveBeenLastCalledWith('/provider/join/areas', { body: { kind: 'city', city: 'Katy', postal_code: null, radius_miles: null } });
 
-    mockApi.POST.mockResolvedValueOnce({ data: { data: { checkout_url: 'https://reos.com/checkout/12?signup=abc' } } });
-    await expect(startPlan('pro')).resolves.toBe('https://reos.com/checkout/12?signup=abc');
+    mockApi.POST.mockResolvedValueOnce({ data: { data: { checkout_url: 'https://realpod.app/checkout/12?signup=abc' } } });
+    await expect(startPlan('pro')).resolves.toBe('https://realpod.app/checkout/12?signup=abc');
 
     mockApi.POST.mockResolvedValueOnce({ data: { data: onboarding } });
     await acceptRules('2026-11-30');
@@ -105,7 +105,7 @@ describe('the provider profile on the phone (B15.3)', () => {
 
   it('splits lists and shows why a save was refused', async () => {
     expect(splitList(' FHA loans, VA loans ,, ')).toEqual(['FHA loans', 'VA loans']);
-    mockApi.PUT.mockResolvedValueOnce({ data: undefined, error: { errors: { bio: ['Take out phone numbers, emails and web addresses. Agents reach you through REOS.'] } } });
+    mockApi.PUT.mockResolvedValueOnce({ data: undefined, error: { errors: { bio: ['Take out phone numbers, emails and web addresses. Agents reach you through RealPod.'] } } });
     await expect(saveProfile({ bio: 'Call 281 555 0142', bio_es: null, services: [], specialities: [], response_hours: 2, resources: [], sessions: [] })).rejects.toThrow('Take out phone numbers');
   });
 

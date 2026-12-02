@@ -60,7 +60,7 @@ describe('Book an instructor on the phone (candidate screen 18, A10.2a)', () => 
         ? ok({ data: { brokerage: null, mentors: [], assigned: null, change_requested: false, points_balance: 0 } })
         : ok({ data: nelle, slots_30: ['2026-11-24T19:00:00Z'], slots_60: ['2026-11-24T19:00:00Z'] }),
     );
-    mockApi.POST.mockResolvedValue(ok({ data: { ...booking, status: 'held' }, checkout_url: 'https://reos.com/checkout/9?booking=x' }));
+    mockApi.POST.mockResolvedValue(ok({ data: { ...booking, status: 'held' }, checkout_url: 'https://realpod.app/checkout/9?booking=x' }));
     await render(wrap(<InstructorScreen />));
 
     expect(await screen.findByText('Contracts and math.')).toBeTruthy();
@@ -70,7 +70,7 @@ describe('Book an instructor on the phone (candidate screen 18, A10.2a)', () => 
     await fireEvent.press(screen.getByRole('button', { name: 'Book and pay $60' }));
 
     expect(mockApi.POST).toHaveBeenCalledWith('/bookings', { body: { instructor: 12, starts_at: '2026-11-24T19:00:00Z', minutes: 60, topic: 'Proration math', pay_with: 'card' } });
-    expect(jest.requireMock<{ openBrowserAsync: jest.Mock }>('expo-web-browser').openBrowserAsync).toHaveBeenCalledWith('https://reos.com/checkout/9?booking=x');
+    expect(jest.requireMock<{ openBrowserAsync: jest.Mock }>('expo-web-browser').openBrowserAsync).toHaveBeenCalledWith('https://realpod.app/checkout/9?booking=x');
     expect(router.replace).toHaveBeenCalledWith('/bookings');
   });
 

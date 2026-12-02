@@ -590,7 +590,7 @@ export const reportShares: ReportShares = {
 /** Sofia's challenge (screen 52, A9.3b): Marco finished with a hint; first names only. */
 export const challengeBoard: ChallengeBoard = {
     uuid: '6c1f0f3e-58a4-4a63-9a8e-2d7f1c0b9e21',
-    link: 'https://reos.com/challenges/6c1f0f3e-58a4-4a63-9a8e-2d7f1c0b9e21',
+    link: 'https://realpod.app/challenges/6c1f0f3e-58a4-4a63-9a8e-2d7f1c0b9e21',
     from: 'Sofia',
     mine: true,
     questions: 10,
@@ -634,7 +634,7 @@ export const studyGroup: StudyGroup = {
     id: 3,
     uuid: '0b6d5b8e-7f43-4c1e-a2f1-5d3e9c8b7a61',
     name: 'Night owls',
-    link: 'https://reos.com/groups/0b6d5b8e-7f43-4c1e-a2f1-5d3e9c8b7a61',
+    link: 'https://realpod.app/groups/0b6d5b8e-7f43-4c1e-a2f1-5d3e9c8b7a61',
     school: null,
     members: 3,
     max: 20,

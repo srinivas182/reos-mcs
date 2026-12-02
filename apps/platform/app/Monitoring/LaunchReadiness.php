@@ -109,7 +109,7 @@ final readonly class LaunchReadiness
             self::check('Configuration', 'Queues', $queue === 'redis' ? 'pass' : ($queue === 'sync' ? 'fail' : 'warn'), "Jobs run on {$queue}".($queue === 'redis' ? '' : '; production uses redis'), 'queue'),
             self::check('Configuration', 'Cache', $cache === 'redis' ? 'pass' : ($cache === 'array' ? 'fail' : 'warn'), "Cache is {$cache}".($cache === 'redis' ? '' : '; production uses redis'), 'service'),
             // Invite links open the app (C21.6): a warning until the store accounts' values are set.
-            self::check('Configuration', 'App links', $links['result'], $links['result'] === 'pass' ? 'Invite links open the app on reos.com and tenant addresses' : $links['notes'][0], 'deploy-rollback'),
+            self::check('Configuration', 'App links', $links['result'], $links['result'] === 'pass' ? 'Invite links open the app on realpod.app and tenant addresses' : $links['notes'][0], 'deploy-rollback'),
         ];
     }
 

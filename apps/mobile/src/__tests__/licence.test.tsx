@@ -173,7 +173,7 @@ describe('Switching to agent on the phone (A10.3c: f03, 20, f04)', () => {
     expect(router.replace).toHaveBeenCalledWith('/mentors');
   });
 
-  it('says REOS keeps checking an inactive licence', async () => {
+  it('says RealPod keeps checking an inactive licence', async () => {
     mockApi.GET.mockResolvedValue(ok({ data: { ...state, number: '0797777', check: 'inactive', watching: true } }));
     await render(wrap(<LicenceScreen />));
 

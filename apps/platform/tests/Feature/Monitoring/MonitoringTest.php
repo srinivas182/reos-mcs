@@ -114,9 +114,9 @@ it('gives the web and phone apps their own public settings, never secrets', func
     config(['broadcasting.default' => 'reverb', 'broadcasting.connections.reverb.key' => 'reos-key', 'broadcasting.connections.reverb.secret' => 'reos-secret',
         // The app publishes to Reverb inside the network; phones get the public address.
         'broadcasting.connections.reverb.options' => ['host' => 'reverb', 'port' => 8080, 'scheme' => 'http'],
-        'broadcasting.connections.reverb.public' => ['host' => 'ws.reos.com', 'port' => 443, 'scheme' => 'https']]);
+        'broadcasting.connections.reverb.public' => ['host' => 'ws.realpod.app', 'port' => 443, 'scheme' => 'https']]);
     $this->getJson('/api/v1/app-config')
-        ->assertJsonPath('realtime', ['key' => 'reos-key', 'host' => 'ws.reos.com', 'port' => 443, 'scheme' => 'https'])
+        ->assertJsonPath('realtime', ['key' => 'reos-key', 'host' => 'ws.realpod.app', 'port' => 443, 'scheme' => 'https'])
         ->assertDontSee('reos-secret');
 });
 

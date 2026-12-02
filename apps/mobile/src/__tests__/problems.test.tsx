@@ -61,7 +61,7 @@ describe('Report a problem on the phone (B19.4)', () => {
     const appended = jest.spyOn(FormData.prototype, 'append');
     await fireEvent.press(screen.getByRole('button', { name: 'Send report' }));
 
-    await waitFor(() => expect(screen.getByText('Thanks. Your report reached the REOS team.')).toBeOnTheScreen());
+    await waitFor(() => expect(screen.getByText('Thanks. Your report reached the RealPod team.')).toBeOnTheScreen());
     expect(mockApi.POST.mock.calls[0]?.[0]).toBe('/problem-reports');
     const parts = Object.fromEntries(appended.mock.calls.map((call) => [call[0], call[1]]));
     appended.mockRestore();

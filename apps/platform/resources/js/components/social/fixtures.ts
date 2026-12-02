@@ -49,7 +49,7 @@ export function post(overrides: Partial<SocialPost> = {}): SocialPost {
         id: '0199a1b2-0000-7000-8000-000000000001',
         body: 'Just listed: 1420 Pecan St, Austin. 3 bed, 2 bath, big backyard. Open house Saturday 1–3 pm.',
         media: [{ url: '/demo/listings/pecan-1.svg', kind: 'image' }],
-        link: 'https://reos.com/agent/james-miller',
+        link: 'https://realpod.app/agent/james-miller',
         attribution: 'James Miller · Lone Star Realty',
         listing: null,
         status: 'published',

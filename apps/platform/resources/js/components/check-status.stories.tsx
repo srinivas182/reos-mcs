@@ -20,7 +20,7 @@ type Story = StoryObj<typeof meta>;
 
 const base = {
     trigger: 'manual',
-    checked_by: 'REOS Operations',
+    checked_by: 'RealPod Operations',
     duration_ms: 412,
     created_at: '2026-11-20T15:42:00Z',
     parameters: {},

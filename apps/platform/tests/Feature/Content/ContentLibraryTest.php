@@ -453,7 +453,7 @@ describe('search by meaning (A5.3, PostgreSQL with pgvector)', function () {
 });
 
 describe('demo content (screen 63)', function () {
-    it('seeds REOS courses that search finds, safely twice', function () {
+    it('seeds RealPod courses that search finds, safely twice', function () {
         app(DemoContent::class)->seed();
         $passages = KbPassage::query()->count();
         app(DemoContent::class)->seed();

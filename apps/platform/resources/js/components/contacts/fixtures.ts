@@ -101,7 +101,7 @@ export const panel: ContactPanelData = {
             id: 2,
             body: 'Asked about Katy ISD schools.',
             source: 'reos',
-            source_name: 'REOS',
+            source_name: 'RealPod',
             sent_to: ['Follow Up Boss', 'Lofty', 'BoldTrail (kvCORE)'],
             at: hoursAgo(13 * 24),
         },

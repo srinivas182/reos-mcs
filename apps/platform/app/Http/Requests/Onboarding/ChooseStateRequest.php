@@ -10,7 +10,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Exists;
 
-/** "Where do you want to be licensed?" on reos.com. */
+/** "Where do you want to be licensed?" on realpod.app. */
 final class ChooseStateRequest extends FormRequest
 {
     /** @return array<string, array<int, ValidationRule|Exists|string>> */

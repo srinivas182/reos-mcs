@@ -123,7 +123,7 @@ it('shows on the deal as by email, with the parts on, and can be removed', funct
     $this->get("/shared-files/{$id}")->assertDontSee('1302 Live Oak St');
 });
 
-it('refuses a closed deal, a coordinator already on REOS, and review accounts (A20.1)', function () {
+it('refuses a closed deal, a coordinator already on RealPod, and review accounts (A20.1)', function () {
     $this->deal->forceFill(['stage' => 'closed'])->save();
     ($this->shareByEmail)()->assertUnprocessable()->assertJsonValidationErrors('deal');
     $this->deal->forceFill(['stage' => 'under_contract'])->save();

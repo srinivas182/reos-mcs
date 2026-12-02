@@ -60,9 +60,9 @@ final readonly class DemoReleases
             'released_on' => now()->subDays(2)->toDateString(),
             'published_at' => now()->subDays(2),
             'notes' => [
-                'agent' => 'Brokerages and schools can now sign up and pay on reos.com, and your calendar shows on Today.',
-                'broker' => 'You can start a new brokerage on reos.com and pay on the web; its agents join with your link.',
-                'school_admin' => 'Your school can sign up and pay on reos.com. Sales and payouts show what each course earns.',
+                'agent' => 'Brokerages and schools can now sign up and pay on realpod.app, and your calendar shows on Today.',
+                'broker' => 'You can start a new brokerage on realpod.app and pay on the web; its agents join with your link.',
+                'school_admin' => 'Your school can sign up and pay on realpod.app. Sales and payouts show what each course earns.',
                 'super_admin' => 'Platform overview, provider categories and AI and credits are live in the back office.',
             ],
             'flags' => null,

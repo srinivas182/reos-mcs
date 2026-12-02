@@ -1,7 +1,7 @@
 /**
  * Privacy switches and consents on the phone (A6.3, Me › Privacy): read
  * from `/me/consents`, changed with `PUT /me/consents/{purpose}` (recorded
- * as given "in the app"). The terms and privacy notice open on reos.com.
+ * as given "in the app"). The terms and privacy notice open on realpod.app.
  */
 import type { paths } from '@reos/api-client';
 import { useFocusEffect } from 'expo-router';
@@ -44,7 +44,7 @@ export function useConsents() {
   return { summary, failed, change };
 }
 
-/** The terms or the privacy notice, on reos.com in an in-app browser. */
+/** The terms or the privacy notice, on realpod.app in an in-app browser. */
 export function openLegal(document: 'terms' | 'privacy'): void {
   void WebBrowser.openBrowserAsync(`${webBaseUrl()}/${document}`);
 }

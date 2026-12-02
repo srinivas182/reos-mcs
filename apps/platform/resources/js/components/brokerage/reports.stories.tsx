@@ -35,7 +35,7 @@ const links = {
 export const WithDifference: Story = {
     play: async ({ canvasElement }) => {
         await expect(
-            within(canvasElement).getByText('Closed only in REOS (1)'),
+            within(canvasElement).getByText('Closed only in RealPod (1)'),
         ).toBeInTheDocument();
     },
 };

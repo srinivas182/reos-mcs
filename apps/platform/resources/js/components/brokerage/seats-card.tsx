@@ -10,7 +10,7 @@ const PAYERS: Payer[] = ['organisation', 'member', 'split'];
 
 /**
  * Seats and plan (A15.1b, broker journey screen 4): who pays for agents'
- * seats and whether AI credits are pooled. Seats are bought on reos.com;
+ * seats and whether AI credits are pooled. Seats are bought on realpod.app;
  * nothing is sold here.
  */
 export function SeatsCard({

@@ -34,7 +34,7 @@ final readonly class SimulatorPushSender implements PushSender
                 continue;
             }
 
-            $this->log->info("[REOS demo] Push to {$message['to']}: ".($message['title'] ?? 'silent update'));
+            $this->log->info("[RealPod demo] Push to {$message['to']}: ".($message['title'] ?? 'silent update'));
             array_unshift($outbox, $message);
             $tickets[] = ['status' => 'ok', 'id' => (string) Str::uuid()];
         }

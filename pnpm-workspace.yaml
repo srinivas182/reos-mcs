@@ -13,3 +13,5 @@ overrides:
     'nanoid@>=4 <6': ^5.1.16
     'lodash-es@<4.18.0': ^4.18.1
     'katex@<0.18.2': ^0.18.2
+    # GHSA-ghv9-86vm-4v8m (critical, Windows only): through expo's CLI.
+    'cross-spawn@<7.1.0': ^7.1.0

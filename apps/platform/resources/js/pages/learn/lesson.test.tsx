@@ -136,7 +136,7 @@ describe('course player (screen 5, A8.2)', () => {
         await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     });
 
-    it('says when it cannot reach REOS', async () => {
+    it('says when it cannot reach RealPod', async () => {
         fetchMock.mockImplementation(() =>
             Promise.reject(new Error('offline')),
         );
@@ -149,7 +149,7 @@ describe('course player (screen 5, A8.2)', () => {
         );
 
         expect(await screen.findByRole('alert')).toHaveTextContent(
-            /couldn't reach REOS/,
+            /couldn't reach RealPod/,
         );
         await act(async () => {});
     });

@@ -124,7 +124,7 @@ describe('Today: the calendar (agent app journey; B4.1)', () => {
     await waitFor(() => expect(screen.getByText('Added: Buyer consultation — Ana Torres.')).toBeOnTheScreen());
   });
 
-  it('deletes an event REOS made with Undo, and says why a busy one only shows its time', async () => {
+  it('deletes an event RealPod made with Undo, and says why a busy one only shows its time', async () => {
     mockApi.GET.mockResolvedValue(day([event(), event({ id: 43, title: null, busy: true, editable: false, deletable: false, source: 'google-calendar' })]));
     await renderAgenda();
 
@@ -149,7 +149,7 @@ describe('Today: the calendar (agent app journey; B4.1)', () => {
             id: 9,
             kept: 'tool',
             reason: 'edited_both',
-            losing: { title: 'Showing — 1234 Oak Ridge Dr (REOS)', starts_at: '2026-11-21T21:00:00+00:00', ends_at: '2026-11-21T21:45:00+00:00', all_day: false, location: null, deleted: false },
+            losing: { title: 'Showing — 1234 Oak Ridge Dr (RealPod)', starts_at: '2026-11-21T21:00:00+00:00', ends_at: '2026-11-21T21:45:00+00:00', all_day: false, location: null, deleted: false },
             at: '2026-11-21T15:00:00+00:00',
             until: '2026-12-21T15:00:00+00:00',
           },
@@ -161,7 +161,7 @@ describe('Today: the calendar (agent app journey; B4.1)', () => {
     await waitFor(() => expect(screen.getByText('Changed in two places')).toBeOnTheScreen());
     await fireEvent.press(screen.getByRole('button', { name: /^Showing — 1234 Oak Ridge Dr/ }));
     expect(screen.getByText('Changed in Google Calendar too. That change was newer, so it was kept.')).toBeOnTheScreen();
-    expect(screen.getByText('The other version: Showing — 1234 Oak Ridge Dr (REOS), Sat, Nov 21, 3:00 PM. You can undo this until Dec 21.')).toBeOnTheScreen();
+    expect(screen.getByText('The other version: Showing — 1234 Oak Ridge Dr (RealPod), Sat, Nov 21, 3:00 PM. You can undo this until Dec 21.')).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Use the other version' }));
     await waitFor(() => expect(mockApi.POST).toHaveBeenCalledWith('/calendar/conflicts/{conflict}/undo', { params: { path: { conflict: 9 } } }));
   });

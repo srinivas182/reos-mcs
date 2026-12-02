@@ -145,7 +145,7 @@ export const winterEvents: AssociationEventRow[] = [
         my_price: 4500,
         checkout_url: null,
         share_url:
-            'https://texas-realtors.reos.com/association-events/01a2223d-9b3e-7ee5-91ce-c06e7eb2f501',
+            'https://texas-realtors.realpod.app/association-events/01a2223d-9b3e-7ee5-91ce-c06e7eb2f501',
     },
     {
         id: 'e2',

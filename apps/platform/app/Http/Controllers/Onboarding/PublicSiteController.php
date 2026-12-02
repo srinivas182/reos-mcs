@@ -14,7 +14,7 @@ use Inertia\Inertia;
 use Inertia\Response;
 
 /**
- * The public site (web journey screen 1): the reos.com home page and a landing
+ * The public site (web journey screen 1): the realpod.app home page and a landing
  * page for each audience. Server-rendered for search and AI answer engines.
  */
 final class PublicSiteController extends Controller

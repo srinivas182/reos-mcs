@@ -39,7 +39,7 @@ final class DemoStates
         foreach (self::WAITING as $state => $count) {
             for ($i = 1; $i <= $count; $i++) {
                 // The same made-up device each run, so running again adds no one.
-                WaitlistEntry::query()->firstOrCreate(['state_code' => $state, 'device_id' => (string) Uuid::uuid5(Uuid::NAMESPACE_URL, "https://reos.com/demo/waitlist/{$state}/{$i}")]);
+                WaitlistEntry::query()->firstOrCreate(['state_code' => $state, 'device_id' => (string) Uuid::uuid5(Uuid::NAMESPACE_URL, "https://realpod.app/demo/waitlist/{$state}/{$i}")]);
             }
         }
     }

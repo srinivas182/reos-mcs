@@ -24,7 +24,7 @@ const meta = {
             { role: 'school_admin', organisationTypes: ['school'] },
         ],
         organisations: [
-            { id: 1, name: 'REOS', type: 'platform' },
+            { id: 1, name: 'RealPod', type: 'platform' },
             { id: 2, name: 'Lone Star Realty', type: 'brokerage' },
             { id: 3, name: 'Texas Realty School', type: 'school' },
         ],

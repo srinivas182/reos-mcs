@@ -42,7 +42,7 @@ final class TenantResource extends JsonResource
         ];
     }
 
-    /** Where its people sign in: `<slug>.reos.com` until it verifies its own domain (A4.2). Teams use their brokerage's. */
+    /** Where its people sign in: `<slug>.realpod.app` until it verifies its own domain (A4.2). Teams use their brokerage's. */
     public static function domain(Organisation $tenant): ?string
     {
         if (in_array($tenant->type, [OrganisationType::Team, OrganisationType::ProviderBusiness], true)) {

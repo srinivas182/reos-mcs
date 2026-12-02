@@ -30,7 +30,7 @@ import {
 /**
  * One instructor (candidate screen 18, A10.2a): length, a free time and the
  * topic. Included sessions are booked at once; a paid one opens checkout on
- * reos.com in the browser (a live 1-on-1 service, App Review 3.1.3(d)).
+ * realpod.app in the browser (a live 1-on-1 service, App Review 3.1.3(d)).
  * A brokerage mentor (agent screen 117, A13.1a): free with the assigned
  * mentor, or paid with reward points (1,000 = $10 inside REOS) when the
  * brokerage accepts them.

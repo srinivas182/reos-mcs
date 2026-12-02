@@ -10,7 +10,7 @@ const meta = {
             id: 3,
             version: '6.2.0',
             released_on: '2026-11-22',
-            note: 'Messages are here: talk to your broker and team without leaving REOS. Open Messages from the menu.',
+            note: 'Messages are here: talk to your broker and team without leaving RealPod. Open Messages from the menu.',
         },
         onDismiss: () => undefined,
     },

@@ -116,7 +116,7 @@ final readonly class TenantProvisioning
     public function run(array $spec, string $dir, User $actor, bool $preview): array
     {
         if (! $this->isSuperAdmin($actor)) {
-            throw ValidationException::withMessages(['as' => "{$actor->email} isn't a REOS super admin."]);
+            throw ValidationException::withMessages(['as' => "{$actor->email} isn't a RealPod super admin."]);
         }
 
         if ($preview) {

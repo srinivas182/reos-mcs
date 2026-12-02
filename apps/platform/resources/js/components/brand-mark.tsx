@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils';
 
-/** The REOS mark: "RE" on action blue, as in every journey screen. */
+/** The RealPod mark: "RP" on action blue (the journeys show "RE", from the REOS name). */
 export function BrandMark({ className }: { className?: string }) {
     return (
         <span
@@ -10,7 +10,7 @@ export function BrandMark({ className }: { className?: string }) {
                 className,
             )}
         >
-            RE
+            RP
         </span>
     );
 }

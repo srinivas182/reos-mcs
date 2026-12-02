@@ -204,9 +204,9 @@ final readonly class QuickBooksExports
      */
     public static function sheetEntry(SplitSheet $sheet, string $agent, array $accounts): JournalEntry
     {
-        $note = 'REOS split sheet '.$sheet->uuid.': '.$sheet->property.', '.$agent;
+        $note = 'RealPod split sheet '.$sheet->uuid.': '.$sheet->property.', '.$agent;
 
-        return new JournalEntry(CarbonImmutable::instance($sheet->closing_on), 'REOS-'.substr($sheet->uuid, -12), $note, [
+        return new JournalEntry(CarbonImmutable::instance($sheet->closing_on), 'RealPod-'.substr($sheet->uuid, -12), $note, [
             ['account' => $accounts['clearing'] ?? '', 'posting' => 'Debit', 'cents' => $sheet->gross_cents, 'description' => $sheet->property],
             ['account' => $accounts['brokerage_income'] ?? '', 'posting' => 'Credit', 'cents' => $sheet->brokerage_cents, 'description' => 'Brokerage share'],
             ['account' => $accounts['team_payable'] ?? '', 'posting' => 'Credit', 'cents' => $sheet->team_cents, 'description' => 'Team share'],
@@ -228,7 +228,7 @@ final readonly class QuickBooksExports
         $accounts = $connection->accounts ?? [];
 
         return $this->post($connection, $brokerage, 'payout', $payout->uuid, $cents, static fn (): JournalEntry => new JournalEntry(
-            CarbonImmutable::instance($payout->created_at ?? now()), 'REOS-P-'.substr($payout->uuid, -10), 'REOS payout '.$payout->uuid.' to '.$payee,
+            CarbonImmutable::instance($payout->created_at ?? now()), 'RealPod-P-'.substr($payout->uuid, -10), 'RealPod payout '.$payout->uuid.' to '.$payee,
             [
                 ['account' => $accounts['payouts_expense'] ?? '', 'posting' => 'Debit', 'cents' => $cents, 'description' => 'Payout: '.$payee],
                 ['account' => $accounts['payouts_clearing'] ?? '', 'posting' => 'Credit', 'cents' => $cents, 'description' => 'Paid through Stripe'],

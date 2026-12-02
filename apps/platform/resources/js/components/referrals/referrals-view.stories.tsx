@@ -77,7 +77,7 @@ export const InviteAndEarn: StoryObj<typeof InviteCard> = {
         <InviteCard
             invite={{
                 code: 'K7M2XQ9P',
-                link: 'https://reos.com/join/K7M2XQ9P',
+                link: 'https://realpod.app/join/K7M2XQ9P',
                 points_each: 2500,
                 earned: 2500,
                 invited: [

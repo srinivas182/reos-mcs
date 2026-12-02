@@ -65,7 +65,7 @@ final class AskController extends Controller
     /**
      * My package and AI help.
      *
-     * Screen k10: answers from the course are free; answers beyond it use this month's free credits, then the sponsor's pool, then credits bought on reos.com.
+     * Screen k10: answers from the course are free; answers beyond it use this month's free credits, then the sponsor's pool, then credits bought on realpod.app.
      *
      * @response array{data: array{candidate: bool, beyond_course: bool, free_left: int|null, free_monthly: int|null, sponsor: string|null, credits_left: int, cost: int}}
      */

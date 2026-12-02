@@ -143,7 +143,7 @@ export function useSpeech(language: Language, onDone: (text: string) => void) {
       interimResults: true,
       requiresOnDeviceRecognition: ExpoSpeechRecognitionModule.supportsOnDeviceRecognition(),
       addsPunctuation: false,
-      contextualStrings: ['REOS', 'showing', 'listing', 'closing', 'escrow', 'option period'],
+      contextualStrings: ['RealPod', 'showing', 'listing', 'closing', 'escrow', 'option period'],
     });
   }, [language]);
 

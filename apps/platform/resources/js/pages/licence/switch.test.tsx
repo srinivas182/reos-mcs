@@ -54,7 +54,7 @@ describe('switching to agent (A10.3c: f03, 20, f04)', () => {
         fetchMock = vi.fn(
             async () =>
                 new Response(
-                    JSON.stringify({ data: found, organisation: 'REOS' }),
+                    JSON.stringify({ data: found, organisation: 'RealPod' }),
                     {
                         status: 200,
                         headers: { 'Content-Type': 'application/json' },
@@ -104,7 +104,7 @@ describe('switching to agent (A10.3c: f03, 20, f04)', () => {
         ).toEqual({ path: 'alone', code: null });
     });
 
-    it('says REOS checks daily while the licence is inactive', () => {
+    it('says RealPod checks daily while the licence is inactive', () => {
         render(
             <SwitchPage
                 switch={{

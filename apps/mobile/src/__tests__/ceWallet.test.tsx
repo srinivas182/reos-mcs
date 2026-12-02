@@ -67,7 +67,7 @@ describe('The CE wallet on the phone (A11.2: screens 103, 105, 106)', () => {
     expect(router.push).toHaveBeenCalledWith('/licences/certificate');
   });
 
-  it('shows a REOS course\'s steps to TREC and shares the certificate once reported (screens 103, 104)', async () => {
+  it('shows a RealPod course\'s steps to TREC and shares the certificate once reported (screens 103, 104)', async () => {
     const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: 'sharedAction', activityType: undefined });
     mockApi.GET.mockResolvedValue(
       ok({

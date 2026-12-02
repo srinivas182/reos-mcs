@@ -27,7 +27,7 @@ const pending: TenantDomain = {
         {
             type: 'CNAME',
             name: 'learn.lonestarrealty.com',
-            value: 'tenants.reos.com',
+            value: 'tenants.realpod.app',
             verified: false,
         },
         {
@@ -46,7 +46,9 @@ beforeEach(() => vi.clearAllMocks());
 
 describe('CustomDomainCard', () => {
     it('offers to add a domain and says where members sign in until then', () => {
-        render(<CustomDomainCard domain={null} address="lone-star.reos.com" />);
+        render(
+            <CustomDomainCard domain={null} address="lone-star.realpod.app" />,
+        );
 
         expect(screen.getByLabelText('Your app address')).toHaveAttribute(
             'placeholder',
@@ -57,17 +59,20 @@ describe('CustomDomainCard', () => {
         ).toBeInTheDocument();
         expect(
             screen.getByText(
-                'Until then, your members sign in at lone-star.reos.com.',
+                'Until then, your members sign in at lone-star.realpod.app.',
             ),
         ).toBeInTheDocument();
     });
 
     it('lists the records to add with their status, and checks them on Verify DNS', async () => {
         render(
-            <CustomDomainCard domain={pending} address="lone-star.reos.com" />,
+            <CustomDomainCard
+                domain={pending}
+                address="lone-star.realpod.app"
+            />,
         );
 
-        expect(screen.getByText('tenants.reos.com')).toBeInTheDocument();
+        expect(screen.getByText('tenants.realpod.app')).toBeInTheDocument();
         expect(screen.getAllByText('Waiting')).toHaveLength(2);
         expect(
             screen.getByRole('button', { name: 'Copy TXT value' }),
@@ -94,7 +99,9 @@ describe('CustomDomainCard', () => {
                 verified: true,
             })),
         };
-        render(<CustomDomainCard domain={live} address="lone-star.reos.com" />);
+        render(
+            <CustomDomainCard domain={live} address="lone-star.realpod.app" />,
+        );
 
         expect(screen.getAllByText('Verified')).toHaveLength(2);
         expect(

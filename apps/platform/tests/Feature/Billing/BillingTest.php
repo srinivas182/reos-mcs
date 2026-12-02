@@ -138,7 +138,7 @@ describe('checkout on the Simulator (screen 3)', function () {
         Notification::assertSentTo($this->sofia, PurchaseReceipt::class);
     });
 
-    it('never goes below the floor REOS set', function () {
+    it('never goes below the floor RealPod set', function () {
         SponsorDiscount::query()->update(['amount_cents' => 30000]);
 
         expect(app(Checkout::class)->quote($this->sofia, $this->complete))->toMatchArray(['discount' => 20000, 'charge' => 29900]);

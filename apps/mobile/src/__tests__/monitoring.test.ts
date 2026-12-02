@@ -67,7 +67,7 @@ describe('startMonitoring', () => {
     );
   });
 
-  it('starts PostHog privately, tracks screens and identifies by REOS id only', async () => {
+  it('starts PostHog privately, tracks screens and identifies by RealPod id only', async () => {
     startMonitoring({ ...off, posthog: { key: 'phc_key', host: 'https://us.i.posthog.com' } });
 
     expect(mockPostHogConstructor).toHaveBeenCalledWith(

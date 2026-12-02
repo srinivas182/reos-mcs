@@ -13,7 +13,7 @@ use App\Tenancy\TenantLimits;
 /**
  * Seats and plan (A15.1b, broker journey screen 4, ADR 0070): who pays for
  * agents' seats and whether AI credits are pooled. The designated broker
- * chooses; seat counts and prices stay with the plan bought on reos.com
+ * chooses; seat counts and prices stay with the plan bought on realpod.app
  * (nothing is sold in the app), and credits are pooled monthly with no
  * roll-over.
  *

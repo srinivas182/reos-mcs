@@ -644,7 +644,7 @@ export interface paths {
         };
         /**
          * My package and AI help
-         * @description Screen k10: answers from the course are free; answers beyond it use this month's free credits, then the sponsor's pool, then credits bought on reos.com.
+         * @description Screen k10: answers from the course are free; answers beyond it use this month's free credits, then the sponsor's pool, then credits bought on realpod.app.
          */
         get: operations["ask.package"];
         put?: never;
@@ -2569,7 +2569,7 @@ export interface paths {
          * Start connecting a tool
          * @description Returns the tool's sign-in address. Open it in a secure browser sheet;
          *     after signing in, the tool comes back to REOS, which returns to
-         *     `reos://connections?outcome=connected|cancelled|failed&integration=…`.
+         *     `realpod://connections?outcome=connected|cancelled|failed&integration=…`.
          *
          *     Tools connected with the person's own API key (Follow Up Boss) take
          *     `api_key` instead: the key is checked with the tool at once and the
@@ -3493,7 +3493,7 @@ export interface paths {
          * Swap a browser sign-in code for a device token
          * @description The app opens `/auth/{google|apple}/redirect?app_challenge=…` in the
          *     system browser. When the person has signed in, the browser returns to
-         *     `reos://auth?code=…`. Send that code with the PKCE verifier. Codes work
+         *     `realpod://auth?code=…`. Send that code with the PKCE verifier. Codes work
          *     once, for two minutes.
          */
         post: operations["auth.exchange"];
@@ -4603,7 +4603,7 @@ export interface paths {
         put?: never;
         /**
          * Email me the link
-         * @description Sends the plans page on reos.com to my email.
+         * @description Sends the plans page on realpod.app to my email.
          */
         post: operations["me.membership.email-link"];
         delete?: never;
@@ -6492,7 +6492,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Buy a plan on reos.com
+         * Buy a plan on realpod.app
          * @description Listed, Pro or Partner at the category's flat monthly price in my state. Returns the checkout page to open in the browser.
          */
         post: operations["provider.join.plan"];
@@ -7627,7 +7627,7 @@ export interface paths {
         };
         /**
          * Seats and who pays
-         * @description The plan's seats and how many are used or invited, who pays, AI credits per seat and whether they're pooled, the candidate sponsorship pool and teams. Seat counts are bought on reos.com.
+         * @description The plan's seats and how many are used or invited, who pays, AI credits per seat and whether they're pooled, the candidate sponsorship pool and teams. Seat counts are bought on realpod.app.
          */
         get: operations["brokerage.seats"];
         /**
@@ -24626,7 +24626,7 @@ export interface operations {
                             expires_on: string | null;
                         } | null;
                         /** @enum {string|null} */
-                        source: "Checked with REOS demo license records (Simulator)." | "Checked with the Texas Real Estate Commission's public license data." | null;
+                        source: "Checked with RealPod demo license records (Simulator)." | "Checked with the Texas Real Estate Commission's public license data." | null;
                     };
                 };
             };

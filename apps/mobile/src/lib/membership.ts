@@ -1,7 +1,7 @@
 /**
  * Membership on the phone (B5.1b; candidate screen 6, decision 4). The app
  * never shows a price or sells: it says what a plan includes, offers "Email
- * me the link" (or the reos.com link when REOS switches it on, iPhone only;
+ * me the link" (or the realpod.app link when REOS switches it on, iPhone only;
  * Android shows the words without a link), takes a sponsor's code, and
  * unlocks from `/me/entitlements` the moment a purchase on the web lands:
  * asked again whenever the app comes back to the front.

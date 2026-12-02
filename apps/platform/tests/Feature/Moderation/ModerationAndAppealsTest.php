@@ -47,7 +47,7 @@ beforeEach(function () {
 });
 
 describe('provider reviews', function () {
-    it('lets a provider report a review, which REOS removes with a note (the carried-in moderation)', function () {
+    it('lets a provider report a review, which RealPod removes with a note (the carried-in moderation)', function () {
         $this->actingAs($this->patelUser, 'sanctum')->getJson('/api/v1/provider/reviews')->assertOk()->assertJsonPath('data.average', 3)->assertJsonPath('data.count', 2);
         $this->actingAs($this->patelUser, 'sanctum')->postJson("/api/v1/provider/reviews/{$this->bad->uuid}/report", ['reason' => 'Not about an inspection.'])->assertOk()
             ->assertJsonPath('data.reviews.0.reported', true);
@@ -86,7 +86,7 @@ describe('provider reviews', function () {
 });
 
 describe('agent feedback', function () {
-    it('counts a reported rating again once REOS keeps it', function () {
+    it('counts a reported rating again once RealPod keeps it', function () {
         $priya = User::factory()->withRole(Role::Agent)->create(['name' => 'Priya Shah']);
         $deal = Deal::query()->create(['uuid' => (string) Str::uuid7(), 'user_id' => $this->james->id, 'source' => 'reos', 'property' => '88 Oak Ridge Dr', 'side' => 'sell', 'stage' => 'closed', 'closed_at' => now()->subDays(3), 'parties' => [], 'documents' => []]);
         $feedback = AgentFeedback::query()->create(['uuid' => (string) Str::uuid7(), 'deal_id' => $deal->id, 'rater_id' => $this->james->id, 'ratee_id' => $priya->id,

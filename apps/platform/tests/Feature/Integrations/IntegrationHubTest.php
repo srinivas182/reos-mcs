@@ -20,7 +20,7 @@ uses(RefreshDatabase::class);
 /** A super admin who confirmed their password a moment ago. */
 function admin(): User
 {
-    return User::factory()->superAdmin()->create(['name' => 'REOS Operations']);
+    return User::factory()->superAdmin()->create(['name' => 'RealPod Operations']);
 }
 
 function confirmed(): array
@@ -252,7 +252,7 @@ describe('how it runs', function () {
                 ->where('integration.redirect_url', null)
                 ->where('integration.modes.2', ['value' => 'sandbox', 'available' => false, 'reason' => 'integrations.mode.noTestSystem'])
                 ->where('activity.0.action', 'integration.mode_changed')
-                ->where('activity.0.actor', 'REOS Operations'));
+                ->where('activity.0.actor', 'RealPod Operations'));
     });
 
     it('shows the redirect address for services that sign in with OAuth', function () {

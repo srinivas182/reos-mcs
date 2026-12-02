@@ -2,7 +2,7 @@
  * How the public site names the live states. With one live state it is named
  * ("The operating system for Texas real estate careers"); with several, the
  * wording is general and the states are listed ("Texas and Florida").
- * Per-state pages (reos.com/tx) arrive with the state switcher in Sprint 5.
+ * Per-state pages (realpod.app/tx) arrive with the state switcher in Sprint 5.
  */
 export type LiveStates = {
     /** The only live state, or null when there are several (or none). */

@@ -10,7 +10,7 @@ const dollars = (cents: number, locale: string) => new Intl.NumberFormat(locale,
 
 /**
  * Choose your plan on the phone (B15.2, provider screen 5): Listed, Pro or
- * Partner at the category's flat monthly price, paid on reos.com.
+ * Partner at the category's flat monthly price, paid on realpod.app.
  */
 export default function ProviderPlanScreen() {
   const { t, i18n } = useTranslation();

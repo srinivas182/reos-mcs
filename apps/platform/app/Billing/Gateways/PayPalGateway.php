@@ -74,7 +74,7 @@ final readonly class PayPalGateway implements PaymentGateway
                 'cancel_url' => $returnUrl,
                 'user_action' => 'PAY_NOW',
                 'shipping_preference' => 'NO_SHIPPING',
-                'brand_name' => 'REOS',
+                'brand_name' => 'RealPod',
             ]]],
         ]);
 

@@ -92,7 +92,7 @@ describe('Choose your path (journey screen 1)', () => {
   it('shows the five paths and starts the candidate path', async () => {
     await wrap(<StartScreen />);
 
-    expect(screen.getByRole('header', { name: 'REOS' })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'RealPod' })).toBeOnTheScreen();
     for (const title of ['I want to become an agent', "I'm a licensed agent", 'I lead a team or brokerage', "I'm an instructor or coach", "I'm a service provider"]) {
       expect(screen.getByRole('button', { name: new RegExp(title) })).toBeOnTheScreen();
     }
@@ -102,10 +102,10 @@ describe('Choose your path (journey screen 1)', () => {
     expect(mockRouter.push).toHaveBeenCalledWith('/state');
   });
 
-  it('sends brokers to reos.com', async () => {
+  it('sends brokers to realpod.app', async () => {
     await wrap(<StartScreen />);
     await fireEvent.press(screen.getByRole('button', { name: /I lead a team or brokerage/ }));
-    expect(screen.getByText('Set up your team on reos.com')).toBeOnTheScreen();
+    expect(screen.getByText('Set up your team on realpod.app')).toBeOnTheScreen();
   });
 });
 

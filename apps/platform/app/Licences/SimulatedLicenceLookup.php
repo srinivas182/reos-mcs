@@ -57,7 +57,7 @@ final readonly class SimulatedLicenceLookup implements LicenceLookup
         }
 
         return new LicenceRecord(
-            name: str_ends_with($digits, '8888') ? 'Pat Jordan' : ($accountName ?? 'REOS Demo'),
+            name: str_ends_with($digits, '8888') ? 'Pat Jordan' : ($accountName ?? 'RealPod Demo'),
             type: str_starts_with($digits, '9') ? LicenceType::Broker : LicenceType::SalesAgent,
             status: $status,
             licensedOn: $expires->subYears(3)->addDay(),

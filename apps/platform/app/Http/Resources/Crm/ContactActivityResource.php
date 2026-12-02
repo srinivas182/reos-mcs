@@ -39,7 +39,7 @@ final class ContactActivityResource extends JsonResource
                 'field' => $field === null ? '' : __('crm.fields.'.$field),
                 'value' => $details['value'] ?? '',
                 'previous' => $details['previous'] ?? '',
-                'previousSource' => $previousSource === null ? 'REOS' : $sources->name($previousSource),
+                'previousSource' => $previousSource === null ? 'RealPod' : $sources->name($previousSource),
                 'other' => $details['name'] ?? '',
             ]),
             'occurred_at' => $activity->occurred_at->toIso8601String(),

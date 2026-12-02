@@ -238,7 +238,7 @@ describe('the RESO Web API driver (B10.1, ADR 0042)', function () {
         expect(mlsSync('mls-sabor'))->toBe(['source' => null, 'saved' => 0, 'removed' => 0]);
     });
 
-    it('tests REOS\'s MLS keys with one office record', function () {
+    it('tests RealPod\'s MLS keys with one office record', function () {
         mlsOn('mls-ntreis', IntegrationMode::Sandbox, ['client_id' => 'reos', 'client_secret' => 'secret']);
         Http::fake([
             'api-trestle.corelogic.com/trestle/oidc/connect/token' => Http::response(['access_token' => 'ok', 'expires_in' => 3600]),

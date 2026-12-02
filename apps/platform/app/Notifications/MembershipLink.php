@@ -8,7 +8,7 @@ use App\Notifications\Centre\CentreNotification;
 use App\Notifications\Centre\NotificationKind;
 use Illuminate\Notifications\Messages\MailMessage;
 
-/** "Email me the link" (B5.1b, decision 4): plans are on reos.com; the app unlocks as soon as you've bought. */
+/** "Email me the link" (B5.1b, decision 4): plans are on realpod.app; the app unlocks as soon as you've bought. */
 final class MembershipLink extends CentreNotification
 {
     public function kind(): NotificationKind

@@ -45,7 +45,7 @@ export const loneStarQueue: ApprovalsQueueData = {
             overdue: false,
             detail: {
                 bio: 'Katy homes and first-time buyers.',
-                url: 'https://reos.com/agents/priya-shah',
+                url: 'https://realpod.app/agents/priya-shah',
             },
         },
         {

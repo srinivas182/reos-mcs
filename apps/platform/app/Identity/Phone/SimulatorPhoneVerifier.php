@@ -26,7 +26,7 @@ final readonly class SimulatorPhoneVerifier implements PhoneVerifier
         $code = Preview::on() ? Preview::code() : str_pad((string) random_int(0, 999_999), 6, '0', STR_PAD_LEFT);
         $this->cache->put($this->key($phone), Hash::make($code), self::TTL_SECONDS);
 
-        $this->log->info("[REOS demo] Sign-in code for {$phone}: {$code}");
+        $this->log->info("[RealPod demo] Sign-in code for {$phone}: {$code}");
     }
 
     public function check(string $phone, string $code): bool

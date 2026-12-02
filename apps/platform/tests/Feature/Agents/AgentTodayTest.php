@@ -56,7 +56,7 @@ describe('Today, the 90-day plan and the scorecard (A11.1b)', function () {
         expect(array_column($today['items'], 'reason'))->toBe(['overdue', 'deadline', 'appointment', 'plan', 'plan', 'plan'])
             ->and($today['items'][0])->toMatchArray(['title' => 'Call Maria back', 'source' => 'Follow Up Boss', 'todo_id' => $overdue->id])
             ->and($today['items'][1])->toMatchArray(['kind' => 'deadline', 'source' => 'dotloop', 'detail' => '1420 Pecan St', 'deal' => $deal->uuid])
-            ->and($today['items'][2])->toMatchArray(['kind' => 'event', 'source' => 'REOS'])
+            ->and($today['items'][2])->toMatchArray(['kind' => 'event', 'source' => 'RealPod'])
             ->and($today['items'][3])->toMatchArray(['kind' => 'plan', 'source' => '90-day plan'])
             ->and($today['more'])->toBe(1)
             ->and(array_column($today['stats'], 'key'))->toBe(['week', 'conversations', 'appointments'])

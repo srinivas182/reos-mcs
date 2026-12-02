@@ -32,7 +32,7 @@ beforeEach(function () {
 
 function ceDone(User $user, string $title, float $hours, string $on, string $source = 'reos', ?string $code = null): CeCompletion
 {
-    return CeCompletion::query()->forceCreate(['user_id' => $user->id, 'state_code' => 'TX', 'title' => $title, 'hours' => $hours, 'completed_on' => $on, 'source' => $source, 'course_code' => $code, 'provider' => $source === 'reos' ? 'REOS' : 'Champions School']);
+    return CeCompletion::query()->forceCreate(['user_id' => $user->id, 'state_code' => 'TX', 'title' => $title, 'hours' => $hours, 'completed_on' => $on, 'source' => $source, 'course_code' => $code, 'provider' => $source === 'reos' ? 'RealPod' : 'Champions School']);
 }
 
 /** @param array<string, mixed> $values */
@@ -46,7 +46,7 @@ function trecRow(array $values = []): RegulatorRecord
 }
 
 describe('the CE wallet (A11.2)', function () {
-    it('shows hours against the renewal with REOS-reported and self-reported completions', function () {
+    it('shows hours against the renewal with RealPod-reported and self-reported completions', function () {
         app(DemoBilling::class)->seed();
         ceDone($this->james, 'Legal Update I', 4, '2026-03-01', 'reos', 'legal_update_1');
         ceDone($this->james, 'Negotiation essentials', 3, '2026-10-02', 'other_provider');

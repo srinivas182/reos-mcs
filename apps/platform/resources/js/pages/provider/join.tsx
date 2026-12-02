@@ -32,7 +32,7 @@ const routes = {
 
 /**
  * Join the provider network (B15.1 and B15.2, provider screens 1–6):
- * welcome, what you do, licence, service areas, plan on reos.com and the
+ * welcome, what you do, licence, service areas, plan on realpod.app and the
  * network rules, with the profile's status at the top.
  */
 export default function ProviderJoin({

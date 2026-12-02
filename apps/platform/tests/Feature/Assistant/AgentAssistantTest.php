@@ -60,7 +60,7 @@ describe('the AI assistant (A12.3)', function () {
         expect($answer['kind'])->toBe('today')
             ->and($answer['body'])->toContain('Here\'s your day')
             ->and(array_slice(array_map(static fn (array $i): string => $i['title'].' · '.$i['source'], $answer['items']), 0, 3))->toBe([
-                'Call Maria back · Follow Up Boss', 'Option period ends · dotloop', 'Showing with the Nguyens · REOS',
+                'Call Maria back · Follow Up Boss', 'Option period ends · dotloop', 'Showing with the Nguyens · RealPod',
             ])
             ->and($answer['items'][1]['link'])->toBe('/deals?deal='.$deal->uuid);
         $this->getJson('/api/v1/assistant')->assertJsonPath('data.chats.0.id', $first['id']);

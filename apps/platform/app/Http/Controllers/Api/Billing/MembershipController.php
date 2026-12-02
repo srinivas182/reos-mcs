@@ -15,7 +15,7 @@ use Illuminate\Http\Request;
 /**
  * The phone's Membership screen (B5.1b; candidate screen 6): no prices and
  * no purchases in the app. It shows what a plan includes, offers "Email me
- * the link" (or a link to reos.com when the super admin allows it, iPhone
+ * the link" (or a link to realpod.app when the super admin allows it, iPhone
  * only), and unlocks a sponsored seat with a code.
  */
 final class MembershipController extends Controller
@@ -37,7 +37,7 @@ final class MembershipController extends Controller
     /**
      * Email me the link.
      *
-     * Sends the plans page on reos.com to my email.
+     * Sends the plans page on realpod.app to my email.
      *
      * @response array{sent: bool}
      */

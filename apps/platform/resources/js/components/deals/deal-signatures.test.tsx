@@ -28,7 +28,7 @@ describe('Signatures on a deal (screen 14, B9.3)', () => {
 
     afterEach(() => vi.unstubAllGlobals());
 
-    it("shows each envelope's signers and the files kept in REOS", () => {
+    it("shows each envelope's signers and the files kept in RealPod", () => {
         render(<DealSignatures deal={elmStreet} onChanged={() => undefined} />);
 
         expect(

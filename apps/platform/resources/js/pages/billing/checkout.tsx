@@ -17,7 +17,7 @@ import { postJson } from '@/lib/content';
 import { simulate, start } from '@/routes/checkout';
 
 /**
- * Checkout on reos.com (web journey screen 3, B5.1, B5.2a): the product and
+ * Checkout on realpod.app (web journey screen 3, B5.1, B5.2a): the product and
  * what's included, the payment fields from the gateway that serves this
  * state and product (Stripe's own embedded checkout; PayPal's or
  * Authorize.net's hosted page after the ZIP code for tax; or the

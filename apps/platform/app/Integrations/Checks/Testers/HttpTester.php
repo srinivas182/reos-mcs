@@ -28,7 +28,7 @@ abstract class HttpTester implements ConnectionTester
     protected function request(): PendingRequest
     {
         return $this->http->connectTimeout(5)->timeout(10)->acceptJson()
-            ->withUserAgent('REOS-connection-check');
+            ->withUserAgent('RealPod-connection-check');
     }
 
     /**

@@ -77,7 +77,7 @@ export function wallet(overrides: Partial<Wallet> = {}): Wallet {
                 title: 'Legal Update I',
                 hours: 4,
                 completed_on: '2026-03-01',
-                provider: 'REOS',
+                provider: 'RealPod',
                 course_code: 'legal_update_1',
                 status: 'reos_reported',
                 certificate: false,
@@ -131,7 +131,7 @@ export function wallet(overrides: Partial<Wallet> = {}): Wallet {
                 {
                     code: 'confirm',
                     title: 'Confirmed',
-                    detail: "REOS checks TREC's record each night.",
+                    detail: "RealPod checks TREC's record each night.",
                     url: null,
                     done: false,
                 },

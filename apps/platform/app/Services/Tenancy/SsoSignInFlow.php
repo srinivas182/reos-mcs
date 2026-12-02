@@ -22,7 +22,7 @@ use Illuminate\Support\Str;
  * The browser side of single sign-on (A4.2c).
  *
  * The identity provider knows one REOS address per tenant (its own domain,
- * else `<slug>.reos.com`), but members start on many: a brokerage's domain
+ * else `<slug>.realpod.app`), but members start on many: a brokerage's domain
  * shows its association's button. So:
  * 1. start on any address: if it isn't the tenant's own, hop there with a
  *    one-time key that remembers where the person started;

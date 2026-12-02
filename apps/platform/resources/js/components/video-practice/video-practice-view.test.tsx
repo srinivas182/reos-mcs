@@ -47,7 +47,7 @@ describe('Video practice (A14.1b)', () => {
         );
         expect(
             screen.getByText(
-                "The camera isn't available in this browser. Try the REOS phone app.",
+                "The camera isn't available in this browser. Try the RealPod phone app.",
             ),
         ).toBeInTheDocument();
     });

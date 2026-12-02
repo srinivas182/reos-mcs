@@ -36,7 +36,7 @@ function problemReport(array $overrides = []): ProblemReport
 }
 
 describe('reporting', function () {
-    it('takes a report from the web with where it happened, and the role from REOS, not the page', function () {
+    it('takes a report from the web with where it happened, and the role from RealPod, not the page', function () {
         $this->actingAs($this->james)->post('/problem-reports', [
             'kind' => 'broken',
             'body' => 'Send for signature does nothing on Oak Street.',
@@ -50,7 +50,7 @@ describe('reporting', function () {
                 'secret' => 'not kept',
                 'errors' => ['E1', 'E2', 'E3', 'E4', 'E5', 'E6', str_repeat('x', 900)],
             ],
-        ])->assertRedirect()->assertInertiaFlash('toast.message', 'Thanks. Your report reached the REOS team.');
+        ])->assertRedirect()->assertInertiaFlash('toast.message', 'Thanks. Your report reached the RealPod team.');
 
         $report = ProblemReport::query()->sole();
         expect($report->user_id)->toBe($this->james->id)

@@ -19,7 +19,7 @@ describe('Preview banner (P7.0)', () => {
     mockConfig.mockResolvedValue({ preview: { code: '123456' } });
     await wrap();
 
-    expect(await screen.findByText(/Any code REOS asks for is 123456/)).toBeOnTheScreen();
+    expect(await screen.findByText(/Any code RealPod asks for is 123456/)).toBeOnTheScreen();
   });
 
   it('shows nothing outside the preview', async () => {

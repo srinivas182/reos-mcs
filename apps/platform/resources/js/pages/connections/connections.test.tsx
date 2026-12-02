@@ -66,7 +66,7 @@ describe('Connections page (web journey screen 19)', () => {
         ).toBeInTheDocument();
         expect(
             screen.getByText(
-                'Tools available to agents in Texas · managed by REOS',
+                'Tools available to agents in Texas · managed by RealPod',
             ),
         ).toBeInTheDocument();
         expect(
@@ -164,7 +164,7 @@ describe('Connections page (web journey screen 19)', () => {
         expect(dialog.getByText('Main calendar')).toBeInTheDocument();
         const personal = within(
             dialog.getByRole('radiogroup', {
-                name: 'How REOS reads Personal',
+                name: 'How RealPod reads Personal',
             }),
         );
         expect(
@@ -176,12 +176,12 @@ describe('Connections page (web journey screen 19)', () => {
         expect(
             within(
                 dialog.getByRole('radiogroup', {
-                    name: 'How REOS reads Holidays in United States',
+                    name: 'How RealPod reads Holidays in United States',
                 }),
             ).getByRole('radio', { name: 'Read' }),
         ).toBeInTheDocument();
         await userEvent.click(
-            dialog.getByRole('combobox', { name: 'Add REOS events to' }),
+            dialog.getByRole('combobox', { name: 'Add RealPod events to' }),
         );
         await userEvent.click(screen.getByRole('option', { name: 'Personal' }));
         await userEvent.click(dialog.getByRole('button', { name: 'Save' }));
@@ -201,7 +201,7 @@ describe('Connections page (web journey screen 19)', () => {
         );
         expect(
             screen.getByText(
-                /REOS stops syncing and removes the Google Calendar data/,
+                /RealPod stops syncing and removes the Google Calendar data/,
             ),
         ).toBeInTheDocument();
         await userEvent.click(

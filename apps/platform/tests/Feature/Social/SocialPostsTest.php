@@ -74,7 +74,7 @@ describe('the posting engine with Instagram and Facebook (B11.1)', function () {
 
     it('publishes to both now, with the attribution, then reads insights back', function () {
         $path = photoFor($this);
-        $post = $this->postJson('/api/v1/social/posts', ['body' => 'Just listed: 1420 Pecan St, Austin', 'media' => [$path], 'link' => 'https://reos.com/agent/james-miller', 'targets' => [$this->facebook, $this->instagram], 'when' => 'now'])
+        $post = $this->postJson('/api/v1/social/posts', ['body' => 'Just listed: 1420 Pecan St, Austin', 'media' => [$path], 'link' => 'https://realpod.app/agent/james-miller', 'targets' => [$this->facebook, $this->instagram], 'when' => 'now'])
             ->assertCreated()->json('data');
 
         expect($post['status'])->toBe('published')

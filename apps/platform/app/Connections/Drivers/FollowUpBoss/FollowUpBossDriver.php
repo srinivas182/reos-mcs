@@ -174,7 +174,7 @@ final readonly class FollowUpBossDriver implements ConnectorDriver, ConnectsWith
 
     public function createNote(Connection $connection, string $token, string $personId, string $body): string
     {
-        $note = $this->json($this->http($token)->post(self::BASE.'/notes', ['personId' => (int) $personId, 'subject' => 'REOS', 'body' => $body]));
+        $note = $this->json($this->http($token)->post(self::BASE.'/notes', ['personId' => (int) $personId, 'subject' => 'RealPod', 'body' => $body]));
         $id = $note['id'] ?? null;
 
         return is_scalar($id) ? (string) $id : throw new VendorUnavailable('Follow Up Boss returned no note id.');
@@ -245,7 +245,7 @@ final readonly class FollowUpBossDriver implements ConnectorDriver, ConnectsWith
     private function http(string $apiKey): PendingRequest
     {
         return Http::withBasicAuth($apiKey, '')
-            ->withHeaders(['X-System' => $this->systemName !== '' ? $this->systemName : 'REOS', 'X-System-Key' => $this->systemKey, 'Accept' => 'application/json'])
+            ->withHeaders(['X-System' => $this->systemName !== '' ? $this->systemName : 'RealPod', 'X-System-Key' => $this->systemKey, 'Accept' => 'application/json'])
             ->timeout(30)->connectTimeout(5);
     }
 

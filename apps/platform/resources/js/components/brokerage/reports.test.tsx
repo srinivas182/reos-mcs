@@ -23,7 +23,7 @@ const links = {
 };
 
 describe('Brokerage reports (A16.3)', () => {
-    it('matches the closings to SkySlope and lists what is only in REOS', () => {
+    it('matches the closings to SkySlope and lists what is only in RealPod', () => {
         render(
             <ClosingsReport
                 report={loneStarClosings}
@@ -37,7 +37,9 @@ describe('Brokerage reports (A16.3)', () => {
         expect(
             screen.getByText('SkySlope: 1 closing · $389,000'),
         ).toBeInTheDocument();
-        expect(screen.getByText('Closed only in REOS (1)')).toBeInTheDocument();
+        expect(
+            screen.getByText('Closed only in RealPod (1)'),
+        ).toBeInTheDocument();
         expect(
             screen.getByText(/310 Bluebonnet Ln · Maria Garcia/),
         ).toBeInTheDocument();

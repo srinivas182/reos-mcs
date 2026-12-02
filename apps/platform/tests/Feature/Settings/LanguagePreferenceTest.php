@@ -27,7 +27,7 @@ it('saves the language to the account, sets a cookie and renders in it', functio
         ->assertInertia(fn ($page) => $page->where('preferences.locale', 'es'));
 });
 
-it('rejects languages REOS does not offer', function () {
+it('rejects languages RealPod does not offer', function () {
     $this->actingAs(User::factory()->create())
         ->patch(route('appearance.update'), ['locale' => 'fr'])
         ->assertSessionHasErrors('locale');

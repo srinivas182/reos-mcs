@@ -47,7 +47,7 @@ export const SaturdayInKaty: Story = {
                 starts_at: '2026-11-28T13:00:00-06:00',
                 ends_at: '2026-11-28T16:00:00-06:00',
                 open: true,
-                url: 'https://reos.com/open-house/K7M2XQ9P',
+                url: 'https://realpod.app/open-house/K7M2XQ9P',
                 qr_url: qr,
                 visits: 2,
             },

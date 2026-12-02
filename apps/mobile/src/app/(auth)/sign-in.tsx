@@ -52,7 +52,7 @@ export default function SignInScreen() {
     <Screen footer={<Text variant="caption" tone="muted" style={styles.footer}>{t('mobile.signIn.newHere')}</Text>}>
       <View style={styles.brand} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         <Text variant="title" weight="bold" tone="onAction">
-          RE
+          RP
         </Text>
       </View>
       <Text variant="headline" accessibilityRole="header">

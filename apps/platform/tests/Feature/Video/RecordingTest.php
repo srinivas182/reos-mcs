@@ -144,7 +144,7 @@ describe('LiveKit', function () {
         ]);
     });
 
-    it('records to REOS storage with LiveKit egress and finishes from its webhook', function () {
+    it('records to RealPod storage with LiveKit egress and finishes from its webhook', function () {
         enterRoom($this, $this->rachel);
         $id = askToRecord($this);
 

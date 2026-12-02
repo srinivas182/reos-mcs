@@ -38,7 +38,7 @@ type CodePreview = {
 };
 
 /**
- * Packages and prices for candidates on reos.com (A8.3b; the Membership
+ * Packages and prices for candidates on realpod.app (A8.3b; the Membership
  * screen's link from the iPhone app): each plan for the state with what's
  * included, what sponsoring schools take off, and, signed in, the person's
  * own price; Buy goes to checkout (B5.1). "Have a code?" shows what a

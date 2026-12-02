@@ -42,7 +42,7 @@ it('posts to LinkedIn (profile and page, beta) and Google Business Profile, with
     expect(collect($tooLong)->firstWhere('detail', 'google_business')['ok'])->toBeFalse()
         ->and(collect($tooLong)->firstWhere('detail', 'linkedin')['ok'])->toBeTrue();
 
-    $id = $this->postJson('/api/v1/social/posts', ['body' => 'November market update for Austin', 'media' => [], 'link' => 'https://reos.com/agent/james-miller', 'targets' => $targets, 'when' => 'now'])
+    $id = $this->postJson('/api/v1/social/posts', ['body' => 'November market update for Austin', 'media' => [], 'link' => 'https://realpod.app/agent/james-miller', 'targets' => $targets, 'when' => 'now'])
         ->assertCreated()->assertJsonPath('data.status', 'published')->json('data.id');
 
     $this->travel(5)->hours();

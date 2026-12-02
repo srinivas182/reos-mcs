@@ -134,7 +134,7 @@ describe('Me › Privacy (app)', function () {
     });
 });
 
-describe('REOS on someone\'s behalf', function () {
+describe('RealPod on someone\'s behalf', function () {
     it('changes a switch with the person\'s request as the reason, and audits it', function () {
         $ops = User::factory()->superAdmin()->create();
         $confirmed = ['auth.password_confirmed_at' => now()->getTimestamp()];

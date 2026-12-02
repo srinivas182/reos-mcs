@@ -128,7 +128,7 @@ final readonly class CertificationSuite
                         if (filter_var($url, FILTER_VALIDATE_URL) === false) {
                             throw new \RuntimeException('No sign-in link.');
                         }
-                        $code = SimulatorSignature::seal(['account' => 'certification@reos.com', 'challenge' => $challenge, 'redirect_uri' => $redirect]);
+                        $code = SimulatorSignature::seal(['account' => 'certification@realpod.app', 'challenge' => $challenge, 'redirect_uri' => $redirect]);
                         $tokens = $driver->exchangeCode($code, $verifier, $redirect);
                         $account = $driver->account($tokens);
                         $token = $tokens->accessToken;
@@ -233,17 +233,17 @@ final readonly class CertificationSuite
         return match (true) {
             $driver instanceof CrmDriver => ($person = $first('people', 'contacts', 'leads')) === null
                 ? self::skip('write', 'certification.skip.noPerson')
-                : $this->step('write', fn (): string => 'note '.$driver->createNote($connection, $token, $person, 'REOS certification check. Safe to delete.')),
+                : $this->step('write', fn (): string => 'note '.$driver->createNote($connection, $token, $person, 'RealPod certification check. Safe to delete.')),
             $driver instanceof CalendarDriver => $this->step('write', function () use ($driver, $connection, $token): string {
                 $calendar = $driver->calendars($connection, $token)[0]->id ?? throw new \RuntimeException('No calendar.');
                 $start = CarbonImmutable::now()->addDay()->startOfHour();
-                $event = $driver->insertEvent($connection, $token, $calendar, new EventDraft('REOS certification check', $start, $start->addMinutes(15), false, null, 'Safe to delete.', [], false, 0, 'cert-'.Str::random(8)));
+                $event = $driver->insertEvent($connection, $token, $calendar, new EventDraft('RealPod certification check', $start, $start->addMinutes(15), false, null, 'Safe to delete.', [], false, 0, 'cert-'.Str::random(8)));
                 $driver->deleteEvent($connection, $token, $calendar, is_string($event['id'] ?? null) ? $event['id'] : '');
 
                 return 'event added and removed';
             }),
             $driver instanceof SendsForSignature => $this->step('write', function () use ($driver, $connection, $token, $owner): string {
-                $id = $driver->draft($connection, $token, 'REOS certification check', [['name' => 'certification.pdf', 'contents' => "%PDF-1.4\n%REOS\n"]], [['name' => $owner->name ?? 'REOS', 'email' => $owner->email ?? 'certification@reos.com', 'routing_order' => 1]], null);
+                $id = $driver->draft($connection, $token, 'RealPod certification check', [['name' => 'certification.pdf', 'contents' => "%PDF-1.4\n%RealPod\n"]], [['name' => $owner->name ?? 'RealPod', 'email' => $owner->email ?? 'certification@realpod.app', 'routing_order' => 1]], null);
                 $driver->envelope($connection, $token, $id);
 
                 return 'draft envelope '.$id;
@@ -253,16 +253,16 @@ final readonly class CertificationSuite
                     $target = $driver->targets($connection, $token)[0] ?? throw new \RuntimeException('No page or profile to post to.');
                     // Video channels (YouTube Shorts, TikTok) post only video.
                     $media = in_array($connection->integration_id, ['youtube', 'tiktok'], true) ? [['url' => url('/certification/sample.mp4'), 'kind' => 'video']] : [];
-                    $post = $driver->publish($connection, $token, $target, ['text' => 'REOS certification check.', 'link' => null, 'media' => $media]);
+                    $post = $driver->publish($connection, $token, $target, ['text' => 'RealPod certification check.', 'link' => null, 'media' => $media]);
 
                     return 'post '.$post['id'];
                 })
                 : self::skip('write', 'certification.skip.publicPost'),
             $driver instanceof AcceptsDocuments => $this->step('write', function () use ($driver, $connection, $token, $ids, $owner): string {
                 $deal = Deal::query()->create(['uuid' => (string) Str::uuid7(), 'user_id' => $owner->id ?? $connection->owner_id, 'source' => $connection->integration_id, 'connection_id' => $connection->id,
-                    'external_id' => $ids['transactions'][0] ?? $ids['deals'][0] ?? $ids[array_key_first($ids) ?? ''][0] ?? 'cert', 'property' => 'REOS certification', 'side' => 'sell', 'stage' => 'active', 'parties' => [], 'documents' => []]);
+                    'external_id' => $ids['transactions'][0] ?? $ids['deals'][0] ?? $ids[array_key_first($ids) ?? ''][0] ?? 'cert', 'property' => 'RealPod certification', 'side' => 'sell', 'stage' => 'active', 'parties' => [], 'documents' => []]);
 
-                return $driver->uploadDocument($connection, $token, $deal, 'certification.pdf', "%PDF-1.4\n%REOS\n") ? 'document uploaded' : throw new \RuntimeException('Upload refused.');
+                return $driver->uploadDocument($connection, $token, $deal, 'certification.pdf', "%PDF-1.4\n%RealPod\n") ? 'document uploaded' : throw new \RuntimeException('Upload refused.');
             }),
             default => self::skip('write', 'certification.skip.readOnly'),
         };

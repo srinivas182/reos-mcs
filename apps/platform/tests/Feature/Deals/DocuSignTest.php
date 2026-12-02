@@ -211,17 +211,17 @@ describe('the real DocuSign driver', function () {
         ]);
         $driver = new DocuSignDriver('ik', 'secret', DocuSignDriver::DEMO_AUTH, 'hmac-key');
 
-        $id = $driver->draft($connection, 'tok', 'Amendment', [['name' => 'Amendment.pdf', 'contents' => '%PDF-1.4 x']], [['name' => 'Priya Shah', 'email' => 'priya@example.com', 'routing_order' => 1]], 'https://reos.com/webhooks/docusign');
+        $id = $driver->draft($connection, 'tok', 'Amendment', [['name' => 'Amendment.pdf', 'contents' => '%PDF-1.4 x']], [['name' => 'Priya Shah', 'email' => 'priya@example.com', 'routing_order' => 1]], 'https://realpod.app/webhooks/docusign');
         expect($id)->toBe('env-77')
-            ->and($driver->senderView($connection, 'tok', 'env-77', 'https://reos.com/deals/signatures/x/returned'))->toBe('https://appdemo.docusign.com/send/abc')
+            ->and($driver->senderView($connection, 'tok', 'env-77', 'https://realpod.app/deals/signatures/x/returned'))->toBe('https://appdemo.docusign.com/send/abc')
             ->and($driver->envelope($connection, 'tok', 'env-77'))->toBe(['status' => 'completed', 'signers' => [['email' => 'priya@example.com', 'name' => 'Priya Shah', 'routing_order' => 1, 'status' => 'signed', 'at' => '2026-11-23T15:00:00Z']]])
             ->and($driver->signedCopy($connection, 'tok', 'env-77'))->toBe(['signed' => '%PDF-1.4 signed', 'certificate' => '%PDF-1.4 signed'])
             ->and($connection->refresh()->meta['docusign'])->toBe(['account_id' => 'acc-9', 'base_uri' => 'https://demo.docusign.net']);
 
         Http::assertSent(fn ($r) => $r->url() === 'https://demo.docusign.net/restapi/v2.1/accounts/acc-9/envelopes' && $r['status'] === 'created'
             && $r['documents'][0]['documentBase64'] === base64_encode('%PDF-1.4 x') && $r['recipients']['signers'][0]['routingOrder'] === '1'
-            && str_starts_with($r['eventNotification']['url'], 'https://reos.com/webhooks/docusign?c='.$connection->id.'.') && $r['eventNotification']['includeHMAC'] === 'true');
-        Http::assertSent(fn ($r) => str_ends_with($r->url(), '/views/sender') && $r['returnUrl'] === 'https://reos.com/deals/signatures/x/returned');
+            && str_starts_with($r['eventNotification']['url'], 'https://realpod.app/webhooks/docusign?c='.$connection->id.'.') && $r['eventNotification']['includeHMAC'] === 'true');
+        Http::assertSent(fn ($r) => str_ends_with($r->url(), '/views/sender') && $r['returnUrl'] === 'https://realpod.app/deals/signatures/x/returned');
         // userinfo once: the account is kept on the connection.
         Http::assertSentCount(7);
     });
@@ -229,8 +229,8 @@ describe('the real DocuSign driver', function () {
     it('signs in with PKCE at the demo or live account server, and checks Connect\'s HMAC when a key is set', function () {
         $demo = new DocuSignDriver('ik', 'secret');
         $live = new DocuSignDriver('ik', 'secret', DocuSignDriver::LIVE_AUTH, 'hmac-key');
-        expect($demo->authorizationUrl('st', 'ch', 'https://reos.com/cb'))->toStartWith('https://account-d.docusign.com/oauth/auth?')->toContain('code_challenge=ch')->toContain('scope=signature')
-            ->and($live->authorizationUrl('st', 'ch', 'https://reos.com/cb'))->toStartWith('https://account.docusign.com/oauth/auth?');
+        expect($demo->authorizationUrl('st', 'ch', 'https://realpod.app/cb'))->toStartWith('https://account-d.docusign.com/oauth/auth?')->toContain('code_challenge=ch')->toContain('scope=signature')
+            ->and($live->authorizationUrl('st', 'ch', 'https://realpod.app/cb'))->toStartWith('https://account.docusign.com/oauth/auth?');
 
         $body = (string) json_encode(['event' => 'recipient-completed', 'generatedDateTime' => '2026-11-23T15:00:00Z', 'data' => ['envelopeId' => 'env-77']]);
         $request = fn (?string $signature) => Request::create('/webhooks/docusign?c='.WebhookTarget::seal(42, DocuSignDriver::PURPOSE), 'POST', server: array_filter(['HTTP_X_DOCUSIGN_SIGNATURE_1' => $signature]), content: $body);

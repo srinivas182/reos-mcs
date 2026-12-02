@@ -33,7 +33,7 @@ export function PublicHeader({
     liveStates,
     signedIn,
 }: {
-    /** The product name next to the mark ("REOS"). */
+    /** The product name next to the mark ("RealPod"). */
     name: string;
     /** The live states, for the state chip; none hides the chip. */
     liveStates?: LiveStates;

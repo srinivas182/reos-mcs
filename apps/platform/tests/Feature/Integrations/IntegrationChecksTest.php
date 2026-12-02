@@ -27,7 +27,7 @@ uses(RefreshDatabase::class);
 
 beforeEach(function () {
     Http::preventStrayRequests();
-    $this->admin = User::factory()->superAdmin()->create(['name' => 'REOS Operations']);
+    $this->admin = User::factory()->superAdmin()->create(['name' => 'RealPod Operations']);
     $this->confirmed = ['auth.password_confirmed_at' => time()];
 });
 
@@ -181,7 +181,7 @@ describe('Test connection', function () {
             ->assertInertia(fn (Assert $page) => $page
                 ->where('integration.checks.live.outcome', 'failed')
                 ->where('integration.checks.live.message', 'integrations.checks.rejected')
-                ->where('integration.checks.live.checked_by', 'REOS Operations')
+                ->where('integration.checks.live.checked_by', 'RealPod Operations')
                 ->where('integration.checks.sandbox', null)
                 ->where('integration.modes.3.reason', 'integrations.mode.liveTestFailed'));
     });

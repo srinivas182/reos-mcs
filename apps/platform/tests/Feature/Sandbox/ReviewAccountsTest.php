@@ -22,16 +22,16 @@ uses(RefreshDatabase::class);
 beforeEach(function () {
     Notification::fake();
     $this->artisan('reos:review:accounts', ['--password' => 'review-password-2027'])->assertSuccessful();
-    $this->reviewAgent = User::query()->where('email', 'review.agent@reos.com')->sole();
-    $this->reviewBroker = User::query()->where('email', 'review.broker@reos.com')->sole();
+    $this->reviewAgent = User::query()->where('email', 'review.agent@realpod.app')->sole();
+    $this->reviewBroker = User::query()->where('email', 'review.broker@realpod.app')->sole();
     $this->real = User::factory()->withRole(Role::Agent)->create(['email' => 'dev.shah@lonestar.example']);
 });
 
 it('creates one sandboxed account per phone role in sandboxed review organisations, with content', function () {
-    $accounts = User::query()->where('email', 'like', 'review.%@reos.com')->orderBy('email')->get();
+    $accounts = User::query()->where('email', 'like', 'review.%@realpod.app')->orderBy('email')->get();
 
     expect($accounts->pluck('email')->all())->toBe([
-        'review.agent@reos.com', 'review.broker@reos.com', 'review.candidate@reos.com', 'review.instructor@reos.com', 'review.mentor@reos.com', 'review.provider@reos.com',
+        'review.agent@realpod.app', 'review.broker@realpod.app', 'review.candidate@realpod.app', 'review.instructor@realpod.app', 'review.mentor@realpod.app', 'review.provider@realpod.app',
     ])
         ->and($accounts->every(fn (User $u) => $u->sandbox && $u->email_verified_at !== null && Hash::check('review-password-2027', (string) $u->password)))->toBeTrue()
         ->and(Organisation::query()->where('name', 'like', 'App Review%')->pluck('sandbox')->unique()->all())->toBe([true]);
@@ -50,7 +50,7 @@ it('refreshes without duplicates, and keeps passwords when asked', function () {
 });
 
 it('lets review accounts sign in on the web like anyone else', function () {
-    $this->post('/login', ['email' => 'review.candidate@reos.com', 'password' => 'review-password-2027'])->assertRedirect();
+    $this->post('/login', ['email' => 'review.candidate@realpod.app', 'password' => 'review-password-2027'])->assertRedirect();
     $this->assertAuthenticated();
 });
 
@@ -61,7 +61,7 @@ it('refuses contact between a review account and a real person', function () {
 
     $refer('dev.shah@lonestar.example')->assertUnprocessable()->assertJsonValidationErrors(['to_email' => 'Review accounts can only reach other review accounts.']);
     $refer('somebody@outside.example')->assertUnprocessable();
-    $refer('review.mentor@reos.com')->assertOk();
+    $refer('review.mentor@realpod.app')->assertOk();
     expect(Referral::query()->count())->toBe(1);
 
     expect(fn () => app(Sandbox::class)->guard($this->reviewBroker, $this->real))->toThrow(ValidationException::class);
@@ -94,6 +94,6 @@ it('keeps every message from a review account inside the sandbox', function () {
 it('keeps directories to one side: real people never see review accounts', function () {
     $sandbox = app(Sandbox::class);
 
-    expect($sandbox->sameSide(User::query()->where('email', 'like', '%'), $this->real)->pluck('email')->all())->not->toContain('review.agent@reos.com')
+    expect($sandbox->sameSide(User::query()->where('email', 'like', '%'), $this->real)->pluck('email')->all())->not->toContain('review.agent@realpod.app')
         ->and($sandbox->sameSide(User::query(), $this->reviewAgent)->pluck('sandbox')->unique()->all())->toBe([true]);
 });

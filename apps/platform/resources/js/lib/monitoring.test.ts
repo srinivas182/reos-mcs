@@ -77,7 +77,7 @@ describe('monitoring', () => {
         });
     });
 
-    it('identifies people by REOS id only, and forgets them on sign-out', async () => {
+    it('identifies people by RealPod id only, and forgets them on sign-out', async () => {
         await startMonitoring({
             ...off,
             posthog: { key: 'phc_key', host: 'https://us.i.posthog.com' },

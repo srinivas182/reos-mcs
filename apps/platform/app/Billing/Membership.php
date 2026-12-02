@@ -15,7 +15,7 @@ use App\Services\States\PersonStates;
 /**
  * The phone's Membership screen (B5.1b; candidate screen 6, decision 4). The
  * app never shows a price or sells. On the iPhone it offers "Email me the
- * link" or, when the super admin switches it on, a link to reos.com;
+ * link" or, when the super admin switches it on, a link to realpod.app;
  * Android shows the same words without a link. A sponsor's code unlocks a
  * seat in the app.
  */
@@ -75,7 +75,7 @@ final readonly class Membership
             'features' => $features,
             'includes' => $plan?->product->includes ?? [],
             'ios_buy_link' => $mode,
-            // Candidates choose a package on reos.com (A8.3b); everyone else goes to Plan and billing.
+            // Candidates choose a package on realpod.app (A8.3b); everyone else goes to Plan and billing.
             'buy_url' => $mode !== self::LINK ? null : ($buyer === Buyer::Candidate ? route('packages', ['code' => $state]) : route('billing.index')),
         ];
     }

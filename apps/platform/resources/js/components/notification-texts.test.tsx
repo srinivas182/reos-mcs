@@ -73,7 +73,7 @@ describe('Texts in notification settings (B6.2c)', () => {
             screen.getByText('Texts go to ••• ••• 0100.'),
         ).toBeInTheDocument();
         const toggle = screen.getByRole('switch', {
-            name: 'Get texts from REOS',
+            name: 'Get texts from RealPod',
         });
         expect(toggle).toHaveAccessibleDescription(
             /Reply HELP for help, STOP to stop\./,

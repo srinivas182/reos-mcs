@@ -1,7 +1,7 @@
 import { Redirect } from 'expo-router';
 
 /**
- * `reos://voice`, the "Add a to-do" home-screen shortcut and (later) Siri:
+ * `realpod://voice`, the "Add a to-do" home-screen shortcut and (later) Siri:
  * Today with voice capture open (B4.3b).
  */
 export default function VoiceRoute() {

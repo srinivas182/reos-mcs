@@ -17,10 +17,10 @@ return [
 
     /*
     | App Store and Google Play review accounts (A20.1, ADR 0101):
-    | review.<role>@<domain>, on an address REOS's team reads.
+    | review.<role>@<domain>, on an address RealPod's team reads.
     */
     'review' => [
-        'email_domain' => env('REOS_REVIEW_EMAIL_DOMAIN', 'reos.com'),
+        'email_domain' => env('REOS_REVIEW_EMAIL_DOMAIN', 'realpod.app'),
     ],
 
     /*
@@ -34,7 +34,7 @@ return [
     ],
 
     /*
-    | Deployed REOS version, shown by /api/v1/health and in the admin footer.
+    | Deployed RealPod version, shown by /api/v1/health and in the admin footer.
     | Set by the release pipeline.
     */
     'version' => env('REOS_VERSION', '0.1.0-dev'),
@@ -48,7 +48,7 @@ return [
     /*
     | The private preview for usability checks (P7.0, docs/preview.md): a
     | banner on every screen, every integration on its simulator, and one
-    | known code for every code REOS asks for. Never on in production.
+    | known code for every code RealPod asks for. Never on in production.
     */
     'preview' => (bool) env('REOS_PREVIEW', false) && env('APP_ENV') !== 'production',
     'preview_code' => '123456',
@@ -69,7 +69,7 @@ return [
     | bundle id). Must match apps/mobile/app.json.
     */
     /*
-    | The state REOS launches in (the top bar's state chip). A5.1 replaces this
+    | The state RealPod launches in (the top bar's state chip). A5.1 replaces this
     | with the person's own states and a state switcher.
     */
     // Where this deployment runs (screen 58's cells; one cell until the AWS build).
@@ -85,18 +85,18 @@ return [
     | until it verifies its own domain (A4.2).
     */
     'tenancy' => [
-        'base_domain' => env('REOS_TENANT_BASE_DOMAIN', 'reos.com'),
+        'base_domain' => env('REOS_TENANT_BASE_DOMAIN', 'realpod.app'),
     ],
 
     'mobile' => [
-        'bundle_id' => env('REOS_MOBILE_BUNDLE_ID', 'com.reos.app'),
+        'bundle_id' => env('REOS_MOBILE_BUNDLE_ID', 'app.realpod'),
         // Where browser sign-in returns to the app (scheme in apps/mobile/app.json).
-        'redirect' => env('REOS_MOBILE_REDIRECT', 'reos://auth'),
+        'redirect' => env('REOS_MOBILE_REDIRECT', 'realpod://auth'),
         // Universal links and App Links for invites (C21.6, App\Mobile\AppLinks). Public values
         // from the store accounts: the Apple team id, and the SHA-256 fingerprints (comma-separated)
         // of the certificates that sign the Android app (upload key and Play app signing).
         'apple_team_id' => env('REOS_APPLE_TEAM_ID', ''),
-        'android_package' => env('REOS_ANDROID_PACKAGE', 'com.reos.app'),
+        'android_package' => env('REOS_ANDROID_PACKAGE', 'app.realpod'),
         'android_sha256' => env('REOS_ANDROID_SHA256', ''),
     ],
 
@@ -114,7 +114,7 @@ return [
     | Content and the knowledge base (A5.3, ADR 0020). Lesson files upload
     | straight from the browser to this disk with short-lived signed links
     | (S3 in staging and production, SeaweedFS or the local disk elsewhere),
-    | under platform/ (REOS content) or tenants/<id>/ (school content, Sprint 7).
+    | under platform/ (RealPod content) or tenants/<id>/ (school content, Sprint 7).
     | Every file is virus-scanned by ClamAV before anyone can open it; with no
     | scanner set, uploads are refused in production.
     */

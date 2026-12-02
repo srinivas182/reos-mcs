@@ -83,7 +83,7 @@ describe('revenue split', function () {
             ->and($lines['organisation']->amount_cents + $lines['user']->amount_cents + $lines['organisation']->platform_fee_cents)->toBe(39900);
     });
 
-    it('earns no one anything on products REOS sells', function () {
+    it('earns no one anything on products RealPod sells', function () {
         $order = sofiaBuys($this);
 
         expect(PayoutLine::query()->where('order_id', $order->id)->count())->toBe(0);

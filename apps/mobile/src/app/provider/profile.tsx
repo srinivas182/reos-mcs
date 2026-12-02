@@ -11,7 +11,7 @@ import { Button, Callout, PillGroup, Screen, SectionTitle, Text, TextField, Titl
  * Build your profile on the phone (B15.3, provider screen 7): photo and
  * logo, a bio in English and Spanish with "Write it for me", services,
  * specialities and a response-time goal. Saving checks the wording first;
- * resources and sessions are edited on reos.com.
+ * resources and sessions are edited on realpod.app.
  */
 export default function ProviderProfileScreen() {
   const { t } = useTranslation();

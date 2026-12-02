@@ -20,13 +20,13 @@ export const Submit: Story = {
     play: async ({ canvasElement, args }) => {
         const canvas = within(canvasElement);
         await userEvent.click(
-            canvas.getByRole('radio', { name: /Let REOS submit/ }),
+            canvas.getByRole('radio', { name: /Let RealPod submit/ }),
         );
         await expect(
             canvas.getByRole('button', { name: 'Submit' }),
         ).toBeDisabled();
         await userEvent.click(
-            canvas.getByRole('checkbox', { name: /I authorize REOS/ }),
+            canvas.getByRole('checkbox', { name: /I authorize RealPod/ }),
         );
         await userEvent.click(canvas.getByRole('button', { name: 'Submit' }));
         await expect(args.onSubmit).toHaveBeenCalledWith(

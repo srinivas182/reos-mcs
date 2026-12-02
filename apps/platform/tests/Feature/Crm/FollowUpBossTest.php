@@ -44,7 +44,7 @@ function fubConnect(object $test, string $key = 'demo-key-123'): Connection
 }
 
 describe('Follow Up Boss on demo data (the B7.2 done-when)', function () {
-    it('connects with an API key and syncs people, notes and tasks into REOS', function () {
+    it('connects with an API key and syncs people, notes and tasks into RealPod', function () {
         fubOn(IntegrationMode::Simulator);
         $connection = fubConnect($this);
 
@@ -58,7 +58,7 @@ describe('Follow Up Boss on demo data (the B7.2 done-when)', function () {
         $this->getJson('/api/v1/catalogue')->assertOk();
     });
 
-    it('sends a note written in REOS to Follow Up Boss, and brings one written there into REOS', function () {
+    it('sends a note written in RealPod to Follow Up Boss, and brings one written there into RealPod', function () {
         fubOn(IntegrationMode::Simulator);
         $connection = fubConnect($this);
         $maria = Contact::query()->where('first_name', 'Maria')->sole();
@@ -110,7 +110,7 @@ describe('Follow Up Boss on demo data (the B7.2 done-when)', function () {
 
         $priya = Contact::query()->where('first_name', 'Priya')->sole();
         expect($priya->links()->count())->toBe(0);
-        expect(collect($this->getJson('/api/v1/contacts/activity')->json('data'))->pluck('text'))->toContain('Priya Shah was removed in Follow Up Boss. The contact stays in REOS.');
+        expect(collect($this->getJson('/api/v1/contacts/activity')->json('data'))->pluck('text'))->toContain('Priya Shah was removed in Follow Up Boss. The contact stays in RealPod.');
     });
 
     it('refuses a short key, and says the catalogue connects it with a key', function () {
@@ -125,7 +125,7 @@ describe('Follow Up Boss on demo data (the B7.2 done-when)', function () {
 
 describe('the real driver (contract, recorded formats)', function () {
     it('checks the key, sends the system headers, pages people and writes notes', function () {
-        fubOn(IntegrationMode::Sandbox, ['system_name' => 'REOS', 'system_key' => 'sys-key-1']);
+        fubOn(IntegrationMode::Sandbox, ['system_name' => 'RealPod', 'system_key' => 'sys-key-1']);
         Queue::fake();
         Http::fake([
             'api.followupboss.com/v1/me' => Http::response(['id' => 7, 'name' => 'James Miller', 'email' => 'james@lonestar.example', 'account' => ['id' => 99]]),
@@ -139,7 +139,7 @@ describe('the real driver (contract, recorded formats)', function () {
         expect($connection->external_account_id)->toBe('99:7')->and($connection->account_label)->toBe('james@lonestar.example');
         Queue::assertPushed(SyncConnection::class, 3);
 
-        $driver = new FollowUpBossDriver('REOS', 'sys-key-1');
+        $driver = new FollowUpBossDriver('RealPod', 'sys-key-1');
         $first = $driver->fetch($connection, 'fka_real_key', 'people', null, null);
         $second = $driver->fetch($connection, 'fka_real_key', 'people', $first->cursor, null);
 
@@ -153,7 +153,7 @@ describe('the real driver (contract, recorded formats)', function () {
     });
 
     it('turns a refused key into "check your key"', function () {
-        fubOn(IntegrationMode::Sandbox, ['system_name' => 'REOS', 'system_key' => 'sys-key-1']);
+        fubOn(IntegrationMode::Sandbox, ['system_name' => 'RealPod', 'system_key' => 'sys-key-1']);
         Http::fake(['api.followupboss.com/v1/me' => Http::response(['errorMessage' => 'Invalid API key'], 401)]);
 
         $this->actingAs($this->james)->postJson('/api/v1/connections', ['integration' => 'follow-up-boss', 'api_key' => 'wrong-key'])
@@ -161,7 +161,7 @@ describe('the real driver (contract, recorded formats)', function () {
     });
 
     it('accepts only webhooks signed with the system key, for the connection named in the address', function () {
-        fubOn(IntegrationMode::Sandbox, ['system_name' => 'REOS', 'system_key' => 'sys-key-1']);
+        fubOn(IntegrationMode::Sandbox, ['system_name' => 'RealPod', 'system_key' => 'sys-key-1']);
         Http::fake(['api.followupboss.com/v1/me' => Http::response(['id' => 7, 'account' => ['id' => 99]])]);
         Queue::fake();
         $connection = fubConnect($this, 'fka_real_key');

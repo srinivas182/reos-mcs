@@ -38,7 +38,7 @@ describe('What do you do? (B15.1)', () => {
             screen.getByText('Business details and a photo ID'),
         ).toBeInTheDocument();
         expect(
-            screen.getByText('NMLS ID, checked by a REOS reviewer'),
+            screen.getByText('NMLS ID, checked by a RealPod reviewer'),
         ).toBeInTheDocument();
         expect(screen.getByText('From $29 a month')).toBeInTheDocument();
         await userEvent.click(

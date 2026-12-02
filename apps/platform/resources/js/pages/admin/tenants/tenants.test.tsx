@@ -63,7 +63,7 @@ describe('Tenants (screen 59)', () => {
             within(rows[1]!).getByText('Brokerage · 142 seats'),
         ).toBeInTheDocument();
         expect(
-            within(rows[1]!).getByText('lone-star-realty.reos.com'),
+            within(rows[1]!).getByText('lone-star-realty.realpod.app'),
         ).toBeInTheDocument();
         expect(within(rows[1]!).getByText('Live')).toBeInTheDocument();
         expect(

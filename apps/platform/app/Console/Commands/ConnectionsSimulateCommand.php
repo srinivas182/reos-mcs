@@ -71,7 +71,7 @@ final class ConnectionsSimulateCommand extends Command
 
         SyncConnection::dispatch($connection->id, 'events', SyncTrigger::Webhook);
         $id = is_string($changed['external_id'] ?? null) ? $changed['external_id'] : '';
-        $this->info("Changed {$id} in the simulated calendar; REOS is syncing it now.");
+        $this->info("Changed {$id} in the simulated calendar; RealPod is syncing it now.");
 
         return self::SUCCESS;
     }

@@ -22,7 +22,7 @@ const paths = [
 /**
  * Choose your path (mobile journey screen 1): one question, large cards,
  * shown on first launch without an invite. Brokers, teams and associations
- * finish set-up on reos.com. The choice is saved to the account at sign-up,
+ * finish set-up on realpod.app. The choice is saved to the account at sign-up,
  * so this shows only once.
  */
 export default function StartScreen() {

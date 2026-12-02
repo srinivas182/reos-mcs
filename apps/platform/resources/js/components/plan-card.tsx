@@ -9,7 +9,7 @@ import { show as checkout } from '@/routes/checkout';
 /**
  * A plan on Plan and billing (B5.1; web journey screen 29): its price in
  * the person's state, what it includes, any sponsor paying part, and
- * Choose plan, which opens checkout on reos.com (screen 3).
+ * Choose plan, which opens checkout on realpod.app (screen 3).
  */
 export function PlanCard({
     price,

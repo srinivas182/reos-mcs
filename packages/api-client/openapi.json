@@ -1,9 +1,9 @@
 {
     "openapi": "3.1.2",
     "info": {
-        "title": "REOS API",
+        "title": "RealPod API",
         "version": "1.0.0",
-        "description": "The REOS REST API used by the mobile app and partner integrations. Version 1 lives under `/api/v1`; breaking changes go to a new version (see ADR 0003)."
+        "description": "The RealPod REST API used by the mobile app and partner integrations. Version 1 lives under `/api/v1`; breaking changes go to a new version (see ADR 0003)."
     },
     "servers": [
         {
@@ -5098,7 +5098,7 @@
         "/ask/package": {
             "get": {
                 "operationId": "ask.package",
-                "description": "Screen k10: answers from the course are free; answers beyond it use this month's free credits, then the sponsor's pool, then credits bought on reos.com.",
+                "description": "Screen k10: answers from the course are free; answers beyond it use this month's free credits, then the sponsor's pool, then credits bought on realpod.app.",
                 "summary": "My package and AI help",
                 "tags": [
                     "Ask"
@@ -23705,7 +23705,7 @@
             },
             "post": {
                 "operationId": "connections.store",
-                "description": "Returns the tool's sign-in address. Open it in a secure browser sheet;\nafter signing in, the tool comes back to REOS, which returns to\n`reos://connections?outcome=connected|cancelled|failed&integration=\u2026`.\n\nTools connected with the person's own API key (Follow Up Boss) take\n`api_key` instead: the key is checked with the tool at once and the\nnew connection's id comes back (422 when the tool refuses it).",
+                "description": "Returns the tool's sign-in address. Open it in a secure browser sheet;\nafter signing in, the tool comes back to REOS, which returns to\n`realpod://connections?outcome=connected|cancelled|failed&integration=\u2026`.\n\nTools connected with the person's own API key (Follow Up Boss) take\n`api_key` instead: the key is checked with the tool at once and the\nnew connection's id comes back (422 when the tool refuses it).",
                 "summary": "Start connecting a tool",
                 "tags": [
                     "Connection"
@@ -32471,7 +32471,7 @@
         "/auth/exchange": {
             "post": {
                 "operationId": "auth.exchange",
-                "description": "The app opens `/auth/{google|apple}/redirect?app_challenge=\u2026` in the\nsystem browser. When the person has signed in, the browser returns to\n`reos://auth?code=\u2026`. Send that code with the PKCE verifier. Codes work\nonce, for two minutes.",
+                "description": "The app opens `/auth/{google|apple}/redirect?app_challenge=\u2026` in the\nsystem browser. When the person has signed in, the browser returns to\n`realpod://auth?code=\u2026`. Send that code with the PKCE verifier. Codes work\nonce, for two minutes.",
                 "summary": "Swap a browser sign-in code for a device token",
                 "tags": [
                     "ExchangeSignIn"
@@ -36063,7 +36063,7 @@
                                                 "null"
                                             ],
                                             "enum": [
-                                                "Checked with REOS demo license records (Simulator).",
+                                                "Checked with RealPod demo license records (Simulator).",
                                                 "Checked with the Texas Real Estate Commission's public license data.",
                                                 null
                                             ]
@@ -41965,7 +41965,7 @@
         "/me/membership/email-link": {
             "post": {
                 "operationId": "me.membership.email-link",
-                "description": "Sends the plans page on reos.com to my email.",
+                "description": "Sends the plans page on realpod.app to my email.",
                 "summary": "Email me the link",
                 "tags": [
                     "Membership"
@@ -59556,7 +59556,7 @@
             "post": {
                 "operationId": "provider.join.plan",
                 "description": "Listed, Pro or Partner at the category's flat monthly price in my state. Returns the checkout page to open in the browser.",
-                "summary": "Buy a plan on reos.com",
+                "summary": "Buy a plan on realpod.app",
                 "tags": [
                     "ProviderOnboarding"
                 ],
@@ -69921,7 +69921,7 @@
         "/organisation/seats": {
             "get": {
                 "operationId": "brokerage.seats",
-                "description": "The plan's seats and how many are used or invited, who pays, AI credits per seat and whether they're pooled, the candidate sponsorship pool and teams. Seat counts are bought on reos.com.",
+                "description": "The plan's seats and how many are used or invited, who pays, AI credits per seat and whether they're pooled, the candidate sponsorship pool and teams. Seat counts are bought on realpod.app.",
                 "summary": "Seats and who pays",
                 "tags": [
                     "Seats"

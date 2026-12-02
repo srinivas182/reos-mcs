@@ -36,7 +36,7 @@ describe('Coordinators on the phone (A21.2)', () => {
     expect(await screen.findByText("Sent to your broker. Tina Brooks sees the deal once it's approved.")).toBeOnTheScreen();
   });
 
-  it('shares by email with a coordinator outside REOS', async () => {
+  it('shares by email with a coordinator outside RealPod', async () => {
     mockApi.GET.mockResolvedValue(view());
     mockApi.POST.mockResolvedValue({ data: { data: { id: 'g1', status: 'active', switches: off } } });
     await render(wrap());

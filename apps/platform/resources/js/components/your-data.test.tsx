@@ -25,7 +25,7 @@ describe('YourData', () => {
             screen.getByRole('button', { name: 'Download my data' }),
         ).toBeInTheDocument();
         expect(
-            screen.getByText(/REOS answers within 45 days/),
+            screen.getByText(/RealPod answers within 45 days/),
         ).toBeInTheDocument();
 
         await userEvent.click(

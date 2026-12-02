@@ -117,7 +117,7 @@ describe('My licences (agent journey screen 148)', () => {
     expect(screen.getByLabelText('Renewal: Mar 31, 2027')).toBeOnTheScreen();
     expect(screen.getByLabelText('CE this cycle: 9 of 18 h')).toBeOnTheScreen();
     expect(screen.getByText('Coming soon')).toBeOnTheScreen();
-    expect(screen.getByText(/REOS isn't live in Louisiana yet/)).toBeOnTheScreen();
+    expect(screen.getByText(/RealPod isn't live in Louisiana yet/)).toBeOnTheScreen();
     expect(screen.getByText("Licenses are checked with each state's regulator.")).toBeOnTheScreen();
 
     await fireEvent.press(screen.getByRole('button', { name: 'Add a license' }));

@@ -39,7 +39,7 @@ beforeEach(function () {
 });
 
 describe('Tenants (screen 59)', function () {
-    it('lists every tenant but REOS itself, with people, domain, cell and status', function () {
+    it('lists every tenant but RealPod itself, with people, domain, cell and status', function () {
         $lone = brokerage('Lone Star Realty', ['limits' => ['seats' => 142]]);
         User::factory()->count(3)->withRole(Role::Agent, $lone)->create();
         Organisation::factory()->ofType(OrganisationType::Team)->create(['name' => 'Okoye Team', 'parent_id' => $lone->id]);
@@ -51,7 +51,7 @@ describe('Tenants (screen 59)', function () {
             ->where('tenants.0.name', 'Lone Star Realty')
             ->where('tenants.0.members', 3)
             ->where('tenants.0.seats', 142)
-            ->where('tenants.0.domain', 'lone-star-realty.reos.com')
+            ->where('tenants.0.domain', 'lone-star-realty.realpod.app')
             ->where('tenants.0.cell', 'cell-1')
             ->where('tenants.0.status', 'active')
             ->where('tenants.1.type', 'team')
@@ -120,7 +120,7 @@ describe('Tenants (screen 59)', function () {
         $this->post('/admin/tenants', ['name' => 'Nope', 'type' => 'brokerage', 'states' => ['ZZ'], 'plan' => 'brokerage'])->assertSessionHasErrors('states.0');
     });
 
-    it('is only for REOS super admins who confirmed their password', function () {
+    it('is only for RealPod super admins who confirmed their password', function () {
         $broker = User::factory()->withRole(Role::Broker)->withTwoFactor()->create();
         $this->actingAs($broker)->withSession(['auth.password_confirmed_at' => time()])->get('/admin/tenants')->assertForbidden();
 
@@ -147,7 +147,7 @@ describe('Tenant detail (screen 60)', function () {
                 && collect($features)->firstWhere('key', 'recruiting_agents')['availability'] === 'beta'));
     });
 
-    it('never opens REOS itself as a tenant', function () {
+    it('never opens RealPod itself as a tenant', function () {
         tenantsAdmin($this);
         $this->get('/admin/tenants/'.Organisation::platform()->id)->assertNotFound();
     });

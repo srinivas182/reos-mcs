@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * An agent's public page (B10.2b): reos.com/agent/{handle}.
+ * An agent's public page (B10.2b): realpod.app/agent/{handle}.
  *
  * @property int $id
  * @property int $user_id

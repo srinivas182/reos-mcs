@@ -140,7 +140,7 @@ final readonly class AgentToday
                 continue;
             }
 
-            $source = $deadline !== null ? $this->name($deadline->deal->source) : (isset($crm[$todo->id]) && is_string($crm[$todo->id]) ? $this->name($crm[$todo->id]) : 'REOS');
+            $source = $deadline !== null ? $this->name($deadline->deal->source) : (isset($crm[$todo->id]) && is_string($crm[$todo->id]) ? $this->name($crm[$todo->id]) : 'RealPod');
             $items[] = [
                 'key' => "todo-{$todo->id}",
                 'kind' => $deadline !== null ? 'deadline' : 'todo',
@@ -175,7 +175,7 @@ final readonly class AgentToday
                 'reason' => 'appointment',
                 'title' => $event->title ?? __('agents.today.busy'),
                 'detail' => $event->location,
-                'source' => $event->source === CalendarEvent::SOURCE_REOS ? 'REOS' : $this->name($event->source),
+                'source' => $event->source === CalendarEvent::SOURCE_REOS ? 'RealPod' : $this->name($event->source),
                 'at' => CarbonImmutable::instance($event->starts_at)->toIso8601String(),
                 'all_day' => false,
                 'todo_id' => null,
@@ -277,7 +277,7 @@ final readonly class AgentToday
     /** Calls and emails from the CRMs, and touches logged in REOS, this week. */
     private function name(string $source): string
     {
-        return $source === 'reos' ? 'REOS' : ($this->catalogue->find($source)->name ?? $source);
+        return $source === 'reos' ? 'RealPod' : ($this->catalogue->find($source)->name ?? $source);
     }
 
     private static function line(string $key): string

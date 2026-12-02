@@ -28,7 +28,7 @@ function launchReady(): string
 {
     Notification::fake();
     config([
-        'app.env' => 'production', 'app.debug' => false, 'app.url' => 'https://reos.com', 'reos.tenancy.base_domain' => 'reos.com',
+        'app.env' => 'production', 'app.debug' => false, 'app.url' => 'https://realpod.app', 'reos.tenancy.base_domain' => 'realpod.app',
         'session.secure' => true, 'mail.default' => 'ses', 'queue.default' => 'redis', 'reos.backups.expected' => true,
         // Tests have no Redis cache; a file cache is the closest that works here.
         'cache.default' => 'file',
@@ -83,7 +83,7 @@ it('says GO when production is ready, with the warnings for the meeting', functi
     expect(collect($checks)->where('result', 'fail')->keys()->all())->toBe([])
         // Tests run on the array cache; production's is Redis.
         ->and($checks['Cache']['result'])->toBe('warn')
-        ->and($checks['Texas Realty School']['detail'])->toBe('Ready at texas-realty-school.reos.com')
+        ->and($checks['Texas Realty School']['detail'])->toBe('Ready at texas-realty-school.realpod.app')
         ->and($checks['Region failover']['detail'])->toContain('RTO 43 min 0 s, RPO 2 min 20 s')
         ->and($checks)->not->toHaveKey('Example Realty');
 

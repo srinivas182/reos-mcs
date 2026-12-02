@@ -23,7 +23,7 @@ use Inertia\Inertia;
 use Inertia\Response;
 
 /**
- * Becoming an agent on reos.com, the same path as the phone (candidate journey
+ * Becoming an agent on realpod.app, the same path as the phone (candidate journey
  * screens 2–7): state, waitlist for states not open yet, the free quiz with no
  * account, then the score and sign-up. The draft is saved to the account at
  * sign-in ({@see WebDraft}).

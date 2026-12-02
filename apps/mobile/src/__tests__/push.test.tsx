@@ -40,7 +40,7 @@ beforeEach(() => {
 });
 
 describe('Push on the phone (B6.2b)', () => {
-  it('opens only REOS pushes, and keeps a chat quiet while it is open', () => {
+  it('opens only RealPod pushes, and keeps a chat quiet while it is open', () => {
     expect(pushPath({ path: '/messages/c-1', kind: 'message' })).toBe('/messages/c-1');
     expect(pushPath({ kind: 'todo', title: 'Call Maria' })).toBeNull();
     expect(pushPath({ path: 'https://evil.example', kind: 'message' })).toBeNull();

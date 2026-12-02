@@ -65,7 +65,7 @@ export default function SocialAccountsScreen() {
         );
       })}
       <Text tone="muted">{t('social.accounts.instagramNote')}</Text>
-      <Button variant="secondary" icon={Share2} label={t('social.accounts.shareSheet')} onPress={() => void Share.share({ message: 'https://reos.com' })} fullWidth />
+      <Button variant="secondary" icon={Share2} label={t('social.accounts.shareSheet')} onPress={() => void Share.share({ message: 'https://realpod.app' })} fullWidth />
     </Screen>
   );
 }

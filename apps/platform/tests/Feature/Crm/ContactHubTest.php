@@ -204,7 +204,7 @@ describe('the AI summary and next step (free for agents)', function () {
 });
 
 describe('tasks go to the CRM', function () {
-    it('sends a new task to the CRM that knows the person, and done in REOS is done there', function () {
+    it('sends a new task to the CRM that knows the person, and done in RealPod is done there', function () {
         jamesEverywhere($this);
         $maria = Contact::query()->where('first_name', 'Maria')->sole();
 
@@ -229,7 +229,7 @@ describe('tasks go to the CRM', function () {
         expect($task['isCompleted'] ?? $task['finishFlag'] ?? $task['IsClosed'] ?? null)->toBeTrue();
     });
 
-    it('keeps a task in REOS when no connected CRM takes tasks', function () {
+    it('keeps a task in RealPod when no connected CRM takes tasks', function () {
         jamesEverywhere($this);
         $rosa = Contact::query()->where('first_name', 'Aunt')->sole();
 

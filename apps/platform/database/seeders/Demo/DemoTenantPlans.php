@@ -12,7 +12,7 @@ use App\Models\Price;
 use App\Models\Product;
 
 /**
- * Plans a brokerage or school buys when it signs up on reos.com (A6.1b),
+ * Plans a brokerage or school buys when it signs up on realpod.app (A6.1b),
  * priced for Texas. REOS sets real prices on Plans and pricing (screen 67).
  */
 final readonly class DemoTenantPlans

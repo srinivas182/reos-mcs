@@ -27,15 +27,15 @@ const page = {
     handle: 'james-miller',
     published: false,
     bio: null,
-    url: 'https://reos.com/agent/james-miller',
+    url: 'https://realpod.app/agent/james-miller',
     waiting: false,
     note: null,
     phone: null,
     email: null,
     areas: [],
-    card_url: 'https://reos.com/agent/james-miller/card',
-    vcard_url: 'https://reos.com/agent/james-miller/contact.vcf',
-    qr_url: 'https://reos.com/agent/james-miller/qr.svg',
+    card_url: 'https://realpod.app/agent/james-miller/card',
+    vcard_url: 'https://realpod.app/agent/james-miller/contact.vcf',
+    qr_url: 'https://realpod.app/agent/james-miller/qr.svg',
 };
 const render = (ui: ReactElement) =>
     baseRender(<I18nextProvider i18n={i18n}>{ui}</I18nextProvider>);

@@ -146,7 +146,7 @@ export const PublicPageSettings: Story = {
         const canvas = within(canvasElement);
         await expect(canvas.getByRole('switch')).toBeChecked();
         await expect(
-            canvas.getByDisplayValue('https://reos.com/agent/james-miller'),
+            canvas.getByDisplayValue('https://realpod.app/agent/james-miller'),
         ).toBeInTheDocument();
     },
 };

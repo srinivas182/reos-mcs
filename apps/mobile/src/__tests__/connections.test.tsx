@@ -41,7 +41,7 @@ jest.mock('expo-router', () => ({
 jest.mock('@/lib/auth', () => ({ useAuth: () => ({ user: { name: 'James Miller' }, status: 'signedIn' }) }));
 jest.mock('@/lib/api', () => ({
   api: () => ({ POST: mockPost }),
-  fetchHealth: jest.fn().mockResolvedValue({ status: 'ok', app: 'REOS', version: '0.1.0-dev', time: 'now' }),
+  fetchHealth: jest.fn().mockResolvedValue({ status: 'ok', app: 'RealPod', version: '0.1.0-dev', time: 'now' }),
 }));
 jest.mock('@/lib/connections', () => {
   const actual = jest.requireActual('@/lib/connections');
@@ -63,13 +63,13 @@ beforeEach(() => {
 afterEach(() => i18n.changeLanguage('en'));
 
 describe('connecting a tool in the browser sheet', () => {
-  it('opens the sign-in page and reads the outcome REOS sends back', async () => {
+  it('opens the sign-in page and reads the outcome RealPod sends back', async () => {
     mockPost.mockResolvedValue({ data: { authorization_url: 'https://accounts.example/auth?state=s' } });
-    jest.mocked(WebBrowser.openAuthSessionAsync).mockResolvedValue({ type: 'success', url: 'reos://connections?outcome=connected&integration=google-calendar' });
+    jest.mocked(WebBrowser.openAuthSessionAsync).mockResolvedValue({ type: 'success', url: 'realpod://connections?outcome=connected&integration=google-calendar' });
 
     await expect(connectTool('google-calendar')).resolves.toEqual({ outcome: 'connected', reason: null, connectionId: null });
     expect(mockPost).toHaveBeenCalledWith('/connections', { body: { integration: 'google-calendar' } });
-    expect(WebBrowser.openAuthSessionAsync).toHaveBeenCalledWith('https://accounts.example/auth?state=s', 'reos://connections');
+    expect(WebBrowser.openAuthSessionAsync).toHaveBeenCalledWith('https://accounts.example/auth?state=s', 'realpod://connections');
   });
 
   it('treats closing the sheet as cancelled, and passes on refusals', async () => {
@@ -77,7 +77,7 @@ describe('connecting a tool in the browser sheet', () => {
     jest.mocked(WebBrowser.openAuthSessionAsync).mockResolvedValueOnce({ type: WebBrowser.WebBrowserResultType.CANCEL });
     await expect(connectTool('google-calendar')).resolves.toEqual({ outcome: 'cancelled', reason: null, connectionId: null });
 
-    jest.mocked(WebBrowser.openAuthSessionAsync).mockResolvedValueOnce({ type: 'success', url: 'reos://connections?outcome=failed&reason=connections.errors.refused' });
+    jest.mocked(WebBrowser.openAuthSessionAsync).mockResolvedValueOnce({ type: 'success', url: 'realpod://connections?outcome=failed&reason=connections.errors.refused' });
     await expect(connectTool('google-calendar')).resolves.toEqual({ outcome: 'failed', reason: 'connections.errors.refused', connectionId: null });
 
     mockPost.mockResolvedValue({ error: { message: "This tool can't be connected right now." } });
@@ -99,7 +99,7 @@ describe('When a sync breaks (Connections and Sync, screen 26)', () => {
     await renderScreen(<HomeScreen />);
 
     expect(screen.getByText('Google Calendar stopped syncing')).toBeOnTheScreen();
-    expect(screen.getByText('2 days ago. Your Google Calendar data in REOS may be out of date.')).toBeOnTheScreen();
+    expect(screen.getByText('2 days ago. Your Google Calendar data in RealPod may be out of date.')).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Reconnect · 30 seconds' }));
     expect(router.push).toHaveBeenCalledWith({ pathname: '/reconnect/[id]', params: { id: '7' } });
   });
@@ -116,13 +116,13 @@ describe('Reconnect (Connections and Sync, screen 27)', () => {
   it('explains why and what happens next, then signs in again', async () => {
     const { router } = jest.requireMock('expo-router') as { router: { back: jest.Mock } };
     mockPost.mockResolvedValue({ data: { authorization_url: 'https://accounts.example/auth' } });
-    jest.mocked(WebBrowser.openAuthSessionAsync).mockResolvedValue({ type: 'success', url: 'reos://connections?outcome=connected' });
+    jest.mocked(WebBrowser.openAuthSessionAsync).mockResolvedValue({ type: 'success', url: 'realpod://connections?outcome=connected' });
     await renderScreen(<ReconnectScreen />);
 
     expect(screen.getByRole('header', { name: 'Reconnect Google Calendar' })).toBeOnTheScreen();
     expect(screen.getByText('Access expired')).toBeOnTheScreen();
     expect(screen.getByText('Usually after a password change, or when Google Calendar asks you to sign in again.')).toBeOnTheScreen();
-    expect(screen.getByText('REOS catches up on everything since November 19')).toBeOnTheScreen();
+    expect(screen.getByText('RealPod catches up on everything since November 19')).toBeOnTheScreen();
 
     await fireEvent.press(screen.getByRole('button', { name: 'Sign in to Google Calendar' }));
 
@@ -133,7 +133,7 @@ describe('Reconnect (Connections and Sync, screen 27)', () => {
 
   it('says what went wrong when the tool refuses again', async () => {
     mockPost.mockResolvedValue({ data: { authorization_url: 'https://accounts.example/auth' } });
-    jest.mocked(WebBrowser.openAuthSessionAsync).mockResolvedValue({ type: 'success', url: 'reos://connections?outcome=failed&reason=connections.errors.refused' });
+    jest.mocked(WebBrowser.openAuthSessionAsync).mockResolvedValue({ type: 'success', url: 'realpod://connections?outcome=failed&reason=connections.errors.refused' });
     await renderScreen(<ReconnectScreen />);
 
     await fireEvent.press(screen.getByRole('button', { name: 'Sign in to Google Calendar' }));
@@ -146,6 +146,6 @@ describe('Reconnect (Connections and Sync, screen 27)', () => {
     await renderScreen(<ReconnectScreen />);
 
     expect(screen.getByText('El acceso venció')).toBeOnTheScreen();
-    expect(screen.getByText('REOS se pone al día con todo desde el 19 de noviembre')).toBeOnTheScreen();
+    expect(screen.getByText('RealPod se pone al día con todo desde el 19 de noviembre')).toBeOnTheScreen();
   });
 });

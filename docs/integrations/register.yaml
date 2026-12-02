@@ -13,7 +13,7 @@
 
 version: 1
 updated: 2026-11-21
-# Decisions 20 Nov 2026: domain reos.com (working choice; Nelle may change it before launch);
+# Decisions 20 Nov 2026: domain realpod.app (working choice; Nelle may change it before launch);
 # staging (2.1) and TestFlight/Play (2.3) move to just before the pilot.
 sprint_one_starts: 2026-12-07 # sprints are 2 weeks; sprint N starts 14 × (N − 1) days later
 pilot: 2027-09-14
@@ -129,12 +129,12 @@ entries:
       fields:
         - { key: api_token, secret: true }
         - { key: zone_id }
-        - { key: cname_target, default: tenants.reos.com }
+        - { key: cname_target, default: tenants.realpod.app }
     personal_data: false
     cost: 100 custom hostnames free on every plan, then $0.10 each per month (decision 2 in the Sprint 4 spec).
-    fallback: Tenants use their <slug>.reos.com address.
+    fallback: Tenants use their <slug>.realpod.app address.
     notes: >-
-      The API token needs the SSL and Certificates edit permission on the reos.com zone. Runs on
+      The API token needs the SSL and Certificates edit permission on the realpod.app zone. Runs on
       the Simulator until the account exists; the Simulator verifies a domain on the first check.
     sources:
       - https://developers.cloudflare.com/cloudflare-for-platforms/cloudflare-for-saas/plans/
@@ -548,7 +548,7 @@ entries:
         - { key: access_key_id }
         - { key: secret_access_key, secret: true }
         - { key: region, default: us-east-2 }
-        - { key: from_email, kind: email, default: hello@reos.com }
+        - { key: from_email, kind: email, default: hello@realpod.app }
         - { key: sns_topic_arn, required: false }
     personal_data: true
     cost: Per 1,000 emails.
@@ -556,7 +556,7 @@ entries:
       Request production access; set up SPF, DKIM and DMARC on the product domain. B6.2d sends all
       mail through it when MAIL_MAILER=reos (keys resolved from here at send time; the log until set
       up) and reads bounces and complaints from an SNS topic subscribed to
-      https://reos.com/webhooks/ses (SNS-signed; pin the topic ARN here). Hard bounces and
+      https://realpod.app/webhooks/ses (SNS-signed; pin the topic ARN here). Hard bounces and
       complaints stop email to that address until the person resumes it.
 
   - id: twilio-sms
@@ -590,7 +590,7 @@ entries:
       A4.3a already sends invite texts through it (Programmable Messaging); until it is set up,
       the simulator writes them to the log and invites by text are offered only outside production.
       B6.2c sends text alerts through it (only with recorded SMS consent) and receives replies at
-      https://reos.com/webhooks/twilio-sms (set as the number's or Messaging Service's incoming
+      https://realpod.app/webhooks/twilio-sms (set as the number's or Messaging Service's incoming
       webhook): STOP, START and HELP, signed with the auth token. Keep Advanced Opt-Out on.
     sources:
       - https://help.justcall.io/en/articles/15516614-what-are-the-timelines-and-processes-for-10dlc-approval
@@ -624,7 +624,7 @@ entries:
       B6.3a mints room tokens (one person, one room, until the booked end) and closes rooms at the
       end through the RoomService API. Until set up, rooms are simulated outside production and
       refused in production. B6.3c records with egress to the content bucket (needs that bucket's
-      access key) and reads https://reos.com/webhooks/livekit (set it as the project's webhook URL)
+      access key) and reads https://realpod.app/webhooks/livekit (set it as the project's webhook URL)
       for finished recordings and who is in each room.
 
   - id: mux
@@ -1828,7 +1828,7 @@ entries:
     notes: Repository srinivas182/reos-mcs with CI, Lefthook, Renovate and a `main` ruleset.
 
   - id: product-domain
-    name: Product domain (reos.com)
+    name: Product domain (realpod.app)
     kind: account
     category: platform
     purpose: Web app, API, email sender and tenant custom domains.
@@ -1845,9 +1845,9 @@ entries:
     personal_data: false
     cost: Domain registration.
     notes: >-
-      Decided 20 Nov 2026: reos.com is the working domain; Nelle may change it before launch.
+      Decided 20 Nov 2026: realpod.app is the working domain; Nelle may change it before launch.
       Ownership is not confirmed yet. Every four-letter .com is registered, so confirm the client
-      owns or can buy reos.com. Google, Meta and the MLSs verify ownership through DNS, and each needs
+      owns or can buy realpod.app. Google, Meta and the MLSs verify ownership through DNS, and each needs
       a live public page with a privacy policy and terms before review.
 
   - id: aws-organisation
@@ -1873,7 +1873,7 @@ entries:
     name: Cloudflare
     kind: account
     category: platform
-    purpose: DNS for reos.com (domain verification, public privacy page) from Sprint 4; WAF and tenant custom domains when staging is built.
+    purpose: DNS for realpod.app (domain verification, public privacy page) from Sprint 4; WAF and tenant custom domains when staging is built.
     launch: not_applicable
     build: { sprint: 4, item: B4.1 }
     owner: client

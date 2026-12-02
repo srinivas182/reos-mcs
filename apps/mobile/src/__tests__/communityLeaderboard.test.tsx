@@ -51,7 +51,7 @@ describe('A community leaderboard on the phone (B21.5)', () => {
     expect(await screen.findByText('1. Maria Garcia')).toBeOnTheScreen();
     expect(screen.getByText('2. James Miller (you)')).toBeOnTheScreen();
     expect(screen.getByText("You're number 2 this month, with 22 points this month and 86 in all.")).toBeOnTheScreen();
-    expect(screen.getByText(/aren't money or REOS points/)).toBeOnTheScreen();
+    expect(screen.getByText(/aren't money or RealPod points/)).toBeOnTheScreen();
 
     fireEvent.press(screen.getByRole('radio', { name: 'All time' }));
     expect(await screen.findByText('1. James Miller (you)')).toBeOnTheScreen();

@@ -52,7 +52,7 @@ function appointment(array $overrides = []): array
 }
 
 describe('done when: on the Simulator, end to end', function () {
-    it('puts an event made in REOS into Google, and brings an edit made in Google back', function () {
+    it('puts an event made in RealPod into Google, and brings an edit made in Google back', function () {
         $maria = mariaWithCalendar($this);
         $connection = Connection::query()->sole();
 
@@ -95,7 +95,7 @@ describe('done when: on the Simulator, end to end', function () {
         // Maria edits it in REOS while Google can't be reached: the change waits...
         $this->travel(5)->minutes();
         $connection->forceFill(['status' => ConnectionStatus::ReconnectNeeded])->save();
-        app(CalendarEvents::class)->update($event, ['title' => 'Consultation (REOS edit)']);
+        app(CalendarEvents::class)->update($event, ['title' => 'Consultation (RealPod edit)']);
         expect($event->fresh()?->push_state)->toBe('pending');
         // ...and a minute later renames it in Google.
         $this->travel(1)->minute();
@@ -108,11 +108,11 @@ describe('done when: on the Simulator, end to end', function () {
         $conflict = CalendarConflict::query()->sole();
         expect($event->fresh())->title->toBe('Consultation (Google edit)')->push_state->toBeNull()
             ->and($conflict)->kept->toBe('tool')
-            ->and($conflict->losing['title'])->toBe('Consultation (REOS edit)');
+            ->and($conflict->losing['title'])->toBe('Consultation (RealPod edit)');
 
         $this->actingAs($maria)->postJson("/api/v1/calendar/conflicts/{$conflict->id}/undo")->assertOk();
-        expect(SimulatorRecord::query()->where('external_id', $event->external_id)->sole()->data['title'])->toBe('Consultation (REOS edit)')
-            ->and($event->fresh()?->title)->toBe('Consultation (REOS edit)');
+        expect(SimulatorRecord::query()->where('external_id', $event->external_id)->sole()->data['title'])->toBe('Consultation (RealPod edit)')
+            ->and($event->fresh()?->title)->toBe('Consultation (RealPod edit)');
         $this->actingAs($maria)->postJson("/api/v1/calendar/conflicts/{$conflict->id}/undo")->assertUnprocessable()
             ->assertJsonValidationErrors(['event' => 'This can no longer be undone.']);
     });
@@ -212,7 +212,7 @@ describe('choosing calendars (screen 16; web Connections › Manage)', function 
         expect(CalendarEvent::query()->where('calendar_id', 'family')->exists())->toBeFalse();
     });
 
-    it('sends REOS events only to a calendar you can write to and read in full', function () {
+    it('sends RealPod events only to a calendar you can write to and read in full', function () {
         $maria = mariaWithCalendar($this);
         $connection = Connection::query()->sole();
 
@@ -237,7 +237,7 @@ describe('choosing calendars (screen 16; web Connections › Manage)', function 
 });
 
 describe('disconnecting and housekeeping', function () {
-    it('keeps REOS\'s own events when Google is disconnected, and writes them to the next calendar connected', function () {
+    it('keeps RealPod\'s own events when Google is disconnected, and writes them to the next calendar connected', function () {
         $maria = mariaWithCalendar($this);
         $connection = Connection::query()->sole();
         $mine = app(CalendarEvents::class)->create($maria, ['title' => 'Showing — 77 Memorial Dr', 'starts_at' => now()->addDays(2), 'ends_at' => now()->addDays(2)->addHour()]);
@@ -299,7 +299,7 @@ describe('disconnecting and housekeeping', function () {
 });
 
 describe('Outlook Calendar (B4.2): done when, the same as Google', function () {
-    it('puts an event made in REOS into Outlook, and brings an edit made in Outlook back', function () {
+    it('puts an event made in RealPod into Outlook, and brings an edit made in Outlook back', function () {
         $dana = User::factory()->create(['name' => 'Dana Kim', 'email' => 'dana@example.com']);
         connectOnWeb($this, $dana, tool: 'outlook-calendar');
         $connection = Connection::query()->sole();
@@ -316,7 +316,7 @@ describe('Outlook Calendar (B4.2): done when, the same as Google', function () {
         expect($event->fresh()?->title)->toBe('Consultation moved to Teams');
     });
 
-    it('keeps one calendar for REOS events when Google and Outlook are both connected', function () {
+    it('keeps one calendar for RealPod events when Google and Outlook are both connected', function () {
         $maria = mariaWithCalendar($this);
         connectOnWeb($this, $maria, tool: 'outlook-calendar');
         $google = Connection::query()->where('integration_id', 'google-calendar')->sole();

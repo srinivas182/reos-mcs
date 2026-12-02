@@ -15,18 +15,18 @@ describe('CopyField', () => {
         render(
             <CopyField
                 label="Redirect address"
-                value="https://reos.com/integrations/stripe/callback"
+                value="https://realpod.app/integrations/stripe/callback"
             />,
         );
 
         expect(screen.getByLabelText('Redirect address')).toHaveValue(
-            'https://reos.com/integrations/stripe/callback',
+            'https://realpod.app/integrations/stripe/callback',
         );
 
         await user.click(screen.getByRole('button', { name: 'Copy' }));
 
         expect(await navigator.clipboard.readText()).toBe(
-            'https://reos.com/integrations/stripe/callback',
+            'https://realpod.app/integrations/stripe/callback',
         );
         expect(
             screen.getByRole('button', { name: 'Copied' }),
