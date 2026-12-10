@@ -45,6 +45,7 @@ deploy/preview/bin/deploy.sh
 
 - The first run builds the image, generates the keys, creates the database and seeds the personas.
 - Later runs (`git pull && deploy/preview/bin/deploy.sh`) migrate only, so the pilot users' data stays.
+- **Demo data for every role (S23.1).** To add it to a server that was seeded earlier, run `docker compose exec web php artisan db:seed --force`, then `docker compose exec web php artisan reos:demo:password` (seeding resets the personas to the default demo password). Each part skips itself when its data is already there, so it's safe to run again. For a completely fresh demo: `docker compose exec web php artisan migrate:fresh --seed --force` (this wipes everything, pilot users included).
 - **Nightly backup:** add `0 3 * * * /path/to/reos-mcs/deploy/preview/bin/backup.sh` to the server's crontab. It keeps seven days.
 
 ## 4. Pilot users

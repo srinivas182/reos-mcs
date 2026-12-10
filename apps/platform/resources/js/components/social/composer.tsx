@@ -67,6 +67,11 @@ export function Composer({
         );
 
     useEffect(() => {
+        // Nothing written yet: nothing to check (S23.1).
+        if (value.body.trim() === '') {
+            return;
+        }
+
         const timer = window.setTimeout(() => onCheck(value), 400);
         return () => window.clearTimeout(timer);
     }, [value, onCheck]);

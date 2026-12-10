@@ -8,6 +8,7 @@ use App\Models\CeCompletion;
 use App\Models\Licence;
 use App\Models\StateRule;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Collection;
 
 /**
  * "What do I still need?" (A5.2, addition 1): a licence's CE requirement for
@@ -29,8 +30,12 @@ final readonly class CeRequirements
 {
     public function __construct(private StateRules $rules) {}
 
-    /** @return Requirement|null Null when the state has no CE rules. */
-    public function for(Licence $licence, ?CarbonImmutable $today = null): ?array
+    /**
+     * @param  Collection<int, CeCompletion>|null  $completions  the holder's completions, already loaded
+     *                                                           (a list of many people, such as Member CE); null to load them
+     * @return Requirement|null Null when the state has no CE rules.
+     */
+    public function for(Licence $licence, ?CarbonImmutable $today = null, ?Collection $completions = null): ?array
     {
         $today ??= CarbonImmutable::today();
         $rules = $this->rules->inForce($licence->state_code, $today);
@@ -44,13 +49,18 @@ final readonly class CeRequirements
         $due = $licence->expires_on === null ? null : CarbonImmutable::parse($licence->expires_on)->startOfDay();
         $start = $due?->subMonths($months);
 
-        $completions = CeCompletion::query()
-            ->where('user_id', $licence->user_id)
-            ->where('state_code', $licence->state_code)
-            ->when($start !== null, static fn ($q) => $q->whereDate('completed_on', '>', $start?->toDateString()))
-            ->when($start === null, static fn ($q) => $q->whereDate('completed_on', '>', $today->subMonths($months)->toDateString()))
-            ->orderBy('completed_on')
-            ->get();
+        $after = ($start ?? $today->subMonths($months))->toDateString();
+        $completions = $completions === null
+            ? CeCompletion::query()
+                ->where('user_id', $licence->user_id)
+                ->where('state_code', $licence->state_code)
+                ->whereDate('completed_on', '>', $after)
+                ->orderBy('completed_on')
+                ->get()
+            : $completions
+                ->filter(static fn (CeCompletion $c): bool => $c->user_id === $licence->user_id && $c->state_code === $licence->state_code && $c->completed_on->toDateString() > $after)
+                ->sortBy(static fn (CeCompletion $c): string => $c->completed_on->toDateString())
+                ->values();
 
         // A course taken twice in the period counts once.
         $taken = [];

@@ -31,6 +31,7 @@ use App\Notifications\Centre\Deliveries;
 use App\Services\Authorization\ActiveRole;
 use App\Services\Connections\SyncEngine;
 use App\Services\Integrations\IntegrationSettingsCache;
+use App\Services\StateRules\StateRulesMemo;
 use App\Sso\TestIdentityProvider;
 use App\Studio\Video\FfmpegRenderer;
 use App\Studio\Video\SimulatedRenderer;
@@ -84,6 +85,8 @@ class AppServiceProvider extends ServiceProvider
 
         // The role in use is worked out once per request.
         $this->app->scoped(ActiveRole::class);
+        // State rules read once per request (S23.1).
+        $this->app->scoped(StateRulesMemo::class);
         // Feature flags (A6.2): rollouts remembered for the request; usage counted per request.
         $this->app->scoped(Flags::class);
         $this->app->scoped(FlagUsage::class);

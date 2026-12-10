@@ -29,6 +29,7 @@ use Database\Seeders\Demo\DemoStates;
 use Database\Seeders\Demo\DemoTenantPlans;
 use Database\Seeders\Demo\DemoTenants;
 use Database\Seeders\Demo\DemoVirtualBroker;
+use Database\Seeders\Demo\Journeys\DemoJourneys;
 use Database\Seeders\Demo\Personas;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -110,6 +111,8 @@ final class DemoSeeder extends Seeder
         app(DemoMentoring::class)->seed();
         // Goals and rewards (A13.3a): a brokerage bonus campaign and James's streak.
         app(DemoRewards::class)->seed();
+        // Every role's journey filled in, linked across roles (S23.1).
+        app(DemoJourneys::class)->seed();
     }
 
     private function organisation(string $name): Organisation

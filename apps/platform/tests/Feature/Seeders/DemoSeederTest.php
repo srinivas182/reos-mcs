@@ -22,7 +22,8 @@ it('seeds one verified login for every journey persona', function () {
 
     $personas = Personas::all();
 
-    expect(User::query()->count())->toBe(count($personas));
+    // The personas are the only demo logins; the people around them (S23.1) can't sign in.
+    expect(User::query()->where('email', 'like', '%@'.Personas::DOMAIN)->count())->toBe(count($personas));
 
     foreach ($personas as $persona) {
         $user = User::query()->where('email', $persona->email)->sole();
@@ -46,9 +47,11 @@ it('covers every role with a unique e-mail on the reserved .test domain', functi
 
 it('is safe to run more than once', function () {
     $this->seed(DemoSeeder::class);
+    $people = User::query()->count();
     $this->seed(DemoSeeder::class);
 
-    expect(User::query()->count())->toBe(count(Personas::all()));
+    expect(User::query()->count())->toBe($people)
+        ->and(User::query()->where('email', 'like', '%@'.Personas::DOMAIN)->count())->toBe(count(Personas::all()));
 });
 
 it('lets a seeded persona sign in with the demo password', function () {

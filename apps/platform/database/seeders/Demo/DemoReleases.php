@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Seeders\Demo;
 
+use App\Enums\OrganisationType;
 use App\Features\FlagCatalogue;
 use App\Features\RolloutStage;
 use App\Models\FeatureFlag;
@@ -28,22 +29,25 @@ final readonly class DemoReleases
             ]);
         }
 
-        $loneStar = Organisation::query()->where('name', 'Lone Star Realty')->value('id');
-        $school = Organisation::query()->where('name', 'Texas Realty School')->value('id');
+        // Every demo organisation (S23.1): the preview is a demo of the whole product,
+        // so messages, video rooms, the provider network, recruiting and the
+        // notification centre are on for all of them, for every role that has them.
+        $tenants = Organisation::query()->where('type', '!=', OrganisationType::Platform->value)->orderBy('id')->pluck('id')->all();
 
-        // Messages for the two pilot tenants (usability check 1), still limited by role.
         FeatureFlag::query()->where('key', 'messages')->update([
             'stage' => RolloutStage::Tenants->value,
-            'tenant_ids' => json_encode(array_values(array_filter([$loneStar, $school], is_int(...))), JSON_THROW_ON_ERROR),
-            'roles' => json_encode(['agent', 'broker', 'mentor', 'instructor', 'candidate', 'school_admin'], JSON_THROW_ON_ERROR),
+            'tenant_ids' => json_encode(array_values(array_filter($tenants, is_int(...))), JSON_THROW_ON_ERROR),
+            'roles' => json_encode(['agent', 'broker', 'mentor', 'instructor', 'candidate', 'school_admin', 'provider', 'association_admin'], JSON_THROW_ON_ERROR),
             'stage_changed_at' => now()->subDays(3),
         ]);
 
-        FeatureFlag::query()->where('key', 'video_rooms')->update([
-            'stage' => RolloutStage::Tenants->value,
-            'tenant_ids' => json_encode(array_values(array_filter([$loneStar, $school], is_int(...))), JSON_THROW_ON_ERROR),
-            'stage_changed_at' => now()->subDays(1),
-        ]);
+        foreach (['video_rooms', 'provider_network', 'recruiting_agents', 'notification_centre'] as $key) {
+            FeatureFlag::query()->where('key', $key)->update([
+                'stage' => RolloutStage::Tenants->value,
+                'tenant_ids' => json_encode(array_values(array_filter($tenants, is_int(...))), JSON_THROW_ON_ERROR),
+                'stage_changed_at' => now()->subDays(1),
+            ]);
+        }
 
         $flags = FeatureFlag::query()->whereIn('key', ['messages', 'spanish_ui', 'virtual_broker'])->pluck('id', 'key');
 

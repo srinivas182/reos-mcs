@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { money } from '@/lib/billing';
 import { instructor as instructorRoute } from '@/routes/bookings';
 import type { InstructorOffer } from './types';
+import { topicLabel } from '@/lib/topics';
 
 /** "Mon, Nov 24, 1:00 PM" in the viewer's time zone. */
 export function useSlotText() {
@@ -74,7 +75,11 @@ export function InstructorCard({ offer }: { offer: InstructorOffer }) {
                 ) : null}
             </p>
             {offer.topics.length > 0 ? (
-                <p className="text-sm">{offer.topics.join(' · ')}</p>
+                <p className="text-sm">
+                    {offer.topics
+                        .map((topic) => topicLabel(t, topic))
+                        .join(' · ')}
+                </p>
             ) : null}
         </Link>
     );

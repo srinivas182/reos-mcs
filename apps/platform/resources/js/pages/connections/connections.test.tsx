@@ -12,6 +12,7 @@ const router = vi.hoisted(() => ({
     post: vi.fn(),
     patch: vi.fn(),
     delete: vi.fn(),
+    reload: vi.fn(),
 }));
 
 vi.mock('@inertiajs/react', async (original) => ({
@@ -290,5 +291,65 @@ describe('tool types and order', () => {
                 .toSorted(byNextStep)
                 .map((t) => t.id),
         ).toEqual(['c', 'd', 'a', 'b']);
+    });
+
+    it('connects a key-based tool with an API key, not a sign-in page (S23.1)', async () => {
+        const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+            new Response(
+                JSON.stringify({
+                    connection_id: 9,
+                    authorization_url: null,
+                }),
+                { status: 200 },
+            ),
+        );
+        const user = userEvent.setup();
+        render(
+            <Connections
+                tools={[
+                    tool({
+                        id: 'follow-up-boss',
+                        name: 'Follow Up Boss',
+                        category: 'crm',
+                        group: 'crm',
+                        connects_with: 'api_key',
+                        purpose: 'Contacts, notes and tasks, both ways.',
+                    }),
+                ]}
+                connections={[]}
+            />,
+        );
+
+        const card = screen.getByRole('article', { name: 'Follow Up Boss' });
+        expect(
+            within(card).queryByRole('link', {
+                name: 'Connect Follow Up Boss',
+            }),
+        ).not.toBeInTheDocument();
+        await user.click(
+            within(card).getByRole('button', {
+                name: 'Connect Follow Up Boss',
+            }),
+        );
+        await user.type(
+            within(card).getByLabelText('Your Follow Up Boss API key'),
+            'fka_demo_123',
+        );
+        await user.click(within(card).getByRole('button', { name: 'Connect' }));
+
+        expect(fetchMock).toHaveBeenCalledWith(
+            '/api/v1/connections',
+            expect.objectContaining({
+                method: 'POST',
+                body: JSON.stringify({
+                    integration: 'follow-up-boss',
+                    api_key: 'fka_demo_123',
+                }),
+            }),
+        );
+        expect(toast.success).toHaveBeenCalledWith(
+            'Follow Up Boss is connected.',
+        );
+        fetchMock.mockRestore();
     });
 });

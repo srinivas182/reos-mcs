@@ -1,8 +1,16 @@
+import { router } from '@inertiajs/react';
+import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
 import { CatalogueStatusBadge } from '@/components/catalogue-status-badge';
+import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { postJson } from '@/lib/content';
 import { toolInitials } from '@/lib/tool-initials';
 import { cn } from '@/lib/utils';
+import { store as startConnection } from '@/routes/api/connections';
 import { connect } from '@/routes/connections';
 import type { CatalogueItem, ToolConnection } from '@/types';
 
@@ -26,6 +34,9 @@ const chip =
 export function ToolCard({ tool, connection, onManage, onFollow }: Props) {
     const { t, i18n } = useTranslation();
     const needsSignIn = connection?.status === 'reconnect_needed';
+    // Tools connected with the agent's own API key (Follow Up Boss): a key, not a sign-in page.
+    const usesKey = tool.connects_with === 'api_key';
+    const [keyOpen, setKeyOpen] = useState(false);
 
     const status = connection ? (
         <span
@@ -77,6 +88,19 @@ export function ToolCard({ tool, connection, onManage, onFollow }: Props) {
             // Tools the brokerage owns are connected once, for every agent.
             if (tool.accounts === 'tenant') {
                 return quiet(t('connections.web.brokerage'));
+            }
+
+            if (usesKey) {
+                return keyOpen ? null : (
+                    <Button
+                        onClick={() => setKeyOpen(true)}
+                        aria-label={t('connections.web.connectTool', {
+                            tool: tool.name,
+                        })}
+                    >
+                        {t('connections.library.connect')}
+                    </Button>
+                );
             }
 
             return (
@@ -182,6 +206,83 @@ export function ToolCard({ tool, connection, onManage, onFollow }: Props) {
                 {status}
                 {action}
             </div>
+            {usesKey && keyOpen && !connection ? (
+                <KeyForm tool={tool} onClose={() => setKeyOpen(false)} />
+            ) : null}
         </article>
+    );
+}
+
+/**
+ * Connect a tool with the agent's own API key (Follow Up Boss, B7.2):
+ * checked with the tool at once, then the page reloads with it connected.
+ */
+function KeyForm({
+    tool,
+    onClose,
+}: {
+    tool: CatalogueItem;
+    onClose: () => void;
+}) {
+    const { t } = useTranslation();
+    const id = useId();
+    const [key, setKey] = useState('');
+    const [error, setError] = useState<string | null>(null);
+    const [busy, setBusy] = useState(false);
+
+    return (
+        <form
+            className="grid gap-3 border-t border-border pt-4"
+            onSubmit={(e) => {
+                e.preventDefault();
+                setBusy(true);
+                setError(null);
+                postJson(startConnection().url, {
+                    integration: tool.id,
+                    api_key: key.trim(),
+                })
+                    .then(() => {
+                        toast.success(
+                            t('connections.web.keyConnected', {
+                                tool: tool.name,
+                            }),
+                        );
+                        router.reload();
+                    })
+                    .catch((err: unknown) =>
+                        setError(err instanceof Error ? err.message : null),
+                    )
+                    .finally(() => setBusy(false));
+            }}
+        >
+            <div className="grid gap-2">
+                <Label htmlFor={id}>
+                    {t('connections.web.keyLabel', { tool: tool.name })}
+                </Label>
+                <Input
+                    id={id}
+                    value={key}
+                    autoComplete="off"
+                    spellCheck={false}
+                    required
+                    minLength={4}
+                    aria-invalid={error !== null}
+                    aria-describedby={`${id}-hint`}
+                    onChange={(e) => setKey(e.target.value)}
+                />
+                <p id={`${id}-hint`} className="text-sm text-muted-foreground">
+                    {t('connections.web.keyHint', { tool: tool.name })}
+                </p>
+                <InputError message={error ?? undefined} />
+            </div>
+            <div className="flex flex-wrap gap-3">
+                <Button type="submit" disabled={busy || key.trim().length < 4}>
+                    {t('connections.web.keySave')}
+                </Button>
+                <Button type="button" variant="outline" onClick={onClose}>
+                    {t('connections.web.keyCancel')}
+                </Button>
+            </div>
+        </form>
     );
 }

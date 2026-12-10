@@ -168,7 +168,8 @@ final readonly class LiveClasses
      */
     public function forHost(User $host): array
     {
-        $sessions = VideoSession::query()->where('host_id', $host->id)->where('kind', VideoSession::LIVE_CLASS)
+        // A live-class session without its class (bad data) is left out rather than failing the page.
+        $sessions = VideoSession::query()->where('host_id', $host->id)->where('kind', VideoSession::LIVE_CLASS)->whereHas('liveClass')
             ->where('ends_at', '>=', now()->subDays(30))->with(['host', 'liveClass.course', 'liveClass.approval'])->orderBy('starts_at')->get();
         $rows = [];
 

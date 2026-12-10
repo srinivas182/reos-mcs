@@ -11,6 +11,7 @@ use App\Enums\OrganisationType;
 use App\Integrations\IntegrationMode;
 use App\Models\AssociationMember;
 use App\Models\AssociationMemberSync;
+use App\Models\CeCompletion;
 use App\Models\Licence;
 use App\Models\Organisation;
 use App\Models\User;
@@ -22,6 +23,7 @@ use App\Sso\SsoClaims;
 use App\Sso\SsoProblem;
 use App\Tenancy\Tenancy;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -213,9 +215,10 @@ final readonly class AssociationMembers
         $records = $this->platform(static fn () => AssociationMember::query()->where('organisation_id', $association->id)->where('status', 'active')->orderBy('last_name')->limit(5000)->get());
         $counts = ['done' => 0, 'on_track' => 0, 'behind' => 0, 'overdue' => 0, 'no_licence' => 0, 'not_linked' => 0];
         $rows = [];
+        $inputs = $this->ceInputs($records);
 
         foreach ($records as $m) {
-            [$ce, $req] = $this->ceOf($m, $today);
+            [$ce, $req] = $this->ceOf($m, $today, $inputs);
             $counts[$ce]++;
 
             if ($filter !== null && $filter !== $ce) {
@@ -251,9 +254,10 @@ final readonly class AssociationMembers
         $records = $this->platform(static fn () => ($ids === null ? $query : $query->whereIn('id', $ids))->with('user')->get());
         $sent = 0;
         $skipped = 0;
+        $inputs = $this->ceInputs($records);
 
         foreach ($records as $m) {
-            [$ce, $req] = $this->ceOf($m, $today);
+            [$ce, $req] = $this->ceOf($m, $today, $inputs);
 
             if (! in_array($ce, ['behind', 'overdue', 'on_track'], true) || $req === null || ($ids === null && $ce === 'on_track') || ! Cache::add(self::nudgeKey($association, $m), now()->toIso8601String(), now()->addDays(self::NUDGE_DAYS))) {
                 $skipped++;
@@ -310,16 +314,42 @@ final readonly class AssociationMembers
     }
 
     /**
+     * Each linked member's Texas licence and CE completions, loaded once for
+     * the whole list (two queries, not two per member).
+     *
+     * @param  iterable<AssociationMember>  $records
+     * @return array{licences: Collection<int, Licence>, completions: Collection<int, CeCompletion>}
+     */
+    private function ceInputs(iterable $records): array
+    {
+        $users = [];
+
+        foreach ($records as $m) {
+            if ($m->user_id !== null) {
+                $users[] = $m->user_id;
+            }
+        }
+
+        return $this->platform(static fn (): array => [
+            // The newest active or inactive Texas licence per person.
+            'licences' => Licence::query()->whereIn('user_id', $users)->where('state_code', 'TX')->whereIn('status', [LicenceStatus::Active, LicenceStatus::Inactive])
+                ->orderBy('id')->get()->keyBy('user_id')->toBase(),
+            'completions' => CeCompletion::query()->whereIn('user_id', $users)->where('state_code', 'TX')->orderBy('completed_on')->get()->toBase(),
+        ]);
+    }
+
+    /**
+     * @param  array{licences: Collection<int, Licence>, completions: Collection<int, CeCompletion>}  $inputs
      * @return array{0: 'done'|'on_track'|'behind'|'overdue'|'no_licence'|'not_linked', 1: array{due_on: string|null, days_left: int|null, hours_required: float, hours_done: float, hours_left: float, complete: bool}|null}
      */
-    private function ceOf(AssociationMember $m, CarbonImmutable $today): array
+    private function ceOf(AssociationMember $m, CarbonImmutable $today, array $inputs): array
     {
         if ($m->user_id === null) {
             return ['not_linked', null];
         }
 
-        $licence = $this->platform(static fn () => Licence::query()->where('user_id', $m->user_id)->where('state_code', 'TX')->whereIn('status', [LicenceStatus::Active, LicenceStatus::Inactive])->orderByDesc('id')->first());
-        $req = $licence === null ? null : $this->requirements->for($licence, $today);
+        $licence = $inputs['licences']->get($m->user_id);
+        $req = $licence === null ? null : $this->requirements->for($licence, $today, $inputs['completions']);
 
         if ($req === null) {
             return ['no_licence', null];

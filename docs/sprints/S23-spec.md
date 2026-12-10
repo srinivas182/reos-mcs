@@ -1,0 +1,110 @@
+# Sprint 23: ready to demo, every role
+
+Goal: QA and the Nelle demo find real, linked data on every screen of every role, and nothing in any role's menu fails.
+
+The run on 10 December 2026 opened every menu item for all nine personas (192 pages). It found:
+
+- empty screens for the association, the provider and most of the broker's and agent's menus;
+- menu items that failed: the broker's Team and routing, the instructor's Live classes, and connecting Follow Up Boss;
+- a "Your dashboard is on its way" placeholder on six dashboards.
+
+The QA and demo guides (one PDF per role) are built on this sprint.
+
+## S23.1 Demo data for every role, and the broken items
+
+### As built
+
+**Demo data (`database/seeders/Demo/Journeys`).** Runs after the persona seeders, in story order. Each part checks for its own data first, so `db:seed` is safe to run again.
+
+- **DemoCast.** The people around the personas. They have random passwords, so only the personas can sign in.
+  - Five more Lone Star Realty agents, three of them on Okoye Team.
+  - Three agents at Bayou Realty.
+  - Three of Sofia's classmates.
+  - Agents use the Texas REALTORS® membership simulator's addresses, so the member sync links them.
+  - Their licenses and CE give each Member CE state: done, on track, behind, overdue, and a first renewal.
+  - Linda's agents are on TREC's roster under Lone Star Realty.
+- **DemoAssociationActivity.** Texas REALTORS®:
+  - members synced from the simulator;
+  - three events: a Legal Update I held last month with attendance (its 4 hours are in five members' CE wallets), a free webinar, and a paid CE class;
+  - two programs with members enrolled;
+  - a funded sponsor pool and a 25-seat code for pre-license candidates.
+- **DemoAgentMonth.** James Miller's month:
+  - deals: under contract with the option period ending in two days; an inspection date missed; a listing stuck for six weeks; a new buyer;
+  - six months of closings across the brokerage;
+  - a past open house with five visitors, and the next one booked;
+  - a referral each way;
+  - two farm areas;
+  - a pod with two other agents;
+  - feedback from two agents he closed with.
+- **DemoBrokerageActivity.** Lone Star Realty, the broker's side:
+  - two posts and an agent page waiting for approval;
+  - two agent questions sent on by the virtual broker;
+  - four FAQ entries and three brokerage rules;
+  - a month of the compliance log;
+  - a challenge;
+  - three candidates asking for offers, one of whom has an offer;
+  - two Bayou agents open to a move;
+  - Omar as Dana's second mentee.
+- **DemoCandidateProgress.** Sofia, three weeks into her study:
+  - the diagnostic, a drill most evenings, a national practice test and a full simulation. Answers are chosen, not random, so the history is the same every time. Readiness is about 77%, with a nine-day streak;
+  - the full pre-license package, with no locked lessons;
+  - part-way through the English agency lessons;
+  - last week's report shared with her school;
+  - a streak post in the candidate studio.
+  
+  Her classmates practiced too. Tyler passed and shared it.
+- **DemoTeaching.** Texas Realty School and its instructor:
+  - three student questions waiting for Dr. Hughes;
+  - a live class next week with three students registered;
+  - rated 1-on-1s;
+  - CE reporting: one report confirmed with TREC, one line rejected, and two completions ready;
+  - a school announcement;
+  - Dana's past sessions, with one wrap-up still to send.
+- **DemoProviderNetwork.** Ana Ruiz:
+  - joined as a loan officer, NMLS license checked, live on the Pro plan, profile published;
+  - connected with James and Elena, each of whom reviewed her;
+  - a request waiting from Grace;
+  - her community, with members, a post, a resource and a Q&A next week.
+- **DemoConversations.**
+  - Messages for Sofia, Ana, Paul and Rachel.
+  - An announcement from Texas REALTORS®.
+  - Two beta reports for RealPod HQ, one of them triaged.
+- **DemoReleases.**
+  - Messages, video rooms, the provider network, recruiting and the notification centre are on for every demo organization.
+  - Before, messages were on for the two pilot tenants only, which hid Messages from Ana and Karen.
+
+**Fixes.**
+
+- **Team and routing for the designated broker.** It opens the brokerage's first team (`LeadRouting::team`) instead of a 404. A brokerage without teams still gets a 404.
+- **Live classes for the instructor.** The page left out a live-class session with no class record instead of failing. The old seeder made such a session; it no longer does.
+- **Follow Up Boss on the web.** Tools that connect with an API key show a key form on Connections (`ToolCard`), which posts to `/api/v1/connections`. The old sign-in link now goes back to Connections instead of failing.
+- **The `content` storage disk is defined.** Social posts, studio designs and brand kits write to it. It wasn't configured, so making a post image would have failed on the server. Tests used a fake disk, so they passed.
+- **Stripe.js is allowed** by the content security policy (`script-src https://js.stripe.com`), so the web checkout can load it.
+- **Dashboard placeholder.** "Your dashboard is on its way" is replaced by "Your work" (`RoleShortcuts`): the role's own areas as large tiles, for roles without dashboard cards of their own.
+- **Small fixes:**
+  - Mentor topics show as words ("First deals"), not codes.
+  - A past open house no longer shows a QR code that stopped working.
+  - The content studio no longer checks an empty post when it opens.
+
+**Speed (found by the query budget test with real data).** Each screen below now loads its data in one query per kind, not one per person:
+
+- the oversight board, CE compliance, closings report and morning brief load each agent's team, goal, license, CE completions, deals and activity once for the whole list;
+- Member CE (and the association's reports) does the same for members' licenses and completions;
+- the study plan loads its calendar blocks in one query.
+
+State rules are read once per request (`StateRulesMemo`, scoped, and cleared when a rule is saved or removed).
+
+**Tests.**
+
+- `Seeders/DemoJourneysTest`: each role's data is there and linked, and the cast can't sign in.
+- `Teams/TeamForBrokerTest`.
+- `Connections/KeyToolConnectTest`: the redirect, and that the content disk is defined.
+- Web tests for `RoleShortcuts`, the key form and the closed open house.
+- The security headers test pins Stripe as the only outside script.
+- Existing tests were updated where they counted every user or calendar event.
+
+### Not in this sprint
+
+- **The phone app.** Bottom tabs per role and an installable test build on realpod.app are S23.2.
+- **Ana's "My files" stays empty.** Deal files are shared with transaction coordinators, and Ana is a loan officer.
+- **James's "Team leads" stays empty.** He isn't on a team.

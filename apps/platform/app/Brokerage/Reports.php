@@ -68,7 +68,7 @@ final readonly class Reports
             ->whereBetween('closed_at', [$from, $to])->orderBy('closed_at')->limit(5000)
             ->get(['uuid', 'user_id', 'connection_id', 'source', 'property', 'price', 'closed_at']));
 
-        $teams = [];
+        $teams = $this->oversight->teamsOf($agents->values(), $brokerage);
         $byAgent = [];
         $byTeam = [];
         $byMonth = [];
@@ -82,7 +82,6 @@ final readonly class Reports
                 continue;
             }
 
-            $teams[$agent->id] ??= $this->oversight->teamOf($agent, $brokerage);
             $price = $deal->price ?? 0;
             self::add($byAgent, $agent->id, $price);
             self::add($byTeam, $teams[$agent->id] ?? '', $price);

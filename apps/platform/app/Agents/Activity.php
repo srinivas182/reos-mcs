@@ -32,6 +32,35 @@ final class Activity
             + ContactNote::query()->where('author_id', $user->id)->whereBetween('created_at', [$from->utc(), $to->utc()])->count();
     }
 
+    /**
+     * Conversations plus appointments for many agents at once (the broker's
+     * oversight board): three queries for the whole list, not three each.
+     *
+     * @param  list<int>  $userIds
+     * @return array<int, int> by user id; agents with none are left out
+     */
+    public static function workedMany(array $userIds, CarbonImmutable $from, CarbonImmutable $to): array
+    {
+        $worked = [];
+        $add = static function (iterable $rows) use (&$worked): void {
+            foreach ($rows as $row) {
+                $id = is_numeric($row->who) ? (int) $row->who : 0;
+                $worked[$id] = ($worked[$id] ?? 0) + (is_numeric($row->n) ? (int) $row->n : 0);
+            }
+        };
+
+        $add(ContactActivity::query()->join('contacts', 'contacts.id', '=', 'contact_activities.contact_id')
+            ->where('contacts.owner_type', 'user')->whereIn('contacts.owner_id', $userIds)
+            ->whereIn('contact_activities.kind', ['call', 'email', 'text'])->whereBetween('contact_activities.occurred_at', [$from->utc(), $to->utc()])
+            ->groupBy('contacts.owner_id')->selectRaw('contacts.owner_id as who, count(*) as n')->toBase()->get());
+        $add(ContactNote::query()->whereIn('author_id', $userIds)->whereBetween('created_at', [$from->utc(), $to->utc()])
+            ->groupBy('author_id')->selectRaw('author_id as who, count(*) as n')->toBase()->get());
+        $add(CalendarEvent::query()->whereIn('user_id', $userIds)->whereIn('kind', ['appointment', 'showing'])->where('status', '!=', 'cancelled')
+            ->whereBetween('starts_at', [$from->utc(), $to->utc()])->groupBy('user_id')->selectRaw('user_id as who, count(*) as n')->toBase()->get());
+
+        return $worked;
+    }
+
     public static function appointments(User $user, CarbonImmutable $from, CarbonImmutable $to): int
     {
         return CalendarEvent::query()->where('user_id', $user->id)->whereIn('kind', ['appointment', 'showing'])->where('status', '!=', 'cancelled')

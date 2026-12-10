@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Brokerage;
 
-use App\Authorization\Role;
 use App\Content\CourseStatus;
 use App\Content\CourseType;
 use App\Models\CeCompletion;
@@ -15,10 +14,10 @@ use App\Models\User;
 use App\Notifications\CeBrokerReminder;
 use App\Notifications\CourseAssigned;
 use App\Services\Audit\AuditLogger;
-use App\Services\Authorization\Memberships;
 use App\Services\StateRules\CeRequirements;
 use App\Tenancy\Tenancy;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -37,6 +36,7 @@ use Illuminate\Validation\ValidationException;
  * - **Who:** the designated broker, and office admins and team leaders with
  *   "sponsor agents"; a team leader sees their team.
  *
+ * @phpstan-type Context array{licences: array<int, Licence>, reminded: array<int, string>, assignments: array<int, list<array{course: string, due_on: string|null, done: bool}>>, teams: array<int, string>, completions: \Illuminate\Support\Collection<int, CeCompletion>}
  * @phpstan-type Row array{id: int, name: string, team: string|null, licence: string|null, status: 'done'|'on_track'|'due'|'behind'|'overdue'|'no_licence', due_on: string|null, days_left: int|null, hours_required: float, hours_done: float, hours_left: float, sae: bool, reminded_at: string|null, assignments: list<array{course: string, due_on: string|null, done: bool}>}
  * @phpstan-type Table array{brokerage: string, scope: 'brokerage'|'team', team: string|null, counts: array{agents: int, due: int, done: int}, rows: list<Row>, courses: list<array{id: int, title: string, type: string, hours: string|null}>}
  */
@@ -54,7 +54,6 @@ final readonly class CeCompliance
         private BrokerageAccess $access,
         private BrokerageStaff $staff,
         private Oversight $oversight,
-        private Memberships $memberships,
         private CeRequirements $requirements,
         private Tenancy $tenancy,
         private AuditLogger $audit,
@@ -66,9 +65,11 @@ final readonly class CeCompliance
         $today ??= CarbonImmutable::today();
         [$brokerage, $team] = $this->place($user);
         $rows = [];
+        $agents = $this->oversight->agents($brokerage, $team);
+        $context = $this->context($agents, $brokerage);
 
-        foreach ($this->oversight->agents($brokerage, $team) as $agent) {
-            $rows[] = $this->row($agent, $brokerage, $today);
+        foreach ($agents as $agent) {
+            $rows[] = $this->row($agent, $brokerage, $today, $context);
         }
 
         $order = ['overdue' => 0, 'behind' => 1, 'due' => 2, 'no_licence' => 3, 'on_track' => 4, 'done' => 5];
@@ -97,8 +98,11 @@ final readonly class CeCompliance
         $sent = 0;
         $skipped = 0;
 
-        foreach ($this->oversight->agents($brokerage, $team) as $agent) {
-            $row = $this->row($agent, $brokerage, $today);
+        $agents = $this->oversight->agents($brokerage, $team);
+        $context = $this->context($agents, $brokerage);
+
+        foreach ($agents as $agent) {
+            $row = $this->row($agent, $brokerage, $today, $context);
 
             if (! in_array($row['status'], self::DUE, true)) {
                 continue;
@@ -135,8 +139,9 @@ final readonly class CeCompliance
         $course = Course::query()->where('status', CourseStatus::Live)->where(static fn ($q) => $q->whereNull('organisation_id')->orWhere('organisation_id', $brokerage->id))->find($courseId)
             ?? throw ValidationException::withMessages(['course' => __('brokerage.ce.assign.errors.course')]);
         $mine = $this->oversight->agents($brokerage, $team)->keyBy('id');
+        $context = $this->context($mine, $brokerage);
         $targets = $agents === 'due'
-            ? $mine->filter(fn (User $a): bool => in_array($this->row($a, $brokerage, $today)['status'], self::DUE, true))
+            ? $mine->filter(fn (User $a): bool => in_array($this->row($a, $brokerage, $today, $context)['status'], self::DUE, true))
             : $mine->only($agents);
 
         if ($targets->isEmpty()) {
@@ -184,16 +189,57 @@ final readonly class CeCompliance
         return [$brokerage, $team];
     }
 
-    /** @return Row */
-    private function row(User $agent, Organisation $brokerage, CarbonImmutable $today): array
+    /**
+     * Every agent's licence, CE completions, last reminder, assigned courses
+     * and team, loaded once for the table rather than per agent.
+     *
+     * @param  Collection<int, User>  $agents
+     * @return Context
+     */
+    private function context(Collection $agents, Organisation $brokerage): array
     {
+        $ids = $agents->pluck('id')->all();
         $state = ($brokerage->states ?? [])[0] ?? 'TX';
-        $licence = Licence::query()->where('user_id', $agent->id)->where('state_code', $state)->first();
-        $ce = $licence === null ? null : $this->requirements->for($licence, $today);
-        $reminded = $this->tenancy->run($brokerage->id, static fn (): mixed => DB::table('ce_broker_reminders')->where('organisation_id', $brokerage->id)->where('user_id', $agent->id)->max('sent_at'));
-        $assignments = $this->tenancy->run($brokerage->id, static fn () => DB::table('course_assignments')->join('courses', 'courses.id', '=', 'course_assignments.course_id')
-            ->where('course_assignments.organisation_id', $brokerage->id)->where('course_assignments.user_id', $agent->id)
-            ->orderBy('course_assignments.id')->get(['courses.title', 'course_assignments.due_on', 'course_assignments.completed_at']));
+        $licences = [];
+
+        foreach (Licence::query()->whereIn('user_id', $ids)->where('state_code', $state)->orderByDesc('id')->get() as $licence) {
+            $licences[$licence->user_id] ??= $licence;
+        }
+
+        $reminded = [];
+
+        foreach ($this->tenancy->run($brokerage->id, static fn () => DB::table('ce_broker_reminders')->where('organisation_id', $brokerage->id)->whereIn('user_id', $ids)
+            ->groupBy('user_id')->selectRaw('user_id, max(sent_at) as sent_at')->get()) as $r) {
+            if (is_numeric($r->user_id) && is_string($r->sent_at)) {
+                $reminded[(int) $r->user_id] = $r->sent_at;
+            }
+        }
+
+        $assignments = [];
+
+        foreach ($this->tenancy->run($brokerage->id, static fn () => DB::table('course_assignments')->join('courses', 'courses.id', '=', 'course_assignments.course_id')
+            ->where('course_assignments.organisation_id', $brokerage->id)->whereIn('course_assignments.user_id', $ids)
+            ->orderBy('course_assignments.id')->get(['course_assignments.user_id', 'courses.title', 'course_assignments.due_on', 'course_assignments.completed_at'])) as $a) {
+            $assignments[is_numeric($a->user_id) ? (int) $a->user_id : 0][] = [
+                'course' => is_string($a->title) ? $a->title : '', 'due_on' => is_string($a->due_on) ? substr($a->due_on, 0, 10) : null, 'done' => $a->completed_at !== null,
+            ];
+        }
+
+        return [
+            'licences' => $licences, 'reminded' => $reminded, 'assignments' => $assignments, 'teams' => $this->oversight->teamsOf($agents, $brokerage),
+            'completions' => CeCompletion::query()->whereIn('user_id', $ids)->orderBy('completed_on')->get()->toBase(),
+        ];
+    }
+
+    /**
+     * @param  Context  $context
+     * @return Row
+     */
+    private function row(User $agent, Organisation $brokerage, CarbonImmutable $today, array $context): array
+    {
+        $licence = $context['licences'][$agent->id] ?? null;
+        $ce = $licence === null ? null : $this->requirements->for($licence, $today, $context['completions']);
+        $reminded = $context['reminded'][$agent->id] ?? null;
         $status = match (true) {
             $ce === null => 'no_licence',
             $ce['complete'] => 'done',
@@ -204,25 +250,12 @@ final readonly class CeCompliance
         };
 
         return [
-            'id' => $agent->id, 'name' => (string) $agent->name, 'team' => $this->teamName($agent, $brokerage), 'licence' => $licence?->number, 'status' => $status,
+            'id' => $agent->id, 'name' => (string) $agent->name, 'team' => $context['teams'][$agent->id] ?? null, 'licence' => $licence?->number, 'status' => $status,
             'due_on' => $ce['due_on'] ?? null, 'days_left' => $ce['days_left'] ?? null,
             'hours_required' => (float) ($ce['hours_required'] ?? 0), 'hours_done' => (float) ($ce['hours_done'] ?? 0), 'hours_left' => (float) ($ce['hours_left'] ?? 0),
             'sae' => (bool) ($ce['first_renewal'] ?? false),
             'reminded_at' => is_string($reminded) ? CarbonImmutable::parse($reminded)->toIso8601String() : null,
-            'assignments' => array_values($assignments->map(static fn (object $a): array => [
-                'course' => (string) $a->title, 'due_on' => is_string($a->due_on) ? substr($a->due_on, 0, 10) : null, 'done' => $a->completed_at !== null,
-            ])->all()),
+            'assignments' => $context['assignments'][$agent->id] ?? [],
         ];
-    }
-
-    private function teamName(User $agent, Organisation $brokerage): ?string
-    {
-        foreach ($this->memberships->of($agent) as $m) {
-            if ($m->role === Role::Agent && $m->organisation->parent_id === $brokerage->id) {
-                return $m->organisation->name;
-            }
-        }
-
-        return null;
     }
 }

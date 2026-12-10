@@ -76,7 +76,8 @@ final class SecurityHeaders
 
         return implode('; ', array_filter([
             "default-src 'self'",
-            "script-src 'self' 'nonce-{$nonce}'{$dev}",
+            // Stripe.js for card payments on the web checkout (it must load from Stripe; S23.1).
+            "script-src 'self' 'nonce-{$nonce}' https://js.stripe.com{$dev}",
             "style-src 'self' 'unsafe-inline'{$dev}",
             "img-src 'self' data: blob: https:",
             "media-src 'self' blob: https:",

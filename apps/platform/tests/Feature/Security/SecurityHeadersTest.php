@@ -15,7 +15,10 @@ it('sends a nonce-based policy whose nonce the page’s own scripts carry', func
 
     expect($policy)->toContain("default-src 'self'", "object-src 'none'", "frame-ancestors 'self'", "base-uri 'self'")
         ->and(preg_match("/script-src 'self' 'nonce-([A-Za-z0-9]+)'/", $policy, $m))->toBe(1)
-        ->and($policy)->not->toMatch("/script-src[^;]*'unsafe-(inline|eval)'/");
+        ->and($policy)->not->toMatch("/script-src[^;]*'unsafe-(inline|eval)'/")
+        // Stripe.js loads from Stripe for the web checkout, and nothing else from outside.
+        ->and(preg_match('/script-src ([^;]*)/', $policy, $src))->toBe(1)
+        ->and(array_values(array_filter(explode(' ', $src[1]), static fn (string $s): bool => str_starts_with($s, 'http'))))->toBe(['https://js.stripe.com']);
     // The theme script and every Vite tag carry this request's nonce.
     expect($response->getContent())->toContain('<script nonce="'.$m[1].'"');
 
