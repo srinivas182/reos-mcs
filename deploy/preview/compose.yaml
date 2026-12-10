@@ -28,17 +28,26 @@ services:
       timeout: 5s
       retries: 12
 
+  # The base image's own health check asks FrankenPHP's admin port, which
+  # only the web role runs; the other roles are checked by what they do.
   worker:
     <<: *app
     command: ['worker']
+    healthcheck: { disable: true }
 
   scheduler:
     <<: *app
     command: ['scheduler']
+    healthcheck: { disable: true }
 
   reverb:
     <<: *app
     command: ['reverb']
+    healthcheck:
+      test: ['CMD', 'php', '-r', "exit(@fsockopen('127.0.0.1', 8080) === false ? 1 : 0);"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
 
   # Routes the one public host: WebSockets to Reverb, everything else to the app.
   caddy:
