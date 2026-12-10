@@ -781,7 +781,15 @@
         "school": "Welcome back to your school.",
         "provider_business": "Welcome back to your business on RealPod.",
         "team": "Welcome back to your team's learning and business hub."
-      }
+      },
+      "introBack": "Pick up where you left off, on the web or in the app.",
+      "introNew": "Learning, licensing and running your business in one place, in English and Spanish.",
+      "points": {
+        "learn": "Courses, hours and exam readiness",
+        "comply": "CE, license dates and ad checks",
+        "work": "Clients, approvals and messages"
+      },
+      "pointsLabel": "In your account"
     },
     "common": {
       "email": "Email",

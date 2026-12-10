@@ -781,7 +781,15 @@
         "school": "Bienvenido de nuevo a su escuela.",
         "provider_business": "Bienvenido de nuevo a su negocio en RealPod.",
         "team": "Bienvenido de nuevo al centro de aprendizaje y negocios de su equipo."
-      }
+      },
+      "introBack": "Continúe donde lo dejó, en la web o en la app.",
+      "introNew": "Aprendizaje, licencia y su negocio en un solo lugar, en inglés y español.",
+      "points": {
+        "learn": "Cursos, horas y preparación para el examen",
+        "comply": "CE, fechas de licencia y revisión de anuncios",
+        "work": "Clientes, aprobaciones y mensajes"
+      },
+      "pointsLabel": "En su cuenta"
     },
     "common": {
       "email": "Correo electrónico",

@@ -1,4 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
+import { BookOpen, MessageSquare, ShieldCheck } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { BrandMark } from '@/components/brand-mark';
 import { BrandStyle } from '@/components/brand-style';
@@ -43,30 +44,90 @@ export default function AuthSplitLayout({
     );
 
     return (
-        <div className="grid min-h-dvh bg-background lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        <div className="grid min-h-dvh items-start bg-background lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
             <BrandStyle palette={brand?.palette ?? null} />
-            <aside className="relative hidden flex-col justify-between bg-reos-hero-bg p-12 text-reos-hero-text lg:flex">
+            <aside className="relative hidden overflow-hidden bg-reos-hero-bg text-reos-hero-text lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:justify-between lg:p-12">
+                {/* A faint plat map: lots along a street and a cul-de-sac (S22). */}
+                <svg
+                    aria-hidden
+                    viewBox="0 0 600 600"
+                    className="pointer-events-none absolute -right-24 -bottom-24 h-[75%] text-reos-hero-muted/15"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                >
+                    {[0, 1, 2, 3, 4].map((i) => (
+                        <g key={i}>
+                            <rect
+                                x={60 + i * 88}
+                                y="60"
+                                width="82"
+                                height="190"
+                            />
+                            <rect
+                                x={60 + i * 88}
+                                y="330"
+                                width="82"
+                                height="190"
+                            />
+                        </g>
+                    ))}
+                    <path d="M0 290 H520 a60 60 0 1 0 0 1" strokeWidth="3" />
+                </svg>
                 <Link
                     href={home()}
-                    className="flex items-center gap-3 text-lg font-semibold"
+                    className="relative flex items-center gap-3 text-lg font-semibold"
                 >
                     {mark}
                 </Link>
-                <div className="max-w-xl space-y-4">
-                    <p className="text-5xl leading-[1.08] font-bold tracking-tight text-balance">
-                        {newcomer
-                            ? t('signIn.brand.welcomeNew')
-                            : brand
-                              ? t(`signIn.brand.welcome.${brand.type}`)
-                              : t('signIn.brand.welcomeBack')}
-                    </p>
-                    {host ? (
-                        <p className="text-lg text-reos-hero-muted">{host}</p>
-                    ) : null}
+                <div className="relative max-w-xl space-y-8">
+                    <div className="space-y-4">
+                        <p className="font-display text-5xl leading-[1.05] font-semibold tracking-[-0.02em] text-balance">
+                            {newcomer
+                                ? t('signIn.brand.welcomeNew')
+                                : brand
+                                  ? t(`signIn.brand.welcome.${brand.type}`)
+                                  : t('signIn.brand.welcomeBack')}
+                        </p>
+                        <p className="text-lg text-reos-hero-muted">
+                            {newcomer
+                                ? t('signIn.brand.introNew')
+                                : t('signIn.brand.introBack')}
+                        </p>
+                    </div>
+                    <ul
+                        aria-label={t('signIn.brand.pointsLabel')}
+                        className="space-y-4 border-t border-reos-hero-muted/25 pt-8"
+                    >
+                        {(
+                            [
+                                ['learn', BookOpen],
+                                ['comply', ShieldCheck],
+                                ['work', MessageSquare],
+                            ] as const
+                        ).map(([key, Icon]) => (
+                            <li
+                                key={key}
+                                className="flex items-center gap-4 text-lg"
+                            >
+                                <span className="flex size-10 shrink-0 items-center justify-center rounded-reos-md bg-reos-hero-text/10">
+                                    <Icon aria-hidden className="size-5" />
+                                </span>
+                                {t(`signIn.brand.points.${key}`)}
+                            </li>
+                        ))}
+                    </ul>
                 </div>
+                {host ? (
+                    <p className="relative text-base text-reos-hero-muted">
+                        {host}
+                    </p>
+                ) : (
+                    <span />
+                )}
             </aside>
 
-            <main className="flex items-center justify-center px-4 py-10 sm:px-8">
+            <main className="flex min-h-dvh items-center justify-center px-4 py-10 sm:px-8">
                 <div className="w-full max-w-md space-y-8">
                     <Link
                         href={home()}
