@@ -10261,6 +10261,7 @@
     "tenants.audit.actions.course.status_changed": "Changed a course's status",
     "tenants.audit.actions.course.updated": "Changed a course",
     "tenants.audit.actions.daily_goals.updated": "Daily goals changed",
+    "tenants.audit.actions.demo.passwords_changed": "Changed the demo accounts’ password",
     "tenants.audit.actions.domain.added": "Added a custom domain",
     "tenants.audit.actions.domain.checked": "Checked the custom domain",
     "tenants.audit.actions.domain.removed": "Removed the custom domain",

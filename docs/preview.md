@@ -83,6 +83,7 @@ The `preview` profile points the app at `https://staging.realpod.app`.
 
 ## 6. Resetting and removing
 
+- **New demo password without a wipe:** `cd deploy/preview && docker compose exec web php artisan reos:demo:password` asks for it twice (hidden) and sets it on every demo account. Update `REOS_DEMO_PASSWORD` in `.env` too if you'll reset later.
 - `deploy/preview/bin/reset.sh` wipes everything back to the personas. It asks first. Run `bin/pilots.sh` again afterwards.
 - **After Sprint 7:**
   - run `docker compose -f deploy/preview/compose.yaml down -v` on the server;

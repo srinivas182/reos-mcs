@@ -10261,6 +10261,7 @@
     "tenants.audit.actions.course.status_changed": "Cambió el estado de un curso",
     "tenants.audit.actions.course.updated": "Cambió un curso",
     "tenants.audit.actions.daily_goals.updated": "Metas diarias cambiadas",
+    "tenants.audit.actions.demo.passwords_changed": "Cambió la contraseña de las cuentas de demostración",
     "tenants.audit.actions.domain.added": "Agregó un dominio propio",
     "tenants.audit.actions.domain.checked": "Revisó el dominio propio",
     "tenants.audit.actions.domain.removed": "Quitó el dominio propio",

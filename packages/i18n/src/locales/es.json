@@ -2651,7 +2651,8 @@
         "site.post_published": "Publicó una publicación del blog",
         "site.post_removed": "Quitó una publicación del blog",
         "site.post_restored": "Recuperó una publicación del blog",
-        "site.lead_updated": "Actualizó una solicitud del sitio web"
+        "site.lead_updated": "Actualizó una solicitud del sitio web",
+        "demo.passwords_changed": "Cambió la contraseña de las cuentas de demostración"
       }
     }
   },

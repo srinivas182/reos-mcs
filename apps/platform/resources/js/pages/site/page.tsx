@@ -18,8 +18,11 @@ type Props = {
     plans: Record<string, SitePlan[]>;
     /** Uploaded photos the sections show, by id (A22.3). */
     media?: Record<string, SiteMedia>;
-    /** Set when a super admin previews a draft from the website builder (A22.2). */
-    preview?: { back: string };
+    /**
+     * Set when a super admin previews a draft from the website builder (A22.2).
+     * Not "preview": that shared prop is the preview server's banner (P7.0).
+     */
+    draftPreview?: { back: string };
 };
 
 /**
@@ -32,7 +35,7 @@ export default function SitePage({
     blocks,
     plans,
     media,
-    preview,
+    draftPreview,
 }: Props) {
     const { t, i18n } = useTranslation();
     const { liveStates, flash } = usePage().props;
@@ -48,7 +51,7 @@ export default function SitePage({
                 <meta property="og:title" content={title} />
                 <meta property="og:description" content={description} />
             </Head>
-            {preview ? (
+            {draftPreview ? (
                 <div
                     role="status"
                     className="sticky top-0 z-50 flex flex-wrap items-center justify-center gap-3 bg-reos-site-ink px-4 py-3 text-reos-on-site-ink"
@@ -57,7 +60,7 @@ export default function SitePage({
                         {t('website.admin.previewBanner')}
                     </span>
                     <Button asChild size="sm" variant="secondary">
-                        <a href={preview.back}>
+                        <a href={draftPreview.back}>
                             {t('website.admin.previewBack')}
                         </a>
                     </Button>
