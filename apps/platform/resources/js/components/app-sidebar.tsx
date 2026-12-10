@@ -55,10 +55,10 @@ export function AppSidebar() {
     const currentGroup = items.find((entry) =>
         isCurrentOrParentUrl(entry.section ?? entry.href),
     )?.group;
-    // Every group starts open; a group someone closes stays closed, except
-    // the one holding the current page, which always shows.
-    const [closedGroups, setClosedGroups] = useState<Set<NavGroup>>(
-        () => new Set(readClosedGroups()),
+    // Groups start closed except the one holding the current page, which
+    // always shows; a group someone opens stays open.
+    const [openedGroups, setOpenedGroups] = useState<Set<NavGroup>>(
+        () => new Set(readOpenedGroups()),
     );
     const openGroups = new Set<NavGroup>(
         groups
@@ -66,18 +66,18 @@ export function AppSidebar() {
             .filter(
                 (group): group is NavGroup =>
                     group !== null &&
-                    (group === currentGroup || !closedGroups.has(group)),
+                    (group === currentGroup || openedGroups.has(group)),
             ),
     );
     const toggleGroup = (group: NavGroup) => {
-        const next = new Set(closedGroups);
+        const next = new Set(openedGroups);
         if (openGroups.has(group)) {
-            next.add(group);
-        } else {
             next.delete(group);
+        } else {
+            next.add(group);
         }
-        setClosedGroups(next);
-        saveClosedGroups([...next]);
+        setOpenedGroups(next);
+        saveOpenedGroups([...next]);
     };
 
     const renderEntry = (entry: BuiltNavItem) => {
@@ -178,11 +178,11 @@ export function AppSidebar() {
     );
 }
 
-const CLOSED_GROUPS_KEY = 'reos.nav.closedGroups';
+const OPENED_GROUPS_KEY = 'reos.nav.openedGroups';
 
-function readClosedGroups(): NavGroup[] {
+function readOpenedGroups(): NavGroup[] {
     try {
-        const raw = window.localStorage.getItem(CLOSED_GROUPS_KEY);
+        const raw = window.localStorage.getItem(OPENED_GROUPS_KEY);
         const value: unknown = raw ? JSON.parse(raw) : [];
 
         return Array.isArray(value) ? (value as NavGroup[]) : [];
@@ -191,9 +191,9 @@ function readClosedGroups(): NavGroup[] {
     }
 }
 
-function saveClosedGroups(groups: NavGroup[]): void {
+function saveOpenedGroups(groups: NavGroup[]): void {
     try {
-        window.localStorage.setItem(CLOSED_GROUPS_KEY, JSON.stringify(groups));
+        window.localStorage.setItem(OPENED_GROUPS_KEY, JSON.stringify(groups));
     } catch {
         // Private browsing or storage off: groups simply start as they are.
     }

@@ -81,20 +81,18 @@ describe('AppSidebar groups', () => {
     beforeEach(() => window.localStorage.clear());
     afterEach(() => window.localStorage.clear());
 
-    it('starts with every group open, so every page is one click away', () => {
+    it("opens the current page's group and keeps the others closed", () => {
         show();
 
-        for (const name of [
-            'Tenants',
-            'Content and approvals',
-            'Integrations',
-            'Moderation',
-        ]) {
-            expect(screen.getByRole('link', { name })).toBeInTheDocument();
-        }
+        expect(
+            screen.getByRole('link', { name: 'Content and approvals' }),
+        ).toBeInTheDocument();
+        expect(
+            screen.queryByRole('link', { name: 'Tenants' }),
+        ).not.toBeInTheDocument();
     });
 
-    it('keeps a closed group closed, but always shows the group of the current page', async () => {
+    it('remembers a group someone opens, and never hides the current page', async () => {
         const user = userEvent.setup();
         show();
 
@@ -104,13 +102,13 @@ describe('AppSidebar groups', () => {
         );
 
         expect(
-            screen.queryByRole('link', { name: 'Integrations' }),
-        ).not.toBeInTheDocument();
+            screen.getByRole('link', { name: 'Integrations' }),
+        ).toBeInTheDocument();
         // Content and approvals is the current page, so its group stays open.
         expect(
             screen.getByRole('link', { name: 'Content and approvals' }),
         ).toBeInTheDocument();
-        expect(window.localStorage.getItem('reos.nav.closedGroups')).toContain(
+        expect(window.localStorage.getItem('reos.nav.openedGroups')).toContain(
             'platform',
         );
     });
