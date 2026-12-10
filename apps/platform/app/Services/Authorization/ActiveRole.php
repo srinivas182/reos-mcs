@@ -12,6 +12,7 @@ use App\Identity\WebDevice;
 use App\Models\PersonalAccessToken;
 use App\Models\User;
 use App\Services\Tenancy\SupportAccess;
+use App\Support\Preview;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -140,9 +141,14 @@ final class ActiveRole
         return $user->id.':'.spl_object_id(request());
     }
 
+    /**
+     * Admin roles need two-step, except on a preview server (testing with demo
+     * data; Preview::on() is never true in production, whatever is set), so
+     * testers can reach every back office without an authenticator app.
+     */
     private function blocked(User $user, Membership $membership): bool
     {
-        return $membership->role->isAdmin() && ! self::hasTwoStep($user);
+        return $membership->role->isAdmin() && ! self::hasTwoStep($user) && ! Preview::on();
     }
 
     /** The phone app's device (from its token) or the browser's cookie. */

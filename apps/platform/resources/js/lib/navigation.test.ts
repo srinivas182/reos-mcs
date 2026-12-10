@@ -14,19 +14,23 @@ describe('roleNavigation (web journey, Navigation by role)', () => {
             ['people', '/admin/people'],
             ['states', '/admin/states'],
             ['contentAndApprovals', '/admin/content'],
-            ['integrations', '/admin/integrations'],
-            ['paymentGateways', '/admin/gateways'],
             ['plansAndPricing', '/admin/plans'],
             ['website', '/admin/website'],
             ['providerCategories', '/admin/provider-categories'],
-            ['aiAndCredits', '/admin/ai'],
             ['pointsRates', '/admin/points'],
+            ['integrations', '/admin/integrations'],
+            ['paymentGateways', '/admin/gateways'],
+            ['aiAndCredits', '/admin/ai'],
             ['featuresAndReleases', '/admin/features'],
             ['platformHealth', '/admin/health'],
             ['complianceAndAudit', '/admin/compliance'],
             ['moderation', '/admin/moderation'],
             ['betaFixList', '/admin/beta'],
         ]);
+        // Grouped into four areas, in that order (S22).
+        expect([
+            ...new Set(roleNavigation('super_admin').map((item) => item.group)),
+        ]).toEqual(['customers', 'catalogue', 'platform', 'trust']);
     });
 
     it('gives mentors Earnings, like instructors', () => {
