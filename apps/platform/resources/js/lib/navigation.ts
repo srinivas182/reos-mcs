@@ -261,7 +261,15 @@ export type RoleNavItem = {
     href: NonNullable<InertiaLinkProps['href']> | null;
     /** Highlight the item for every page under this path (default: href). */
     section?: string;
+    /** For long menus (super admin): the labelled, collapsible group it sits in. */
+    group?: NavGroup;
 };
+
+/** Groups of the super admin's menu, so the back office reads as a few areas (S22). */
+export type NavGroup = 'customers' | 'catalogue' | 'platform' | 'trust';
+
+const inGroup = (group: NavGroup, entries: RoleNavItem[]): RoleNavItem[] =>
+    entries.map((entry) => ({ ...entry, group }));
 
 const item = (
     label: NavLabel,
@@ -651,43 +659,66 @@ export function roleNavigation(
             ),
         ],
         super_admin: [
-            item('overview', House, dashboard()),
-            item('tenants', Building2, tenantsIndex()),
-            item('people', Users, people()),
-            item('states', MapIcon, states()),
-            item(
-                'contentAndApprovals',
-                BookOpen,
-                contentIndex(),
-                '/admin/content',
-            ),
-            item('integrations', Plug, integrations()),
-            item('paymentGateways', CreditCard, gateways(), '/admin/gateways'),
-            item('plansAndPricing', Tag, plans(), '/admin/plans'),
-            // realpod.app's pages and the website builder (S22).
-            item('website', Globe, websiteIndex(), '/admin/website'),
-            item(
-                'providerCategories',
-                LayoutGrid,
-                providerCategories(),
-                '/admin/provider-categories',
-            ),
-            item('aiAndCredits', Sparkles, aiSettings(), '/admin/ai'),
-            // What daily goals earn (A13.3a).
-            item('pointsRates', Gift, pointsRates(), '/admin/points'),
-            item(
-                'featuresAndReleases',
-                Flag,
-                featuresIndex(),
-                '/admin/features',
-            ),
-            // Services, queues, errors, integrations and alerts (B18.2).
-            item('platformHealth', Activity, platformHealth(), '/admin/health'),
-            item('complianceAndAudit', ShieldCheck, complianceIndex()),
-            // Reported reviews and feedback (B18.1a).
-            item('moderation', Flag, moderationIndex(), '/admin/moderation'),
-            // Problems reported in the closed beta, triaged daily (B19.4).
-            item('betaFixList', LifeBuoy, betaIndex(), '/admin/beta'),
+            ...inGroup('customers', [
+                item('overview', House, dashboard()),
+                item('tenants', Building2, tenantsIndex()),
+                item('people', Users, people()),
+                item('states', MapIcon, states()),
+            ]),
+            ...inGroup('catalogue', [
+                item(
+                    'contentAndApprovals',
+                    BookOpen,
+                    contentIndex(),
+                    '/admin/content',
+                ),
+                item('plansAndPricing', Tag, plans(), '/admin/plans'),
+                // realpod.app's pages and the website builder (S22).
+                item('website', Globe, websiteIndex(), '/admin/website'),
+                item(
+                    'providerCategories',
+                    LayoutGrid,
+                    providerCategories(),
+                    '/admin/provider-categories',
+                ),
+                // What daily goals earn (A13.3a).
+                item('pointsRates', Gift, pointsRates(), '/admin/points'),
+            ]),
+            ...inGroup('platform', [
+                item('integrations', Plug, integrations()),
+                item(
+                    'paymentGateways',
+                    CreditCard,
+                    gateways(),
+                    '/admin/gateways',
+                ),
+                item('aiAndCredits', Sparkles, aiSettings(), '/admin/ai'),
+                item(
+                    'featuresAndReleases',
+                    Flag,
+                    featuresIndex(),
+                    '/admin/features',
+                ),
+                // Services, queues, errors, integrations and alerts (B18.2).
+                item(
+                    'platformHealth',
+                    Activity,
+                    platformHealth(),
+                    '/admin/health',
+                ),
+            ]),
+            ...inGroup('trust', [
+                item('complianceAndAudit', ShieldCheck, complianceIndex()),
+                // Reported reviews and feedback (B18.1a).
+                item(
+                    'moderation',
+                    Flag,
+                    moderationIndex(),
+                    '/admin/moderation',
+                ),
+                // Problems reported in the closed beta, triaged daily (B19.4).
+                item('betaFixList', LifeBuoy, betaIndex(), '/admin/beta'),
+            ]),
         ],
     };
 

@@ -126,7 +126,13 @@
     "moderation": "Moderation",
     "platformHealth": "Platform health",
     "betaFixList": "Beta fix list",
-    "website": "Website"
+    "website": "Website",
+    "groups": {
+      "customers": "Customers",
+      "catalogue": "Catalog and website",
+      "platform": "Platform",
+      "trust": "Trust and safety"
+    }
   },
   "tour": {
     "stepOf": "Step {{step}} of {{total}}",

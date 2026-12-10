@@ -1,4 +1,6 @@
 import { Link, usePage } from '@inertiajs/react';
+import { ChevronDown } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
     Sidebar,
@@ -10,7 +12,11 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { useCurrentUrl } from '@/hooks/use-current-url';
-import { roleNavigation } from '@/lib/navigation';
+import {
+    roleNavigation,
+    type BuiltNavItem,
+    type NavGroup,
+} from '@/lib/navigation';
 import { activeMembership } from '@/lib/roles';
 import { cn } from '@/lib/utils';
 import { dashboard } from '@/routes';
@@ -33,6 +39,83 @@ export function AppSidebar() {
     const showOrganisation =
         organisation !== undefined &&
         (organisation.type !== 'platform' || current?.role === 'super_admin');
+
+    // Long menus (super admin) come in labelled groups; the group holding the
+    // current page is open, and each group remembers being opened or closed.
+    const groups: { group: NavGroup | null; entries: BuiltNavItem[] }[] = [];
+    for (const entry of items) {
+        const group = entry.group ?? null;
+        const last = groups[groups.length - 1];
+        if (last && last.group === group) {
+            last.entries.push(entry);
+        } else {
+            groups.push({ group, entries: [entry] });
+        }
+    }
+    const currentGroup = items.find((entry) =>
+        isCurrentOrParentUrl(entry.section ?? entry.href),
+    )?.group;
+    const [openGroups, setOpenGroups] = useState<Set<NavGroup>>(() => {
+        const open = new Set<NavGroup>(readOpenGroups());
+        if (currentGroup) {
+            open.add(currentGroup);
+        }
+        if (open.size === 0) {
+            open.add('customers');
+        }
+
+        return open;
+    });
+    const toggleGroup = (group: NavGroup) => {
+        const next = new Set(openGroups);
+        if (next.has(group)) {
+            next.delete(group);
+        } else {
+            next.add(group);
+        }
+        setOpenGroups(next);
+        saveOpenGroups([...next]);
+    };
+
+    const renderEntry = (entry: BuiltNavItem) => {
+        const active = isCurrentOrParentUrl(entry.section ?? entry.href);
+
+        return (
+            <SidebarMenuItem key={entry.label}>
+                <SidebarMenuButton
+                    asChild
+                    isActive={active}
+                    className={cn(
+                        'h-12 gap-3 rounded-reos-md px-3 text-base text-sidebar-foreground [&>svg]:size-5',
+                        'data-[active=true]:bg-sidebar-primary data-[active=true]:text-sidebar-primary-foreground',
+                    )}
+                >
+                    <Link
+                        href={entry.href}
+                        prefetch
+                        aria-current={active ? 'page' : undefined}
+                    >
+                        <entry.icon aria-hidden />
+                        <span className="flex-1">
+                            {t(`nav.${entry.label}`)}
+                        </span>
+                        {entry.label === 'messages' &&
+                        messages !== null &&
+                        messages.unread > 0 ? (
+                            <span
+                                className="rounded-full bg-reos-tone-danger-fg px-2 text-sm font-semibold text-background"
+                                aria-label={t('messages.unreadCount', {
+                                    count: messages.unread,
+                                })}
+                            >
+                                {messages.unread}
+                            </span>
+                        ) : null}
+                    </Link>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
+        );
+    };
 
     return (
         <Sidebar collapsible="offcanvas" variant="sidebar">
@@ -66,60 +149,90 @@ export function AppSidebar() {
                 ) : null}
             </SidebarHeader>
 
-            <SidebarContent>
-                <SidebarGroup className="px-3">
+            <SidebarContent className="[scrollbar-width:thin] [scrollbar-color:var(--sidebar-accent)_transparent]">
+                <SidebarGroup className="px-3 pb-6">
                     <nav aria-label={t('nav.mainMenu')}>
-                        <SidebarMenu className="gap-1">
-                            {items.map((entry) => {
-                                const active = isCurrentOrParentUrl(
-                                    entry.section ?? entry.href,
-                                );
-
-                                return (
-                                    <SidebarMenuItem key={entry.label}>
-                                        <SidebarMenuButton
-                                            asChild
-                                            isActive={active}
-                                            className={cn(
-                                                'h-12 gap-3 rounded-reos-md px-3 text-base text-sidebar-foreground [&>svg]:size-5',
-                                                'data-[active=true]:bg-sidebar-primary data-[active=true]:text-sidebar-primary-foreground',
-                                            )}
-                                        >
-                                            <Link
-                                                href={entry.href}
-                                                prefetch
-                                                aria-current={
-                                                    active ? 'page' : undefined
-                                                }
-                                            >
-                                                <entry.icon aria-hidden />
-                                                <span className="flex-1">
-                                                    {t(`nav.${entry.label}`)}
-                                                </span>
-                                                {entry.label === 'messages' &&
-                                                messages !== null &&
-                                                messages.unread > 0 ? (
-                                                    <span
-                                                        className="rounded-full bg-reos-tone-danger-fg px-2 text-sm font-semibold text-background"
-                                                        aria-label={t(
-                                                            'messages.unreadCount',
-                                                            {
-                                                                count: messages.unread,
-                                                            },
-                                                        )}
-                                                    >
-                                                        {messages.unread}
-                                                    </span>
-                                                ) : null}
-                                            </Link>
-                                        </SidebarMenuButton>
-                                    </SidebarMenuItem>
-                                );
-                            })}
-                        </SidebarMenu>
+                        {groups.map(({ group, entries }) =>
+                            group === null ? (
+                                <SidebarMenu key="all" className="gap-1">
+                                    {entries.map(renderEntry)}
+                                </SidebarMenu>
+                            ) : (
+                                <NavSection
+                                    key={group}
+                                    title={t(`nav.groups.${group}`)}
+                                    open={openGroups.has(group)}
+                                    onToggle={() => toggleGroup(group)}
+                                >
+                                    {entries.map(renderEntry)}
+                                </NavSection>
+                            ),
+                        )}
                     </nav>
                 </SidebarGroup>
             </SidebarContent>
         </Sidebar>
+    );
+}
+
+const OPEN_GROUPS_KEY = 'reos.nav.openGroups';
+
+function readOpenGroups(): NavGroup[] {
+    try {
+        const raw = window.localStorage.getItem(OPEN_GROUPS_KEY);
+        const value: unknown = raw ? JSON.parse(raw) : [];
+
+        return Array.isArray(value) ? (value as NavGroup[]) : [];
+    } catch {
+        return [];
+    }
+}
+
+function saveOpenGroups(groups: NavGroup[]): void {
+    try {
+        window.localStorage.setItem(OPEN_GROUPS_KEY, JSON.stringify(groups));
+    } catch {
+        // Private browsing or storage off: groups simply start as they are.
+    }
+}
+
+/** A labelled group of the menu that opens and closes (super admin, S22). */
+function NavSection({
+    title,
+    open,
+    onToggle,
+    children,
+}: {
+    title: string;
+    open: boolean;
+    onToggle: () => void;
+    children: ReactNode;
+}) {
+    const id = `nav-group-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+
+    return (
+        <div className="mt-2 first:mt-0">
+            <button
+                type="button"
+                aria-expanded={open}
+                aria-controls={id}
+                onClick={onToggle}
+                className="flex min-h-12 w-full items-center justify-between rounded-reos-md px-3 text-sm font-semibold text-reos-nav-muted hover:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring focus-visible:outline-none"
+            >
+                {title}
+                <ChevronDown
+                    aria-hidden
+                    className={cn(
+                        'size-4 transition-transform motion-reduce:transition-none',
+                        open && 'rotate-180',
+                    )}
+                />
+            </button>
+            {open ? (
+                <SidebarMenu id={id} className="gap-1">
+                    {children}
+                </SidebarMenu>
+            ) : null}
+        </div>
     );
 }
