@@ -1320,7 +1320,10 @@
       "menu": "Menú",
       "statesChip_one": "{{count}} estado",
       "statesChip_other": "{{count}} estados",
-      "statesChipLabel": "RealPod está disponible en {{states}}"
+      "statesChipLabel": "RealPod está disponible en {{states}}",
+      "solutions": "Soluciones",
+      "solutionsLabel": "Para quién es RealPod",
+      "packages": "Paquetes"
     },
     "footer": {
       "language": "Idioma",
