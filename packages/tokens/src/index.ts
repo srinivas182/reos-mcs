@@ -128,6 +128,22 @@ export type SemanticColors = {
   /** The page you are on. */
   navActive: string;
   onNavActive: string;
+
+  /* Public website (S22): blueprint paper, plat-map lines, the ink band and a brass accent. */
+  /** Section background like blueprint paper. */
+  sitePaper: string;
+  /** Plat-map and grid lines (decorative). */
+  siteLine: string;
+  /** The dark ink band (stats, calls to action, footer). */
+  siteInk: string;
+  /** Text on the ink band. */
+  onSiteInk: string;
+  /** Secondary text on the ink band. */
+  siteInkMuted: string;
+  /** Brass accent for small text and marks on paper and page. */
+  siteBrass: string;
+  /** Brass accent on the ink band. */
+  siteBrassOnInk: string;
 };
 
 export const themes: Record<ThemeName, SemanticColors> = {
@@ -175,6 +191,13 @@ export const themes: Record<ThemeName, SemanticColors> = {
     navMuted: palette.slate300,
     navActive: palette.blue600,
     onNavActive: palette.white,
+    sitePaper: '#EEF2F9',
+    siteLine: '#C5D2EA',
+    siteInk: '#0B1530',
+    onSiteInk: palette.white,
+    siteInkMuted: '#B6C2DA',
+    siteBrass: '#85621A',
+    siteBrassOnInk: '#D9B25A',
   },
   dark: {
     page: palette.navy950,
@@ -220,6 +243,13 @@ export const themes: Record<ThemeName, SemanticColors> = {
     navMuted: palette.slate300,
     navActive: palette.blue600,
     onNavActive: palette.white,
+    sitePaper: '#0F1A33',
+    siteLine: '#24345A',
+    siteInk: '#060B1A',
+    onSiteInk: '#F8FAFC',
+    siteInkMuted: palette.slate300,
+    siteBrass: '#D9B25A',
+    siteBrassOnInk: '#E3C276',
   },
   /** Calm, high-contrast theme for low vision and bright sunlight. */
   contrast: {
@@ -266,6 +296,13 @@ export const themes: Record<ThemeName, SemanticColors> = {
     navMuted: palette.white,
     navActive: palette.blue700,
     onNavActive: palette.white,
+    sitePaper: palette.white,
+    siteLine: palette.slate400,
+    siteInk: palette.black,
+    onSiteInk: palette.white,
+    siteInkMuted: palette.white,
+    siteBrass: '#5C4410',
+    siteBrassOnInk: '#F2D58B',
   },
 };
 
@@ -311,6 +348,15 @@ export const contrastPairs: ReadonlyArray<{ fg: keyof SemanticColors; bg: keyof 
   { fg: 'heroMuted', bg: 'heroBg', min: 4.5 },
   { fg: 'heroAccent', bg: 'heroBg', min: 4.5 },
   { fg: 'heroProgress', bg: 'heroBg', min: 3 },
+  { fg: 'text', bg: 'sitePaper', min: 4.5 },
+  { fg: 'textBody', bg: 'sitePaper', min: 4.5 },
+  { fg: 'textMuted', bg: 'sitePaper', min: 4.5 },
+  { fg: 'action', bg: 'sitePaper', min: 4.5 },
+  { fg: 'siteBrass', bg: 'sitePaper', min: 4.5 },
+  { fg: 'siteBrass', bg: 'page', min: 4.5 },
+  { fg: 'onSiteInk', bg: 'siteInk', min: 4.5 },
+  { fg: 'siteInkMuted', bg: 'siteInk', min: 4.5 },
+  { fg: 'siteBrassOnInk', bg: 'siteInk', min: 4.5 },
 ];
 
 /* ── Type ──────────────────────────────────────────────────────────────────── */

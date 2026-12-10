@@ -14,23 +14,14 @@ use Inertia\Inertia;
 use Inertia\Response;
 
 /**
- * The public site (web journey screen 1): the realpod.app home page and a landing
- * page for each audience. Server-rendered for search and AI answer engines.
+ * The public site's packages page and sponsor codes (web journey screen 1).
+ * The pages themselves (home, each audience, about, pricing, contact) are
+ * the website builder's (S22, Site\SitePageController).
  */
 final class PublicSiteController extends Controller
 {
     /** Audiences in the top navigation, in journey order. */
     public const AUDIENCES = ['candidates', 'agents', 'brokerages', 'schools', 'associations', 'service-providers'];
-
-    public function home(): Response
-    {
-        return Inertia::render('welcome');
-    }
-
-    public function audience(string $audience): Response
-    {
-        return Inertia::render('public/audience', ['audience' => $audience]);
-    }
 
     /**
      * Packages and prices for candidates (A8.3b): live plans in a state with

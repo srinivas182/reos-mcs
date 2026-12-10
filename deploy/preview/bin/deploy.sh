@@ -29,6 +29,8 @@ if grep -q '^APP_KEY=CHANGE-ME' .env; then
 else
   run php artisan migrate --force
 fi
+# Website pages that are new in this release (S22); pages already edited stay as they are.
+run php artisan reos:site:defaults
 
 REOS_PREVIEW_TAG="$tag" docker compose up -d --remove-orphans
 echo "REOS preview $tag is starting at ${APP_URL}."

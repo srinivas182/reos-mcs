@@ -31,6 +31,7 @@ export type NotificationKindName =
     | 'support_access'
     | 'integration_paused'
     | 'flag_rolled_back'
+    | 'site_lead'
     | 'messages_reported'
     | 'state_rules_changed'
     | 'state_went_live'

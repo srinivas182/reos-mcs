@@ -6,10 +6,11 @@ namespace App\Http\Controllers\Listings;
 
 use App\Http\Controllers\Controller;
 use App\Models\AgentPage;
+use App\Site\DefaultSite;
 use App\Support\SearchIndexing;
 use Illuminate\Http\Response;
 
-/** The sitemap and robots.txt (B14.1): published agent pages, for search engines. */
+/** The sitemap and robots.txt (B14.1): the website's pages (S22) and published agent pages, for search engines. */
 final class SitemapController extends Controller
 {
     /** Search engines read at most this many; enough for every Texas agent on REOS for years. */
@@ -19,7 +20,9 @@ final class SitemapController extends Controller
     {
         $pages = AgentPage::query()->where('published', true)->orderBy('id')->limit(self::LIMIT)->get(['handle', 'updated_at']);
 
-        return response()->view('public.sitemap', ['pages' => $pages], 200, ['Content-Type' => 'application/xml; charset=utf-8']);
+        $site = array_map(static fn (string $slug): string => url($slug === 'home' ? '/' : $slug), DefaultSite::slugs());
+
+        return response()->view('public.sitemap', ['site' => $site, 'pages' => $pages], 200, ['Content-Type' => 'application/xml; charset=utf-8']);
     }
 
     public function robots(): Response

@@ -1323,12 +1323,21 @@
       "statesChipLabel": "RealPod is live in {{states}}",
       "solutions": "Solutions",
       "solutionsLabel": "Who RealPod is for",
-      "packages": "Packages"
+      "packages": "Packages",
+      "pricing": "Pricing",
+      "about": "About"
     },
     "footer": {
       "language": "Language",
       "tagline": "Learning, compliance and business tools for real estate careers.",
-      "copyright": "© {{year}} RealPod"
+      "copyright": "© {{year}} RealPod",
+      "solutions": "Solutions",
+      "product": "Product",
+      "company": "Company",
+      "packages": "Packages for candidates",
+      "contact": "Contact",
+      "terms": "Terms",
+      "privacy": "Privacy"
     },
     "home": {
       "title": "Real estate careers",
@@ -1491,6 +1500,141 @@
       "useCode": "Use this code",
       "signInToUse": "Sign in to use this code",
       "see": "See packages and prices"
+    },
+    "blocks": {
+      "alongside": "Also on RealPod",
+      "noPlans": "Plans are coming soon.",
+      "free": "Free",
+      "interval": {
+        "once": "one-time",
+        "month": "per month",
+        "year": "per year"
+      },
+      "yourPrice": "Your price: {{price}}",
+      "choosePlan": "Choose this plan"
+    },
+    "contact": {
+      "topic": "What can we help with?",
+      "topics": {
+        "demo": "Book a demo",
+        "question": "Ask a question",
+        "partner": "Partnership"
+      },
+      "fields": {
+        "name": "Your name",
+        "email": "Email",
+        "phone": "Phone",
+        "organisation": "Organization",
+        "audience": "I am",
+        "message": "Message"
+      },
+      "optional": "(optional)",
+      "choose": "Choose one",
+      "send": "Send message",
+      "sent": "Thank you. We will reply by email.",
+      "privacy": "We use your details only to reply to you.",
+      "trap": "Leave this empty"
+    },
+    "errors": {
+      "blocks": "The page's sections could not be read. Reload and try again.",
+      "tooMany": "A page can have at most {{max}} sections.",
+      "type": "Choose a kind of section from the list.",
+      "tooManyItems": "This section can have at most {{max}} items.",
+      "text": "Enter plain text.",
+      "tooLong": "Keep this to {{max}} characters or fewer.",
+      "setting": "Choose one of the options."
+    },
+    "leads": {
+      "notify": {
+        "title": {
+          "demo": "Demo request from {{name}}",
+          "question": "Question from {{name}}",
+          "partner": "Partnership inquiry from {{name}}"
+        },
+        "from": "From {{name}} ({{email}})",
+        "open": "Open website requests"
+      }
+    },
+    "visuals": {
+      "lesson": {
+        "course": "Principles of Real Estate I",
+        "title": "Lesson 3: Contracts",
+        "hours": "{{done}} of {{total}} hours",
+        "question": "What makes a contract enforceable?",
+        "answer": "Offer and acceptance, consideration, competent parties and a legal purpose. Real estate contracts must also be in writing.",
+        "source": "From lesson 3, section 2"
+      },
+      "readiness": {
+        "contracts": "Contracts",
+        "agency": "Agency",
+        "finance": "Finance",
+        "score": "Exam readiness",
+        "review": "Review",
+        "simulation_one": "Full simulation, {{count}} question",
+        "simulation_other": "Full simulation, {{count}} questions"
+      },
+      "compliance": {
+        "post": "Instagram post",
+        "ready": "Ready to post",
+        "copy": "Just listed in Round Rock: 3 bedrooms, a big backyard and room to grow. Call to schedule a showing.",
+        "fairHousing": "Fair housing",
+        "brokerName": "Broker name shown",
+        "spanish": "Spanish version ready",
+        "ce": "CE: {{done}} of {{total}} hours",
+        "renewal": "License renewal in {{days}} days"
+      },
+      "today": {
+        "title": "Today",
+        "showing": "Showing at 1302 Live Oak St",
+        "friday": "Friday",
+        "option": "Option period ends on Maple Ave",
+        "month": "This month",
+        "ce": "2 CE hours left",
+        "later": "Later",
+        "call": "Call back Maria Lopez"
+      },
+      "approvals": {
+        "title": "Approvals",
+        "waiting_one": "{{count}} waiting",
+        "waiting_other": "{{count}} waiting",
+        "ad": "Ad",
+        "adWhat": "Instagram post, 4 photos",
+        "share": "Coordinator share",
+        "shareWhat": "1302 Live Oak St",
+        "document": "Document",
+        "documentWhat": "Seller's disclosure",
+        "approve": "Approve"
+      },
+      "recruiting": {
+        "closings": "Team closings by month",
+        "onTrack": "CE on track",
+        "quiet": "Quiet for 2 weeks",
+        "mentor": "Mentor matched"
+      },
+      "classes": {
+        "live": "Live now",
+        "present": "{{present}} of {{total}} here",
+        "title": "Contract forms, part 2",
+        "poll": "Ready for the quiz?",
+        "yes": "Ready",
+        "minute": "One more minute",
+        "share": "Your share this month"
+      },
+      "events": {
+        "title": "Spring market update",
+        "place": "Austin and online",
+        "member": "Members",
+        "public": "Public",
+        "ce_one": "{{count}} CE hour on check-in",
+        "ce_other": "{{count}} CE hours on check-in"
+      },
+      "directory": {
+        "name": "Gulf Coast Home Inspections",
+        "verified": "TREC license verified",
+        "request": "New request",
+        "requestWhat": "Pre-listing inspection, 3 bedrooms, Katy",
+        "reply": "Reply"
+      }
     }
   },
   "connections": {
@@ -2475,7 +2619,8 @@
         "coordinator.guest_opened": "A coordinator outside RealPod opened a shared file",
         "points_statement.closed": "Points statement closed",
         "points_statement.paid": "Points statement marked paid",
-        "school.instructor_share_changed": "Changed an instructor's share"
+        "school.instructor_share_changed": "Changed an instructor's share",
+        "site.defaults_installed": "Added the default website pages"
       }
     }
   },
@@ -5903,7 +6048,8 @@
       "sponsorship": "Sponsorship changes",
       "provider_request": "Requests to connect from providers",
       "split_sheet": "Split sheets to sign",
-      "problem_fixed": "Problems you reported are fixed"
+      "problem_fixed": "Problems you reported are fixed",
+      "site_lead": "Website requests"
     },
     "digest": {
       "subject": {
@@ -13122,5 +13268,745 @@
     "related": "Related",
     "stillStuck": "Didn't find the answer? Tell the RealPod team.",
     "back": "Help"
+  },
+  "siteDefaults": {
+    "home": {
+      "meta": {
+        "title": "Real estate careers in one place",
+        "description": "Get licensed, stay compliant and grow your real estate business with RealPod: AI courses, a virtual broker and every tool in one place, in English and Spanish."
+      },
+      "hero": {
+        "badge": "Now live in {state}",
+        "title": "Your whole real estate career, in one place.",
+        "intro": "Get licensed, pass the exam, stay compliant and grow your business. Courses, AI help and a virtual broker on the web and in the app, in English and Spanish.",
+        "primary": "Start my license",
+        "secondary": "I'm already licensed"
+      },
+      "path": {
+        "title": "Start wherever you are today",
+        "intro": "RealPod follows the path from your first course to running a brokerage, and opens a door for everyone who supports it.",
+        "items": {
+          "1": {
+            "title": "Becoming an agent",
+            "text": "Qualifying courses, exam prep and practice tests, with an AI tutor that answers from your own course.",
+            "link": "Get licensed"
+          },
+          "2": {
+            "title": "Licensed agent",
+            "text": "CE tracked to your renewal, ads checked before they go out, and AI tools for listings and clients.",
+            "link": "For agents"
+          },
+          "3": {
+            "title": "Broker or team leader",
+            "text": "Every agent's progress and compliance, one approvals queue, and recruiting with real numbers.",
+            "link": "For brokerages"
+          },
+          "4": {
+            "title": "Instructor or school",
+            "text": "Build courses with AI, teach live classes and see every payout line by line.",
+            "link": "For schools"
+          },
+          "5": {
+            "title": "Association",
+            "text": "Member programs, paid events with member pricing, and CE credit on attendance.",
+            "link": "For associations"
+          },
+          "6": {
+            "title": "Service provider",
+            "text": "Lenders, inspectors, title and more: a verified profile in the agents' directory.",
+            "link": "For providers"
+          }
+        }
+      },
+      "learn": {
+        "title": "Study like the exam is next week",
+        "intro": "Every lesson comes in English and Spanish, with an AI tutor that answers from your course material, not the open internet.",
+        "button": "See packages",
+        "items": {
+          "1": {
+            "text": "AI lessons with narration and captions"
+          },
+          "2": {
+            "text": "Practice tests that focus on what you miss"
+          },
+          "3": {
+            "text": "Your hours tracked against the 180 the state requires"
+          },
+          "4": {
+            "text": "A study plan built around your week"
+          }
+        }
+      },
+      "grow": {
+        "title": "Licensed, compliant and growing",
+        "intro": "Once you have your license, RealPod keeps the paperwork quiet so you can work with clients.",
+        "button": "See what agents get",
+        "items": {
+          "1": {
+            "text": "CE reminders well before your renewal date"
+          },
+          "2": {
+            "text": "Posts checked against {state} advertising and fair-housing rules"
+          },
+          "3": {
+            "text": "A virtual broker that answers from your brokerage's policies"
+          },
+          "4": {
+            "text": "Contacts, deals and open houses on your phone"
+          }
+        }
+      },
+      "lead": {
+        "title": "Run the office from one screen",
+        "intro": "Brokers see who needs help before it turns into a problem, and approve what matters in one place.",
+        "button": "See what brokers get",
+        "items": {
+          "1": {
+            "text": "Every agent's courses, CE and license dates"
+          },
+          "2": {
+            "text": "One approvals queue for ads, shares and documents"
+          },
+          "3": {
+            "text": "Your brand and your policies, built in"
+          }
+        }
+      },
+      "stats": {
+        "title": "Built for {state}, from the first lesson",
+        "items": {
+          "1": {
+            "value": "180",
+            "label": "hours of qualifying education, tracked hour by hour"
+          },
+          "2": {
+            "value": "2",
+            "label": "languages on every lesson: English and Spanish"
+          },
+          "3": {
+            "value": "24/7",
+            "label": "AI help from your course and your broker's policies"
+          },
+          "4": {
+            "value": "1",
+            "label": "account on the web, iPhone and Android"
+          }
+        }
+      },
+      "faq": {
+        "title": "Questions people ask first",
+        "items": {
+          "1": {
+            "question": "Who is RealPod for?",
+            "answer": "Anyone building a real estate career in {state}: people getting licensed, licensed agents, brokers and team leaders, schools and instructors, associations, and the service providers agents rely on."
+          },
+          "2": {
+            "question": "Can I study in Spanish?",
+            "answer": "Yes. Lessons, practice questions and the AI tutor work in English and Spanish, and you can switch at any time."
+          },
+          "3": {
+            "question": "Do I need the app?",
+            "answer": "No. Everything works in your browser. The app adds offline lessons, reminders and quick actions when you are out."
+          },
+          "4": {
+            "question": "How much does it cost?",
+            "answer": "Packages and plans are on the Pricing page with today's prices. Brokerages, schools and associations can book a demo for organization pricing."
+          },
+          "5": {
+            "question": "What happens to my data?",
+            "answer": "We never sell personal data. You can download or delete yours from Settings at any time."
+          }
+        }
+      },
+      "cta": {
+        "title": "Start where you are today",
+        "intro": "Creating your account takes a few minutes, on the web or in the app.",
+        "primary": "Get started",
+        "secondary": "Sign in"
+      },
+      "app": {
+        "title": "Take RealPod with you",
+        "intro": "Lessons offline, reminders on time and your day at a glance, on iPhone and Android.",
+        "soon": "Coming soon to the App Store and Google Play"
+      }
+    },
+    "candidates": {
+      "meta": {
+        "title": "Get your real estate license",
+        "description": "Qualifying courses, exam prep and an AI tutor in English and Spanish, with a study plan built around your week."
+      },
+      "hero": {
+        "title": "Get your license with a plan that fits your week.",
+        "intro": "Qualifying courses, exam prep and an AI tutor in one place, with a study plan built around the hours you actually have.",
+        "primary": "Start my license",
+        "secondary": "See packages"
+      },
+      "features": {
+        "title": "Everything between today and your license",
+        "items": {
+          "1": {
+            "title": "Qualifying courses",
+            "text": "Every course required for a {state} sales agent license, at your own pace on the web or in the app."
+          },
+          "2": {
+            "title": "An AI tutor that knows your course",
+            "text": "Ask about a lesson and get an answer from your course material, with the source shown."
+          },
+          "3": {
+            "title": "A study plan around your life",
+            "text": "Set your exam date and free hours. RealPod plans each week and adjusts when life gets busy."
+          },
+          "4": {
+            "title": "Practice that targets your gaps",
+            "text": "Practice tests and drills focus on the topics you miss until they stop being gaps."
+          },
+          "5": {
+            "title": "English and Spanish",
+            "text": "Every lesson and practice question in both languages. Switch whenever you like."
+          },
+          "6": {
+            "title": "Find a sponsoring broker",
+            "text": "When you are close, meet brokerages looking for new agents and compare what they offer."
+          }
+        }
+      },
+      "showcase": {
+        "title": "Know when you are ready",
+        "intro": "Your readiness score shows how you would do on exam day, topic by topic, so you book the exam with confidence.",
+        "items": {
+          "1": {
+            "text": "Full-length timed exam simulations"
+          },
+          "2": {
+            "text": "Readiness by topic, updated as you study"
+          },
+          "3": {
+            "text": "A checklist for exam day"
+          }
+        }
+      },
+      "faq": {
+        "title": "Common questions",
+        "items": {
+          "1": {
+            "question": "How long does it take?",
+            "answer": "It depends on your week. Your study plan shows a realistic finish date from the hours you have, and updates as you go."
+          },
+          "2": {
+            "question": "Can I study on my phone?",
+            "answer": "Yes. Lessons, practice and your study plan work in the app, including lessons you can download for when you are offline."
+          },
+          "3": {
+            "question": "What if I don't pass the first time?",
+            "answer": "Your practice history shows exactly what to review, and your plan rebuilds around your retake date."
+          }
+        }
+      },
+      "cta": {
+        "title": "Your license starts with one lesson",
+        "intro": "Create your account and take a free quiz to see where you stand.",
+        "primary": "Start my license",
+        "secondary": "See packages"
+      }
+    },
+    "agents": {
+      "meta": {
+        "title": "For licensed agents",
+        "description": "CE tracked to your renewal, ads checked before they go out, and AI tools for listings, clients and your day."
+      },
+      "hero": {
+        "title": "Stay licensed, stay compliant, keep growing.",
+        "intro": "CE tracked to your renewal, ads checked before they go out, and AI tools for listings, clients and your day.",
+        "primary": "Create my account",
+        "secondary": "See plans"
+      },
+      "features": {
+        "title": "Built for the work between closings",
+        "items": {
+          "1": {
+            "title": "CE without the scramble",
+            "text": "Your required hours tracked against your renewal date, with reminders well ahead of the deadline."
+          },
+          "2": {
+            "title": "Ads checked before they go out",
+            "text": "Posts and listing copy are checked against {state} advertising and fair-housing rules, in English and Spanish."
+          },
+          "3": {
+            "title": "AI help for real tasks",
+            "text": "Draft listing descriptions, client emails and social posts in your voice, then edit before anything is sent."
+          },
+          "4": {
+            "title": "A virtual broker",
+            "text": "Questions about your brokerage's policies answered at any hour, with the policy passage shown."
+          },
+          "5": {
+            "title": "Contacts and deals",
+            "text": "Clients, deals and key dates together, with reminders for what matters this week."
+          },
+          "6": {
+            "title": "Trusted service providers",
+            "text": "Find lenders, inspectors and title companies, and keep every conversation in one place."
+          }
+        }
+      },
+      "showcase": {
+        "title": "Your day, ready when you are",
+        "intro": "Today shows what needs you: a showing at ten, a contract deadline on Friday, two CE hours left this month.",
+        "items": {
+          "1": {
+            "text": "One list for tasks, dates and follow-ups"
+          },
+          "2": {
+            "text": "Open house sign-in on your phone"
+          },
+          "3": {
+            "text": "Connections to the tools you already use"
+          }
+        }
+      },
+      "faq": {
+        "title": "Common questions",
+        "items": {
+          "1": {
+            "question": "How does CE tracking work?",
+            "answer": "Add your license once. RealPod knows your renewal date and required hours, counts completed courses, and reminds you before you fall behind."
+          },
+          "2": {
+            "question": "Does RealPod replace my brokerage's tools?",
+            "answer": "No. It works alongside them and connects to common tools, so you do not type the same thing twice."
+          },
+          "3": {
+            "question": "Is there a phone app?",
+            "answer": "Yes, for iPhone and Android, with the same account you use on the web."
+          }
+        }
+      },
+      "cta": {
+        "title": "Spend less time on paperwork",
+        "intro": "Set up your account in minutes. Have your license number handy.",
+        "primary": "Create my account",
+        "secondary": "See plans"
+      }
+    },
+    "brokerages": {
+      "meta": {
+        "title": "For brokers and team leaders",
+        "description": "See every agent's progress, compliance and CE in one place, with your brand and your policies built in."
+      },
+      "hero": {
+        "title": "See every agent's progress in one place.",
+        "intro": "Sponsorship, CE, compliance and recruiting for your brokerage, with your brand and your policies built in.",
+        "primary": "Create my account",
+        "secondary": "Book a demo"
+      },
+      "features": {
+        "title": "What your office gets",
+        "items": {
+          "1": {
+            "title": "Sponsor and onboard",
+            "text": "Sponsor candidates, follow their courses and welcome them with your own checklist."
+          },
+          "2": {
+            "title": "CE for the whole team",
+            "text": "Who is current, who is due and who is late, with reminders that go out for you."
+          },
+          "3": {
+            "title": "One approvals queue",
+            "text": "Ads, coordinator shares and documents wait in one queue, with what you are approving beside it."
+          },
+          "4": {
+            "title": "Your policies, answered",
+            "text": "Upload your policy manual and the virtual broker answers agents from it, at any hour."
+          },
+          "5": {
+            "title": "Recruit with real numbers",
+            "text": "Share production and progress with candidates instead of promises."
+          },
+          "6": {
+            "title": "Your brand",
+            "text": "Your logo, colors and web address on what your agents and their clients see."
+          }
+        }
+      },
+      "showcase": {
+        "title": "Keep good agents, find the next ones",
+        "intro": "Coaching starts with knowing who is stuck. RealPod shows it early.",
+        "items": {
+          "1": {
+            "text": "Agents who are behind on CE or have gone quiet"
+          },
+          "2": {
+            "text": "Mentors matched to new agents"
+          },
+          "3": {
+            "text": "Challenges and rewards your team actually uses"
+          }
+        }
+      },
+      "faq": {
+        "title": "Common questions",
+        "items": {
+          "1": {
+            "question": "How long does setup take?",
+            "answer": "You can set up your brokerage and invite agents the same day. Policies and branding can follow when you are ready."
+          },
+          "2": {
+            "question": "Do agents pay, or do we?",
+            "answer": "Either. You can include agents in your plan or let them buy their own."
+          },
+          "3": {
+            "question": "Can we use our own web address?",
+            "answer": "Yes. Your agents can sign in at your own address, with your branding."
+          }
+        }
+      },
+      "cta": {
+        "title": "Bring your team onto one screen",
+        "intro": "Create your account and set up your brokerage, or book a demo and we will walk you through it.",
+        "primary": "Create my account",
+        "secondary": "Book a demo"
+      }
+    },
+    "schools": {
+      "meta": {
+        "title": "For schools and instructors",
+        "description": "Build courses with AI, teach live classes, follow every student and see every payout, in English and Spanish."
+      },
+      "hero": {
+        "title": "Build courses with AI, teach live, get paid.",
+        "intro": "Course builder, live classes, student progress and payouts in one place, for schools and independent instructors.",
+        "primary": "Create my account",
+        "secondary": "Book a demo"
+      },
+      "features": {
+        "title": "Everything a school runs on",
+        "items": {
+          "1": {
+            "title": "AI course builder",
+            "text": "Turn your outline into lessons, narration and practice questions, then review every line before it is published."
+          },
+          "2": {
+            "title": "Live classes",
+            "text": "Schedule classes, take attendance, and run polls and questions in the room or online."
+          },
+          "3": {
+            "title": "Student progress",
+            "text": "See who is on track and who is stuck, lesson by lesson."
+          },
+          "4": {
+            "title": "CE reporting",
+            "text": "Completions prepared for reporting to TREC, with rejections shown so you can fix and resend."
+          },
+          "5": {
+            "title": "Payouts and splits",
+            "text": "A revenue split for each instructor, shown on their earnings and used in every payout."
+          },
+          "6": {
+            "title": "English and Spanish",
+            "text": "Offer each course in both languages without building it twice."
+          }
+        }
+      },
+      "showcase": {
+        "title": "From outline to lesson in an afternoon",
+        "intro": "Write what you want to teach. RealPod drafts lessons, slides and questions; you edit and approve.",
+        "items": {
+          "1": {
+            "text": "You review every AI draft before students see it"
+          },
+          "2": {
+            "text": "Narration and captions in English and Spanish"
+          },
+          "3": {
+            "text": "Version history for every change"
+          }
+        }
+      },
+      "faq": {
+        "title": "Common questions",
+        "items": {
+          "1": {
+            "question": "Can independent instructors use RealPod?",
+            "answer": "Yes. Instructors can teach for a school or on their own, with their own earnings page."
+          },
+          "2": {
+            "question": "How do payouts work?",
+            "answer": "Each sale is split by the rules you set, and every payout lists its lines, so instructors see exactly what they earned."
+          },
+          "3": {
+            "question": "Do students need the app?",
+            "answer": "No. Students learn on the web or in the app with the same account."
+          }
+        }
+      },
+      "cta": {
+        "title": "Your next course is closer than you think",
+        "intro": "Create your account, or book a demo to see the course builder with your own material.",
+        "primary": "Create my account",
+        "secondary": "Book a demo"
+      }
+    },
+    "associations": {
+      "meta": {
+        "title": "For associations",
+        "description": "Member programs, paid events with member pricing, and CE credit on attendance, in one place."
+      },
+      "hero": {
+        "title": "Member programs, events and CE, in one place.",
+        "intro": "Run programs your members value, sell event tickets with member pricing, and award CE credit on attendance.",
+        "primary": "Book a demo",
+        "secondary": "Sign in"
+      },
+      "features": {
+        "title": "What your association gets",
+        "items": {
+          "1": {
+            "title": "Member programs",
+            "text": "Enroll members in programs and follow their progress without spreadsheets."
+          },
+          "2": {
+            "title": "Paid events",
+            "text": "A member price and a public price, checkout built in, and no re-typing into another system."
+          },
+          "3": {
+            "title": "CE credit on attendance",
+            "text": "Attendance becomes CE credit for the sessions that count."
+          },
+          "4": {
+            "title": "Announcements",
+            "text": "Reach members on the web and in the app, in English and Spanish."
+          },
+          "5": {
+            "title": "Reports",
+            "text": "Program, event and CE reports ready for your board."
+          },
+          "6": {
+            "title": "Your brand",
+            "text": "Your association's name and colors on everything members see."
+          }
+        }
+      },
+      "showcase": {
+        "title": "Events without one more system",
+        "intro": "Members register and pay where they already learn, and their CE follows them.",
+        "items": {
+          "1": {
+            "text": "Member and public pricing"
+          },
+          "2": {
+            "text": "Check-in from a phone"
+          },
+          "3": {
+            "text": "CE credit recorded when attendance is confirmed"
+          }
+        }
+      },
+      "faq": {
+        "title": "Common questions",
+        "items": {
+          "1": {
+            "question": "How do we get started?",
+            "answer": "Book a demo. We set up your association with you, bring in your members and configure your programs."
+          },
+          "2": {
+            "question": "Does it work with our membership system?",
+            "answer": "We are connecting the common membership systems one at a time. Ask us about yours."
+          },
+          "3": {
+            "question": "Can members use the app?",
+            "answer": "Yes. Members use the same RealPod app on iPhone and Android."
+          }
+        }
+      },
+      "cta": {
+        "title": "Give your members one place to grow",
+        "intro": "Book a demo and we will show you RealPod with your programs and events.",
+        "primary": "Book a demo",
+        "secondary": "Sign in"
+      }
+    },
+    "service-providers": {
+      "meta": {
+        "title": "For service providers",
+        "description": "Lenders, inspectors, title and more: a verified profile agents trust, private requests and chat, and flat monthly plans."
+      },
+      "hero": {
+        "title": "Reach {state} agents who need you.",
+        "intro": "Lenders, inspectors, title and more: a profile agents trust, private requests and chat, and simple monthly plans.",
+        "primary": "Join as a provider",
+        "secondary": "See plans"
+      },
+      "features": {
+        "title": "How RealPod works for providers",
+        "items": {
+          "1": {
+            "title": "A verified profile",
+            "text": "Your license is checked before you appear, so agents know who they are talking to."
+          },
+          "2": {
+            "title": "Your service areas",
+            "text": "Show up for the cities and counties you actually serve."
+          },
+          "3": {
+            "title": "Requests and private chat",
+            "text": "Agents send requests in RealPod, and you answer from one inbox on the web or your phone."
+          },
+          "4": {
+            "title": "Results you can see",
+            "text": "Requests, response times and connections over time, from RealPod's own data."
+          },
+          "5": {
+            "title": "Flat plans, no referral fees",
+            "text": "Monthly plans for listing and advertising only. RealPod never charges per referral."
+          },
+          "6": {
+            "title": "Reviews from agents",
+            "text": "Agents you work with can leave reviews that other agents see."
+          }
+        }
+      },
+      "showcase": {
+        "title": "Be the name agents find first",
+        "intro": "Agents search by need and area. A complete profile and quick replies help you stand out.",
+        "items": {
+          "1": {
+            "text": "A profile with your license, areas and services"
+          },
+          "2": {
+            "text": "Quick replies from your phone"
+          },
+          "3": {
+            "text": "Plans you can change as you grow"
+          }
+        }
+      },
+      "faq": {
+        "title": "Common questions",
+        "items": {
+          "1": {
+            "question": "Do you charge per lead or referral?",
+            "answer": "No. Plans are flat monthly fees for listing and advertising. RealPod never charges per referral."
+          },
+          "2": {
+            "question": "Which providers can join?",
+            "answer": "Loan officers, home inspectors, title and escrow, transaction coordinators, photographers and more, with new categories over time."
+          },
+          "3": {
+            "question": "How is my license checked?",
+            "answer": "Each category has its own check, such as NMLS for loan officers or TREC for inspectors, before your profile goes live."
+          }
+        }
+      },
+      "cta": {
+        "title": "Get in front of agents this week",
+        "intro": "Create your profile, choose your areas and pick a plan.",
+        "primary": "Join as a provider",
+        "secondary": "See plans"
+      }
+    },
+    "about": {
+      "meta": {
+        "title": "About RealPod",
+        "description": "RealPod brings learning, compliance and business tools together for everyone in a real estate career."
+      },
+      "hero": {
+        "title": "We are building the place real estate careers grow.",
+        "intro": "RealPod brings learning, compliance and business tools together for everyone in a real estate career, starting in {state}."
+      },
+      "story": {
+        "title": "Why RealPod",
+        "body": "A real estate career runs through many systems: one school for the license, another for CE, the brokerage's tools, a CRM, a social media scheduler and a folder of PDFs. People spend hours moving information between them, and things fall through the gaps: missed CE deadlines, ads that break the rules, new agents who quietly give up.\n\nRealPod puts the whole path in one place. Candidates learn with an AI tutor, licensed agents stay compliant without the scramble, brokers see their team at a glance, and the schools, associations and providers around them work in the same system.\n\nWe started in Texas because its rules are clear and its market is large and bilingual. Every lesson and every screen works in English and Spanish from day one."
+      },
+      "values": {
+        "title": "What we hold ourselves to",
+        "items": {
+          "1": {
+            "title": "Compliance built in",
+            "text": "Rules are part of the work, so doing it right is the easy path."
+          },
+          "2": {
+            "title": "Bilingual by default",
+            "text": "English and Spanish everywhere, never as an afterthought."
+          },
+          "3": {
+            "title": "AI you can check",
+            "text": "AI answers show their sources, and people approve what gets published."
+          },
+          "4": {
+            "title": "Your data stays yours",
+            "text": "We never sell personal data, and you can download or delete yours."
+          }
+        }
+      },
+      "cta": {
+        "title": "Want to work with us?",
+        "intro": "Brokerages, schools, associations and partners: we would like to hear from you.",
+        "primary": "Contact us",
+        "secondary": "See who RealPod is for"
+      }
+    },
+    "pricing": {
+      "meta": {
+        "title": "Pricing",
+        "description": "Packages for getting licensed, plans for licensed agents and flat monthly plans for service providers, with prices shown up front."
+      },
+      "hero": {
+        "title": "Clear prices, before you sign up.",
+        "intro": "Choose a package to get licensed, a plan for licensed agents, or a provider plan. Organizations get pricing that fits their size."
+      },
+      "candidates": {
+        "title": "Getting licensed",
+        "intro": "Prices for {state}. If a school or brokerage sponsors you, their discount is applied at checkout.",
+        "empty": "Packages for your state are coming soon."
+      },
+      "agents": {
+        "title": "Licensed agents",
+        "intro": "Monthly plans with CE tracking and AI help.",
+        "empty": "Plans for licensed agents are coming soon."
+      },
+      "providers": {
+        "title": "Service providers",
+        "intro": "Flat monthly plans for listing and advertising. No referral fees.",
+        "empty": "Provider plans are coming soon."
+      },
+      "faq": {
+        "title": "Pricing questions",
+        "items": {
+          "1": {
+            "question": "Why are prices set by state?",
+            "answer": "Courses and rules differ from state to state, so packages are priced for each state RealPod is live in."
+          },
+          "2": {
+            "question": "My school or brokerage sponsors me. What do I pay?",
+            "answer": "Their discount is applied automatically when you check out, and you see your own price before you pay."
+          },
+          "3": {
+            "question": "How do organizations buy RealPod?",
+            "answer": "Brokerages and schools can set up online. Associations and larger teams can book a demo for pricing that fits."
+          }
+        }
+      },
+      "cta": {
+        "title": "Not sure which one fits?",
+        "intro": "Tell us about your situation and we will point you to the right package or plan.",
+        "primary": "Talk to us",
+        "secondary": "Start my license"
+      }
+    },
+    "contact": {
+      "meta": {
+        "title": "Contact RealPod",
+        "description": "Book a demo for your brokerage, school or association, or send the RealPod team a question."
+      },
+      "hero": {
+        "title": "Talk to the RealPod team.",
+        "intro": "Book a demo for your brokerage, school or association, or ask us anything. We reply by email."
+      },
+      "form": {
+        "title": "Send us a message",
+        "intro": "Tell us a little about you and what you are looking for.",
+        "success": "Thank you. Your message is with our team, and we will reply by email."
+      }
+    }
   }
 }

@@ -29,7 +29,8 @@ function webAnswers(int $right): array
 describe('the public site (web journey screen 1)', function () {
     it('shows the home page with the live states', function () {
         $this->get('/')->assertOk()->assertInertia(fn (Assert $page) => $page
-            ->component('welcome')
+            ->component('site/page')
+            ->where('page.slug', 'home')
             ->where('liveStates', ['Texas']));
 
         $this->get('/get-started')->assertInertia(fn (Assert $page) => $page->where('liveStates', ['Texas']));
@@ -37,7 +38,7 @@ describe('the public site (web journey screen 1)', function () {
 
     it('has a landing page for each audience, and no others', function (string $audience) {
         $this->get("/for/{$audience}")->assertOk()
-            ->assertInertia(fn (Assert $page) => $page->component('public/audience')->where('audience', $audience));
+            ->assertInertia(fn (Assert $page) => $page->component('site/page')->where('page.slug', "for/{$audience}"));
     })->with(['candidates', 'agents', 'brokerages', 'schools', 'associations', 'service-providers']);
 
     it('refuses unknown audiences', function () {
