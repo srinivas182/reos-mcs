@@ -38,6 +38,7 @@ RUN composer install --no-dev --prefer-dist --no-interaction --no-progress --opt
  && cp .env.example .env && php artisan key:generate --no-interaction \
  && php artisan wayfinder:generate --with-form \
  && pnpm build \
+ && cp vendor/laravel/octane/src/Commands/stubs/frankenphp-worker.php public/frankenphp-worker.php \
  && rm -rf node_modules .env .git /src/.git storage/logs/* bootstrap/cache/*.php
 
 # ── Runtime ────────────────────────────────────────────────────────────────
@@ -48,9 +49,12 @@ ENV APP_ENV=preview \
 COPY deploy/preview/php.ini $PHP_INI_DIR/app.conf.d/reos.ini
 COPY --from=build /src/apps/platform /app
 COPY deploy/preview/bin/entrypoint.sh /usr/local/bin/reos-entrypoint
+# The app runs as www-data: Octane's worker script is placed at build time
+# (public/ stays read-only) and FrankenPHP's own Caddy keeps its state in
+# /config and /data, so those belong to www-data too.
 RUN chmod +x /usr/local/bin/reos-entrypoint \
- && mkdir -p storage/app storage/framework/cache storage/framework/sessions storage/framework/views storage/logs \
- && chown -R www-data:www-data storage bootstrap/cache
+ && mkdir -p storage/app storage/framework/cache storage/framework/sessions storage/framework/views storage/logs /config/caddy /data/caddy \
+ && chown -R www-data:www-data storage bootstrap/cache /config /data
 USER www-data
 EXPOSE 8000
 ENTRYPOINT ["reos-entrypoint"]

@@ -1,0 +1,37 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * The preview server's image and services (deploy/preview). Docker isn't run
+ * in CI, so these guard the lessons from the first real start on realpod.app:
+ * the app runs as www-data and must not write into public/ or root-owned
+ * Caddy folders, and only the web role answers FrankenPHP's health check.
+ */
+
+function previewKit(string $file): string
+{
+    $contents = file_get_contents(base_path('../../deploy/preview/'.$file));
+    expect($contents)->toBeString();
+
+    return (string) $contents;
+}
+
+it('places the Octane worker script at build time, since public/ is read-only at runtime', function () {
+    $dockerfile = previewKit('Dockerfile');
+
+    expect($dockerfile)
+        ->toContain('cp vendor/laravel/octane/src/Commands/stubs/frankenphp-worker.php public/frankenphp-worker.php')
+        ->toContain('chown -R www-data:www-data storage bootstrap/cache /config /data')
+        ->toContain('USER www-data');
+    expect(file_exists(base_path('vendor/laravel/octane/src/Commands/stubs/frankenphp-worker.php')))->toBeTrue();
+});
+
+it('checks each role by what it does', function () {
+    $compose = previewKit('compose.yaml');
+
+    expect($compose)
+        ->toContain('http://127.0.0.1:8000/up')
+        ->toContain("fsockopen('127.0.0.1', 8080)")
+        ->and(substr_count($compose, 'healthcheck: { disable: true }'))->toBe(2);
+});
