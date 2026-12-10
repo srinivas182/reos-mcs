@@ -1102,8 +1102,7 @@
     "greeting": "Hi {{name}}",
     "greetingNoName": "Welcome to RealPod",
     "description": "You're using RealPod as {{role}}.",
-    "comingTitle": "Your dashboard is on its way",
-    "comingDescription": "Your plan, progress and the things that need you will appear here as each part of RealPod goes live."
+    "shortcuts": "Your work"
   },
   "states": {
     "title": "States",
@@ -1896,7 +1895,12 @@
         "social": "Social",
         "mls": "MLS and IDX",
         "esignature": "E-sign"
-      }
+      },
+      "keyLabel": "Your {{tool}} API key",
+      "keyHint": "In {{tool}}, open Admin, then API, and copy your key. RealPod checks it with {{tool}} now.",
+      "keySave": "Connect",
+      "keyCancel": "Cancel",
+      "keyConnected": "{{tool}} is connected."
     },
     "askBroker": {
       "button": "Ask my broker",
@@ -11460,7 +11464,8 @@
       "startNow": "Sign-in opens now and closes three hours after.",
       "sendNow": "Send now",
       "allSent": "All sign-ins sent.",
-      "done": "Done"
+      "done": "Done",
+      "qrClosed": "The QR code and sign-in link work from an hour before the open house until six hours after it ends."
     },
     "page": {
       "title": "Ask {{name}} a question",

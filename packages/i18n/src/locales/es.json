@@ -1102,8 +1102,7 @@
     "greeting": "Hola, {{name}}",
     "greetingNoName": "Le damos la bienvenida a RealPod",
     "description": "Usa RealPod como {{role}}.",
-    "comingTitle": "Su panel está en camino",
-    "comingDescription": "Su plan, su progreso y lo que necesita su atención aparecerán aquí a medida que se activa cada parte de RealPod."
+    "shortcuts": "Su trabajo"
   },
   "states": {
     "title": "Estados",
@@ -1896,7 +1895,12 @@
         "social": "Redes sociales",
         "mls": "MLS e IDX",
         "esignature": "Firma electrónica"
-      }
+      },
+      "keyLabel": "Su clave de API de {{tool}}",
+      "keyHint": "En {{tool}}, abra Admin y luego API, y copie su clave. RealPod la verifica con {{tool}} ahora.",
+      "keySave": "Conectar",
+      "keyCancel": "Cancelar",
+      "keyConnected": "{{tool}} está conectado."
     },
     "askBroker": {
       "button": "Pedir a mi bróker",
@@ -11460,7 +11464,8 @@
       "startNow": "El registro se abre ahora y se cierra tres horas después.",
       "sendNow": "Enviar ahora",
       "allSent": "Se enviaron todos los registros.",
-      "done": "Listo"
+      "done": "Listo",
+      "qrClosed": "El código QR y el enlace de registro funcionan desde una hora antes de la casa abierta hasta seis horas después de que termine."
     },
     "page": {
       "title": "Hágale una pregunta a {{name}}",

@@ -260,23 +260,29 @@ export function OpenHousesView({
                             ? `${house.address}, ${house.city}`
                             : house.address}
                     </h2>
-                    <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-                        <img
-                            src={house.qr_url}
-                            alt={t('leads.openHouse.qrAlt', {
-                                address: house.address,
-                            })}
-                            width={200}
-                            height={200}
-                            className="size-50 rounded-reos-md border border-border bg-white p-2"
-                        />
-                        <div className="min-w-0 flex-1">
-                            <CopyField
-                                label={t('leads.openHouse.link')}
-                                value={house.url}
+                    {house.open ? (
+                        <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+                            <img
+                                src={house.qr_url}
+                                alt={t('leads.openHouse.qrAlt', {
+                                    address: house.address,
+                                })}
+                                width={200}
+                                height={200}
+                                className="size-50 rounded-reos-md border border-border bg-white p-2"
                             />
+                            <div className="min-w-0 flex-1">
+                                <CopyField
+                                    label={t('leads.openHouse.link')}
+                                    value={house.url}
+                                />
+                            </div>
                         </div>
-                    </div>
+                    ) : (
+                        <p className="text-body text-muted-foreground">
+                            {t('leads.openHouse.qrClosed')}
+                        </p>
+                    )}
                     <h3 className="text-base font-semibold">
                         {t('leads.openHouse.visitors')}
                     </h3>

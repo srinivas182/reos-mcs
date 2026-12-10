@@ -359,8 +359,9 @@ describe('reconnect prompts (B3.1b)', function () {
         $reos = CalendarEvent::query()->where('source', 'reos')->get()->keyBy('title');
         expect($statuses->filter(fn ($s, $email) => str_starts_with($email, 'linda.park@'))->first())->toBe('active')
             ->and($statuses->filter(fn ($s, $email) => str_starts_with($email, 'james.miller@'))->first())->toBe('reconnect_needed')
-            // Two demo fortnights (12 each), Linda's busy-only personal calendar (2), and three made in REOS.
-            ->and(CalendarEvent::query()->count())->toBe(29)
+            // Two demo fortnights (12 each), Linda's busy-only personal calendar (2), and three made in REOS
+            // (study blocks and deal to-dos from the journeys' demo data, S23.1, aside).
+            ->and(CalendarEvent::query()->whereNotIn('kind', ['study', 'todo'])->count())->toBe(29)
             ->and(CalendarEvent::query()->where('busy', true)->whereNull('title')->count())->toBe(2)
             ->and($reos['Showing — 1234 Oak Ridge Dr']->push_state)->toBeNull()
             ->and($reos['Buyer consultation — Ana Torres']->push_state)->toBe('pending')

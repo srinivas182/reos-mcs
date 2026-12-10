@@ -5,9 +5,10 @@ declare(strict_types=1);
 namespace App\Brokerage;
 
 use App\Agents\Activity;
-use App\Agents\AgentModes;
 use App\Agents\AgentPlans;
 use App\Authorization\Role;
+use App\Models\AgentProfile;
+use App\Models\CeCompletion;
 use App\Models\Deal;
 use App\Models\DealDate;
 use App\Models\Licence;
@@ -19,6 +20,7 @@ use App\Services\StateRules\CeRequirements;
 use App\Tenancy\Tenancy;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
@@ -42,6 +44,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  * @phpstan-type AgentRow array{id: int, name: string, team: string|null, goal: string, last_active: string|null, signals: list<Signal>, deals: array{active: int, under_contract: int, closed_90: int}, ce: array{due_on: string|null, hours_left: float, first_renewal: bool, complete: bool}|null}
  * @phpstan-type RiskRow array{id: string, agent: string, agent_id: int, stage: string, city: string|null, address: string|null, reasons: list<'date_soon'|'date_missed'|'stuck'>, next_date: array{kind: string, due_on: string}|null}
  * @phpstan-type Settings array{quiet_days: int, no_deal_days: int, new_days: int}
+ * @phpstan-type Context array{teams: array<int, string>, goals: array<int, string>, licences: array<int, Licence>, completions: \Illuminate\Support\Collection<int, CeCompletion>, deals: array<int, Collection<int, Deal>>, worked: array<int, int>}
  * @phpstan-type Board array{brokerage: string, scope: 'brokerage'|'team', team: string|null, settings: Settings, can_change: bool, counts: array{agents: int, need_help: int, deals_at_risk: int}, agents: list<AgentRow>, at_risk: list<RiskRow>}
  * @phpstan-type Profile array{agent: AgentRow, plan: array{goal: string, week: int, weeks: int, done: int, total: int}|null, activity: array{conversations: int, appointments: int, posts: int, ce_hours: float}, deals: list<array{id: string, stage: string, side: string, city: string|null, address: string|null, closed_at: string|null}>, licences: list<array{state: string, number: string, status: string, expires_on: string|null}>}
  */
@@ -56,7 +59,6 @@ final readonly class Oversight
         private BrokerageAccess $access,
         private BrokerageStaff $staff,
         private Memberships $memberships,
-        private AgentModes $modes,
         private AgentPlans $plans,
         private CeRequirements $ce,
         private Tenancy $tenancy,
@@ -79,10 +81,11 @@ final readonly class Oversight
         [$brokerage, $team] = $this->access->scope($user);
         $settings = self::settings($brokerage);
         $agents = $this->agents($brokerage, $team);
+        $context = $this->context($agents, $brokerage, $now);
         $rows = [];
 
         foreach ($agents as $agent) {
-            $rows[] = $this->row($agent, $brokerage, $settings, $now);
+            $rows[] = $this->row($agent, $brokerage, $settings, $now, $context);
         }
 
         // Most signals first, then the quietest.
@@ -166,16 +169,17 @@ final readonly class Oversight
 
     /**
      * @param  Settings  $settings
+     * @param  Context  $context
      * @return AgentRow
      */
-    private function row(User $agent, Organisation $brokerage, array $settings, CarbonImmutable $now): array
+    private function row(User $agent, Organisation $brokerage, array $settings, CarbonImmutable $now, array $context): array
     {
-        $deals = $this->deals($agent);
+        $deals = $context['deals'][$agent->id] ?? new Collection;
         $active = $agent->last_active_at === null ? null : CarbonImmutable::instance($agent->last_active_at);
         $quietFrom = $now->subDays($settings['quiet_days']);
-        $worked = Activity::conversations($agent, $quietFrom, $now) + Activity::appointments($agent, $quietFrom, $now);
-        $licence = $this->licence($agent, $brokerage);
-        $ce = $licence === null ? null : $this->ce->for($licence, $now->startOfDay());
+        $worked = $context['worked'][$agent->id] ?? 0;
+        $licence = $context['licences'][$agent->id] ?? null;
+        $ce = $licence === null ? null : $this->ce->for($licence, $now->startOfDay(), $context['completions']);
         $signals = [];
 
         if (($active === null || $active->lt($quietFrom)) && $worked === 0) {
@@ -214,7 +218,7 @@ final readonly class Oversight
         }
 
         return [
-            'id' => $agent->id, 'name' => (string) $agent->name, 'team' => $this->teamOf($agent, $brokerage), 'goal' => $this->modes->goalOf($agent),
+            'id' => $agent->id, 'name' => (string) $agent->name, 'team' => $context['teams'][$agent->id] ?? null, 'goal' => $context['goals'][$agent->id] ?? 'launch',
             'last_active' => $active?->toIso8601String(), 'signals' => $signals,
             'deals' => [
                 'active' => $deals->where('stage', 'active')->count(), 'under_contract' => $deals->where('stage', 'under_contract')->count(),
@@ -287,7 +291,7 @@ final readonly class Oversight
         $month = $now->startOfMonth();
 
         return [
-            'agent' => $this->row($agent, $brokerage, self::settings($brokerage), $now),
+            'agent' => $this->row($agent, $brokerage, self::settings($brokerage), $now, $this->context(new Collection([$agent]), $brokerage, $now)),
             'plan' => ['goal' => $plan['goal'], 'week' => $plan['week'], 'weeks' => $plan['weeks'], 'done' => $plan['done'], 'total' => $plan['total']],
             'activity' => [
                 'conversations' => Activity::conversations($agent, $month, $now), 'appointments' => Activity::appointments($agent, $month, $now),
@@ -310,11 +314,74 @@ final readonly class Oversight
         return $this->tenancy->asPlatform(static fn (): Collection => Deal::query()->where('user_id', $agent->id)->get(['id', 'uuid', 'user_id', 'stage', 'side', 'city', 'property', 'closed_at', 'created_at', 'updated_at', 'source_updated_at']));
     }
 
-    private function licence(User $agent, Organisation $brokerage): ?Licence
+    /**
+     * What every agent's row needs, loaded once for the whole list rather
+     * than per agent: their team, goal, licence (the brokerage's state
+     * first) and CE completions.
+     *
+     * @param  Collection<int, User>  $agents
+     * @return Context
+     */
+    private function context(Collection $agents, Organisation $brokerage, CarbonImmutable $now): array
     {
+        $ids = array_values($agents->map(static fn (User $agent): int => $agent->id)->all());
+        $quietFrom = $now->subDays(self::settings($brokerage)['quiet_days']);
+        $deals = $this->tenancy->asPlatform(static fn (): Collection => Deal::query()->whereIn('user_id', $ids)
+            ->get(['id', 'uuid', 'user_id', 'stage', 'side', 'city', 'property', 'closed_at', 'created_at', 'updated_at', 'source_updated_at']));
         $state = ($brokerage->states ?? [])[0] ?? 'TX';
+        $licences = [];
 
-        return Licence::query()->where('user_id', $agent->id)->where('state_code', $state)->first() ?? Licence::query()->where('user_id', $agent->id)->first();
+        foreach (Licence::query()->whereIn('user_id', $ids)->orderBy('id')->get() as $licence) {
+            $held = $licences[$licence->user_id] ?? null;
+
+            if ($held === null || ($held->state_code !== $state && $licence->state_code === $state)) {
+                $licences[$licence->user_id] = $licence;
+            }
+        }
+
+        $goals = [];
+
+        foreach (AgentProfile::query()->whereIn('user_id', $ids)->get(['user_id', 'goal']) as $profile) {
+            if (is_string($profile->goal)) {
+                $goals[$profile->user_id] = $profile->goal;
+            }
+        }
+
+        return [
+            'teams' => $this->teamsOf($agents, $brokerage), 'goals' => $goals, 'licences' => $licences,
+            'deals' => $deals->groupBy('user_id')->all(), 'worked' => Activity::workedMany($ids, $quietFrom, $now),
+            'completions' => CeCompletion::query()->whereIn('user_id', $ids)->orderBy('completed_on')->get()->toBase(),
+        ];
+    }
+
+    /**
+     * Each agent's team inside the brokerage, in one query.
+     *
+     * @param  Collection<int, User>  $agents
+     * @return array<int, string>
+     */
+    public function teamsOf(Collection $agents, Organisation $brokerage): array
+    {
+        $rows = DB::table('model_has_roles')
+            ->join('roles', 'roles.id', '=', 'model_has_roles.role_id')
+            ->join('organisations', 'organisations.id', '=', 'model_has_roles.organisation_id')
+            ->where('roles.name', Role::Agent->value)
+            ->where('model_has_roles.model_type', (new User)->getMorphClass())
+            ->whereIn('model_has_roles.model_id', $agents->pluck('id')->all())
+            ->where('organisations.parent_id', $brokerage->id)
+            ->orderBy('organisations.name')
+            ->get(['model_has_roles.model_id', 'organisations.name']);
+        $teams = [];
+
+        foreach ($rows as $row) {
+            $id = is_numeric($row->model_id) ? (int) $row->model_id : 0;
+
+            if (! isset($teams[$id]) && is_string($row->name)) {
+                $teams[$id] = $row->name;
+            }
+        }
+
+        return $teams;
     }
 
     /** The team an agent is on inside the brokerage, or null. */

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Connections;
 
+use App\Connections\ConnectorRegistry;
 use App\Connections\HistoryRange;
 use App\Http\Controllers\Controller;
 use App\Models\OAuthAuthorization;
@@ -28,6 +29,13 @@ final class ConnectController extends Controller
             Inertia::flash('toast', ['type' => 'error', 'message' => __('connections.errors.unavailable')]);
 
             return to_route('connections.index')->with('connection', ['outcome' => ConnectionAuthorizer::OUTCOME_FAILED, 'integration' => $tool, 'reason' => 'connections.errors.unavailable', 'name' => $tool]);
+        }
+
+        // Key-based tools (Follow Up Boss) have no sign-in page: the key goes in on Connections.
+        if (ConnectorRegistry::usesApiKey($tool)) {
+            Inertia::flash('toast', ['type' => 'info', 'message' => __('connections.errors.keyNeeded')]);
+
+            return to_route('connections.index');
         }
 
         $history = HistoryRange::tryFrom($request->string('history')->toString()) ?? HistoryRange::DEFAULT;

@@ -107,6 +107,11 @@ describe('Open houses (B14.3a)', () => {
         expect(
             screen.getByRole('link', { name: 'Open contact' }),
         ).toHaveAttribute('href', '/contacts?contact=c1');
+        // Sign-in has closed: no QR code that would no longer work (S23.1).
+        expect(screen.queryByRole('img')).not.toBeInTheDocument();
+        expect(
+            screen.getByText(/work from an hour before the open house/),
+        ).toBeInTheDocument();
     });
 
     it('writes datetime-local values in local time', () => {

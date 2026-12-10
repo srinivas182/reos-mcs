@@ -5,7 +5,6 @@ import { index as ceComplianceIndex } from '@/routes/ce-compliance';
 import { index as oversightIndex } from '@/routes/oversight';
 import { index as reportsIndex } from '@/routes/reports';
 import { Head, Link, router, usePage } from '@inertiajs/react';
-import { LayoutDashboard } from 'lucide-react';
 import { firstName } from '@/lib/person-name';
 import { useTranslation } from 'react-i18next';
 import { AgentToday } from '@/components/agents/agent-today';
@@ -16,7 +15,7 @@ import type {
     TodayItem,
 } from '@/components/agents/types';
 import { CeHoursTile } from '@/components/ce-requirement';
-import { EmptyState } from '@/components/empty-state';
+import { RoleShortcuts } from '@/components/role-shortcuts';
 import { PageHeader } from '@/components/page-header';
 import { ApprovalsCard } from '@/components/approvals/approvals-card';
 import type { ApprovalSummary } from '@/components/approvals/types';
@@ -28,6 +27,7 @@ import { SessionCard } from '@/components/sessions/session-card';
 import { TodayCard } from '@/components/today-card';
 import { CandidateToday } from '@/components/practice/candidate-today';
 import type { StudyToday } from '@/components/practice/types';
+import { roleNavigation } from '@/lib/navigation';
 import { activeMembership, roleName } from '@/lib/roles';
 import { deleteJson, postJson, putJson } from '@/lib/content';
 import {
@@ -62,8 +62,8 @@ function markDone(item: TodayItem, done: boolean): Promise<unknown> {
  * is built in that role's sprint. Agents (screen 12) have their CE hours
  * (A5.2) and today's calendar (B4.1); candidates (screen 4) their readiness,
  * streak, exam date, Continue and today's plan (A8.3); agents also see Today
- * as one ranked list with their mode's stats (A11.1b). Until the other cards arrive: the journey's greeting and an honest
- * note instead of placeholder boxes.
+ * as one ranked list with their mode's stats (A11.1b). Roles without their own cards yet get
+ * "Your work": their areas as tiles, so the dashboard always leads somewhere (S23.1).
  */
 export default function Dashboard({
     today = null,
@@ -89,7 +89,7 @@ export default function Dashboard({
     brokerBrief?: BrokerBrief | null;
 }) {
     const { t } = useTranslation();
-    const { auth, sessions } = usePage().props;
+    const { auth, sessions, messages } = usePage().props;
     const current = activeMembership(auth.roles);
     const first = firstName(auth.user.name);
     const title = first
@@ -185,10 +185,11 @@ export default function Dashboard({
                     </section>
                 ) : null}
                 {study || agentToday ? null : (
-                    <EmptyState
-                        icon={LayoutDashboard}
-                        title={t('dashboard.comingTitle')}
-                        description={t('dashboard.comingDescription')}
+                    <RoleShortcuts
+                        items={roleNavigation(current?.role ?? null, {
+                            messages: messages !== null,
+                            sessions: sessions !== null,
+                        })}
                     />
                 )}
             </div>

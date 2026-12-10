@@ -36,7 +36,7 @@ final readonly class StateRules
 {
     public const AUDIT_SUBJECT = 'state_rule';
 
-    public function __construct(private AuditLogger $audit) {}
+    public function __construct(private AuditLogger $audit, private StateRulesMemo $memo) {}
 
     /**
      * The rules in force in a state on a date, by key.
@@ -46,21 +46,24 @@ final readonly class StateRules
     public function inForce(string $state, CarbonInterface $on): array
     {
         $day = $on->toDateString();
-        $rules = StateRule::query()
-            ->where('state_code', $state)
-            ->where('status', StateRule::PUBLISHED)
-            ->whereDate('effective_from', '<=', $day)
-            ->where(static fn ($q) => $q->whereNull('effective_to')->orWhereDate('effective_to', '>', $day))
-            ->orderByDesc('version')
-            ->get();
 
-        $byKey = [];
+        return $this->memo->inForce($state, $day, static function () use ($state, $day): array {
+            $rules = StateRule::query()
+                ->where('state_code', $state)
+                ->where('status', StateRule::PUBLISHED)
+                ->whereDate('effective_from', '<=', $day)
+                ->where(static fn ($q) => $q->whereNull('effective_to')->orWhereDate('effective_to', '>', $day))
+                ->orderByDesc('version')
+                ->get();
 
-        foreach ($rules as $rule) {
-            $byKey[$rule->key] ??= $rule;
-        }
+            $byKey = [];
 
-        return $byKey;
+            foreach ($rules as $rule) {
+                $byKey[$rule->key] ??= $rule;
+            }
+
+            return $byKey;
+        });
     }
 
     /**

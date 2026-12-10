@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Services\StateRules\StateRulesMemo;
 use App\StateRules\RuleTopic;
 use App\StateRules\RuleType;
 use Illuminate\Database\Eloquent\Model;
@@ -46,6 +47,13 @@ final class StateRule extends Model
         'state_code', 'topic', 'key', 'type', 'value', 'citation', 'source_url', 'effective_from', 'effective_to',
         'checked_on', 'version', 'status', 'note', 'created_by', 'published_by', 'published_at',
     ];
+
+    /** A rule saved or removed: the rules this request already read are stale (S23.1). */
+    protected static function booted(): void
+    {
+        self::saved(static fn () => app(StateRulesMemo::class)->forget());
+        self::deleted(static fn () => app(StateRulesMemo::class)->forget());
+    }
 
     protected function casts(): array
     {

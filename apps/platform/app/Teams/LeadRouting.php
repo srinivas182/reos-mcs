@@ -7,6 +7,7 @@ namespace App\Teams;
 use App\Authorization\Role;
 use App\Brokerage\BrokerageAccess;
 use App\Brokerage\WorkingHours;
+use App\Enums\OrganisationType;
 use App\Leads\Leads;
 use App\Models\Organisation;
 use App\Models\RoutedLead;
@@ -332,11 +333,17 @@ final readonly class LeadRouting
         return is_string($text) ? $text : '';
     }
 
-    /** The team the person leads. */
+    /**
+     * The team the person leads. The designated broker (and office admins)
+     * oversee their brokerage's teams: they open its first team by name, so
+     * "Team and routing" isn't a dead end for them (S23.1).
+     */
     public function team(User $leader): Organisation
     {
-        [, $team] = $this->access->scope($leader);
+        [$brokerage, $team] = $this->access->scope($leader);
 
-        return $team ?? throw new NotFoundHttpException;
+        return $team
+            ?? Organisation::query()->where('parent_id', $brokerage->id)->where('type', OrganisationType::Team)->orderBy('name')->first()
+            ?? throw new NotFoundHttpException;
     }
 }

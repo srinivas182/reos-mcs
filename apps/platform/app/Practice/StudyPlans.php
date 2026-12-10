@@ -262,6 +262,8 @@ final readonly class StudyPlans
         $minutes = StudyTask::query()->where('study_plan_id', $plan->id)->whereBetween('day', [$today->toDateString(), $today->addDays(self::CALENDAR_DAYS - 1)->toDateString()])
             ->groupBy('day')->selectRaw('day, sum(minutes) as minutes')->pluck('minutes', 'day');
         $existing = $plan->calendar_events ?? [];
+        // The blocks already placed, in one query rather than one per day (S23.1).
+        $events = CalendarEvent::query()->whereIn('id', array_values($existing))->get()->keyBy('id');
         $placed = [];
         // Looked up once for all 14 days (A19.1).
         $target = $minutes->isEmpty() ? null : $this->calendar->target($user);
@@ -275,7 +277,7 @@ final readonly class StudyPlans
                 'title' => __('practice.calendar.title', ['minutes' => $total]), 'kind' => 'study', 'starts_at' => $start->utc(), 'ends_at' => $start->addMinutes($total)->utc(),
                 'description' => __('practice.calendar.description'), 'related_type' => 'study_plan', 'related_id' => (string) $plan->id,
             ];
-            $event = isset($existing[$key]) ? CalendarEvent::query()->find($existing[$key]) : null;
+            $event = isset($existing[$key]) ? $events->get($existing[$key]) : null;
 
             try {
                 $event = $event === null ? $this->calendar->create($user, $values, $target) : $this->calendar->update($event, $values);
@@ -286,7 +288,7 @@ final readonly class StudyPlans
         }
 
         foreach (array_diff_key($existing, $placed) as $key => $id) {
-            $event = CalendarEvent::query()->find($id);
+            $event = $events->get($id);
             if ($event !== null && CarbonImmutable::parse((string) $key)->greaterThanOrEqualTo($today->startOfDay()->setTimezone('UTC')->startOfDay())) {
                 rescue(fn () => $this->calendar->delete($event), report: false);
             }

@@ -16,7 +16,7 @@ use Illuminate\Support\Str;
 
 /**
  * Video sessions (B6.3): Dr. Rachel Hughes with her candidate Sofia Reyes (a
- * 1-on-1 contract review tomorrow and a live exam-prep class), a past
+ * 1-on-1 contract review tomorrow; her live class is in DemoTeaching), a past
  * session with shared notes and a recording both agreed to (practice room,
  * no video file), and Dana Brooks mentoring James Miller.
  */
@@ -38,7 +38,6 @@ final readonly class DemoSessions
         $at = fn (int $days, string $time): CarbonImmutable => CarbonImmutable::parse($time, 'America/Chicago')->addDays($days)->utc();
 
         $this->sessions->schedule($rachel, ['kind' => VideoSession::ONE_ON_ONE, 'title' => 'Contract review: TREC One to Four', 'agenda' => "Paragraphs 5 and 6 (earnest money and option fee)\nYour questions from the practice exam", 'starts_at' => $at(1, '15:00'), 'minutes' => 45, 'guests' => [$sofia->id]]);
-        $this->sessions->schedule($rachel, ['kind' => VideoSession::LIVE_CLASS, 'title' => 'Exam prep: contracts and disclosures', 'agenda' => null, 'starts_at' => $at(2, '18:00'), 'minutes' => 60, 'guests' => [$sofia->id]]);
         $this->sessions->schedule($dana, ['kind' => VideoSession::ONE_ON_ONE, 'title' => 'Listing presentation practice', 'agenda' => 'Run through the Elm St listing presentation before Thursday.', 'starts_at' => $at(2, '10:00'), 'minutes' => 30, 'guests' => [$james->id]]);
 
         // Last week's session, with its notes.

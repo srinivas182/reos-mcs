@@ -13,6 +13,7 @@ import { Label } from '@/components/ui/label';
 import { money } from '@/lib/billing';
 import { postJson } from '@/lib/content';
 import { index, store } from '@/routes/bookings';
+import { topicLabel } from '@/lib/topics';
 
 /**
  * One instructor (candidate screen 18, A10.2a): profile, length, a free
@@ -68,7 +69,9 @@ export default function InstructorPage({
                     title={instructor.name}
                     description={[
                         instructor.school,
-                        instructor.topics.join(' · '),
+                        instructor.topics
+                            .map((topic) => topicLabel(t, topic))
+                            .join(' · '),
                     ]
                         .filter(Boolean)
                         .join(' · ')}
