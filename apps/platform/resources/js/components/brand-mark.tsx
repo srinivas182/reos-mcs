@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { cn } from '@/lib/utils';
 
 /**
  * The RealPod mark: a home with a pod inside, on action blue. The same
@@ -10,7 +10,7 @@ export function BrandMark({ className }: { className?: string }) {
         <span
             aria-hidden
             className={cn(
-                "flex size-11 shrink-0 items-center justify-center rounded-reos-md bg-primary text-primary-foreground",
+                'flex size-11 shrink-0 items-center justify-center rounded-reos-md bg-primary text-primary-foreground',
                 className,
             )}
         >
