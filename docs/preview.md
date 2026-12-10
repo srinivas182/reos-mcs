@@ -19,7 +19,7 @@ Switched on by `REOS_PREVIEW=true` (never on in production, even if set). Files:
 | Need | Notes |
 | --- | --- |
 | A Linux server with Docker | 2 vCPU and 4 GB RAM is enough for 40 people at once. Any provider; no inbound ports need opening. |
-| A subdomain | `preview.reos.com` (or another), on Cloudflare DNS. |
+| A subdomain | `staging.realpod.app` (or another), on Cloudflare DNS. |
 | A Cloudflare account | Zero Trust free plan (up to 50 users) covers the tunnel and Access. |
 | An Expo account | To build the phone app for the pilot users' phones (section 5). |
 
@@ -27,11 +27,11 @@ Switched on by `REOS_PREVIEW=true` (never on in production, even if set). Files:
 
 1. **Tunnel:** Zero Trust › Networks › Tunnels › Create a tunnel (Cloudflared).
    - Copy its token into `CLOUDFLARE_TUNNEL_TOKEN`.
-   - Add a public hostname: `preview.reos.com` → `http://caddy:80`.
-2. **Access for browsers:** Zero Trust › Access › Applications › Add (self-hosted) for `preview.reos.com`.
+   - Add a public hostname: `staging.realpod.app` → `http://caddy:80`.
+2. **Access for browsers:** Zero Trust › Access › Applications › Add (self-hosted) for `staging.realpod.app`.
    - Policy **Allow**, with an email list: the pilot users, Nelle, Mayura and the client.
    - Login method **One-time PIN**.
-3. **The phone app can't answer Access's email code.** Add a second application for `preview.reos.com/api` and one for `preview.reos.com/app` (live updates), each with a **Bypass** policy for everyone. These paths still need a REOS sign-in, and REOS rate-limits them.
+3. **The phone app can't answer Access's email code.** Add a second application for `staging.realpod.app/api` and one for `staging.realpod.app/app` (live updates), each with a **Bypass** policy for everyone. These paths still need a REOS sign-in, and REOS rate-limits them.
 
 ## 3. Install and update
 
@@ -79,7 +79,7 @@ npx eas-cli@latest build --profile preview --platform android   # an APK link to
 npx eas-cli@latest build --profile preview --platform ios       # internal distribution; register each iPhone first
 ```
 
-The `preview` profile points the app at `https://preview.reos.com`.
+The `preview` profile points the app at `https://staging.realpod.app`.
 
 ## 6. Resetting and removing
 
