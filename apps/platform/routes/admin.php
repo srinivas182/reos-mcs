@@ -37,6 +37,7 @@ use App\Http\Controllers\Admin\TenantController;
 use App\Http\Controllers\Admin\TenantPointsStatementController;
 use App\Http\Controllers\Admin\TenantSponsorCodeController;
 use App\Http\Controllers\Admin\TenantSupportController;
+use App\Http\Controllers\Admin\Website\WebsiteController;
 use App\Http\Middleware\ConfirmIdentity;
 use App\Http\Middleware\EnsureAdminTwoStep;
 use Illuminate\Support\Facades\Route;
@@ -300,5 +301,23 @@ Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:plans.man
             // How the iPhone app points to buying (decision 4).
             Route::put('ios-buy-link', [PlanController::class, 'iosBuyLink'])->name('ios-buy-link');
             Route::delete('{product}/prices/{price}', [PlanController::class, 'endPrice'])->whereNumber('product')->whereNumber('price')->name('prices.destroy');
+        });
+    });
+
+// The website builder (S22, A22.2): realpod.app's pages, edited as drafts,
+// previewed and published. Super admin only, with two-step; every change audited.
+Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:site.manage'])
+    ->prefix('admin/website')
+    ->name('website.')
+    ->group(function () {
+        Route::get('/', [WebsiteController::class, 'index'])->name('index');
+        Route::get('pages/{page}', [WebsiteController::class, 'edit'])->whereNumber('page')->name('edit');
+        Route::get('pages/{page}/preview', [WebsiteController::class, 'preview'])->whereNumber('page')->name('preview');
+
+        Route::middleware('throttle:60,1,admin-website')->group(function () {
+            Route::put('pages/{page}', [WebsiteController::class, 'update'])->whereNumber('page')->name('update');
+            Route::post('pages/{page}/publish', [WebsiteController::class, 'publish'])->whereNumber('page')->name('publish');
+            Route::delete('pages/{page}/draft', [WebsiteController::class, 'discard'])->whereNumber('page')->name('discard');
+            Route::post('pages/{page}/reset', [WebsiteController::class, 'reset'])->whereNumber('page')->name('reset');
         });
     });

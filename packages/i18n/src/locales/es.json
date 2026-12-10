@@ -125,7 +125,8 @@
     "reviews": "Reseñas",
     "moderation": "Moderación",
     "platformHealth": "Estado de la plataforma",
-    "betaFixList": "Lista de arreglos de la beta"
+    "betaFixList": "Lista de arreglos de la beta",
+    "website": "Sitio web"
   },
   "tour": {
     "stepOf": "Paso {{step}} de {{total}}",
@@ -2620,7 +2621,11 @@
         "points_statement.closed": "Estado de cuenta de puntos cerrado",
         "points_statement.paid": "Estado de cuenta de puntos marcado como pagado",
         "school.instructor_share_changed": "Cambió la parte de un instructor",
-        "site.defaults_installed": "Agregó las páginas predeterminadas del sitio web"
+        "site.defaults_installed": "Agregó las páginas predeterminadas del sitio web",
+        "site.draft_saved": "Guardó un borrador de una página del sitio web",
+        "site.page_published": "Publicó una página del sitio web",
+        "site.draft_discarded": "Descartó un borrador de una página del sitio web",
+        "site.page_reset": "Restableció una página del sitio web a la versión predeterminada de RealPod"
       }
     }
   },
@@ -14006,6 +14011,201 @@
         "title": "Envíenos un mensaje",
         "intro": "Cuéntenos un poco sobre usted y lo que busca.",
         "success": "Gracias. Su mensaje ya está con nuestro equipo y le responderemos por correo electrónico."
+      }
+    }
+  },
+  "website": {
+    "admin": {
+      "title": "Sitio web",
+      "purpose": "Las páginas de realpod.app. Edite un borrador, revíselo y publíquelo cuando esté listo.",
+      "columns": {
+        "page": "Página",
+        "address": "Dirección",
+        "status": "Estado",
+        "changed": "Último cambio"
+      },
+      "status": {
+        "published": "Publicada",
+        "draft": "Borrador pendiente"
+      },
+      "sectionsCount_one": "{{count}} sección",
+      "sectionsCount_other": "{{count}} secciones",
+      "changedBy": "{{when}} por {{name}}",
+      "edit": "Editar",
+      "view": "Ver página",
+      "editTitle": "Editar {{page}}",
+      "editPurpose": "Los cambios se guardan como borrador. Los visitantes siguen viendo la página publicada hasta que usted publique.",
+      "back": "Todas las páginas del sitio web",
+      "preview": "Vista previa del borrador",
+      "publish": "Publicar",
+      "save": "Guardar borrador",
+      "discard": "Descartar borrador",
+      "reset": "Restablecer la versión predeterminada de RealPod",
+      "draftNotice": "Tiene cambios que los visitantes aún no ven.",
+      "liveNotice": "Esta página está publicada. Al guardar, se crea un borrador.",
+      "details": "Pestaña del navegador y búsqueda",
+      "detailsHelp": "Se muestran en la pestaña del navegador y en los resultados de búsqueda. Cambian en cuanto guarda.",
+      "pageTitle": "Título de la página",
+      "description": "Descripción para búsquedas",
+      "languages": {
+        "en": "Inglés",
+        "es": "Español"
+      },
+      "sections": "Secciones",
+      "addSection": "Agregar una sección",
+      "kind": "Tipo de sección",
+      "add": "Agregar",
+      "moveUp": "Subir",
+      "moveDown": "Bajar",
+      "hide": "Ocultar",
+      "show": "Mostrar",
+      "hidden": "Oculta",
+      "remove": "Quitar la sección",
+      "removed": "Sección quitada",
+      "itemRemoved": "Elemento quitado",
+      "addItem": "Agregar elemento",
+      "removeItem": "Quitar el elemento",
+      "item": "Elemento {{n}}",
+      "items": "Elementos",
+      "settings": "Opciones",
+      "words": "Textos",
+      "emptyTitle": "Esta página aún no tiene secciones",
+      "emptyText": "Agregue una sección para empezar a crear la página.",
+      "saved": "Borrador guardado",
+      "published": "Publicada. Los visitantes ya ven la nueva página.",
+      "discarded": "Borrador descartado",
+      "resetDone": "La versión predeterminada de RealPod es ahora su borrador. Revísela y publíquela.",
+      "unsaved": "Tiene cambios sin guardar.",
+      "previewBanner": "Vista previa de su borrador. Los visitantes no la ven hasta que usted publique.",
+      "previewBack": "Volver al editor",
+      "types": {
+        "hero": {
+          "name": "Apertura",
+          "help": "Lo primero que se ve: título, introducción, botones y una imagen."
+        },
+        "path": {
+          "name": "Camino profesional",
+          "help": "Los tres primeros elementos forman el camino; los demás se muestran al lado."
+        },
+        "features": {
+          "name": "Funciones",
+          "help": "Puntos breves, cada uno con un ícono."
+        },
+        "showcase": {
+          "name": "Vitrina",
+          "help": "Una idea junto a una imagen de RealPod, con algunos puntos."
+        },
+        "stats": {
+          "name": "Cifras",
+          "help": "Hasta cuatro cifras reales. Que cada una se pueda comprobar."
+        },
+        "packages": {
+          "name": "Paquetes y precios",
+          "help": "Los precios vienen de Planes y precios, así que siempre están actualizados."
+        },
+        "faq": {
+          "name": "Preguntas",
+          "help": "Preguntas y respuestas que se abren una por una."
+        },
+        "cta": {
+          "name": "Llamada a la acción",
+          "help": "Una franja final con hasta dos botones."
+        },
+        "app": {
+          "name": "App para el teléfono",
+          "help": "La app de RealPod y dónde conseguirla."
+        },
+        "text": {
+          "name": "Texto",
+          "help": "Párrafos sin formato."
+        },
+        "contact": {
+          "name": "Formulario de contacto",
+          "help": "Los campos del formulario son fijos. Defina el título y la nota de agradecimiento."
+        }
+      },
+      "fields": {
+        "badge": "Etiqueta pequeña sobre el título",
+        "title": "Título",
+        "intro": "Introducción",
+        "primary": "Botón principal",
+        "secondary": "Segundo botón",
+        "button": "Botón",
+        "empty": "Cuando no hay planes",
+        "soon": "Nota sobre las tiendas de apps",
+        "body": "Texto",
+        "success": "Nota de agradecimiento",
+        "text": "Texto",
+        "link": "Texto del enlace",
+        "value": "Cifra",
+        "label": "Qué mide",
+        "question": "Pregunta",
+        "answer": "Respuesta"
+      },
+      "bodyHelp": "Deje una línea en blanco entre párrafos.",
+      "stateHelp": "Escriba {state} para mostrar el estado disponible, como Texas.",
+      "settingNames": {
+        "visual": "Imagen",
+        "primary_href": "El botón principal lleva a",
+        "secondary_href": "El segundo botón lleva a",
+        "button_href": "El botón lleva a",
+        "tone": "Fondo",
+        "side": "Lado de la imagen",
+        "buyer": "Planes para",
+        "icon": "Ícono",
+        "href": "Lleva a"
+      },
+      "hrefHelp": "Una página de RealPod, como /for/agents, o una dirección que empiece con https://",
+      "none": "Ninguno",
+      "visuals": {
+        "plat": "Plano de lotes con destacados",
+        "lesson": "Lección en curso",
+        "readiness": "Preparación para el examen",
+        "compliance": "Revisión de anuncios y CE",
+        "today": "El día de un agente",
+        "approvals": "Cola de aprobaciones",
+        "recruiting": "Equipo y reclutamiento",
+        "classes": "Clase en vivo",
+        "events": "Evento de la asociación",
+        "directory": "Perfil de proveedor",
+        "none": "Sin imagen"
+      },
+      "tones": {
+        "plain": "Sencillo",
+        "blueprint": "Papel de plano",
+        "ink": "Franja oscura"
+      },
+      "sides": {
+        "left": "Imagen a la izquierda",
+        "right": "Imagen a la derecha"
+      },
+      "buyers": {
+        "candidate": "Candidatos",
+        "agent": "Agentes con licencia",
+        "broker": "Agencias",
+        "school": "Escuelas",
+        "provider": "Proveedores de servicios",
+        "association": "Asociaciones"
+      },
+      "icons": {
+        "book": "Libro",
+        "sparkles": "Destellos (IA)",
+        "shield": "Escudo",
+        "chart": "Gráfica",
+        "users": "Personas",
+        "calendar": "Calendario",
+        "message": "Mensaje",
+        "badge": "Insignia",
+        "graduation": "Birrete",
+        "building": "Edificio",
+        "handshake": "Apretón de manos",
+        "phone": "Teléfono",
+        "globe": "Globo terráqueo",
+        "clock": "Reloj",
+        "key": "Llave",
+        "map": "Mapa",
+        "briefcase": "Maletín",
+        "check": "Marca de verificación"
       }
     }
   }

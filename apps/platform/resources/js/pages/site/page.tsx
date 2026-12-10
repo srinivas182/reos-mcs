@@ -1,5 +1,6 @@
 import { Head, usePage } from '@inertiajs/react';
 import { useTranslation } from 'react-i18next';
+import { Button } from '@/components/ui/button';
 import { SiteBlockView } from '@/components/site/site-blocks';
 import { SiteVisitContext } from '@/components/site/site-words';
 import { liveStateWording } from '@/lib/live-states';
@@ -10,6 +11,8 @@ type Props = {
     blocks: SiteBlock[];
     /** Live prices for each Packages section, by section id. */
     plans: Record<string, SitePlan[]>;
+    /** Set when a super admin previews a draft from the website builder (A22.2). */
+    preview?: { back: string };
 };
 
 /**
@@ -17,8 +20,8 @@ type Props = {
  * pages around it, S22): home, each audience's landing page, about, pricing
  * and contact, each built from sections in the website builder.
  */
-export default function SitePage({ page, blocks, plans }: Props) {
-    const { i18n } = useTranslation();
+export default function SitePage({ page, blocks, plans, preview }: Props) {
+    const { t, i18n } = useTranslation();
     const { liveStates, flash } = usePage().props;
     const states = liveStateWording(liveStates ?? [], i18n.language);
     const language = i18n.language.startsWith('es') ? 'es' : 'en';
@@ -32,6 +35,21 @@ export default function SitePage({ page, blocks, plans }: Props) {
                 <meta property="og:title" content={title} />
                 <meta property="og:description" content={description} />
             </Head>
+            {preview ? (
+                <div
+                    role="status"
+                    className="sticky top-0 z-50 flex flex-wrap items-center justify-center gap-3 bg-reos-site-ink px-4 py-3 text-reos-on-site-ink"
+                >
+                    <span className="font-semibold">
+                        {t('website.admin.previewBanner')}
+                    </span>
+                    <Button asChild size="sm" variant="secondary">
+                        <a href={preview.back}>
+                            {t('website.admin.previewBack')}
+                        </a>
+                    </Button>
+                </div>
+            ) : null}
             <SiteVisitContext
                 value={{
                     state:
