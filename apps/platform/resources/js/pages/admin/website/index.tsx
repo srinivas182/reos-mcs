@@ -2,6 +2,7 @@ import { Head, Link } from '@inertiajs/react';
 import { ExternalLink, Pencil } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { PageHeader } from '@/components/page-header';
+import { WebsiteTabs } from '@/components/site/website-tabs';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { timeAgo } from '@/lib/time-ago';
@@ -27,6 +28,7 @@ type PageRow = {
  */
 export default function WebsitePages({
     pages,
+    newRequests,
 }: {
     pages: PageRow[];
     newRequests: number;
@@ -42,6 +44,7 @@ export default function WebsitePages({
                     title={t('website.admin.title')}
                     description={t('website.admin.purpose')}
                 />
+                <WebsiteTabs current="pages" newRequests={newRequests} />
                 <div className="overflow-x-auto rounded-reos-lg border border-border bg-card">
                     <table className="w-full text-left text-base">
                         <thead className="border-b border-border text-sm text-muted-foreground">

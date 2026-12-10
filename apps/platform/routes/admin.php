@@ -37,6 +37,9 @@ use App\Http\Controllers\Admin\TenantController;
 use App\Http\Controllers\Admin\TenantPointsStatementController;
 use App\Http\Controllers\Admin\TenantSponsorCodeController;
 use App\Http\Controllers\Admin\TenantSupportController;
+use App\Http\Controllers\Admin\Website\SiteLeadController;
+use App\Http\Controllers\Admin\Website\SiteMediaController;
+use App\Http\Controllers\Admin\Website\SitePostController;
 use App\Http\Controllers\Admin\Website\WebsiteController;
 use App\Http\Middleware\ConfirmIdentity;
 use App\Http\Middleware\EnsureAdminTwoStep;
@@ -313,11 +316,26 @@ Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:site.mana
         Route::get('/', [WebsiteController::class, 'index'])->name('index');
         Route::get('pages/{page}', [WebsiteController::class, 'edit'])->whereNumber('page')->name('edit');
         Route::get('pages/{page}/preview', [WebsiteController::class, 'preview'])->whereNumber('page')->name('preview');
+        // Requests, media and the blog (A22.3).
+        Route::get('requests', [SiteLeadController::class, 'index'])->name('requests.index');
+        Route::get('media', [SiteMediaController::class, 'index'])->name('media.index');
+        Route::get('posts', [SitePostController::class, 'index'])->name('posts.index');
+        Route::get('posts/create', [SitePostController::class, 'create'])->name('posts.create');
+        Route::get('posts/{post}', [SitePostController::class, 'edit'])->whereNumber('post')->name('posts.edit');
 
         Route::middleware('throttle:60,1,admin-website')->group(function () {
             Route::put('pages/{page}', [WebsiteController::class, 'update'])->whereNumber('page')->name('update');
             Route::post('pages/{page}/publish', [WebsiteController::class, 'publish'])->whereNumber('page')->name('publish');
             Route::delete('pages/{page}/draft', [WebsiteController::class, 'discard'])->whereNumber('page')->name('discard');
             Route::post('pages/{page}/reset', [WebsiteController::class, 'reset'])->whereNumber('page')->name('reset');
+            Route::patch('requests/{lead}', [SiteLeadController::class, 'update'])->whereNumber('lead')->name('requests.update');
+            Route::post('media', [SiteMediaController::class, 'store'])->middleware('throttle:30,1,admin-website-upload')->name('media.store');
+            Route::patch('media/{media}', [SiteMediaController::class, 'update'])->whereNumber('media')->name('media.update');
+            Route::delete('media/{media}', [SiteMediaController::class, 'destroy'])->whereNumber('media')->name('media.destroy');
+            Route::post('media/{media}/restore', [SiteMediaController::class, 'restore'])->whereNumber('media')->name('media.restore');
+            Route::post('posts', [SitePostController::class, 'store'])->name('posts.store');
+            Route::put('posts/{post}', [SitePostController::class, 'update'])->whereNumber('post')->name('posts.update');
+            Route::delete('posts/{post}', [SitePostController::class, 'destroy'])->whereNumber('post')->name('posts.destroy');
+            Route::post('posts/{post}/restore', [SitePostController::class, 'restore'])->whereNumber('post')->name('posts.restore');
         });
     });

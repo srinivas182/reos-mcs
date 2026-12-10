@@ -8,6 +8,7 @@ use App\Billing\Buyer;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\SitePageRequest;
 use App\Models\SiteLead;
+use App\Models\SiteMedia;
 use App\Models\SitePage;
 use App\Models\User;
 use App\Site\BlockType;
@@ -81,6 +82,8 @@ final class WebsiteController extends Controller
                 'buyer' => Buyer::values(),
             ],
             'maxBlocks' => SiteBlocks::MAX_BLOCKS,
+            // Photos from the media library (A22.3) for Opening and Showcase sections.
+            'media' => SiteMedia::query()->latest()->limit(300)->get()->map(static fn (SiteMedia $m): array => $m->forPage())->values()->all(),
         ]);
     }
 

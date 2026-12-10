@@ -1326,7 +1326,8 @@
       "solutionsLabel": "Para quién es RealPod",
       "packages": "Paquetes",
       "pricing": "Precios",
-      "about": "Acerca de"
+      "about": "Acerca de",
+      "blog": "Blog"
     },
     "footer": {
       "language": "Idioma",
@@ -1636,6 +1637,21 @@
         "requestWhat": "Inspección antes de publicar, 3 habitaciones, Katy",
         "reply": "Responder"
       }
+    },
+    "blog": {
+      "title": "Guías y noticias",
+      "intro": "Guías prácticas para cada etapa de una carrera en bienes raíces, desde su primer curso hasta dirigir una agencia.",
+      "metaTitle": "Blog",
+      "emptyTitle": "Las guías están en camino",
+      "emptyText": "Estamos escribiendo nuestras primeras guías. Vuelva pronto.",
+      "read": "Leer la guía",
+      "back": "Todas las guías",
+      "newer": "Guías más recientes",
+      "older": "Guías anteriores",
+      "published": "Publicada el {{date}}",
+      "cta": "¿Listo para empezar?",
+      "ctaText": "Cree su cuenta en unos minutos, en la web o en la app.",
+      "ctaButton": "Comenzar"
     }
   },
   "connections": {
@@ -2625,7 +2641,17 @@
         "site.draft_saved": "Guardó un borrador de una página del sitio web",
         "site.page_published": "Publicó una página del sitio web",
         "site.draft_discarded": "Descartó un borrador de una página del sitio web",
-        "site.page_reset": "Restableció una página del sitio web a la versión predeterminada de RealPod"
+        "site.page_reset": "Restableció una página del sitio web a la versión predeterminada de RealPod",
+        "site.media_uploaded": "Subió una imagen del sitio web",
+        "site.media_described": "Cambió el texto alternativo de una imagen del sitio web",
+        "site.media_removed": "Quitó una imagen del sitio web",
+        "site.media_restored": "Recuperó una imagen del sitio web",
+        "site.post_created": "Creó una publicación del blog",
+        "site.post_updated": "Editó una publicación del blog",
+        "site.post_published": "Publicó una publicación del blog",
+        "site.post_removed": "Quitó una publicación del blog",
+        "site.post_restored": "Recuperó una publicación del blog",
+        "site.lead_updated": "Actualizó una solicitud del sitio web"
       }
     }
   },
@@ -14012,6 +14038,23 @@
         "intro": "Cuéntenos un poco sobre usted y lo que busca.",
         "success": "Gracias. Su mensaje ya está con nuestro equipo y le responderemos por correo electrónico."
       }
+    },
+    "posts": {
+      "texas-license-steps": {
+        "title": "Cómo obtener su licencia de agente de ventas de bienes raíces en Texas",
+        "summary": "Los pasos desde su primer curso hasta su primer día como agente con licencia, y qué implica cada uno.",
+        "body": "Obtener la licencia en Texas sigue un camino claro definido por la Comisión de Bienes Raíces de Texas (TREC). Así se ve, paso a paso.\n\n## 1. Verifique que cumple los requisitos\n\nDebe tener al menos 18 años, ser ciudadano de EE. UU. o extranjero admitido legalmente, y cumplir los requisitos de honestidad, confiabilidad e integridad de TREC. Si algo en sus antecedentes le preocupa, TREC ofrece una evaluación de idoneidad antes de empezar.\n\n## 2. Complete 180 horas de educación obligatoria\n\nTexas exige seis cursos de 30 horas:\n\n- Principios de Bienes Raíces I\n- Principios de Bienes Raíces II\n- Ley de Representación\n- Ley de Contratos\n- Formularios de Contrato Promulgados\n- Financiamiento Inmobiliario\n\n## 3. Presente su solicitud a TREC y tome sus huellas digitales\n\nEnvíe su solicitud de agente de ventas y la tarifa, y agende la toma de huellas para que TREC complete la revisión de antecedentes.\n\n## 4. Apruebe el examen\n\nEl examen tiene una parte nacional y una parte de Texas. Las pruebas de práctica y las simulaciones completas le ayudan a encontrar sus temas débiles antes del examen.\n\n## 5. Encuentre un bróker patrocinador\n\nSu licencia se activa cuando un bróker de Texas lo patrocina. Conozca varias agencias y compare la capacitación, el apoyo y los costos.\n\nLas reglas y tarifas cambian, así que consulte el sitio web de TREC para conocer los requisitos vigentes antes de empezar."
+      },
+      "texas-ce-what-to-track": {
+        "title": "Educación continua en Texas: qué debe controlar",
+        "summary": "Lo que necesita su primera renovación, las 18 horas de cada renovación posterior y cómo evitar las prisas de último momento.",
+        "body": "Una licencia de bienes raíces de Texas se renueva cada dos años, y la educación es parte de cada renovación. Esto es lo que debe vigilar.\n\n## Su primera renovación\n\nLos agentes de ventas nuevos cumplen el requisito de Educación para Agentes de Ventas Aprendices (SAE) en lugar de la CE regular. Para su primera renovación necesita 270 horas de cursos obligatorios en total (las 180 que tomó para obtener la licencia más 90 adicionales, incluido el curso de 30 horas Real Estate Brokerage), y los cursos Legal Update I y Legal Update II de TREC. La SAE no se puede posponer.\n\n## Cada renovación posterior\n\nLa mayoría de los titulares de licencia completan 18 horas de CE en cada renovación:\n\n- Legal Update I (4 horas)\n- Legal Update II (4 horas)\n- 3 horas de cursos relacionados con contratos\n- 7 horas de CE optativa\n\nLos brókers que patrocinan agentes y los supervisores delegados también completan el curso Broker Responsibility de 6 horas.\n\n## Cómo adelantarse\n\n- Conozca su fecha de renovación y planifique hacia atrás, dejando tiempo para que los cursos completados se registren.\n- Tome primero los cursos obligatorios; los optativos son más fáciles de acomodar.\n- Guarde sus certificados de finalización en un solo lugar.\n\nLos requisitos cambian de vez en cuando, así que confirme las reglas vigentes en el sitio web de TREC."
+      },
+      "fair-housing-ad-checklist": {
+        "title": "Vivienda justa en sus anuncios: una lista rápida",
+        "summary": "Describa la propiedad, no a las personas. Una lista breve para descripciones de propiedades y publicaciones, en inglés y español.",
+        "body": "Las leyes de vivienda justa protegen a las personas contra la discriminación al comprar o rentar una vivienda. Los anuncios son uno de los lugares donde es más fácil equivocarse, a menudo con palabras que parecen inofensivas. Use esta lista antes de publicar.\n\n## Describa la propiedad, no a las personas\n\n- Hable de la vivienda y sus características: habitaciones, el patio, las mejoras, la distancia a un parque.\n- No describa quién debería vivir ahí ni quiénes son los vecinos.\n- Deje fuera la raza, el color, la religión, el sexo, la discapacidad, la situación familiar y el origen nacional, ya sea de forma directa o insinuada.\n\n## Cuidado con los errores comunes\n\n- \"Perfecta para una pareja joven\" o \"ideal para quienes ya no tienen hijos en casa\" describe a personas, no la vivienda.\n- \"No se aceptan niños\" o \"solo adultos\" genera problemas de situación familiar, salvo en viviendas que califican legalmente para personas mayores.\n- Las características de accesibilidad se pueden describir como características, por ejemplo \"entrada sin escalones\".\n\n## Siga las reglas de publicidad\n\n- En Texas, muestre el nombre de su bróker como lo exigen las reglas de publicidad de TREC.\n- Revise los anuncios en español igual que los anuncios en inglés.\n\nEsta lista es un punto de partida, no asesoría legal. Si tiene dudas, pregunte a su bróker."
+      }
     }
   },
   "website": {
@@ -14153,7 +14196,8 @@
         "side": "Lado de la imagen",
         "buyer": "Planes para",
         "icon": "Ícono",
-        "href": "Lleva a"
+        "href": "Lleva a",
+        "image": "Foto (en lugar de la imagen)"
       },
       "hrefHelp": "Una página de RealPod, como /for/agents, o una dirección que empiece con https://",
       "none": "Ninguno",
@@ -14206,7 +14250,105 @@
         "map": "Mapa",
         "briefcase": "Maletín",
         "check": "Marca de verificación"
+      },
+      "noPhoto": "Sin foto"
+    },
+    "nav": {
+      "pages": "Páginas",
+      "requests": "Solicitudes",
+      "media": "Imágenes",
+      "posts": "Blog"
+    },
+    "requests": {
+      "title": "Solicitudes del sitio web",
+      "purpose": "Solicitudes de contacto y de demostración desde realpod.app. Responda por correo electrónico y luego marque cada una.",
+      "statuses": {
+        "new": "Nuevas",
+        "replied": "Respondidas",
+        "closed": "Cerradas"
+      },
+      "filter": "Mostrar",
+      "topics": {
+        "demo": "Solicitud de demostración",
+        "question": "Pregunta",
+        "partner": "Alianza"
+      },
+      "from": "De",
+      "organisation": "Organización",
+      "audience": "Dice que es",
+      "phone": "Teléfono",
+      "received": "Recibida {{when}}",
+      "language": "Escribió en {{language}}",
+      "note": "Nota para el equipo",
+      "status": "Estado",
+      "save": "Guardar",
+      "saved": "Solicitud actualizada",
+      "reply": "Responder por correo electrónico",
+      "handledBy": "Última actualización por {{name}}",
+      "emptyTitle": "No hay solicitudes aquí",
+      "emptyText": "Las nuevas solicitudes de contacto y de demostración del sitio web aparecen aquí."
+    },
+    "media": {
+      "title": "Imágenes",
+      "purpose": "Fotos para el sitio web. Cada imagen se ajusta de tamaño y se guarda como WebP, y todas necesitan texto alternativo.",
+      "upload": "Subir una imagen",
+      "file": "Archivo de imagen",
+      "fileHelp": "JPEG, PNG o WebP, de al menos {{min}} píxeles de ancho y hasta 8 MB.",
+      "alt": "Texto alternativo",
+      "altHelp": "Describa lo que muestra la imagen, para las personas que usan lectores de pantalla.",
+      "add": "Subir",
+      "uploaded": "Imagen subida",
+      "save": "Guardar texto alternativo",
+      "saved": "Texto alternativo guardado",
+      "remove": "Quitar la imagen",
+      "removed": "Imagen quitada",
+      "inUse": "En uso",
+      "size": "{{width}} × {{height}} px, {{kb}} KB",
+      "emptyTitle": "Aún no hay imágenes",
+      "emptyText": "Suba una foto para usarla en una sección de apertura o de vitrina, o como portada de una publicación.",
+      "errors": {
+        "image": "Este archivo no se pudo leer como imagen. Pruebe con JPEG, PNG o WebP.",
+        "small": "Use una imagen de al menos {{min}} píxeles de ancho.",
+        "inUse": "Esta imagen se usa en una página o una publicación. Quítela de ahí primero."
       }
+    },
+    "posts": {
+      "title": "Blog",
+      "purpose": "Guías y noticias en realpod.app/blog, en inglés y español. Las publicaciones son borradores hasta que usted las publique.",
+      "new": "Nueva publicación",
+      "edit": "Editar",
+      "statuses": {
+        "draft": "Borrador",
+        "published": "Publicada",
+        "scheduled": "Programada"
+      },
+      "columns": {
+        "post": "Publicación",
+        "status": "Estado",
+        "date": "Fecha"
+      },
+      "emptyTitle": "Aún no hay publicaciones",
+      "emptyText": "Escriba una guía o una noticia para el sitio web.",
+      "editTitle": "Editar publicación",
+      "newTitle": "Nueva publicación",
+      "back": "Todas las publicaciones",
+      "slug": "Dirección web",
+      "slugHelp": "Letras minúsculas, números y guiones, por ejemplo texas-license-steps.",
+      "postTitle": "Título",
+      "summary": "Resumen",
+      "summaryHelp": "Una o dos oraciones para la lista del blog y los resultados de búsqueda.",
+      "body": "Publicación",
+      "bodyHelp": "Deje una línea en blanco entre párrafos. Empiece una línea con \"## \" para un título o con \"- \" para un elemento de lista.",
+      "cover": "Imagen de portada",
+      "noCover": "Sin imagen de portada",
+      "status": "Estado",
+      "date": "Fecha de publicación",
+      "dateHelp": "Déjela vacía para publicar ahora. Una fecha futura programa la publicación.",
+      "save": "Guardar",
+      "saved": "Publicación guardada",
+      "remove": "Quitar la publicación",
+      "removed": "Publicación quitada",
+      "view": "Ver publicación"
     }
   }
 }

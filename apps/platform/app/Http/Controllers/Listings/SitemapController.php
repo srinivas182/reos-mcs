@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Listings;
 
 use App\Http\Controllers\Controller;
 use App\Models\AgentPage;
+use App\Models\SitePost;
 use App\Site\DefaultSite;
 use App\Support\SearchIndexing;
 use Illuminate\Http\Response;
@@ -21,6 +22,11 @@ final class SitemapController extends Controller
         $pages = AgentPage::query()->where('published', true)->orderBy('id')->limit(self::LIMIT)->get(['handle', 'updated_at']);
 
         $site = array_map(static fn (string $slug): string => url($slug === 'home' ? '/' : $slug), DefaultSite::slugs());
+        // The blog and its published posts (A22.3).
+        $site[] = route('site.blog');
+        foreach (SitePost::query()->where('status', 'published')->where('published_at', '<=', now())->orderByDesc('published_at')->limit(5000)->pluck('slug') as $slug) {
+            $site[] = route('site.post', $slug);
+        }
 
         return response()->view('public.sitemap', ['site' => $site, 'pages' => $pages], 200, ['Content-Type' => 'application/xml; charset=utf-8']);
     }

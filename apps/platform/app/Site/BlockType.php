@@ -11,7 +11,7 @@ namespace App\Site;
  * editor and the validator both read this, so a section can only ever hold
  * what the public page knows how to show; there is no free HTML.
  *
- * @phpstan-type Setting 'href'|'icon'|'visual'|'buyer'|'tone'|'side'|'audiences'
+ * @phpstan-type Setting 'href'|'icon'|'visual'|'buyer'|'tone'|'side'|'media'
  */
 enum BlockType: string
 {
@@ -65,8 +65,9 @@ enum BlockType: string
     public function settings(): array
     {
         return match ($this) {
-            self::Hero => ['visual' => 'visual', 'primary_href' => 'href', 'secondary_href' => 'href', 'tone' => 'tone'],
-            self::Showcase => ['visual' => 'visual', 'side' => 'side', 'button_href' => 'href', 'tone' => 'tone'],
+            // An uploaded photo (A22.3), when chosen, shows instead of the product picture.
+            self::Hero => ['visual' => 'visual', 'image' => 'media', 'primary_href' => 'href', 'secondary_href' => 'href', 'tone' => 'tone'],
+            self::Showcase => ['visual' => 'visual', 'image' => 'media', 'side' => 'side', 'button_href' => 'href', 'tone' => 'tone'],
             self::Packages => ['buyer' => 'buyer', 'tone' => 'tone'],
             self::Cta => ['primary_href' => 'href', 'secondary_href' => 'href'],
             self::Path, self::Features, self::Stats, self::Faq, self::Text => ['tone' => 'tone'],
