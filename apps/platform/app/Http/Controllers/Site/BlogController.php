@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
 use App\Models\SitePost;
+use App\Site\SiteMeta;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -17,13 +18,15 @@ final class BlogController extends Controller
         $posts = SitePost::query()->with('cover')->where('status', 'published')->where('published_at', '<=', now())
             ->orderByDesc('published_at')->paginate(12);
 
+        $list = collect($posts->items())->map(static fn (SitePost $p): array => [
+            'slug' => $p->slug, 'title' => $p->title, 'summary' => $p->summary,
+            'published_at' => $p->published_at?->toIso8601String(), 'cover' => $p->cover?->forPage(),
+        ])->values()->all();
+
         return Inertia::render('site/blog', [
-            'posts' => collect($posts->items())->map(static fn (SitePost $p): array => [
-                'slug' => $p->slug, 'title' => $p->title, 'summary' => $p->summary,
-                'published_at' => $p->published_at?->toIso8601String(), 'cover' => $p->cover?->forPage(),
-            ])->values()->all(),
+            'posts' => $list,
             'pages' => ['current' => $posts->currentPage(), 'last' => $posts->lastPage()],
-        ]);
+        ])->withViewData(['meta' => SiteMeta::forBlog($list)]);
     }
 
     public function show(string $slug): Response
@@ -36,6 +39,6 @@ final class BlogController extends Controller
                 'slug' => $post->slug, 'title' => $post->title, 'summary' => $post->summary, 'body' => $post->body,
                 'published_at' => $post->published_at?->toIso8601String(), 'cover' => $post->cover?->forPage(),
             ],
-        ]);
+        ])->withViewData(['meta' => SiteMeta::forPost($post)]);
     }
 }

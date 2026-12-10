@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Site\ContactRequest;
 use App\Models\User;
 use App\Site\SiteLeads;
+use App\Site\SiteMeta;
 use App\Site\SitePages;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\RedirectResponse;
@@ -59,6 +60,9 @@ final class SitePageController extends Controller
         $shown = $pages->show($slug, $viewer);
         abort_if($shown === null, 404);
 
-        return Inertia::render('site/page', $shown);
+        // Title, description, share image, JSON-LD and the page's words, written
+        // by the server for link previews, search and answer engines (A22.6).
+        return Inertia::render('site/page', $shown)
+            ->withViewData(['meta' => SiteMeta::forPage($shown, $slug === 'home' ? '/' : '/'.$slug)]);
     }
 }

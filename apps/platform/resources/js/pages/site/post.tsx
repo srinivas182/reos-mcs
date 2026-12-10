@@ -42,12 +42,7 @@ export default function Post({
 
     return (
         <>
-            <Head title={title}>
-                <meta name="description" content={summary} />
-                <meta property="og:title" content={title} />
-                <meta property="og:description" content={summary} />
-                <meta property="og:type" content="article" />
-            </Head>
+            <Head title={title} />
             <SiteSection
                 tone="blueprint"
                 labelledBy="post-title"
