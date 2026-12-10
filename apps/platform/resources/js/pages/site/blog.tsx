@@ -36,9 +36,7 @@ export default function Blog({
 
     return (
         <>
-            <Head title={t('site.blog.metaTitle')}>
-                <meta name="description" content={t('site.blog.intro')} />
-            </Head>
+            <Head title={t('site.blog.title')} />
             <SiteSection
                 tone="blueprint"
                 labelledBy="blog-title"

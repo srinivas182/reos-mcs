@@ -108,3 +108,26 @@
   - **Tests:**
     - `tests/Feature/Site/WebsiteContentTest.php` covers each done-when, WebP re-drawing and serving, refused uploads, removal and restore, unknown photos refused, starters added once, scheduled and draft posts kept off, web address checks, and super admins only.
     - Storybook covers the admin tabs and the post body.
+
+### A22.4 Preview fixes (as built, #206)
+
+- **Draft banner:** the "Preview of your draft" banner showed on every page, because the draft-preview prop clashed with the preview server's shared `preview` prop. It's now `draftPreview`.
+- **Favicon:** the links carry `?v=2`, so browsers drop the cached Laravel icon.
+- **Demo password:** `reos:demo:password` sets a new password on every demo account without a wipe. It asks twice and keeps the password hidden; `--from-env` reads `REOS_DEMO_PASSWORD` instead.
+- **Sign-in panel** (journey screen 2): it stays in view while the form scrolls, leads with the headline in the display face, and lists three things waiting in the account over plat-map lines.
+
+### A22.5 Super admin menu and preview two-step (as built, #207)
+
+- **Menu groups:** the super admin menu has four collapsible groups: Customers, Catalog and website, Platform, and Trust and safety. The group with the current page opens, and each group remembers being opened or closed.
+- **Sidebar:** a thin themed scrollbar, and the width is 17.5rem.
+- **Two-step on a preview server:** admin roles don't need two-step there. Production always requires it.
+
+### A22.6 Search, link previews and answer engines (ADR 0115)
+
+- **Done when:** a link to any website page shows its own title, description and image in WhatsApp; the HTML holds the page's words and its FAQ as JSON-LD without running JavaScript; `/llms.txt` lists the pages and guides.
+- **As built:**
+  - **Head:** the server writes the title, description, canonical address, robots rule, Open Graph and Twitter tags, and JSON-LD (Organization, WebSite, WebPage, BreadcrumbList, FAQPage, Blog and BlogPosting).
+  - **Share images:** eleven designed 1200×630 images in `public/og/`. Posts use their cover.
+  - **Words without JavaScript:** each page's words are written inside `<noscript>`.
+  - **`/llms.txt`.**
+  - **Tests:** `tests/Feature/Site/SeoTest.php`.

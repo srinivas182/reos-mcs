@@ -42,15 +42,10 @@ export default function SitePage({
     const states = liveStateWording(liveStates ?? [], i18n.language);
     const language = i18n.language.startsWith('es') ? 'es' : 'en';
     const title = page.title[language] || page.title.en || '';
-    const description = page.description[language] || page.description.en || '';
 
     return (
         <>
-            <Head title={title}>
-                <meta name="description" content={description} />
-                <meta property="og:title" content={title} />
-                <meta property="og:description" content={description} />
-            </Head>
+            <Head title={title} />
             {draftPreview ? (
                 <div
                     role="status"

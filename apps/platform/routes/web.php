@@ -170,6 +170,7 @@ use App\Http\Controllers\School\StudentsController as SchoolStudentsController;
 use App\Http\Controllers\Sessions\SessionsController;
 use App\Http\Controllers\Settings\AvatarController;
 use App\Http\Controllers\Site\BlogController;
+use App\Http\Controllers\Site\LlmsTxtController;
 use App\Http\Controllers\Site\SiteMediaFileController;
 use App\Http\Controllers\Site\SitePageController;
 use App\Http\Controllers\Social\StudioCalendarPageController;
@@ -204,6 +205,8 @@ Route::post('contact', [SitePageController::class, 'send'])->middleware('throttl
 // The blog and the website's images (S22, A22.3).
 Route::get('blog', [BlogController::class, 'index'])->middleware('throttle:120,1,site-blog')->name('site.blog');
 Route::get('blog/{slug}', [BlogController::class, 'show'])->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')->middleware('throttle:120,1,site-blog')->name('site.post');
+// A plain guide to the site for AI assistants and answer engines (A22.6).
+Route::get('llms.txt', LlmsTxtController::class)->middleware('throttle:60,1,site-llms')->name('site.llms');
 Route::get('site/media/{media}', SiteMediaFileController::class)->whereNumber('media')->middleware('throttle:600,1,site-media')->name('site.media');
 // Brokerages and schools sign up and pay on the web (A6.1b, the Sprint 6 gate).
 // Checking a brokerage rule's words against TREC as they're typed (A15.2): changes nothing.
