@@ -54,6 +54,13 @@ return [
     'preview_code' => '123456',
 
     /*
+    | Search engines (ADR 0113): the live site (production, not a preview) is
+    | indexed; everything else answers noindex. false keeps a production
+    | install out of search too. App\Support\SearchIndexing.
+    */
+    'search_indexing' => env('REOS_SEARCH_INDEXING') === null ? null : (bool) env('REOS_SEARCH_INDEXING'),
+
+    /*
     | Integration Hub (Sprint 2.4, ADR 0009). The catalogue is generated from
     | docs/integrations/register.yaml. Integration keys are encrypted with their
     | own key, never APP_KEY; previous keys stay readable during rotation.

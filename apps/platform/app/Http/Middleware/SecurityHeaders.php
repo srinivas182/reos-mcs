@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Middleware;
 
+use App\Support\SearchIndexing;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Vite;
@@ -40,6 +41,12 @@ final class SecurityHeaders
 
         $headers->set('Content-Security-Policy', $this->policy($nonce, $request->isSecure()));
         $headers->set('X-Content-Type-Options', 'nosniff');
+
+        // Outside the live site, search engines are told not to index anything (ADR 0113).
+        if (! SearchIndexing::allowed()) {
+            $headers->set('X-Robots-Tag', 'noindex, nofollow');
+        }
+
         $headers->set('X-Frame-Options', 'SAMEORIGIN');
         $headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
         $headers->set('Permissions-Policy', 'camera=(self), microphone=(self), geolocation=(self), payment=(), usb=(), interest-cohort=()');

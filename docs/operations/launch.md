@@ -47,6 +47,7 @@ Times are US Central.
 | Time | What | Who |
 | --- | --- | --- |
 | 07:00 | `reos:launch:check` once more. Anything ✘ stops the launch until it's fixed | On-call primary |
+| 07:15 | Search engines: with `APP_ENV=production` and the preview off, the launch check shows **Search engines ✔**. `https://realpod.app/robots.txt` says `Disallow:` (empty), and pages no longer send `X-Robots-Tag: noindex`. Then submit the sitemap in Google Search Console (ADR 0113) | Engineering lead |
 | 07:30 | Open `#launch-2027-09-14` and pin this runbook. Platform health (`/admin/health`) on a screen | Engineering lead |
 | 08:00 | The phone apps go live: release the approved App Store build, and set the Play rollout to the agreed percentage | Engineering lead |
 | 08:30 | Each tenant's admin posts the welcome announcement to their people (prepared in training) | Customer success, with each admin |

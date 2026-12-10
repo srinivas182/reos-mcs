@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Listings;
 
 use App\Http\Controllers\Controller;
 use App\Models\AgentPage;
+use App\Support\SearchIndexing;
 use Illuminate\Http\Response;
 
 /** The sitemap and robots.txt (B14.1): published agent pages, for search engines. */
@@ -23,6 +24,9 @@ final class SitemapController extends Controller
 
     public function robots(): Response
     {
-        return response("User-agent: *\nDisallow:\n\nSitemap: ".route('sitemap')."\n", 200, ['Content-Type' => 'text/plain; charset=utf-8']);
+        // Only the live site is open to search engines (ADR 0113): a preview or staging copy says Disallow: /.
+        $rule = SearchIndexing::allowed() ? 'Disallow:' : 'Disallow: /';
+
+        return response("User-agent: *\n{$rule}\n\nSitemap: ".route('sitemap')."\n", 200, ['Content-Type' => 'text/plain; charset=utf-8']);
     }
 }

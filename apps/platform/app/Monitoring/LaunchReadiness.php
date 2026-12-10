@@ -20,6 +20,7 @@ use App\Services\Authorization\Memberships;
 use App\Services\Integrations\IntegrationHub;
 use App\Services\Tenancy\TenantDomains;
 use App\Services\Tenancy\Tenants;
+use App\Support\SearchIndexing;
 use App\Tenancy\TenantStatus;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Migrations\Migrator;
@@ -108,6 +109,8 @@ final readonly class LaunchReadiness
             self::check('Configuration', 'Email is sent', ! in_array($mail, ['log', 'array'], true), "Mail goes through {$mail}", 'integration'),
             self::check('Configuration', 'Queues', $queue === 'redis' ? 'pass' : ($queue === 'sync' ? 'fail' : 'warn'), "Jobs run on {$queue}".($queue === 'redis' ? '' : '; production uses redis'), 'queue'),
             self::check('Configuration', 'Cache', $cache === 'redis' ? 'pass' : ($cache === 'array' ? 'fail' : 'warn'), "Cache is {$cache}".($cache === 'redis' ? '' : '; production uses redis'), 'service'),
+            // Search engines (ADR 0113): the live site must be open to them.
+            self::check('Configuration', 'Search engines', SearchIndexing::allowed() ? 'pass' : 'warn', SearchIndexing::allowed() ? 'Search engines may index the site' : 'Search engines are told not to index the site (not production, a preview, or REOS_SEARCH_INDEXING=false)', 'deploy-rollback'),
             // Invite links open the app (C21.6): a warning until the store accounts' values are set.
             self::check('Configuration', 'App links', $links['result'], $links['result'] === 'pass' ? 'Invite links open the app on realpod.app and tenant addresses' : $links['notes'][0], 'deploy-rollback'),
         ];
