@@ -781,7 +781,15 @@
         "school": "Bienvenido de nuevo a su escuela.",
         "provider_business": "Bienvenido de nuevo a su negocio en RealPod.",
         "team": "Bienvenido de nuevo al centro de aprendizaje y negocios de su equipo."
-      }
+      },
+      "introBack": "Continúe donde lo dejó, en la web o en la app.",
+      "introNew": "Aprendizaje, licencia y su negocio en un solo lugar, en inglés y español.",
+      "points": {
+        "learn": "Cursos, horas y preparación para el examen",
+        "comply": "CE, fechas de licencia y revisión de anuncios",
+        "work": "Clientes, aprobaciones y mensajes"
+      },
+      "pointsLabel": "En su cuenta"
     },
     "common": {
       "email": "Correo electrónico",
@@ -2651,7 +2659,8 @@
         "site.post_published": "Publicó una publicación del blog",
         "site.post_removed": "Quitó una publicación del blog",
         "site.post_restored": "Recuperó una publicación del blog",
-        "site.lead_updated": "Actualizó una solicitud del sitio web"
+        "site.lead_updated": "Actualizó una solicitud del sitio web",
+        "demo.passwords_changed": "Cambió la contraseña de las cuentas de demostración"
       }
     }
   },

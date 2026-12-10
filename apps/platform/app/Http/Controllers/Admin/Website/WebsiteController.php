@@ -123,6 +123,6 @@ final class WebsiteController extends Controller
             'blocks' => $page->draft_blocks ?? $page->blocks,
         ], $actor);
 
-        return Inertia::render('site/page', [...$shown, 'preview' => ['back' => route('website.edit', $page)]]);
+        return Inertia::render('site/page', [...$shown, 'draftPreview' => ['back' => route('website.edit', $page)]]);
     }
 }

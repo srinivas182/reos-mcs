@@ -62,12 +62,13 @@ it('keeps a draft from visitors until it is published (the done-when)', function
     $this->actingAs($this->ops)->get("/admin/website/pages/{$this->home->id}/preview")->assertInertia(fn (Assert $page) => $page
         ->component('site/page')
         ->where('blocks.0.text.en.title', 'Grow your Texas career.')
-        ->has('preview.back'));
+        ->has('draftPreview.back'));
 
     $this->actingAs($this->ops)->post("/admin/website/pages/{$this->home->id}/publish")->assertRedirect();
     auth()->logout();
 
     $this->get('/')->assertInertia(fn (Assert $page) => $page
+        ->missing('draftPreview')
         ->where('page.title.en', 'RealPod')
         ->where('blocks.0.text.en.title', 'Grow your Texas career.')
         ->where('blocks.0.text.es.title', 'Haga crecer su carrera en Texas.'));
