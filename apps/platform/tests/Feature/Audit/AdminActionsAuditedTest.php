@@ -63,6 +63,7 @@ use App\Models\QuizAttempt;
 use App\Models\QuizQuestion;
 use App\Models\ReviewItem;
 use App\Models\SessionBooking;
+use App\Models\SitePage;
 use App\Models\SocialPost;
 use App\Models\State;
 use App\Models\SupportAccessGrant;
@@ -83,6 +84,7 @@ use App\Services\Tenancy\Invitations;
 use App\Services\Tenancy\SingleSignOn;
 use App\Services\Tenancy\SupportAccess;
 use App\Services\Tenancy\TenantDomains;
+use App\Site\SitePages;
 use App\Sso\SsoProtocol;
 use App\Tenancy\Tenancy;
 use App\VirtualBroker\PolicyKnowledge;
@@ -110,6 +112,20 @@ uses(RefreshDatabase::class);
 function auditCase(User $actor, string $method, string $uri, array $data = [], ?int $tenant = null, bool $confirmed = false): array
 {
     return compact('actor', 'method', 'uri', 'data', 'tenant', 'confirmed');
+}
+
+/** The website's home page (S22), with a draft waiting when asked. */
+function auditSitePage(bool $draft = false): SitePage
+{
+    app(SitePages::class)->installDefaults();
+    $home = SitePage::query()->where('slug', 'home')->sole();
+    if ($draft) {
+        $blocks = $home->blocks;
+        $blocks[0]['text']['en']['title'] = 'A new headline';
+        $home->update(['draft_blocks' => $blocks]);
+    }
+
+    return $home;
 }
 
 function auditOps(): User
@@ -521,6 +537,23 @@ function adminActions(): array
             return auditCase(auditOps(), 'POST', "/admin/people/provider-licences/{$licence->id}/reject", ['note' => 'Not on NMLS Consumer Access.'], confirmed: true);
         },
         'tenants.store' => fn () => auditCase(auditOps(), 'POST', '/admin/tenants', ['name' => 'Gulf Coast Homes', 'type' => 'brokerage', 'states' => ['TX'], 'plan' => 'brokerage', 'seats' => 40], confirmed: true),
+        // The website builder (S22, A22.2).
+        'website.update' => function () {
+            $home = auditSitePage();
+
+            return auditCase(auditOps(), 'PUT', "/admin/website/pages/{$home->id}", ['title' => $home->title, 'description' => $home->description, 'blocks' => $home->blocks]);
+        },
+        'website.publish' => function () {
+            $home = auditSitePage(draft: true);
+
+            return auditCase(auditOps(), 'POST', "/admin/website/pages/{$home->id}/publish");
+        },
+        'website.discard' => function () {
+            $home = auditSitePage(draft: true);
+
+            return auditCase(auditOps(), 'DELETE', "/admin/website/pages/{$home->id}/draft");
+        },
+        'website.reset' => fn () => auditCase(auditOps(), 'POST', '/admin/website/pages/'.auditSitePage()->id.'/reset'),
         'tenants.update' => function () {
             [$lone] = auditBrokerage();
 

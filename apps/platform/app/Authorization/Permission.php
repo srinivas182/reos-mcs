@@ -41,6 +41,8 @@ enum Permission: string
     case StatesManage = 'states.manage';
     case ContentManage = 'content.manage';
     case PlansManage = 'plans.manage';
+    /** The public website and its builder (S22). */
+    case SiteManage = 'site.manage';
     case AuditView = 'audit.view';
 
     /** The area a permission is grouped under on screens. */

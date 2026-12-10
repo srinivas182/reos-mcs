@@ -63,6 +63,22 @@
 - Changes are audited.
 - A permission, `site.manage`, for super admins.
 - **Done when:** a super admin rewrites the home headline in both languages, previews it, publishes it and sees it on `/`, and a visitor never sees the draft.
+- **As built, A22.2:**
+  - **Permission:** `site.manage`, held by super admins, with two-step required. **Website** sits in the super admin menu after Plans and pricing.
+  - **Pages list:** `/admin/website` lists every page with its address, status (Published or Draft waiting), section count and last change. Pages new in a release are added when this list opens.
+  - **Editor:** `/admin/website/pages/{id}`.
+    - **Top:** the browser tab title and search description in EN and ES.
+    - **Sections:** each opens to its words in EN and ES side by side (length-limited) and its settings (picture, background, picture side, plans for, button links with help, icons).
+    - **Section and item controls:** move up and down, hide, and remove with Undo. Items have their own words, settings and order.
+    - **Adding sections:** any of the 11 kinds, up to 30 sections.
+    - **Errors:** shown on the field they belong to, for example `blocks.0.settings.primary_href`.
+  - **Draft flow** (`App\Site\SiteEditor`):
+    - **Save draft** stores `draft_blocks`.
+    - **Publish** puts the draft live, saving first if needed.
+    - **Discard draft** and **Reset to RealPod's default** both offer Undo, which saves back what was there.
+    - **Preview draft** opens the page in the website layout with a preview banner.
+    - Each action is audited: `site.draft_saved`, `site.page_published`, `site.draft_discarded`, `site.page_reset`.
+  - **Tests:** `tests/Feature/Site/WebsiteBuilderTest.php` covers the list and editor, a draft hidden until it's published (the done-when), unsafe links refused on the field, discard and reset, and super admins only.
 
 ### A22.3 Requests inbox, media library and blog
 

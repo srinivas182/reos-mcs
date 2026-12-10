@@ -125,7 +125,8 @@
     "reviews": "Reviews",
     "moderation": "Moderation",
     "platformHealth": "Platform health",
-    "betaFixList": "Beta fix list"
+    "betaFixList": "Beta fix list",
+    "website": "Website"
   },
   "tour": {
     "stepOf": "Step {{step}} of {{total}}",
@@ -2620,7 +2621,11 @@
         "points_statement.closed": "Points statement closed",
         "points_statement.paid": "Points statement marked paid",
         "school.instructor_share_changed": "Changed an instructor's share",
-        "site.defaults_installed": "Added the default website pages"
+        "site.defaults_installed": "Added the default website pages",
+        "site.draft_saved": "Saved a website page draft",
+        "site.page_published": "Published a website page",
+        "site.draft_discarded": "Discarded a website page draft",
+        "site.page_reset": "Reset a website page to RealPod's default"
       }
     }
   },
@@ -14006,6 +14011,201 @@
         "title": "Send us a message",
         "intro": "Tell us a little about you and what you are looking for.",
         "success": "Thank you. Your message is with our team, and we will reply by email."
+      }
+    }
+  },
+  "website": {
+    "admin": {
+      "title": "Website",
+      "purpose": "The pages of realpod.app. Edit a draft, preview it, then publish when it's ready.",
+      "columns": {
+        "page": "Page",
+        "address": "Address",
+        "status": "Status",
+        "changed": "Last change"
+      },
+      "status": {
+        "published": "Published",
+        "draft": "Draft waiting"
+      },
+      "sectionsCount_one": "{{count}} section",
+      "sectionsCount_other": "{{count}} sections",
+      "changedBy": "{{when}} by {{name}}",
+      "edit": "Edit",
+      "view": "View page",
+      "editTitle": "Edit {{page}}",
+      "editPurpose": "Changes are saved as a draft. Visitors keep seeing the published page until you publish.",
+      "back": "All website pages",
+      "preview": "Preview draft",
+      "publish": "Publish",
+      "save": "Save draft",
+      "discard": "Discard draft",
+      "reset": "Reset to RealPod's default",
+      "draftNotice": "You have changes that visitors do not see yet.",
+      "liveNotice": "This page is live. Your next save starts a draft.",
+      "details": "Browser tab and search",
+      "detailsHelp": "Shown in the browser tab and in search results. These change as soon as you save.",
+      "pageTitle": "Page title",
+      "description": "Search description",
+      "languages": {
+        "en": "English",
+        "es": "Spanish"
+      },
+      "sections": "Sections",
+      "addSection": "Add a section",
+      "kind": "Kind of section",
+      "add": "Add",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "hide": "Hide",
+      "show": "Show",
+      "hidden": "Hidden",
+      "remove": "Remove section",
+      "removed": "Section removed",
+      "itemRemoved": "Item removed",
+      "addItem": "Add item",
+      "removeItem": "Remove item",
+      "item": "Item {{n}}",
+      "items": "Items",
+      "settings": "Settings",
+      "words": "Words",
+      "emptyTitle": "This page has no sections yet",
+      "emptyText": "Add a section to start building the page.",
+      "saved": "Draft saved",
+      "published": "Published. Visitors see the new page now.",
+      "discarded": "Draft discarded",
+      "resetDone": "RealPod's default is now your draft. Review it, then publish.",
+      "unsaved": "You have unsaved changes.",
+      "previewBanner": "Preview of your draft. Visitors don't see it until you publish.",
+      "previewBack": "Back to the editor",
+      "types": {
+        "hero": {
+          "name": "Opening",
+          "help": "The first thing people see: headline, introduction, buttons and a picture."
+        },
+        "path": {
+          "name": "Career path",
+          "help": "The first three items are drawn as the path; any more are listed beside it."
+        },
+        "features": {
+          "name": "Features",
+          "help": "Short points with an icon each."
+        },
+        "showcase": {
+          "name": "Showcase",
+          "help": "One idea beside a picture of RealPod, with a few points."
+        },
+        "stats": {
+          "name": "Numbers",
+          "help": "Up to four true numbers. Keep each one checkable."
+        },
+        "packages": {
+          "name": "Packages and prices",
+          "help": "Prices come from Plans and pricing, so they are always current."
+        },
+        "faq": {
+          "name": "Questions",
+          "help": "Questions and answers people can open one at a time."
+        },
+        "cta": {
+          "name": "Call to action",
+          "help": "A closing band with up to two buttons."
+        },
+        "app": {
+          "name": "Phone app",
+          "help": "The RealPod app and where to get it."
+        },
+        "text": {
+          "name": "Text",
+          "help": "Plain paragraphs."
+        },
+        "contact": {
+          "name": "Contact form",
+          "help": "The form fields are fixed. Set the heading and the thank-you note."
+        }
+      },
+      "fields": {
+        "badge": "Small label above the heading",
+        "title": "Heading",
+        "intro": "Introduction",
+        "primary": "Main button",
+        "secondary": "Second button",
+        "button": "Button",
+        "empty": "When there are no plans",
+        "soon": "Note about the app stores",
+        "body": "Text",
+        "success": "Thank-you note",
+        "text": "Text",
+        "link": "Link text",
+        "value": "Number",
+        "label": "What it counts",
+        "question": "Question",
+        "answer": "Answer"
+      },
+      "bodyHelp": "Leave a blank line between paragraphs.",
+      "stateHelp": "Write {state} to show the live state, such as Texas.",
+      "settingNames": {
+        "visual": "Picture",
+        "primary_href": "Main button goes to",
+        "secondary_href": "Second button goes to",
+        "button_href": "Button goes to",
+        "tone": "Background",
+        "side": "Picture side",
+        "buyer": "Plans for",
+        "icon": "Icon",
+        "href": "Goes to"
+      },
+      "hrefHelp": "A page on RealPod, such as /for/agents, or an address that starts with https://",
+      "none": "None",
+      "visuals": {
+        "plat": "Plat map with highlights",
+        "lesson": "Lesson in progress",
+        "readiness": "Exam readiness",
+        "compliance": "Ad check and CE",
+        "today": "An agent's day",
+        "approvals": "Approvals queue",
+        "recruiting": "Team and recruiting",
+        "classes": "Live class",
+        "events": "Association event",
+        "directory": "Provider profile",
+        "none": "No picture"
+      },
+      "tones": {
+        "plain": "Plain",
+        "blueprint": "Blueprint paper",
+        "ink": "Dark band"
+      },
+      "sides": {
+        "left": "Picture on the left",
+        "right": "Picture on the right"
+      },
+      "buyers": {
+        "candidate": "Candidates",
+        "agent": "Licensed agents",
+        "broker": "Brokerages",
+        "school": "Schools",
+        "provider": "Service providers",
+        "association": "Associations"
+      },
+      "icons": {
+        "book": "Book",
+        "sparkles": "Sparkles (AI)",
+        "shield": "Shield",
+        "chart": "Chart",
+        "users": "People",
+        "calendar": "Calendar",
+        "message": "Message",
+        "badge": "Badge",
+        "graduation": "Graduation cap",
+        "building": "Building",
+        "handshake": "Handshake",
+        "phone": "Phone",
+        "globe": "Globe",
+        "clock": "Clock",
+        "key": "Key",
+        "map": "Map",
+        "briefcase": "Briefcase",
+        "check": "Check mark"
       }
     }
   }

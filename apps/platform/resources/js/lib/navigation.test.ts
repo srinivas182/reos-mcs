@@ -17,6 +17,7 @@ describe('roleNavigation (web journey, Navigation by role)', () => {
             ['integrations', '/admin/integrations'],
             ['paymentGateways', '/admin/gateways'],
             ['plansAndPricing', '/admin/plans'],
+            ['website', '/admin/website'],
             ['providerCategories', '/admin/provider-categories'],
             ['aiAndCredits', '/admin/ai'],
             ['pointsRates', '/admin/points'],

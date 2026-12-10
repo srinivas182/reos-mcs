@@ -56,6 +56,7 @@ import {
     MapPin,
     Star,
     Activity,
+    Globe,
 } from 'lucide-react';
 import { dashboard, platformHealth } from '@/routes';
 import { show as brandingShow } from '@/routes/branding';
@@ -85,6 +86,7 @@ import { index as messagesIndex } from '@/routes/messages';
 import { index as billingIndex } from '@/routes/billing';
 import { index as gateways } from '@/routes/gateways';
 import { index as plans } from '@/routes/plans';
+import { index as websiteIndex } from '@/routes/website';
 import { show as aiSettings } from '@/routes/ai';
 import { show as pointsRates } from '@/routes/points';
 import { index as rewardsIndex } from '@/routes/rewards';
@@ -236,6 +238,7 @@ export type NavLabel =
     | 'salesAndPayouts'
     | 'earnings'
     | 'plansAndPricing'
+    | 'website'
     | 'planAndBilling'
     | 'connections'
     | 'liveClasses'
@@ -661,6 +664,8 @@ export function roleNavigation(
             item('integrations', Plug, integrations()),
             item('paymentGateways', CreditCard, gateways(), '/admin/gateways'),
             item('plansAndPricing', Tag, plans(), '/admin/plans'),
+            // realpod.app's pages and the website builder (S22).
+            item('website', Globe, websiteIndex(), '/admin/website'),
             item(
                 'providerCategories',
                 LayoutGrid,
