@@ -1,0 +1,54 @@
+import { Head, usePage } from '@inertiajs/react';
+import { useTranslation } from 'react-i18next';
+import { SiteBlockView } from '@/components/site/site-blocks';
+import { SiteVisitContext } from '@/components/site/site-words';
+import { liveStateWording } from '@/lib/live-states';
+import type { SiteBlock, SitePageMeta, SitePlan } from '@/types/site';
+
+type Props = {
+    page: SitePageMeta;
+    blocks: SiteBlock[];
+    /** Live prices for each Packages section, by section id. */
+    plans: Record<string, SitePlan[]>;
+};
+
+/**
+ * A page of the public website on realpod.app (web journey screen 1 and the
+ * pages around it, S22): home, each audience's landing page, about, pricing
+ * and contact, each built from sections in the website builder.
+ */
+export default function SitePage({ page, blocks, plans }: Props) {
+    const { i18n } = useTranslation();
+    const { liveStates, flash } = usePage().props;
+    const states = liveStateWording(liveStates ?? [], i18n.language);
+    const language = i18n.language.startsWith('es') ? 'es' : 'en';
+    const title = page.title[language] || page.title.en || '';
+    const description = page.description[language] || page.description.en || '';
+
+    return (
+        <>
+            <Head title={title}>
+                <meta name="description" content={description} />
+                <meta property="og:title" content={title} />
+                <meta property="og:description" content={description} />
+            </Head>
+            <SiteVisitContext
+                value={{
+                    state:
+                        states.single ??
+                        (states.count > 0 ? states.list : 'Texas'),
+                    contactSent: Boolean(flash?.contactSent),
+                }}
+            >
+                {blocks.map((block, index) => (
+                    <SiteBlockView
+                        key={block.id}
+                        block={block}
+                        plans={plans[block.id] ?? []}
+                        first={index === 0}
+                    />
+                ))}
+            </SiteVisitContext>
+        </>
+    );
+}

@@ -46,6 +46,13 @@
     --reos-nav-muted: #CBD5E1;
     --reos-nav-active: #2952CC;
     --reos-on-nav-active: #FFFFFF;
+    --reos-site-paper: #EEF2F9;
+    --reos-site-line: #C5D2EA;
+    --reos-site-ink: #0B1530;
+    --reos-on-site-ink: #FFFFFF;
+    --reos-site-ink-muted: #B6C2DA;
+    --reos-site-brass: #85621A;
+    --reos-site-brass-on-ink: #D9B25A;
 
     /* shadcn/ui names */
     --background: var(--reos-page);
@@ -128,6 +135,13 @@
     --reos-nav-muted: #CBD5E1;
     --reos-nav-active: #2952CC;
     --reos-on-nav-active: #FFFFFF;
+    --reos-site-paper: #0F1A33;
+    --reos-site-line: #24345A;
+    --reos-site-ink: #060B1A;
+    --reos-on-site-ink: #F8FAFC;
+    --reos-site-ink-muted: #CBD5E1;
+    --reos-site-brass: #D9B25A;
+    --reos-site-brass-on-ink: #E3C276;
 
     /* shadcn/ui names */
     --background: var(--reos-page);
@@ -209,6 +223,13 @@
     --reos-nav-muted: #FFFFFF;
     --reos-nav-active: #1E3FA3;
     --reos-on-nav-active: #FFFFFF;
+    --reos-site-paper: #FFFFFF;
+    --reos-site-line: #94A3B8;
+    --reos-site-ink: #000000;
+    --reos-on-site-ink: #FFFFFF;
+    --reos-site-ink-muted: #FFFFFF;
+    --reos-site-brass: #5C4410;
+    --reos-site-brass-on-ink: #F2D58B;
 
     /* shadcn/ui names */
     --background: var(--reos-page);

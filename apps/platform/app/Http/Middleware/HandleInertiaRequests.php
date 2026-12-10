@@ -103,6 +103,8 @@ class HandleInertiaRequests extends Middleware
             // One-time notices after a redirect (for example "You're on the list").
             'flash' => fn (): array => [
                 'joined' => $request->hasSession() && $request->session()->get('joined') === true,
+                // The website's contact form was sent (S22).
+                'contactSent' => $request->hasSession() && $request->session()->get('contactSent') === true,
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];

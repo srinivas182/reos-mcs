@@ -8,7 +8,6 @@ import { PillGroup } from '@/components/pill-group';
 import { PublicHeader } from '@/components/public-header';
 import type { QuizQuestion } from '@/components/quiz-card';
 import { QuizCard } from '@/components/quiz-card';
-import { RolePicker } from '@/components/role-picker';
 import { ScoreSummary } from '@/components/score-summary';
 import { i18n } from '@/lib/i18n';
 
@@ -33,7 +32,7 @@ afterEach(async () => {
 });
 
 describe('PublicHeader', () => {
-    it('shows the audiences in one Solutions menu, packages, the state chip, Sign in and Get started to visitors', async () => {
+    it('shows the audiences in one Solutions menu, Pricing and About, the state chip, Sign in and Get started to visitors', async () => {
         const user = userEvent.setup();
         render(
             <PublicHeader name="RealPod" liveStates={texas} signedIn={false} />,
@@ -41,8 +40,11 @@ describe('PublicHeader', () => {
 
         const nav = screen.getByRole('navigation', { name: 'Main' });
         expect(
-            within(nav).getByRole('link', { name: 'Packages' }),
-        ).toHaveAttribute('href', '/packages');
+            within(nav).getByRole('link', { name: 'Pricing' }),
+        ).toHaveAttribute('href', '/pricing');
+        expect(
+            within(nav).getByRole('link', { name: 'About' }),
+        ).toHaveAttribute('href', '/about');
         expect(screen.getByText('Texas')).toBeInTheDocument();
         expect(screen.getByRole('link', { name: 'Sign in' })).toHaveAttribute(
             'href',
@@ -88,33 +90,6 @@ describe('PublicHeader', () => {
         expect(
             screen.queryByRole('link', { name: 'Get started' }),
         ).not.toBeInTheDocument();
-    });
-});
-
-describe('RolePicker', () => {
-    it('lists six roles, each to its landing page', () => {
-        render(<RolePicker state="Texas" />);
-
-        const links = within(screen.getByRole('list')).getAllByRole('link');
-        expect(links).toHaveLength(6);
-        expect(links[0]).toHaveAttribute('href', '/for/candidates');
-        expect(screen.getByText('Reach Texas agents')).toBeInTheDocument();
-    });
-
-    it('names no state when several are live', () => {
-        render(<RolePicker state={null} />);
-
-        expect(screen.getByText('Reach local agents')).toBeInTheDocument();
-    });
-
-    it('speaks Spanish', async () => {
-        await i18n.changeLanguage('es');
-        render(<RolePicker state="Texas" />);
-
-        expect(
-            screen.getByRole('heading', { name: 'Soy' }),
-        ).toBeInTheDocument();
-        expect(screen.getByText('Futuro agente')).toBeInTheDocument();
     });
 });
 

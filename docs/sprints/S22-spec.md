@@ -1,0 +1,72 @@
+# Sprint 22 spec: The website and its builder
+
+- **Dates:** built from 10 December 2026.
+- **Phase:** 6, before go-live on realpod.app.
+- **Source:** first look at the live preview on realpod.app. The owners said the site looked dated and boxed, with only one section per page, so people would take it for a student project. The browser tab also showed the Laravel icon.
+- **Gate:** none. Each item is done when its done-when below passes in CI.
+
+## 1. Dependencies
+
+- Plans and pricing (B5.1, screen 67) for live prices.
+- Notifications centre (A19.1) for contact requests.
+- The super admin back office (screens 58–71) for the builder.
+
+## 2. Market leaders: what they do, where they fall short, what we do
+
+| Area | What leaders do | Where it falls short | RealPod |
+| --- | --- | --- | --- |
+| Marketing site | Real estate education brands (Colibri, Aceable, The CE Shop) use separate CMS sites (WordPress, Webflow) from the product | Prices and claims drift from the product; Spanish is partial or missing | **The site lives in the product:** prices come from Plans and pricing, and every word is in English and Spanish |
+| Page builders | Free-form drag and drop, custom HTML blocks | Anyone with access can break accessibility, the brand or security | **Typed sections:** rearrange and rewrite freely, but layout, contrast and safety are fixed (ADR 0114) |
+| Imagery | Stock photos of handshakes and houses | Generic, heavy, and not the product | **Pictures of RealPod itself,** drawn from the design tokens (a lesson, an ad passing its checks, the approvals queue) |
+
+## 3. Sub-sprints
+
+### A22.0 Favicon and top bar
+
+- **Favicon:** the RealPod mark replaces Laravel's icon.
+- **Top bar:** one Solutions menu replaces the six "For …" links, so the bar never wraps.
+- **As built:** merged as #202.
+
+### A22.1 New website built from sections
+
+- **Pages:** home, the six audience pages, About, Pricing and Contact. Each is built from typed sections with English and Spanish words, and ships with professional default content.
+- **Design:** a distinctive look in the design tokens.
+- **Contact:** a contact and demo request form that reaches the super admins.
+- **Done when:** every page renders from its defaults before anyone edits it; Pricing shows live prices; a contact request is saved and every super admin is told; nothing a section holds can run a script or point to a `javascript:` link.
+- **As built, A22.1** (ADR 0114):
+  - **Data:**
+    - `site_pages` (slug, kind, title and description per language, `blocks`, `draft_blocks`, `published_at`).
+    - `site_leads` (topic, name, email, phone, organization, audience, message, locale, status, note).
+  - **Sections:** `App\Site\BlockType` has 11 types, and `SiteBlocks::clean` checks and tidies them.
+  - **Defaults:**
+    - `DefaultSite` holds the page structure, and the words are in `siteDefaults.*` (334 strings per language).
+    - `reos:site:defaults` runs in `deploy.sh` and `DatabaseSeeder`.
+    - A page never saved shows its default.
+  - **Routes:** `/`, `/for/{audience}`, `/about`, `/pricing` and `/contact` render `site/page`. `POST /contact` is limited to 5 requests per 10 minutes and has a hidden trap field.
+  - **Sitemap:** lists every website page.
+  - **Pricing:** live packages and plans per buyer (candidate, agent, provider) from Plans and pricing. Sessions, courses and credit packs are left out, and the fullest plan is highlighted.
+  - **Contact:** requests are saved as `site_leads`. Every super admin gets the new **Website requests** notification (`site_lead`, tools group, email and inbox).
+  - **Look:** blueprint paper, plat-map lines, an ink band and a brass accent, with the Bricolage Grotesque display face.
+    - New site tokens in all three themes, with contrast checks.
+    - Ten product pictures drawn in code: plat, lesson, readiness, compliance, today, approvals, recruiting, classes, events and directory.
+    - A sticky top bar with Solutions, Pricing and About.
+    - An ink footer with every page and the language switch.
+  - **Removed:** the old `welcome` and `public/audience` pages and the role picker. The career-path section replaces the role picker.
+  - **Tests:**
+    - `tests/Feature/Site/WebsiteTest.php`: pages, defaults in both languages, defaults never overwrite, live prices, sitemap, section rules (HTML, links, types, length) and the contact form (save, notify, trap, rate limit).
+    - Storybook stories, each checked with axe, for the sections, product pictures, section bands and the contact form.
+
+### A22.2 Website builder (super admin)
+
+- `/admin/website` lists the pages. Editing a page lets the admin add, reorder, hide and remove sections (with undo).
+- Words in EN and ES side by side, the settings per section, page title and search description, a preview of the draft, Publish, and "Reset to default".
+- Changes are audited.
+- A permission, `site.manage`, for super admins.
+- **Done when:** a super admin rewrites the home headline in both languages, previews it, publishes it and sees it on `/`, and a visitor never sees the draft.
+
+### A22.3 Requests inbox, media library and blog
+
+- **Requests inbox:** status (new, replied, closed) and notes.
+- **Media library:** uploaded images with alt text in EN and ES, checked and resized. Hero and showcase sections can show an uploaded photo instead of a product picture.
+- **Blog:** posts with a cover, summary and body in both languages, drafts, and the publish date. `/blog` and `/blog/{slug}` are in the sitemap, and starter guides ship as drafts for review.
+- **Done when:** a request moves from new to closed with a note; an uploaded photo with alt text shows in a hero; a published post appears on `/blog` and in the sitemap, and a draft doesn't.

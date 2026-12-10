@@ -169,6 +169,7 @@ use App\Http\Controllers\School\SettingsController as SchoolSettingsController;
 use App\Http\Controllers\School\StudentsController as SchoolStudentsController;
 use App\Http\Controllers\Sessions\SessionsController;
 use App\Http\Controllers\Settings\AvatarController;
+use App\Http\Controllers\Site\SitePageController;
 use App\Http\Controllers\Social\StudioCalendarPageController;
 use App\Http\Controllers\Social\StudioPageController;
 use App\Http\Controllers\StatusController;
@@ -192,7 +193,12 @@ use Illuminate\Support\Facades\Route;
 Route::get('social/media/{path}', [SocialController::class, 'file'])->where('path', 'social/[0-9]+/(studio/)?[A-Za-z0-9\-]+\.[a-z0-9]{2,5}')->middleware('throttle:120,1,social-media')->name('social.media');
 
 // The public site (web journey screen 1) and each audience's landing page.
-Route::get('/', [PublicSiteController::class, 'home'])->name('home');
+Route::get('/', [SitePageController::class, 'home'])->name('home');
+// The rest of the website (S22): pages built in the website builder.
+Route::get('about', [SitePageController::class, 'about'])->name('site.about');
+Route::get('pricing', [SitePageController::class, 'pricing'])->name('site.pricing');
+Route::get('contact', [SitePageController::class, 'contact'])->name('site.contact');
+Route::post('contact', [SitePageController::class, 'send'])->middleware('throttle:5,10,site-contact')->name('site.contact.send');
 // Brokerages and schools sign up and pay on the web (A6.1b, the Sprint 6 gate).
 // Checking a brokerage rule's words against TREC as they're typed (A15.2): changes nothing.
 Route::post('organisation/policies/check', [PoliciesController::class, 'check'])->middleware(['auth', 'verified', 'throttle:60,1,policy-check'])->name('policies.check');
@@ -267,7 +273,7 @@ Route::get('status', StatusController::class)->middleware('throttle:60,1,status'
 // Packages and prices for candidates, with "Have a code?" (A8.3b).
 Route::get('packages/{code?}', [PublicSiteController::class, 'packages'])->where('code', '[A-Za-z]{2}')->middleware('throttle:60,1,packages')->name('packages');
 Route::post('packages/code', [PublicSiteController::class, 'code'])->middleware('throttle:10,10,packages-code')->name('packages.code');
-Route::get('for/{audience}', [PublicSiteController::class, 'audience'])
+Route::get('for/{audience}', [SitePageController::class, 'audience'])
     ->whereIn('audience', PublicSiteController::AUDIENCES)->name('audience');
 
 // Becoming an agent on the web (A3.3c): the phone's path, before an account.

@@ -16,7 +16,8 @@ import {
     SheetTitle,
     SheetTrigger,
 } from '@/components/ui/sheet';
-import { audience, dashboard, home, login, packages } from '@/routes';
+import { audience, dashboard, home, login } from '@/routes';
+import { about, pricing } from '@/routes/site';
 
 export const AUDIENCES = [
     'candidates',
@@ -31,7 +32,7 @@ export type Audience = (typeof AUDIENCES)[number];
 
 /**
  * The public site's top bar (web journey screen 1): REOS, the navigation by
- * audience (one "Solutions" menu, so the bar never wraps), packages, the
+ * audience (one "Solutions" menu, so the bar never wraps), pricing, about, the
  * state chip, Sign in and Get started. Signed-in visitors get "Go to
  * dashboard" instead. On small screens everything moves into a sheet.
  */
@@ -59,7 +60,7 @@ export function PublicHeader({
     ));
 
     return (
-        <header className="border-b border-border bg-background">
+        <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
             <div className="mx-auto flex min-h-18 max-w-7xl items-center gap-3 px-4 py-3 sm:gap-6 md:px-8">
                 <Link
                     href={home()}
@@ -97,10 +98,16 @@ export function PublicHeader({
                         </DropdownMenuContent>
                     </DropdownMenu>
                     <Link
-                        href={packages()}
+                        href={pricing()}
                         className="inline-flex min-h-12 items-center rounded-reos-sm px-3 text-base font-medium whitespace-nowrap text-muted-foreground hover:text-foreground"
                     >
-                        {t('site.nav.packages')}
+                        {t('site.nav.pricing')}
+                    </Link>
+                    <Link
+                        href={about()}
+                        className="inline-flex min-h-12 items-center rounded-reos-sm px-3 text-base font-medium whitespace-nowrap text-muted-foreground hover:text-foreground"
+                    >
+                        {t('site.nav.about')}
                     </Link>
                 </nav>
 
@@ -162,10 +169,16 @@ export function PublicHeader({
                             >
                                 {links}
                                 <Link
-                                    href={packages()}
+                                    href={pricing()}
                                     className="px-2 py-2 text-base text-muted-foreground hover:text-foreground"
                                 >
-                                    {t('site.nav.packages')}
+                                    {t('site.nav.pricing')}
+                                </Link>
+                                <Link
+                                    href={about()}
+                                    className="px-2 py-2 text-base text-muted-foreground hover:text-foreground"
+                                >
+                                    {t('site.nav.about')}
                                 </Link>
                                 {signedIn ? null : (
                                     <Link

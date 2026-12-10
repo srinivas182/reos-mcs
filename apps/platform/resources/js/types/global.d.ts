@@ -41,6 +41,7 @@ declare module '@inertiajs/core' {
             /** One-time notices after a redirect. */
             flash: {
                 joined: boolean;
+                contactSent: boolean;
             };
             [key: string]: unknown;
         };

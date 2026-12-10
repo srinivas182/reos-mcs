@@ -42,7 +42,14 @@
     "navText": "#FFFFFF",
     "navMuted": "#CBD5E1",
     "navActive": "#2952CC",
-    "onNavActive": "#FFFFFF"
+    "onNavActive": "#FFFFFF",
+    "sitePaper": "#EEF2F9",
+    "siteLine": "#C5D2EA",
+    "siteInk": "#0B1530",
+    "onSiteInk": "#FFFFFF",
+    "siteInkMuted": "#B6C2DA",
+    "siteBrass": "#85621A",
+    "siteBrassOnInk": "#D9B25A"
   },
   "dark": {
     "page": "#0B1120",
@@ -87,7 +94,14 @@
     "navText": "#F8FAFC",
     "navMuted": "#CBD5E1",
     "navActive": "#2952CC",
-    "onNavActive": "#FFFFFF"
+    "onNavActive": "#FFFFFF",
+    "sitePaper": "#0F1A33",
+    "siteLine": "#24345A",
+    "siteInk": "#060B1A",
+    "onSiteInk": "#F8FAFC",
+    "siteInkMuted": "#CBD5E1",
+    "siteBrass": "#D9B25A",
+    "siteBrassOnInk": "#E3C276"
   },
   "contrast": {
     "page": "#FFFFFF",
@@ -132,6 +146,13 @@
     "navText": "#FFFFFF",
     "navMuted": "#FFFFFF",
     "navActive": "#1E3FA3",
-    "onNavActive": "#FFFFFF"
+    "onNavActive": "#FFFFFF",
+    "sitePaper": "#FFFFFF",
+    "siteLine": "#94A3B8",
+    "siteInk": "#000000",
+    "onSiteInk": "#FFFFFF",
+    "siteInkMuted": "#FFFFFF",
+    "siteBrass": "#5C4410",
+    "siteBrassOnInk": "#F2D58B"
   }
 }

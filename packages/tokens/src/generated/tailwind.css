@@ -49,6 +49,13 @@
     --color-reos-nav-muted: var(--reos-nav-muted);
     --color-reos-nav-active: var(--reos-nav-active);
     --color-reos-on-nav-active: var(--reos-on-nav-active);
+    --color-reos-site-paper: var(--reos-site-paper);
+    --color-reos-site-line: var(--reos-site-line);
+    --color-reos-site-ink: var(--reos-site-ink);
+    --color-reos-on-site-ink: var(--reos-on-site-ink);
+    --color-reos-site-ink-muted: var(--reos-site-ink-muted);
+    --color-reos-site-brass: var(--reos-site-brass);
+    --color-reos-site-brass-on-ink: var(--reos-site-brass-on-ink);
 
     --text-caption: 0.875rem;
     --text-caption--line-height: 1.25rem;

@@ -24,6 +24,8 @@ enum NotificationKind: string
     case SupportAccess = 'support_access';
     case IntegrationPaused = 'integration_paused';
     case FlagRolledBack = 'flag_rolled_back';
+    /** A contact or demo request from the website (S22), for super admins. */
+    case SiteLead = 'site_lead';
     case MessagesReported = 'messages_reported';
     case StateRulesChanged = 'state_rules_changed';
     case StateWentLive = 'state_went_live';
@@ -174,7 +176,7 @@ enum NotificationKind: string
             self::Message, self::Announcement, self::MessagesReported, self::ProviderRequest => 'messages',
             self::SessionBooked, self::SessionStarting, self::ClassCheck, self::ClassReport, self::ExamReminder, self::PassNews, self::BrokerOffer, self::LicenceFound, self::CeRenewal, self::StateRulesChanged, self::StateWentLive, self::WeeklyReport, self::Challenge, self::StudentQuestion, self::InstructorAnswer, self::Mentoring, self::CourseAssigned => 'learning',
             self::Invitation, self::SeatsRequested, self::BrokerAsked, self::SupportAccess, self::ApprovalExpiring, self::AvatarConsentEnded, self::ContentReview, self::PolicyQuestion, self::PostApproval, self::ApprovalOverdue, self::Sponsorship => 'organisation',
-            self::IntegrationPaused, self::FlagRolledBack, self::ConnectionNeedsReconnect => 'tools',
+            self::IntegrationPaused, self::FlagRolledBack, self::ConnectionNeedsReconnect, self::SiteLead => 'tools',
             self::DealDeadline, self::SignatureCompleted, self::MorningBrief, self::PolicyAnswer, self::ContractReview, self::PostDecision, self::Celebration, self::AgentFeedback, self::NewLead, self::Referral, self::InviteReward, self::SplitSheet => 'deals',
         };
     }

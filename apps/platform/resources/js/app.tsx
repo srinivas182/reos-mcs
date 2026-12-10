@@ -31,7 +31,7 @@ void createInertiaApp({
                 name === 'billing/complete' ||
                 name === 'payouts/simulate':
                 return null;
-            case name === 'welcome' ||
+            case name.startsWith('site/') ||
                 name.startsWith('public/') ||
                 name.startsWith('get-started/'):
                 return PublicLayout;
