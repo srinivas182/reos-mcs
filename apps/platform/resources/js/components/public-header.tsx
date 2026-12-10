@@ -17,7 +17,7 @@ import {
     SheetTrigger,
 } from '@/components/ui/sheet';
 import { audience, dashboard, home, login } from '@/routes';
-import { about, pricing } from '@/routes/site';
+import { about, blog, pricing } from '@/routes/site';
 
 export const AUDIENCES = [
     'candidates',
@@ -109,6 +109,12 @@ export function PublicHeader({
                     >
                         {t('site.nav.about')}
                     </Link>
+                    <Link
+                        href={blog()}
+                        className="inline-flex min-h-12 items-center rounded-reos-sm px-3 text-base font-medium whitespace-nowrap text-muted-foreground hover:text-foreground"
+                    >
+                        {t('site.nav.blog')}
+                    </Link>
                 </nav>
 
                 <div className="ml-auto flex items-center gap-2 sm:gap-3">
@@ -179,6 +185,12 @@ export function PublicHeader({
                                     className="px-2 py-2 text-base text-muted-foreground hover:text-foreground"
                                 >
                                     {t('site.nav.about')}
+                                </Link>
+                                <Link
+                                    href={blog()}
+                                    className="px-2 py-2 text-base text-muted-foreground hover:text-foreground"
+                                >
+                                    {t('site.nav.blog')}
                                 </Link>
                                 {signedIn ? null : (
                                     <Link

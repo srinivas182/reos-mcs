@@ -63,7 +63,10 @@ use App\Models\QuizAttempt;
 use App\Models\QuizQuestion;
 use App\Models\ReviewItem;
 use App\Models\SessionBooking;
+use App\Models\SiteLead;
+use App\Models\SiteMedia;
 use App\Models\SitePage;
+use App\Models\SitePost;
 use App\Models\SocialPost;
 use App\Models\State;
 use App\Models\SupportAccessGrant;
@@ -126,6 +129,25 @@ function auditSitePage(bool $draft = false): SitePage
     }
 
     return $home;
+}
+
+function auditSiteMedia(): SiteMedia
+{
+    return SiteMedia::query()->create(['path' => 'site/media/test.webp', 'width' => 1200, 'height' => 800, 'bytes' => 1000, 'alt' => ['en' => 'Agents in an office']]);
+}
+
+/** @return array<string, mixed> */
+function auditSitePostData(array $overrides = []): array
+{
+    return [
+        'slug' => 'spring-market-update', 'title' => ['en' => 'Spring market update'], 'summary' => ['en' => 'What changed.'],
+        'body' => ['en' => 'Prices held steady.'], 'status' => 'draft', ...$overrides,
+    ];
+}
+
+function auditSitePost(): SitePost
+{
+    return SitePost::query()->create(['slug' => 'spring-market-update', 'title' => ['en' => 'Spring market update'], 'summary' => ['en' => ''], 'body' => ['en' => 'Prices held steady.'], 'status' => 'draft']);
 }
 
 function auditOps(): User
@@ -554,6 +576,34 @@ function adminActions(): array
             return auditCase(auditOps(), 'DELETE', "/admin/website/pages/{$home->id}/draft");
         },
         'website.reset' => fn () => auditCase(auditOps(), 'POST', '/admin/website/pages/'.auditSitePage()->id.'/reset'),
+        // Requests, images and the blog (S22, A22.3).
+        'website.requests.update' => function () {
+            $lead = SiteLead::query()->create(['topic' => 'demo', 'name' => 'Linda Park', 'email' => 'linda@example.com', 'message' => 'A demo, please.', 'locale' => 'en', 'status' => 'new']);
+
+            return auditCase(auditOps(), 'PATCH', "/admin/website/requests/{$lead->id}", ['status' => 'replied', 'note' => 'Emailed back.']);
+        },
+        'website.media.store' => function () {
+            Storage::fake();
+
+            return auditCase(auditOps(), 'POST', '/admin/website/media', ['image' => UploadedFile::fake()->image('team.png', 1200, 800), 'alt' => ['en' => 'Agents in an office']]);
+        },
+        'website.media.update' => fn () => auditCase(auditOps(), 'PATCH', '/admin/website/media/'.auditSiteMedia()->id, ['alt' => ['en' => 'Agents in a bright office', 'es' => 'Agentes en una oficina']]),
+        'website.media.destroy' => fn () => auditCase(auditOps(), 'DELETE', '/admin/website/media/'.auditSiteMedia()->id),
+        'website.media.restore' => function () {
+            $media = auditSiteMedia();
+            $media->delete();
+
+            return auditCase(auditOps(), 'POST', "/admin/website/media/{$media->id}/restore");
+        },
+        'website.posts.store' => fn () => auditCase(auditOps(), 'POST', '/admin/website/posts', auditSitePostData()),
+        'website.posts.update' => fn () => auditCase(auditOps(), 'PUT', '/admin/website/posts/'.auditSitePost()->id, auditSitePostData(['status' => 'published'])),
+        'website.posts.destroy' => fn () => auditCase(auditOps(), 'DELETE', '/admin/website/posts/'.auditSitePost()->id),
+        'website.posts.restore' => function () {
+            $post = auditSitePost();
+            $post->delete();
+
+            return auditCase(auditOps(), 'POST', "/admin/website/posts/{$post->id}/restore");
+        },
         'tenants.update' => function () {
             [$lone] = auditBrokerage();
 

@@ -9,7 +9,7 @@ import { liveStateWording } from '@/lib/live-states';
 import { cn } from '@/lib/utils';
 import { audience, login, packages } from '@/routes';
 import { privacy, terms } from '@/routes/legal';
-import { about, contact, pricing } from '@/routes/site';
+import { about, blog, contact, pricing } from '@/routes/site';
 
 /**
  * The public site and the web "get started" path: top bar, page, and the
@@ -61,6 +61,9 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                     <FooterColumn title={t('site.footer.company')}>
                         <FooterLink href={about().url}>
                             {t('site.nav.about')}
+                        </FooterLink>
+                        <FooterLink href={blog().url}>
+                            {t('site.nav.blog')}
                         </FooterLink>
                         <FooterLink href={contact().url}>
                             {t('site.footer.contact')}

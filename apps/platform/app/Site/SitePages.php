@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Site;
 
 use App\Billing\Buyer;
+use App\Models\SiteMedia;
 use App\Models\SitePage;
 use App\Models\User;
 use App\Services\Audit\AuditLogger;
@@ -18,7 +19,8 @@ use App\Services\Audit\AuditLogger;
  * @phpstan-import-type Block from SiteBlocks
  * @phpstan-import-type Plan from SitePlans
  *
- * @phpstan-type Shown array{page: array{slug: string, kind: string, title: array<string, string>, description: array<string, string>}, blocks: list<Block>, plans: array<string, list<Plan>>}
+ * @phpstan-type Media array{id: int, url: string, alt: array{en: string, es: string}, width: int, height: int}
+ * @phpstan-type Shown array{page: array{slug: string, kind: string, title: array<string, string>, description: array<string, string>}, blocks: list<Block>, plans: array<string, list<Plan>>, media: array<int, Media>}
  */
 final readonly class SitePages
 {
@@ -56,8 +58,13 @@ final readonly class SitePages
             static fn (array $block): bool => ! $block['hidden'],
         ));
         $plans = [];
+        $images = [];
 
         foreach ($blocks as $block) {
+            $image = $block['settings']['image'] ?? null;
+            if (is_string($image)) {
+                $images[] = (int) $image;
+            }
             if ($block['type'] === BlockType::Packages->value) {
                 $buyer = Buyer::tryFrom(is_string($block['settings']['buyer'] ?? null) ? $block['settings']['buyer'] : '') ?? Buyer::Candidate;
                 $plans[$block['id']] = $this->plans->forBuyer($buyer, $viewer);
@@ -68,6 +75,9 @@ final readonly class SitePages
             'page' => ['slug' => $page['slug'], 'kind' => $page['kind'], 'title' => $page['title'], 'description' => $page['description']],
             'blocks' => $blocks,
             'plans' => $plans,
+            // Uploaded photos the sections show (A22.3), by id.
+            'media' => SiteMedia::query()->whereKey($images)->get()
+                ->mapWithKeys(static fn (SiteMedia $m): array => [$m->id => $m->forPage()])->all(),
         ];
     }
 
@@ -93,8 +103,10 @@ final readonly class SitePages
             $added[] = $slug;
         }
 
-        if ($added !== []) {
-            $this->audit->record('site.defaults_installed', 'site_page', 'website', ['pages' => $added], $actor);
+        $posts = app(SitePosts::class)->installStarters();
+
+        if ($added !== [] || $posts !== []) {
+            $this->audit->record('site.defaults_installed', 'site_page', 'website', ['pages' => $added, 'posts' => $posts], $actor);
         }
 
         return $added;

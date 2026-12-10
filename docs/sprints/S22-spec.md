@@ -86,3 +86,25 @@
 - **Media library:** uploaded images with alt text in EN and ES, checked and resized. Hero and showcase sections can show an uploaded photo instead of a product picture.
 - **Blog:** posts with a cover, summary and body in both languages, drafts, and the publish date. `/blog` and `/blog/{slug}` are in the sitemap, and starter guides ship as drafts for review.
 - **Done when:** a request moves from new to closed with a note; an uploaded photo with alt text shows in a hero; a published post appears on `/blog` and in the sitemap, and a draft doesn't.
+- **As built, A22.3:**
+  - **Admin tabs:** the website area has four tabs: Pages, Requests (with the number of new ones), Images and Blog.
+  - **Requests** (`/admin/website/requests`):
+    - Filter by New, Replied or Closed, with counts.
+    - Each request shows its topic, name, organization, audience, language and message, plus a "Reply by email" button.
+    - The admin sets the status and a note, and the handler is recorded (audited as `site.lead_updated`, before and after).
+  - **Images** (`/admin/website/media`):
+    - **Upload:** JPEG, PNG or WebP up to 8 MB, at least 600 px wide. Each image is decoded and re-drawn as WebP no wider than 2400 px, so no metadata or scripts survive. Alt text is required in English and optional in Spanish.
+    - **Changing and removing:** alt text can be edited. An image in use (by a page, a draft or a post cover) can't be removed. Removing is a soft delete with Undo.
+    - **Serving:** images are served from `/site/media/{id}` as `image/webp`, cached for a year.
+  - **Photos in sections:** Opening and Showcase sections take an uploaded photo setting, which shows instead of the product picture with its alt text. The validator only accepts images that exist in the library.
+  - **Blog:**
+    - **Admin** (`/admin/website/posts`): a list with drafts first and Published or Scheduled status. The form has the web address, cover, status, publish date (a future date schedules the post), and title, summary and body in EN and ES side by side. Removing a post is a soft delete with Undo.
+    - **Public:** `/blog` lists posts 12 per page with covers or a blueprint placeholder. `/blog/{slug}` shows the post with its summary, date, cover, body and a closing "Get started".
+    - **Post body:** plain text, where a blank line starts a paragraph, `## ` starts a heading and `- ` starts a list item. Tags are stripped and no HTML is read.
+    - **Sitemap:** includes `/blog` and every live post.
+  - **Starter guides:** three, shipped as drafts and added once, not again after removal: getting a Texas sales agent license, what to track for Texas CE, and a fair-housing checklist for ads. Their facts were checked against TREC's pages on 10 December 2026, and each ends by pointing readers to TREC for the current rules.
+  - **Public pages:** Blog is in the top bar and the footer.
+  - **Audit:** uploads, alt text changes, removals and restores, post create, edit, publish, remove and restore, and request updates. Each is in the admin audit test.
+  - **Tests:**
+    - `tests/Feature/Site/WebsiteContentTest.php` covers each done-when, WebP re-drawing and serving, refused uploads, removal and restore, unknown photos refused, starters added once, scheduled and draft posts kept off, web address checks, and super admins only.
+    - Storybook covers the admin tabs and the post body.

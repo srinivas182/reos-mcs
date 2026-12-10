@@ -68,3 +68,12 @@ export type SiteVisual =
     | 'none';
 
 export type SiteTone = 'plain' | 'blueprint' | 'ink';
+
+/** An uploaded photo from the media library (A22.3), as a section shows it. */
+export type SiteMedia = {
+    id: number;
+    url: string;
+    alt: Record<SiteLanguage, string>;
+    width: number;
+    height: number;
+};

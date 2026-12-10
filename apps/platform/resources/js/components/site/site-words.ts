@@ -1,13 +1,18 @@
 import { createContext, useContext } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { SiteText, SiteWords } from '@/types/site';
+import type { SiteMedia, SiteText, SiteWords } from '@/types/site';
 
 /**
  * What every section on a website page needs to know about the visit: the
  * live state (for "{state}" in the words) and whether the contact form was
  * just sent. The page provides it; stories use the defaults.
  */
-export type SiteVisit = { state: string; contactSent: boolean };
+export type SiteVisit = {
+    state: string;
+    contactSent: boolean;
+    /** Uploaded photos the page's sections show, by id (A22.3). */
+    media?: Record<string, SiteMedia>;
+};
 
 export const SiteVisitContext = createContext<SiteVisit>({
     state: 'Texas',

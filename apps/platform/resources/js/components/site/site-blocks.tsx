@@ -27,7 +27,7 @@ import { BrandMark } from '@/components/brand-mark';
 import { ContactForm } from '@/components/site/contact-form';
 import { ProductVisual } from '@/components/site/product-visual';
 import { SectionHeading, SiteSection } from '@/components/site/site-section';
-import { useSiteWords } from '@/components/site/site-words';
+import { useSiteVisit, useSiteWords } from '@/components/site/site-words';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import type {
@@ -203,6 +203,47 @@ export function SiteBlockView({
 
 type BlockProps = { block: SiteBlock; words: SiteWords; heading: string };
 
+/**
+ * A section's picture: an uploaded photo when one is chosen (A22.3),
+ * otherwise the product picture.
+ */
+function Picture({
+    block,
+    className,
+}: {
+    block: SiteBlock;
+    className?: string;
+}) {
+    const { media = {} } = useSiteVisit();
+    const { i18n } = useTranslation();
+    const photo = block.settings.image
+        ? media[block.settings.image]
+        : undefined;
+    if (photo) {
+        const language = i18n.language.startsWith('es') ? 'es' : 'en';
+
+        return (
+            <img
+                src={photo.url}
+                alt={photo.alt[language] || photo.alt.en}
+                width={photo.width}
+                height={photo.height}
+                className={cn(
+                    'rounded-reos-lg object-cover shadow-2xl shadow-reos-site-ink/15',
+                    className,
+                )}
+            />
+        );
+    }
+
+    return (
+        <ProductVisual
+            visual={(block.settings.visual as SiteVisual | null) ?? 'none'}
+            className={className}
+        />
+    );
+}
+
 function HeroBlock({
     block,
     words,
@@ -211,7 +252,7 @@ function HeroBlock({
 }: BlockProps & { first: boolean }) {
     const visual = (block.settings.visual as SiteVisual | null) ?? 'none';
     const Heading = first ? 'h1' : 'h2';
-    const withVisual = visual !== 'none';
+    const withVisual = visual !== 'none' || Boolean(block.settings.image);
 
     return (
         <SiteSection
@@ -253,7 +294,7 @@ function HeroBlock({
                     />
                 </div>
                 {withVisual ? (
-                    <ProductVisual visual={visual} className="w-full lg:pl-4" />
+                    <Picture block={block} className="w-full lg:pl-4" />
                 ) : null}
             </div>
         </SiteSection>
@@ -399,7 +440,6 @@ function FeaturesBlock({ block, words, heading }: BlockProps) {
 
 function ShowcaseBlock({ block, words, heading }: BlockProps) {
     const pick = useSiteWords();
-    const visual = (block.settings.visual as SiteVisual | null) ?? 'none';
     const visualFirst = block.settings.side === 'left';
 
     return (
@@ -436,8 +476,8 @@ function ShowcaseBlock({ block, words, heading }: BlockProps) {
                         </Button>
                     ) : null}
                 </div>
-                <ProductVisual
-                    visual={visual}
+                <Picture
+                    block={block}
                     className={cn(
                         'mx-auto w-full max-w-lg',
                         visualFirst && 'lg:order-1',

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Site;
 
 use App\Billing\Buyer;
+use App\Models\SiteMedia;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
@@ -165,6 +166,7 @@ final class SiteBlocks
                 'buyer' => in_array($value, Buyer::values(), true),
                 'tone' => in_array($value, self::TONES, true),
                 'side' => in_array($value, self::SIDES, true),
+                'media' => ctype_digit($value) && SiteMedia::query()->whereKey((int) $value)->exists(),
                 default => false,
             };
             if (! $ok) {

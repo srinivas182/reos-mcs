@@ -1326,7 +1326,8 @@
       "solutionsLabel": "Who RealPod is for",
       "packages": "Packages",
       "pricing": "Pricing",
-      "about": "About"
+      "about": "About",
+      "blog": "Blog"
     },
     "footer": {
       "language": "Language",
@@ -1636,6 +1637,21 @@
         "requestWhat": "Pre-listing inspection, 3 bedrooms, Katy",
         "reply": "Reply"
       }
+    },
+    "blog": {
+      "title": "Guides and news",
+      "intro": "Practical guides for every step of a real estate career, from your first course to running a brokerage.",
+      "metaTitle": "Blog",
+      "emptyTitle": "Guides are on the way",
+      "emptyText": "Our first guides are being written. Check back soon.",
+      "read": "Read the guide",
+      "back": "All guides",
+      "newer": "Newer guides",
+      "older": "Older guides",
+      "published": "Published {{date}}",
+      "cta": "Ready to start?",
+      "ctaText": "Create your account in a few minutes, on the web or in the app.",
+      "ctaButton": "Get started"
     }
   },
   "connections": {
@@ -2625,7 +2641,17 @@
         "site.draft_saved": "Saved a website page draft",
         "site.page_published": "Published a website page",
         "site.draft_discarded": "Discarded a website page draft",
-        "site.page_reset": "Reset a website page to RealPod's default"
+        "site.page_reset": "Reset a website page to RealPod's default",
+        "site.media_uploaded": "Uploaded a website image",
+        "site.media_described": "Changed a website image’s alt text",
+        "site.media_removed": "Removed a website image",
+        "site.media_restored": "Brought back a website image",
+        "site.post_created": "Created a blog post",
+        "site.post_updated": "Edited a blog post",
+        "site.post_published": "Published a blog post",
+        "site.post_removed": "Removed a blog post",
+        "site.post_restored": "Brought back a blog post",
+        "site.lead_updated": "Updated a website request"
       }
     }
   },
@@ -14012,6 +14038,23 @@
         "intro": "Tell us a little about you and what you are looking for.",
         "success": "Thank you. Your message is with our team, and we will reply by email."
       }
+    },
+    "posts": {
+      "texas-license-steps": {
+        "title": "How to get your Texas real estate sales agent license",
+        "summary": "The steps from your first course to your first day as a licensed agent, and what each one involves.",
+        "body": "Getting licensed in Texas follows a clear path set by the Texas Real Estate Commission (TREC). Here is what it looks like, step by step.\n\n## 1. Check that you qualify\n\nYou need to be at least 18, a US citizen or a lawfully admitted noncitizen, and meet TREC's requirements for honesty, trustworthiness and integrity. If something in your background worries you, TREC offers a fitness determination before you start.\n\n## 2. Complete 180 hours of qualifying education\n\nTexas requires six 30-hour courses:\n\n- Principles of Real Estate I\n- Principles of Real Estate II\n- Law of Agency\n- Law of Contracts\n- Promulgated Contract Forms\n- Real Estate Finance\n\n## 3. Apply to TREC and get fingerprinted\n\nSubmit your sales agent application and fee, then schedule your fingerprints so TREC can complete the background check.\n\n## 4. Pass the exam\n\nThe exam has a national part and a Texas part. Practice tests and full simulations help you find weak topics before exam day.\n\n## 5. Find a sponsoring broker\n\nYour license becomes active when a Texas broker sponsors you. Meet a few brokerages and compare training, support and costs.\n\nRules and fees change, so check TREC's website for the current requirements before you start."
+      },
+      "texas-ce-what-to-track": {
+        "title": "Continuing education in Texas: what to track",
+        "summary": "What your first renewal needs, the 18 hours every renewal after that, and how to avoid a last-minute scramble.",
+        "body": "A Texas real estate license renews every two years, and education is part of every renewal. Here is what to keep an eye on.\n\n## Your first renewal\n\nNew sales agents meet the Sales Agent Apprentice Education (SAE) requirement instead of regular CE. By your first renewal you need 270 hours of qualifying courses in total (the 180 you took to get licensed plus 90 more, including the 30-hour Real Estate Brokerage course), and TREC's Legal Update I and Legal Update II. SAE can't be deferred.\n\n## Every renewal after that\n\nMost license holders complete 18 hours of CE each renewal:\n\n- Legal Update I (4 hours)\n- Legal Update II (4 hours)\n- 3 hours of contract-related coursework\n- 7 hours of elective CE\n\nBrokers who sponsor agents, and delegated supervisors, also complete the 6-hour Broker Responsibility Course.\n\n## How to stay ahead\n\n- Know your renewal date and plan backward from it, leaving time for completions to post to your record.\n- Take the required courses first; electives are easier to fit in.\n- Keep your completion certificates in one place.\n\nRequirements change from time to time, so confirm the current rules on TREC's website."
+      },
+      "fair-housing-ad-checklist": {
+        "title": "Fair housing in your listing ads: a quick checklist",
+        "summary": "Describe the property, not the people. A short checklist for listing copy and social posts, in English and Spanish.",
+        "body": "Fair housing laws protect people from discrimination when they buy or rent a home. Ads are one of the easiest places to slip, often with words that seem harmless. Use this checklist before you post.\n\n## Describe the property, not the people\n\n- Talk about the home and its features: bedrooms, the yard, updates, the distance to a park.\n- Don't describe who should live there or who the neighbors are.\n- Leave out race, color, religion, sex, disability, familial status and national origin, whether said directly or hinted.\n\n## Watch the common slips\n\n- \"Perfect for a young couple\" or \"ideal for empty nesters\" describes people, not the home.\n- \"No kids\" or \"adults only\" raises familial status problems, outside housing that legally qualifies for older persons.\n- Accessibility features are fine to describe as features, such as \"step-free entry\".\n\n## Follow the advertising rules\n\n- In Texas, show your broker's name as TREC's advertising rules require.\n- Check Spanish ads the same way as English ones.\n\nThis checklist is a starting point, not legal advice. When in doubt, ask your broker."
+      }
     }
   },
   "website": {
@@ -14153,7 +14196,8 @@
         "side": "Picture side",
         "buyer": "Plans for",
         "icon": "Icon",
-        "href": "Goes to"
+        "href": "Goes to",
+        "image": "Photo (instead of the picture)"
       },
       "hrefHelp": "A page on RealPod, such as /for/agents, or an address that starts with https://",
       "none": "None",
@@ -14206,7 +14250,105 @@
         "map": "Map",
         "briefcase": "Briefcase",
         "check": "Check mark"
+      },
+      "noPhoto": "No photo"
+    },
+    "nav": {
+      "pages": "Pages",
+      "requests": "Requests",
+      "media": "Images",
+      "posts": "Blog"
+    },
+    "requests": {
+      "title": "Website requests",
+      "purpose": "Contact and demo requests from realpod.app. Reply by email, then mark each one.",
+      "statuses": {
+        "new": "New",
+        "replied": "Replied",
+        "closed": "Closed"
+      },
+      "filter": "Show",
+      "topics": {
+        "demo": "Demo request",
+        "question": "Question",
+        "partner": "Partnership"
+      },
+      "from": "From",
+      "organisation": "Organization",
+      "audience": "Says they are",
+      "phone": "Phone",
+      "received": "Received {{when}}",
+      "language": "Wrote in {{language}}",
+      "note": "Note for the team",
+      "status": "Status",
+      "save": "Save",
+      "saved": "Request updated",
+      "reply": "Reply by email",
+      "handledBy": "Last updated by {{name}}",
+      "emptyTitle": "No requests here",
+      "emptyText": "New contact and demo requests from the website appear here."
+    },
+    "media": {
+      "title": "Images",
+      "purpose": "Photos for the website. Each upload is resized and saved as WebP, and every image needs alt text.",
+      "upload": "Upload an image",
+      "file": "Image file",
+      "fileHelp": "JPEG, PNG or WebP, at least {{min}} pixels wide, up to 8 MB.",
+      "alt": "Alt text",
+      "altHelp": "Describe what the picture shows, for people who use screen readers.",
+      "add": "Upload",
+      "uploaded": "Image uploaded",
+      "save": "Save alt text",
+      "saved": "Alt text saved",
+      "remove": "Remove image",
+      "removed": "Image removed",
+      "inUse": "In use",
+      "size": "{{width}} × {{height}} px, {{kb}} KB",
+      "emptyTitle": "No images yet",
+      "emptyText": "Upload a photo to use it in an opening or showcase section, or as a blog cover.",
+      "errors": {
+        "image": "This file could not be read as an image. Try a JPEG, PNG or WebP.",
+        "small": "Use an image at least {{min}} pixels wide.",
+        "inUse": "This image is used on a page or a post. Remove it there first."
       }
+    },
+    "posts": {
+      "title": "Blog",
+      "purpose": "Guides and news on realpod.app/blog, in English and Spanish. Posts stay drafts until you publish them.",
+      "new": "New post",
+      "edit": "Edit",
+      "statuses": {
+        "draft": "Draft",
+        "published": "Published",
+        "scheduled": "Scheduled"
+      },
+      "columns": {
+        "post": "Post",
+        "status": "Status",
+        "date": "Date"
+      },
+      "emptyTitle": "No posts yet",
+      "emptyText": "Write a guide or a news post for the website.",
+      "editTitle": "Edit post",
+      "newTitle": "New post",
+      "back": "All posts",
+      "slug": "Web address",
+      "slugHelp": "Lowercase letters, numbers and hyphens, for example texas-license-steps.",
+      "postTitle": "Title",
+      "summary": "Summary",
+      "summaryHelp": "One or two sentences for the blog list and search results.",
+      "body": "Post",
+      "bodyHelp": "Leave a blank line between paragraphs. Start a line with \"## \" for a heading or \"- \" for a list item.",
+      "cover": "Cover image",
+      "noCover": "No cover image",
+      "status": "Status",
+      "date": "Publish date",
+      "dateHelp": "Leave empty to publish now. A future date schedules the post.",
+      "save": "Save",
+      "saved": "Post saved",
+      "remove": "Remove post",
+      "removed": "Post removed",
+      "view": "View post"
     }
   }
 }

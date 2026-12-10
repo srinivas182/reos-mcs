@@ -169,6 +169,8 @@ use App\Http\Controllers\School\SettingsController as SchoolSettingsController;
 use App\Http\Controllers\School\StudentsController as SchoolStudentsController;
 use App\Http\Controllers\Sessions\SessionsController;
 use App\Http\Controllers\Settings\AvatarController;
+use App\Http\Controllers\Site\BlogController;
+use App\Http\Controllers\Site\SiteMediaFileController;
 use App\Http\Controllers\Site\SitePageController;
 use App\Http\Controllers\Social\StudioCalendarPageController;
 use App\Http\Controllers\Social\StudioPageController;
@@ -199,6 +201,10 @@ Route::get('about', [SitePageController::class, 'about'])->name('site.about');
 Route::get('pricing', [SitePageController::class, 'pricing'])->name('site.pricing');
 Route::get('contact', [SitePageController::class, 'contact'])->name('site.contact');
 Route::post('contact', [SitePageController::class, 'send'])->middleware('throttle:5,10,site-contact')->name('site.contact.send');
+// The blog and the website's images (S22, A22.3).
+Route::get('blog', [BlogController::class, 'index'])->middleware('throttle:120,1,site-blog')->name('site.blog');
+Route::get('blog/{slug}', [BlogController::class, 'show'])->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')->middleware('throttle:120,1,site-blog')->name('site.post');
+Route::get('site/media/{media}', SiteMediaFileController::class)->whereNumber('media')->middleware('throttle:600,1,site-media')->name('site.media');
 // Brokerages and schools sign up and pay on the web (A6.1b, the Sprint 6 gate).
 // Checking a brokerage rule's words against TREC as they're typed (A15.2): changes nothing.
 Route::post('organisation/policies/check', [PoliciesController::class, 'check'])->middleware(['auth', 'verified', 'throttle:60,1,policy-check'])->name('policies.check');

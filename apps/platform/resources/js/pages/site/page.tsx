@@ -4,13 +4,20 @@ import { Button } from '@/components/ui/button';
 import { SiteBlockView } from '@/components/site/site-blocks';
 import { SiteVisitContext } from '@/components/site/site-words';
 import { liveStateWording } from '@/lib/live-states';
-import type { SiteBlock, SitePageMeta, SitePlan } from '@/types/site';
+import type {
+    SiteBlock,
+    SiteMedia,
+    SitePageMeta,
+    SitePlan,
+} from '@/types/site';
 
 type Props = {
     page: SitePageMeta;
     blocks: SiteBlock[];
     /** Live prices for each Packages section, by section id. */
     plans: Record<string, SitePlan[]>;
+    /** Uploaded photos the sections show, by id (A22.3). */
+    media?: Record<string, SiteMedia>;
     /** Set when a super admin previews a draft from the website builder (A22.2). */
     preview?: { back: string };
 };
@@ -20,7 +27,13 @@ type Props = {
  * pages around it, S22): home, each audience's landing page, about, pricing
  * and contact, each built from sections in the website builder.
  */
-export default function SitePage({ page, blocks, plans, preview }: Props) {
+export default function SitePage({
+    page,
+    blocks,
+    plans,
+    media,
+    preview,
+}: Props) {
     const { t, i18n } = useTranslation();
     const { liveStates, flash } = usePage().props;
     const states = liveStateWording(liveStates ?? [], i18n.language);
@@ -56,6 +69,7 @@ export default function SitePage({ page, blocks, plans, preview }: Props) {
                         states.single ??
                         (states.count > 0 ? states.list : 'Texas'),
                     contactSent: Boolean(flash?.contactSent),
+                    media: media ?? {},
                 }}
             >
                 {blocks.map((block, index) => (

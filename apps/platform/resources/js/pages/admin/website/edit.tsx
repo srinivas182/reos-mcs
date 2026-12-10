@@ -42,8 +42,9 @@ import type {
 type Words = Record<string, number>;
 type Settings = Record<
     string,
-    'href' | 'icon' | 'visual' | 'buyer' | 'tone' | 'side'
+    'href' | 'icon' | 'visual' | 'buyer' | 'tone' | 'side' | 'media'
 >;
+type Media = { id: number; url: string; alt: Record<SiteLanguage, string> };
 
 type Schema = {
     type: SiteBlockType;
@@ -83,7 +84,8 @@ type SettingName =
     | 'side'
     | 'buyer'
     | 'icon'
-    | 'href';
+    | 'href'
+    | 'image';
 
 type Props = {
     page: {
@@ -100,6 +102,8 @@ type Props = {
     schema: Schema[];
     options: Options;
     maxBlocks: number;
+    /** Photos from the media library (A22.3). */
+    media: Media[];
 };
 
 const LANGUAGES: SiteLanguage[] = ['en', 'es'];
@@ -133,6 +137,7 @@ export default function EditWebsitePage({
     schema,
     options,
     maxBlocks,
+    media,
 }: Props) {
     const { t, i18n } = useTranslation();
     const language: SiteLanguage = i18n.language.startsWith('es') ? 'es' : 'en';
@@ -574,6 +579,7 @@ export default function EditWebsitePage({
                                                     settings={s.settings}
                                                     values={block.settings}
                                                     options={options}
+                                                    media={media}
                                                     errors={errors}
                                                     errorKey={`blocks.${index}.settings`}
                                                     onChange={(name, value) =>
@@ -779,6 +785,7 @@ function SettingsFields({
     settings,
     values,
     options,
+    media,
     errors,
     errorKey,
     onChange,
@@ -787,17 +794,19 @@ function SettingsFields({
     settings: Settings;
     values: Record<string, string | null>;
     options: Options;
+    media: Media[];
     errors: Record<string, string>;
     errorKey: string;
     onChange: (name: string, value: string | null) => void;
 }) {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
+    const language: SiteLanguage = i18n.language.startsWith('es') ? 'es' : 'en';
     const entries = Object.entries(settings);
     if (entries.length === 0) {
         return null;
     }
     const optionLabel = (
-        kind: Exclude<Settings[string], 'href'>,
+        kind: Exclude<Settings[string], 'href' | 'media'>,
         option: string,
     ): string =>
         ({
@@ -821,7 +830,31 @@ function SettingsFields({
                                 `website.admin.settingNames.${name as SettingName}`,
                             )}
                         </Label>
-                        {kind === 'href' ? (
+                        {kind === 'media' ? (
+                            <select
+                                id={id}
+                                value={values[name] ?? ''}
+                                aria-invalid={error ? true : undefined}
+                                onChange={(e) =>
+                                    onChange(
+                                        name,
+                                        e.target.value === ''
+                                            ? null
+                                            : e.target.value,
+                                    )
+                                }
+                                className="flex min-h-12 w-full rounded-reos-md border border-input bg-card px-3 text-base"
+                            >
+                                <option value="">
+                                    {t('website.admin.noPhoto')}
+                                </option>
+                                {media.map((m) => (
+                                    <option key={m.id} value={String(m.id)}>
+                                        {m.alt[language] || m.alt.en}
+                                    </option>
+                                ))}
+                            </select>
+                        ) : kind === 'href' ? (
                             <>
                                 <Input
                                     id={id}
@@ -1019,6 +1052,7 @@ function ItemsEditor({
                             settings={schema.itemSettings}
                             values={item.settings}
                             options={options}
+                            media={[]}
                             errors={errors}
                             errorKey={`${errorKey}.${index}.settings`}
                             onChange={(name, value) =>
