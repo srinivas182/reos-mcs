@@ -22,7 +22,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certifi
 # Browsers connect to Reverb at the public host (baked into the web assets).
 # The key is Reverb's public app key, not a secret (the secret stays in .env).
 ARG VITE_REVERB_APP_KEY=reos-preview-key
-ARG VITE_REVERB_HOST=preview.reos.com
+ARG VITE_REVERB_HOST=staging.realpod.app
 ARG VITE_REVERB_PORT=443
 ARG VITE_REVERB_SCHEME=https
 ENV VITE_REVERB_APP_KEY=$VITE_REVERB_APP_KEY VITE_REVERB_HOST=$VITE_REVERB_HOST \

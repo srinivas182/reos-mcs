@@ -13,7 +13,7 @@
       "distribution": "internal",
       "channel": "preview",
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://preview.realpod.app"
+        "EXPO_PUBLIC_API_URL": "https://staging.realpod.app"
       },
       "android": {
         "buildType": "apk"
