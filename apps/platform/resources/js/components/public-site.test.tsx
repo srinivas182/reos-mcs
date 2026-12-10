@@ -33,15 +33,16 @@ afterEach(async () => {
 });
 
 describe('PublicHeader', () => {
-    it('shows the audiences, the state chip, Sign in and Get started to visitors', () => {
+    it('shows the audiences in one Solutions menu, packages, the state chip, Sign in and Get started to visitors', async () => {
+        const user = userEvent.setup();
         render(
             <PublicHeader name="RealPod" liveStates={texas} signedIn={false} />,
         );
 
         const nav = screen.getByRole('navigation', { name: 'Main' });
         expect(
-            within(nav).getByRole('link', { name: 'For brokerages' }),
-        ).toHaveAttribute('href', '/for/brokerages');
+            within(nav).getByRole('link', { name: 'Packages' }),
+        ).toHaveAttribute('href', '/packages');
         expect(screen.getByText('Texas')).toBeInTheDocument();
         expect(screen.getByRole('link', { name: 'Sign in' })).toHaveAttribute(
             'href',
@@ -50,6 +51,13 @@ describe('PublicHeader', () => {
         expect(
             screen.getByRole('link', { name: 'Get started' }),
         ).toHaveAttribute('href', '/#roles');
+
+        await user.click(
+            within(nav).getByRole('button', { name: 'Solutions' }),
+        );
+        expect(
+            await screen.findByRole('menuitem', { name: 'For brokerages' }),
+        ).toHaveAttribute('href', '/for/brokerages');
     });
 
     it('counts the states once more than one is live', () => {

@@ -1,8 +1,14 @@
 import { Link } from '@inertiajs/react';
-import { MapPin, Menu } from 'lucide-react';
+import { ChevronDown, MapPin, Menu } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { BrandMark } from '@/components/brand-mark';
 import { Button } from '@/components/ui/button';
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import type { LiveStates } from '@/lib/live-states';
 import {
     Sheet,
@@ -10,7 +16,7 @@ import {
     SheetTitle,
     SheetTrigger,
 } from '@/components/ui/sheet';
-import { audience, dashboard, home, login } from '@/routes';
+import { audience, dashboard, home, login, packages } from '@/routes';
 
 export const AUDIENCES = [
     'candidates',
@@ -25,8 +31,9 @@ export type Audience = (typeof AUDIENCES)[number];
 
 /**
  * The public site's top bar (web journey screen 1): REOS, the navigation by
- * audience, the state chip, Sign in and Get started. Signed-in visitors get
- * "Go to dashboard" instead. On small screens the audiences move into a sheet.
+ * audience (one "Solutions" menu, so the bar never wraps), packages, the
+ * state chip, Sign in and Get started. Signed-in visitors get "Go to
+ * dashboard" instead. On small screens everything moves into a sheet.
  */
 export function PublicHeader({
     name,
@@ -64,9 +71,37 @@ export function PublicHeader({
 
                 <nav
                     aria-label={t('site.nav.label')}
-                    className="hidden flex-1 items-center gap-1 min-[1360px]:flex"
+                    className="hidden flex-1 items-center gap-1 lg:flex"
                 >
-                    {links}
+                    <DropdownMenu>
+                        <DropdownMenuTrigger className="inline-flex min-h-12 items-center gap-1 rounded-reos-sm px-3 text-base font-medium whitespace-nowrap text-muted-foreground hover:text-foreground">
+                            {t('site.nav.solutions')}
+                            <ChevronDown aria-hidden className="size-4" />
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent
+                            align="start"
+                            aria-label={t('site.nav.solutionsLabel')}
+                            className="min-w-64"
+                        >
+                            {AUDIENCES.map((key) => (
+                                <DropdownMenuItem
+                                    key={key}
+                                    asChild
+                                    className="min-h-12 text-base"
+                                >
+                                    <Link href={audience(key)}>
+                                        {t(`site.nav.${key}`)}
+                                    </Link>
+                                </DropdownMenuItem>
+                            ))}
+                        </DropdownMenuContent>
+                    </DropdownMenu>
+                    <Link
+                        href={packages()}
+                        className="inline-flex min-h-12 items-center rounded-reos-sm px-3 text-base font-medium whitespace-nowrap text-muted-foreground hover:text-foreground"
+                    >
+                        {t('site.nav.packages')}
+                    </Link>
                 </nav>
 
                 <div className="ml-auto flex items-center gap-2 sm:gap-3">
@@ -95,13 +130,13 @@ export function PublicHeader({
                             <Button
                                 asChild
                                 variant="ghost"
-                                className="hidden sm:inline-flex"
+                                className="hidden whitespace-nowrap sm:inline-flex"
                             >
                                 <Link href={login()}>
                                     {t('site.nav.signIn')}
                                 </Link>
                             </Button>
-                            <Button asChild>
+                            <Button asChild className="whitespace-nowrap">
                                 <Link href={`${home().url}#roles`}>
                                     {t('site.nav.getStarted')}
                                 </Link>
@@ -113,7 +148,7 @@ export function PublicHeader({
                             <Button
                                 variant="outline"
                                 size="icon"
-                                className="min-[1360px]:hidden"
+                                className="lg:hidden"
                                 aria-label={t('site.nav.menu')}
                             >
                                 <Menu aria-hidden />
@@ -126,6 +161,12 @@ export function PublicHeader({
                                 className="mt-4 flex flex-col gap-1"
                             >
                                 {links}
+                                <Link
+                                    href={packages()}
+                                    className="px-2 py-2 text-base text-muted-foreground hover:text-foreground"
+                                >
+                                    {t('site.nav.packages')}
+                                </Link>
                                 {signedIn ? null : (
                                     <Link
                                         href={login()}

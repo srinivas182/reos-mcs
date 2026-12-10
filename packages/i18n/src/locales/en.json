@@ -1320,7 +1320,10 @@
       "menu": "Menu",
       "statesChip_one": "{{count}} state",
       "statesChip_other": "{{count}} states",
-      "statesChipLabel": "RealPod is live in {{states}}"
+      "statesChipLabel": "RealPod is live in {{states}}",
+      "solutions": "Solutions",
+      "solutionsLabel": "Who RealPod is for",
+      "packages": "Packages"
     },
     "footer": {
       "language": "Language",
