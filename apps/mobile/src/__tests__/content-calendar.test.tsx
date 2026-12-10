@@ -52,7 +52,11 @@ beforeEach(() => {
 });
 
 describe('The content calendar on the phone (B12.3)', () => {
+  afterEach(() => jest.useRealTimers());
+
   it('shows the week, moves a post a day later with Undo, and reuses one', async () => {
+    // Reuse picks a week later or today, whichever is later: pin today to the calendar's week (only the clock is faked).
+    jest.useFakeTimers({ now: new Date('2026-12-01T16:00:00Z'), doNotFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'setImmediate', 'clearImmediate', 'nextTick', 'queueMicrotask', 'requestAnimationFrame', 'cancelAnimationFrame', 'performance', 'hrtime'] });
     mockApi.GET.mockResolvedValue(ok({ data: week }));
     mockApi.POST.mockResolvedValue(ok({ data: week.days[1]?.posts[0] }));
     await render(wrap(<ContentCalendarScreen />));
