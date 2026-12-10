@@ -9,6 +9,7 @@ What's different from a normal install:
   - Email lands in the Mailpit container.
   - Texts and pushes land in the simulators' outboxes.
   - Video rooms are simulated name tiles.
+- **No two-step for admins.** On a preview server, admin roles (super admin, brokers, school and association admins) reach their back office without an authenticator app, so testers can try every role. Production always requires two-step; the preview switch is ignored there.
 - **One code for everything.** Any code REOS asks for (phone verification, texts) is `123456`. A banner on every web and phone screen says so, and says it's a preview.
 - **Test data only.** It's seeded with the journey personas. Pilot users get their own accounts next to them. It's wiped after Sprint 7.
 
