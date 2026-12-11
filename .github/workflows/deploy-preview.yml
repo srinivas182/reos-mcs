@@ -1,0 +1,102 @@
+# Deploys the preview server (realpod.app) on every merge to main.
+#
+# Pull requests merge only when "CI result" is green (docs/ci.md), so a push
+# to main is already tested. GitHub connects to the server over SSH and runs
+# the same steps as a manual deploy: move the checkout to this exact commit
+# (fast-forward only), then deploy/preview/bin/deploy.sh (build the image,
+# migrate, start). Pilot users' data is kept: nothing here reseeds.
+#
+# One-time setup (docs/preview.md, "Automatic deploys"): repository secrets
+# PREVIEW_SSH_HOST, PREVIEW_SSH_USER, PREVIEW_SSH_KEY and
+# PREVIEW_SSH_KNOWN_HOSTS. Until they're set, the job says so and stops
+# without failing. Run it by hand from the Actions tab (Run workflow) to
+# redeploy main at any time.
+name: Deploy preview
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time; a newer merge waits for the running one, never cancels it mid-build.
+concurrency:
+  group: deploy-preview
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to realpod.app
+    if: github.repository == 'srinivas182/reos-mcs'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: preview
+      url: https://realpod.app
+    env:
+      SSH_HOST: ${{ secrets.PREVIEW_SSH_HOST }}
+      SSH_USER: ${{ secrets.PREVIEW_SSH_USER }}
+      SSH_KEY: ${{ secrets.PREVIEW_SSH_KEY }}
+      SSH_KNOWN_HOSTS: ${{ secrets.PREVIEW_SSH_KNOWN_HOSTS }}
+      APP_DIR: ${{ vars.PREVIEW_APP_DIR || '/opt/realpod' }}
+      APP_URL: ${{ vars.PREVIEW_URL || 'https://realpod.app' }}
+    steps:
+      - name: Check the server details are set
+        id: ready
+        run: |
+          missing=""
+          for name in SSH_HOST SSH_USER SSH_KEY SSH_KNOWN_HOSTS; do
+            [ -n "${!name}" ] || missing="$missing PREVIEW_${name}"
+          done
+          if [ -n "$missing" ]; then
+            echo "::notice title=Deploy skipped::Add these repository secrets to deploy automatically:$missing (docs/preview.md)."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Prepare SSH
+        if: steps.ready.outputs.ok == 'true'
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          # The server's own host key, pinned: never trust whatever answers on the network.
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Deploy ${{ github.sha }}
+        if: steps.ready.outputs.ok == 'true'
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+              -o ServerAliveInterval=30 -o ServerAliveCountMax=10 \
+              "$SSH_USER@$SSH_HOST" \
+              "APP_DIR='$APP_DIR' SHA='$SHA' bash -s" <<'REMOTE'
+          set -euo pipefail
+          cd "$APP_DIR"
+          git fetch --quiet origin main
+          # Exactly this commit, and only forward: a server with local changes stops here.
+          git merge --ff-only "$SHA"
+          bash deploy/preview/bin/deploy.sh
+          REMOTE
+
+      - name: Check realpod.app is up
+        if: steps.ready.outputs.ok == 'true'
+        run: |
+          for _ in $(seq 1 20); do
+            if curl -fsS --max-time 10 "$APP_URL/up" > /dev/null; then
+              echo "$APP_URL is up on ${GITHUB_SHA::8}."
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error title=Preview not healthy::$APP_URL/up didn't answer within 5 minutes of the deploy."
+          exit 1
+
+      - name: Remove the key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
