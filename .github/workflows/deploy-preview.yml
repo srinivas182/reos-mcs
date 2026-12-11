@@ -87,7 +87,7 @@ jobs:
       - name: Check realpod.app is up
         if: steps.ready.outputs.ok == 'true'
         run: |
-          for attempt in $(seq 1 20); do
+          for _ in $(seq 1 20); do
             if curl -fsS --max-time 10 "$APP_URL/up" > /dev/null; then
               echo "$APP_URL is up on ${GITHUB_SHA::8}."
               exit 0
