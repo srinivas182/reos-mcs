@@ -45,8 +45,33 @@ deploy/preview/bin/deploy.sh
 
 - The first run builds the image, generates the keys, creates the database and seeds the personas.
 - Later runs (`git pull && deploy/preview/bin/deploy.sh`) migrate only, so the pilot users' data stays.
+- Run every `docker compose …` command from `deploy/preview` (for example `cd /opt/realpod/deploy/preview`): that's where the compose file is.
 - **Demo data for every role (S23.1).** To add it to a server that was seeded earlier, run `docker compose exec web php artisan db:seed --force`, then `docker compose exec web php artisan reos:demo:password` (seeding resets the personas to the default demo password). Each part skips itself when its data is already there, so it's safe to run again. For a completely fresh demo: `docker compose exec web php artisan migrate:fresh --seed --force` (this wipes everything, pilot users included).
 - **Nightly backup:** add `0 3 * * * /path/to/reos-mcs/deploy/preview/bin/backup.sh` to the server's crontab. It keeps seven days.
+
+### Automatic deploys (S23.3)
+
+Every merge to main deploys itself (`.github/workflows/deploy-preview.yml`). GitHub connects to the server over SSH, moves the checkout to the merged commit (fast-forward only) and runs `deploy/preview/bin/deploy.sh`, then checks `https://realpod.app/up`. It never reseeds, so data and the demo password stay. One deploy runs at a time. To redeploy main by hand: Actions › Deploy preview › Run workflow.
+
+One-time setup, on the server as root:
+
+1. Make a key just for deploys, and let it in:
+   ```bash
+   ssh-keygen -t ed25519 -N '' -C 'github-deploy realpod' -f ~/.ssh/github_deploy
+   cat ~/.ssh/github_deploy.pub >> ~/.ssh/authorized_keys
+   ```
+2. Print what GitHub needs, one at a time, and copy each straight into GitHub (never into chat or email):
+   ```bash
+   cat ~/.ssh/github_deploy          # → secret PREVIEW_SSH_KEY (the whole block, BEGIN to END)
+   ssh-keyscan -t ed25519 <server-ip> # → secret PREVIEW_SSH_KNOWN_HOSTS (the line starting with the IP)
+   ```
+3. In GitHub: the repository › Settings › Secrets and variables › Actions › New repository secret. Add `PREVIEW_SSH_HOST` (the droplet's IP address), `PREVIEW_SSH_USER` (`root`), `PREVIEW_SSH_KEY` and `PREVIEW_SSH_KNOWN_HOSTS`.
+4. Optional: repository variables `PREVIEW_APP_DIR` (default `/opt/realpod`) and `PREVIEW_URL` (default `https://realpod.app`).
+5. Test it: Actions › Deploy preview › Run workflow. It takes about five minutes. Until the secrets are set, each run says "Deploy skipped" and passes.
+
+To stop automatic deploys, delete `PREVIEW_SSH_KEY` (runs then skip) and remove the key's line from `~/.ssh/authorized_keys` on the server.
+
+If a run stops at `git merge --ff-only`, someone changed files in the server's checkout: run `git status` in `/opt/realpod`, put the change in a pull request instead, then `git checkout -- .`.
 
 ## 4. Pilot users
 

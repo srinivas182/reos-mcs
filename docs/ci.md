@@ -44,6 +44,10 @@ Renovate opens grouped pull requests every Monday before 9am IST: Laravel, PHP q
 
 Renovate needs its GitHub app installed on the repository once: https://github.com/apps/renovate.
 
+## Deploying the preview
+
+`Deploy preview` runs on every push to main (every merge) and deploys realpod.app over SSH. It doesn't run on pull requests and doesn't count toward "CI result". Setup and troubleshooting: [preview.md, Automatic deploys](preview.md#automatic-deploys-s233).
+
 ## CI minutes report
 
 On the 1st of every month, the **CI minutes report** workflow posts last month's billable minutes by workflow and by job in its run summary. Run it any time from the Actions tab (choose a month), or locally:
