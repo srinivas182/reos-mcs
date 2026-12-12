@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Ask;
 
-use App\Services\Ai\Bedrock;
-use Aws\BedrockRuntime\BedrockRuntimeClient;
+use App\Services\Ai\Claude;
+use App\Services\Ai\ClaudeClient;
 use RuntimeException;
 
 /**
@@ -26,7 +26,7 @@ final readonly class ClaudeTutor
 {
     private const TOOL = 'answer_learner';
 
-    public function __construct(private BedrockRuntimeClient $client, private string $modelId) {}
+    public function __construct(private ClaudeClient $client, private string $modelId) {}
 
     /**
      * @param  list<Source>  $passages  empty for a general answer
@@ -55,7 +55,7 @@ final readonly class ClaudeTutor
             'inferenceConfig' => ['maxTokens' => 1400, 'temperature' => 0.2],
         ]);
 
-        $input = Bedrock::toolInput($result, self::TOOL) ?? throw new RuntimeException('Claude answered without the tool.');
+        $input = Claude::toolInput($result, self::TOOL) ?? throw new RuntimeException('Claude answered without the tool.');
         $answer = is_string($input['answer'] ?? null) ? mb_substr(trim($input['answer']), 0, 2500) : '';
         $cited = array_values(array_unique(array_filter(is_array($input['sources'] ?? null) ? $input['sources'] : [], static fn (mixed $i): bool => is_int($i) && isset($passages[$i]))));
 

@@ -6,8 +6,8 @@ namespace App\Assistant;
 
 use App\Models\Contact;
 use App\Models\ContactNote;
-use App\Services\Ai\Bedrock;
-use Aws\BedrockRuntime\BedrockRuntimeClient;
+use App\Services\Ai\Claude;
+use App\Services\Ai\ClaudeClient;
 use RuntimeException;
 
 /**
@@ -21,7 +21,7 @@ final readonly class ClaudeDrafter
 {
     private const TOOL = 'reply';
 
-    public function __construct(private BedrockRuntimeClient $client, private string $modelId) {}
+    public function __construct(private ClaudeClient $client, private string $modelId) {}
 
     public function draft(string $ask, Contact $contact, string $channel, string $agent, string $language): string
     {
@@ -57,7 +57,7 @@ final readonly class ClaudeDrafter
             ],
             'inferenceConfig' => ['maxTokens' => 700, 'temperature' => 0.4],
         ]);
-        $input = Bedrock::toolInput($result, self::TOOL) ?? throw new RuntimeException('Claude answered without the tool.');
+        $input = Claude::toolInput($result, self::TOOL) ?? throw new RuntimeException('Claude answered without the tool.');
         $out = is_string($input['text'] ?? null) ? trim($input['text']) : '';
 
         return $out !== '' ? mb_substr($out, 0, 2000) : throw new RuntimeException('Claude gave an empty answer.');

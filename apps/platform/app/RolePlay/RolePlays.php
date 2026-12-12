@@ -8,7 +8,7 @@ use App\Authorization\Role;
 use App\Models\RolePlay;
 use App\Models\SkillAssessment;
 use App\Models\User;
-use App\Services\Ai\Bedrock;
+use App\Services\Ai\Claude;
 use App\Services\Authorization\ActiveRole;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -51,7 +51,7 @@ final readonly class RolePlays
     /** An ask that earns this many points (of 20) wins the next step. */
     public const WON = 10;
 
-    public function __construct(private ActiveRole $roles, private Bedrock $bedrock, private RolePlayScorer $scorer) {}
+    public function __construct(private ActiveRole $roles, private Claude $claude, private RolePlayScorer $scorer) {}
 
     /** @return Overview */
     public function overview(User $user): array
@@ -317,11 +317,11 @@ final readonly class RolePlays
      */
     private function reply(RolePlay $play, array $turns, int $answers, bool $last): string
     {
-        $bedrock = $this->bedrock->client(15);
+        $claude = $this->claude->client(15);
 
-        if ($bedrock !== null) {
+        if ($claude !== null) {
             try {
-                return (new ClaudeRolePlayer($bedrock['client'], $bedrock['model']))->reply($play->persona, $turns, $last, $play->language);
+                return (new ClaudeRolePlayer($claude['client'], $claude['model']))->reply($play->persona, $turns, $last, $play->language);
             } catch (Throwable $e) {
                 Log::warning('roleplay.reply_failed', ['role_play' => $play->id, 'error' => $e->getMessage()]);
             }
@@ -342,11 +342,11 @@ final readonly class RolePlays
      */
     private function review(RolePlay $play, array $said): array
     {
-        $bedrock = $this->bedrock->client(25);
+        $claude = $this->claude->client(25);
 
-        if ($bedrock !== null) {
+        if ($claude !== null) {
             try {
-                return [(new ClaudeRolePlayCoach($bedrock['client'], $bedrock['model']))->review($play->type, $play->persona, $play->turns, $play->language), 'claude'];
+                return [(new ClaudeRolePlayCoach($claude['client'], $claude['model']))->review($play->type, $play->persona, $play->turns, $play->language), 'claude'];
             } catch (Throwable $e) {
                 Log::warning('roleplay.review_failed', ['role_play' => $play->id, 'error' => $e->getMessage()]);
             }

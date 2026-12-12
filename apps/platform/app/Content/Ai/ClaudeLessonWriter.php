@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Content\Ai;
 
 use App\Enums\QuizTopic;
-use App\Services\Ai\Bedrock;
-use Aws\BedrockRuntime\BedrockRuntimeClient;
+use App\Services\Ai\Claude;
+use App\Services\Ai\ClaudeClient;
 use RuntimeException;
 
 /**
@@ -26,7 +26,7 @@ final readonly class ClaudeLessonWriter implements LessonWriter
     private const TRANSLATE_TOOL = 'save_translation';
 
     public function __construct(
-        private BedrockRuntimeClient $client,
+        private ClaudeClient $client,
         private string $modelId,
         private string $glossary = '',
     ) {}
@@ -57,7 +57,7 @@ final readonly class ClaudeLessonWriter implements LessonWriter
             'inferenceConfig' => ['maxTokens' => 8000, 'temperature' => 0.2],
         ]);
 
-        $input = Bedrock::toolInput($result, self::WRITE_TOOL) ?? throw new RuntimeException('Claude answered without the tool.');
+        $input = Claude::toolInput($result, self::WRITE_TOOL) ?? throw new RuntimeException('Claude answered without the tool.');
 
         return Drafts::clean($input, count($brief['passages']), $brief['title']);
     }
@@ -88,7 +88,7 @@ final readonly class ClaudeLessonWriter implements LessonWriter
             'inferenceConfig' => ['maxTokens' => 8000, 'temperature' => 0],
         ]);
 
-        $input = Bedrock::toolInput($result, self::TRANSLATE_TOOL);
+        $input = Claude::toolInput($result, self::TRANSLATE_TOOL);
         $lines = is_array($input['lines'] ?? null) ? array_values($input['lines']) : [];
 
         if (count($lines) !== count($texts)) {

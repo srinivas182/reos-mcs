@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Voice;
 
-use Aws\BedrockRuntime\BedrockRuntimeClient;
+use App\Services\Ai\ClaudeClient;
 use Carbon\CarbonImmutable;
 use RuntimeException;
 
@@ -22,7 +22,7 @@ final readonly class ClaudeUnderstanding implements Understanding
     private const TOOL = 'save_items';
 
     public function __construct(
-        private BedrockRuntimeClient $client,
+        private ClaudeClient $client,
         private string $modelId,
     ) {}
 

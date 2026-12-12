@@ -4,18 +4,18 @@ declare(strict_types=1);
 
 namespace App\Content\Ai;
 
-use App\Services\Ai\Bedrock;
+use App\Services\Ai\Claude;
 
 /** Claude when "Claude on Amazon Bedrock" has test or live keys; otherwise the simulator (A7.3). */
 final readonly class LessonWriters
 {
-    public function __construct(private Bedrock $bedrock) {}
+    public function __construct(private Claude $claude) {}
 
     public function writer(): LessonWriter
     {
-        $bedrock = $this->bedrock->client(120);
+        $claude = $this->claude->client(120);
 
-        return $bedrock === null ? new SimulatedLessonWriter : new ClaudeLessonWriter($bedrock['client'], $bedrock['model'], self::glossary());
+        return $claude === null ? new SimulatedLessonWriter : new ClaudeLessonWriter($claude['client'], $claude['model'], self::glossary());
     }
 
     /** The Spanish glossary's term table (packages/i18n/GLOSSARY.md), when the repository ships with the app. */

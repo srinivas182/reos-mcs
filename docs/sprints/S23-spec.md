@@ -108,3 +108,40 @@ State rules are read once per request (`StateRulesMemo`, scoped, and cleared whe
 - **The phone app.** Bottom tabs per role and an installable test build on realpod.app are S23.2.
 - **Ana's "My files" stays empty.** Deal files are shared with transaction coordinators, and Ana is a loan officer.
 - **James's "Team leads" stays empty.** He isn't on a team.
+
+## S23.2a Claude from Anthropic or Bedrock, and HeyGen twins in their own voice
+
+### Why
+
+For the Nelle demo, real AI is needed before AWS is set up, and her avatar lessons must sound like her.
+
+### As built
+
+**Claude from either provider (ADR 0116).**
+- `App\Services\Ai\Claude` replaces `Bedrock`. It uses Bedrock when that has keys, otherwise the new **Claude (Anthropic API)** integration, otherwise the built-in fallbacks.
+- `AnthropicClaude` translates the Converse shape that every writer uses to and from Anthropic's Messages API. The writers now take a `ClaudeClient`.
+- Test connection for the Anthropic key lists models.
+- Privacy notice and AI consent wording updated, versions 2026-12-12.
+
+**HeyGen v3.**
+- Renders with `POST /v3/videos`, checks `GET /v3/videos/{id}` and deletes with `DELETE /v3/videos/{id}`, at 1080p, 16:9.
+- An instructor's digital twin is sent **without a voice id**, so HeyGen uses the voice it cloned from the twin's footage. The per-language voice ids are now only for the stock presenter.
+- New optional **Avatar engine** field (for example `avatar_v`). Empty lets HeyGen choose.
+
+**Setting up an instructor's twin (HQ).**
+1. Make the Digital Twin in HeyGen's studio from the instructor's footage and their own consent recording. Add a look if the outfit needs to change.
+2. Copy the look's id.
+3. The instructor gives AI avatar consent in RealPod.
+4. The school admin pastes the look id on Instructors › Avatar ids.
+
+### Tests
+- `tests/Feature/Ai/ClaudeProvidersTest.php`:
+  - which provider answers;
+  - voice to-dos through Anthropic, including the request shape and fallback on error;
+  - translation both ways;
+  - Bedrock unchanged.
+- `IntegrationChecksTest`: the Anthropic key check.
+- `AiLessonPipelineTest`: v3 requests, a twin without a voice id, engine, the v3 status and delete calls, and failure messages.
+
+### Journey screens
+No screen layouts change. The Settings › Integrations list gains one entry, and HeyGen gains one field.

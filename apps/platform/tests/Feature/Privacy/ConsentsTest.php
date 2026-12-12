@@ -34,7 +34,7 @@ describe('signing up', function () {
         $records = ConsentRecord::query()->where('user_id', $rosa->id)->orderBy('id')->get();
 
         expect($records->pluck('purpose')->all())->toBe([ConsentPurpose::Terms, ConsentPurpose::PrivacyNotice])
-            ->and($records->every(fn (ConsentRecord $r) => $r->granted && $r->method === ConsentMethod::Web && $r->version === ConsentPurpose::Terms->version()))->toBeTrue();
+            ->and($records->every(fn (ConsentRecord $r) => $r->granted && $r->method === ConsentMethod::Web && $r->version === $r->purpose->version()))->toBeTrue();
     });
 
     it('records the same when an account is made with a texted code', function () {

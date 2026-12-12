@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\ProviderNetwork;
 
-use App\Services\Ai\Bedrock;
-use Aws\BedrockRuntime\BedrockRuntimeClient;
+use App\Services\Ai\Claude;
+use App\Services\Ai\ClaudeClient;
 use RuntimeException;
 
 /**
@@ -17,7 +17,7 @@ final readonly class ClaudeProviderBio
 {
     private const TOOL = 'write_bio';
 
-    public function __construct(private BedrockRuntimeClient $client, private string $modelId) {}
+    public function __construct(private ClaudeClient $client, private string $modelId) {}
 
     /**
      * @param  array<string, mixed>  $facts
@@ -35,7 +35,7 @@ final readonly class ClaudeProviderBio
             ],
             'inferenceConfig' => ['maxTokens' => 700, 'temperature' => 0.4],
         ]);
-        $input = Bedrock::toolInput($result, self::TOOL) ?? throw new RuntimeException('Claude answered without the tool.');
+        $input = Claude::toolInput($result, self::TOOL) ?? throw new RuntimeException('Claude answered without the tool.');
         $en = is_string($input['bio'] ?? null) ? trim($input['bio']) : '';
         $es = is_string($input['bio_es'] ?? null) ? trim($input['bio_es']) : '';
 

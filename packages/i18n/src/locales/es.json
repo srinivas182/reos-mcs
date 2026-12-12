@@ -670,6 +670,7 @@
       "stock_avatar": "Avatar genérico",
       "stock_avatar_id": "ID del avatar genérico",
       "background": "Fondo",
+      "engine": "Motor del avatar",
       "voice_id_en": "ID de la voz en inglés",
       "voice_id_es": "ID de la voz en español"
     },
@@ -5577,8 +5578,8 @@
     },
     "model": "Modelo de respuestas",
     "models": {
-      "claude-sonnet": "Claude Sonnet · Amazon Bedrock (us-east-2)",
-      "claude-haiku": "Claude Haiku · Amazon Bedrock (us-east-2)"
+      "claude-sonnet": "Claude Sonnet",
+      "claude-haiku": "Claude Haiku"
     },
     "embeddings": "Embeddings",
     "embeddingsValue": "Titan V2 · pgvector por cliente y estado",
@@ -5777,7 +5778,7 @@
       },
       "ai_personal_data": {
         "title": "Ayuda de IA con sus propios datos",
-        "body": "Sus propias palabras se envían a Claude en Amazon Bedrock para ayudarle (por ejemplo, tareas por voz). El servicio de IA nunca las guarda ni las usa para entrenar. Desactivado: RealPod usa su asistente integrado."
+        "body": "Sus propias palabras se envían a Claude, la IA de Anthropic, para ayudarle (por ejemplo, tareas por voz). Nunca se usan para entrenar; el servicio de IA las elimina en un plazo de 30 días. Desactivado: RealPod usa su asistente integrado."
       },
       "provider_network": {
         "title": "Red de proveedores",

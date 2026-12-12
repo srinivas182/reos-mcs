@@ -11,13 +11,13 @@ Credentials rules: [credentials policy](credentials-policy.md). Lead times are p
 |  | Count |
 | --- | --- |
 | Integrations users connect (catalogue) | 44 (29 enabled, 1 beta, 14 coming soon at the pilot) |
-| Platform services REOS runs on | 19 |
+| Platform services REOS runs on | 20 |
 | Vendor accounts | 7 |
 | Outside approvals | 3 |
 | Access approved | 1 |
 | Filed and waiting | 0 |
 | Blocked | 0 |
-| Not started | 67 |
+| Not started | 68 |
 | Already past their apply-by date on 21 Nov 2026 | **1** |
 
 ## Action list: file in this order
@@ -52,6 +52,7 @@ Credentials rules: [credentials policy](credentials-policy.md). Lead times are p
 | 11 Jan 2027 | [Cloudflare for SaaS (tenant custom domains)](#cloudflare-saas) | Client | Self-serve | 1 wk | S4 (18 Jan 2027) | Not started |
 | 11 Jan 2027 | [Product domain (realpod.app)](#product-domain) | Client | Self-serve | 1 wk | S4 (18 Jan 2027) | Not started |
 | 11 Jan 2027 | [Authorize.net](#authorize-net) | Client | Partner application | 3 wk | S5 (1 Feb 2027) | Not started |
+| 18 Jan 2027 | [Claude (Anthropic API)](#anthropic-claude) | Client | Self-serve | 0 wk | S4 (18 Jan 2027) | Not started |
 | 18 Jan 2027 | [PayPal](#paypal) | Client | Self-serve | 2 wk | S5 (1 Feb 2027) | Not started |
 | 18 Jan 2027 | [Stripe Connect (payouts)](#stripe-connect) | Client | Self-serve | 2 wk | S5 (1 Feb 2027) | Not started |
 | 18 Jan 2027 | [Twilio SMS](#twilio-sms) | Client | Vendor review | 4 wk | S6 (15 Feb 2027) | Not started |
@@ -226,6 +227,7 @@ Services REOS runs on. Users never connect these themselves, so they have no cat
 | [Synthesia (AI avatar lessons)](#synthesia) | Render AI avatar lesson videos from approved scripts, in English and Spanish. | Client | S7 (1 Mar 2027) | Not started |
 | [HeyGen (AI avatar lessons)](#heygen) | Render AI avatar lesson videos from approved scripts, in English and Spanish. | Client | S7 (1 Mar 2027) | Not started |
 | [Claude on Amazon Bedrock](#aws-bedrock-claude) | AI answers with sources, course drafting, contract review, role-play; first used to turn spoken notes into to-dos (B4.3). | Client | S4 (18 Jan 2027) | Not started |
+| [Claude (Anthropic API)](#anthropic-claude) | The same Claude as on Amazon Bedrock, straight from Anthropic, for every AI feature when Bedrock isn't set up. | Client | S4 (18 Jan 2027) | Not started |
 | [Amazon Titan Text Embeddings V2 on Bedrock](#aws-bedrock-embeddings) | Search course content by meaning (knowledge base passages, 1,024 dimensions in pgvector). | Client | S5 (1 Feb 2027) | Not started |
 | [Amazon Textract](#aws-textract) | Read uploaded CE certificates and licences. | Client | S10 (12 Apr 2027) | Not started |
 | [Mapbox](#mapbox) | Provider service areas on a map. | Mayura | S15 (21 Jun 2027) | Not started |
@@ -603,7 +605,7 @@ Render AI avatar lesson videos from approved scripts, in English and Spanish.
 - **Sandbox:** Buy a small amount of API credits (pay as you go; no plan needed).
 - **Credentials:** REOS app keys · **Personal data:** yes (vendor needs a data-processing agreement)
 - **Cost:** About $0.60 to $7.20 per video minute depending on the avatar engine; digital twins about $2 each to create.
-- **Notes:** A7.3 renders each lesson twice (English and Spanish, with that language's voice id) with POST /v2/video/generate and polls GET /v1/video_status.get every two minutes until completed. It then copies the video into REOS's storage and video pipeline and deletes HeyGen's copy (DELETE /v1/video.delete). HeyGen also has a newer v3 video API, so confirm the status and delete endpoints and their fields against the sandbox before switching to Live. An instructor's digital twin is made from the consented sample and its avatar id recorded on screen 52.
+- **Notes:** S23.2a uses HeyGen's v3 API. Each lesson renders twice (English and Spanish) with POST /v3/videos (type avatar) and is checked with GET /v3/videos/{id} every two minutes until completed; REOS then copies the video into its own storage and video pipeline and deletes HeyGen's copy (DELETE /v3/videos/{id}). An instructor's digital twin is made in HeyGen's studio from the consented sample, and its look id is recorded on screen 52; a twin speaks in its own cloned voice (no voice id sent). The voice ids here are only for the stock presenter. Engine is optional (avatar_v, avatar_iv, heygen-avatar-6); empty uses HeyGen's default, and a look must list the engine in supported_api_engines.
 - **Fallback:** Synthesia; human-recorded video.
 
 ### Claude on Amazon Bedrock
@@ -619,6 +621,20 @@ AI answers with sources, course drafting, contract review, role-play; first used
 - **Credentials:** REOS app keys · **Personal data:** yes (vendor needs a data-processing agreement)
 - **Cost:** Per token.
 - **Notes:** Request model access and quota increases in us-east-2 (and us-west-2 for recovery). No training on customer data. Voice to-dos (B4.3) use the Converse API with a forced tool for a fixed answer shape; the model id is set in Settings › Integrations. Without keys (Off or Simulator) the built-in date parser runs instead.
+
+### Claude (Anthropic API)
+<a id="anthropic-claude"></a>
+
+**Platform service** · AI · built in B4.3 (sprint 4)
+
+The same Claude as on Amazon Bedrock, straight from Anthropic, for every AI feature when Bedrock isn't set up.
+
+- **Owner:** Client
+- **Access:** Self-serve, about 0 weeks; needed by S4 (18 Jan 2027); apply by 18 Jan 2027. Status: Not started.
+- **Sandbox:** An API key from console.anthropic.com (pay as you go).
+- **Credentials:** REOS app keys · **Personal data:** yes (vendor needs a data-processing agreement)
+- **Cost:** Per token.
+- **Notes:** ADR 0116. Used only when "Claude on Amazon Bedrock" has no test or live keys, so adding Bedrock keys later switches every feature to Bedrock with no code change. Requests are the Messages API with a forced tool, translated from the Converse shape the writers use. Anthropic doesn't train on API data and deletes inputs and outputs within 30 days (zero data retention by agreement); Bedrock keeps prompts inside AWS. Embeddings stay on Titan (Anthropic has none).
 
 ### Amazon Titan Text Embeddings V2 on Bedrock
 <a id="aws-bedrock-embeddings"></a>

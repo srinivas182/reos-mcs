@@ -20,7 +20,7 @@ use App\Models\Deal;
 use App\Models\User;
 use App\Services\Ai\AiCredits;
 use App\Services\Ai\AiSettings;
-use App\Services\Ai\Bedrock;
+use App\Services\Ai\Claude;
 use App\Services\Audit\AuditLogger;
 use App\VirtualBroker\VirtualBroker;
 use Carbon\CarbonImmutable;
@@ -82,7 +82,7 @@ final readonly class AgentAssistant
         private AgentToday $today,
         private AgentBriefs $briefs,
         private VirtualBroker $broker,
-        private Bedrock $bedrock,
+        private Claude $claude,
         private AiCredits $credits,
         private AiSettings $settings,
         private AuditLogger $audit,
@@ -316,11 +316,11 @@ final readonly class AgentAssistant
         $first = $contact->first_name ?? $contact->name();
         $body = null;
         $engine = 'simulator';
-        $bedrock = $this->bedrock->client(20);
+        $claude = $this->claude->client(20);
 
-        if ($bedrock !== null && $this->credits->canSpend($agent, max(0, $this->settings->cost('ai_suggestion')))) {
+        if ($claude !== null && $this->credits->canSpend($agent, max(0, $this->settings->cost('ai_suggestion')))) {
             try {
-                $body = (new ClaudeDrafter($bedrock['client'], $bedrock['model']))->draft($question, $contact, $channel, (string) $agent->name, $agent->locale->value);
+                $body = (new ClaudeDrafter($claude['client'], $claude['model']))->draft($question, $contact, $channel, (string) $agent->name, $agent->locale->value);
                 $engine = 'ai';
                 $this->credits->charge($agent, self::FEATURE, 'ai', max(0, $this->settings->cost('ai_suggestion')));
             } catch (Throwable $e) {
@@ -378,15 +378,15 @@ final readonly class AgentAssistant
     private function generalReply(User $agent, string $question): array
     {
         $cost = max(0, $this->settings->cost('general_answer'));
-        $bedrock = $this->bedrock->client(30);
+        $claude = $this->claude->client(30);
 
-        if ($bedrock !== null) {
+        if ($claude !== null) {
             if (! $this->credits->canSpend($agent, $cost)) {
                 throw ValidationException::withMessages(['question' => self::line('assistant.errors.credits', ['credits' => (string) $cost])]);
             }
 
             try {
-                $answer = (new ClaudeDrafter($bedrock['client'], $bedrock['model']))->general($question, $agent->locale->value);
+                $answer = (new ClaudeDrafter($claude['client'], $claude['model']))->general($question, $agent->locale->value);
                 $this->credits->charge($agent, self::FEATURE, 'ai', $cost);
 
                 return ['body' => $answer, 'kind' => 'general', 'items' => null, 'draft' => null, 'broker_question' => null, 'engine' => 'ai'];

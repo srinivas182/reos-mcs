@@ -17,7 +17,7 @@ use App\Models\User;
 use App\Notifications\ContractReviewReady;
 use App\Services\Ai\AiCredits;
 use App\Services\Ai\AiSettings;
-use App\Services\Ai\Bedrock;
+use App\Services\Ai\Claude;
 use App\Services\Authorization\Memberships;
 use App\Services\Content\LessonFiles;
 use App\Services\StateRules\StateRules;
@@ -66,7 +66,7 @@ final readonly class ContractReviews
 
     public function __construct(
         private TextExtractor $extractor,
-        private Bedrock $bedrock,
+        private Claude $claude,
         private AiCredits $credits,
         private AiSettings $settings,
         private StateRules $rules,
@@ -258,13 +258,13 @@ final readonly class ContractReviews
         $best = $scored === [] ? 0.0 : max($scored);
         // The best page, and a second one only if it's nearly as good.
         $pages = array_slice(array_keys(array_filter($scored, static fn (float $s): bool => $s >= $best * 0.8)), 0, 2);
-        $bedrock = $this->bedrock->client(30);
+        $claude = $this->claude->client(30);
         $answer = null;
         $engine = 'simulator';
 
-        if ($bedrock !== null && $pages !== []) {
+        if ($claude !== null && $pages !== []) {
             try {
-                $answer = (new ClaudeContractAnswerer($bedrock['client'], $bedrock['model']))->answer($question, array_intersect_key($review->page_text ?? [], array_flip($pages)), $language);
+                $answer = (new ClaudeContractAnswerer($claude['client'], $claude['model']))->answer($question, array_intersect_key($review->page_text ?? [], array_flip($pages)), $language);
                 $engine = 'ai';
             } catch (Throwable $e) {
                 Log::warning('contract_review.ask_failed', ['error' => $e->getMessage()]);
@@ -385,11 +385,11 @@ final readonly class ContractReviews
     {
         $engine = 'simulator';
         $rules = TrecForms::read($pages);
-        $bedrock = $this->bedrock->client(60);
+        $claude = $this->claude->client(60);
 
-        if ($bedrock !== null) {
+        if ($claude !== null) {
             try {
-                $claude = (new ClaudeContractReader($bedrock['client'], $bedrock['model']))->read($pages, $pages === [] ? $bytes : null, $review->mime, $state, $review->language);
+                $claude = (new ClaudeContractReader($claude['client'], $claude['model']))->read($pages, $pages === [] ? $bytes : null, $review->mime, $state, $review->language);
                 $engine = 'ai';
 
                 // REOS's own reading of a known form wins; Claude fills the gaps and adds its findings.

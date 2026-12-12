@@ -12,7 +12,7 @@ To run RealPod for you: sign-in, learning, licenses, your work with your broker,
 
 ## AI help
 
-Some features send your own words to Claude on Amazon Bedrock to help you (for example, turning a spoken note into to-dos). It is never stored by the AI service or used for training. You can turn this off in your privacy settings; RealPod then uses its built-in helper.
+Some features send your own words to Claude, Anthropic's AI, to help you (for example, turning a spoken note into to-dos). RealPod uses Claude either directly from Anthropic or through Amazon Bedrock. It is never used for training. Anthropic deletes it within 30 days; Amazon Bedrock doesn't store it. You can turn this off in your privacy settings; RealPod then uses its built-in helper.
 
 ## Text messages
 

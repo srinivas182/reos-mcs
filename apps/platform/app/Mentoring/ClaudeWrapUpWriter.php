@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Mentoring;
 
-use App\Services\Ai\Bedrock;
-use Aws\BedrockRuntime\BedrockRuntimeClient;
+use App\Services\Ai\Claude;
+use App\Services\Ai\ClaudeClient;
 use Carbon\CarbonImmutable;
 use RuntimeException;
 
@@ -20,7 +20,7 @@ final readonly class ClaudeWrapUpWriter
 {
     private const TOOL = 'wrap_up';
 
-    public function __construct(private BedrockRuntimeClient $client, private string $modelId) {}
+    public function __construct(private ClaudeClient $client, private string $modelId) {}
 
     /** @return array{summary: string, tasks: list<array{title: string, due_date: string|null}>} */
     public function write(string $topic, string $notes, CarbonImmutable $ended, string $language): array
@@ -43,7 +43,7 @@ final readonly class ClaudeWrapUpWriter
             ],
             'inferenceConfig' => ['maxTokens' => 800, 'temperature' => 0.2],
         ]);
-        $input = Bedrock::toolInput($result, self::TOOL) ?? throw new RuntimeException('Claude answered without the tool.');
+        $input = Claude::toolInput($result, self::TOOL) ?? throw new RuntimeException('Claude answered without the tool.');
         $summary = is_string($input['summary'] ?? null) ? mb_substr(trim($input['summary']), 0, 2000) : '';
         $tasks = [];
 
