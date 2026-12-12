@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Crm\Insights;
 
 use App\Models\ContactInsight;
-use App\Services\Ai\Bedrock;
-use Aws\BedrockRuntime\BedrockRuntimeClient;
+use App\Services\Ai\Claude;
+use App\Services\Ai\ClaudeClient;
 use RuntimeException;
 
 /**
@@ -22,7 +22,7 @@ final readonly class ClaudeInsightWriter implements InsightWriter
 {
     private const TOOL = 'save_insight';
 
-    public function __construct(private BedrockRuntimeClient $client, private string $modelId) {}
+    public function __construct(private ClaudeClient $client, private string $modelId) {}
 
     public function engine(): string
     {
@@ -42,7 +42,7 @@ final readonly class ClaudeInsightWriter implements InsightWriter
             'inferenceConfig' => ['maxTokens' => 1200, 'temperature' => 0.3],
         ]);
 
-        $input = Bedrock::toolInput($result, self::TOOL) ?? throw new RuntimeException('Claude answered without the tool.');
+        $input = Claude::toolInput($result, self::TOOL) ?? throw new RuntimeException('Claude answered without the tool.');
         $text = static fn (string $key, int $max): string => is_string($input[$key] ?? null) ? mb_substr(trim($input[$key]), 0, $max) : '';
         $channel = $text('channel', 10);
         $draft = $text('draft', 600);

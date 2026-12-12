@@ -9,10 +9,12 @@ use Illuminate\Support\Facades\Http;
 use RuntimeException;
 
 /**
- * HeyGen (A7.3): POST /v2/video/generate with the avatar and the voice for
- * the language (Settings › Integrations), then the video's status until
- * it's completed. Confirm the fields against the sandbox before Live
- * (register note: HeyGen also has a newer v3 API).
+ * HeyGen (A7.3, v3 API since S23.2a): POST /v3/videos with the avatar look,
+ * then GET /v3/videos/{id} until it's completed. An instructor's digital twin
+ * speaks in the voice cloned from their footage, so no voice id is sent for
+ * it; the stock presenter uses the voice set per language in Settings ›
+ * Integrations. The engine (for example avatar_v) is optional: empty lets
+ * HeyGen choose, and a look must list the engine it's asked for.
  */
 final readonly class HeyGenVideo implements AvatarVideo
 {
@@ -38,50 +40,53 @@ final readonly class HeyGenVideo implements AvatarVideo
 
     public function start(string $avatar, string $language, string $script, string $title, string $reference): string
     {
-        $voice = $this->keys['voice_id_'.$language] ?? '';
+        $stock = $avatar !== '' && $avatar === $this->stockAvatar();
+        $voice = $stock ? ($this->keys['voice_id_'.$language] ?? '') : '';
+        $engine = trim($this->keys['engine'] ?? '');
 
-        if ($avatar === '' || $voice === '') {
-            throw new RuntimeException('HeyGen needs an avatar id and a voice id for '.$language.'.');
+        if ($avatar === '' || ($stock && $voice === '')) {
+            throw new RuntimeException('HeyGen needs an avatar id'.($stock ? ' and a voice id for '.$language : '').'.');
         }
 
-        $id = $this->http()->post(self::BASE.'/v2/video/generate', [
+        $id = $this->http()->post(self::BASE.'/v3/videos', array_filter([
+            'type' => 'avatar',
+            'avatar_id' => $avatar,
+            'script' => $script,
+            'voice_id' => $voice !== '' ? $voice : null,
             'title' => mb_substr($title, 0, 100),
             'callback_id' => $reference,
-            'caption' => false,
-            'dimension' => ['width' => 1280, 'height' => 720],
-            'video_inputs' => [[
-                'character' => ['type' => 'avatar', 'avatar_id' => $avatar, 'avatar_style' => 'normal'],
-                'voice' => ['type' => 'text', 'voice_id' => $voice, 'input_text' => $script],
-                'background' => ['type' => 'color', 'value' => '#F6F3EE'],
-            ]],
-        ])->throw()->json('data.video_id');
+            'resolution' => '1080p',
+            'aspect_ratio' => '16:9',
+            'background' => ['type' => 'color', 'value' => '#F6F3EE'],
+            'engine' => $engine !== '' ? ['type' => $engine] : null,
+        ], static fn (mixed $value): bool => $value !== null))->throw()->json('data.video_id');
 
         return is_string($id) && $id !== '' ? $id : throw new RuntimeException('HeyGen returned no video id.');
     }
 
     public function check(string $id): array
     {
-        $data = $this->http()->get(self::BASE.'/v1/video_status.get', ['video_id' => $id])->throw()->json('data');
+        $data = $this->http()->get(self::BASE.'/v3/videos/'.rawurlencode($id))->throw()->json('data');
         $data = is_array($data) ? $data : [];
         $status = $data['status'] ?? null;
         $duration = $data['duration'] ?? null;
-        $error = $data['error'] ?? null;
+        $error = $data['failure_message'] ?? null;
 
         return [
             'status' => match ($status) {
                 'completed' => 'ready',
-                'failed' => 'failed',
+                'failed', 'cancelled' => 'failed',
                 default => 'rendering',
             },
             'url' => is_string($data['video_url'] ?? null) ? $data['video_url'] : null,
             'seconds' => is_numeric($duration) ? (int) ceil((float) $duration) : null,
-            'error' => is_string($error) ? mb_substr($error, 0, 200) : (is_array($error) && is_string($error['message'] ?? null) ? mb_substr($error['message'], 0, 200) : null),
+            'error' => is_string($error) ? mb_substr($error, 0, 200) : null,
         ];
     }
 
     public function delete(string $id): void
     {
-        $this->http()->delete(self::BASE.'/v1/video.delete?video_id='.rawurlencode($id))->throw();
+        $this->http()->delete(self::BASE.'/v3/videos/'.rawurlencode($id))->throw();
     }
 
     private function http(): PendingRequest

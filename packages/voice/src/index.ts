@@ -5,7 +5,7 @@
  * It runs on the phone when there's no signal (so a reminder with a clear
  * time is set at once), and on the server when AI is off or fails. The
  * server's PHP copy (`App\Voice\DateParser`) passes the same phrase set
- * (`phrases.json`). Claude on Amazon Bedrock does the rest: several items,
+ * (`phrases.json`). Claude (Anthropic or Amazon Bedrock) does the rest: several items,
  * notes and harder dates.
  *
  * Rules worth knowing:

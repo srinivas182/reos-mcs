@@ -15,7 +15,7 @@ use App\Models\User;
 use App\Notifications\PolicyQuestionAnswered;
 use App\Notifications\PolicyQuestionEscalated;
 use App\Services\Ai\AiCredits;
-use App\Services\Ai\Bedrock;
+use App\Services\Ai\Claude;
 use App\Services\Audit\AuditLogger;
 use App\Services\Authorization\Memberships;
 use Carbon\CarbonImmutable;
@@ -66,7 +66,7 @@ final readonly class VirtualBroker
     public function __construct(
         private PolicySearch $search,
         private PolicyKnowledge $knowledge,
-        private Bedrock $bedrock,
+        private Claude $claude,
         private AiCredits $credits,
         private Memberships $memberships,
         private AuditLogger $audit,
@@ -327,11 +327,11 @@ final readonly class VirtualBroker
      */
     private function answer(string $question, array $hits, Organisation $brokerage, string $state, string $language): array
     {
-        $bedrock = $hits === [] ? null : $this->bedrock->client(30);
+        $claude = $hits === [] ? null : $this->claude->client(30);
 
-        if ($bedrock !== null) {
+        if ($claude !== null) {
             try {
-                $reply = (new ClaudePolicyAnswerer($bedrock['client'], $bedrock['model']))->answer($question, $hits, $brokerage->name, $state, $language);
+                $reply = (new ClaudePolicyAnswerer($claude['client'], $claude['model']))->answer($question, $hits, $brokerage->name, $state, $language);
 
                 return [$reply['answer'], $reply['confidence'], $reply['sources'], $reply['needs_broker'], 'ai'];
             } catch (Throwable $e) {

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Mentoring;
 
 use App\Models\SessionBooking;
-use App\Services\Ai\Bedrock;
+use App\Services\Ai\Claude;
 use App\Sessions\SessionBookings;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Log;
@@ -25,7 +25,7 @@ final readonly class WrapUp
 {
     public const DAYS = 7;
 
-    public function __construct(private Bedrock $bedrock) {}
+    public function __construct(private Claude $claude) {}
 
     /** @return Draft */
     public function draft(SessionBooking $booking): array
@@ -37,14 +37,14 @@ final readonly class WrapUp
             'tasks' => array_map(static fn (string $title): array => ['title' => $title, 'due_date' => $due], SessionBookings::suggestedTasks($notes)),
             'engine' => 'template',
         ];
-        $bedrock = trim($notes) === '' ? null : $this->bedrock->client(20);
+        $claude = trim($notes) === '' ? null : $this->claude->client(20);
 
-        if ($bedrock === null) {
+        if ($claude === null) {
             return $fallback;
         }
 
         try {
-            $written = (new ClaudeWrapUpWriter($bedrock['client'], $bedrock['model']))->write($booking->topic, $notes, CarbonImmutable::instance($booking->ends_at), $booking->student->locale->value);
+            $written = (new ClaudeWrapUpWriter($claude['client'], $claude['model']))->write($booking->topic, $notes, CarbonImmutable::instance($booking->ends_at), $booking->student->locale->value);
 
             return [...$written, 'engine' => 'claude'];
         } catch (Throwable $e) {

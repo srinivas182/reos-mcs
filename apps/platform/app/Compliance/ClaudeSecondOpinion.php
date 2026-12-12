@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Compliance;
 
-use App\Services\Ai\Bedrock;
-use Aws\BedrockRuntime\BedrockRuntimeClient;
+use App\Services\Ai\Claude;
+use App\Services\Ai\ClaudeClient;
 use RuntimeException;
 
 /**
@@ -18,7 +18,7 @@ final readonly class ClaudeSecondOpinion
 {
     private const TOOL = 'verdicts';
 
-    public function __construct(private BedrockRuntimeClient $client, private string $modelId) {}
+    public function __construct(private ClaudeClient $client, private string $modelId) {}
 
     /**
      * @param  list<array{phrase: string, sentence: string}>  $items
@@ -41,7 +41,7 @@ final readonly class ClaudeSecondOpinion
             ],
             'inferenceConfig' => ['maxTokens' => 600, 'temperature' => 0],
         ]);
-        $input = Bedrock::toolInput($result, self::TOOL) ?? throw new RuntimeException('Claude answered without the tool.');
+        $input = Claude::toolInput($result, self::TOOL) ?? throw new RuntimeException('Claude answered without the tool.');
         $out = [];
 
         foreach (is_array($input['verdicts'] ?? null) ? $input['verdicts'] : [] as $v) {

@@ -871,6 +871,13 @@
             "required": true,
             "kind": "text",
             "default": null
+          },
+          {
+            "key": "engine",
+            "secret": false,
+            "required": true,
+            "kind": "text",
+            "default": null
           }
         ]
       }
@@ -918,6 +925,39 @@
             "required": true,
             "kind": "text",
             "default": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "anthropic-claude",
+      "name": "Claude (Anthropic API)",
+      "kind": "platform_service",
+      "category": "ai",
+      "purpose": "The same Claude as on Amazon Bedrock, straight from Anthropic, for every AI feature when Bedrock isn't set up.",
+      "launch": "not_applicable",
+      "build_sprint": 4,
+      "owner": "client",
+      "access_status": "not_started",
+      "personal_data": true,
+      "sandbox": "An API key from console.anthropic.com (pay as you go).",
+      "connection": {
+        "auth": "api_key",
+        "accounts": "platform",
+        "fields": [
+          {
+            "key": "api_key",
+            "secret": true,
+            "required": true,
+            "kind": "text",
+            "default": null
+          },
+          {
+            "key": "model_id",
+            "secret": false,
+            "required": true,
+            "kind": "text",
+            "default": "claude-sonnet-5-5"
           }
         ]
       }

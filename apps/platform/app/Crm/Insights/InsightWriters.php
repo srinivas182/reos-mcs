@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 namespace App\Crm\Insights;
 
-use App\Services\Ai\Bedrock;
+use App\Services\Ai\Claude;
 
 /** Claude when "Claude on Amazon Bedrock" has test or live keys; otherwise the simulator. */
 final readonly class InsightWriters
 {
-    public function __construct(private Bedrock $bedrock) {}
+    public function __construct(private Claude $claude) {}
 
     public function writer(): InsightWriter
     {
-        $bedrock = $this->bedrock->client(30);
+        $claude = $this->claude->client(30);
 
-        return $bedrock === null ? new SimulatedInsightWriter : new ClaudeInsightWriter($bedrock['client'], $bedrock['model']);
+        return $claude === null ? new SimulatedInsightWriter : new ClaudeInsightWriter($claude['client'], $claude['model']);
     }
 }

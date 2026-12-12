@@ -16,7 +16,7 @@ use App\Models\User;
 use App\Practice\MathLab\MathLab;
 use App\Services\Ai\AiCredits;
 use App\Services\Ai\AiSettings;
-use App\Services\Ai\Bedrock;
+use App\Services\Ai\Claude;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
@@ -55,7 +55,7 @@ final readonly class Ask
     /** Question words that say nothing about the topic. */
     private const STOP = ['what', 'when', 'where', 'which', 'who', 'why', 'how', 'does', 'the', 'and', 'for', 'can', 'are', 'you', 'que', 'qué', 'cuándo', 'cuando', 'cómo', 'como', 'por', 'para', 'una', 'los', 'las', 'del'];
 
-    public function __construct(private KnowledgeSearch $search, private Bedrock $bedrock, private AiCredits $credits, private Learning $learning, private AiSettings $settings) {}
+    public function __construct(private KnowledgeSearch $search, private Claude $claude, private AiCredits $credits, private Learning $learning, private AiSettings $settings) {}
 
     /**
      * A new question (mode `ask`), or a follow-up on the thread's last
@@ -112,19 +112,19 @@ final readonly class Ask
     {
         $words = array_filter(KnowledgeSearch::words($question), static fn (string $w): bool => mb_strlen($w) >= 3 && ! in_array($w, self::STOP, true));
         $passages = $this->passages($this->search->search($words === [] ? $question : implode(' or ', $words), [$state], null, 5, true));
-        $bedrock = $this->bedrock->client(30);
+        $claude = $this->claude->client(30);
 
         if ($passages !== []) {
             $reply = null;
-            if ($bedrock !== null) {
+            if ($claude !== null) {
                 try {
-                    $reply = (new ClaudeTutor($bedrock['client'], $bedrock['model']))->answer($question, $passages, $mode, $previous, $language, $state);
+                    $reply = (new ClaudeTutor($claude['client'], $claude['model']))->answer($question, $passages, $mode, $previous, $language, $state);
                 } catch (Throwable $e) {
                     Log::warning('ask.failed', ['error' => $e->getMessage()]);
                 }
             }
             $reply ??= self::fromSimulator($passages, $mode, $previous, $language);
-            $this->credits->logFree($user, self::FEATURE, $bedrock === null ? 'simulator' : 'ai');
+            $this->credits->logFree($user, self::FEATURE, $claude === null ? 'simulator' : 'ai');
 
             if ($reply['covered']) {
                 return [$reply, 'content', null];
@@ -139,18 +139,18 @@ final readonly class Ask
 
         if ($payer !== null) {
             $reply = null;
-            if ($bedrock !== null) {
+            if ($claude !== null) {
                 try {
-                    $reply = (new ClaudeTutor($bedrock['client'], $bedrock['model']))->answer($question, [], $mode, $previous, $language, $state);
+                    $reply = (new ClaudeTutor($claude['client'], $claude['model']))->answer($question, [], $mode, $previous, $language, $state);
                 } catch (Throwable $e) {
                     Log::warning('ask.general_failed', ['error' => $e->getMessage()]);
                 }
             }
             // The demo answer (no Bedrock keys) is charged too, so demos show the credits going down.
-            $reply ??= $bedrock === null ? ['answer' => self::text('ask.sim.general', ['state' => $state], $language), 'sources' => [], 'quiz' => null, 'covered' => true] : null;
+            $reply ??= $claude === null ? ['answer' => self::text('ask.sim.general', ['state' => $state], $language), 'sources' => [], 'quiz' => null, 'covered' => true] : null;
 
             if ($reply !== null) {
-                $engine = $bedrock === null ? 'simulator' : 'ai';
+                $engine = $claude === null ? 'simulator' : 'ai';
                 $candidate ? $this->credits->chargeCandidate($user, $payer, self::GENERAL_FEATURE, $engine, $cost) : $this->credits->charge($user, self::GENERAL_FEATURE, $engine, $cost);
 
                 return [$reply, 'sponsored', $sponsor];

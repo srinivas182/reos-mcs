@@ -3,7 +3,7 @@
  *
  * - The phone's own speech recognition turns speech into words, on the
  *   device when it can (private, instant, free). No audio leaves the phone.
- * - The words go to `POST /voice/parse` (Claude on Amazon Bedrock, or the
+ * - The words go to `POST /voice/parse` (Claude from Anthropic or Amazon Bedrock, or the
  *   server's date parser). With no signal, the phone's copy of the parser
  *   (`@reos/voice`) reads them instead, so a reminder with a clear time is
  *   still set at once.

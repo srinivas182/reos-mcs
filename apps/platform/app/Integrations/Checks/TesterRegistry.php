@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Integrations\Checks;
 
 use App\Integrations\Catalogue;
+use App\Integrations\Checks\Testers\AnthropicTester;
 use App\Integrations\Checks\Testers\GrafanaOtlpTester;
 use App\Integrations\Checks\Testers\KeysPresentTester;
 use App\Integrations\Checks\Testers\MlsFeedTester;
@@ -51,6 +52,7 @@ final class TesterRegistry
             'sentry' => static fn (Container $c): ConnectionTester => $c->make(SentryTester::class),
             'posthog' => static fn (Container $c): ConnectionTester => $c->make(PostHogTester::class),
             'grafana-otel' => static fn (Container $c): ConnectionTester => $c->make(GrafanaOtlpTester::class),
+            'anthropic-claude' => static fn (Container $c): ConnectionTester => $c->make(AnthropicTester::class),
         ];
     }
 

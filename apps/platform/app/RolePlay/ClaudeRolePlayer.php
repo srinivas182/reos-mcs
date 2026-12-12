@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\RolePlay;
 
-use App\Services\Ai\Bedrock;
-use Aws\BedrockRuntime\BedrockRuntimeClient;
+use App\Services\Ai\Claude;
+use App\Services\Ai\ClaudeClient;
 use RuntimeException;
 
 /**
@@ -17,7 +17,7 @@ final readonly class ClaudeRolePlayer
 {
     private const TOOL = 'reply';
 
-    public function __construct(private BedrockRuntimeClient $client, private string $modelId) {}
+    public function __construct(private ClaudeClient $client, private string $modelId) {}
 
     /** @param list<array{role: 'persona'|'agent', text: string}> $turns */
     public function reply(string $persona, array $turns, bool $last, string $language): string
@@ -46,7 +46,7 @@ final readonly class ClaudeRolePlayer
             ],
             'inferenceConfig' => ['maxTokens' => 300, 'temperature' => 0.7],
         ]);
-        $input = Bedrock::toolInput($result, self::TOOL) ?? throw new RuntimeException('Claude answered without the tool.');
+        $input = Claude::toolInput($result, self::TOOL) ?? throw new RuntimeException('Claude answered without the tool.');
         $text = is_string($input['text'] ?? null) ? mb_substr(trim($input['text']), 0, 600) : '';
 
         return $text !== '' ? $text : throw new RuntimeException('Claude gave no reply.');

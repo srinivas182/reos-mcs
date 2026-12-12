@@ -9,7 +9,7 @@ use App\Enums\LicenceType;
 use App\Enums\OrganisationType;
 use App\Models\Licence;
 use App\Models\User;
-use App\Services\Ai\Bedrock;
+use App\Services\Ai\Claude;
 use App\Services\Authorization\ActiveRole;
 use App\Services\States\PersonStates;
 use App\Studio\AdvertisingPolicy;
@@ -42,7 +42,7 @@ final readonly class ComplianceEngine
         private AdvertisingPolicy $policy,
         private ActiveRole $roles,
         private PersonStates $states,
-        private Bedrock $bedrock,
+        private Claude $claude,
     ) {}
 
     /**
@@ -204,14 +204,14 @@ final readonly class ComplianceEngine
         }
 
         $ask = static fn (): array => array_map(static fn (array $u): array => self::issue('unclear', $u['phrase'], null, null, 'rule'), $unclear);
-        $bedrock = $this->bedrock->client(10);
+        $claude = $this->claude->client(10);
 
-        if ($bedrock === null) {
+        if ($claude === null) {
             return $ask();
         }
 
         try {
-            $verdicts = Cache::remember('compliance-opinion:'.md5((string) json_encode($unclear)), now()->addDay(), fn (): array => (new ClaudeSecondOpinion($bedrock['client'], $bedrock['model']))->judge($unclear));
+            $verdicts = Cache::remember('compliance-opinion:'.md5((string) json_encode($unclear)), now()->addDay(), fn (): array => (new ClaudeSecondOpinion($claude['client'], $claude['model']))->judge($unclear));
         } catch (Throwable $e) {
             Log::warning('compliance.second_opinion_failed', ['error' => $e->getMessage()]);
 

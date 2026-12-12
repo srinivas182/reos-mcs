@@ -12,7 +12,7 @@ Para operar RealPod para usted: inicio de sesión, aprendizaje, licencias, su tr
 
 ## Ayuda de IA
 
-Algunas funciones envían sus propias palabras a Claude en Amazon Bedrock para ayudarle (por ejemplo, convertir una nota hablada en tareas). El servicio de IA nunca las guarda ni las usa para entrenar. Puede desactivar esto en su configuración de privacidad; RealPod usará entonces su asistente integrado.
+Algunas funciones envían sus propias palabras a Claude, la IA de Anthropic, para ayudarle (por ejemplo, convertir una nota hablada en tareas). RealPod usa Claude directamente de Anthropic o a través de Amazon Bedrock. Nunca se usan para entrenar. Anthropic las elimina en un plazo de 30 días; Amazon Bedrock no las guarda. Puede desactivar esto en su configuración de privacidad; RealPod usará entonces su asistente integrado.
 
 ## Mensajes de texto
 

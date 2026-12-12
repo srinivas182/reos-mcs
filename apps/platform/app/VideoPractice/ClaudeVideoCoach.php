@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\VideoPractice;
 
-use App\Services\Ai\Bedrock;
-use Aws\BedrockRuntime\BedrockRuntimeClient;
+use App\Services\Ai\Claude;
+use App\Services\Ai\ClaudeClient;
 use RuntimeException;
 
 /**
@@ -21,7 +21,7 @@ final readonly class ClaudeVideoCoach
 {
     private const TOOL = 'review';
 
-    public function __construct(private BedrockRuntimeClient $client, private string $modelId) {}
+    public function __construct(private ClaudeClient $client, private string $modelId) {}
 
     /**
      * @param  Measures  $measures
@@ -51,7 +51,7 @@ final readonly class ClaudeVideoCoach
             ],
             'inferenceConfig' => ['maxTokens' => 800, 'temperature' => 0.2],
         ]);
-        $input = Bedrock::toolInput($result, self::TOOL) ?? throw new RuntimeException('Claude answered without the tool.');
+        $input = Claude::toolInput($result, self::TOOL) ?? throw new RuntimeException('Claude answered without the tool.');
         $raw = is_array($input['scores'] ?? null) ? $input['scores'] : [];
         $score = static fn (string $d): int => is_int($raw[$d] ?? null) ? max(0, min(20, $raw[$d])) : throw new RuntimeException("Claude gave no {$d} score.");
         $scores = ['pace' => $score('pace'), 'fillers' => $score('fillers'), 'opening' => $score('opening'), 'proof' => $score('proof'), 'close' => $score('close')];

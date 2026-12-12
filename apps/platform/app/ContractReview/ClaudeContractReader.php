@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\ContractReview;
 
-use App\Services\Ai\Bedrock;
-use Aws\BedrockRuntime\BedrockRuntimeClient;
+use App\Services\Ai\Claude;
+use App\Services\Ai\ClaudeClient;
 use RuntimeException;
 
 /**
@@ -23,7 +23,7 @@ final readonly class ClaudeContractReader
 
     public const CODES = ['seller', 'buyer', 'property', 'cash_portion', 'financing', 'sales_price', 'escrow_agent', 'earnest_money', 'option_fee', 'earnest_days', 'option_days', 'survey_days', 'financing_days', 'closing_date', 'possession', 'special_provisions', 'effective_date'];
 
-    public function __construct(private BedrockRuntimeClient $client, private string $modelId) {}
+    public function __construct(private ClaudeClient $client, private string $modelId) {}
 
     /** @param  array<int, string>  $pages  page number => text (empty for a scan) */
     public function read(array $pages, ?string $bytes, string $mime, string $state, string $language): ContractReading
@@ -59,7 +59,7 @@ final readonly class ClaudeContractReader
             'inferenceConfig' => ['maxTokens' => 2000, 'temperature' => 0.0],
         ]);
 
-        $input = Bedrock::toolInput($result, self::TOOL) ?? throw new RuntimeException('Claude answered without the tool.');
+        $input = Claude::toolInput($result, self::TOOL) ?? throw new RuntimeException('Claude answered without the tool.');
         $terms = [];
 
         foreach (is_array($input['terms'] ?? null) ? $input['terms'] : [] as $t) {

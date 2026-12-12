@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Feedback;
 
 use App\Models\User;
-use App\Services\Ai\Bedrock;
+use App\Services\Ai\Claude;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Throwable;
@@ -19,7 +19,7 @@ use Throwable;
  */
 final readonly class FeedbackTips
 {
-    public function __construct(private Bedrock $bedrock) {}
+    public function __construct(private Claude $claude) {}
 
     /**
      * @param  array{overall: float, communication: float, responsiveness: float, professionalism: float}  $average
@@ -37,16 +37,16 @@ final readonly class FeedbackTips
         }
 
         $fallback = ['dimension' => $dimension, 'text' => self::text($dimension, $agent->locale->value), 'engine' => 'template'];
-        $bedrock = $comments === [] ? null : $this->bedrock->client(15);
+        $claude = $comments === [] ? null : $this->claude->client(15);
 
-        if ($bedrock === null) {
+        if ($claude === null) {
             return $fallback;
         }
 
         $key = 'feedback-tip:'.$agent->id.':'.md5($dimension.implode('|', $comments));
 
         try {
-            $text = Cache::remember($key, now()->addWeek(), fn (): string => (new ClaudeFeedbackTipWriter($bedrock['client'], $bedrock['model']))->write($dimension, $comments, $agent->locale->value));
+            $text = Cache::remember($key, now()->addWeek(), fn (): string => (new ClaudeFeedbackTipWriter($claude['client'], $claude['model']))->write($dimension, $comments, $agent->locale->value));
 
             return $text !== '' ? ['dimension' => $dimension, 'text' => $text, 'engine' => 'claude'] : $fallback;
         } catch (Throwable $e) {

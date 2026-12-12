@@ -31,7 +31,9 @@ enum ConsentPurpose: string
     /** Change a version when its words change; people are asked again. */
     private const VERSIONS = [
         'terms' => '2026-11-22',
-        'privacy_notice' => '2026-11-22',
+        // S23.2a: Claude may now be served by Anthropic directly as well as Amazon Bedrock.
+        'privacy_notice' => '2026-12-12',
+        'ai_personal_data' => '2026-12-12',
         // The instructor avatar consent template (A7.1b); counsel's sign-off changes this date.
         'avatar_likeness' => '2026-11-23',
     ];

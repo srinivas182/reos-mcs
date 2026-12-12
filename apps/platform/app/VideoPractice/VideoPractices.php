@@ -8,7 +8,7 @@ use App\Authorization\Role;
 use App\Compliance\ComplianceEngine;
 use App\Models\User;
 use App\Models\VideoPractice;
-use App\Services\Ai\Bedrock;
+use App\Services\Ai\Claude;
 use App\Services\Authorization\ActiveRole;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
@@ -49,7 +49,7 @@ final readonly class VideoPractices
 
     public const RECENT = 10;
 
-    public function __construct(private ActiveRole $roles, private Bedrock $bedrock, private VideoReviewer $reviewer, private ComplianceEngine $engine) {}
+    public function __construct(private ActiveRole $roles, private Claude $claude, private VideoReviewer $reviewer, private ComplianceEngine $engine) {}
 
     /** @return Overview */
     public function overview(User $user): array
@@ -146,11 +146,11 @@ final readonly class VideoPractices
      */
     private function score(string $kind, string $transcript, int $seconds, array $measures, string $language): array
     {
-        $bedrock = $this->bedrock->client(25);
+        $claude = $this->claude->client(25);
 
-        if ($bedrock !== null) {
+        if ($claude !== null) {
             try {
-                return [(new ClaudeVideoCoach($bedrock['client'], $bedrock['model']))->review($kind, $transcript, $seconds, $measures, $language), 'claude'];
+                return [(new ClaudeVideoCoach($claude['client'], $claude['model']))->review($kind, $transcript, $seconds, $measures, $language), 'claude'];
             } catch (Throwable $e) {
                 Log::warning('video_practice.review_failed', ['error' => $e->getMessage()]);
             }

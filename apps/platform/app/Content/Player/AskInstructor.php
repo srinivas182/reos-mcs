@@ -10,7 +10,7 @@ use App\Models\KbPassage;
 use App\Models\Lesson;
 use App\Models\User;
 use App\Services\Ai\AiCredits;
-use App\Services\Ai\Bedrock;
+use App\Services\Ai\Claude;
 use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Throwable;
@@ -36,7 +36,7 @@ final readonly class AskInstructor
     /** Question words that say nothing about the topic. */
     private const STOP = ['what', 'when', 'where', 'which', 'who', 'why', 'how', 'does', 'the', 'and', 'for', 'can', 'are', 'you', 'que', 'qué', 'cuándo', 'cuando', 'cómo', 'como', 'por', 'para', 'una', 'los', 'las', 'del'];
 
-    public function __construct(private KnowledgeSearch $search, private Bedrock $bedrock, private AiCredits $credits) {}
+    public function __construct(private KnowledgeSearch $search, private Claude $claude, private AiCredits $credits) {}
 
     /** @return Answer */
     public function ask(User $learner, Lesson $lesson, string $question, string $mode, ?string $previous, string $state): array
@@ -51,9 +51,9 @@ final readonly class AskInstructor
             return ['answer' => __('learn.ask.notFound', [], $language), 'sources' => [], 'quiz' => null, 'engine' => 'none', 'found' => false];
         }
 
-        $bedrock = $this->bedrock->client(30);
+        $claude = $this->claude->client(30);
 
-        if ($bedrock === null) {
+        if ($claude === null) {
             $this->credits->logFree($learner, self::FEATURE, 'simulator');
 
             return SimulatedInstructor::answer($passages, $mode, $previous, $language);
@@ -64,7 +64,7 @@ final readonly class AskInstructor
         }
 
         try {
-            $answer = (new ClaudeInstructor($bedrock['client'], $bedrock['model']))->answer($question, $passages, $mode, $previous, $language, $lesson->title);
+            $answer = (new ClaudeInstructor($claude['client'], $claude['model']))->answer($question, $passages, $mode, $previous, $language, $lesson->title);
         } catch (Throwable $e) {
             Log::warning('learn.ask.failed', ['lesson' => $lesson->id, 'error' => $e->getMessage()]);
 

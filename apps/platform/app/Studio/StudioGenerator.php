@@ -11,7 +11,7 @@ use App\Models\StudioGeneration;
 use App\Models\User;
 use App\Services\Ai\AiCredits;
 use App\Services\Ai\AiSettings;
-use App\Services\Ai\Bedrock;
+use App\Services\Ai\Claude;
 use App\Social\SocialPosts;
 use App\Studio\Celebrations\CandidateStudio;
 use App\Studio\Celebrations\Celebrations;
@@ -56,7 +56,7 @@ final readonly class StudioGenerator
         private ListingPosts $listings,
         private AiCredits $credits,
         private AiSettings $settings,
-        private Bedrock $bedrock,
+        private Claude $claude,
         private AdvertisingPolicy $policy,
         private BrandKit $kit,
     ) {}
@@ -83,11 +83,11 @@ final readonly class StudioGenerator
         $attribution = $this->attribution($agent);
         $words = null;
         $engine = 'simulator';
-        $bedrock = $this->bedrock->client(40);
+        $claude = $this->claude->client(40);
 
-        if ($bedrock !== null) {
+        if ($claude !== null) {
             try {
-                $words = (new ClaudeStudioWriter($bedrock['client'], $bedrock['model']))->write($facts, $language);
+                $words = (new ClaudeStudioWriter($claude['client'], $claude['model']))->write($facts, $language);
                 $engine = 'ai';
             } catch (Throwable $e) {
                 Log::warning('studio.write_failed', ['error' => $e->getMessage()]);
@@ -175,11 +175,11 @@ final readonly class StudioGenerator
             'professional' => $this->template($facts, 'professional', $language),
             default => $this->template($facts, $current['tone'], 'es'),
         };
-        $bedrock = $this->bedrock->client(20);
+        $claude = $this->claude->client(20);
 
-        if ($bedrock !== null) {
+        if ($claude !== null) {
             try {
-                $text = (new ClaudeStudioWriter($bedrock['client'], $bedrock['model']))->retone($current['text'], $tone, $language);
+                $text = (new ClaudeStudioWriter($claude['client'], $claude['model']))->retone($current['text'], $tone, $language);
             } catch (Throwable $e) {
                 Log::warning('studio.retone_failed', ['error' => $e->getMessage()]);
             }

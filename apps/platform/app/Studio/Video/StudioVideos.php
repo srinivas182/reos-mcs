@@ -12,7 +12,7 @@ use App\Models\StudioVideo;
 use App\Models\User;
 use App\Services\Ai\AiCredits;
 use App\Services\Ai\AiSettings;
-use App\Services\Ai\Bedrock;
+use App\Services\Ai\Claude;
 use App\Social\SocialPosts;
 use App\Studio\AdvertisingPolicy;
 use App\Studio\ClaudeStudioWriter;
@@ -76,7 +76,7 @@ final readonly class StudioVideos
         private StudioGenerator $generator,
         private AiCredits $credits,
         private AiSettings $settings,
-        private Bedrock $bedrock,
+        private Claude $claude,
         private AdvertisingPolicy $policy,
         private ComplianceEngine $compliance,
         private ComplianceLog $log,
@@ -246,11 +246,11 @@ final readonly class StudioVideos
         $agent = $video->user;
         $facts = $this->facts($video);
         $hooks = $this->hookTemplates($facts, $video->language);
-        $bedrock = $this->bedrock->client(20);
+        $claude = $this->claude->client(20);
 
-        if ($bedrock !== null) {
+        if ($claude !== null) {
             try {
-                $hooks = (new ClaudeStudioWriter($bedrock['client'], $bedrock['model']))->hooks($facts, $video->title, $video->language);
+                $hooks = (new ClaudeStudioWriter($claude['client'], $claude['model']))->hooks($facts, $video->title, $video->language);
             } catch (Throwable $e) {
                 Log::warning('studio.hooks_failed', ['error' => $e->getMessage()]);
             }

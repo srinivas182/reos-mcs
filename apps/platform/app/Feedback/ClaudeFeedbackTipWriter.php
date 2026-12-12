@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Feedback;
 
-use App\Services\Ai\Bedrock;
-use Aws\BedrockRuntime\BedrockRuntimeClient;
+use App\Services\Ai\Claude;
+use App\Services\Ai\ClaudeClient;
 use RuntimeException;
 
 /**
@@ -17,7 +17,7 @@ final readonly class ClaudeFeedbackTipWriter
 {
     private const TOOL = 'tip';
 
-    public function __construct(private BedrockRuntimeClient $client, private string $modelId) {}
+    public function __construct(private ClaudeClient $client, private string $modelId) {}
 
     /** @param list<string> $comments */
     public function write(string $dimension, array $comments, string $language): string
@@ -34,7 +34,7 @@ final readonly class ClaudeFeedbackTipWriter
             ],
             'inferenceConfig' => ['maxTokens' => 300, 'temperature' => 0.2],
         ]);
-        $input = Bedrock::toolInput($result, self::TOOL) ?? throw new RuntimeException('Claude answered without the tool.');
+        $input = Claude::toolInput($result, self::TOOL) ?? throw new RuntimeException('Claude answered without the tool.');
         $tip = is_string($input['text'] ?? null) ? mb_substr(trim($input['text']), 0, 600) : '';
 
         return $tip !== '' ? $tip : throw new RuntimeException('Claude gave no tip.');

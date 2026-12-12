@@ -9,7 +9,7 @@ use App\Models\ProviderLicence;
 use App\Models\ProviderProfile;
 use App\Models\ProviderServiceArea;
 use App\Models\User;
-use App\Services\Ai\Bedrock;
+use App\Services\Ai\Claude;
 use App\Services\Audit\AuditLogger;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Log;
@@ -53,7 +53,7 @@ final readonly class ProviderProfiles
         '/https?:\/\/|www\.|\b[\w-]+\.(?:com|net|org|io|co|us)\b/i',
     ];
 
-    public function __construct(private ProviderOnboarding $onboarding, private ComplianceEngine $compliance, private Bedrock $bedrock, private AuditLogger $audit) {}
+    public function __construct(private ProviderOnboarding $onboarding, private ComplianceEngine $compliance, private Claude $claude, private AuditLogger $audit) {}
 
     /** @return Builder */
     public function builder(User $user): array
@@ -129,11 +129,11 @@ final readonly class ProviderProfiles
             'name' => $profile->business_name ?? $user->name, 'category' => $profile->category->name, 'details' => $profile->fields ?? [],
             'services' => $profile->services ?? [], 'specialities' => $profile->specialities ?? [], 'areas' => $areas, 'response_hours' => $profile->response_hours,
         ];
-        $bedrock = $this->bedrock->client(30);
+        $claude = $this->claude->client(30);
 
-        if ($bedrock !== null) {
+        if ($claude !== null) {
             try {
-                return [...(new ClaudeProviderBio($bedrock['client'], $bedrock['model']))->write($facts), 'engine' => 'ai'];
+                return [...(new ClaudeProviderBio($claude['client'], $claude['model']))->write($facts), 'engine' => 'ai'];
             } catch (Throwable $e) {
                 Log::warning('provider.bio_failed', ['error' => $e->getMessage()]);
             }

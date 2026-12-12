@@ -67,6 +67,18 @@ describe('Test connection', function () {
             ->and(AuditEvent::query()->sole()->properties)->toBe(['environment' => 'live', 'outcome' => 'passed']);
     });
 
+    it('checks a Claude (Anthropic API) key by listing models, and says when it is rejected', function () {
+        Http::fake(['api.anthropic.com/v1/models*' => Http::sequence()->push(['data' => [['id' => 'claude-sonnet-5-5']]])->push(['type' => 'error', 'error' => ['type' => 'authentication_error']], 401)]);
+        keys('anthropic-claude', CredentialEnvironment::Live, ['api_key' => 'sk-ant-fake-0000-1111', 'model_id' => 'claude-sonnet-5-5']);
+
+        testKeys($this, 'anthropic-claude')->assertRedirect();
+        Http::assertSent(fn (Request $request) => $request->method() === 'GET' && $request->hasHeader('x-api-key', 'sk-ant-fake-0000-1111') && $request->hasHeader('anthropic-version'));
+        expect(IntegrationCheck::query()->latest('id')->firstOrFail()->outcome)->toBe(CheckOutcome::Passed);
+
+        testKeys($this, 'anthropic-claude');
+        expect(IntegrationCheck::query()->latest('id')->firstOrFail()->outcome)->toBe(CheckOutcome::Failed);
+    });
+
     it('says when the vendor rejects the keys', function () {
         Http::fake(['api.stripe.com/*' => Http::response(['error' => ['message' => 'Invalid API Key provided: sk_live_****9876']], 401)]);
         keys('stripe', CredentialEnvironment::Live, STRIPE);

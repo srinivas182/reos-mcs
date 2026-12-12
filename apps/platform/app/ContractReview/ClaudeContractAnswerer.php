@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\ContractReview;
 
-use App\Services\Ai\Bedrock;
-use Aws\BedrockRuntime\BedrockRuntimeClient;
+use App\Services\Ai\Claude;
+use App\Services\Ai\ClaudeClient;
 use RuntimeException;
 
 /**
@@ -17,7 +17,7 @@ final readonly class ClaudeContractAnswerer
 {
     private const TOOL = 'answer_agent';
 
-    public function __construct(private BedrockRuntimeClient $client, private string $modelId) {}
+    public function __construct(private ClaudeClient $client, private string $modelId) {}
 
     /** @param  array<int, string>  $pages  page number => text */
     public function answer(string $question, array $pages, string $language): string
@@ -37,7 +37,7 @@ final readonly class ClaudeContractAnswerer
             ],
             'inferenceConfig' => ['maxTokens' => 600, 'temperature' => 0.1],
         ]);
-        $input = Bedrock::toolInput($result, self::TOOL) ?? throw new RuntimeException('Claude answered without the tool.');
+        $input = Claude::toolInput($result, self::TOOL) ?? throw new RuntimeException('Claude answered without the tool.');
         $answer = is_string($input['answer'] ?? null) ? trim($input['answer']) : '';
 
         return $answer !== '' ? mb_substr($answer, 0, 1500) : throw new RuntimeException('Claude gave an empty answer.');

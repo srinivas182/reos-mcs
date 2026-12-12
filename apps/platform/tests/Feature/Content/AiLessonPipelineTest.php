@@ -247,9 +247,10 @@ describe('what stops a lesson', function () {
         expect(AvatarConsent::query()->sole()->vendor_avatars)->toBe(['heygen' => 'twin_rachel_01'])
             ->and(AuditEvent::query()->where('action', 'avatar.twins_recorded')->where('actor_id', $this->paul->id)->exists())->toBeTrue();
 
-        Http::fake(['api.heygen.com/v2/video/generate' => Http::response(['data' => ['video_id' => 'vid-1']])]);
+        Http::fake(['api.heygen.com/v3/videos' => Http::response(['data' => ['video_id' => 'vid-1', 'status' => 'waiting']])]);
         aiGenerate($this);
-        Http::assertSent(fn ($request) => $request['video_inputs'][0]['character']['avatar_id'] === 'twin_rachel_01');
+        // The twin speaks in the voice HeyGen cloned from her footage: no stock voice is sent.
+        Http::assertSent(fn ($request) => $request['avatar_id'] === 'twin_rachel_01' && $request['type'] === 'avatar' && ! isset($request['voice_id']));
 
         // Withdrawn: the avatar can't be used any more.
         $this->actingAs($this->rachel)->delete('/settings/avatar')->assertSessionHasNoErrors();
@@ -278,17 +279,18 @@ describe('what stops a lesson', function () {
 
 describe('the vendors', function () {
     it('renders at HeyGen with the language\'s voice, copies the video in and deletes HeyGen\'s copy', function () {
-        aiVendorKeys('heygen', ['api_key' => 'hg-test', 'stock_avatar_id' => 'stock-1', 'voice_id_en' => 'voice-en', 'voice_id_es' => 'voice-es']);
+        aiVendorKeys('heygen', ['api_key' => 'hg-test', 'stock_avatar_id' => 'stock-1', 'voice_id_en' => 'voice-en', 'voice_id_es' => 'voice-es', 'engine' => 'avatar_v']);
         Http::fake([
-            'api.heygen.com/v2/video/generate' => Http::sequence()->push(['data' => ['video_id' => 'hg-en']])->push(['data' => ['video_id' => 'hg-es']]),
-            'api.heygen.com/v1/video_status.get*' => Http::response(['data' => ['status' => 'completed', 'video_url' => 'https://files.heygen.example/v.mp4', 'duration' => 41.3]]),
+            'api.heygen.com/v3/videos' => Http::sequence()->push(['data' => ['video_id' => 'hg-en', 'status' => 'waiting']])->push(['data' => ['video_id' => 'hg-es', 'status' => 'waiting']]),
+            'api.heygen.com/v3/videos/*' => fn ($request) => $request->method() === 'DELETE'
+                ? Http::response(['data' => ['deleted' => true]])
+                : Http::response(['data' => ['id' => 'hg', 'status' => 'completed', 'video_url' => 'https://files.heygen.example/v.mp4', 'duration' => 41.3]]),
             'files.heygen.example/*' => Http::response((string) file_get_contents(resource_path('content/simulated-lesson.mp4'))),
-            'api.heygen.com/v1/video.delete*' => Http::response(['code' => 100]),
         ]);
 
         aiGenerate($this);
-        Http::assertSent(fn ($request) => str_contains($request->url(), 'video/generate') && $request->header('x-api-key') === ['hg-test']
-            && $request['video_inputs'][0]['voice']['voice_id'] === 'voice-es' && $request['video_inputs'][0]['character']['avatar_id'] === 'stock-1');
+        Http::assertSent(fn ($request) => $request->url() === 'https://api.heygen.com/v3/videos' && $request->header('x-api-key') === ['hg-test']
+            && $request['voice_id'] === 'voice-es' && $request['avatar_id'] === 'stock-1' && $request['engine'] === ['type' => 'avatar_v'] && $request['resolution'] === '1080p');
         $this->artisan('reos:lessons:renders');
 
         $render = LessonRender::query()->where('language', 'en')->sole();
@@ -296,7 +298,7 @@ describe('the vendors', function () {
             ->and($render->simulated)->toBeFalse()
             ->and($render->seconds)->toBe(42)
             ->and(LessonMedia::query()->findOrFail($render->lesson_media_id)->duration_seconds)->toBe(42);
-        Http::assertSent(fn ($request) => str_contains($request->url(), 'video.delete') && str_contains($request->url(), 'hg-en'));
+        Http::assertSent(fn ($request) => $request->method() === 'DELETE' && $request->url() === 'https://api.heygen.com/v3/videos/hg-en');
     });
 
     it('reads Synthesia\'s lengths and statuses', function () {
@@ -304,6 +306,9 @@ describe('the vendors', function () {
 
         expect((new SynthesiaVideo(['api_key' => 'k'], true))->check('a'))->toBe(['status' => 'ready', 'url' => 'https://x.example/a.mp4', 'seconds' => 92, 'error' => null])
             ->and((new HeyGenVideo(['api_key' => 'k']))->stockAvatar())->toBe('');
+
+        Http::fake(['api.heygen.com/v3/videos/b' => Http::response(['data' => ['id' => 'b', 'status' => 'failed', 'failure_code' => 'rendering_failed', 'failure_message' => 'Avatar rendering timed out']])]);
+        expect((new HeyGenVideo(['api_key' => 'k']))->check('b'))->toBe(['status' => 'failed', 'url' => null, 'seconds' => null, 'error' => 'Avatar rendering timed out']);
     });
 
     it('writes captions timed to the video, line by line', function () {
