@@ -17,6 +17,7 @@ const meta = {
         routes: {
             create: '/storybook/open-houses',
             visits: (id: string) => `/storybook/open-houses/${id}/visits`,
+            end: (id: string) => `/storybook/open-houses/${id}/end`,
             contact: (uuid: string) => `/contacts?contact=${uuid}`,
         },
     },
@@ -47,6 +48,8 @@ export const SaturdayInKaty: Story = {
                 starts_at: '2026-11-28T13:00:00-06:00',
                 ends_at: '2026-11-28T16:00:00-06:00',
                 open: true,
+                state: 'open',
+                opens_at: '2026-11-28T12:00:00-06:00',
                 url: 'https://realpod.app/open-house/K7M2XQ9P',
                 qr_url: qr,
                 visits: 2,

@@ -2,6 +2,7 @@ import type { InertiaLinkProps } from '@inertiajs/react';
 import type { LucideIcon } from 'lucide-react';
 import {
     BookOpen,
+    CalendarClock,
     BookOpenCheck,
     Route,
     ChartColumn,
@@ -104,7 +105,10 @@ import { index as sales } from '@/routes/sales';
 import { index as earnings } from '@/routes/earnings';
 import { index as featuresIndex } from '@/routes/features';
 import { index as askIndex } from '@/routes/ask';
-import { index as bookingsIndex } from '@/routes/bookings';
+import {
+    index as bookingsIndex,
+    hours as bookingsHours,
+} from '@/routes/bookings';
 import { index as classesIndex } from '@/routes/classes';
 import { show as licenceJourney } from '@/routes/licence';
 import { index as mentorsIndex } from '@/routes/mentors';
@@ -237,6 +241,7 @@ export type NavLabel =
     | 'announcements'
     | 'salesAndPayouts'
     | 'earnings'
+    | 'sessionHours'
     | 'plansAndPricing'
     | 'website'
     | 'planAndBilling'
@@ -546,6 +551,17 @@ export function roleNavigation(
             item('mentorWorkspace', Users, mentorWorkspace(), '/mentoring'),
             // Session reviews with replies (A18.3).
             item('reviews', Star, teachingReviews(), '/teaching/reviews'),
+            // Their hours for 1-on-1 sessions; prices are the brokerage's (S23.4, B036).
+            ...(options.sessions
+                ? [
+                      item(
+                          'sessionHours',
+                          CalendarClock,
+                          bookingsHours(),
+                          '/bookings/hours',
+                      ),
+                  ]
+                : []),
             item('earnings', Wallet, earnings()),
         ],
         instructor: [
@@ -581,6 +597,17 @@ export function roleNavigation(
                 '/teaching/insights',
             ),
             item('reviews', Star, teachingReviews(), '/teaching/reviews'),
+            // 1-on-1 hours and prices within the school's limit (S23.4, B072).
+            ...(options.sessions
+                ? [
+                      item(
+                          'sessionHours',
+                          CalendarClock,
+                          bookingsHours(),
+                          '/bookings/hours',
+                      ),
+                  ]
+                : []),
             item('earnings', Wallet, earnings()),
         ],
         school_admin: [

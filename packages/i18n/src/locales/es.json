@@ -132,7 +132,8 @@
       "catalogue": "Catálogo y sitio web",
       "platform": "Plataforma",
       "trust": "Confianza y seguridad"
-    }
+    },
+    "sessionHours": "Horario y precios de sesiones"
   },
   "tour": {
     "stepOf": "Paso {{step}} de {{total}}",
@@ -1901,7 +1902,8 @@
       "keyHint": "En {{tool}}, abra Admin y luego API, y copie su clave. RealPod la verifica con {{tool}} ahora.",
       "keySave": "Conectar",
       "keyCancel": "Cancelar",
-      "keyConnected": "{{tool}} está conectado."
+      "keyConnected": "{{tool}} está conectado.",
+      "keyPreview": "Vista previa: cualquier clave de 4 o más caracteres conecta la cuenta de prueba, por ejemplo \"demo\"."
     },
     "askBroker": {
       "button": "Pedir a mi bróker",
@@ -2874,7 +2876,13 @@
     "noBrand": "Todavía no hay marca: los usuarios ven los colores de RealPod.",
     "colour": "Color principal",
     "appLabel": "Nombre de la app",
-    "inviteAdmins": "Invitar administradores"
+    "inviteAdmins": "Invitar administradores",
+    "admins": "Administradores y verificación en dos pasos",
+    "scopes": {
+      "mentor": "Mentoría: sus aprendices",
+      "instructor": "Enseñanza",
+      "provider": "Sus servicios"
+    }
   },
   "sso": {
     "saved": "Se guardó la configuración del inicio de sesión único. Ahora haga un inicio de sesión de prueba.",
@@ -4418,7 +4426,8 @@
         "authorise": "Autorizo a RealPod a enviar estos cursos completados a TREC en nombre de mi escuela.",
         "action": "Enviar",
         "created": "Reporte creado",
-        "download": "Descargar archivo"
+        "download": "Descargar archivo",
+        "reosNeedsAuthority": "Para que RealPod envíe, primero marque \"RealPod puede enviar a TREC nuestros cursos de CE completados en nuestro nombre\" en Configuración."
       },
       "status": {
         "pending_upload": "Pendiente de subir",
@@ -4450,7 +4459,8 @@
       "errors": {
         "nothing": "No hay cursos completados listos en ese rango de fechas.",
         "reosUnavailable": "RealPod aún no puede enviar a TREC. Descargue el archivo.",
-        "askedToday": "Ya lo pidió hoy. Inténtelo de nuevo mañana."
+        "askedToday": "Ya lo pidió hoy. Inténtelo de nuevo mañana.",
+        "noAuthority": "Su escuela no ha autorizado a RealPod a enviar a TREC. Márquelo en Configuración o descargue el archivo."
       },
       "trec": {
         "invalidLicence": "El número de licencia no es un número de licencia de TREC.",
@@ -8961,9 +8971,9 @@
       "baths": ":count baños",
       "area": ":area pies²",
       "suggestion": {
-        "comingSoon": "Próximamente: :address, :city. :price · :facts",
-        "active": "Recién listado: :address, :city. :price · :facts",
-        "contract": "Bajo contrato: :address, :city. :facts"
+        "comingSoon": "Próximamente: :place. :price · :facts",
+        "active": "Recién listado: :place. :price · :facts",
+        "contract": "Bajo contrato: :place. :facts"
       },
       "errors": {
         "photo": "Elija solo fotos de este listado.",
@@ -9769,7 +9779,11 @@
         "sent": "Enviadas a un bróker (30 días)",
         "reply": "Tiempo promedio de respuesta",
         "minutes_one": "{{count}} minuto",
-        "minutes_other": "{{count}} minutos"
+        "minutes_other": "{{count}} minutos",
+        "hours_one": "alrededor de {{count}} hora",
+        "hours_other": "alrededor de {{count}} horas",
+        "days_one": "alrededor de {{count}} día",
+        "days_other": "alrededor de {{count}} días"
       },
       "questions": "Preguntas de agentes",
       "tabs": {
@@ -9815,14 +9829,17 @@
       "save": "Guardar",
       "uploaded": "La versión {{version}} del manual de políticas está en uso.",
       "saved": "Guardado.",
-      "sent": "Se envió la respuesta al agente."
+      "sent": "Se envió la respuesta al agente.",
+      "overdue": "Atrasada",
+      "noDraft": "El bróker virtual no pudo responder esto con su manual. Escriba su respuesta para {{agent}}."
     },
     "errors": {
       "noText": "RealPod no encontró texto en ese archivo. Suba un PDF con texto (no escaneado), un archivo de Word o de texto.",
       "unreadable": "RealPod no pudo leer ese archivo. Pruebe con un PDF, Word o archivo de texto.",
       "deal": "Esa operación no es suya.",
       "answered": "Esta pregunta ya fue respondida.",
-      "answerer": "Elija un bróker de su agencia."
+      "answerer": "Elija un bróker de su agencia.",
+      "noDraft": "Escriba una respuesta antes de enviarla: el borrador dice que el bróker virtual no encontró una."
     },
     "sim": {
       "none": "No encontré esto en el manual de políticas de {{brokerage}} ni en las reglas de Texas, así que lo envié a su bróker.",
@@ -10132,7 +10149,8 @@
       "coming_soon": "PRÓXIMAMENTE",
       "sale": "RECIÉN VENDIDA",
       "market": "ACTUALIZACIÓN DEL MERCADO",
-      "text": "NOVEDADES INMOBILIARIAS"
+      "text": "NOVEDADES INMOBILIARIAS",
+      "pending": "BAJO CONTRATO"
     },
     "beds": "{{beds}} rec. · {{baths}} baños",
     "card": {
@@ -10144,6 +10162,11 @@
         "professional": "Recién listada: {{address}}. {{beds}} recámaras, {{baths}} baños, a un precio de {{price}}. Escríbame para más detalles o una visita privada. #RecienListada #{{tag}}BienesRaices",
         "warm": "¡Le presento {{address}}! {{beds}} recámaras, {{baths}} baños y espacio para hacerla suya, por {{price}}. ¿Quiere verla? Escríbame. #RecienListada #{{tag}}Casas",
         "short": "Nueva en el mercado: {{address}}, {{price}}. #RecienListada"
+      },
+      "pending": {
+        "professional": "Bajo contrato: {{address}}. {{beds}} recámaras, {{baths}} baños. ¿Piensa vender? Escríbame para hablar de su casa. #BajoContrato #{{tag}}BienesRaices",
+        "warm": "¡Estamos bajo contrato en {{address}}! Un paso más cerca del cierre. ¿Piensa en su próxima mudanza? Escríbame. #BajoContrato #{{tag}}Casas",
+        "short": "Bajo contrato: {{address}}. #BajoContrato"
       },
       "sale": {
         "professional": "Recién vendida: {{address}}. Gracias a todos los que hicieron posible este cierre. ¿Piensa vender? Hablemos. #RecienVendida #{{tag}}BienesRaices",
@@ -10218,19 +10241,22 @@
         "listing": "Recién listada: {{address}}",
         "sale": "Recién vendida: {{address}}",
         "market": "Mercado de {{city}}",
-        "text": "Su agente inmobiliario en Texas"
+        "text": "Su agente inmobiliario en Texas",
+        "pending": "Bajo contrato: {{address}}"
       },
       "headline2": {
         "listing": "Precio: {{price}}",
         "sale": "¿Piensa vender?",
         "market": "¿Cuánto vale su casa?",
-        "text": "¿Compra o vende? Hablemos"
+        "text": "¿Compra o vende? Hablemos",
+        "pending": "Casas como esta se venden rápido"
       },
       "headline3": {
         "listing": "Agende una visita privada",
         "sale": "Le ayudo a mudarse",
         "market": "Conozca las cifras recientes",
-        "text": "Consejos locales, respuestas rápidas"
+        "text": "Consejos locales, respuestas rápidas",
+        "pending": "Averigüe cuánto vale la suya"
       },
       "description": "Escríbame hoy"
     },
@@ -11466,7 +11492,13 @@
       "sendNow": "Enviar ahora",
       "allSent": "Se enviaron todos los registros.",
       "done": "Listo",
-      "qrClosed": "El código QR y el enlace de registro funcionan desde una hora antes de la casa abierta hasta seis horas después de que termine."
+      "qrClosed": "El código QR y el enlace de registro funcionan desde una hora antes de la casa abierta hasta seis horas después de que termine.",
+      "upcoming": "El registro abre {{when}}",
+      "ended": "Terminada",
+      "end": "Terminar registro",
+      "endedSummary_other": "Registro terminado. Se registraron {{count}} visitantes; cada uno está en sus contactos con un seguimiento.",
+      "endedSummary_one": "Registro terminado. Se registró 1 visitante y está en sus contactos con un seguimiento.",
+      "endError": "No pudimos terminar el registro. Inténtelo de nuevo."
     },
     "page": {
       "title": "Hágale una pregunta a {{name}}",

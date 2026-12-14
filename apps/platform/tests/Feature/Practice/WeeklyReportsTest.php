@@ -10,6 +10,7 @@ use App\Models\LessonVersion;
 use App\Models\Organisation;
 use App\Models\QuizQuestion;
 use App\Models\ReadinessSnapshot;
+use App\Models\ReportShare;
 use App\Models\ReviewItem;
 use App\Models\TestAttempt;
 use App\Models\User;
@@ -64,6 +65,10 @@ describe('the weekly progress report (screen 55, A9.2e)', function () {
             'readiness' => ['now' => 66, 'before' => 58, 'change' => 8], 'hours' => 0.7, 'weakest' => 'finance',
         ]);
         $this->getJson('/api/v1/practice/reports/weekly?week=2026-11-18')->assertJsonPath('data.report.week_start', '2026-11-16')->assertJsonPath('data.report.minutes', 10);
+        // A Monday asked for is that Monday, not the week before (S23.4, B016, B048).
+        $this->getJson('/api/v1/practice/reports/weekly?week=2026-11-23')->assertJsonPath('data.report.week_start', '2026-11-23');
+        $this->postJson('/api/v1/practice/reports/weekly/share', ['with' => 'link', 'week' => '2026-11-23'])->assertOk();
+        expect(ReportShare::query()->sole()->week_start->toDateString())->toBe('2026-11-23');
         $this->get('/practice/progress')->assertOk()->assertInertia(fn (Assert $page) => $page->component('practice/progress')->where('report.minutes', 70)->where('shares.can_share_school', true));
     });
 

@@ -19,9 +19,11 @@ use App\Models\Licence;
 use App\Models\Organisation;
 use App\Models\User;
 use App\Notifications\CeLicenceCheck;
+use App\Schools\SchoolSettings;
 use App\Services\Audit\AuditLogger;
 use App\Services\Integrations\IntegrationHub;
 use Carbon\CarbonImmutable;
+use Carbon\CarbonInterface;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -61,7 +63,7 @@ final readonly class CeReporting
         private Application $app,
     ) {}
 
-    /** @return array{ready: list<Row>, rejected: list<Row>, reports: list<Summary>, reos: 'available'|'simulated'|'unavailable'} */
+    /** @return array{ready: list<Row>, rejected: list<Row>, reports: list<Summary>, reos: 'available'|'simulated'|'unavailable'|'needs_authority'} */
     public function overview(Organisation $school): array
     {
         $ready = $this->ready($school);
@@ -71,7 +73,8 @@ final readonly class CeReporting
             'rejected' => array_values(array_filter($ready, static fn (array $r): bool => $r['rejected'] !== null)),
             'reports' => array_values(CeReport::query()->where('organisation_id', $school->id)->with(['creator:id,name', 'lines.completion.user:id,name', 'lines.completion.course:id,title'])
                 ->latest('id')->limit(50)->get()->map(fn (CeReport $r): array => $this->summary($r))->all()),
-            'reos' => $this->reosMode(),
+            // Offered only once the school has given RealPod authority in Settings (S23.4, B078).
+            'reos' => $this->reosMode() !== 'unavailable' && ! SchoolSettings::of($school)['ce_authority'] ? 'needs_authority' : $this->reosMode(),
         ];
     }
 
@@ -82,6 +85,10 @@ final readonly class CeReporting
 
         if ($method === 'reos' && $mode === 'unavailable') {
             throw ValidationException::withMessages(['method' => self::line('ce.reports.errors.reosUnavailable')]);
+        }
+
+        if ($method === 'reos' && ! SchoolSettings::of($school)['ce_authority']) {
+            throw ValidationException::withMessages(['method' => self::line('ce.reports.errors.noAuthority')]);
         }
 
         $rows = array_values(array_filter($this->ready($school), static fn (array $r): bool => $r['problem'] === null && $r['completed_on'] >= $from && $r['completed_on'] <= $to));
@@ -239,7 +246,8 @@ final readonly class CeReporting
             $course = $completion->course;
             $licence = Licence::query()->where('user_id', $completion->user_id)->where('state_code', $report->state_code)->first();
             $started = $course === null ? null : CourseProgress::query()->where('user_id', $completion->user_id)->where('course_id', $course->id)->first()?->created_at;
-            $approval = $course === null ? null : $this->approval($course, $report->state_code);
+            // The approval the line was reported under (S23.4, B074).
+            $approval = $course === null ? null : ($course->approvals->firstWhere('number', $line->course_number) ?? $this->approval($course, $report->state_code, $completion->completed_on));
             fputcsv($out, [
                 $licence?->type === LicenceType::Broker ? 'BRK' : 'SALE',
                 $line->licence_number ?? '',
@@ -274,7 +282,7 @@ final readonly class CeReporting
 
         foreach ($completions as $completion) {
             $course = $courses->get($completion->course_id);
-            $approval = $course === null ? null : $this->approval($course, 'TX');
+            $approval = $course === null ? null : $this->approval($course, 'TX', $completion->completed_on);
             $licence = $completion->licence_fix ?? $licences->get($completion->user_id);
             $rows[] = [
                 'completion' => $completion->id,
@@ -282,7 +290,8 @@ final readonly class CeReporting
                 'licence' => is_string($licence) ? $licence : null,
                 'course' => $course->title ?? $completion->title,
                 'course_number' => $approval?->number,
-                'hours' => (float) $completion->hours,
+                // The hours TREC approved under that approval, else what the student completed.
+                'hours' => $approval?->hours !== null ? (float) $approval->hours : (float) $completion->hours,
                 'completed_on' => $completion->completed_on->toDateString(),
                 'problem' => match (true) {
                     ! is_string($licence) => 'no_licence',
@@ -327,9 +336,21 @@ final readonly class CeReporting
         return $this->app->make(TrecCePosting::class);
     }
 
-    private function approval(Course $course, string $state): ?CourseApproval
+    /**
+     * The approval the student completed under (S23.4, B074): approved, and in
+     * force on the completion date; the most recent such one if several.
+     * A newer approval never rewrites what's reported for earlier completions.
+     */
+    private function approval(Course $course, string $state, CarbonInterface $on): ?CourseApproval
     {
-        return $course->approvals->first(static fn (CourseApproval $a): bool => $a->state_code === $state && $a->status === 'approved');
+        $day = $on->toDateString();
+
+        return $course->approvals
+            ->filter(static fn (CourseApproval $a): bool => $a->state_code === $state && $a->status === 'approved'
+                && ($a->approved_on === null || $a->approved_on->toDateString() <= $day)
+                && ($a->expires_on === null || $a->expires_on->toDateString() >= $day))
+            ->sortByDesc(static fn (CourseApproval $a): string => $a->approved_on?->toDateString() ?? '0000-00-00')
+            ->first();
     }
 
     /**

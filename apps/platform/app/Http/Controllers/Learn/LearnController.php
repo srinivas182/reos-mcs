@@ -39,7 +39,7 @@ final class LearnController extends Controller
         $language = is_string($filters['language'] ?? null) ? $filters['language'] : null;
 
         return Inertia::render('learn/index', [
-            'courses' => $learning->courses($user),
+            'courses' => $learning->courses($user, forRole: true),
             'picks' => $picks->for($user, $topic),
             'topic' => $topic,
             'search' => [

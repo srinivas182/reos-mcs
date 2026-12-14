@@ -471,7 +471,7 @@ final readonly class StudioVideos
      */
     private function hookTemplates(array $facts, string $language): array
     {
-        $type = ($facts['type'] ?? null) === 'listing' ? 'listing' : 'own';
+        $type = in_array($facts['type'] ?? null, ['listing', 'pending'], true) ? 'listing' : 'own';
         $replace = ['city' => is_string($facts['city'] ?? null) ? $facts['city'] : 'Texas', 'beds' => is_string($facts['beds'] ?? null) ? $facts['beds'] : ''];
 
         return [

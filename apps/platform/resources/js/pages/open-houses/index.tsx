@@ -7,11 +7,16 @@ import {
 } from '@/components/open-houses/open-houses-view';
 import { PageHeader } from '@/components/page-header';
 import { index as contacts } from '@/routes/contacts';
-import { store, visits as visitsRoute } from '@/routes/open-houses';
+import {
+    end as endRoute,
+    store,
+    visits as visitsRoute,
+} from '@/routes/open-houses';
 
 const routes = {
     create: store().url,
     visits: (id: string) => visitsRoute(id).url,
+    end: (id: string) => endRoute(id).url,
     contact: (uuid: string) => contacts({ query: { contact: uuid } }).url,
 };
 

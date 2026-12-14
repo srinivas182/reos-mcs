@@ -46,5 +46,5 @@ export type Reporting = {
     ready: ReadyRow[];
     rejected: ReadyRow[];
     reports: ReportSummary[];
-    reos: 'available' | 'simulated' | 'unavailable';
+    reos: 'available' | 'simulated' | 'unavailable' | 'needs_authority';
 };

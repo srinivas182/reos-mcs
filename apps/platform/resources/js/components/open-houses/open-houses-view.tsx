@@ -16,6 +16,8 @@ export type OpenHouse = {
     starts_at: string;
     ends_at: string;
     open: boolean;
+    state: 'upcoming' | 'open' | 'ended';
+    opens_at: string;
     url: string;
     qr_url: string;
     visits: number;
@@ -45,6 +47,7 @@ export type OpenHouseVisit = {
 export type OpenHouseRoutes = {
     create: string;
     visits: (id: string) => string;
+    end: (id: string) => string;
     contact: (uuid: string) => string;
 };
 
@@ -103,6 +106,33 @@ export function OpenHousesView({
         minute: '2-digit',
     });
     const house = houses.find((h) => h.id === selected) ?? null;
+    const [ending, setEnding] = useState(false);
+    const [ended, setEnded] = useState<string | null>(null);
+    const status = (h: OpenHouse) =>
+        h.state === 'upcoming'
+            ? t('leads.openHouse.upcoming', {
+                  when: when.format(new Date(h.opens_at)),
+              })
+            : h.state === 'open'
+              ? t('leads.openHouse.open')
+              : t('leads.openHouse.ended');
+
+    // Ends sign-in now (S23.4, B031): the link and QR code close; visitors stay.
+    const end = async (id: string) => {
+        setEnding(true);
+        setError(null);
+        try {
+            const done = (
+                await postJson<{ data: OpenHouse }>(routes.end(id), {})
+            ).data;
+            setHouses((now) => now.map((h) => (h.id === id ? done : h)));
+            setEnded(id);
+        } catch {
+            setError(t('leads.openHouse.endError'));
+        } finally {
+            setEnding(false);
+        }
+    };
 
     const choose = (id: string) => {
         setSelected(id);
@@ -238,10 +268,7 @@ export function OpenHousesView({
                                     </span>
                                     <span className="text-sm text-muted-foreground">
                                         {when.format(new Date(h.starts_at))} ·{' '}
-                                        {h.open
-                                            ? t('leads.openHouse.open')
-                                            : t('leads.openHouse.closed')}{' '}
-                                        ·{' '}
+                                        {status(h)} ·{' '}
                                         {t('leads.openHouse.visits', {
                                             count: h.visits,
                                         })}
@@ -280,9 +307,31 @@ export function OpenHousesView({
                         </div>
                     ) : (
                         <p className="text-body text-muted-foreground">
-                            {t('leads.openHouse.qrClosed')}
+                            {house.state === 'upcoming'
+                                ? t('leads.openHouse.upcoming', {
+                                      when: when.format(
+                                          new Date(house.opens_at),
+                                      ),
+                                  })
+                                : t('leads.openHouse.qrClosed')}
                         </p>
                     )}
+                    {house.open ? (
+                        <Button
+                            variant="outline"
+                            disabled={ending}
+                            onClick={() => void end(house.id)}
+                        >
+                            {t('leads.openHouse.end')}
+                        </Button>
+                    ) : null}
+                    {ended === house.id ? (
+                        <p role="status" className="text-body">
+                            {t('leads.openHouse.endedSummary', {
+                                count: house.visits,
+                            })}
+                        </p>
+                    ) : null}
                     <h3 className="text-base font-semibold">
                         {t('leads.openHouse.visitors')}
                     </h3>

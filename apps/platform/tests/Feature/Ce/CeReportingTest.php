@@ -23,7 +23,7 @@ uses(RefreshDatabase::class);
 
 beforeEach(function () {
     $this->travelTo('2026-11-24 15:00:00');
-    $this->school = Organisation::factory()->ofType(OrganisationType::School)->create(['name' => 'Texas Realty School']);
+    $this->school = Organisation::factory()->ofType(OrganisationType::School)->create(['name' => 'Texas Realty School', 'school_settings' => ['ce_authority' => true]]);
     $this->paul = User::factory()->withTwoFactor()->withRole(Role::SchoolAdmin, $this->school)->create(['name' => 'Paul Diaz']);
     $this->course = Course::query()->create(['organisation_id' => $this->school->id, 'title' => 'Legal Update I', 'slug' => 'legal-update-1', 'type' => 'ce', 'states' => ['TX'], 'hours' => 4]);
     $this->course->approvals()->create(['state_code' => 'TX', 'delivery' => 'self_paced', 'number' => '40123', 'status' => 'approved']);
@@ -47,6 +47,15 @@ describe('CE reporting to TREC (A11.3)', function () {
         $this->actingAs($this->paul)->withSession(['auth.password_confirmed_at' => now()->timestamp])->get('/school/ce-reports')->assertInertia(fn (Assert $page) => $page->component('school/ce-reports')
             ->has('reporting.ready', 2)->where('reporting.ready.0.student', 'James Miller')->where('reporting.ready.0.course_number', '40123')->where('reporting.ready.0.problem', null)
             ->where('reporting.ready.1.problem', 'no_licence')->where('reporting.reos', 'simulated'));
+    });
+
+    it('keeps the approval in force when the student finished, even after a newer one is added (S23.4, B074)', function () {
+        $this->course->approvals()->update(['approved_on' => '2024-12-15', 'hours' => 4]);
+        schoolCompletion($this->james, $this->course, '2026-11-10');
+        $this->course->approvals()->create(['state_code' => 'TX', 'delivery' => 'live_online', 'number' => 'QA-0001', 'hours' => 3, 'status' => 'approved', 'approved_on' => '2026-11-20']);
+
+        $this->actingAs($this->paul)->withSession(['auth.password_confirmed_at' => now()->timestamp])->get('/school/ce-reports')->assertInertia(fn (Assert $page) => $page
+            ->where('reporting.ready.0.course_number', '40123')->where('reporting.ready.0.hours', 4));
     });
 
     it('builds TREC\'s file, then moves the completion to Reported with TREC\'s reference', function () {
@@ -73,6 +82,11 @@ describe('CE reporting to TREC (A11.3)', function () {
     it('lets RealPod submit with the school\'s authority, and returns a rejected completion to Ready', function () {
         $done = schoolCompletion($this->james, $this->course, '2026-11-10');
         $this->actingAs($this->paul)->withSession(['auth.password_confirmed_at' => now()->timestamp]);
+
+        // Not offered until the school gives RealPod authority in Settings (S23.4, B078).
+        $this->school->forceFill(['school_settings' => ['ce_authority' => false]])->save();
+        $this->postJson('/school/ce-reports', ['from_on' => '2026-11-01', 'to_on' => '2026-11-24', 'method' => 'reos', 'authorised' => true])->assertUnprocessable()->assertJsonValidationErrors('method');
+        $this->school->forceFill(['school_settings' => ['ce_authority' => true]])->save();
 
         $this->postJson('/school/ce-reports', ['from_on' => '2026-11-01', 'to_on' => '2026-11-24', 'method' => 'reos'])->assertUnprocessable()->assertJsonValidationErrors('authorised');
         $report = $this->postJson('/school/ce-reports', ['from_on' => '2026-11-01', 'to_on' => '2026-11-24', 'method' => 'reos', 'authorised' => true])->assertCreated()

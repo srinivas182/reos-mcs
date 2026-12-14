@@ -10,10 +10,13 @@ use App\Models\AvatarConsent;
 use App\Models\Course;
 use App\Models\Invitation;
 use App\Models\Organisation;
+use App\Models\SessionBooking;
+use App\Models\SessionOffer;
 use App\Models\User;
 use App\Services\Audit\AuditLogger;
 use App\Services\Authorization\Memberships;
 use App\Services\Tenancy\Invitations;
+use App\Sessions\SessionBookings;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -43,8 +46,10 @@ final readonly class SchoolInstructors
         $today = CarbonImmutable::today();
         $courses = Course::query()->where('organisation_id', $school->id)->with(['instructors:id', 'approvals'])->get();
         $avatars = AvatarConsent::query()->where('organisation_id', $school->id)->get()->keyBy('user_id');
+        // Published session ratings and 1-on-1 prices, the same as on the instructor's own pages (S23.4, B072, B079).
+        $offers = SessionOffer::query()->where('active', true)->get()->keyBy('user_id');
 
-        $rows = $this->memberships->holdersIn(Role::Instructor, $school)->sortBy(static fn (User $u): string => mb_strtolower((string) $u->name))->values()->map(function (User $user) use ($courses, $avatars, $today): array {
+        $rows = $this->memberships->holdersIn(Role::Instructor, $school)->sortBy(static fn (User $u): string => mb_strtolower((string) $u->name))->values()->map(function (User $user) use ($courses, $avatars, $today, $offers): array {
             $teaches = $courses->filter(static fn (Course $c): bool => $c->instructors->contains('id', $user->id))->values();
             $avatar = $avatars->get($user->id);
 
@@ -61,9 +66,8 @@ final readonly class SchoolInstructors
                     'lessons_due_by' => $avatar?->lessons_due_by?->toDateString(),
                     'twins' => ['heygen' => $avatar?->vendor_avatars['heygen'] ?? null, 'synthesia' => $avatar?->vendor_avatars['synthesia'] ?? null],
                 ],
-                // Ratings and session prices arrive with reviews and the marketplace.
-                'rating' => null,
-                'price' => null,
+                'rating' => self::rating($user),
+                'price' => $offers->get($user->id)?->price_30_cents,
             ];
         });
 
@@ -151,5 +155,12 @@ final readonly class SchoolInstructors
         if ($this->memberships->find($instructor, Role::Instructor, $school->id) === null) {
             throw ValidationException::withMessages(['instructor' => __('instructors.errors.notInstructor')]);
         }
+    }
+
+    private static function rating(User $instructor): ?float
+    {
+        $average = SessionBookings::published(SessionBooking::query()->where('instructor_id', $instructor->id))->avg('rating');
+
+        return is_numeric($average) ? round((float) $average, 1) : null;
     }
 }

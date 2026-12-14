@@ -208,8 +208,11 @@ final readonly class StudioGenerator
             $draft = $this->listings->draft($agent, $id);
             $listing = MlsListing::query()->where('uuid', $id)->firstOrFail();
 
+            // A home under contract isn't "just listed" (S23.4, B030).
+            $pending = in_array($listing->status, ['pending', 'under_contract'], true);
+
             return [
-                'type' => 'listing', 'headline' => self::line($listing->status === 'coming_soon' ? 'studio.headlines.coming_soon' : 'studio.headlines.listing', [], $agent->locale->value),
+                'type' => $pending ? 'pending' : 'listing', 'headline' => self::line($pending ? 'studio.headlines.pending' : ($listing->status === 'coming_soon' ? 'studio.headlines.coming_soon' : 'studio.headlines.listing'), [], $agent->locale->value),
                 'address' => $draft['address'], 'city' => $listing->city, 'price' => $money($listing->list_price), 'beds' => $listing->bedrooms === null ? null : (string) $listing->bedrooms,
                 'baths' => $listing->bathrooms, 'text' => $text, 'photos' => array_slice(array_column($draft['photos'], 'url'), 0, $draft['max_photos'] > 0 ? $draft['max_photos'] : 5), 'listing' => $id,
             ];

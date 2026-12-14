@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Api\Practice;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Practice\PracticeAccess;
+use App\Practice\StudyPlans;
 use App\Practice\WeeklyReports;
 use Carbon\CarbonImmutable;
 use Illuminate\Container\Attributes\CurrentUser;
@@ -58,6 +59,6 @@ final class ReportController extends Controller
     {
         $week = $request->input('week', $request->query('week'));
 
-        return WeeklyReports::weekOf(is_string($week) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $week) === 1 ? CarbonImmutable::parse($week) : null);
+        return WeeklyReports::weekOf(is_string($week) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $week) === 1 ? CarbonImmutable::parse($week, StudyPlans::TIMEZONE) : null);
     }
 }

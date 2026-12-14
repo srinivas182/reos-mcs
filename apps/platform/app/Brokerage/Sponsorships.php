@@ -86,7 +86,8 @@ final readonly class Sponsorships
 
         return [
             'brokerage' => $brokerage->name, 'trec_number' => $brokerage->trec_number, 'changes' => $changes,
-            'agents' => array_values($agents->sortBy('name')->map(static fn (User $a): array => ['id' => $a->id, 'name' => (string) $a->name, 'open_deals' => $open[$a->id] ?? 0])->all()),
+            // The brokers themselves can't be released here (S23.4, B062).
+            'agents' => array_values($agents->reject(static fn (User $a): bool => $brokers->contains('id', $a->id))->sortBy('name')->map(static fn (User $a): array => ['id' => $a->id, 'name' => (string) $a->name, 'open_deals' => $open[$a->id] ?? 0])->all()),
             'handover' => array_values($agents->merge($brokers)->unique('id')->sortBy('name')->map(static fn (User $u): array => ['id' => $u->id, 'name' => (string) $u->name])->all()),
         ];
     }
@@ -100,6 +101,10 @@ final readonly class Sponsorships
     {
         $brokerage = $this->brokerage($user);
         $agent = $this->memberships->holdersInTree(Role::Agent, $brokerage)->firstWhere('id', $agentId) ?? throw new NotFoundHttpException;
+
+        if ($this->memberships->holdersInTree(Role::Broker, $brokerage)->contains('id', $agentId)) {
+            throw new NotFoundHttpException;
+        }
         $date = CarbonImmutable::parse($effectiveOn)->startOfDay();
 
         if ($date->lt(CarbonImmutable::today()) || $date->gt(CarbonImmutable::today()->addDays(self::MAX_DAYS_AHEAD))) {

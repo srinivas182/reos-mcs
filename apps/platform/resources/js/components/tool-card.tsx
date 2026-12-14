@@ -1,4 +1,4 @@
-import { router } from '@inertiajs/react';
+import { router, usePage } from '@inertiajs/react';
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
@@ -225,6 +225,7 @@ function KeyForm({
     onClose: () => void;
 }) {
     const { t } = useTranslation();
+    const { preview } = usePage().props;
     const id = useId();
     const [key, setKey] = useState('');
     const [error, setError] = useState<string | null>(null);
@@ -272,6 +273,7 @@ function KeyForm({
                 />
                 <p id={`${id}-hint`} className="text-sm text-muted-foreground">
                     {t('connections.web.keyHint', { tool: tool.name })}
+                    {preview ? ` ${t('connections.web.keyPreview')}` : ''}
                 </p>
                 <InputError message={error ?? undefined} />
             </div>

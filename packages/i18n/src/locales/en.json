@@ -132,7 +132,8 @@
       "catalogue": "Catalog and website",
       "platform": "Platform",
       "trust": "Trust and safety"
-    }
+    },
+    "sessionHours": "Session hours and prices"
   },
   "tour": {
     "stepOf": "Step {{step}} of {{total}}",
@@ -1901,7 +1902,8 @@
       "keyHint": "In {{tool}}, open Admin, then API, and copy your key. RealPod checks it with {{tool}} now.",
       "keySave": "Connect",
       "keyCancel": "Cancel",
-      "keyConnected": "{{tool}} is connected."
+      "keyConnected": "{{tool}} is connected.",
+      "keyPreview": "Preview: any key of 4 or more characters connects the demo account, for example \"demo\"."
     },
     "askBroker": {
       "button": "Ask my broker",
@@ -2874,7 +2876,13 @@
     "noBrand": "No brand yet: members see RealPod's colors.",
     "colour": "Primary color",
     "appLabel": "App label",
-    "inviteAdmins": "Invite admins"
+    "inviteAdmins": "Invite admins",
+    "admins": "Admins and two-step",
+    "scopes": {
+      "mentor": "Mentoring: their mentees",
+      "instructor": "Teaching",
+      "provider": "Their services"
+    }
   },
   "sso": {
     "saved": "Single sign-on settings saved. Run a test sign-in next.",
@@ -4418,7 +4426,8 @@
         "authorise": "I authorize RealPod to submit these completions to TREC on behalf of my school.",
         "action": "Submit",
         "created": "Report created",
-        "download": "Download file"
+        "download": "Download file",
+        "reosNeedsAuthority": "To let RealPod submit, tick \"RealPod may submit our CE completions to TREC for us\" in Settings first."
       },
       "status": {
         "pending_upload": "Pending upload",
@@ -4450,7 +4459,8 @@
       "errors": {
         "nothing": "No ready completions in that date range.",
         "reosUnavailable": "RealPod can’t submit to TREC yet. Download the file instead.",
-        "askedToday": "You already asked today. Try again tomorrow."
+        "askedToday": "You already asked today. Try again tomorrow.",
+        "noAuthority": "Your school hasn't given RealPod authority to submit to TREC. Tick it in Settings, or download the file."
       },
       "trec": {
         "invalidLicence": "The license number isn't a TREC license number.",
@@ -8961,9 +8971,9 @@
       "baths": ":count ba",
       "area": ":area sq ft",
       "suggestion": {
-        "comingSoon": "Coming soon: :address, :city. :price · :facts",
-        "active": "Just listed: :address, :city. :price · :facts",
-        "contract": "Under contract: :address, :city. :facts"
+        "comingSoon": "Coming soon: :place. :price · :facts",
+        "active": "Just listed: :place. :price · :facts",
+        "contract": "Under contract: :place. :facts"
       },
       "errors": {
         "photo": "Choose photos from this listing only.",
@@ -9769,7 +9779,11 @@
         "sent": "Sent to a broker (30 days)",
         "reply": "Average reply time",
         "minutes_one": "{{count}} minute",
-        "minutes_other": "{{count}} minutes"
+        "minutes_other": "{{count}} minutes",
+        "hours_one": "about {{count}} hour",
+        "hours_other": "about {{count}} hours",
+        "days_one": "about {{count}} day",
+        "days_other": "about {{count}} days"
       },
       "questions": "Agent questions",
       "tabs": {
@@ -9815,14 +9829,17 @@
       "save": "Save",
       "uploaded": "Policy manual version {{version}} is in use.",
       "saved": "Saved.",
-      "sent": "Answer sent to the agent."
+      "sent": "Answer sent to the agent.",
+      "overdue": "Overdue",
+      "noDraft": "The virtual broker couldn't answer this from your manual. Write your answer for {{agent}}."
     },
     "errors": {
       "noText": "RealPod couldn't find any text in that file. Upload a PDF with text (not a scan), a Word file or a text file.",
       "unreadable": "RealPod couldn't read that file. Try a PDF, Word or text file.",
       "deal": "That deal isn't one of yours.",
       "answered": "This question has already been answered.",
-      "answerer": "Choose a broker of your brokerage."
+      "answerer": "Choose a broker of your brokerage.",
+      "noDraft": "Write an answer before you send it: the draft says the virtual broker couldn't find one."
     },
     "sim": {
       "none": "I couldn't find this in {{brokerage}}'s policy manual or the Texas rules, so I've sent it to your broker.",
@@ -10132,7 +10149,8 @@
       "coming_soon": "COMING SOON",
       "sale": "JUST SOLD",
       "market": "MARKET UPDATE",
-      "text": "REAL ESTATE UPDATE"
+      "text": "REAL ESTATE UPDATE",
+      "pending": "UNDER CONTRACT"
     },
     "beds": "{{beds}} bd · {{baths}} ba",
     "card": {
@@ -10144,6 +10162,11 @@
         "professional": "Just listed: {{address}}. {{beds}} bedrooms, {{baths}} baths, offered at {{price}}. Message me for details or a private showing. #JustListed #{{tag}}RealEstate",
         "warm": "Say hello to {{address}}! {{beds}} bedrooms, {{baths}} baths and room to make it your own, at {{price}}. Want to see it? Send me a message. #JustListed #{{tag}}Homes",
         "short": "New on the market: {{address}}, {{price}}. #JustListed"
+      },
+      "pending": {
+        "professional": "Under contract: {{address}}. {{beds}} bedrooms, {{baths}} baths. Thinking about selling? Message me to talk about your home. #UnderContract #{{tag}}RealEstate",
+        "warm": "We're under contract on {{address}}! One step closer to the closing table. Thinking about your next move? Send me a message. #UnderContract #{{tag}}Homes",
+        "short": "Under contract: {{address}}. #UnderContract"
       },
       "sale": {
         "professional": "Just sold: {{address}}. Thank you to everyone who made this closing happen. Thinking about selling? Let's talk. #JustSold #{{tag}}RealEstate",
@@ -10218,19 +10241,22 @@
         "listing": "Just listed: {{address}}",
         "sale": "Just sold: {{address}}",
         "market": "{{city}} market update",
-        "text": "Your Texas real estate agent"
+        "text": "Your Texas real estate agent",
+        "pending": "Under contract: {{address}}"
       },
       "headline2": {
         "listing": "Offered at {{price}}",
         "sale": "Thinking about selling?",
         "market": "What's your home worth?",
-        "text": "Buying or selling? Let's talk"
+        "text": "Buying or selling? Let's talk",
+        "pending": "Homes like this sell fast"
       },
       "headline3": {
         "listing": "Book a private showing",
         "sale": "Let's get you moving",
         "market": "Get the latest numbers",
-        "text": "Local advice, fast answers"
+        "text": "Local advice, fast answers",
+        "pending": "Find out what yours is worth"
       },
       "description": "Message me today"
     },
@@ -11466,7 +11492,13 @@
       "sendNow": "Send now",
       "allSent": "All sign-ins sent.",
       "done": "Done",
-      "qrClosed": "The QR code and sign-in link work from an hour before the open house until six hours after it ends."
+      "qrClosed": "The QR code and sign-in link work from an hour before the open house until six hours after it ends.",
+      "upcoming": "Sign-in opens {{when}}",
+      "ended": "Ended",
+      "end": "End sign-in",
+      "endedSummary_other": "Sign-in ended. {{count}} visitors signed in; each is in your contacts with a follow-up.",
+      "endedSummary_one": "Sign-in ended. 1 visitor signed in and is in your contacts with a follow-up.",
+      "endError": "We couldn't end sign-in. Try again."
     },
     "page": {
       "title": "Ask {{name}} a question",

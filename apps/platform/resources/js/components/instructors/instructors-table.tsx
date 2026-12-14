@@ -142,7 +142,13 @@ export function InstructorsTable({
                                     {row.rating ?? t('instructors.noRating')}
                                 </td>
                                 <td className={cn(td, 'text-muted-foreground')}>
-                                    {row.price ?? t('instructors.noPrice')}
+                                    {row.price === null
+                                        ? t('instructors.noPrice')
+                                        : new Intl.NumberFormat(i18n.language, {
+                                              style: 'currency',
+                                              currency: 'USD',
+                                              maximumFractionDigits: 0,
+                                          }).format(row.price / 100)}
                                 </td>
                                 <td className={td}>
                                     {t(`instructors.statuses.${row.status}`)}

@@ -79,7 +79,7 @@ describe('listing posts (B10.2: MLS photos within the licence terms)', function 
         $uuid = ($this->listing)('HAR-L1')->uuid;
 
         $draft = $this->getJson("/api/v1/listings/{$uuid}/post")->assertOk()->json('data');
-        expect($draft['caption'])->toBe('Just listed: 2418 Willow Bend Dr, Katy, TX 77494, Katy. $489,000 · 4 bd · 3 ba · 2,850 sq ft')
+        expect($draft['caption'])->toBe('Under contract: 2418 Willow Bend Dr, Katy, TX 77494. 4 bd · 3 ba · 2,850 sq ft')
             ->and($draft['photos'])->toHaveCount(4)->and($draft['max_photos'])->toBe(4)->and($draft['chosen'])->toHaveCount(4)
             ->and($draft['attribution'])->toBe('Listing courtesy of Lone Star Realty. Source: HAR MLS.')
             ->and($draft['saved_at'])->toBeNull();

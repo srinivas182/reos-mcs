@@ -14,6 +14,7 @@ use App\Practice\PracticeAccess;
 use App\Practice\PracticeCoach;
 use App\Practice\Readiness;
 use App\Practice\SpeedRounds;
+use App\Practice\StudyPlans;
 use App\Practice\Tests;
 use App\Practice\WeeklyReports;
 use Carbon\CarbonImmutable;
@@ -102,7 +103,7 @@ final class PracticePageController extends Controller
     {
         $access->allow($user);
         $week = $request->query('week');
-        $monday = WeeklyReports::weekOf(is_string($week) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $week) === 1 ? CarbonImmutable::parse($week) : null);
+        $monday = WeeklyReports::weekOf(is_string($week) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $week) === 1 ? CarbonImmutable::parse($week, StudyPlans::TIMEZONE) : null);
 
         return Inertia::render('practice/progress', ['report' => $reports->for($user, $monday), 'shares' => $reports->shares($user, $monday), 'this_week' => WeeklyReports::weekOf()->toDateString()]);
     }

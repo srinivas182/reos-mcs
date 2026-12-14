@@ -114,7 +114,7 @@ describe('the MLS feeds (B10.1)', function () {
             ->and(MlsFeed::query()->where('integration', 'mls-har')->sole())->source->toBe('simulator')->synced_at->not->toBeNull();
 
         $listing = MlsListing::query()->where('listing_key', 'HAR-L1')->sole();
-        expect($listing)->status->toBe('active')->list_price->toBe(489000)->bedrooms->toBe(4)->list_office_name->toBe('Lone Star Realty')
+        expect($listing)->status->toBe('under_contract')->list_price->toBe(425000)->bedrooms->toBe(4)->list_office_name->toBe('Lone Star Realty')
             ->and($listing->photos)->toHaveCount(4)
             ->and($listing->photos[0]['caption'])->toBe('Front');
 
@@ -273,9 +273,9 @@ describe('My listings (B10.1)', function () {
         expect($data['candidates'])->toBe([])
             ->and($data['sample'])->toBeTrue()
             ->and($data['synced_at'])->not->toBeNull()
-            ->and(array_column($data['listings'], 'status'))->toBe(['coming_soon', 'active', 'pending', 'closed'])
+            ->and(array_column($data['listings'], 'status'))->toBe(['active', 'under_contract', 'pending', 'closed'])
             ->and(array_column($data['listings'], 'role'))->toBe(['list', 'list', 'co_list', 'list'])
-            ->and($data['listings'][1])->toMatchArray(['address' => '2418 Willow Bend Dr, Katy, TX 77494', 'price' => 489000, 'beds' => 4, 'baths' => 3.0, 'days_on_market' => 12, 'short_name' => 'HAR', 'can_post' => true])
+            ->and($data['listings'][1])->toMatchArray(['address' => '2418 Willow Bend Dr, Katy, TX 77494', 'price' => 425000, 'beds' => 4, 'baths' => 3.0, 'days_on_market' => 12, 'short_name' => 'HAR', 'can_post' => true])
             ->and($data['listings'][1]['photos'])->toHaveCount(4)
             ->and($data['listings'][1]['attribution'])->toBe('Listing courtesy of Lone Star Realty. Source: HAR MLS.')
             ->and($data['listings'][1]['open_house'])->toMatchArray(['kind' => 'public'])

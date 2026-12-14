@@ -52,7 +52,7 @@ final class LearnController extends Controller
      */
     public function courses(#[CurrentUser] User $user, Learning $learning): JsonResponse
     {
-        return response()->json(['state' => $learning->state($user), 'data' => $learning->courses($user)]);
+        return response()->json(['state' => $learning->state($user), 'data' => $learning->courses($user, forRole: true)]);
     }
 
     /**

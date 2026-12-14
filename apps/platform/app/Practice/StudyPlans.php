@@ -133,8 +133,13 @@ final readonly class StudyPlans
         $progress = LessonProgress::query()->where('user_id', $user->id)->get()->keyBy('lesson_id');
         $queue = [];
 
+        $language = $user->locale->value;
+
         foreach ($courses as $course) {
-            foreach ($course['lessons'] as $lesson) {
+            // Only lessons in the language they learn in (S23.4, B024); a course with none in it keeps all of its lessons.
+            $own = array_filter($course['lessons'], static fn (array $l): bool => $l['language'] === $language);
+
+            foreach ($own === [] ? $course['lessons'] : $own as $lesson) {
                 if ($lesson['locked'] || $lesson['done']) {
                     continue;
                 }

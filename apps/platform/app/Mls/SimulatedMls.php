@@ -133,7 +133,8 @@ final readonly class SimulatedMls implements ResoSource
      * Demo data per dataset: offices [name, city]; members [name, TREC licence,
      * office]; listings [street, city, zip, StandardStatus, price, beds,
      * baths, living area, list agent, co-list agent, sub-type, days listed,
-     * latitude, longitude] (sold ones closed 35 days after listing);
+     * latitude, longitude] (sold ones closed 35 days after listing). James's
+     * listings match his demo deals (S23.4, B030): same price and status;
      * open houses [listing, days ahead, start, end, type].
      */
     private const DATA = [
@@ -141,9 +142,9 @@ final readonly class SimulatedMls implements ResoSource
             'offices' => [1 => ['Lone Star Realty', 'Katy'], 2 => ['Bayou City Homes', 'Houston']],
             'members' => [1 => ['James Miller', '0798765', 1], 2 => ['Dana Brooks', '0711111', 1], 3 => ['Linda Park', '9012345', 1], 4 => ['Maria Lopez', '0722222', 2]],
             'listings' => [
-                1 => ['2418 Willow Bend Dr', 'Katy', '77494', 'Active', 489_000, 4, 3.0, 2850, 1, null, 'Single Family Residence', 12, 29.7858, -95.8245],
-                2 => ['1107 Cypress Glen Ct', 'Katy', '77450', 'Coming Soon', 365_000, 3, 2.0, 1940, 1, null, 'Single Family Residence', 2, 29.7702, -95.7489],
-                3 => ['5520 Heron Lake Ln', 'Houston', '77041', 'Pending', 412_500, 4, 2.5, 2410, 2, 1, 'Single Family Residence', 34, 29.8611, -95.5869],
+                1 => ['2418 Willow Bend Dr', 'Katy', '77494', 'Active Under Contract', 425_000, 4, 3.0, 2850, 1, null, 'Single Family Residence', 12, 29.7858, -95.8245],
+                2 => ['1107 Cypress Glen Ct', 'Katy', '77450', 'Active', 389_000, 3, 2.0, 1940, 1, null, 'Single Family Residence', 44, 29.7702, -95.7489],
+                3 => ['5520 Heron Lake Ln', 'Houston', '77041', 'Pending', 512_000, 4, 2.5, 2410, 2, 1, 'Single Family Residence', 34, 29.8611, -95.5869],
                 4 => ['803 Magnolia Trace', 'Katy', '77449', 'Closed', 338_000, 3, 2.0, 1780, 1, null, 'Single Family Residence', 80, 29.8126, -95.802],
                 5 => ['9150 Briar Forest Dr #12', 'Houston', '77063', 'Active', 275_000, 2, 2.0, 1320, 4, null, 'Condominium', 21, 29.7488, -95.5228],
                 6 => ['31 Sable Oak Ct', 'Fulshear', '77441', 'Active Under Contract', 615_000, 5, 4.0, 3720, 2, null, 'Single Family Residence', 18, 29.693, -95.8977],

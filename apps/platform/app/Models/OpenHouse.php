@@ -21,17 +21,18 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string $code
  * @property CarbonImmutable $starts_at
  * @property CarbonImmutable $ends_at
+ * @property CarbonImmutable|null $ended_at
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read User $user
  */
 final class OpenHouse extends Model
 {
-    protected $fillable = ['uuid', 'user_id', 'organisation_id', 'address', 'city', 'code', 'starts_at', 'ends_at'];
+    protected $fillable = ['uuid', 'user_id', 'organisation_id', 'address', 'city', 'code', 'starts_at', 'ends_at', 'ended_at'];
 
     protected function casts(): array
     {
-        return ['starts_at' => 'immutable_datetime', 'ends_at' => 'immutable_datetime'];
+        return ['starts_at' => 'immutable_datetime', 'ends_at' => 'immutable_datetime', 'ended_at' => 'immutable_datetime'];
     }
 
     /** @return BelongsTo<User, $this> */

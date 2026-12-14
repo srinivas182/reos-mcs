@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { Head, router } from '@inertiajs/react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -20,6 +21,22 @@ import {
  * journey screens 5, 11 and 12): agents' questions (waiting and answered)
  * with the AI draft, stats, and the knowledge it answers from.
  */
+/** Reply time in words people read at a glance (S23.4, B057): minutes, hours or days. */
+function replyTime(t: TFunction, minutes: number): string {
+    if (minutes < 90) {
+        return t('virtualBroker.broker.stats.minutes', { count: minutes });
+    }
+    if (minutes < 36 * 60) {
+        return t('virtualBroker.broker.stats.hours', {
+            count: Math.round(minutes / 60),
+        });
+    }
+
+    return t('virtualBroker.broker.stats.days', {
+        count: Math.round(minutes / 1440),
+    });
+}
+
 export default function BrokerVirtualBrokerPage({
     broker,
     open,
@@ -65,9 +82,7 @@ export default function BrokerVirtualBrokerPage({
                             t('virtualBroker.broker.stats.reply'),
                             broker.stats.reply_minutes === null
                                 ? '—'
-                                : t('virtualBroker.broker.stats.minutes', {
-                                      count: broker.stats.reply_minutes,
-                                  }),
+                                : replyTime(t, broker.stats.reply_minutes),
                         ],
                     ].map(([label, value]) => (
                         <div

@@ -48,6 +48,7 @@ beforeEach(function () {
 it('submits a batch and shows TREC’s status (the done-when)', function () {
     $james = schoolCeDone($this->james, $this->course, '2026-11-10');
     $dana = schoolCeDone($this->dana, $this->course, '2026-11-12');
+    $this->school->forceFill(['school_settings' => ['ce_authority' => true]])->save();
 
     $report = $this->actingAs($this->paul, 'sanctum')->postJson('/api/v1/school/ce-reports', ['from_on' => '2026-11-01', 'to_on' => '2026-11-24', 'method' => 'reos', 'authorised' => true])
         ->assertCreated()->assertJsonPath('data.status', 'reported')->assertJsonPath('data.trec_status', 'partly_rejected')->json('data');

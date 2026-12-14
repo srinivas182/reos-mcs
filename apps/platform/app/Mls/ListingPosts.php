@@ -107,8 +107,8 @@ final readonly class ListingPosts
         ]);
 
         return self::line('listings.post.suggestion.'.($view['status'] === 'coming_soon' ? 'comingSoon' : ($view['status'] === 'active' ? 'active' : 'contract')), [
-            'address' => $view['address'],
-            'city' => $view['city'] ?? '',
+            // The MLS address often ends with the city already (S23.4, B030): name it once.
+            'place' => $view['city'] === null || $view['city'] === '' || str_contains($view['address'], $view['city']) ? $view['address'] : $view['address'].', '.$view['city'],
             'price' => $view['price'] === null ? '' : '$'.number_format($view['price']),
             'facts' => implode(' · ', $facts),
         ]);

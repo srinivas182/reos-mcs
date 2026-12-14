@@ -33,7 +33,7 @@ export function SubmitReport({
         method: 'file',
         authorised: false,
     });
-    const canReos = reos !== 'unavailable';
+    const canReos = reos !== 'unavailable' && reos !== 'needs_authority';
 
     return (
         <form
@@ -122,7 +122,9 @@ export function SubmitReport({
                         <span className="block text-muted-foreground">
                             {reos === 'unavailable'
                                 ? t('ce.reports.submit.reosUnavailable')
-                                : t('ce.reports.submit.reosHint')}
+                                : reos === 'needs_authority'
+                                  ? t('ce.reports.submit.reosNeedsAuthority')
+                                  : t('ce.reports.submit.reosHint')}
                             {reos === 'simulated'
                                 ? ` ${t('ce.reports.submit.reosSimulated')}`
                                 : null}

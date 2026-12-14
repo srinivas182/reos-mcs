@@ -61,16 +61,15 @@ export default function CertificatePage({
                         </Button>
                     }
                     actions={
-                        certificate.issued ? (
-                            <Button
-                                variant="outline"
-                                className="print:hidden"
-                                onClick={() => window.print()}
-                            >
-                                <Printer aria-hidden />
-                                {t('ce.wallet.certificate.print')}
-                            </Button>
-                        ) : undefined
+                        // A record can always be printed (S23.4, B035); the text below says whether TREC has it yet.
+                        <Button
+                            variant="outline"
+                            className="print:hidden"
+                            onClick={() => window.print()}
+                        >
+                            <Printer aria-hidden />
+                            {t('ce.wallet.certificate.print')}
+                        </Button>
                     }
                 />
                 <section

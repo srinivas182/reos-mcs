@@ -61,7 +61,7 @@ export default function OpenHousesScreen() {
           icon={DoorOpen}
           tone={h.open ? 'success' : 'info'}
           title={h.city ? `${h.address}, ${h.city}` : h.address}
-          subtitle={`${when.format(new Date(h.starts_at))} · ${h.open ? t('leads.openHouse.open') : t('leads.openHouse.closed')} · ${t('leads.openHouse.visits', { count: h.visits })}`}
+          subtitle={`${when.format(new Date(h.starts_at))} · ${h.state === 'upcoming' ? t('leads.openHouse.upcoming', { when: when.format(new Date(h.opens_at)) }) : h.open ? t('leads.openHouse.open') : t('leads.openHouse.ended')} · ${t('leads.openHouse.visits', { count: h.visits })}`}
           onPress={() => router.push({ pathname: '/open-houses/[id]', params: { id: h.id } })}
         />
       ))}

@@ -15,6 +15,7 @@ use App\Models\StudyTask;
 use App\Models\TestAttempt;
 use App\Models\User;
 use App\Practice\StudyPlans;
+use App\Practice\Tests;
 use App\Services\Content\Courses;
 use App\Services\Content\Lessons;
 use Carbon\CarbonImmutable;
@@ -105,6 +106,16 @@ describe('the Texas diagnostic (decision 4)', function () {
             ->assertJsonPath('data.feedback.correct', true)->assertJsonPath('data.feedback.source', $question->source);
     });
 
+    it('leaves unanswered practice questions out of the score and readiness (S23.4, B012)', function () {
+        $this->actingAs($this->sofia)->post('/practice/tests', ['kind' => 'topic', 'topic' => 'math']);
+        $attempt = TestAttempt::query()->sole();
+        $question = QuizQuestion::query()->findOrFail($attempt->question_ids[0]);
+        $this->putJson("/practice/attempts/{$attempt->id}/answers/{$question->id}", ['choice' => $question->correct_option])->assertOk();
+
+        $done = app(Tests::class)->submit($attempt->refresh());
+        expect($done->by_topic)->toBe(['math' => ['correct' => 1, 'total' => 1]])->and($done->score)->toBe(100);
+    });
+
     it('is for candidates only', function () {
         $agent = User::factory()->withRole(Role::Agent)->create();
 
@@ -189,4 +200,17 @@ describe('the study plan and Today, the A8.3 done-when', function () {
         expect($task->refresh()->day->toDateString())->toBe('2026-11-26');
         expect(CalendarEvent::query()->where('kind', 'study')->orderBy('starts_at')->first()?->starts_at->setTimezone(StudyPlans::TIMEZONE)->format('H:i'))->toBe('07:00');
     });
+});
+
+it('plans only lessons in the language Sofia learns in (S23.4, B024)', function () {
+    $course = Lesson::query()->findOrFail($this->first->id)->course;
+    $spanish = app(Lessons::class)->create($course, ['title' => 'Representación y divulgación'], $this->ops);
+    app(Lessons::class)->update($spanish, ['body' => 'Cuerpo.'], $this->ops);
+    $spanish->forceFill(['language' => 'es', 'minutes' => 15, 'review_status' => null])->save();
+
+    $ids = array_column(app(StudyPlans::class)->queue($this->sofia), 'lesson');
+    expect($ids)->not->toContain($spanish->id)->and($ids)->toContain($this->first->id);
+
+    $this->sofia->forceFill(['locale' => 'es'])->save();
+    expect(array_column(app(StudyPlans::class)->queue($this->sofia->refresh()), 'lesson'))->not->toContain($this->first->id);
 });

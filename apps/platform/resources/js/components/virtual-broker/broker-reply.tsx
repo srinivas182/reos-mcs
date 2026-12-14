@@ -24,13 +24,19 @@ export function BrokerReply({
     busy?: boolean;
 }) {
     const { t, i18n } = useTranslation();
-    const [text, setText] = useState(question.answer);
-    const [add, setAdd] = useState(true);
+    // A draft without sources is the "couldn't find this" note (S23.4, B051):
+    // start empty, so it can't go out as a Confirmed answer or into the FAQ.
+    const noDraft = question.sources.length === 0;
+    const [text, setText] = useState(noDraft ? '' : question.answer);
+    const [add, setAdd] = useState(!noDraft);
+    const overdue =
+        question.due_at !== null && new Date(question.due_at) < new Date();
     const due = question.due_at
         ? new Intl.DateTimeFormat(i18n.language, {
               weekday: 'short',
               hour: 'numeric',
               minute: '2-digit',
+              timeZoneName: 'short',
           }).format(new Date(question.due_at))
         : null;
     const changed = text.trim() !== question.answer.trim();
@@ -46,6 +52,11 @@ export function BrokerReply({
                     {due
                         ? ` · ${t('virtualBroker.broker.replyBy', { time: due })}`
                         : ''}
+                    {overdue ? (
+                        <span className="font-semibold text-reos-tone-danger-fg">
+                            {` · ${t('virtualBroker.broker.overdue')}`}
+                        </span>
+                    ) : null}
                 </p>
                 <h2 className="text-lg font-semibold">{question.question}</h2>
                 {question.deal ? (
@@ -69,9 +80,13 @@ export function BrokerReply({
                     maxLength={4000}
                 />
                 <p className="text-sm text-muted-foreground">
-                    {changed
-                        ? t('virtualBroker.broker.willCorrect')
-                        : t('virtualBroker.broker.willConfirm')}
+                    {noDraft
+                        ? t('virtualBroker.broker.noDraft', {
+                              agent: question.agent,
+                          })
+                        : changed
+                          ? t('virtualBroker.broker.willCorrect')
+                          : t('virtualBroker.broker.willConfirm')}
                 </p>
             </div>
             <SourcesList sources={question.sources} />

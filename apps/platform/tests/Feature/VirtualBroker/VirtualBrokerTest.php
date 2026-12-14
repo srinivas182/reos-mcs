@@ -137,6 +137,13 @@ describe('the virtual broker (A12.1)', function () {
         expect(BrokerQuestion::query()->where('uuid', $money['id'])->value('status'))->toBe('confirmed');
         $this->post("/organisation/virtual-broker/questions/{$money['id']}/reply", ['answer' => 'Again', 'add_to_knowledge' => false])->assertSessionHasErrors('answer');
 
+        // The "couldn't find this" draft can't go out as Confirmed (S23.4, B051).
+        $none = askBroker($this, 'Xylophone zebra quantum?');
+        expect($none['sources'])->toBe([]);
+        $note = BrokerQuestion::query()->where('uuid', $none['id'])->value('answer');
+        $this->actingAs($this->linda)->post("/organisation/virtual-broker/questions/{$none['id']}/reply", ['answer' => $note, 'add_to_knowledge' => true])->assertSessionHasErrors('answer');
+        expect(BrokerQuestion::query()->where('uuid', $none['id'])->value('status'))->not->toBe('confirmed');
+
         // The FAQ entry can be removed, with Undo.
         $faq = PolicyPassage::query()->where('kind', 'faq')->sole();
         $this->delete("/organisation/virtual-broker/faq/{$faq->id}")->assertRedirect();

@@ -66,9 +66,13 @@ final readonly class CourseBuilder
     public function editable(User $user, Membership $membership): Collection
     {
         $assigned = static fn (Builder $u): Builder => $u->where('users.id', $user->id);
+        // A school admin also sees REOS's courses their instructors review (S23.4, B076).
+        $reosTeachers = $membership->role === Role::SchoolAdmin
+            ? static fn (Builder $u): Builder => $u->whereIn('users.id', self::schoolInstructors($membership->organisation))
+            : $assigned;
 
         return Course::query()
-            ->where(static function (Builder $q) use ($membership, $assigned): void {
+            ->where(static function (Builder $q) use ($membership, $assigned, $reosTeachers): void {
                 $q->where(static function (Builder $own) use ($membership, $assigned): void {
                     $own->where('organisation_id', $membership->organisation->id);
                     if ($membership->role === Role::Instructor) {
@@ -76,7 +80,7 @@ final readonly class CourseBuilder
                     }
                 })
                     // REOS's own courses (Exam success, A9.2f): only for the people assigned to them.
-                    ->orWhere(static fn (Builder $reos): Builder => $reos->whereNull('organisation_id')->whereHas('instructors', $assigned));
+                    ->orWhere(static fn (Builder $reos): Builder => $reos->whereNull('organisation_id')->whereHas('instructors', $reosTeachers));
             })
             ->orderBy('title')
             ->get();
@@ -86,8 +90,11 @@ final readonly class CourseBuilder
     {
         // REOS's own courses (A9.2f) are reviewed by the people assigned as their instructors.
         if ($course->organisation_id === null) {
-            return in_array($membership->role, [Role::SchoolAdmin, Role::Instructor], true)
-                && $course->instructors()->where('users.id', $user->id)->exists();
+            return match ($membership->role) {
+                Role::Instructor => $course->instructors()->where('users.id', $user->id)->exists(),
+                Role::SchoolAdmin => $course->instructors()->where(static fn ($q) => $q->where('users.id', $user->id)->orWhereIn('users.id', self::schoolInstructors($membership->organisation)))->exists(),
+                default => false,
+            };
         }
 
         if ($course->organisation_id !== $membership->organisation->id) {
@@ -291,5 +298,16 @@ final readonly class CourseBuilder
     public function hoursLocked(Course $course): bool
     {
         return $course->type->needsApproval() && $course->approvals->contains(static fn ($a): bool => $a->valid());
+    }
+
+    /** The school's instructors, as a subquery of user ids. */
+    private static function schoolInstructors(Organisation $school): \Illuminate\Database\Query\Builder
+    {
+        return DB::table('model_has_roles')
+            ->join('roles', 'roles.id', '=', 'model_has_roles.role_id')
+            ->where('roles.name', Role::Instructor->value)
+            ->where('model_has_roles.model_type', (new User)->getMorphClass())
+            ->where('model_has_roles.organisation_id', $school->id)
+            ->select('model_has_roles.model_id');
     }
 }

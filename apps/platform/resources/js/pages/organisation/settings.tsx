@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { Head, Link } from '@inertiajs/react';
 import { UserPlus } from 'lucide-react';
 import { useState } from 'react';
@@ -61,6 +62,20 @@ const card = 'rounded-reos-lg border border-border bg-card p-5';
  * November 2026), edited on Branding and domain. Invite admins opens the
  * invite sheet (A4.3a); changing permissions comes later.
  */
+/** What a person's role covers when it isn't limited to a team (S23.4, B050). */
+function roleScope(t: TFunction, role: string): string {
+    switch (role) {
+        case 'mentor':
+            return t('brokerageSettings.scopes.mentor');
+        case 'instructor':
+            return t('brokerageSettings.scopes.instructor');
+        case 'provider':
+            return t('brokerageSettings.scopes.provider');
+        default:
+            return t('brokerageSettings.everything');
+    }
+}
+
 export default function BrokerageSettings({
     tenant,
     domain,
@@ -115,7 +130,7 @@ export default function BrokerageSettings({
                     >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                             <h2 id="people-title" className="font-semibold">
-                                {t('brokerageSettings.people')}
+                                {t('brokerageSettings.admins')}
                             </h2>
                             <Button
                                 variant="outline"
@@ -170,8 +185,9 @@ export default function BrokerageSettings({
                                                 </td>
                                                 <td className="px-2 py-2">
                                                     {person.scope ??
-                                                        t(
-                                                            'brokerageSettings.everything',
+                                                        roleScope(
+                                                            t,
+                                                            person.role,
                                                         )}
                                                 </td>
                                                 <td className="px-2 py-2">

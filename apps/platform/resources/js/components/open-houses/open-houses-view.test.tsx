@@ -14,6 +14,7 @@ const render = (ui: ReactElement) =>
 const routes = {
     create: '/open-houses',
     visits: (id: string) => `/open-houses/${id}/visits`,
+    end: (id: string) => `/open-houses/${id}/end`,
     contact: (uuid: string) => `/contacts?contact=${uuid}`,
 };
 const house = (over: Partial<OpenHouse> = {}): OpenHouse => ({
@@ -23,6 +24,8 @@ const house = (over: Partial<OpenHouse> = {}): OpenHouse => ({
     starts_at: '2026-11-28T13:00:00-06:00',
     ends_at: '2026-11-28T16:00:00-06:00',
     open: true,
+    state: 'open',
+    opens_at: '2026-11-28T12:00:00-06:00',
     url: 'https://realpod.app/open-house/K7M2XQ9P',
     qr_url: '/open-house/K7M2XQ9P/qr.svg',
     visits: 0,
@@ -88,6 +91,7 @@ describe('Open houses (B14.3a)', () => {
                         id: 'h0',
                         address: '88 Oak Ridge Dr',
                         open: false,
+                        state: 'ended',
                         visits: 1,
                     }),
                 ]}

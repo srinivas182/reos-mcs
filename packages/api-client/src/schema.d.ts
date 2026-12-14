@@ -5383,6 +5383,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/open-houses/{openHouse}/end": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * End sign-in
+         * @description Closes the sign-in link and QR code now. Visitors who signed in stay, with their contacts and follow-ups.
+         */
+        post: operations["open-houses.end"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/organisation/oversight": {
         parameters: {
             query?: never;
@@ -28677,6 +28697,9 @@ export interface operations {
                             starts_at: string;
                             ends_at: string;
                             open: boolean;
+                            /** @enum {string} */
+                            state: "upcoming" | "open" | "ended";
+                            opens_at: string;
                             url: string;
                             qr_url: string;
                             visits: number;
@@ -28713,6 +28736,9 @@ export interface operations {
                             starts_at: string;
                             ends_at: string;
                             open: boolean;
+                            /** @enum {string} */
+                            state: "upcoming" | "open" | "ended";
+                            opens_at: string;
                             url: string;
                             qr_url: string;
                             visits: number;
@@ -28803,6 +28829,55 @@ export interface operations {
             };
             401: components["responses"]["AuthenticationException"];
             422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "open-houses.end": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                openHouse: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            address: string;
+                            city: string | null;
+                            starts_at: string;
+                            ends_at: string;
+                            open: boolean;
+                            /** @enum {string} */
+                            state: "upcoming" | "open" | "ended";
+                            opens_at: string;
+                            url: string;
+                            qr_url: string;
+                            visits: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
             /** @description Too many requests */
             429: {
                 headers: {
