@@ -181,3 +181,18 @@ That covers bugs B001–B004 and B006, and the silent-save symptoms in B023, B02
 ### Journey screens
 
 No screen changes.
+## S23.4b QA round 1 fixes, part 2: demo data
+
+### As built
+- **B008:** Sofia Reyes is seeded as onboarded (become-an-agent path, 7 pm reminder), so she lands on her dashboard and not the three quick questions. Her classmates are onboarded too.
+- **B009:** the plan page's "days to exam" uses `Readiness::examOn()` (the booked date, else the 15th of the exam month), the same date the dashboard uses.
+- **B028:** deal commissions are dollar amounts ($12,750 and so on, 3% of the price), not the rate "3".
+- **B018:** Dr. Rachel Hughes has a 1-on-1 offer: weekday hours 9–12 and 1–5 Texas time, $35 for 30 minutes and $60 for 60, in English and Spanish.
+- **B036:** Dana Brooks's mentoring is included for Lone Star agents (the brokerage sets $0), and she has the same weekday hours, so the mentor card and booking page agree and show free times.
+- After this deploys, the preview needs a reseed (see `docs/preview.md`).
+
+### Tests
+- `DemoJourneysTest`: Sofia onboarded, Rachel's and Dana's hours and prices, commission in dollars.
+
+### Journey screens
+No screen layouts change; the data shown on candidate Today/Plan, Instructors (Book a session), My mentor and agent Deals now matches.

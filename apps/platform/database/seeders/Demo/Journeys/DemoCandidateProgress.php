@@ -6,6 +6,7 @@ namespace Database\Seeders\Demo\Journeys;
 
 use App\Billing\Entitlements;
 use App\Billing\EntitlementSource;
+use App\Enums\OnboardingPath;
 use App\Models\CourseProgress;
 use App\Models\Lesson;
 use App\Models\LessonProgress;
@@ -55,7 +56,8 @@ final readonly class DemoCandidateProgress
         }
 
         $today = CarbonImmutable::today('America/Chicago');
-        $sofia->forceFill(['target_state' => 'TX', 'exam_month' => $today->addMonths(3)->startOfMonth()->toDateString(), 'minutes_per_day' => 30])->save();
+        // Setup done (S23.4, B008): she lands on her dashboard, not the three quick questions.
+        $sofia->forceFill(['target_state' => 'TX', 'exam_month' => $today->addMonths(3)->startOfMonth()->toDateString(), 'minutes_per_day' => 30, 'onboarding_path' => OnboardingPath::BecomeAgent->value, 'reminder_time' => '19:00', 'onboarded_at' => $today->subDays(40)])->save();
         // The full package through her school: every qualifying course and test prep.
         $this->entitlements->grant($sofia, ['learn.qualifying', 'learn.test_prep'], EntitlementSource::Admin, null, 'TX');
 
@@ -167,7 +169,7 @@ final readonly class DemoCandidateProgress
                 continue;
             }
 
-            $classmate->forceFill(['target_state' => 'TX', 'exam_month' => $today->addMonths(2 + $n)->startOfMonth()->toDateString(), 'minutes_per_day' => 20])->save();
+            $classmate->forceFill(['target_state' => 'TX', 'exam_month' => $today->addMonths(2 + $n)->startOfMonth()->toDateString(), 'minutes_per_day' => 20, 'onboarding_path' => OnboardingPath::BecomeAgent->value, 'onboarded_at' => $today->subDays(30)])->save();
             $this->entitlements->grant($classmate, ['learn.qualifying', 'learn.test_prep'], EntitlementSource::Admin, null, 'TX');
 
             foreach ([16, 11, 6, 2] as $k => $daysAgo) {

@@ -14,8 +14,11 @@ use App\Models\InstructorQuestion;
 use App\Models\Organisation;
 use App\Models\SessionBooking;
 use App\Models\User;
+use App\Sessions\SessionBookings;
+use App\Tenancy\Tenancy;
 use App\Video\Classes\LiveClasses;
 use Carbon\CarbonImmutable;
+use Database\Seeders\Demo\DemoMentoring;
 use Database\Seeders\Demo\Personas;
 use Illuminate\Support\Str;
 use Throwable;
@@ -50,6 +53,11 @@ final readonly class DemoTeaching
         if ($rachel === null || $paul === null || $sofia === null || $school === null || InstructorQuestion::query()->exists()) {
             return;
         }
+
+        // Rachel takes 1-on-1 bookings (S23.4, B018): listed under Instructors with free times.
+        app(Tenancy::class)->run($school->id, static fn () => app(SessionBookings::class)->saveOffer($rachel, DemoMentoring::offer(
+            'Licensed Texas broker and TREC-approved instructor. I help candidates with agency, contracts and the math on the state exam.', ['Agency', 'Contracts', 'Exam math'], 3500, 6000,
+        )));
 
         $today = CarbonImmutable::now('America/Chicago');
         $jordan = DemoCast::user('Jordan Lee', DemoCast::LEARNER_DOMAIN);
