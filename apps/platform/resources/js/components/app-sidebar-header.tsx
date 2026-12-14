@@ -38,7 +38,7 @@ export function AppSidebarHeader() {
     return (
         <header className="flex min-h-16 shrink-0 items-center gap-3 border-b border-border bg-card px-4 md:px-6 print:hidden">
             <SidebarTrigger
-                className="size-12 md:hidden"
+                className="size-12 lg:hidden"
                 aria-label={t('nav.openMenu')}
             />
 
@@ -47,7 +47,7 @@ export function AppSidebarHeader() {
                     action={learn().url}
                     method="get"
                     role="search"
-                    className="hidden max-w-md flex-1 md:block"
+                    className="hidden max-w-md flex-1 sm:block"
                 >
                     <label htmlFor="top-search" className="sr-only">
                         {t('nav.search')}

@@ -8,6 +8,7 @@ import {
     results as openResults,
 } from '@/routes/practice';
 import type { ChallengeBoard } from './types';
+import { copyText } from '@/lib/copy-text';
 
 /**
  * One challenge (screen 52, A9.3b): who sent it, the share link to copy,
@@ -83,9 +84,9 @@ export function ChallengeCard({
                         <Button
                             variant="outline"
                             onClick={() =>
-                                void navigator.clipboard
-                                    ?.writeText(challenge.link)
-                                    .then(() => setCopied(true))
+                                void copyText(challenge.link).then(() =>
+                                    setCopied(true),
+                                )
                             }
                         >
                             <Copy aria-hidden />

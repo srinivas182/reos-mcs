@@ -50,16 +50,33 @@ function useDate() {
 export function SignalList({
     signals,
     settings,
+    lastActive,
 }: {
     signals: OversightSignal[];
     settings: OversightBoardData['settings'];
+    lastActive?: string | null;
 }) {
     const { t } = useTranslation();
     const label = (s: OversightSignal): string => {
         switch (s) {
             case 'quiet':
+                // The real number of days, or that they haven't started (S23.4, B055).
+                if (lastActive === null) {
+                    return t('brokerage.oversight.signals.neverActive');
+                }
+
                 return t('brokerage.oversight.signals.quiet', {
-                    days: settings.quiet_days,
+                    days:
+                        lastActive === undefined
+                            ? settings.quiet_days
+                            : Math.max(
+                                  settings.quiet_days,
+                                  Math.floor(
+                                      (Date.now() -
+                                          new Date(lastActive).getTime()) /
+                                          86_400_000,
+                                  ),
+                              ),
                 });
             case 'no_deal':
                 return t('brokerage.oversight.signals.no_deal', {
@@ -141,7 +158,11 @@ function AgentRow({
                 </Button>
             </div>
             {agent.signals.length > 0 ? (
-                <SignalList signals={agent.signals} settings={settings} />
+                <SignalList
+                    signals={agent.signals}
+                    settings={settings}
+                    lastActive={agent.last_active}
+                />
             ) : null}
         </li>
     );
@@ -424,7 +445,11 @@ export function OversightProfileView({
     return (
         <div className="space-y-6">
             {a.signals.length > 0 ? (
-                <SignalList signals={a.signals} settings={settings} />
+                <SignalList
+                    signals={a.signals}
+                    settings={settings}
+                    lastActive={a.last_active}
+                />
             ) : null}
             <div className="grid gap-4 md:grid-cols-2">
                 <section aria-labelledby={`${ids}-month`} className={card}>

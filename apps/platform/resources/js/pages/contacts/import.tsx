@@ -1,5 +1,5 @@
 import { Head, Link, router, useForm } from '@inertiajs/react';
-import { FileUp, History } from 'lucide-react';
+import { Download, FileUp, History } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { EmptyState } from '@/components/empty-state';
@@ -67,6 +67,11 @@ type Props = {
 const th = 'px-3 py-2 text-left font-medium';
 const td = 'px-3 py-3';
 
+/** A CSV to start from: the columns RealPod reads, with one example row. */
+const templateHref = `data:text/csv;charset=utf-8,${encodeURIComponent(
+    'First name,Last name,Email,Phone,Stage,Tags\r\nMaria,Lopez,maria.lopez@example.com,+1 832 555 0123,Lead,"Buyer, Katy"\r\n',
+)}`;
+
 /**
  * CSV import, the last resort (screen 13, B8.3b): upload, match the
  * columns, check who is new and who joins a contact already there, import,
@@ -128,6 +133,22 @@ export default function ContactImportPage({
                         <p className="text-sm text-muted-foreground">
                             {t('crm.import.upload.hint', { max: maxRows })}
                         </p>
+                        {/* What RealPod reads, and a file to start from (S23.4, B044). */}
+                        <p className="text-sm text-muted-foreground">
+                            {t('crm.import.upload.columns', {
+                                columns: fields
+                                    .map((f) => t(`crm.import.fields.${f}`))
+                                    .join(', '),
+                            })}
+                        </p>
+                        <a
+                            href={templateHref}
+                            download="realpod-contacts.csv"
+                            className="inline-flex min-h-12 items-center gap-2 text-base font-semibold text-primary underline-offset-4 hover:underline"
+                        >
+                            <Download aria-hidden className="size-5" />
+                            {t('crm.import.upload.template')}
+                        </a>
                         <InputError message={file.errors.file} />
                         <Button
                             type="submit"

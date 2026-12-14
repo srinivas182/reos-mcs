@@ -3,6 +3,7 @@ import { Link, usePage } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BrandMark } from '@/components/brand-mark';
+import { PreviewBanner } from '@/components/preview-banner';
 import { AUDIENCES, PublicHeader } from '@/components/public-header';
 import { useAppearance } from '@/hooks/use-appearance';
 import { liveStateWording } from '@/lib/live-states';
@@ -23,6 +24,8 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
 
     return (
         <div className="flex min-h-dvh flex-col bg-background text-foreground">
+            {/* On every page of the preview, public pages too (S23.4, B040). */}
+            <PreviewBanner />
             <PublicHeader
                 name={name}
                 signedIn={Boolean(auth.user)}

@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 
-const MOBILE_BREAKPOINT = 768;
+// The sidebar folds into a menu below 1024 px (S23.4, B020).
+const MOBILE_BREAKPOINT = 1024;
 
 const mql =
     typeof window === 'undefined'

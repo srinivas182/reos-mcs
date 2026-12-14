@@ -56,6 +56,11 @@ describe('the licence journey (A10.3a, screen 16)', function () {
             ->exam_on->toDateString()->toBe('2026-12-14')->reason->toBe('exam_booked');
 
         $this->putJson('/api/v1/licence-journey/kit/id', ['done' => true])->assertOk()->assertJsonPath('data.kit.items.0', ['key' => 'id', 'done' => true]);
+
+        // Cleared, the dashboard's estimate shows again (S23.4, B019).
+        $this->ana->forceFill(['exam_month' => '2027-03-01'])->save();
+        $this->putJson('/api/v1/licence-journey/exam', ['exam_on' => null])->assertOk()
+            ->assertJsonPath('data.exam.on', null)->assertJsonPath('data.exam.estimated', '2027-03-15');
         $this->putJson('/api/v1/licence-journey/kit/snacks', ['done' => true])->assertUnprocessable();
     });
 

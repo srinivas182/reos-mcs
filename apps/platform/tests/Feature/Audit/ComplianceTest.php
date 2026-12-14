@@ -51,7 +51,8 @@ describe('see my data', function () {
         Notification::assertSentTo($rosa, PrivacyRequestUpdated::class, function (PrivacyRequestUpdated $n) use (&$link) {
             $link = (string) $n->downloadLink;
 
-            return $n->downloadLink !== null;
+            // The inbox opens the download as well as the email (S23.4, B047).
+            return $n->downloadLink !== null && $n->inbox($n)['url'] === $n->downloadLink;
         });
 
         $this->actingAs($rosa)->get($link)->assertOk()->assertHeader('Content-Type', 'application/json');

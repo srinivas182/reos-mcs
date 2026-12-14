@@ -445,6 +445,8 @@ Route::middleware(['auth', 'verified', EnsureOnboarded::class])->group(function 
         Route::post('{contact}/tasks', 'task')->whereUuid('contact')->middleware('throttle:60,1,contacts-tasks')->name('tasks.store');
         Route::post('{contact}/insight', 'insight')->whereUuid('contact')->middleware('throttle:30,1,contacts-insight')->name('insight');
         Route::post('{contact}/touches', 'touch')->whereUuid('contact')->middleware('throttle:60,1,contacts-touches')->name('touches.store');
+        Route::delete('{contact}', 'destroy')->whereUuid('contact')->middleware('throttle:30,1,contacts-delete')->name('destroy');
+        Route::post('{contact}/restore', 'restore')->whereUuid('contact')->middleware('throttle:30,1,contacts-delete')->name('restore');
     });
 
     // CSV import, the last resort (B8.3b).

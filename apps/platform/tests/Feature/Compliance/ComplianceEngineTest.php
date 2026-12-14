@@ -88,6 +88,12 @@ describe('the compliance engine (B13.1)', function () {
         $this->postJson('/api/v1/compliance/check', ['channel' => 'fax', 'text' => 'x'])->assertUnprocessable();
     });
 
+    it('takes out a whole "guaranteed best price" claim, and asks about "young families" (S23.4, B033, B063)', function () {
+        $text = '#KatyRealEstate Guaranteed best price in Katy!';
+        expect(Wording::fix($text, Wording::find($text)))->toBe('#KatyRealEstate great value in Katy!')
+            ->and(array_column(Wording::unclear('First-time buyers and young families.'), 'phrase'))->toContain('young families');
+    });
+
     it('keeps the public page compliant before it is published', function () {
         $this->actingAs($this->james)->putJson('/api/v1/listings/page', ['published' => true, 'bio' => 'Katy homes, perfect for families.'])->assertUnprocessable()->assertJsonValidationErrors('bio');
         $this->putJson('/api/v1/listings/page', ['published' => true, 'bio' => 'Katy homes, twelve years.'])->assertOk()->assertJsonPath('data.published', true);

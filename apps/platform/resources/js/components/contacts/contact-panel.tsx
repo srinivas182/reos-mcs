@@ -1,5 +1,5 @@
 import { router, useForm } from '@inertiajs/react';
-import { ListChecks, StickyNote, X } from 'lucide-react';
+import { ListChecks, StickyNote, Trash2, X } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { InsightCard } from '@/components/contacts/insight-card';
@@ -11,7 +11,12 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { timeAgo } from '@/lib/time-ago';
-import { insight as askInsight } from '@/routes/contacts';
+import { undoToast } from '@/lib/undo-toast';
+import {
+    insight as askInsight,
+    destroy as deleteContact,
+    restore as restoreContact,
+} from '@/routes/contacts';
 import { store as storeNote } from '@/routes/contacts/notes';
 import { store as storeTask } from '@/routes/contacts/tasks';
 import { store as storeTouch } from '@/routes/contacts/touches';
@@ -48,6 +53,22 @@ export function ContactPanel({ panel, onClose }: Props) {
     const logTouch = (channel: 'call' | 'text', body: string | null) =>
         router.post(storeTouch(contact.id).url, { channel, body }, reload);
 
+    // Delete with Undo, no confirmation (S23.4, B027).
+    const remove = () =>
+        router.delete(deleteContact(contact.id).url, {
+            preserveScroll: true,
+            onSuccess: () =>
+                undoToast({
+                    message: t('crm.contact.deleted', { name: contact.name }),
+                    onUndo: () =>
+                        router.post(
+                            restoreContact(contact.id).url,
+                            {},
+                            { preserveScroll: true },
+                        ),
+                }),
+        });
+
     return (
         <aside
             aria-labelledby="contact-name"
@@ -65,14 +86,26 @@ export function ContactPanel({ panel, onClose }: Props) {
                             : ''}
                     </p>
                 </div>
-                <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label={t('crm.hub.close')}
-                    onClick={onClose}
-                >
-                    <X aria-hidden />
-                </Button>
+                <div className="flex shrink-0 gap-1">
+                    <Button
+                        variant="ghost"
+                        size="icon"
+                        aria-label={t('crm.contact.delete', {
+                            name: contact.name,
+                        })}
+                        onClick={remove}
+                    >
+                        <Trash2 aria-hidden />
+                    </Button>
+                    <Button
+                        variant="ghost"
+                        size="icon"
+                        aria-label={t('crm.hub.close')}
+                        onClick={onClose}
+                    >
+                        <X aria-hidden />
+                    </Button>
+                </div>
             </header>
 
             <div className="flex flex-wrap gap-3">

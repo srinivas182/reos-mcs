@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Authorization\Role;
+use App\Brokerage\Oversight;
 use App\Enums\LicenceStatus;
 use App\Enums\LicenceType;
 use App\Enums\OrganisationType;
@@ -12,6 +13,7 @@ use App\Models\DealDate;
 use App\Models\Licence;
 use App\Models\Organisation;
 use App\Models\User;
+use App\Services\Authorization\Memberships;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
@@ -106,4 +108,12 @@ describe('agent oversight (A16.1)', function () {
         $row = collect($this->getJson('/api/v1/organisation/oversight')->json('data.agents'))->firstWhere('name', 'Priya Shah');
         expect($row['signals'])->toContain('plan_behind');
     });
+});
+
+it('leaves the broker off the agents who may need help (S23.4, B055)', function () {
+    $dana = User::factory()->withRole(Role::Broker, $this->lone)->withRole(Role::Agent, $this->lone)->create(['name' => 'Dana Brooks']);
+    expect(app(Memberships::class)->holdersIn(Role::Agent, $this->lone)->pluck('name')->all())->toContain('Dana Brooks');
+    $agents = app(Oversight::class)->agents($this->lone, null);
+
+    expect($agents->pluck('name')->all())->not->toContain('Dana Brooks')->toContain('James Miller');
 });

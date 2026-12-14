@@ -42,6 +42,9 @@ use Illuminate\Support\Facades\DB;
  */
 final readonly class Reports
 {
+    /** Closings are counted in Texas time: a July 31 evening closing is July's. */
+    public const TIMEZONE = 'America/Chicago';
+
     public const PERIODS = ['this_month', 'last_month', 'this_quarter', 'this_year', 'last_year'];
 
     /** A tool not synced for longer than this is marked, since its numbers may be behind. */
@@ -60,12 +63,13 @@ final readonly class Reports
      */
     public function closings(User $user, string $period = 'this_year', ?CarbonImmutable $now = null): array
     {
-        $now ??= CarbonImmutable::now();
+        // Periods are Texas periods (S23.4, B053).
+        $now ??= CarbonImmutable::now(self::TIMEZONE);
         [$brokerage, $team] = $this->access->scope($user);
         [$from, $to] = self::range($period, $now);
         $agents = $this->oversight->agents($brokerage, $team)->keyBy('id');
         $deals = $this->tenancy->asPlatform(static fn () => Deal::query()->whereIn('user_id', $agents->keys())->where('stage', 'closed')
-            ->whereBetween('closed_at', [$from, $to])->orderBy('closed_at')->limit(5000)
+            ->whereBetween('closed_at', [$from->utc(), $to->utc()])->orderBy('closed_at')->limit(5000)
             ->get(['uuid', 'user_id', 'connection_id', 'source', 'property', 'price', 'closed_at']));
 
         $teams = $this->oversight->teamsOf($agents->values(), $brokerage);
@@ -85,7 +89,8 @@ final readonly class Reports
             $price = $deal->price ?? 0;
             self::add($byAgent, $agent->id, $price);
             self::add($byTeam, $teams[$agent->id] ?? '', $price);
-            self::add($byMonth, $deal->closed_at->format('Y-m'), $price);
+            // Months are Texas months, like the dates shown (S23.4, B053).
+            self::add($byMonth, $deal->closed_at->setTimezone(self::TIMEZONE)->format('Y-m'), $price);
 
             if ($deal->source !== 'reos' && $deal->connection_id !== null) {
                 self::add($byTool, $deal->connection_id, $price);

@@ -117,7 +117,7 @@ export default function SessionPage({
 
     const opens = new Date(session.join_opens_at).toLocaleTimeString(
         i18n.language,
-        { hour: 'numeric', minute: '2-digit' },
+        { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' },
     );
 
     return (

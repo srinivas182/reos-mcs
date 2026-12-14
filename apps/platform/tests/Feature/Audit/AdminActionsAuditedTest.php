@@ -1279,7 +1279,7 @@ function adminActions(): array
             [$school, , , $rachel, $lesson] = auditReviewLesson();
             $item = ReviewItem::query()->where('lesson_id', $lesson->id)->where('kind', 'question')->firstOrFail();
 
-            return auditCase($rachel, 'POST', "/question-bank/{$item->id}/decision", ['decision' => 'reject'], tenant: $school->id);
+            return auditCase($rachel, 'POST', "/question-bank/{$item->id}/decision", ['decision' => 'reject', 'reason' => 'Not in the lesson.'], tenant: $school->id);
         },
         'builder.starter.decide' => function () {
             [$school, $paul] = auditSchoolCourse();

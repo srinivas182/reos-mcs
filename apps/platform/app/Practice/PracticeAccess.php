@@ -48,7 +48,7 @@ final readonly class PracticeAccess
         $rows[] = [TestAttempt::SIMULATION, null, $national['questions'] + $portion['questions'], $national['minutes'] + $portion['minutes']];
 
         foreach (array_keys(DiagnosticBank::WEIGHTS) as $topic) {
-            $rows[] = ['topic', $topic, Tests::TOPIC_QUESTIONS, null];
+            $rows[] = ['topic', $topic, $this->tests->topicSize($state, $topic), null];
         }
 
         $hub = [];

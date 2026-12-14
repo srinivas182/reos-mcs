@@ -15,6 +15,7 @@ use App\Models\Todo;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * The CRM hub (web screen 13, phone contact list, B8.3): an agent's
@@ -89,6 +90,22 @@ final readonly class ContactHub
     public function find(User $agent, string $uuid): ?Contact
     {
         return $this->mine($agent)->where('uuid', $uuid)->first();
+    }
+
+    /**
+     * The agent deletes one of their contacts (S23.4, B027). Kept for 30
+     * days so Undo brings it back; it stays in any CRM it came from.
+     */
+    public function remove(User $agent, string $uuid): void
+    {
+        ($this->find($agent, $uuid) ?? throw new NotFoundHttpException)->delete();
+    }
+
+    /** Undo: the deleted contact comes back as it was. */
+    public function restore(User $agent, string $uuid): void
+    {
+        $contact = $this->mine($agent)->onlyTrashed()->where('uuid', $uuid)->first() ?? throw new NotFoundHttpException;
+        $contact->restore();
     }
 
     /** @return Builder<Contact> */

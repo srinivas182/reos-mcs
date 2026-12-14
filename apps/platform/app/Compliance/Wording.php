@@ -41,7 +41,9 @@ final class Wording
 
     /** Claims an ad can't promise (22 TAC §535.155(d): no misleading advertising). */
     public const CLAIMS = [
-        'guaranteed' => '', 'guarantee' => '', 'best price in town' => 'great value', 'lowest price' => 'great value', 'will sell fast' => 'just listed',
+        // Longer phrases first, so "guaranteed best price" goes as a whole (S23.4, B033).
+        'guaranteed best price' => 'great value', 'guaranteed lowest price' => 'great value', 'best price in town' => 'great value', 'best price' => 'great value',
+        'guaranteed' => '', 'guarantee' => '', 'lowest price' => 'great value', 'will sell fast' => 'just listed',
         'garantizado' => '', 'garantizada' => '', 'garantizamos' => '', 'garantía de venta' => '',
         'el mejor precio' => 'excelente valor', 'el precio más bajo' => 'excelente valor', 'precio más bajo' => 'excelente valor',
         'se venderá rápido' => 'recién listada', 'se vende rápido' => 'recién listada',
@@ -67,7 +69,7 @@ final class Wording
      */
     public const UNCLEAR = [
         'walking distance', 'exclusive', 'private community', 'perfect for', 'ideal for', 'great for', 'mature', 'senior', 'seniors', 'student',
-        'students', 'young professionals', 'retirees', 'handicap', 'able-bodied', 'master bedroom',
+        'students', 'young professionals', 'young families', 'retirees', 'handicap', 'able-bodied', 'master bedroom',
         'perfecto para', 'perfecta para', 'ideal para', 'exclusivo', 'exclusiva', 'a poca distancia', 'a pasos de', 'comunidad privada',
         'personas mayores', 'tercera edad', 'estudiantes', 'jóvenes profesionales', 'jubilados', 'discapacitados',
     ];

@@ -307,6 +307,12 @@ function Body({
                         onChange={(value) => set('end', value)}
                         error={error('ends_at')}
                     />
+                    {/* Which clock the times are on (S23.4, B010). */}
+                    <p className="text-sm text-muted-foreground sm:col-span-3">
+                        {t('calendar.timesIn', {
+                            zone: zoneName(day.timezone),
+                        })}
+                    </p>
                 </div>
             )}
 
@@ -556,4 +562,16 @@ function ReadOnly({
             ) : null}
         </>
     );
+}
+
+/** A time zone's everyday name, such as "Central Standard Time". */
+function zoneName(timeZone: string): string {
+    const part = new Intl.DateTimeFormat(undefined, {
+        timeZone,
+        timeZoneName: 'long',
+    })
+        .formatToParts(new Date())
+        .find((p) => p.type === 'timeZoneName');
+
+    return part?.value ?? timeZone;
 }
