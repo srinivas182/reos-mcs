@@ -181,6 +181,7 @@ That covers bugs B001–B004 and B006, and the silent-save symptoms in B023, B02
 ### Journey screens
 
 No screen changes.
+
 ## S23.4b QA round 1 fixes, part 2: demo data
 
 ### As built
@@ -191,6 +192,7 @@ No screen changes.
 - **B036:** Dana Brooks's mentoring is included for Lone Star agents (the brokerage sets $0), and she has the same weekday hours, so the mentor card and booking page agree and show free times.
 - **Booking slots, faster:** with real weekday hours seeded, the instructor and mentor lists ran one query per free time (264 per page). `VideoSessions::busyTimes()` now loads the host's live sessions once and `SessionBookings::slots()` checks against that list.
 - **Tunnel:** the preview's `cloudflared` image moves from 2025.11.1 (marked unsupported by Cloudflare) to 2026.12.0; the deploy pulls it and restarts the tunnel.
+- **Plan page at 320 px:** with Sofia onboarded, the page sweep reached `/get-started/plan` in Spanish at the largest text size, and the countdown card scrolled sideways. The card now wraps its text under the countdown circle.
 - After this deploys, the preview needs a reseed (see `docs/preview.md`).
 
 ### Tests
