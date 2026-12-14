@@ -1,0 +1,64 @@
+# Resets the preview (realpod.app) to the demo personas, from the Actions tab.
+#
+# Run it by hand (Actions › Reset preview demo › Run workflow) and type RESET.
+# It runs deploy/preview/bin/reset.sh's steps over the same SSH secrets as
+# "Deploy preview": migrate:fresh --seed, so the demo data is rebuilt from
+# scratch and every tester's changes and pilot users are removed. The demo
+# password comes from REOS_DEMO_PASSWORD in deploy/preview/.env on the server.
+name: Reset preview demo
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'This deletes everything testers did on realpod.app. Type RESET to continue.'
+        required: true
+        default: ''
+
+permissions:
+  contents: read
+
+# Never while a deploy is running.
+concurrency:
+  group: deploy-preview
+  cancel-in-progress: false
+
+jobs:
+  reset:
+    name: Reset realpod.app demo data
+    if: github.repository == 'srinivas182/reos-mcs' && inputs.confirm == 'RESET'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: preview
+      url: https://realpod.app
+    env:
+      SSH_HOST: ${{ secrets.PREVIEW_SSH_HOST }}
+      SSH_USER: ${{ secrets.PREVIEW_SSH_USER }}
+      SSH_KEY: ${{ secrets.PREVIEW_SSH_KEY }}
+      SSH_KNOWN_HOSTS: ${{ secrets.PREVIEW_SSH_KNOWN_HOSTS }}
+      APP_DIR: ${{ vars.PREVIEW_APP_DIR || '/opt/realpod' }}
+    steps:
+      - name: Prepare SSH
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Reset the demo data
+        run: |
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+              -o ServerAliveInterval=30 -o ServerAliveCountMax=10 \
+              "$SSH_USER@$SSH_HOST" "APP_DIR='$APP_DIR' bash -s" <<'REMOTE'
+          set -euo pipefail
+          cd "$APP_DIR/deploy/preview"
+          docker compose exec -T web php artisan migrate:fresh --seed --force
+          docker compose exec -T web php artisan cache:clear
+          echo "The preview is back to the demo personas."
+          REMOTE
+
+      - name: Remove the key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
