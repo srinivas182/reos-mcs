@@ -231,6 +231,8 @@ final readonly class SessionBookings
         $earliest = $now->addHours(self::LEAD_HOURS);
         $taken = SessionBooking::query()->where('instructor_id', $offer->user_id)->whereIn('status', SessionBooking::BUSY)
             ->where('ends_at', '>', $now)->get(['starts_at', 'ends_at']);
+        // Live sessions the instructor hosts, loaded once for the whole window (S23.4: no query per slot).
+        $live = collect($this->sessions->busyTimes($offer->user, $now, $now->addDays(self::DAYS_AHEAD + 2)));
         $slots = [];
 
         for ($d = 0; $d <= self::DAYS_AHEAD; $d++) {
@@ -247,7 +249,8 @@ final readonly class SessionBookings
                         continue;
                     }
                     $clash = $taken->contains(static fn (SessionBooking $b): bool => $b->starts_at->lessThan($until) && $b->ends_at->greaterThan($at));
-                    if (! $clash && ! $this->sessions->busy($offer->user, $at, $until)) {
+                    $clash = $clash || $live->contains(static fn (array $v): bool => $v[0]->lessThan($until) && $v[1]->greaterThan($at));
+                    if (! $clash) {
                         $slots[] = $at->utc()->toIso8601ZuluString();
                     }
                 }
