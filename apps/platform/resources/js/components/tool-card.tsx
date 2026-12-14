@@ -1,18 +1,18 @@
-import { router, usePage } from "@inertiajs/react";
-import { useId, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
-import { CatalogueStatusBadge } from "@/components/catalogue-status-badge";
-import InputError from "@/components/input-error";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { postJson } from "@/lib/content";
-import { toolInitials } from "@/lib/tool-initials";
-import { cn } from "@/lib/utils";
-import { store as startConnection } from "@/routes/api/connections";
-import { connect } from "@/routes/connections";
-import type { CatalogueItem, ToolConnection } from "@/types";
+import { router, usePage } from '@inertiajs/react';
+import { useId, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
+import { CatalogueStatusBadge } from '@/components/catalogue-status-badge';
+import InputError from '@/components/input-error';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { postJson } from '@/lib/content';
+import { toolInitials } from '@/lib/tool-initials';
+import { cn } from '@/lib/utils';
+import { store as startConnection } from '@/routes/api/connections';
+import { connect } from '@/routes/connections';
+import type { CatalogueItem, ToolConnection } from '@/types';
 
 type Props = {
     tool: CatalogueItem;
@@ -24,7 +24,7 @@ type Props = {
 };
 
 const chip =
-    "inline-flex items-center rounded-reos-pill px-2.5 py-0.5 text-sm font-semibold whitespace-nowrap";
+    'inline-flex items-center rounded-reos-pill px-2.5 py-0.5 text-sm font-semibold whitespace-nowrap';
 
 /**
  * One tool on Connections (web journey screen 19): its tile, name, type and
@@ -33,9 +33,9 @@ const chip =
  */
 export function ToolCard({ tool, connection, onManage, onFollow }: Props) {
     const { t, i18n } = useTranslation();
-    const needsSignIn = connection?.status === "reconnect_needed";
+    const needsSignIn = connection?.status === 'reconnect_needed';
     // Tools connected with the agent's own API key (Follow Up Boss): a key, not a sign-in page.
-    const usesKey = tool.connects_with === "api_key";
+    const usesKey = tool.connects_with === 'api_key';
     const [keyOpen, setKeyOpen] = useState(false);
 
     const status = connection ? (
@@ -43,13 +43,13 @@ export function ToolCard({ tool, connection, onManage, onFollow }: Props) {
             className={cn(
                 chip,
                 needsSignIn
-                    ? "bg-reos-tone-danger-bg text-reos-tone-danger-fg"
-                    : "bg-reos-tone-success-bg text-reos-tone-success-fg",
+                    ? 'bg-reos-tone-danger-bg text-reos-tone-danger-fg'
+                    : 'bg-reos-tone-success-bg text-reos-tone-success-fg',
             )}
         >
             {needsSignIn
-                ? t("connections.web.needsSignIn")
-                : t("connections.web.connected")}
+                ? t('connections.web.needsSignIn')
+                : t('connections.web.connected')}
         </span>
     ) : (
         <CatalogueStatusBadge status={tool.status} audience="people" />
@@ -64,7 +64,7 @@ export function ToolCard({ tool, connection, onManage, onFollow }: Props) {
             return (
                 <Button asChild>
                     <a href={connect(tool.id).url}>
-                        {t("connections.state.reconnect")}
+                        {t('connections.state.reconnect')}
                     </a>
                 </Button>
             );
@@ -75,30 +75,30 @@ export function ToolCard({ tool, connection, onManage, onFollow }: Props) {
                 <Button
                     variant="outline"
                     onClick={() => onManage?.(connection)}
-                    aria-label={t("connections.web.manageTool", {
+                    aria-label={t('connections.web.manageTool', {
                         tool: tool.name,
                     })}
                 >
-                    {t("connections.web.manage")}
+                    {t('connections.web.manage')}
                 </Button>
             );
         }
 
-        if (tool.action === "connect") {
+        if (tool.action === 'connect') {
             // Tools the brokerage owns are connected once, for every agent.
-            if (tool.accounts === "tenant") {
-                return quiet(t("connections.web.brokerage"));
+            if (tool.accounts === 'tenant') {
+                return quiet(t('connections.web.brokerage'));
             }
 
             if (usesKey) {
                 return keyOpen ? null : (
                     <Button
                         onClick={() => setKeyOpen(true)}
-                        aria-label={t("connections.web.connectTool", {
+                        aria-label={t('connections.web.connectTool', {
                             tool: tool.name,
                         })}
                     >
-                        {t("connections.library.connect")}
+                        {t('connections.library.connect')}
                     </Button>
                 );
             }
@@ -107,44 +107,44 @@ export function ToolCard({ tool, connection, onManage, onFollow }: Props) {
                 <Button asChild>
                     <a
                         href={connect(tool.id).url}
-                        aria-label={t("connections.web.connectTool", {
+                        aria-label={t('connections.web.connectTool', {
                             tool: tool.name,
                         })}
                     >
-                        {t("connections.library.connect")}
+                        {t('connections.library.connect')}
                     </a>
                 </Button>
             );
         }
 
         // A tool the brokerage connects once for everyone (A4.3a).
-        if (tool.action === "ask_broker") {
+        if (tool.action === 'ask_broker') {
             if (tool.interested) {
-                return quiet(t("connections.askBroker.asked"));
+                return quiet(t('connections.askBroker.asked'));
             }
 
             return (
                 <Button
                     variant="outline"
                     onClick={() => onFollow?.(tool)}
-                    aria-label={`${t("connections.askBroker.button")} · ${tool.name}`}
+                    aria-label={`${t('connections.askBroker.button')} · ${tool.name}`}
                 >
-                    {t("connections.askBroker.button")}
+                    {t('connections.askBroker.button')}
                 </Button>
             );
         }
 
-        if (tool.action === "notify" || tool.action === "join_beta") {
+        if (tool.action === 'notify' || tool.action === 'join_beta') {
             const label =
-                tool.action === "notify"
-                    ? t("connections.library.notify")
-                    : t("connections.library.joinBeta");
+                tool.action === 'notify'
+                    ? t('connections.library.notify')
+                    : t('connections.library.joinBeta');
 
             if (tool.interested) {
                 return quiet(
-                    tool.action === "notify"
-                        ? t("connections.library.notified")
-                        : t("connections.library.asked"),
+                    tool.action === 'notify'
+                        ? t('connections.library.notified')
+                        : t('connections.library.asked'),
                 );
             }
 
@@ -159,18 +159,18 @@ export function ToolCard({ tool, connection, onManage, onFollow }: Props) {
             );
         }
 
-        if (tool.status === "retired" && tool.retires_on) {
+        if (tool.status === 'retired' && tool.retires_on) {
             return quiet(
-                t("connections.library.retiring", {
+                t('connections.library.retiring', {
                     date: new Intl.DateTimeFormat(i18n.language, {
-                        month: "short",
-                        day: "numeric",
+                        month: 'short',
+                        day: 'numeric',
                     }).format(new Date(`${tool.retires_on}T12:00:00`)),
                 }),
             );
         }
 
-        return quiet(t("connections.web.backSoon"));
+        return quiet(t('connections.web.backSoon'));
     })();
 
     return (
@@ -197,9 +197,9 @@ export function ToolCard({ tool, connection, onManage, onFollow }: Props) {
             <p className="flex-1 text-body text-muted-foreground">
                 {tool.purpose}
             </p>
-            {tool.action === "ask_broker" ? (
+            {tool.action === 'ask_broker' ? (
                 <p className="text-sm text-muted-foreground">
-                    {t("connections.askBroker.explain")}
+                    {t('connections.askBroker.explain')}
                 </p>
             ) : null}
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -227,7 +227,7 @@ function KeyForm({
     const { t } = useTranslation();
     const { preview } = usePage().props;
     const id = useId();
-    const [key, setKey] = useState("");
+    const [key, setKey] = useState('');
     const [error, setError] = useState<string | null>(null);
     const [busy, setBusy] = useState(false);
 
@@ -244,7 +244,7 @@ function KeyForm({
                 })
                     .then(() => {
                         toast.success(
-                            t("connections.web.keyConnected", {
+                            t('connections.web.keyConnected', {
                                 tool: tool.name,
                             }),
                         );
@@ -258,7 +258,7 @@ function KeyForm({
         >
             <div className="grid gap-2">
                 <Label htmlFor={id}>
-                    {t("connections.web.keyLabel", { tool: tool.name })}
+                    {t('connections.web.keyLabel', { tool: tool.name })}
                 </Label>
                 <Input
                     id={id}
@@ -272,17 +272,17 @@ function KeyForm({
                     onChange={(e) => setKey(e.target.value)}
                 />
                 <p id={`${id}-hint`} className="text-sm text-muted-foreground">
-                    {t("connections.web.keyHint", { tool: tool.name })}
-                    {preview ? ` ${t("connections.web.keyPreview")}` : ""}
+                    {t('connections.web.keyHint', { tool: tool.name })}
+                    {preview ? ` ${t('connections.web.keyPreview')}` : ''}
                 </p>
                 <InputError message={error ?? undefined} />
             </div>
             <div className="flex flex-wrap gap-3">
                 <Button type="submit" disabled={busy || key.trim().length < 4}>
-                    {t("connections.web.keySave")}
+                    {t('connections.web.keySave')}
                 </Button>
                 <Button type="button" variant="outline" onClick={onClose}>
-                    {t("connections.web.keyCancel")}
+                    {t('connections.web.keyCancel')}
                 </Button>
             </div>
         </form>

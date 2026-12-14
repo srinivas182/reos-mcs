@@ -1,13 +1,13 @@
-import { DoorOpen, UserRound } from "lucide-react";
-import { useId, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { CopyField } from "@/components/copy-field";
-import { EmptyState } from "@/components/empty-state";
-import InputError from "@/components/input-error";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { getJson, postJson } from "@/lib/content";
+import { DoorOpen, UserRound } from 'lucide-react';
+import { useId, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { CopyField } from '@/components/copy-field';
+import { EmptyState } from '@/components/empty-state';
+import InputError from '@/components/input-error';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { getJson, postJson } from '@/lib/content';
 
 export type OpenHouse = {
     id: string;
@@ -16,7 +16,7 @@ export type OpenHouse = {
     starts_at: string;
     ends_at: string;
     open: boolean;
-    state: "upcoming" | "open" | "ended";
+    state: 'upcoming' | 'open' | 'ended';
     opens_at: string;
     url: string;
     qr_url: string;
@@ -24,7 +24,11 @@ export type OpenHouse = {
 };
 
 export type Timeline =
-    "now" | "3_months" | "6_months" | "later" | "just_looking";
+    | 'now'
+    | '3_months'
+    | '6_months'
+    | 'later'
+    | 'just_looking';
 
 export type OpenHouseVisit = {
     id: string;
@@ -34,7 +38,7 @@ export type OpenHouseVisit = {
     has_agent: boolean;
     pre_approved: boolean;
     timeline: Timeline | null;
-    source: "qr" | "kiosk";
+    source: 'qr' | 'kiosk';
     signed_in_at: string;
     contact: string | null;
 };
@@ -49,7 +53,7 @@ export type OpenHouseRoutes = {
 
 /** A datetime-local value for a date, in the browser's time zone. */
 export function localInput(date: Date): string {
-    const pad = (n: number) => String(n).padStart(2, "0");
+    const pad = (n: number) => String(n).padStart(2, '0');
 
     return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
@@ -87,31 +91,31 @@ export function OpenHousesView({
         initial[0]?.id ?? null,
     );
     const [visits, setVisits] = useState(firstVisits);
-    const [address, setAddress] = useState("");
-    const [city, setCity] = useState("");
+    const [address, setAddress] = useState('');
+    const [city, setCity] = useState('');
     const [[startsAt, endsAt], setTimes] = useState(() =>
         defaultTimes(new Date()),
     );
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const when = new Intl.DateTimeFormat(i18n.language, {
-        weekday: "short",
-        month: "short",
-        day: "numeric",
-        hour: "numeric",
-        minute: "2-digit",
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
     });
     const house = houses.find((h) => h.id === selected) ?? null;
     const [ending, setEnding] = useState(false);
     const [ended, setEnded] = useState<string | null>(null);
     const status = (h: OpenHouse) =>
-        h.state === "upcoming"
-            ? t("leads.openHouse.upcoming", {
+        h.state === 'upcoming'
+            ? t('leads.openHouse.upcoming', {
                   when: when.format(new Date(h.opens_at)),
               })
-            : h.state === "open"
-              ? t("leads.openHouse.open")
-              : t("leads.openHouse.ended");
+            : h.state === 'open'
+              ? t('leads.openHouse.open')
+              : t('leads.openHouse.ended');
 
     // Ends sign-in now (S23.4, B031): the link and QR code close; visitors stay.
     const end = async (id: string) => {
@@ -124,7 +128,7 @@ export function OpenHousesView({
             setHouses((now) => now.map((h) => (h.id === id ? done : h)));
             setEnded(id);
         } catch {
-            setError(t("leads.openHouse.endError"));
+            setError(t('leads.openHouse.endError'));
         } finally {
             setEnding(false);
         }
@@ -145,7 +149,7 @@ export function OpenHousesView({
             const made = (
                 await postJson<{ data: OpenHouse }>(routes.create, {
                     address,
-                    city: city.trim() === "" ? null : city.trim(),
+                    city: city.trim() === '' ? null : city.trim(),
                     starts_at: new Date(startsAt).toISOString(),
                     ends_at: new Date(endsAt).toISOString(),
                 })
@@ -153,8 +157,8 @@ export function OpenHousesView({
             setHouses((now) => [made, ...now]);
             setSelected(made.id);
             setVisits([]);
-            setAddress("");
-            setCity("");
+            setAddress('');
+            setCity('');
         } catch (e) {
             setError(e instanceof Error ? e.message : String(e));
         } finally {
@@ -174,12 +178,12 @@ export function OpenHousesView({
                     }}
                 >
                     <h2 id={`${ids}-start`} className="text-lg font-semibold">
-                        {t("leads.openHouse.start")}
+                        {t('leads.openHouse.start')}
                     </h2>
                     <div className="grid gap-3 sm:grid-cols-2">
                         <div className="space-y-2 sm:col-span-2">
                             <Label htmlFor={`${ids}-address`}>
-                                {t("leads.openHouse.address")}
+                                {t('leads.openHouse.address')}
                             </Label>
                             <Input
                                 id={`${ids}-address`}
@@ -192,7 +196,7 @@ export function OpenHousesView({
                         </div>
                         <div className="space-y-2 sm:col-span-2">
                             <Label htmlFor={`${ids}-city`}>
-                                {t("leads.openHouse.city")}
+                                {t('leads.openHouse.city')}
                             </Label>
                             <Input
                                 id={`${ids}-city`}
@@ -203,7 +207,7 @@ export function OpenHousesView({
                         </div>
                         <div className="space-y-2">
                             <Label htmlFor={`${ids}-starts`}>
-                                {t("leads.openHouse.startsAt")}
+                                {t('leads.openHouse.startsAt')}
                             </Label>
                             <Input
                                 id={`${ids}-starts`}
@@ -217,7 +221,7 @@ export function OpenHousesView({
                         </div>
                         <div className="space-y-2">
                             <Label htmlFor={`${ids}-ends`}>
-                                {t("leads.openHouse.endsAt")}
+                                {t('leads.openHouse.endsAt')}
                             </Label>
                             <Input
                                 id={`${ids}-ends`}
@@ -237,15 +241,15 @@ export function OpenHousesView({
                         disabled={busy || address.trim().length < 3}
                     >
                         <DoorOpen aria-hidden />
-                        {t("leads.openHouse.start")}
+                        {t('leads.openHouse.start')}
                     </Button>
                 </form>
 
                 {houses.length === 0 ? (
                     <EmptyState
                         icon={DoorOpen}
-                        title={t("leads.openHouse.none")}
-                        description={t("leads.openHouse.noneHint")}
+                        title={t('leads.openHouse.none')}
+                        description={t('leads.openHouse.noneHint')}
                     />
                 ) : (
                     <ul className="space-y-2">
@@ -263,9 +267,9 @@ export function OpenHousesView({
                                             : h.address}
                                     </span>
                                     <span className="text-sm text-muted-foreground">
-                                        {when.format(new Date(h.starts_at))} ·{" "}
-                                        {status(h)} ·{" "}
-                                        {t("leads.openHouse.visits", {
+                                        {when.format(new Date(h.starts_at))} ·{' '}
+                                        {status(h)} ·{' '}
+                                        {t('leads.openHouse.visits', {
                                             count: h.visits,
                                         })}
                                     </span>
@@ -287,7 +291,7 @@ export function OpenHousesView({
                         <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
                             <img
                                 src={house.qr_url}
-                                alt={t("leads.openHouse.qrAlt", {
+                                alt={t('leads.openHouse.qrAlt', {
                                     address: house.address,
                                 })}
                                 width={200}
@@ -296,20 +300,20 @@ export function OpenHousesView({
                             />
                             <div className="min-w-0 flex-1">
                                 <CopyField
-                                    label={t("leads.openHouse.link")}
+                                    label={t('leads.openHouse.link')}
                                     value={house.url}
                                 />
                             </div>
                         </div>
                     ) : (
                         <p className="text-body text-muted-foreground">
-                            {house.state === "upcoming"
-                                ? t("leads.openHouse.upcoming", {
+                            {house.state === 'upcoming'
+                                ? t('leads.openHouse.upcoming', {
                                       when: when.format(
                                           new Date(house.opens_at),
                                       ),
                                   })
-                                : t("leads.openHouse.qrClosed")}
+                                : t('leads.openHouse.qrClosed')}
                         </p>
                     )}
                     {house.open ? (
@@ -318,24 +322,24 @@ export function OpenHousesView({
                             disabled={ending}
                             onClick={() => void end(house.id)}
                         >
-                            {t("leads.openHouse.end")}
+                            {t('leads.openHouse.end')}
                         </Button>
                     ) : null}
                     {ended === house.id ? (
                         <p role="status" className="text-body">
-                            {t("leads.openHouse.endedSummary", {
+                            {t('leads.openHouse.endedSummary', {
                                 count: house.visits,
                             })}
                         </p>
                     ) : null}
                     <h3 className="text-base font-semibold">
-                        {t("leads.openHouse.visitors")}
+                        {t('leads.openHouse.visitors')}
                     </h3>
                     {visits.length === 0 ? (
                         <EmptyState
                             icon={UserRound}
-                            title={t("leads.openHouse.noVisits")}
-                            description={t("leads.openHouse.kioskHint")}
+                            title={t('leads.openHouse.noVisits')}
+                            description={t('leads.openHouse.kioskHint')}
                         />
                     ) : (
                         <ul className="divide-y divide-border rounded-reos-md border border-border">
@@ -359,24 +363,24 @@ export function OpenHousesView({
                                                     : null,
                                                 v.pre_approved
                                                     ? t(
-                                                          "leads.openHouse.preApproved",
+                                                          'leads.openHouse.preApproved',
                                                       )
                                                     : null,
                                                 v.has_agent
                                                     ? t(
-                                                          "leads.openHouse.withAgent",
+                                                          'leads.openHouse.withAgent',
                                                       )
                                                     : null,
                                             ]
                                                 .filter(Boolean)
-                                                .join(" · ")}
+                                                .join(' · ')}
                                         </p>
                                     </div>
                                     {v.contact ? (
                                         <Button variant="outline" asChild>
                                             <a href={routes.contact(v.contact)}>
                                                 {t(
-                                                    "leads.openHouse.openContact",
+                                                    'leads.openHouse.openContact',
                                                 )}
                                             </a>
                                         </Button>

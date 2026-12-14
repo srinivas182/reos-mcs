@@ -1,14 +1,14 @@
-import { router } from "@inertiajs/react";
-import { useTranslation } from "react-i18next";
-import { Button } from "@/components/ui/button";
-import { undoToast } from "@/lib/undo-toast";
-import { cn } from "@/lib/utils";
-import { restore, revoke } from "@/routes/school/instructors";
-import type { InstructorRow } from "./types";
-import { shortDay } from "./types";
+import { router } from '@inertiajs/react';
+import { useTranslation } from 'react-i18next';
+import { Button } from '@/components/ui/button';
+import { undoToast } from '@/lib/undo-toast';
+import { cn } from '@/lib/utils';
+import { restore, revoke } from '@/routes/school/instructors';
+import type { InstructorRow } from './types';
+import { shortDay } from './types';
 
-const th = "px-3 py-2 text-left";
-const td = "px-3 py-3 align-middle";
+const th = 'px-3 py-2 text-left';
+const td = 'px-3 py-3 align-middle';
 
 /**
  * Instructors (screen 52, A7.1b): approvals, courses, avatar consent, rating,
@@ -28,15 +28,15 @@ export function InstructorsTable({
 
     const avatar = (row: InstructorRow): { text: string; tone: string } => {
         switch (row.avatar.status) {
-            case "given":
+            case 'given':
                 return {
-                    text: t("instructors.avatar.given", {
+                    text: t('instructors.avatar.given', {
                         date: shortDay(row.avatar.given_at, i18n.language),
                     }),
-                    tone: "bg-reos-tone-success-bg text-reos-tone-success-fg",
+                    tone: 'bg-reos-tone-success-bg text-reos-tone-success-fg',
                 };
-            case "withdrawn":
-            case "ended":
+            case 'withdrawn':
+            case 'ended':
                 return {
                     text: t(`instructors.avatar.${row.avatar.status}`, {
                         date: shortDay(
@@ -44,12 +44,12 @@ export function InstructorsTable({
                             i18n.language,
                         ),
                     }),
-                    tone: "bg-reos-tone-warning-bg text-reos-tone-warning-fg",
+                    tone: 'bg-reos-tone-warning-bg text-reos-tone-warning-fg',
                 };
             default:
                 return {
-                    text: t("instructors.avatar.none"),
-                    tone: "bg-reos-tone-neutral-bg text-reos-tone-neutral-fg",
+                    text: t('instructors.avatar.none'),
+                    tone: 'bg-reos-tone-neutral-bg text-reos-tone-neutral-fg',
                 };
         }
     };
@@ -59,7 +59,7 @@ export function InstructorsTable({
             preserveScroll: true,
             onSuccess: () =>
                 undoToast({
-                    message: t("instructors.revoked", { name: row.name }),
+                    message: t('instructors.revoked', { name: row.name }),
                     onUndo: () =>
                         router.post(
                             restore(row.id).url,
@@ -76,14 +76,14 @@ export function InstructorsTable({
                     <tr>
                         {(
                             [
-                                "instructor",
-                                "approvals",
-                                "courses",
-                                "avatar",
-                                "rating",
-                                "price",
-                                "status",
-                                "actions",
+                                'instructor',
+                                'approvals',
+                                'courses',
+                                'avatar',
+                                'rating',
+                                'price',
+                                'status',
+                                'actions',
                             ] as const
                         ).map((column) => (
                             <th key={column} scope="col" className={th}>
@@ -98,7 +98,7 @@ export function InstructorsTable({
 
                         return (
                             <tr key={row.id}>
-                                <th scope="row" className={cn(td, "text-left")}>
+                                <th scope="row" className={cn(td, 'text-left')}>
                                     <span className="block font-semibold">
                                         {row.name}
                                     </span>
@@ -109,7 +109,7 @@ export function InstructorsTable({
                                     ) : null}
                                 </th>
                                 <td className={td}>
-                                    {t("instructors.approvals", {
+                                    {t('instructors.approvals', {
                                         count: row.approvals,
                                     })}
                                 </td>
@@ -117,36 +117,36 @@ export function InstructorsTable({
                                     {row.courses.length > 0 ? (
                                         row.courses
                                             .map((c) => c.title)
-                                            .join(", ")
+                                            .join(', ')
                                     ) : (
                                         <span className="text-muted-foreground">
-                                            {t("instructors.noCourses")}
+                                            {t('instructors.noCourses')}
                                         </span>
                                     )}
                                 </td>
                                 <td className={td}>
-                                    {row.status === "active" ? (
+                                    {row.status === 'active' ? (
                                         <span
                                             className={cn(
-                                                "inline-flex rounded-reos-pill px-2.5 py-0.5 text-sm font-semibold",
+                                                'inline-flex rounded-reos-pill px-2.5 py-0.5 text-sm font-semibold',
                                                 consent.tone,
                                             )}
                                         >
                                             {consent.text}
                                         </span>
                                     ) : (
-                                        "—"
+                                        '—'
                                     )}
                                 </td>
-                                <td className={cn(td, "text-muted-foreground")}>
-                                    {row.rating ?? t("instructors.noRating")}
+                                <td className={cn(td, 'text-muted-foreground')}>
+                                    {row.rating ?? t('instructors.noRating')}
                                 </td>
-                                <td className={cn(td, "text-muted-foreground")}>
+                                <td className={cn(td, 'text-muted-foreground')}>
                                     {row.price === null
-                                        ? t("instructors.noPrice")
+                                        ? t('instructors.noPrice')
                                         : new Intl.NumberFormat(i18n.language, {
-                                              style: "currency",
-                                              currency: "USD",
+                                              style: 'currency',
+                                              currency: 'USD',
                                               maximumFractionDigits: 0,
                                           }).format(row.price / 100)}
                                 </td>
@@ -154,35 +154,35 @@ export function InstructorsTable({
                                     {t(`instructors.statuses.${row.status}`)}
                                 </td>
                                 <td className={td}>
-                                    {row.status === "active" ? (
+                                    {row.status === 'active' ? (
                                         <div className="flex flex-wrap gap-2">
                                             <Button
                                                 size="sm"
                                                 variant="outline"
-                                                aria-label={`${t("instructors.edit")}: ${row.name}`}
+                                                aria-label={`${t('instructors.edit')}: ${row.name}`}
                                                 onClick={() => onEdit(row)}
                                             >
-                                                {t("instructors.edit")}
+                                                {t('instructors.edit')}
                                             </Button>
-                                            {row.avatar.status === "given" ? (
+                                            {row.avatar.status === 'given' ? (
                                                 <Button
                                                     size="sm"
                                                     variant="outline"
-                                                    aria-label={`${t("instructors.twins.open")}: ${row.name}`}
+                                                    aria-label={`${t('instructors.twins.open')}: ${row.name}`}
                                                     onClick={() => onTwins(row)}
                                                 >
                                                     {t(
-                                                        "instructors.twins.open",
+                                                        'instructors.twins.open',
                                                     )}
                                                 </Button>
                                             ) : null}
                                             <Button
                                                 size="sm"
                                                 variant="ghost"
-                                                aria-label={`${t("instructors.revoke")}: ${row.name}`}
+                                                aria-label={`${t('instructors.revoke')}: ${row.name}`}
                                                 onClick={() => revokeOne(row)}
                                             >
-                                                {t("instructors.revoke")}
+                                                {t('instructors.revoke')}
                                             </Button>
                                         </div>
                                     ) : null}
