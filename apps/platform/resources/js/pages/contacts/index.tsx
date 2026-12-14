@@ -157,9 +157,8 @@ export default function ContactsPage({
                         >
                             <ul className="-mb-px flex gap-2 overflow-x-auto">
                                 {SEGMENTS.map((segment) => {
-                                    const active =
-                                        filters.tag === null &&
-                                        filters.segment === segment;
+                                    // Segments and tags combine (S23.4, B026).
+                                    const active = filters.segment === segment;
 
                                     return (
                                         <li key={segment}>
@@ -172,7 +171,7 @@ export default function ContactsPage({
                                                 onClick={() =>
                                                     visit({
                                                         segment,
-                                                        tag: null,
+                                                        tag: filters.tag,
                                                         contact: null,
                                                     })
                                                 }
@@ -194,14 +193,15 @@ export default function ContactsPage({
                                         <li key={`tag-${tag}`}>
                                             <button
                                                 type="button"
-                                                aria-current={
-                                                    active ? 'page' : undefined
-                                                }
+                                                aria-pressed={active}
                                                 className={tab(active)}
                                                 onClick={() =>
                                                     visit({
-                                                        segment: 'all',
-                                                        tag,
+                                                        segment:
+                                                            filters.segment,
+                                                        tag: active
+                                                            ? null
+                                                            : tag,
                                                         contact: null,
                                                     })
                                                 }

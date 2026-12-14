@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Practice;
 
+use App\Content\Knowledge\KnowledgeSearch;
 use App\Enums\QuizTopic;
+use App\Models\Lesson;
 use App\Models\QuizQuestion;
 use App\Models\TestAttempt;
 use App\Models\User;
@@ -30,7 +32,7 @@ use Illuminate\Validation\ValidationException;
  * each answer and can pause. A simulation's second portion starts when the
  * first ends, and only the current section's questions are sent.
  *
- * @phpstan-type Question array{id: int, n: int, topic: string, prompt: string, options: list<string>, choice: int|null, flagged: bool, feedback: array{correct: bool, right: int, explanation: string, source: string}|null}
+ * @phpstan-type Question array{id: int, n: int, topic: string, prompt: string, options: list<string>, choice: int|null, flagged: bool, feedback: array{correct: bool, right: int, explanation: string, source: string, lesson: array{id: int, title: string, seconds: int|null}|null}|null}
  * @phpstan-type Section array{portion: string, from: int, count: int, scored: int, minutes: int, pass: int, started_at: string|null, ends_at: string|null, ended_at: string|null}
  * @phpstan-type Attempt array{id: int, kind: string, mode: string, topic: string|null, challenge: string|null, total: int, answered: int, started_at: string, ends_at: string|null, seconds_left: int|null, submitted: bool, paused: bool, section: array{index: int, of: int, portion: string, minutes: int, questions: int}|null, questions: list<Question>}
  * @phpstan-type TopicScore array{topic: string, correct: int, total: int, percent: int, weight: int}
@@ -45,7 +47,7 @@ final readonly class Tests
     /** The share of questions to pass (the Texas exams' 70%). */
     public const PASS = 70;
 
-    public function __construct(private PersonStates $states, private StudyPlans $plans, private ExamFormats $formats, private Readiness $readiness, private Drills $drills, private Challenges $challenges) {}
+    public function __construct(private PersonStates $states, private StudyPlans $plans, private ExamFormats $formats, private Readiness $readiness, private Drills $drills, private Challenges $challenges, private KnowledgeSearch $knowledge) {}
 
     /**
      * Start a test, or carry on with the same kind still open.
@@ -510,7 +512,9 @@ final readonly class Tests
             $choice = $answers[$id] ?? null;
             // Practice mode shows why once answered; exam mode only in the report.
             $feedback = $attempt->mode === 'practice' && $choice !== null
-                ? ['correct' => $choice === $question->correct_option, 'right' => $question->correct_option, 'explanation' => $text['explanation'], 'source' => $question->source]
+                ? ['correct' => $choice === $question->correct_option, 'right' => $question->correct_option, 'explanation' => $text['explanation'], 'source' => $question->source,
+                    // A wrong answer points to the lesson to rewatch (S23.4, B011).
+                    'lesson' => $choice === $question->correct_option ? null : $this->lessonFor($question, $text['question'], $attempt->state_code, $language)]
                 : null;
             $list[] = ['id' => $id, 'n' => $n + 1 - $this->sectionStart($attempt, $n), 'topic' => $question->topic->value, 'prompt' => $text['question'], 'options' => $text['options'], 'choice' => $choice, 'flagged' => in_array($id, $flags, true), 'feedback' => $feedback];
         }
@@ -594,6 +598,13 @@ final readonly class Tests
         return self::ints(collect($ids)->shuffle());
     }
 
+    /** How many questions a topic quiz will have (S23.4, B013): the card says what the quiz gives. */
+    public function topicSize(string $state, string $topic): int
+    {
+        return min(self::TOPIC_QUESTIONS, QuizQuestion::query()->where('topic', $topic)->whereNull('retired_at')->where('is_sample', false)
+            ->where(fn ($q) => $q->where('state_code', $state)->orWhereNull('state_code'))->count());
+    }
+
     /**
      * A topic quiz: approved questions on the topic (REOS's, and the
      * question bank's from screen 45), not samples, shuffled.
@@ -614,5 +625,26 @@ final readonly class Tests
     private static function ints(Collection $ids): array
     {
         return array_values(array_map(static fn (mixed $id): int => is_numeric($id) ? (int) $id : 0, $ids->all()));
+    }
+
+    /**
+     * The lesson that teaches a question: the one it was written from, else
+     * the best match in the course content for the person's state.
+     *
+     * @return array{id: int, title: string, seconds: int|null}|null
+     */
+    private function lessonFor(QuizQuestion $question, string $prompt, ?string $state, string $language): ?array
+    {
+        $from = $question->review_item_id === null ? null : DB::table('review_items')->where('id', $question->review_item_id)->value('lesson_id');
+
+        if (is_numeric($from)) {
+            $title = Lesson::query()->whereKey((int) $from)->value('title');
+
+            return is_string($title) ? ['id' => (int) $from, 'title' => $title, 'seconds' => null] : null;
+        }
+
+        $hit = $this->knowledge->search($prompt, [$state ?? 'TX'], $language, 1)[0] ?? null;
+
+        return $hit === null ? null : ['id' => $hit->lessonId, 'title' => $hit->lessonTitle, 'seconds' => $hit->seconds];
     }
 }

@@ -9401,6 +9401,8 @@ export interface components {
             email?: string | null;
             phone?: string | null;
             stage?: string | null;
+            /** @description Comma-separated tags (S23.4, B027). */
+            tags?: string | null;
         };
         /**
          * AddLicenceRequest

@@ -66,6 +66,23 @@ final class ContactsPageController extends Controller
         return to_route('contacts.index', ['contact' => $contact->uuid])->with('success', $sentTo === null ? __('crm.add.saved') : __('crm.add.sent', ['tool' => $sentTo]));
     }
 
+    /** Deletes one of the agent's contacts, with Undo (S23.4, B027). */
+    public function destroy(string $contact, #[CurrentUser] User $user, ActiveRole $roles, ContactHub $hub): RedirectResponse
+    {
+        $this->agent($user, $roles);
+        $hub->remove($user, $contact);
+
+        return to_route('contacts.index');
+    }
+
+    public function restore(string $contact, #[CurrentUser] User $user, ActiveRole $roles, ContactHub $hub): RedirectResponse
+    {
+        $this->agent($user, $roles);
+        $hub->restore($user, $contact);
+
+        return to_route('contacts.index', ['contact' => $contact]);
+    }
+
     /** Where new contacts go (screen 24). */
     public function defaultCrm(DefaultCrmRequest $request, #[CurrentUser] User $user, ActiveRole $roles, DefaultCrm $defaultCrm): RedirectResponse
     {

@@ -14,6 +14,7 @@ import {
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import type { PostDraft } from './types';
+import { copyText } from '@/lib/copy-text';
 
 /**
  * A listing post (B10.2): pick photos (never more than the MLS allows),
@@ -72,7 +73,7 @@ export function PostDialog({
         }
     };
     const copy = async () => {
-        await navigator.clipboard?.writeText(full);
+        await copyText(full);
         setCopied(true);
     };
 

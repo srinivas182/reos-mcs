@@ -66,6 +66,7 @@ export type QuestionRow = {
     difficulty: 'easy' | 'medium' | 'hard' | null;
     portion: 'national' | 'state' | null;
     status: 'to_review' | 'approved' | 'rejected';
+    reject_reason?: string | null;
     source: string;
     en: QuestionLanguage | null;
     es: QuestionLanguage | null;

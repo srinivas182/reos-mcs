@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { postJson } from '@/lib/content';
 import { progress } from '@/routes/practice';
 import { share as shareRoute } from '@/routes/practice/reports';
+import { copyText } from '@/lib/copy-text';
 
 const shift = (day: string, days: number) => {
     const d = new Date(`${day}T12:00:00`);
@@ -114,9 +115,9 @@ export default function ProgressPage({
                             <Button
                                 variant="outline"
                                 onClick={() =>
-                                    void navigator.clipboard
-                                        ?.writeText(shares.link ?? '')
-                                        .then(() => setCopied(true))
+                                    void copyText(shares.link ?? '').then(() =>
+                                        setCopied(true),
+                                    )
                                 }
                             >
                                 <Link2 aria-hidden />

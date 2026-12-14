@@ -27,9 +27,10 @@ final class PrivacyRequestUpdated extends CentreNotification
     /** @return array{title: string, body: string|null, url: string|null} */
     public function inbox(object $notifiable): array
     {
-        $title = __('privacy.inbox.updated');
+        // "See my data" is ready: the inbox opens the download too, not only the email (S23.4, B047).
+        $title = $this->downloadLink === null ? __('privacy.inbox.updated') : __('privacy.inbox.ready', ['days' => PrivacyRequests::LINK_DAYS]);
 
-        return ['title' => is_string($title) ? $title : '', 'body' => null, 'url' => url('/settings/profile')];
+        return ['title' => is_string($title) ? $title : '', 'body' => null, 'url' => $this->downloadLink ?? url('/settings/profile')];
     }
 
     public function toMail(object $notifiable): MailMessage

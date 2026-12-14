@@ -14,6 +14,7 @@ import type {
 import { PageHeader } from '@/components/page-header';
 import { postJson } from '@/lib/content';
 import { check, make, post as postRoute } from '@/routes/candidate-studio';
+import { copyText } from '@/lib/copy-text';
 
 /**
  * The candidate studio (B13.3; candidate journey, study wins): free
@@ -106,11 +107,9 @@ export default function CandidateStudioPage({
                             })
                         }
                         onCopy={(text) =>
-                            void navigator.clipboard
-                                .writeText(text)
-                                .then(() =>
-                                    toast.success(t('studio.candidate.copied')),
-                                )
+                            void copyText(text).then(() =>
+                                toast.success(t('studio.candidate.copied')),
+                            )
                         }
                     />
                 ) : null}

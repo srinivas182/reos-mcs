@@ -80,7 +80,12 @@ export function StepsList({
                                         })}
                                     >
                                         <ExternalLink aria-hidden />
-                                        {t('licence.whatToDo')}
+                                        {/* What to do is the text above; this is the official page (S23.4, B046). */}
+                                        {t('licence.officialPage', {
+                                            site: new URL(
+                                                step.url,
+                                            ).hostname.replace(/^www\./, ''),
+                                        })}
                                     </a>
                                 </Button>
                             ) : null}

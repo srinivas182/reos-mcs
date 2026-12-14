@@ -53,6 +53,9 @@ final readonly class Ask
     public const MODES = ['ask', 'simpler', 'spanish', 'quiz'];
 
     /** Question words that say nothing about the topic. */
+    /** Words that make a question about real estate, the exam or studying (English and Spanish stems). */
+    private const TOPIC_WORDS = '/\\b(real estate|realt|propert|propied|home|house|casa|vivienda|agent|agente|broker|corredor|licen|exam|examen|trec|texas|state|contract|contrato|deed|escritura|title|t[ií]tulo|mortgage|hipoteca|loan|pr[eé]stamo|lease|arrend|rent|alquil|tenant|inquilin|landlord|escrow|closing|cierre|apprais|tasaci|commission|comisi|listing|buyer|comprador|seller|vendedor|zoning|zonific|tax|impuest|interest|inter[eé]s|math|matem|square|acre|lot|land|terreno|easement|servidumbre|lien|grav|agency|agencia|disclos|divulg|fair housing|vivienda justa|financ|appraisal|equity|capital|depreci|study|estudi|lesson|lecci|quiz|flashcard|course|curso|option period|earnest|inspection|inspecci|survey|hoa|condo|homestead)/iu';
+
     private const STOP = ['what', 'when', 'where', 'which', 'who', 'why', 'how', 'does', 'the', 'and', 'for', 'can', 'are', 'you', 'que', 'qué', 'cuándo', 'cuando', 'cómo', 'como', 'por', 'para', 'una', 'los', 'las', 'del'];
 
     public function __construct(private KnowledgeSearch $search, private Claude $claude, private AiCredits $credits, private Learning $learning, private AiSettings $settings) {}
@@ -129,6 +132,11 @@ final readonly class Ask
             if ($reply['covered']) {
                 return [$reply, 'content', null];
             }
+        }
+
+        // Not about real estate or the exam at all (S23.4, B017): a polite note, never a paid answer.
+        if ($passages === [] && ! self::aboutRealEstate($question)) {
+            return [['answer' => self::text('ask.offTopic', [], $language), 'sources' => [], 'quiz' => null, 'covered' => false], 'limited', null];
         }
 
         // Beyond the course: paid for by the candidate's free monthly credits, then their sponsor, then their own; an agent's own credits.
@@ -245,5 +253,11 @@ final readonly class Ask
         $text = __($key, $replace, $language);
 
         return is_string($text) ? $text : $key;
+    }
+
+    /** Whether a question is about real estate, the exam or studying, by its words. */
+    public static function aboutRealEstate(string $question): bool
+    {
+        return preg_match(self::TOPIC_WORDS, $question) === 1;
     }
 }

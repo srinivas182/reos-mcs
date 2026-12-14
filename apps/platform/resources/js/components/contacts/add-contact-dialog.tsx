@@ -34,6 +34,7 @@ export function AddContactDialog({ crms }: { crms: CrmOption[] }) {
         email: '',
         phone: '',
         stage: '',
+        tags: '',
     });
     const takers = crms.filter((crm) => crm.takes_new_people);
     const current = takers.find((crm) => crm.is_default);
@@ -104,6 +105,25 @@ export function AddContactDialog({ crms }: { crms: CrmOption[] }) {
                                 form.setData('stage', e.target.value)
                             }
                         />
+                    </div>
+                    <div className="space-y-2 sm:col-span-2">
+                        <Label htmlFor="add-tags">{t('crm.add.tags')}</Label>
+                        <Input
+                            id="add-tags"
+                            value={form.data.tags}
+                            maxLength={300}
+                            aria-describedby="add-tags-hint"
+                            onChange={(e) =>
+                                form.setData('tags', e.target.value)
+                            }
+                        />
+                        <p
+                            id="add-tags-hint"
+                            className="text-sm text-muted-foreground"
+                        >
+                            {t('crm.add.tagsHint')}
+                        </p>
+                        <InputError message={form.errors.tags} />
                     </div>
                     <div className="space-y-2 sm:col-span-2">
                         <Label htmlFor="add-goes-to">

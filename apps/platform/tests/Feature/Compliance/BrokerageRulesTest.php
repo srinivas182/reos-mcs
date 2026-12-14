@@ -3,8 +3,11 @@
 declare(strict_types=1);
 
 use App\Authorization\Role;
+use App\Compliance\ComplianceLog;
+use App\Enums\OrganisationType;
 use App\Models\ComplianceEvent;
 use App\Models\Connection;
+use App\Models\Organisation;
 use App\Models\User;
 use App\Studio\AdvertisingPolicy;
 use Carbon\CarbonImmutable;
@@ -91,4 +94,16 @@ describe('brokerage rules on every channel (B13.2)', function () {
         // Agents can't read the log.
         $this->actingAs($this->james)->get('/organisation/compliance-log')->assertForbidden();
     });
+});
+
+it('logs a team agent\'s posts under the team\'s brokerage (S23.4, B052)', function () {
+    $team = Organisation::factory()->ofType(OrganisationType::Team)->create(['name' => 'Katy Team', 'parent_id' => $this->brokerage->id]);
+    $grace = User::factory()->withRole(Role::Agent, $team)->create(['name' => 'Grace Kim']);
+
+    expect(app(AdvertisingPolicy::class)->brokerage($grace)?->id)->toBe($this->brokerage->id);
+    app(ComplianceLog::class)->record($grace, 'post', 'sent_back', [], $this->linda, 'social_post', 'x', 'Add the broker name.');
+
+    $this->actingAs($this->linda)->get('/organisation/compliance-log')->assertInertia(fn ($page) => $page
+        ->where('events.0.action', 'sent_back')
+        ->where('agents', fn ($agents) => collect($agents)->pluck('name')->contains('Grace Kim')));
 });

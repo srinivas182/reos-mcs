@@ -160,6 +160,11 @@ describe('question bank, screen 45', function () {
             ->where('tab', 'to_review')->where('counts.to_review', ReviewItem::query()->where('kind', 'question')->count())
             ->where('questions.0.source', 'Agency script.pdf, p. 2')->where('questions.0.portion', 'state'));
 
+        // A rejection needs a reason, shown under Rejected (S23.4, B069).
+        $this->post("/question-bank/{$item->id}/decision", ['decision' => 'reject'])->assertSessionHasErrors('reason');
+        $this->post("/question-bank/{$item->id}/decision", ['decision' => 'reject', 'reason' => 'Two answers could be right.'])->assertSessionHasNoErrors();
+        $this->get('/question-bank?tab=rejected')->assertInertia(fn (Assert $page) => $page->where('questions.0.reject_reason', 'Two answers could be right.'));
+
         $this->post("/question-bank/{$item->id}/decision", ['decision' => 'approve'])->assertSessionHasNoErrors();
         $question = QuizQuestion::query()->where('review_item_id', $item->id)->sole();
         expect($question->organisation_id)->toBe($this->school->id)

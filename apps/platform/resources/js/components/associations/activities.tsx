@@ -24,6 +24,7 @@ import type {
     Sponsorships,
 } from './types';
 import { EventSignUp, usePriceLine } from './event-sign-up';
+import { copyText } from '@/lib/copy-text';
 
 const card = 'space-y-4 rounded-reos-lg border border-border bg-card p-5';
 const select =
@@ -422,15 +423,14 @@ export function EventsPanel({
                                 <Button
                                     variant="outline"
                                     onClick={() =>
-                                        void navigator.clipboard
-                                            .writeText(e.share_url ?? '')
-                                            .then(() =>
+                                        void copyText(e.share_url ?? '').then(
+                                            () =>
                                                 toast.success(
                                                     t(
                                                         'associations.events.page.copied',
                                                     ),
                                                 ),
-                                            )
+                                        )
                                     }
                                 >
                                     {t('associations.events.page.copy')}

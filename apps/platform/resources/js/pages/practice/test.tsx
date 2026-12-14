@@ -1,4 +1,4 @@
-import { Head, router } from '@inertiajs/react';
+import { Head, Link, router } from '@inertiajs/react';
 import {
     ArrowLeft,
     ArrowRight,
@@ -7,6 +7,7 @@ import {
     Lightbulb,
     Pause,
     Play,
+    PlayCircle,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -24,6 +25,7 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { postJson, putJson } from '@/lib/content';
+import { lesson as openLesson } from '@/routes/learn';
 import { cn } from '@/lib/utils';
 import {
     answer as answerRoute,
@@ -241,7 +243,10 @@ export default function TestPage({ attempt }: { attempt: Attempt }) {
                                     {streak}
                                 </p>
                             ) : null}
-                            {attempt.kind !== 'topic' ? <Calculator /> : null}
+                            {attempt.kind !== 'topic' ||
+                            attempt.topic === 'math' ? (
+                                <Calculator />
+                            ) : null}
                             <Button
                                 variant="outline"
                                 onClick={() => setReviewing(true)}
@@ -371,6 +376,35 @@ export default function TestPage({ attempt }: { attempt: Attempt }) {
                                         source: question.feedback.source,
                                     })}
                                 </p>
+                                {question.feedback.lesson ? (
+                                    <Link
+                                        href={openLesson(
+                                            question.feedback.lesson.id,
+                                            {
+                                                query:
+                                                    question.feedback.lesson
+                                                        .seconds === null
+                                                        ? {}
+                                                        : {
+                                                              t: question
+                                                                  .feedback
+                                                                  .lesson
+                                                                  .seconds,
+                                                          },
+                                            },
+                                        )}
+                                        className="inline-flex min-h-12 items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline"
+                                    >
+                                        <PlayCircle
+                                            aria-hidden
+                                            className="size-5"
+                                        />
+                                        {t('practice.test.rewatch', {
+                                            lesson: question.feedback.lesson
+                                                .title,
+                                        })}
+                                    </Link>
+                                ) : null}
                             </div>
                         ) : null}
                         {error ? (

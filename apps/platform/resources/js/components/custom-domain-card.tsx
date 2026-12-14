@@ -18,6 +18,7 @@ import { timeAgo } from '@/lib/time-ago';
 import { cn } from '@/lib/utils';
 import { destroy, store, verify } from '@/routes/domain';
 import type { TenantDomain } from '@/types';
+import { copyText } from '@/lib/copy-text';
 
 /**
  * The record name as DNS providers ask for it: relative to the domain the
@@ -52,7 +53,7 @@ export function CustomDomainCard({
     const [copied, setCopied] = useState<string | null>(null);
 
     const copy = (value: string) => {
-        void navigator.clipboard?.writeText(value);
+        void copyText(value);
         setCopied(value);
         window.setTimeout(() => setCopied(null), 2000);
     };

@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import type { StudyGroup } from './types';
+import { copyText } from '@/lib/copy-text';
 
 /**
  * A study group (screen 52, A9.3c): its size, this week's leaderboard of
@@ -61,9 +62,9 @@ export function GroupCard({
                         <Button
                             variant="outline"
                             onClick={() =>
-                                void navigator.clipboard
-                                    ?.writeText(group.link)
-                                    .then(() => setCopied(true))
+                                void copyText(group.link).then(() =>
+                                    setCopied(true),
+                                )
                             }
                         >
                             <Copy aria-hidden />

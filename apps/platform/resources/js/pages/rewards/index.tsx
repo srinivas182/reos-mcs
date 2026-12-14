@@ -8,6 +8,7 @@ import { RewardsPanel } from '@/components/rewards/rewards-panel';
 import type { RewardsSummary, Today } from '@/components/rewards/types';
 import { index as mentorsIndex } from '@/routes/mentors';
 import { redeem } from '@/routes/rewards';
+import { copyText } from '@/lib/copy-text';
 
 /**
  * Goals and rewards (A13.3a; agent screens 111 and 112): today's goals and
@@ -31,7 +32,7 @@ export default function RewardsPage({
 
                 return;
             }
-            await navigator.clipboard.writeText(text);
+            await copyText(text);
             toast.success(t('rewards.copied'));
         } catch {
             // The person closed the share sheet.

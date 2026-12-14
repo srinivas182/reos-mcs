@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
+import { copyText } from '@/lib/copy-text';
 
 type CopyFieldProps = {
     label: string;
@@ -35,7 +36,7 @@ export function CopyField({ label, value, hint, className }: CopyFieldProps) {
 
     const copy = async (): Promise<void> => {
         try {
-            await navigator.clipboard.writeText(value);
+            await copyText(value);
             setCopied(true);
         } catch {
             // Clipboard blocked (for example an insecure context): select the

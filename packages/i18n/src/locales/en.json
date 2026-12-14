@@ -133,7 +133,8 @@
       "platform": "Platform",
       "trust": "Trust and safety"
     },
-    "sessionHours": "Session hours and prices"
+    "sessionHours": "Session hours and prices",
+    "skipToTopBar": "Skip to the top bar and page"
   },
   "tour": {
     "stepOf": "Step {{step}} of {{total}}",
@@ -485,7 +486,8 @@
       "addedToKnowledge": "Added to course knowledge",
       "select": "Choose a question to answer it."
     },
-    "bookInstructor": "Book an instructor"
+    "bookInstructor": "Book an instructor",
+    "offTopic": "I can help with real estate and your exam: terms, Texas rules, contracts and the math. Try asking about one of those."
   },
   "options": {
     "correct": "Correct answer",
@@ -821,7 +823,8 @@
       "noAccount": "New to RealPod?",
       "createAccount": "Create an account",
       "securityNote": "Two-step sign-in is required for brokers, school and association admins. New devices are confirmed by email.",
-      "haveCode": "Have an invite code?"
+      "haveCode": "Have an invite code?",
+      "previewTwoStep": "On this preview it isn't asked, so testers can try every role; the live site always asks."
     },
     "providers": {
       "google": "Continue with Google",
@@ -3500,7 +3503,8 @@
       "attorneyGeneral": "Contact the Texas Attorney General"
     },
     "inbox": {
-      "updated": "Your privacy request was updated"
+      "updated": "Your privacy request was updated",
+      "ready": "Your data is ready to download (the link works for :days days)"
     },
     "optOut": "Opt out of targeted ads, sale or profiling",
     "optOutHint": "RealPod doesn't sell personal data or use it for targeted advertising. You can still ask, and we'll confirm in writing.",
@@ -3853,7 +3857,8 @@
       "title": "Deleted in your calendar app",
       "body": "{{title}} was deleted there after you changed it in RealPod. Your version is kept until {{date}}.",
       "bringBack": "Bring it back"
-    }
+    },
+    "timesIn": "Times are in {{zone}}, the time zone of your calendar."
   },
   "voice": {
     "hold": "Hold to add a to-do",
@@ -6846,7 +6851,9 @@
       "sentTo": "Sent to {{tools}}",
       "sources": "Sources",
       "stage": "Stage",
-      "campaign": "Smart campaign in {{source}}: {{name}} ({{status}})"
+      "campaign": "Smart campaign in {{source}}: {{name}} ({{status}})",
+      "delete": "Delete {{name}}",
+      "deleted": "{{name}} deleted."
     },
     "hub": {
       "title": "Contacts",
@@ -6976,7 +6983,9 @@
       "saved": "Contact saved in RealPod.",
       "sent": "Contact saved and added to :tool.",
       "defaultSaved": "Saved. New contacts go there from now on.",
-      "cannotDefault": "That CRM can't take new contacts from RealPod."
+      "cannotDefault": "That CRM can't take new contacts from RealPod.",
+      "tags": "Tags",
+      "tagsHint": "Separate tags with commas, for example: Buyer, Katy"
     },
     "import": {
       "action": "Import CSV",
@@ -6985,7 +6994,9 @@
       "upload": {
         "label": "CSV file",
         "hint": "Up to {{max}} rows and 5 MB. The first row names the columns.",
-        "submit": "Upload"
+        "submit": "Upload",
+        "columns": "RealPod reads these columns: {{columns}}. Any stage name works.",
+        "template": "Download a template"
       },
       "map": {
         "title": "Match the columns",
@@ -7224,7 +7235,10 @@
       "retired": "Question retired. It no longer appears in tests.",
       "emptyTitle": "All reviewed",
       "empty": "Every starter question on this topic has been approved or retired."
-    }
+    },
+    "rejectTitle": "Reject this question",
+    "rejectReason": "Why? The author sees this.",
+    "rejectedBecause": "Rejected: {{reason}}"
   },
   "player": {
     "speed": "Speed",
@@ -7410,7 +7424,8 @@
       "pause": "Pause",
       "resume": "Resume",
       "pausedNote": "Paused. The clock has stopped. Resume to carry on.",
-      "nextPortion": "Finish and start the next portion"
+      "nextPortion": "Finish and start the next portion",
+      "rewatch": "Rewatch: {{lesson}}"
     },
     "results": {
       "title": "Your results",
@@ -7991,7 +8006,8 @@
       "hint": "Hint (costs 5 points)",
       "share": "Share the challenge",
       "shareMessage": "I challenge you to 10 Texas exam questions on RealPod: {{link}}",
-      "hub": "Challenge a friend with the same 10 questions."
+      "hub": "Challenge a friend with the same 10 questions.",
+      "made": "Challenge made. Copy its link below and send it to a friend, then answer your 10 questions when you’re ready."
     },
     "groups": {
       "errors": {
@@ -8579,7 +8595,9 @@
       "time": "Time",
       "centre": "Test center",
       "dateHint": "From your confirmation. Your study plan and reminders follow it.",
-      "save": "Save exam date"
+      "save": "Save exam date",
+      "estimated": "Your plan uses {{date}}, from the month you chose. Enter the date the testing center gives you.",
+      "clear": "Clear the date"
     },
     "kit": {
       "title": "Exam-day kit",
@@ -8805,7 +8823,8 @@
         "body": "TREC shows license :number as active. Switch to agent in RealPod.",
         "open": "Switch to agent"
       }
-    }
+    },
+    "officialPage": "Open {{site}} (new tab)"
   },
   "recruiting": {
     "title": "Recruiting",
@@ -11983,7 +12002,8 @@
         "ce_behind": "CE behind",
         "plan_behind": "Plan behind",
         "deadline_missed": "Missed a deadline",
-        "new": "New agent"
+        "new": "New agent",
+        "neverActive": "Not active yet"
       },
       "reasons": {
         "date_soon": "Key date within 72 hours",

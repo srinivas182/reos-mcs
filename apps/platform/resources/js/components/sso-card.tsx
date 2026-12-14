@@ -10,6 +10,7 @@ import { timeAgo } from '@/lib/time-ago';
 import { cn } from '@/lib/utils';
 import { disable, enable, test, testProvider, update } from '@/routes/sso';
 import type { SsoProtocol, SsoScreen } from '@/types';
+import { copyText } from '@/lib/copy-text';
 
 const chip: Record<'off' | 'draft' | 'tested' | 'on', string> = {
     off: 'bg-reos-tone-neutral-bg text-reos-tone-neutral-fg',
@@ -426,7 +427,7 @@ function CopyRow({ label, value }: { label: string; value: string }) {
                             : t('sso.card.copy', { label })
                     }
                     onClick={() => {
-                        void navigator.clipboard?.writeText(value);
+                        void copyText(value);
                         setCopied(true);
                         window.setTimeout(() => setCopied(false), 2000);
                     }}

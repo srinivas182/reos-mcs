@@ -53,7 +53,7 @@ final class QuestionBankController extends Controller
             ],
             'questions' => $tab === 'disputed' ? [] : $rows->map(static fn ($item): array => $item instanceof ReviewItem ? [
                 'id' => $item->id, 'course' => $item->lesson->course->title, 'lesson' => $item->lesson->title, 'topic' => $item->topic,
-                'difficulty' => $item->difficulty, 'portion' => $item->portion, 'status' => $item->status,
+                'difficulty' => $item->difficulty, 'portion' => $item->portion, 'status' => $item->status, 'reject_reason' => $item->reject_reason,
                 'source' => trim((is_string($item->content['source'] ?? null) ? $item->content['source'] : '').(is_int($item->content['page'] ?? null) ? ', p. '.$item->content['page'] : '')),
                 'en' => $item->content['en'] ?? null, 'es' => $item->content['es'] ?? null, 'correct' => $item->content['correct'] ?? 0,
             ] : [])->values()->all(),
@@ -78,8 +78,9 @@ final class QuestionBankController extends Controller
     public function decide(Request $request, ReviewItem $item, #[CurrentUser] User $user, ActiveRole $roles, CourseBuilder $builder, QuestionBank $bank): RedirectResponse
     {
         $this->owns($item, $user, $roles, $builder);
-        $decision = $request->validate(['decision' => ['required', Rule::in(['approve', 'reject'])]])['decision'];
-        $decision === 'approve' ? $bank->approve($item, $user) : $bank->reject($item, $user);
+        // A rejection says why (S23.4, B069).
+        $data = $request->validate(['decision' => ['required', Rule::in(['approve', 'reject'])], 'reason' => ['required_if:decision,reject', 'nullable', 'string', 'min:3', 'max:500']]);
+        $data['decision'] === 'approve' ? $bank->approve($item, $user) : $bank->reject($item, $user, is_string($data['reason'] ?? null) ? $data['reason'] : null);
 
         return back();
     }
