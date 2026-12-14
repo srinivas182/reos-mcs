@@ -47972,6 +47972,17 @@
                                                     "open": {
                                                         "type": "boolean"
                                                     },
+                                                    "state": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "upcoming",
+                                                            "open",
+                                                            "ended"
+                                                        ]
+                                                    },
+                                                    "opens_at": {
+                                                        "type": "string"
+                                                    },
                                                     "url": {
                                                         "type": "string"
                                                     },
@@ -47989,6 +48000,8 @@
                                                     "starts_at",
                                                     "ends_at",
                                                     "open",
+                                                    "state",
+                                                    "opens_at",
                                                     "url",
                                                     "qr_url",
                                                     "visits"
@@ -48056,6 +48069,17 @@
                                                 "open": {
                                                     "type": "boolean"
                                                 },
+                                                "state": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "upcoming",
+                                                        "open",
+                                                        "ended"
+                                                    ]
+                                                },
+                                                "opens_at": {
+                                                    "type": "string"
+                                                },
                                                 "url": {
                                                     "type": "string"
                                                 },
@@ -48073,6 +48097,8 @@
                                                 "starts_at",
                                                 "ends_at",
                                                 "open",
+                                                "state",
+                                                "opens_at",
                                                 "url",
                                                 "qr_url",
                                                 "visits"
@@ -48308,6 +48334,124 @@
                     },
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/open-houses/{openHouse}/end": {
+            "post": {
+                "operationId": "open-houses.end",
+                "description": "Closes the sign-in link and QR code now. Visitors who signed in stay, with their contacts and follow-ups.",
+                "summary": "End sign-in",
+                "tags": [
+                    "OpenHouse"
+                ],
+                "parameters": [
+                    {
+                        "name": "openHouse",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "string"
+                                                },
+                                                "address": {
+                                                    "type": "string"
+                                                },
+                                                "city": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "starts_at": {
+                                                    "type": "string"
+                                                },
+                                                "ends_at": {
+                                                    "type": "string"
+                                                },
+                                                "open": {
+                                                    "type": "boolean"
+                                                },
+                                                "state": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "upcoming",
+                                                        "open",
+                                                        "ended"
+                                                    ]
+                                                },
+                                                "opens_at": {
+                                                    "type": "string"
+                                                },
+                                                "url": {
+                                                    "type": "string"
+                                                },
+                                                "qr_url": {
+                                                    "type": "string"
+                                                },
+                                                "visits": {
+                                                    "type": "integer"
+                                                }
+                                            },
+                                            "required": [
+                                                "id",
+                                                "address",
+                                                "city",
+                                                "starts_at",
+                                                "ends_at",
+                                                "open",
+                                                "state",
+                                                "opens_at",
+                                                "url",
+                                                "qr_url",
+                                                "visits"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
                     }
                 }
             }

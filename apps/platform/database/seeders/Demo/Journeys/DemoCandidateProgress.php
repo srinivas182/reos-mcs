@@ -78,6 +78,8 @@ final readonly class DemoCandidateProgress
 
         try {
             $this->reports->share($sofia, $today->startOfWeek()->subWeek(), 'school');
+            // And this week so far, so Paul sees her current figures (S23.4, B048).
+            $this->reports->share($sofia, $today->startOfWeek(), 'school');
         } catch (Throwable $e) {
             report($e);
         }

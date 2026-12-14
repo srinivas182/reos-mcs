@@ -82,7 +82,10 @@ final readonly class MentorProgram
 
         $agents = [];
 
-        foreach ($this->memberships->holdersIn(Role::Agent, $brokerage) as $agent) {
+        // Mentors and brokers aren't mentees (S23.4, B062).
+        $staff = [...array_column($mentors, 'id'), ...$this->memberships->holdersIn(Role::Broker, $brokerage)->pluck('id')->all()];
+
+        foreach ($this->memberships->holdersIn(Role::Agent, $brokerage)->reject(static fn (User $a): bool => in_array($a->id, $staff, true)) as $agent) {
             $assignment = $this->assignment($brokerage, $agent);
             $agents[] = [
                 'id' => $agent->id, 'name' => (string) $agent->name, 'goal' => $this->modes->goalOf($agent),

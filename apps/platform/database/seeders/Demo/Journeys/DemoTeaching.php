@@ -54,6 +54,12 @@ final readonly class DemoTeaching
             return;
         }
 
+        // The school's TREC details and its authority for RealPod to submit CE (S23.4, B078).
+        $school->forceFill(['school_settings' => [...($school->school_settings ?? []),
+            'trec_provider_number' => '0451', 'contact_name' => 'Paul Diaz', 'contact_email' => 'paul.diaz@demo.reos.test', 'contact_phone' => '(512) 555-0142',
+            'ce_authority' => true, 'ce_authority_by' => 'Paul Diaz', 'ce_authority_at' => CarbonImmutable::now()->subMonths(2)->toIso8601String(),
+        ]])->save();
+
         // Rachel takes 1-on-1 bookings (S23.4, B018): listed under Instructors with free times.
         app(Tenancy::class)->run($school->id, static fn () => app(SessionBookings::class)->saveOffer($rachel, DemoMentoring::offer(
             'Licensed Texas broker and TREC-approved instructor. I help candidates with agency, contracts and the math on the state exam.', ['Agency', 'Contracts', 'Exam math'], 3500, 6000,

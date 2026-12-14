@@ -201,3 +201,38 @@ No screen changes.
 
 ### Journey screens
 No screen layouts change; the data shown on candidate Today/Plan, Instructors (Book a session), My mentor and agent Deals now matches.
+
+## S23.4c QA round 2 (14 December), part 1: demo data and the first fixes
+
+Lakshmi's second report (81 issues, B001–B082). This part fixes the demo data and the bugs behind it.
+
+### As built
+- **B024:** the study plan only schedules lessons in the language the candidate learns in (a course with none in that language keeps all of its lessons).
+- **B030:** James's MLS listings match his deals: 2418 Willow Bend Dr is Active Under Contract at $425,000, 1107 Cypress Glen Ct is Active at $389,000, 5520 Heron Lake Ln is Pending at $512,000. Listing captions name the city once. Content studio posts about a home under contract say "Under contract", not "Just listed" (new `studio.captions.pending` in English and Spanish).
+- **B004, B031:** open houses show "Sign-in opens …" before they open and "Ended" after. The agent can end sign-in early with **End sign-in** (`POST /api/v1/open-houses/{id}/end`, new `ended_at` column). Pressing Sign in twice no longer adds the same visitor twice. Open house times are stored in UTC; before, a time sent with an offset kept its clock time and lost the offset (part of B010).
+- **B032, B051, B057:** the demo policy manual has sections on listings (no posts before the seller signs) and option periods. A draft with no sources (the "couldn't find this" note) starts empty for the broker, isn't added to the FAQ by default, and can't be sent unchanged as Confirmed. Overdue questions say Overdue; the due time shows its time zone; the average reply time reads in hours or days.
+- **B038:** James's Follow Up Boss connection is seeded as connected, matching his contacts. On the preview, the API key form says any key of 4 or more characters connects the demo account.
+- **B016, B048:** a week asked for by date (`?week=2026-12-07`) is read in Texas time. Before, it was read as UTC midnight and became the week before, so sharing and the study-buddy link used last week. The demo also shares Sofia's current week with her school.
+- **B050, B064:** Brokerage settings' admin table is titled "Admins and two-step", and a mentor's scope reads "Mentoring: their mentees", not "Everything".
+- **B062:** the mentor program lists agents only (not the mentors or brokers), and a broker can't release themselves.
+- **B054:** CE compliance can assign live CE courses from Texas schools; the demo's Contracts for new agents (TREC CE 30117) is live.
+- **B076:** a school admin's course catalog includes REOS's courses that the school's instructors review (Exam success: Texas).
+- **B035:** Learn lists exam courses for candidates and CE courses for licensed agents (a lesson someone was sent to still opens). James's contracts CE links to the course, so its certificate shows TREC CE 30117; Print is always offered.
+- **B074:** CE reporting uses the approval in force when the student finished, with that approval's hours; a newer approval no longer rewrites earlier completions. The TREC file uses the approval each line was reported under.
+- **B078:** the demo school has its TREC provider number, contacts and CE authority. "Let RealPod submit" is offered only when the school has given that authority in Settings.
+- **B072, B079:** the school's Instructors page shows each instructor's published rating and 30-minute price. Instructors and mentors get **Session hours and prices** in their menu.
+- **B012:** in practice (topic quizzes, drills, retests, challenges), unanswered questions aren't scored or counted toward readiness. Exams and simulations still count them, as the real exam does.
+- After this deploys, the preview needs a full reset (`deploy/preview/bin/reset.sh`): the demo seeders skip data that's already there.
+
+### Tests
+- `CandidateStartTest`: plan language, unanswered practice questions.
+- `LeadCaptureTest`: upcoming state, End sign-in, double sign-in.
+- `VirtualBrokerTest`: the non-answer can't go out as Confirmed.
+- `WeeklyReportsTest`: a Monday by date.
+- `CeReportingTest`: the approval in force; RealPod submits only with authority.
+- `ApprovalsAndLearnTest`: Learn by role.
+- `DemoJourneysTest`: Follow Up Boss, listing prices, live CE course, school settings, virtual broker answer.
+- Updated: `MlsFeedsTest`, `ListingServicesTest`, `StudioTest`, `SchoolAdminTest`, `open-houses-view.test.tsx`.
+
+### Journey screens
+No layout changes. Agent: Open houses (End sign-in), Connections (key hint), Learn. Broker: Virtual broker, Brokerage settings, Mentor program, CE compliance. School: Course catalog, Instructors, CE reporting. Instructor and mentor: the sidebar gains Session hours and prices (the existing Hours page). Phone: open house list and detail show the same states.

@@ -30,7 +30,7 @@ beforeEach(function () {
     $this->actingAs($this->james)->postJson('/api/v1/listings/members', ['mls' => 'mls-har', 'member_key' => 'HAR-M1'])->assertOk();
     connectOnWeb($this, $this->james, tool: 'meta')->assertRedirect();
     $this->facebook = ['connection' => Connection::query()->where('integration_id', 'meta')->sole()->id, 'channel' => 'facebook', 'id' => 'sim-page-1'];
-    $this->listing = MlsListing::query()->where('listing_key', 'HAR-L1')->sole();
+    $this->listing = MlsListing::query()->where('listing_key', 'HAR-L2')->sole();
     $this->brokerage = app(AdvertisingPolicy::class)->brokerage($this->james);
 });
 
@@ -49,7 +49,7 @@ describe('the content studio (B12.1)', function () {
         $made = make($this, ['type' => 'listing', 'id' => $this->listing->uuid], ['post', 'carousel', 'ad']);
         expect($made['captions'])->toHaveCount(3)
             ->and(array_column($made['captions'], 'tone'))->toBe(['professional', 'warm', 'short'])
-            ->and($made['captions'][0]['text'])->toStartWith('Just listed: 2418 Willow Bend Dr')->toContain('#JustListed')
+            ->and($made['captions'][0]['text'])->toStartWith('Just listed: 1107 Cypress Glen Ct')->toContain('#JustListed')
             ->and(array_column($made['designs'], 'layout'))->toBe(['band', 'top', 'split'])
             ->and(count($made['carousel']))->toBeGreaterThan(1)
             ->and($made['ad']['headlines'])->toHaveCount(3)
@@ -72,7 +72,7 @@ describe('the content studio (B12.1)', function () {
         $short = $this->postJson("/api/v1/studio/generations/{$made['id']}/captions", ['index' => 0, 'tone' => 'shorter'])->assertOk()->json('data.captions.0.text');
         $spanish = $this->postJson("/api/v1/studio/generations/{$made['id']}/captions", ['index' => 1, 'tone' => 'spanish'])->assertOk()->json('data.captions.1.text');
         expect(mb_strlen($short))->toBeLessThan(mb_strlen($made['captions'][0]['text']))
-            ->and($spanish)->toContain('2418 Willow Bend Dr')->toContain('#RecienListada')
+            ->and($spanish)->toContain('1107 Cypress Glen Ct')->toContain('#RecienListada')
             ->and(app(AiCredits::class)->left($this->james))->toBe($left);
 
         expect(make($this, ['type' => 'market', 'text' => 'Median price up 3% this month.', 'city' => 'Katy'])['captions'][0]['text'])->toBe('Katy market update: Median price up 3% this month. Want to know what it means for your home? Message me. #MarketUpdate #KatyRealEstate')

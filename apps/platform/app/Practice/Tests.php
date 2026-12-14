@@ -244,9 +244,13 @@ final readonly class Tests
         $end = $at ?? CarbonImmutable::now();
         $sections = $attempt->sections;
 
+        // Practice skips what wasn't answered (S23.4, B012): a half-done drill isn't counted as wrong
+        // and doesn't pull readiness down. Exams and simulations count blanks, as the real exam does.
+        $practice = in_array($attempt->kind, [TestAttempt::TOPIC, TestAttempt::DRILL, TestAttempt::RETEST, TestAttempt::CHALLENGE], true);
+
         foreach ($attempt->question_ids as $n => $id) {
             $question = $questions->get($id);
-            if (! $question instanceof QuizQuestion || in_array($id, $unscored, true)) {
+            if (! $question instanceof QuizQuestion || in_array($id, $unscored, true) || ($practice && ! array_key_exists($id, $answers))) {
                 continue;
             }
             $right = ($answers[$id] ?? null) === $question->correct_option;
@@ -279,7 +283,7 @@ final readonly class Tests
         $attempt->forceFill([
             'submitted_at' => $end, 'correct' => $correct, 'by_topic' => $byTopic, 'by_portion' => $sections === null ? null : $byPortion,
             'sections' => $sections, 'paused_at' => null,
-            'score' => (int) round(100 * $correct / max(1, $sections === null ? $attempt->total : $scored)),
+            'score' => (int) round(100 * $correct / max(1, $sections === null && ! $practice ? $attempt->total : $scored)),
         ])->save();
 
         // Readiness and the plan follow from this result at once (screen 43).

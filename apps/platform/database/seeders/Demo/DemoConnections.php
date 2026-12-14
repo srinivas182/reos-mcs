@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Database\Seeders\Demo;
 
 use App\Connections\ConnectionStatus;
+use App\Connections\Drivers\FollowUpBoss\FollowUpBossDriver;
 use App\Connections\Drivers\GoogleCalendar\GoogleCalendarDriver;
 use App\Connections\Drivers\GoogleCalendar\GoogleCalendarSimulator;
 use App\Connections\SimulatorSignature;
@@ -48,6 +49,7 @@ final readonly class DemoConnections
 
         if ($james !== null) {
             $owner = User::query()->findOrFail($james->owner_id);
+            $this->followUpBoss($owner);
             $this->make($owner, [
                 'title' => 'Buyer consultation — Ana Torres',
                 'kind' => 'appointment',
@@ -105,6 +107,23 @@ final readonly class DemoConnections
     private function houston(int $days, int $hour, int $minute = 0): CarbonImmutable
     {
         return CarbonImmutable::now('America/Chicago')->addDays($days)->setTime($hour, $minute)->utc();
+    }
+
+    /**
+     * James's contacts come from Follow Up Boss (DemoContacts), so his
+     * Connections page shows it connected (S23.4, B038). No sync runs here:
+     * the contacts are already seeded.
+     */
+    private function followUpBoss(User $james): void
+    {
+        Connection::query()->updateOrCreate(
+            ['integration_id' => FollowUpBossDriver::INTEGRATION, 'owner_type' => Connection::OWNER_USER, 'owner_id' => $james->id, 'external_account_id' => 'fub-demo-james'],
+            [
+                'connected_by' => $james->id, 'mode' => IntegrationMode::Simulator, 'account_label' => 'Follow Up Boss (demo)', 'scopes' => [],
+                'status' => ConnectionStatus::Active, 'access_token' => 'demo-key', 'refresh_token' => null, 'token_expires_at' => null,
+                'settings' => ['history' => '3m'], 'cursors' => [], 'meta' => [], 'last_synced_at' => now()->subHour(),
+            ],
+        );
     }
 
     private function connect(string $persona, bool $broken): ?Connection

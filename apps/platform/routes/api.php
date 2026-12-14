@@ -693,6 +693,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('open-houses', [OpenHouseController::class, 'index'])->name('api.open-houses.index');
     Route::post('open-houses', [OpenHouseController::class, 'store'])->middleware('throttle:20,1,api-open-houses')->name('api.open-houses.store');
     Route::get('open-houses/{openHouse}/visits', [OpenHouseController::class, 'visits'])->whereUuid('openHouse')->name('api.open-houses.visits');
+    Route::post('open-houses/{openHouse}/end', [OpenHouseController::class, 'end'])->whereUuid('openHouse')->middleware('throttle:20,1,api-open-houses-end')->name('api.open-houses.end');
     Route::post('open-houses/{openHouse}/visits', [OpenHouseController::class, 'sync'])->whereUuid('openHouse')->middleware('throttle:30,1,api-open-houses-sync')->name('api.open-houses.sync');
     // The brokerage's setup checklist (A15.1a).
     Route::get('organisation/setup', BrokerageSetupController::class)->name('api.brokerage.setup');

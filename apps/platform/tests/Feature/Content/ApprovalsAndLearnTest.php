@@ -144,7 +144,8 @@ describe('learn (A5.3b)', function () {
     });
 
     it('never opens a course that is not live, or not for my state', function () {
-        $draft = Course::query()->where('slug', 'contracts-for-new-agents')->sole();
+        $draft = Course::query()->where('slug', 'principles-of-real-estate-ii')->sole();
+        $draft->forceFill(['status' => CourseStatus::Draft])->save();
         $lesson = app(Lessons::class)->create($draft, ['title' => 'Draft lesson'], $this->ops);
 
         $this->actingAs($this->candidate)->get("/learn/lessons/{$lesson->id}")->assertNotFound();
@@ -155,6 +156,14 @@ describe('learn (A5.3b)', function () {
 
         $this->get("/learn/lessons/{$texas->id}")->assertNotFound();
         $this->get('/learn')->assertInertia(fn (Assert $page) => $page->has('courses', 0));
+    });
+
+    it('shows a candidate exam courses and a licensed agent CE courses (S23.4, B035)', function () {
+        $this->actingAs($this->candidate)->get('/learn')->assertInertia(fn (Assert $page) => $page
+            ->where('courses', fn ($courses) => ! collect($courses)->contains('type', 'ce')));
+        $agent = User::factory()->withRole(Role::Agent)->create();
+        $this->actingAs($agent)->get('/learn')->assertInertia(fn (Assert $page) => $page
+            ->where('courses', fn ($courses) => collect($courses)->pluck('title')->all() === ['Contracts for new agents']));
     });
 
     it('is for people who learn', function () {

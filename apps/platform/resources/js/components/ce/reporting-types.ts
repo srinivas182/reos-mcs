@@ -7,7 +7,7 @@ export type ReadyRow = {
     course_number: string | null;
     hours: number;
     completed_on: string;
-    problem: 'no_licence' | 'no_approval' | null;
+    problem: "no_licence" | "no_approval" | null;
     rejected: string | null;
     /** A corrected licence number is saved (A18.2). */
     fixed?: boolean;
@@ -15,18 +15,18 @@ export type ReadyRow = {
     asked_at?: string | null;
 };
 
-export type ReportStatus = 'pending_upload' | 'submitted' | 'reported';
-export type LineStatus = 'included' | 'reported' | 'rejected';
+export type ReportStatus = "pending_upload" | "submitted" | "reported";
+export type LineStatus = "included" | "reported" | "rejected";
 
 export type ReportSummary = {
     id: string;
     from_on: string;
     to_on: string;
-    method: 'file' | 'reos';
+    method: "file" | "reos";
     status: ReportStatus;
     reference: string | null;
     /** TREC's answer for a batch REOS submitted (A18.2). */
-    trec_status?: 'accepted' | 'partly_rejected' | 'rejected' | null;
+    trec_status?: "accepted" | "partly_rejected" | "rejected" | null;
     trec_checked_at?: string | null;
     count: number;
     reported: number;
@@ -46,5 +46,5 @@ export type Reporting = {
     ready: ReadyRow[];
     rejected: ReadyRow[];
     reports: ReportSummary[];
-    reos: 'available' | 'simulated' | 'unavailable';
+    reos: "available" | "simulated" | "unavailable" | "needs_authority";
 };

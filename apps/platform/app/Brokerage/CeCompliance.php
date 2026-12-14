@@ -6,6 +6,7 @@ namespace App\Brokerage;
 
 use App\Content\CourseStatus;
 use App\Content\CourseType;
+use App\Enums\OrganisationType;
 use App\Models\CeCompletion;
 use App\Models\Course;
 use App\Models\Licence;
@@ -80,7 +81,9 @@ final readonly class CeCompliance
             'counts' => ['agents' => count($rows), 'due' => count(array_filter($rows, static fn (array $r): bool => in_array($r['status'], self::DUE, true))), 'done' => count(array_filter($rows, static fn (array $r): bool => $r['status'] === 'done'))],
             'rows' => $rows,
             'courses' => array_values(Course::query()->where('status', CourseStatus::Live)->whereIn('type', [CourseType::Ce, CourseType::Qualifying, CourseType::Elective])
-                ->where(static fn ($q) => $q->whereNull('organisation_id')->orWhere('organisation_id', $brokerage->id))->orderBy('title')->limit(200)->get(['id', 'title', 'type', 'hours'])
+                // REOS's, the brokerage's own, and live courses from Texas schools (S23.4, B054).
+                ->where(static fn ($q) => $q->whereNull('organisation_id')->orWhere('organisation_id', $brokerage->id)
+                    ->orWhereIn('organisation_id', Organisation::query()->where('type', OrganisationType::School->value)->select('id')))->orderBy('title')->limit(200)->get(['id', 'title', 'type', 'hours'])
                 ->map(static fn (Course $c): array => ['id' => $c->id, 'title' => $c->title, 'type' => $c->type->value, 'hours' => $c->hours])->all()),
         ];
     }

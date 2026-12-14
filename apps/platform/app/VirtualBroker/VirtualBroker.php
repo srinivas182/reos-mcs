@@ -179,6 +179,11 @@ final readonly class VirtualBroker
         $text = trim($text);
         $same = self::normalise($text) === self::normalise($question->answer);
 
+        // The "couldn't find this" draft is not an answer (S23.4, B051).
+        if ($same && ($question->sources ?? []) === []) {
+            throw ValidationException::withMessages(['answer' => self::line('virtualBroker.errors.noDraft')]);
+        }
+
         DB::transaction(function () use ($question, $broker, $text, $same, $addToKnowledge): void {
             $question->forceFill([
                 'status' => $same ? BrokerQuestion::CONFIRMED : BrokerQuestion::CORRECTED, 'broker_answer' => $text, 'answered_by' => $broker->id,

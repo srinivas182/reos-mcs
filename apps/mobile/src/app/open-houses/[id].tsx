@@ -14,7 +14,7 @@ import { Button, Callout, Card, EmptyState, Icon, ListRow, Screen, SectionTitle,
  * share, sign-in on this phone, and who signed in, each a contact.
  */
 export default function OpenHouseScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { id } = useLocalSearchParams<{ id: string }>();
   const [house, setHouse] = useState<OpenHouse | null>(null);
   const [visits, setVisits] = useState<OpenHouseVisit[] | null>(null);
@@ -47,7 +47,16 @@ export default function OpenHouseScreen() {
   return (
     <Screen>
       <TitleBar title={place} onBack={() => router.back()} />
-      <Callout tone={house.open ? 'success' : 'info'} title={house.open ? t('leads.openHouse.open') : t('leads.openHouse.closed')} />
+      <Callout
+        tone={house.open ? 'success' : 'info'}
+        title={
+          house.state === 'upcoming'
+            ? t('leads.openHouse.upcoming', { when: new Intl.DateTimeFormat(i18n.language, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(house.opens_at)) })
+            : house.open
+              ? t('leads.openHouse.open')
+              : t('leads.openHouse.ended')
+        }
+      />
 
       {waiting > 0 ? (
         <Card>

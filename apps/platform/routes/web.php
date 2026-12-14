@@ -408,6 +408,7 @@ Route::middleware(['auth', 'verified', EnsureOnboarded::class])->group(function 
     Route::get('open-houses', [OpenHousePageController::class, 'index'])->name('open-houses.index');
     Route::post('open-houses', [OpenHouseController::class, 'store'])->middleware('throttle:20,1,open-houses')->name('open-houses.store');
     Route::get('open-houses/{openHouse}/visits', [OpenHouseController::class, 'visits'])->whereUuid('openHouse')->name('open-houses.visits');
+    Route::post('open-houses/{openHouse}/end', [OpenHouseController::class, 'end'])->whereUuid('openHouse')->middleware('throttle:20,1,open-houses-end')->name('open-houses.end');
     // Referrals and invites (B14.3b): refer a client to another agent; the page, and the same API for its actions.
     Route::get('referrals', [ReferralPageController::class, 'index'])->name('referrals.index');
     Route::post('referrals', [ReferralController::class, 'store'])->middleware('throttle:20,1,referrals')->name('referrals.store');

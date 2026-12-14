@@ -37,7 +37,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  *
  * @phpstan-type Visitor array{name: string, email: string|null, phone: string|null, has_agent: bool, pre_approved: bool, timeline: string|null, consent: bool}
  * @phpstan-type KioskVisit array{client_id: string, signed_in_at: string|null, name: string, email: string|null, phone: string|null, has_agent: bool, pre_approved: bool, timeline: string|null, consent: bool}
- * @phpstan-type HouseRow array{id: string, address: string, city: string|null, starts_at: string, ends_at: string, open: bool, url: string, qr_url: string, visits: int}
+ * @phpstan-type HouseRow array{id: string, address: string, city: string|null, starts_at: string, ends_at: string, open: bool, state: 'upcoming'|'open'|'ended', opens_at: string, url: string, qr_url: string, visits: int}
  * @phpstan-type VisitRow array{id: string, name: string, email: string|null, phone: string|null, has_agent: bool, pre_approved: bool, timeline: string|null, source: string, signed_in_at: string, contact: string|null}
  */
 final readonly class OpenHouses
@@ -63,7 +63,8 @@ final readonly class OpenHouses
         $house = OpenHouse::query()->create([
             'uuid' => (string) Str::uuid7(), 'user_id' => $agent->id, 'organisation_id' => $this->roles->for($agent)?->organisation->id,
             'address' => trim($address), 'city' => $city === null || trim($city) === '' ? null : trim($city), 'code' => $this->code(),
-            'starts_at' => $startsAt, 'ends_at' => $endsAt->greaterThan($startsAt) ? $endsAt : $startsAt->addHours(2),
+            // Stored in UTC (S23.4, B010): a time sent with an offset kept its clock time and lost the offset.
+            'starts_at' => $startsAt->utc(), 'ends_at' => ($endsAt->greaterThan($startsAt) ? $endsAt : $startsAt->addHours(2))->utc(),
         ]);
 
         return $this->row($house->loadCount('visits'));
@@ -118,7 +119,19 @@ final readonly class OpenHouses
      */
     public function signIn(OpenHouse $house, array $visitor): void
     {
-        $this->tenancy->run($house->organisation_id, fn () => $this->record($house, $visitor, 'qr', null, CarbonImmutable::now()));
+        $this->tenancy->run($house->organisation_id, function () use ($house, $visitor): void {
+            // Pressing Sign in twice (or a slow page) doesn't add the same visitor again (S23.4, B004).
+            $email = $visitor['email'] === null ? '' : mb_strtolower(trim($visitor['email']));
+            $phone = $visitor['phone'] === null ? '' : trim($visitor['phone']);
+            $again = OpenHouseVisit::query()->where('open_house_id', $house->id)->where('signed_in_at', '>=', CarbonImmutable::now()->subHours(12))
+                ->where(static fn ($q) => $q->when($email !== '', static fn ($e) => $e->orWhere('email', $email))->when($phone !== '', static fn ($p) => $p->orWhere('phone', $phone))
+                    ->when($email === '' && $phone === '', static fn ($n) => $n->where('name', trim($visitor['name']))))
+                ->exists();
+
+            if (! $again) {
+                $this->record($house, $visitor, 'qr', null, CarbonImmutable::now());
+            }
+        });
     }
 
     /**
@@ -141,7 +154,31 @@ final readonly class OpenHouses
     {
         $now ??= CarbonImmutable::now();
 
-        return $now->greaterThanOrEqualTo($house->starts_at->subHour()) && $now->lessThanOrEqualTo($house->ends_at->addHours(6));
+        return $house->ended_at === null && $now->greaterThanOrEqualTo(self::opensAt($house)) && $now->lessThanOrEqualTo($house->ends_at->addHours(6));
+    }
+
+    /** Sign-in opens an hour before the start. */
+    public static function opensAt(OpenHouse $house): CarbonImmutable
+    {
+        return $house->starts_at->subHour();
+    }
+
+    /**
+     * The agent ends sign-in (S23.4, B031): the link and QR code close now;
+     * the visitors and their contacts stay.
+     *
+     * @return HouseRow
+     */
+    public function end(User $agent, string $uuid): array
+    {
+        $this->access->allow($agent);
+        $house = OpenHouse::query()->where('user_id', $agent->id)->where('uuid', $uuid)->firstOrFail();
+
+        if ($house->ended_at === null) {
+            $house->forceFill(['ended_at' => CarbonImmutable::now()])->save();
+        }
+
+        return $this->row($house->loadCount('visits'));
     }
 
     /** @param Visitor $visitor */
@@ -185,6 +222,8 @@ final readonly class OpenHouses
         return [
             'id' => $house->uuid, 'address' => $house->address, 'city' => $house->city,
             'starts_at' => $house->starts_at->toIso8601String(), 'ends_at' => $house->ends_at->toIso8601String(), 'open' => self::isOpen($house),
+            'state' => self::isOpen($house) ? 'open' : ($house->ended_at === null && CarbonImmutable::now()->lessThan(self::opensAt($house)) ? 'upcoming' : 'ended'),
+            'opens_at' => self::opensAt($house)->toIso8601String(),
             'url' => route('open-house.show', $house->code), 'qr_url' => route('open-house.qr', $house->code),
             'visits' => (int) ($house->visits_count ?? 0),
         ];

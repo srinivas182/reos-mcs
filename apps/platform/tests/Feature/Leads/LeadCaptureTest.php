@@ -105,6 +105,25 @@ describe('open house sign-in (B14.3a)', function () {
     });
 });
 
+describe('open house status and End (S23.4, B004, B031)', function () {
+    it('says when sign-in opens, ends early on request, and keeps a double sign-in to one visitor', function () {
+        $later = $this->actingAs($this->maria)->postJson('/api/v1/open-houses', ['address' => '7 Pecan St', 'city' => 'Katy', 'starts_at' => '2026-12-05T13:00:00-06:00', 'ends_at' => '2026-12-05T16:00:00-06:00'])->assertOk()->json('data');
+        expect($later)->toMatchArray(['open' => false, 'state' => 'upcoming'])->and($later['opens_at'])->toStartWith('2026-12-05T18:00:00');
+
+        $house = startOpenHouse($this);
+        expect($house['state'])->toBe('open');
+        $code = basename($house['url']);
+        $visitor = ['name' => 'Rosa Lima', 'email' => 'rosa.lima@example.com', 'consent' => '1'];
+        $this->post("/open-house/{$code}", $visitor)->assertRedirect();
+        $this->post("/open-house/{$code}", $visitor)->assertRedirect();
+        $this->actingAs($this->maria);
+
+        $this->postJson("/api/v1/open-houses/{$house['id']}/end")->assertOk()->assertJsonPath('data.state', 'ended')->assertJsonPath('data.open', false)->assertJsonPath('data.visits', 1);
+        $this->get("/open-house/{$code}")->assertNotFound();
+        $this->actingAs(User::factory()->withRole(Role::Agent, $this->org)->create())->postJson("/api/v1/open-houses/{$house['id']}/end")->assertNotFound();
+    });
+});
+
 describe('the question form on the agent page (B14.3a)', function () {
     it('lands a message in the CRM with a follow-up', function () {
         (new AgentPage)->forceFill(['user_id' => $this->maria->id, 'handle' => 'maria-garcia', 'published' => true])->save();

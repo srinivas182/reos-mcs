@@ -21,7 +21,7 @@ final class OpenHouseController extends Controller
      *
      * Newest first, with the sign-in link and QR code, whether sign-in is open (an hour before to six hours after), and how many signed in.
      *
-     * @response array{data: list<array{id: string, address: string, city: string|null, starts_at: string, ends_at: string, open: bool, url: string, qr_url: string, visits: int}>}
+     * @response array{data: list<array{id: string, address: string, city: string|null, starts_at: string, ends_at: string, open: bool, state: 'upcoming'|'open'|'ended', opens_at: string, url: string, qr_url: string, visits: int}>}
      */
     public function index(#[CurrentUser] User $user, OpenHouses $houses): JsonResponse
     {
@@ -31,7 +31,7 @@ final class OpenHouseController extends Controller
     /**
      * Start an open house.
      *
-     * @response array{data: array{id: string, address: string, city: string|null, starts_at: string, ends_at: string, open: bool, url: string, qr_url: string, visits: int}}
+     * @response array{data: array{id: string, address: string, city: string|null, starts_at: string, ends_at: string, open: bool, state: 'upcoming'|'open'|'ended', opens_at: string, url: string, qr_url: string, visits: int}}
      */
     public function store(OpenHouseRequest $request, #[CurrentUser] User $user, OpenHouses $houses): JsonResponse
     {
@@ -60,5 +60,17 @@ final class OpenHouseController extends Controller
     public function sync(SyncVisitsRequest $request, string $openHouse, #[CurrentUser] User $user, OpenHouses $houses): JsonResponse
     {
         return response()->json(['data' => $houses->sync($user, $openHouse, $request->visits())]);
+    }
+
+    /**
+     * End sign-in.
+     *
+     * Closes the sign-in link and QR code now. Visitors who signed in stay, with their contacts and follow-ups.
+     *
+     * @response array{data: array{id: string, address: string, city: string|null, starts_at: string, ends_at: string, open: bool, state: 'upcoming'|'open'|'ended', opens_at: string, url: string, qr_url: string, visits: int}}
+     */
+    public function end(string $openHouse, #[CurrentUser] User $user, OpenHouses $houses): JsonResponse
+    {
+        return response()->json(['data' => $houses->end($user, $openHouse)]);
     }
 }

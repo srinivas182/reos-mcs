@@ -4,14 +4,19 @@ declare(strict_types=1);
 
 use App\Associations\AssociationMembers;
 use App\Brokerage\Oversight;
+use App\Connections\ConnectionStatus;
+use App\Content\CourseStatus;
 use App\Licences\Journey\BrokerOffers;
 use App\Mentoring\MentorWorkspace;
 use App\Models\AssociationEvent;
 use App\Models\CeCompletion;
 use App\Models\CeReportLine;
 use App\Models\CommunityMember;
+use App\Models\Connection;
+use App\Models\Course;
 use App\Models\Deal;
 use App\Models\InstructorQuestion;
+use App\Models\MlsListing;
 use App\Models\OpenHouseVisit;
 use App\Models\Organisation;
 use App\Models\PodMember;
@@ -21,7 +26,9 @@ use App\Models\Referral;
 use App\Models\SessionOffer;
 use App\Models\User;
 use App\Practice\Readiness;
+use App\Schools\SchoolSettings;
 use App\Tenancy\Tenancy;
+use App\VirtualBroker\VirtualBroker;
 use Database\Seeders\Demo\Journeys\DemoCast;
 use Database\Seeders\Demo\Personas;
 use Database\Seeders\DemoSeeder;
@@ -119,4 +126,27 @@ it('matches what QA expects on first sign-in (S23.4)', function () {
 
     // B028: deal commissions are dollars, not "3".
     expect(Deal::query()->where('property', '2418 Willow Bend Dr')->value('commission'))->toEqual(12750);
+});
+
+it('matches the 14 December QA round in the demo data (S23.4b)', function () {
+    $this->seed(DemoSeeder::class);
+    $user = static fn (string $persona): User => User::query()->where('email', Personas::email($persona))->firstOrFail();
+    $james = $user('james.miller');
+
+    // B038: James's contacts come from Follow Up Boss, and it shows connected.
+    expect(Connection::query()->where('owner_id', $james->id)->where('integration_id', 'follow-up-boss')->value('status'))->toBe(ConnectionStatus::Active);
+
+    // B030: his MLS listings carry his deals' prices.
+    expect(MlsListing::query()->where('listing_key', 'HAR-L1')->value('list_price'))->toBe(425000)
+        ->and(MlsListing::query()->where('listing_key', 'HAR-L2')->value('list_price'))->toBe(389000);
+
+    // B054: a live CE course the brokerage can assign; B078: the school's TREC details.
+    $school = DemoCast::org('Texas Realty School');
+    expect(Course::query()->where('slug', 'contracts-for-new-agents')->value('status'))->toBe(CourseStatus::Live)
+        ->and(SchoolSettings::of($school)['trec_provider_number'])->toBe('0451')
+        ->and(SchoolSettings::of($school)['ce_authority'])->toBeTrue();
+
+    // B032: the virtual broker answers from the manual.
+    $answer = app(VirtualBroker::class)->ask($james, 'Can I post a listing before the seller signs?', null);
+    expect($answer->sources)->not->toBe([])->and($answer->answer)->toContain('listing agreement');
 });

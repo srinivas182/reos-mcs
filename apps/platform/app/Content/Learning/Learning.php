@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Content\Learning;
 
+use App\Authorization\Role;
 use App\Billing\Entitlements;
 use App\Content\CourseStatus;
+use App\Content\CourseType;
 use App\Content\Extraction\Captions;
 use App\Content\Knowledge\KnowledgeSearch;
 use App\Content\Knowledge\SearchHit;
@@ -18,6 +20,7 @@ use App\Models\Lesson;
 use App\Models\LessonMedia;
 use App\Models\LessonProgress;
 use App\Models\User;
+use App\Services\Authorization\ActiveRole;
 use App\Services\Content\LessonFiles;
 use App\Services\States\PersonStates;
 use Illuminate\Database\Eloquent\Builder;
@@ -35,7 +38,23 @@ final readonly class Learning
     /** Signed media links last this long; the page asks again after. */
     private const LINK_MINUTES = 120;
 
-    public function __construct(private PersonStates $states, private KnowledgeSearch $search, private VideoHosts $videos, private Entitlements $entitlements) {}
+    public function __construct(private PersonStates $states, private KnowledgeSearch $search, private VideoHosts $videos, private Entitlements $entitlements, private ActiveRole $roles) {}
+
+    /**
+     * The kinds of course Learn lists for the person's role now (S23.4,
+     * B035): a candidate learns for the exam, a licensed agent for CE and
+     * after. A lesson someone was sent to still opens.
+     *
+     * @return list<string>|null null: every kind
+     */
+    public function kinds(User $user): ?array
+    {
+        return match ($this->roles->for($user)?->role) {
+            Role::Candidate => [CourseType::Qualifying->value, CourseType::TestPrep->value],
+            Role::Agent, Role::Broker, Role::Mentor => [CourseType::Ce->value, CourseType::PostLicence->value, CourseType::Elective->value],
+            default => null,
+        };
+    }
 
     public function state(User $user): string
     {
@@ -52,7 +71,7 @@ final readonly class Learning
      *
      * @return list<array{id: int, title: string, type: string, hours: float|null, credit: array{number: string, hours: float|null}|null, unlocked: bool, progress: array{percent: int, completed: bool}, lessons: list<array{id: int, title: string, minutes: int|null, language: string, locked: bool, done: bool}>}>
      */
-    public function courses(User $user): array
+    public function courses(User $user, bool $forRole = false): array
     {
         $state = $this->state($user);
         $features = $this->entitlements->features($user, $state);
@@ -62,6 +81,7 @@ final readonly class Learning
         return array_values(Course::query()
             ->where('status', CourseStatus::Live)
             ->forStates([$this->state($user)])
+            ->when($forRole ? $this->kinds($user) : null, static fn (Builder $q, array $kinds) => $q->whereIn('type', $kinds))
             ->with(['approvals', 'lessons' => static fn ($q) => $q->learnable()->select(['id', 'course_id', 'title', 'minutes', 'language', 'position'])])
             ->orderBy('title')
             ->get()

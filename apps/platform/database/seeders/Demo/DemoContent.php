@@ -15,6 +15,7 @@ use App\Content\ExamSuccess;
 use App\Content\Knowledge\Ingestion;
 use App\Content\MediaKind;
 use App\Content\MediaStatus;
+use App\Models\CeCompletion;
 use App\Models\Course;
 use App\Models\CourseApproval;
 use App\Models\CourseModule;
@@ -27,8 +28,8 @@ use App\Services\Content\LessonFiles;
 /**
  * REOS content as on web journey screen 63 (A5.3): Principles of Real Estate
  * II (qualifying, TREC-approved, live) with the agency disclosure lesson and
- * its video captions; Contracts for new agents (CE, no approval number yet,
- * so hidden); and Exam success: Texas in Spanish. Their passages are built,
+ * its video captions; Contracts for new agents (CE, live with TREC CE
+ * 30117); and Exam success: Texas in Spanish. Their passages are built,
  * so the content library's search works at once; and Exam day strategies
  * waiting for review with a legal flag. Safe to run again.
  */
@@ -61,9 +62,17 @@ final readonly class DemoContent
             .'Appointed license holders may give opinions and advice to the party they were appointed to.');
 
         $this->builderModule($principles);
-        $contracts = $this->course('contracts-for-new-agents', 'Contracts for new agents', CourseType::Ce, 4, CourseStatus::Draft, is_int($school) ? $school : null);
+        // Live with its TREC CE approval: agents completed it, and brokerages can assign it (S23.4, B054).
+        $contracts = $this->course('contracts-for-new-agents', 'Contracts for new agents', CourseType::Ce, 4, CourseStatus::Live, is_int($school) ? $school : null);
         // Expires in 25 days: on the school dashboard's "Needs attention".
         $this->approval($contracts, Delivery::SelfPaced, 'TREC CE 30117', CourseApproval::APPROVED, '2024-12-15', now()->addDays(25)->toDateString());
+
+        // James took it in May: his certificate shows its TREC course number (S23.4, B035).
+        $james = User::query()->where('email', 'james.miller@demo.reos.test')->value('id');
+        if (is_int($james)) {
+            CeCompletion::query()->where('user_id', $james)->where('course_code', 'contracts')->whereNull('course_id')
+                ->update(['course_id' => $contracts->id, 'title' => 'Contracts for new agents']);
+        }
 
         // Dr. Rachel Hughes teaches both (A7.1b, screen 52); her avatar consent is hers to give.
         $rachel = User::query()->where('email', 'rachel.hughes@demo.reos.test')->value('id');
