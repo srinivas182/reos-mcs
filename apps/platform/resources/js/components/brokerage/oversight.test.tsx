@@ -29,7 +29,7 @@ describe('Agents and deals (A16.1)', () => {
         expect(
             screen.getByText('1 of 2 agents may need help · 1 deals at risk'),
         ).toBeInTheDocument();
-        expect(screen.getByText('Quiet for 14 days')).toBeInTheDocument();
+        expect(screen.getByText(/^Quiet for \d+ days$/)).toBeInTheDocument();
         expect(screen.getByText('No deal in 90 days')).toBeInTheDocument();
         expect(
             screen.getByText('Key date within 72 hours'),

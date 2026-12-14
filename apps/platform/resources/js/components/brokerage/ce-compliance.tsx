@@ -179,8 +179,8 @@ export function CeCompliance({
                                     <td className="p-3">
                                         <StatusChip status={r.status} />
                                         {r.sae ? (
-                                            <span className="ml-2 text-sm text-muted-foreground">
-                                                {t('brokerage.ce.sae')}
+                                            <span className="text-sm text-muted-foreground">
+                                                {` · ${t('brokerage.ce.sae')}`}
                                             </span>
                                         ) : null}
                                     </td>

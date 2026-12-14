@@ -53,6 +53,7 @@ export type PolicyConflict = {
     page: number | null;
     excerpt: string;
     rule_text: string;
+    fix?: string | null;
 };
 
 export type BrokerVirtualBroker = {

@@ -64,6 +64,8 @@ export type Campaign = {
     ends_on: string;
     budget: number;
     spent: number;
+    planned_ends_on?: string | null;
+    planned_budget?: number | null;
     active: boolean;
     closed: boolean;
     /** The team it's for (B21.5); null for the whole brokerage. */

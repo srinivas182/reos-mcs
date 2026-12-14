@@ -510,7 +510,11 @@ export function OversightProfileView({
                     <ul className="space-y-1 text-base">
                         {profile.licences.map((l) => (
                             <li key={`${l.state}${l.number}`}>
-                                {l.state} {l.number} · {l.status}
+                                {l.state} {l.number} ·{' '}
+                                {t(
+                                    `licences.statuses.${l.status as 'active'}`,
+                                    { defaultValue: l.status },
+                                )}
                                 {l.expires_on ? ` · ${date(l.expires_on)}` : ''}
                             </li>
                         ))}

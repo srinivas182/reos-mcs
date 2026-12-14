@@ -152,7 +152,8 @@ export function AppSidebar() {
                 ) : null}
             </SidebarHeader>
 
-            <SidebarContent className="[scrollbar-width:thin] [scrollbar-color:var(--sidebar-accent)_transparent]">
+            {/* A visible scrollbar: long menus (brokers) continue below the fold (S23.4, B056). */}
+            <SidebarContent className="[scrollbar-color:var(--sidebar-foreground)_transparent]">
                 <SidebarGroup className="px-3 pb-6">
                     <nav aria-label={t('nav.mainMenu')}>
                         {groups.map(({ group, entries }) =>

@@ -188,6 +188,16 @@ export function PolicyKnowledge({
                                     </span>{' '}
                                     {c.rule_text}
                                 </p>
+                                {c.fix ? (
+                                    <p className="text-base">
+                                        <span className="font-semibold">
+                                            {t(
+                                                'virtualBroker.broker.suggestedFix',
+                                            )}
+                                        </span>{' '}
+                                        {c.fix}
+                                    </p>
+                                ) : null}
                                 {c.url ? (
                                     <a
                                         href={c.url}

@@ -4457,7 +4457,8 @@
         "reason": "Reason",
         "save": "Mark rejected",
         "done": "Marked rejected",
-        "undo": "Undo"
+        "undo": "Undo",
+        "reasonFor": "Why TREC rejected {{student}}'s completion"
       },
       "rejectedBefore": "Rejected: {{reason}}",
       "logged": "Every submission is logged.",
@@ -5365,11 +5366,11 @@
       "order": "Order",
       "product": "Product",
       "state": "State",
-      "price": "Price (cents)",
-      "discount": "Sponsor discount (cents)",
-      "fee": "Platform fee (cents)",
-      "payees": "Instructor and mentor payouts (cents)",
-      "net": "Net to school (cents)",
+      "price": "Price ($)",
+      "discount": "Sponsor discount ($)",
+      "fee": "Platform fee ($)",
+      "payees": "Instructor and mentor payouts ($, each instructor's share of the price after discount)",
+      "net": "Net to school ($)",
       "orderStatus": "Order status",
       "payoutStatus": "Payout status"
     },
@@ -6646,7 +6647,7 @@
       "emptyTitle": "No material yet",
       "empty": "Upload the script, slides or a recorded class this module teaches from.",
       "read": "Read: {{words}} words",
-      "readPages": "Read: {{pages}} pages, {{words}} words",
+      "readPages": "Read. Pages: {{pages}} · words: {{words}}",
       "recordingReady": "Ready. Add its captions file to have its words read.",
       "statuses": {
         "awaiting_upload": "Uploading",
@@ -9822,7 +9823,7 @@
       "addToKnowledge": "Add to policy knowledge",
       "send": "Send answer",
       "manual": "Policy manual",
-      "manualLine": "{{file}} · version {{version}} · {{pages}} pages · {{passages}} passages · {{date}}",
+      "manualLine": "{{file}} · version {{version}} · pages: {{pages}} · passages: {{passages}} · {{date}}",
       "upload": "Upload the policy manual",
       "replace": "Upload a new version",
       "topics": "Topics found",
@@ -9850,7 +9851,8 @@
       "saved": "Saved.",
       "sent": "Answer sent to the agent.",
       "overdue": "Overdue",
-      "noDraft": "The virtual broker couldn't answer this from your manual. Write your answer for {{agent}}."
+      "noDraft": "The virtual broker couldn't answer this from your manual. Write your answer for {{agent}}.",
+      "suggestedFix": "Suggested wording:"
     },
     "errors": {
       "noText": "RealPod couldn't find any text in that file. Upload a PDF with text (not a scan), a Word file or a text file.",
@@ -9888,6 +9890,12 @@
       "noBrokerage": "For agents at a brokerage",
       "noBrokerageBody": "The virtual broker answers from your brokerage's policy manual. It appears once you join a brokerage as an agent.",
       "trained": "Trained on {{brokerage}}'s policy manual"
+    },
+    "fixes": {
+      "brokerage_trust_money": "Deposit earnest money and option fees with the escrow agent named in the contract no later than the close of business on the second business day after the contract is effective.",
+      "brokerage_compensation": "Agents are paid only through the sponsoring broker, never directly by a client or another agent.",
+      "advertising_broker_name_size": "Every ad shows the brokerage's name, at least half the size of the largest contact information in it.",
+      "forms_promulgated": "Use TREC's promulgated contract forms and addenda; don't write your own clauses. Ask the broker when a deal needs special wording."
     }
   },
   "contracts": {
@@ -10920,7 +10928,8 @@
       "who": "Who it's for",
       "everyone": "Everyone at the brokerage",
       "teamOnly": "Team: {{team}}",
-      "askBroker": "To start a campaign for your team, ask your designated broker for Run bonus campaigns."
+      "askBroker": "To start a campaign for your team, ask your designated broker for Run bonus campaigns.",
+      "endedEarly": "Ended early on {{date}}: {{spent}} of {{budget}} points given"
     },
     "admin": {
       "title": "Points",
@@ -11785,7 +11794,7 @@
     "roster": {
       "title": "Bring in your agents",
       "purpose": "Every agent TREC lists under your brokerage's license today. Invite them all in one step.",
-      "counts": "{{sponsored}} sponsored on TREC · {{member}} in your brokerage · {{invited}} invited · {{ready}} ready to invite · {{needs}} need an email or phone",
+      "counts": "{{sponsored}} sponsored on TREC · {{member}} in your brokerage · {{invited}} of them invited · {{ready}} ready to invite · {{needs}} need an email or phone",
       "states": {
         "member": "In your brokerage",
         "invited": "Invited",
@@ -11983,7 +11992,15 @@
       "countsCoordinators_other": "{{count}} coordinator requests",
       "coordinatorWants": "{{agent}} wants to share {{property}} with {{coordinator}} of {{business}}.",
       "coordinatorParts": "They would see:",
-      "coordinatorRest": "Everything else stays hidden, and access ends at closing."
+      "coordinatorRest": "Everything else stays hidden, and access ends at closing.",
+      "n": {
+        "posts_one": "{{count}} post",
+        "posts_other": "{{count}} posts",
+        "pages_one": "{{count}} page",
+        "pages_other": "{{count}} pages",
+        "questions_one": "{{count}} question",
+        "questions_other": "{{count}} questions"
+      }
     },
     "oversight": {
       "title": "Agents and deals",

@@ -1,6 +1,6 @@
 import { Head, router, useForm } from '@inertiajs/react';
 import { Building2, RefreshCw } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CatalogueStatusBadge } from '@/components/catalogue-status-badge';
 import { PageHeader } from '@/components/page-header';
@@ -73,6 +73,28 @@ export default function BrokerageIntegrationsPage({
     const { t } = useTranslation();
     const own = tools.filter((tool) => tool.accounts === 'tenant');
     const agents = tools.filter((tool) => tool.accounts === 'user');
+    // A just-connected tool's first sync runs in the background: look again
+    // until it reports, for up to two minutes (S23.4, B065).
+    const waiting = own.some(
+        (tool) => tool.account !== null && tool.account.last_synced_at === null,
+    );
+    useEffect(() => {
+        if (!waiting) {
+            return;
+        }
+        let tries = 0;
+        const timer = window.setInterval(() => {
+            tries += 1;
+            if (tries > 24) {
+                window.clearInterval(timer);
+
+                return;
+            }
+            router.reload({ only: ['tools'] });
+        }, 5_000);
+
+        return () => window.clearInterval(timer);
+    }, [waiting]);
 
     return (
         <>

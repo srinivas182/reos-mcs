@@ -278,3 +278,28 @@ No layout changes beyond the items above:
 - **Broker:** Compliance log, Reports, Agents and deals.
 - **Instructor:** Question bank, Insights, Dashboard.
 - **Shell:** the sidebar breakpoint, the skip link, and the preview bar on public pages.
+
+## S23.4e QA round 2, part 3: broker, school and shell details
+
+### As built
+- **B056:** the sidebar's scrollbar is visible, so a broker sees that Reports, Integrations, QuickBooks and Brokerage settings continue below.
+- **B058:** each policy manual conflict with a TREC rule shows suggested wording (English and Spanish), also for manuals uploaded earlier.
+- **B059:** the roster line says "N of them invited": invitations to people on TREC's list, which the seats line counts with everyone else.
+- **B060:** a campaign ended early keeps its planned end date and budget (`planned_ends_on`, `planned_budget`); its card says "Ended early on …: X of Y points given".
+- **B061:** approvals counts use singular and plural; the manual and source lines don't count in words; an agent's license status is in words; "On track · SAE" has its separator.
+- **B065:** Brokerage integrations look again every 5 seconds (for up to two minutes) until a just-connected tool's first sync reports.
+- **B066:** a tool the broker switched off for agents still shows on the agent's Connections, with Ask my broker.
+- **B073:** file sizes read "370 B", not "370 byte".
+- **B081:** the TREC reject field is labeled "Why TREC rejected Elena Torres's completion".
+- **B082:** the sales export is in dollars, and the payouts column says what it is.
+- **B046:** the official-site link's accessible name starts with its visible text.
+
+### Tests
+- `VirtualBrokerTest` (suggested wording), `TeamCampaignsAndStatementsTest` (planned values), `CatalogueTest` (Ask my broker), `PayoutsTest` (dollars).
+- Updated web tests and stories: `oversight`, `roster`, `practice` (challenge), `licence` stories.
+
+### Journey screens
+No layout changes:
+- **Broker:** sidebar, Virtual broker, Bring in your agents, Rewards, Approvals, Integrations, CE compliance.
+- **Agent:** Connections.
+- **School:** CE reporting, the sales export.

@@ -29,7 +29,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  * own team once the designated broker gives them **Run bonus campaigns**;
  * the brokerage still funds them, so they show on its points statement.
  *
- * @phpstan-type CampaignRow array{id: string, title: string, goal: string, multiplier: int, starts_on: string, ends_on: string, budget: int, spent: int, active: bool, closed: bool, team: string|null}
+ * @phpstan-type CampaignRow array{id: string, title: string, goal: string, multiplier: int, starts_on: string, ends_on: string, budget: int, spent: int, planned_ends_on: string|null, planned_budget: int|null, active: bool, closed: bool, team: string|null}
  */
 final readonly class BonusCampaigns
 {
@@ -143,7 +143,10 @@ final readonly class BonusCampaigns
 
             if ($campaign->ends_on->gte($today) && $campaign->spent < $campaign->budget) {
                 $before = ['ends_on' => $campaign->ends_on->toDateString(), 'budget' => $campaign->budget];
-                $campaign->forceFill(['ends_on' => $campaign->starts_on->gt($today) ? $campaign->starts_on : $today, 'budget' => $campaign->spent])->save();
+                $campaign->forceFill([
+                    'planned_ends_on' => $campaign->ends_on, 'planned_budget' => $campaign->budget,
+                    'ends_on' => $campaign->starts_on->gt($today) ? $campaign->starts_on : $today, 'budget' => $campaign->spent,
+                ])->save();
                 $this->audit->record('points_campaign.ended', 'points_campaign', $campaign->uuid, ['before' => $before, 'after' => ['ends_on' => $campaign->ends_on->toDateString(), 'budget' => $campaign->budget]], $broker, $brokerage->id);
             }
         });
@@ -163,6 +166,8 @@ final readonly class BonusCampaigns
             ->map(static fn (PointsCampaign $c): array => [
                 'id' => $c->uuid, 'title' => $c->title, 'goal' => $c->goal, 'multiplier' => $c->multiplier,
                 'starts_on' => $c->starts_on->toDateString(), 'ends_on' => $c->ends_on->toDateString(), 'budget' => $c->budget, 'spent' => $c->spent,
+                // Ended early (S23.4, B060): what was planned, for the card.
+                'planned_ends_on' => $c->planned_ends_on?->toDateString(), 'planned_budget' => $c->planned_budget,
                 'active' => $c->starts_on->lte($today) && $c->ends_on->gte($today) && $c->spent < $c->budget,
                 // Ended, or its budget is used up.
                 'closed' => $c->ends_on->lt($today) || $c->spent >= $c->budget,

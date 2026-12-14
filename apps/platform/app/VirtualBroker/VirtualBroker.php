@@ -257,7 +257,7 @@ final readonly class VirtualBroker
     /**
      * The broker's side (web screen 34): knowledge, conflicts, settings, questions and stats.
      *
-     * @return array{brokerage: string, manual: array{id: string, version: int, file_name: string, pages: int, passages: int, topics: list<string>, uploaded_at: string|null, uploaded_by: string|null}|null, versions: list<array{id: string, version: int, file_name: string, uploaded_at: string|null, current: bool}>, conflicts: list<array{rule: string, citation: string, url: string|null, page: int|null, excerpt: string, rule_text: string}>, faq: list<array{id: int, question: string, answer: string, added_at: string|null}>, settings: array{answerer_id: int|null, reply_hours: int, brokers: list<array{id: int, name: string}>}, waiting: list<QuestionRow>, answered: list<QuestionRow>, stats: array{answered_by_ai: int, sent_to_broker: int, reply_minutes: int|null}}
+     * @return array{brokerage: string, manual: array{id: string, version: int, file_name: string, pages: int, passages: int, topics: list<string>, uploaded_at: string|null, uploaded_by: string|null}|null, versions: list<array{id: string, version: int, file_name: string, uploaded_at: string|null, current: bool}>, conflicts: list<array{rule: string, citation: string, url: string|null, page: int|null, excerpt: string, rule_text: string, fix: string|null}>, faq: list<array{id: int, question: string, answer: string, added_at: string|null}>, settings: array{answerer_id: int|null, reply_hours: int, brokers: list<array{id: int, name: string}>}, waiting: list<QuestionRow>, answered: list<QuestionRow>, stats: array{answered_by_ai: int, sent_to_broker: int, reply_minutes: int|null}}
      */
     public function forBroker(User $broker): array
     {
@@ -279,7 +279,7 @@ final readonly class VirtualBroker
             ],
             'versions' => array_values(PolicyManual::query()->where('organisation_id', $brokerage->id)->latest('version')->limit(20)->get()
                 ->map(static fn (PolicyManual $m): array => ['id' => $m->uuid, 'version' => $m->version, 'file_name' => $m->file_name, 'uploaded_at' => $m->created_at?->toIso8601String(), 'current' => $m->status === PolicyManual::CURRENT])->all()),
-            'conflicts' => array_map(static fn (array $c): array => ['rule' => $c['rule'], 'citation' => $c['citation'], 'url' => $c['url'], 'page' => $c['page'], 'excerpt' => $c['excerpt'], 'rule_text' => $c['rule_text']], $manual->conflicts ?? []),
+            'conflicts' => array_map(static fn (array $c): array => ['rule' => $c['rule'], 'citation' => $c['citation'], 'url' => $c['url'], 'page' => $c['page'], 'excerpt' => $c['excerpt'], 'rule_text' => $c['rule_text'], 'fix' => TexasConflicts::fix($c['rule'])], $manual->conflicts ?? []),
             'faq' => array_values(PolicyPassage::query()->where('organisation_id', $brokerage->id)->where('kind', PolicyPassage::FAQ)->latest('id')->limit(100)->get()
                 ->map(static fn (PolicyPassage $p): array => ['id' => $p->id, 'question' => (string) $p->heading, 'answer' => $p->content, 'added_at' => $p->created_at?->toIso8601String()])->all()),
             'settings' => [

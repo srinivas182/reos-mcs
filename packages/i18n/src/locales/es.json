@@ -4457,7 +4457,8 @@
         "reason": "Motivo",
         "save": "Marcar como rechazado",
         "done": "Marcado como rechazado",
-        "undo": "Deshacer"
+        "undo": "Deshacer",
+        "reasonFor": "Por qué TREC rechazó la finalización de {{student}}"
       },
       "rejectedBefore": "Rechazado: {{reason}}",
       "logged": "Cada envío queda registrado.",
@@ -5365,11 +5366,11 @@
       "order": "Pedido",
       "product": "Producto",
       "state": "Estado",
-      "price": "Precio (centavos)",
-      "discount": "Descuento de patrocinador (centavos)",
-      "fee": "Comisión de plataforma (centavos)",
-      "payees": "Pagos a instructores y mentores (centavos)",
-      "net": "Neto para la escuela (centavos)",
+      "price": "Precio ($)",
+      "discount": "Descuento de patrocinador ($)",
+      "fee": "Comisión de plataforma ($)",
+      "payees": "Pagos a instructores y mentores ($, la parte de cada instructor del precio después del descuento)",
+      "net": "Neto para la escuela ($)",
       "orderStatus": "Estado del pedido",
       "payoutStatus": "Estado del pago"
     },
@@ -6646,7 +6647,7 @@
       "emptyTitle": "Aún sin material",
       "empty": "Suba el guion, las diapositivas o una clase grabada de la que enseña este módulo.",
       "read": "Leído: {{words}} palabras",
-      "readPages": "Leído: {{pages}} páginas, {{words}} palabras",
+      "readPages": "Leído. Páginas: {{pages}} · palabras: {{words}}",
       "recordingReady": "Lista. Agregue su archivo de subtítulos para que se lean sus palabras.",
       "statuses": {
         "awaiting_upload": "Subiendo",
@@ -9822,7 +9823,7 @@
       "addToKnowledge": "Agregar a las políticas",
       "send": "Enviar respuesta",
       "manual": "Manual de políticas",
-      "manualLine": "{{file}} · versión {{version}} · {{pages}} páginas · {{passages}} fragmentos · {{date}}",
+      "manualLine": "{{file}} · versión {{version}} · páginas: {{pages}} · fragmentos: {{passages}} · {{date}}",
       "upload": "Subir el manual de políticas",
       "replace": "Subir una nueva versión",
       "topics": "Temas encontrados",
@@ -9850,7 +9851,8 @@
       "saved": "Guardado.",
       "sent": "Se envió la respuesta al agente.",
       "overdue": "Atrasada",
-      "noDraft": "El bróker virtual no pudo responder esto con su manual. Escriba su respuesta para {{agent}}."
+      "noDraft": "El bróker virtual no pudo responder esto con su manual. Escriba su respuesta para {{agent}}.",
+      "suggestedFix": "Redacción sugerida:"
     },
     "errors": {
       "noText": "RealPod no encontró texto en ese archivo. Suba un PDF con texto (no escaneado), un archivo de Word o de texto.",
@@ -9888,6 +9890,12 @@
       "noBrokerage": "Para agentes de una agencia",
       "noBrokerageBody": "El bróker virtual responde con el manual de políticas de su agencia. Aparece cuando usted se une a una agencia como agente.",
       "trained": "Entrenado con el manual de políticas de {{brokerage}}"
+    },
+    "fixes": {
+      "brokerage_trust_money": "Deposite el dinero de garantía y la cuota de opción con el agente de depósito nombrado en el contrato a más tardar al cierre del segundo día hábil después de que el contrato entre en vigor.",
+      "brokerage_compensation": "Los agentes reciben pagos solo a través del bróker patrocinador, nunca directamente de un cliente ni de otro agente.",
+      "advertising_broker_name_size": "Todo anuncio muestra el nombre del bróker, al menos de la mitad del tamaño de la información de contacto más grande.",
+      "forms_promulgated": "Use los formularios y anexos promulgados por TREC; no redacte sus propias cláusulas. Consulte al bróker cuando un trato necesite una redacción especial."
     }
   },
   "contracts": {
@@ -10920,7 +10928,8 @@
       "who": "Para quién es",
       "everyone": "Todos en la agencia",
       "teamOnly": "Equipo: {{team}}",
-      "askBroker": "Para iniciar una campaña para su equipo, pida a su bróker designado el permiso Organizar campañas de bono."
+      "askBroker": "Para iniciar una campaña para su equipo, pida a su bróker designado el permiso Organizar campañas de bono.",
+      "endedEarly": "Terminada antes, el {{date}}: se dieron {{spent}} de {{budget}} puntos"
     },
     "admin": {
       "title": "Puntos",
@@ -11785,7 +11794,7 @@
     "roster": {
       "title": "Traiga a sus agentes",
       "purpose": "Todos los agentes que TREC muestra hoy bajo la licencia de su agencia. Invítelos a todos en un solo paso.",
-      "counts": "{{sponsored}} patrocinados en TREC · {{member}} en su agencia · {{invited}} invitados · {{ready}} listos para invitar · {{needs}} necesitan un correo o teléfono",
+      "counts": "{{sponsored}} patrocinados en TREC · {{member}} en su agencia · {{invited}} de ellos invitados · {{ready}} listos para invitar · {{needs}} necesitan un correo o teléfono",
       "states": {
         "member": "En su agencia",
         "invited": "Invitado",
@@ -11983,7 +11992,15 @@
       "countsCoordinators_other": "{{count}} solicitudes de coordinador",
       "coordinatorWants": "{{agent}} quiere compartir {{property}} con {{coordinator}} de {{business}}.",
       "coordinatorParts": "Vería:",
-      "coordinatorRest": "Todo lo demás queda oculto, y el acceso termina al cierre."
+      "coordinatorRest": "Todo lo demás queda oculto, y el acceso termina al cierre.",
+      "n": {
+        "posts_one": "{{count}} publicación",
+        "posts_other": "{{count}} publicaciones",
+        "pages_one": "{{count}} página",
+        "pages_other": "{{count}} páginas",
+        "questions_one": "{{count}} pregunta",
+        "questions_other": "{{count}} preguntas"
+      }
     },
     "oversight": {
       "title": "Agentes y operaciones",

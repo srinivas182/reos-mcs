@@ -343,13 +343,28 @@ export function CampaignList({
                                 : t('rewards.campaignsAdmin.everyone')}
                         </p>
                         <p className="text-sm text-muted-foreground">
-                            {`${c.multiplier}× · ${c.goal === 'all' ? t('rewards.allGoals') : t(`rewards.goals.${c.goal as 'post'}`)} · ${day(c.starts_on)} – ${day(c.ends_on)}`}
+                            {`${c.multiplier}× · ${c.goal === 'all' ? t('rewards.allGoals') : t(`rewards.goals.${c.goal as 'post'}`)} · ${day(c.starts_on)} – ${day(c.planned_ends_on ?? c.ends_on)}`}
                         </p>
                         <p className="text-sm">
-                            {t('rewards.campaignsAdmin.used', {
-                                spent: c.spent.toLocaleString(i18n.language),
-                                budget: c.budget.toLocaleString(i18n.language),
-                            })}
+                            {/* Ended early: what was given of what was planned (S23.4, B060). */}
+                            {c.planned_budget
+                                ? t('rewards.campaignsAdmin.endedEarly', {
+                                      date: day(c.ends_on),
+                                      spent: c.spent.toLocaleString(
+                                          i18n.language,
+                                      ),
+                                      budget: c.planned_budget.toLocaleString(
+                                          i18n.language,
+                                      ),
+                                  })
+                                : t('rewards.campaignsAdmin.used', {
+                                      spent: c.spent.toLocaleString(
+                                          i18n.language,
+                                      ),
+                                      budget: c.budget.toLocaleString(
+                                          i18n.language,
+                                      ),
+                                  })}
                         </p>
                     </div>
                     <div className="flex items-center gap-2">
