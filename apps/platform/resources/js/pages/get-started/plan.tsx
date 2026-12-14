@@ -62,7 +62,7 @@ export default function PlanReady({ onboarding }: Props) {
                     </h1>
                 </header>
 
-                <div className="flex items-center gap-6 rounded-reos-lg bg-reos-hero-bg p-6 text-reos-hero-text">
+                <div className="flex flex-wrap items-center gap-6 rounded-reos-lg bg-reos-hero-bg p-6 text-reos-hero-text">
                     {days !== null ? (
                         <div className="flex size-24 shrink-0 flex-col items-center justify-center rounded-full border-[6px] border-reos-success">
                             <span className="text-3xl font-bold">{days}</span>
@@ -71,7 +71,7 @@ export default function PlanReady({ onboarding }: Props) {
                             </span>
                         </div>
                     ) : null}
-                    <div className="space-y-1">
+                    <div className="min-w-0 flex-1 basis-48 space-y-1 break-words">
                         {month ? (
                             <>
                                 <p className="text-reos-hero-muted">

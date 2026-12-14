@@ -18,6 +18,7 @@ use App\Models\PodMember;
 use App\Models\ProviderProfile;
 use App\Models\ProviderReview;
 use App\Models\Referral;
+use App\Models\SessionOffer;
 use App\Models\User;
 use App\Practice\Readiness;
 use App\Tenancy\Tenancy;
@@ -101,4 +102,21 @@ it('keeps the people around the personas from signing in', function () {
         ->and(Hash::check(config()->string('reos.demo_password'), (string) $marcus?->password))->toBeFalse();
     $this->post(route('login.store'), ['email' => DemoCast::email('Marcus Bell'), 'password' => config()->string('reos.demo_password')]);
     $this->assertGuest();
+});
+
+it('matches what QA expects on first sign-in (S23.4)', function () {
+    $this->seed(DemoSeeder::class);
+    $user = static fn (string $persona): User => User::query()->where('email', Personas::email($persona))->firstOrFail();
+
+    // B008: Sofia lands on her dashboard, not the three quick questions.
+    expect($user('sofia.reyes')->onboarded_at)->not->toBeNull();
+
+    // B018, B036: Rachel and Dana have weekly hours to book; Dana's mentoring is included.
+    $rachel = SessionOffer::query()->where('user_id', $user('rachel.hughes')->id)->firstOrFail();
+    $dana = SessionOffer::query()->where('user_id', $user('dana.brooks')->id)->firstOrFail();
+    expect($rachel->hours)->toHaveKeys(['mon', 'fri'])->and($rachel->price_30_cents)->toBe(3500)
+        ->and($dana->hours)->toHaveKey('wed')->and($dana->price_30_cents)->toBe(0)->and($dana->price_60_cents)->toBe(0);
+
+    // B028: deal commissions are dollars, not "3".
+    expect(Deal::query()->where('property', '2418 Willow Bend Dr')->value('commission'))->toEqual(12750);
 });

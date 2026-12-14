@@ -90827,7 +90827,7 @@
                                     "integer",
                                     "null"
                                 ],
-                                "description": "Days until the start of the exam month."
+                                "description": "Days until the exam, counted the same way as the dashboard: the booked date, else the middle of the chosen month (S23.4)."
                             },
                             "qualifying_hours": {
                                 "type": [

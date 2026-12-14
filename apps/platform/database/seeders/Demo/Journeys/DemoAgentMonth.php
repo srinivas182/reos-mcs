@@ -65,23 +65,23 @@ final readonly class DemoAgentMonth
         $buyer = static fn (string $name, string $email): array => ['name' => $name, 'role' => 'buyer', 'email' => $email, 'phone' => null];
 
         // Under contract, option period ends in two days: the deal at risk on the broker's board.
-        $this->deals->save($james, ['property' => '2418 Willow Bend Dr', 'city' => 'Katy', 'side' => 'sell', 'stage' => 'under_contract', 'price' => 425000, 'commission' => 3,
+        $this->deals->save($james, ['property' => '2418 Willow Bend Dr', 'city' => 'Katy', 'side' => 'sell', 'stage' => 'under_contract', 'price' => 425000, 'commission' => 12750,
             'parties' => [$seller('Angela Brooks', 'angela.brooks@example.com'), $buyer('Kevin and Sara Lin', 'lin.family@example.com')],
             'dates' => [['kind' => 'option_period', 'label' => null, 'due_on' => $day(2)], ['kind' => 'financing', 'label' => null, 'due_on' => $day(12)],
                 ['kind' => 'appraisal', 'label' => null, 'due_on' => $day(9)], ['kind' => 'closing', 'label' => null, 'due_on' => $day(28)]]]);
 
         // Buying side: inspection was due yesterday and isn't marked done.
-        $this->deals->save($james, ['property' => '5520 Heron Lake Ln', 'city' => 'Houston', 'side' => 'buy', 'stage' => 'under_contract', 'price' => 512000, 'commission' => 3,
+        $this->deals->save($james, ['property' => '5520 Heron Lake Ln', 'city' => 'Houston', 'side' => 'buy', 'stage' => 'under_contract', 'price' => 512000, 'commission' => 15360,
             'parties' => [$buyer('Priya Shah', 'priya.shah@example.com')],
             'dates' => [['kind' => 'inspection', 'label' => null, 'due_on' => $day(-1)], ['kind' => 'survey', 'label' => null, 'due_on' => $day(6)], ['kind' => 'closing', 'label' => null, 'due_on' => $day(35)]]]);
 
         // A listing that hasn't moved in six weeks.
-        $stuck = $this->deals->save($james, ['property' => '1107 Cypress Glen Ct', 'city' => 'Katy', 'side' => 'sell', 'stage' => 'active', 'price' => 389000, 'commission' => 3,
+        $stuck = $this->deals->save($james, ['property' => '1107 Cypress Glen Ct', 'city' => 'Katy', 'side' => 'sell', 'stage' => 'active', 'price' => 389000, 'commission' => 11670,
             'parties' => [$seller('Mike Johnson', 'mike.johnson@example.com')]]);
         $stuck->forceFill(['created_at' => $today->subDays(44), 'updated_at' => $today->subDays(41)])->saveQuietly();
 
         // A buyer just starting out.
-        $this->deals->save($james, ['property' => 'Buyer search: Katy, under $450k', 'city' => 'Katy', 'side' => 'buy', 'stage' => 'active', 'price' => 450000, 'commission' => 3,
+        $this->deals->save($james, ['property' => 'Buyer search: Katy, under $450k', 'city' => 'Katy', 'side' => 'buy', 'stage' => 'active', 'price' => 450000, 'commission' => 13500,
             'parties' => [$buyer('David Chen', 'david.chen@example.com')]]);
     }
 
@@ -108,7 +108,7 @@ final readonly class DemoAgentMonth
             }
 
             $at = $today->subDays($daysAgo)->setTime(15, 0);
-            $deal = $this->deals->save($agent, ['property' => $property, 'city' => $city, 'side' => $side, 'stage' => 'closed', 'price' => $price, 'commission' => 3]);
+            $deal = $this->deals->save($agent, ['property' => $property, 'city' => $city, 'side' => $side, 'stage' => 'closed', 'price' => $price, 'commission' => (int) round($price * 0.03)]);
             $deal->forceFill(['closed_at' => $at->utc(), 'created_at' => $at->subDays(40)->utc(), 'updated_at' => $at->utc()])->saveQuietly();
         }
     }

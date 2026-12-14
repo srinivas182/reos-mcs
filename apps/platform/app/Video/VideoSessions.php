@@ -401,6 +401,19 @@ final readonly class VideoSessions
         return $this->overlaps($host, $starts, $ends);
     }
 
+    /**
+     * The host's scheduled and live sessions in a window, loaded once so a
+     * caller checking many times (booking slots) doesn't query per time.
+     *
+     * @return list<array{0: CarbonImmutable, 1: CarbonImmutable}> start and end
+     */
+    public function busyTimes(User $host, CarbonImmutable $from, CarbonImmutable $until): array
+    {
+        return array_values(VideoSession::query()->where('host_id', $host->id)->whereIn('status', [VideoSession::SCHEDULED, VideoSession::LIVE])
+            ->where('starts_at', '<', $until)->where('ends_at', '>', $from)->get(['starts_at', 'ends_at'])
+            ->map(static fn (VideoSession $v): array => [$v->starts_at, $v->ends_at])->all());
+    }
+
     /** @return Collection<int, User> */
     private function people(VideoSession $session, ?int $except = null): Collection
     {

@@ -10748,7 +10748,7 @@ export interface components {
             /** @description The 60-second setup is done, so the chooser and setup never show again. */
             completed: boolean;
             plan: {
-                /** @description Days until the start of the exam month. */
+                /** @description Days until the exam, counted the same way as the dashboard: the booked date, else the middle of the chosen month (S23.4). */
                 days_to_exam: number | null;
                 /** @description Qualifying education the state asks for (180 in Texas). */
                 qualifying_hours: number | null;
