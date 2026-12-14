@@ -49,6 +49,10 @@ deploy/preview/bin/deploy.sh
 - **Demo data for every role (S23.1).** To add it to a server that was seeded earlier, run `docker compose exec web php artisan db:seed --force`, then `docker compose exec web php artisan reos:demo:password` (seeding resets the personas to the default demo password). Each part skips itself when its data is already there, so it's safe to run again. For a completely fresh demo: `docker compose exec web php artisan migrate:fresh --seed --force` (this wipes everything, pilot users included).
 - **Nightly backup:** add `0 3 * * * /path/to/reos-mcs/deploy/preview/bin/backup.sh` to the server's crontab. It keeps seven days.
 
+### HTTPS behind Cloudflare (S23.4)
+
+`APP_URL` in `deploy/preview/.env` must be `https://realpod.app`, the real address. The app containers trust Caddy's forwarded headers (`TRUSTED_PROXIES=*` in `compose.yaml`), so requests are known to be https and every redirect and shared link is https. If buttons seem to do nothing, or the browser console says "violates the Content Security Policy" for an `http://` address, check these two settings.
+
 ### Automatic deploys (S23.3)
 
 Every merge to main deploys itself (`.github/workflows/deploy-preview.yml`). GitHub connects to the server over SSH, moves the checkout to the merged commit (fast-forward only) and runs `deploy/preview/bin/deploy.sh`, then checks `https://realpod.app/up`. It never reseeds, so data and the demo password stay. One deploy runs at a time. To redeploy main by hand: Actions › Deploy preview › Run workflow.

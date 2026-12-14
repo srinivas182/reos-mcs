@@ -39,6 +39,23 @@ final class TexasAdRules
         'valor de su casa', 'únase a mi agencia', 'únase a mi equipo', 'estamos contratando',
     ];
 
+    /**
+     * A candidate saying they already hold a license, or calling themselves a
+     * REALTOR® (a member title they can't have yet), S23.4. Each pattern runs
+     * on the lower-cased text; the matched words are shown back to them.
+     * "Studying for my license" and "I passed the exam" stay fine.
+     */
+    public const LICENCE_CLAIMS = [
+        '/\b(?:i\s*\'?\s*m|i am|your|a|now a|officially a|newly)\s+(?:newly\s+|fully\s+)?licensed\b/u',
+        '/\blicensed\s+(?:texas\s+)?(?:real estate\s+)?(?:agent|realtor|broker|sales\s?agent|salesperson|professional|pro)\b/u',
+        '/\blicensed in texas\b/u',
+        '/(?:#|\b)realtors?\b|realtor®/u',
+        // Spanish (A21.3).
+        '/\bagente\s+(?:de bienes ra[ií]ces\s+)?(?:con licencia|licenciad[oa])\b/u',
+        '/\b(?:soy|ahora soy)\s+(?:agente|corredora?|realtor)\b/u',
+        '/\bcon licencia en texas\b/u',
+    ];
+
     /** Ads: posts and designs, videos, the public page and market update emails (B14.3c). Messages: emails and texts to contacts. */
     private const ADS = ['post', 'video', 'page', 'newsletter'];
 

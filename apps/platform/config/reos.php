@@ -7,6 +7,15 @@ return [
     // Where browsers open the realtime socket (Reverb), for the content security policy (A19.2a).
     'realtime_origin' => env('REVERB_HOST') ? (env('REVERB_SCHEME', 'https') === 'https' ? 'wss://' : 'ws://').env('REVERB_HOST').':'.env('REVERB_PORT', 443) : null,
 
+    /*
+    | Proxies in front of the app (S23.4): Caddy and Cloudflare on the preview,
+    | a load balancer on AWS. Their X-Forwarded-* headers are believed only
+    | from these addresses: "*" (any, for a server reachable only through
+    | its proxy), a comma-separated list of IPs or CIDR ranges, or empty
+    | (none). Without it the app thinks every request is http.
+    */
+    'trusted_proxies' => env('TRUSTED_PROXIES'),
+
     // Load tests (A19.1): staging may mint load-test tokens only with this on.
     'load_testing' => (bool) env('REOS_LOAD_TESTING', false),
 

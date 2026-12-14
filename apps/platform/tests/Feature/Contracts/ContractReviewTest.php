@@ -3,8 +3,10 @@
 declare(strict_types=1);
 
 use App\Authorization\Role;
+use App\ContractReview\ContractReviews;
 use App\ContractReview\SampleContract;
 use App\Enums\OrganisationType;
+use App\Jobs\ReviewContract;
 use App\Models\BrokerQuestion;
 use App\Models\ContractReview;
 use App\Models\Deal;
@@ -144,5 +146,24 @@ describe('contract review (A12.2)', function () {
         $this->get('/contracts')->assertInertia(fn (Assert $page) => $page->component('contracts/index')->has('contracts.reviews', 1)->where('contracts.cost', 20)->where('contracts.sample', true));
         $this->get("/contracts/{$review['id']}")->assertInertia(fn (Assert $page) => $page->component('contracts/show')->where('review.form', '20-18'));
         $this->get("/contracts/{$review['id']}/file")->assertOk()->assertHeader('Content-Type', 'application/pdf');
+    });
+});
+
+describe('reviews that never finish (S23.4)', function () {
+    it('marks a review failed when its job gives up, so the agent can try again', function () {
+        $review = ContractReview::query()->create(['uuid' => (string) Str::uuid7(), 'user_id' => $this->james->id, 'organisation_id' => $this->lone->id, 'file_name' => 'a.pdf', 'path' => 'contracts/x.pdf', 'mime' => 'application/pdf', 'status' => 'reviewing', 'step' => 'read', 'language' => 'en']);
+
+        (new ReviewContract($review->id))->failed(new RuntimeException('Timed out'));
+
+        expect($review->refresh()->only(['status', 'step', 'error']))->toBe(['status' => 'failed', 'step' => 'done', 'error' => 'contracts.errors.unreadable']);
+    });
+
+    it('shows a review still reading after 15 minutes as failed', function () {
+        $review = ContractReview::query()->create(['uuid' => (string) Str::uuid7(), 'user_id' => $this->james->id, 'organisation_id' => $this->lone->id, 'file_name' => 'a.pdf', 'path' => 'contracts/x.pdf', 'mime' => 'application/pdf', 'status' => 'reviewing', 'step' => 'read', 'language' => 'en']);
+        $this->travel(10)->minutes();
+        expect(app(ContractReviews::class)->row($review)['status'])->toBe('reviewing');
+
+        $this->travel(6)->minutes();
+        expect(app(ContractReviews::class)->row($review)['status'])->toBe('failed');
     });
 });
