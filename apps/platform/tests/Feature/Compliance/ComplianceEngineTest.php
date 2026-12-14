@@ -146,4 +146,27 @@ describe('Spanish advertising (A21.3)', function () {
         expect($unlicensed['ok'])->toBeFalse();
         expect(collect(checkPost($this, $candidate, 'Estoy estudiando para mi licencia de bienes raíces en Texas.')['checks'])->firstWhere('code', 'unlicensed')['ok'] ?? true)->toBeTrue();
     });
+
+    it('stops a candidate from claiming a license or the REALTOR title (S23.4)', function () {
+        $candidate = User::factory()->withRole(Role::Candidate)->create(['name' => 'Ana Torres']);
+        $claim = fn (string $text) => collect(checkPost($this, $candidate, $text)['checks'])->firstWhere('code', 'unlicensed');
+
+        foreach ([
+            'Proud to be a licensed real estate agent in Texas! #Realtor',
+            "I'm your licensed Texas agent, ready to help.",
+            'Officially licensed in Texas!',
+            'Now a REALTOR® in Houston.',
+            '¡Ya soy agente de bienes raíces con licencia!',
+        ] as $text) {
+            expect($claim($text)['ok'] ?? true)->toBeFalse("Not flagged: {$text}");
+        }
+
+        foreach ([
+            'I passed my Texas real estate exam today!',
+            'One step closer to getting licensed. Studying every day.',
+            'Estoy estudiando para mi licencia de bienes raíces en Texas.',
+        ] as $text) {
+            expect($claim($text)['ok'] ?? true)->toBeTrue("Wrongly flagged: {$text}");
+        }
+    });
 });

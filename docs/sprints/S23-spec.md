@@ -145,3 +145,39 @@ For the Nelle demo, real AI is needed before AWS is set up, and her avatar lesso
 
 ### Journey screens
 No screen layouts change. The Settings › Integrations list gains one entry, and HeyGen gains one field.
+
+## S23.4 QA round 1 fixes, part 1: https behind the proxy
+
+### Why
+
+On 11 December, QA's first full pass on realpod.app (48 bugs) found that the app built `http://` addresses behind Cloudflare and Caddy. Browsers block those on an https page, so these all failed with no message:
+- sign-in and sign-out;
+- buttons that redirect (Start drill, Build my plan, Save);
+- lesson videos;
+- calendar Allow;
+- the open-house visitor sign-in;
+- every shared link and QR code.
+
+That covers bugs B001–B004 and B006, and the silent-save symptoms in B023, B025 and B043.
+
+### As built
+
+- **`App\Http\Proxy\Https`:**
+  - It trusts the proxies listed in `TRUSTED_PROXIES`: `*`, or IPs and CIDR ranges.
+  - When `APP_URL` is https, every generated address is https as well.
+  - The preview's `compose.yaml` sets `TRUSTED_PROXIES=*` for every app container. Only Caddy can reach them, because nothing is published.
+- **Contract review (B007):**
+  - The job finds its review in platform scope and runs it in the review's own tenant.
+  - A job that gives up marks the review failed.
+  - A review still "reviewing" after 15 minutes is shown as failed, so the agent can try again.
+- **Candidate posts (B005):** a licence claim ("a licensed agent", "licensed in Texas", "#Realtor", "REALTOR®", "agente con licencia") is flagged as advertising before licensure. "Studying for my license" and "I passed the exam" still pass.
+
+### Tests
+
+- `tests/Feature/Proxy/HttpsBehindProxyTest.php`
+- `ComplianceEngineTest`: licence claims.
+- `ContractReviewTest`: a failed job, and a stale review.
+
+### Journey screens
+
+No screen changes.

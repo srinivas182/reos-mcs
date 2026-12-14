@@ -58,6 +58,9 @@ use Throwable;
  */
 final readonly class ContractReviews
 {
+    /** Minutes after which a review still "reviewing" is treated as failed. */
+    public const STALE_MINUTES = 15;
+
     public const FEATURE = 'contract_review';
 
     public const ASK_FEATURE = 'contract_question';
@@ -288,6 +291,11 @@ final readonly class ContractReviews
     /** @return ReviewRow */
     public function row(ContractReview $review): array
     {
+        // A review that never finished (the worker was down or lost it) shows as failed, so the agent can try again (S23.4).
+        if ($review->status === 'reviewing' && $review->created_at !== null && CarbonImmutable::instance($review->created_at)->lt(CarbonImmutable::now()->subMinutes(self::STALE_MINUTES))) {
+            $review->forceFill(['status' => 'failed', 'step' => 'done', 'error' => 'contracts.errors.unreadable'])->save();
+        }
+
         $terms = [];
 
         foreach ($review->terms ?? [] as $code => $t) {

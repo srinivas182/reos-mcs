@@ -12,6 +12,7 @@ use App\Events\IntegrationSettingsChanged;
 use App\Features\Flags;
 use App\Features\FlagUsage;
 use App\Help\HelpCentre;
+use App\Http\Proxy\Https;
 use App\Integrations\Catalogue;
 use App\Integrations\Credentials\CredentialCipher;
 use App\Integrations\Credentials\CredentialVault;
@@ -215,6 +216,8 @@ class AppServiceProvider extends ServiceProvider
     protected function configureDefaults(): void
     {
         Date::use(CarbonImmutable::class);
+        // HTTPS behind Cloudflare/Caddy or a load balancer (S23.4).
+        Https::configure(is_string($proxies = config('reos.trusted_proxies')) ? $proxies : null, config()->string('app.url'));
 
         DB::prohibitDestructiveCommands(
             app()->isProduction(),

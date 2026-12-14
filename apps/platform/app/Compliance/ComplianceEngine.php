@@ -80,6 +80,13 @@ final readonly class ComplianceEngine
             if (preg_match('/\$\d[\d,]*(?:\.\d+)?(?:\s?[kKmM]\b)?/u', $text, $price) === 1) {
                 $issues[] = self::issue('unlicensed', $price[0], '', null, 'rule');
             }
+
+            // "I'm a licensed agent", "#Realtor": not true until the license is active.
+            foreach (TexasAdRules::LICENCE_CLAIMS as $pattern) {
+                if (preg_match($pattern, $lower, $claim) === 1) {
+                    $issues[] = self::issue('unlicensed', trim($claim[0]), '', null, 'rule');
+                }
+            }
         }
 
         // The broker's name in every ad.

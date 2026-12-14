@@ -11,6 +11,10 @@ name: reos-preview
 x-app: &app
   image: reos-preview:${REOS_PREVIEW_TAG:-latest}
   env_file: .env
+  environment:
+    # Only Caddy can reach the app (nothing is published), so its forwarded
+    # headers are trusted: requests are https, and so is every link (S23.4).
+    TRUSTED_PROXIES: ${TRUSTED_PROXIES:-*}
   restart: unless-stopped
   depends_on:
     postgres: { condition: service_healthy }
