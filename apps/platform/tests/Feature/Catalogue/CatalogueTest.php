@@ -114,8 +114,9 @@ describe('the people’s library (/api/v1/catalogue)', function () {
         $catalogue = app(IntegrationCatalogue::class);
         $catalogue->hide($lonestar, 'google-calendar', true, User::factory()->create());
 
-        expect(libraryOf($this, catalogueAgent($lonestar)))->not->toHaveKey('google-calendar')
-            ->and(libraryOf($this, catalogueAgent()))->toHaveKey('google-calendar');
+        // Its agents still see it, with Ask my broker (S23.4, B066); others are unaffected.
+        expect(libraryOf($this, catalogueAgent($lonestar))['google-calendar']['action'])->toBe('ask_broker')
+            ->and(libraryOf($this, catalogueAgent())['google-calendar']['action'])->not->toBe('ask_broker');
 
         setCatalogue('zoom', ['tenants_may_hide' => false]);
         $catalogue->hide($lonestar, 'zoom', true, User::factory()->create());

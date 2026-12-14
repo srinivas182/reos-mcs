@@ -86743,6 +86743,14 @@
                             "null"
                         ],
                         "maxLength": 60
+                    },
+                    "tags": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Comma-separated tags (S23.4, B027).",
+                        "maxLength": 300
                     }
                 },
                 "title": "AddContactRequest"

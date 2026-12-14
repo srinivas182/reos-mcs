@@ -46,7 +46,11 @@ function useFormat() {
         date: (iso: string) =>
             new Date(
                 iso.length === 10 ? `${iso}T12:00:00` : iso,
-            ).toLocaleDateString(i18n.language, { dateStyle: 'medium' }),
+            ).toLocaleDateString(i18n.language, {
+                dateStyle: 'medium',
+                // Closing dates are Texas dates, as the months are (S23.4, B053).
+                timeZone: 'America/Chicago',
+            }),
         month: (ym: string) =>
             new Date(`${ym}-15T12:00:00`).toLocaleDateString(i18n.language, {
                 month: 'long',

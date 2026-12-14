@@ -24,6 +24,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $reviewed_at
  * @property array<string, mixed> $content
  * @property string $status to_review, approved or rejected
+ * @property string|null $reject_reason why it was rejected
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property-read Lesson $lesson
@@ -36,7 +37,7 @@ final class ReviewItem extends Model
 
     public const REJECTED = 'rejected';
 
-    protected $fillable = ['lesson_id', 'lesson_version_id', 'kind', 'after_line', 'topic', 'difficulty', 'portion', 'content', 'status', 'reviewed_by', 'reviewed_at'];
+    protected $fillable = ['lesson_id', 'lesson_version_id', 'kind', 'after_line', 'topic', 'difficulty', 'portion', 'content', 'status', 'reject_reason', 'reviewed_by', 'reviewed_at'];
 
     protected function casts(): array
     {

@@ -21,6 +21,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property CarbonImmutable $starts_on
  * @property CarbonImmutable $ends_on
  * @property int $budget
+ * @property CarbonImmutable|null $planned_ends_on the end planned before it was ended early
+ * @property int|null $planned_budget the budget planned before it was ended early
  * @property int $spent
  * @property int|null $created_by
  * @property CarbonImmutable|null $created_at
@@ -29,13 +31,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 final class PointsCampaign extends Model
 {
-    protected $fillable = ['uuid', 'organisation_id', 'team_id', 'title', 'goal', 'multiplier', 'starts_on', 'ends_on', 'budget', 'spent', 'created_by'];
+    protected $fillable = ['uuid', 'organisation_id', 'team_id', 'title', 'goal', 'multiplier', 'starts_on', 'ends_on', 'planned_ends_on', 'budget', 'planned_budget', 'spent', 'created_by'];
 
     protected $attributes = ['spent' => 0];
 
     protected function casts(): array
     {
-        return ['multiplier' => 'integer', 'budget' => 'integer', 'spent' => 'integer', 'starts_on' => 'immutable_date', 'ends_on' => 'immutable_date', 'created_at' => 'immutable_datetime', 'updated_at' => 'immutable_datetime'];
+        return ['multiplier' => 'integer', 'budget' => 'integer', 'spent' => 'integer', 'starts_on' => 'immutable_date', 'ends_on' => 'immutable_date', 'planned_ends_on' => 'immutable_date', 'planned_budget' => 'integer', 'created_at' => 'immutable_datetime', 'updated_at' => 'immutable_datetime'];
     }
 
     /** @return BelongsTo<Organisation, $this> */

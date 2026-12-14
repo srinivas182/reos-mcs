@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import type { ContractQuestion } from './types';
+import { copyText } from '@/lib/copy-text';
 
 /** Ask about this contract (agent screen 66): answers citing pages, and a note for the client to copy. */
 export function ContractAsk({
@@ -46,7 +47,7 @@ export function ContractAsk({
                             type="button"
                             variant="outline"
                             onClick={() => {
-                                void navigator.clipboard?.writeText(q.note);
+                                void copyText(q.note);
                                 toast.success(t('contracts.web.copied'));
                             }}
                         >

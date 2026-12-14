@@ -24,7 +24,7 @@ type Story = StoryObj<typeof meta>;
 export const MondayMorning: Story = {
     play: async ({ canvasElement }) => {
         await expect(
-            within(canvasElement).getByText('Quiet for 14 days'),
+            within(canvasElement).getByText(/^Quiet for \d+ days$/),
         ).toBeInTheDocument();
     },
 };

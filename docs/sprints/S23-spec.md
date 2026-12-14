@@ -236,3 +236,70 @@ Lakshmi's second report (81 issues, B001–B082). This part fixes the demo data 
 
 ### Journey screens
 No layout changes. Agent: Open houses (End sign-in), Connections (key hint), Learn. Broker: Virtual broker, Brokerage settings, Mentor program, CE compliance. School: Course catalog, Instructors, CE reporting. Instructor and mentor: the sidebar gains Session hours and prices (the existing Hours page). Phone: open house list and detail show the same states.
+
+## S23.4d QA round 2, part 2: candidate, agent, broker and instructor fixes
+
+### As built
+- **B011:** a wrong practice answer links to the lesson to rewatch: the lesson the question was written from, else the best match in the course content ("Rewatch: …").
+- **B013:** the topic quiz cards say how many questions the quiz really has; math quizzes have the calculator.
+- **B014:** Challenge a friend stays on Challenges with the new challenge's link to copy (and Answer for later), instead of opening the quiz at once.
+- **B015:** the weekly report counts the streak up to today, and every streak uses Texas days, so the dashboard and the report agree.
+- **B017:** Ask answers a question that isn't about real estate or the exam with a short note, free, instead of a paid general answer.
+- **B019:** the license journey shows the date the plan uses until one is booked, and a booked date can be cleared.
+- **B010, B022:** session times show their time zone; a session not yet open shows "Opens at …" as text beside Details, not as a button. The new-appointment form says which time zone its times are in.
+- **B020, B021:** the sidebar folds into the menu button below 1024 px, and the lesson search shows from 640 px. A "Skip to the top bar" link comes first for keyboard users.
+- **B026:** contact segments and tags combine; a tag toggles off.
+- **B027:** Add contact takes tags (comma-separated). A contact can be deleted, with Undo (kept 30 days).
+- **B033, B063:** "Guaranteed best price" (and "best price") is taken out whole by Fix automatically; "young families" asks for a second look.
+- **B040:** the preview bar shows on public and get-started pages too.
+- **B042:** every Copy button falls back to a hidden text box when the browser blocks the clipboard, and says Copied only when it worked.
+- **B044:** CSV import lists the columns RealPod reads and offers a template.
+- **B046:** the step link is named for the official site it opens (in a new tab); what to do is the text above it.
+- **B047:** when "See my data" is ready, the notification opens the download, not only the email.
+- **B049, B075:** the sign-in page says the preview doesn't ask brokers and school admins for two-step, so testers can try every role; the live site always asks.
+- **B052:** agents on a team are logged under their brokerage, so send-backs for Grace Kim and others appear in the compliance log, and they're in its agent filter.
+- **B053:** reports count closings by Texas month and show Texas dates.
+- **B055:** "Quiet for N days" shows the real number of days (or "Not active yet"); brokers aren't listed as agents who may need help; a date already past shows as missed, not as Next.
+- **B069:** rejecting a question asks why; the reason shows under Rejected.
+- **B071:** Insights matches a topic to the instructor's lesson by content when its questions came from the starter bank. The instructor dashboard counts REOS's courses they review and uses Insights' answers for the most-missed topics.
+
+### Not code
+- **B002, B003, B004, B006, B023, B025, B043, B045, B068:** caused by B001 (fixed in S23.4); retest.
+- **B041, B067, B070:** the preview runs without an AI key, so lessons, Spanish versions, questions and flashcards are the simulator's placeholders. Adding the Anthropic key in Super admin › Integrations, then generating again, gives real ones.
+- **B039:** the state chip switches only when more than one state is live; Louisiana isn't live on the preview.
+
+### Tests
+- `CandidateStartTest` (quiz size, rewatch link), `WeeklyReportsTest` (streak), `AskTest` (off-topic), `LicenceJourneyTest` (clear, estimate), `DefaultCrmAndImportTest` (tags, delete), `ComplianceEngineTest` (best price, young families), `ComplianceTest` (download link), `BrokerageRulesTest` (team agents), `ReportsTest` (Texas month), `OversightTest` (brokers left out), `LessonReviewTest` (reject reason), `copy-text.test.ts`.
+
+### Journey screens
+No layout changes beyond the items above:
+- **Candidate:** Practice, Challenges, Progress, Ask, License journey.
+- **Agent:** Contacts and Import, Today's new appointment, Sessions.
+- **Broker:** Compliance log, Reports, Agents and deals.
+- **Instructor:** Question bank, Insights, Dashboard.
+- **Shell:** the sidebar breakpoint, the skip link, and the preview bar on public pages.
+
+## S23.4e QA round 2, part 3: broker, school and shell details
+
+### As built
+- **B056:** the sidebar's scrollbar is visible, so a broker sees that Reports, Integrations, QuickBooks and Brokerage settings continue below.
+- **B058:** each policy manual conflict with a TREC rule shows suggested wording (English and Spanish), also for manuals uploaded earlier.
+- **B059:** the roster line says "N of them invited": invitations to people on TREC's list, which the seats line counts with everyone else.
+- **B060:** a campaign ended early keeps its planned end date and budget (`planned_ends_on`, `planned_budget`); its card says "Ended early on …: X of Y points given".
+- **B061:** approvals counts use singular and plural; the manual and source lines don't count in words; an agent's license status is in words; "On track · SAE" has its separator.
+- **B065:** Brokerage integrations look again every 5 seconds (for up to two minutes) until a just-connected tool's first sync reports.
+- **B066:** a tool the broker switched off for agents still shows on the agent's Connections, with Ask my broker.
+- **B073:** file sizes read "370 B", not "370 byte".
+- **B081:** the TREC reject field is labeled "Why TREC rejected Elena Torres's completion".
+- **B082:** the sales export is in dollars, and the payouts column says what it is.
+- **B046:** the official-site link's accessible name starts with its visible text.
+
+### Tests
+- `VirtualBrokerTest` (suggested wording), `TeamCampaignsAndStatementsTest` (planned values), `CatalogueTest` (Ask my broker), `PayoutsTest` (dollars).
+- Updated web tests and stories: `oversight`, `roster`, `practice` (challenge), `licence` stories.
+
+### Journey screens
+No layout changes:
+- **Broker:** sidebar, Virtual broker, Bring in your agents, Rewards, Approvals, Integrations, CE compliance.
+- **Agent:** Connections.
+- **School:** CE reporting, the sales export.

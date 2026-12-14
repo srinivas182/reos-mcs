@@ -125,7 +125,7 @@ final readonly class QuestionBank
         }
 
         return DB::transaction(function () use ($item, $actor): QuizQuestion {
-            $item->forceFill(['status' => ReviewItem::APPROVED, 'reviewed_by' => $actor->id, 'reviewed_at' => now()])->save();
+            $item->forceFill(['status' => ReviewItem::APPROVED, 'reject_reason' => null, 'reviewed_by' => $actor->id, 'reviewed_at' => now()])->save();
             $question = $this->sync($item);
             $this->audit->record('question.approved', 'review_item', (string) $item->id, ['question' => $question->id], $actor, $item->lesson->course->organisation_id);
 
@@ -133,9 +133,9 @@ final readonly class QuestionBank
         });
     }
 
-    public function reject(ReviewItem $item, User $actor): void
+    public function reject(ReviewItem $item, User $actor, ?string $reason = null): void
     {
-        $item->forceFill(['status' => ReviewItem::REJECTED, 'reviewed_by' => $actor->id, 'reviewed_at' => now()])->save();
+        $item->forceFill(['status' => ReviewItem::REJECTED, 'reject_reason' => $reason === null ? null : mb_substr(trim($reason), 0, 500), 'reviewed_by' => $actor->id, 'reviewed_at' => now()])->save();
         QuizQuestion::query()->where('review_item_id', $item->id)->update(['retired_at' => now()]);
         $this->audit->record('question.rejected', 'review_item', (string) $item->id, [], $actor, $item->lesson->course->organisation_id);
     }

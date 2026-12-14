@@ -48,7 +48,10 @@ export default function Login({
     sso = null,
 }: Props) {
     const { t } = useTranslation();
-    const { errors } = usePage<{ errors: Record<string, string> }>().props;
+    const { errors, preview } = usePage<{
+        errors: Record<string, string>;
+        preview: { code: string } | null;
+    }>().props;
 
     return (
         <>
@@ -173,6 +176,8 @@ export default function Login({
                     <ShieldCheck aria-hidden />
                     <AlertDescription className="text-reos-tone-info-fg">
                         {t('signIn.login.securityNote')}
+                        {/* The preview skips it so testers reach every role (S23.4, B049, B075). */}
+                        {preview ? ` ${t('signIn.login.previewTwoStep')}` : ''}
                     </AlertDescription>
                 </Alert>
 

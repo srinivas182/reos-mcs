@@ -201,7 +201,18 @@ export function ApprovalsQueue({
         <div className="space-y-6">
             <p className="flex flex-wrap items-center gap-3 text-base text-muted-foreground">
                 <span>
-                    {t('brokerage.approvals.counts', queue.counts)}
+                    {/* Each count in its own singular or plural (S23.4, B061). */}
+                    {[
+                        t('brokerage.approvals.n.posts', {
+                            count: queue.counts.posts,
+                        }),
+                        t('brokerage.approvals.n.pages', {
+                            count: queue.counts.pages,
+                        }),
+                        t('brokerage.approvals.n.questions', {
+                            count: queue.counts.questions,
+                        }),
+                    ].join(' · ')}
                     {queue.counts.coordinators > 0
                         ? ` · ${t('brokerage.approvals.countsCoordinators', { count: queue.counts.coordinators })}`
                         : null}

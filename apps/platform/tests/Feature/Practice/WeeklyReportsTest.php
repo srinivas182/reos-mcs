@@ -15,7 +15,9 @@ use App\Models\ReviewItem;
 use App\Models\TestAttempt;
 use App\Models\User;
 use App\Notifications\WeeklyProgress;
+use App\Practice\Readiness;
 use App\Practice\StudyPlans;
+use App\Practice\WeeklyReports;
 use App\Services\Content\Courses;
 use App\Services\Content\Lessons;
 use Carbon\CarbonImmutable;
@@ -104,6 +106,17 @@ describe('the weekly progress report (screen 55, A9.2e)', function () {
         $alone = User::factory()->withRole(Role::Candidate, Organisation::platform())->create(['onboarded_at' => now(), 'onboarding_path' => OnboardingPath::BecomeAgent->value, 'exam_month' => '2027-03-01']);
         $this->actingAs($alone)->postJson('/api/v1/practice/reports/weekly/share', ['with' => 'school'])->assertUnprocessable();
     });
+});
+
+it('counts this week\'s streak up to today, the same as the dashboard (S23.4, B015)', function () {
+    $this->travelTo(CarbonImmutable::parse('2026-11-25 20:00', StudyPlans::TIMEZONE));
+    $course = app(Courses::class)->create(['title' => 'Principles of Real Estate I', 'type' => 'qualifying', 'states' => ['TX']], User::factory()->superAdmin()->create());
+    foreach (['2026-11-23', '2026-11-24', '2026-11-25'] as $day) {
+        DB::table('seat_time_days')->insert(['user_id' => $this->sofia->id, 'course_id' => $course->id, 'day' => $day, 'seconds' => 900, 'created_at' => now(), 'updated_at' => now()]);
+    }
+
+    $report = app(WeeklyReports::class)->for($this->sofia, WeeklyReports::weekOf());
+    expect($report['streak'])->toBe(3)->and(app(Readiness::class)->streak($this->sofia))->toBe(3)->and($report['per_day'][2])->toBe(15);
 });
 
 describe('Ask why (answer review, screen 45)', function () {

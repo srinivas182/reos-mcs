@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Teaching;
 
 use App\Content\Builder\LessonReview;
+use App\Content\Knowledge\KnowledgeSearch;
 use App\Enums\QuizTopic;
 use App\Models\Course;
 use App\Models\CourseProgress;
@@ -51,7 +52,7 @@ final readonly class InstructorInsights
 
     public const WINDOW_DAYS = 30;
 
-    public function __construct(private AuditLogger $audit, private Tenancy $tenancy) {}
+    public function __construct(private AuditLogger $audit, private Tenancy $tenancy, private KnowledgeSearch $knowledge) {}
 
     /** @return Collection<int, Course> The courses the instructor teaches. */
     public function courses(User $instructor): Collection
@@ -300,6 +301,20 @@ final readonly class InstructorInsights
             $lesson = $lessons->firstWhere('id', DB::table('review_items')->where('id', $question->review_item_id)->value('lesson_id'));
             if ($lesson instanceof Lesson) {
                 return ['id' => $lesson->id, 'title' => $lesson->title];
+            }
+        }
+
+        // Questions from the starter bank aren't written from a lesson: the best match in the instructor's own lessons (S23.4, B071).
+        $ids = $lessons->pluck('id')->all();
+        foreach (array_slice($ranked, 0, 3) as $id) {
+            $question = $questions->get($id);
+            if (! $question instanceof QuizQuestion || $question->topic->value !== $topic) {
+                continue;
+            }
+            foreach ($this->knowledge->search($question->in('en')['question'], null, null, 10, false) as $hit) {
+                if (in_array($hit->lessonId, $ids, true)) {
+                    return ['id' => $hit->lessonId, 'title' => $hit->lessonTitle];
+                }
             }
         }
 

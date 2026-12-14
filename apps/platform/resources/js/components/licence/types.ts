@@ -45,6 +45,7 @@ export type Journey = {
         vendor: string | null;
         book_url: string | null;
         on: string | null;
+        estimated?: string | null;
         time: string | null;
         centre: string | null;
         days_to: number | null;

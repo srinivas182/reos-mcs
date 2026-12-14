@@ -12,6 +12,7 @@ export type Feedback = {
     right: number;
     explanation: string;
     source: string;
+    lesson?: { id: number; title: string; seconds: number | null } | null;
 };
 
 export type TestQuestion = {

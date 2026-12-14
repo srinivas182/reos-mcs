@@ -95,6 +95,10 @@ describe('team bonus campaigns (B21.5)', function () {
         $everyone = $this->actingAs($this->linda)->postJson('/api/v1/organisation/rewards/campaigns', campaign(['title' => 'Everyone']))->json('data.id');
         $this->actingAs($this->omar)->postJson("/api/v1/organisation/rewards/campaigns/{$everyone}/end")->assertNotFound();
         $this->postJson('/api/v1/organisation/rewards/campaigns/'.PointsCampaign::query()->where('team_id', $this->hill->id)->value('uuid').'/end')->assertOk();
+
+        // Ended early, it keeps what was planned (S23.4, B060).
+        $ended = PointsCampaign::query()->where('team_id', $this->hill->id)->sole();
+        expect($ended->planned_budget)->toBeGreaterThan(0)->and($ended->planned_ends_on)->not->toBeNull();
     });
 });
 

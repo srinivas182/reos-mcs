@@ -127,7 +127,8 @@ export function fileSize(bytes: number, locale: string): string {
     return new Intl.NumberFormat(locale, {
         style: 'unit',
         unit: units[unit],
-        unitDisplay: 'short',
+        // "370 B", "12 kB": 'short' reads "370 byte" in English (S23.4, B073).
+        unitDisplay: 'narrow',
         maximumFractionDigits: unit < 2 ? 0 : 1,
     }).format(value);
 }

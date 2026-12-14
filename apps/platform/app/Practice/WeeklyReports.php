@@ -91,7 +91,8 @@ final readonly class WeeklyReports
             'lessons' => LessonProgress::query()->where('user_id', $user->id)->whereBetween('completed_at', $utc)->count(),
             'hours' => round($seat / 3600, 1),
             'weakest' => $this->readiness->of($user)['weakest'][0] ?? null,
-            'streak' => $this->readiness->streak($user, $end->startOfDay()),
+            // This week's report counts the streak up to today, not to a Sunday still to come (S23.4, B015).
+            'streak' => $this->readiness->streak($user, $end->min(StudyPlans::today()->endOfDay())->startOfDay()),
         ];
     }
 

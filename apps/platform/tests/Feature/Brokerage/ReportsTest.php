@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Authorization\Role;
 use App\Brokerage\BrokerBriefs;
+use App\Brokerage\Reports;
 use App\Connections\Drivers\SkySlope\SkySlopeSimulator;
 use App\Enums\OrganisationType;
 use App\Features\Flags;
@@ -196,4 +197,12 @@ describe('announcement read receipts (A16.3)', function () {
         $this->actingAs($this->james)->getJson("/announcements/{$announcement->uuid}/readers")->assertForbidden();
         expect(Announcement::query()->sole()->reminded_at)->not->toBeNull();
     });
+});
+
+it('counts a July 31 evening closing in July, Texas time (S23.4, B053)', function () {
+    closedInReos($this->james, $this->lone, '615 Pin Oak St', 279000, '2026-08-01 02:00:00');
+    closedInReos($this->james, $this->lone, '2702 Bayou Bend', 735000, '2026-08-01 15:00:00');
+
+    $months = collect(app(Reports::class)->closings($this->linda, 'this_year')['by_month'])->keyBy('month');
+    expect($months['2026-07']['count'])->toBe(1)->and($months['2026-08']['count'])->toBe(1);
 });

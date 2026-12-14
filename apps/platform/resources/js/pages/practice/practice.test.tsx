@@ -880,7 +880,11 @@ describe('challenges (screen 52, A9.3b)', () => {
             screen.getByRole('button', { name: 'Challenge a friend' }),
         );
         expect(fetchMock.mock.calls[0]?.[0]).toBe('/practice/challenges');
-        expect(router.visit).toHaveBeenCalledWith('/practice/attempts/72');
+        // It stays here with the link to share (S23.4, B014).
+        expect(router.visit).not.toHaveBeenCalled();
+        expect(await screen.findByRole('status')).toHaveTextContent(
+            'Challenge made',
+        );
     });
 
     it('accepts a challenge from its link', async () => {

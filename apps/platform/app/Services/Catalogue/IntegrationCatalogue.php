@@ -134,11 +134,18 @@ final readonly class IntegrationCatalogue
             $setting = $settings->get($definition->id) ?? new CatalogueSetting(['integration_id' => $definition->id]);
             $status = $this->status($definition, $setting);
 
-            if (! $this->visible($status, $setting, $state, $membership?->role->value, in_array($definition->id, $hidden, true))) {
+            // A tool the broker switched off for agents still shows, with Ask my broker (S23.4, B066).
+            $offByBroker = in_array($definition->id, $hidden, true) && ! $manages;
+
+            if (! $this->visible($status, $setting, $state, $membership?->role->value, in_array($definition->id, $hidden, true) && ! $offByBroker)) {
                 continue;
             }
 
             [$shown, $action] = $this->forPerson($definition, $status, $setting, $membership?->organisation->id);
+
+            if ($offByBroker && ($connected[$definition->id] ?? 0) === 0 && ! in_array($shown, [CatalogueStatus::Paused, CatalogueStatus::Retired], true)) {
+                $action = self::ACTION_ASK_BROKER;
+            }
 
             // A brokerage connects these once for everyone: its agents ask their broker; the broker connects (screen 40, B8.2).
             if ($definition->accounts === AccountScope::Tenant && $brokerage !== null && ! $manages && ! in_array($shown, [CatalogueStatus::Paused, CatalogueStatus::Retired], true)) {

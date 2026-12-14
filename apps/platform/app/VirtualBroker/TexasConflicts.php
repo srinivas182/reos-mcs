@@ -17,7 +17,7 @@ use App\Models\StateRule;
  * - **Broker name** (22 TAC §535.155): the broker's name optional in ads.
  * - **Forms** (22 TAC §537.11): agents drafting their own contract clauses.
  *
- * @phpstan-type Conflict array{rule: string, citation: string, url: string|null, page: int|null, position: int, excerpt: string, rule_text: string}
+ * @phpstan-type Conflict array{rule: string, citation: string, url: string|null, page: int|null, position: int, excerpt: string, rule_text: string, fix: string|null}
  */
 final class TexasConflicts
 {
@@ -41,6 +41,7 @@ final class TexasConflicts
                     $conflicts[$key.'-'.$passage['position']] = [
                         'rule' => $rule->key, 'citation' => $rule->citation, 'url' => $rule->source_url, 'page' => $passage['page'],
                         'position' => $passage['position'], 'excerpt' => PolicySearch::excerpt($sentence, 300), 'rule_text' => PolicySearch::ruleText($rule),
+                        'fix' => self::fix($key),
                     ];
                 }
             }
@@ -68,6 +69,17 @@ final class TexasConflicts
         }
 
         return null;
+    }
+
+    /**
+     * Wording that follows the rule, to put in the manual instead (S23.4,
+     * B058). The broker edits it to fit the brokerage.
+     */
+    public static function fix(string $key): ?string
+    {
+        $line = __('virtualBroker.fixes.'.str_replace('.', '_', $key));
+
+        return is_string($line) && ! str_starts_with($line, 'virtualBroker.') ? $line : null;
     }
 
     /** The rule a sentence contradicts, if any. */

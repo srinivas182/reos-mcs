@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import type { Generation } from './types';
+import { copyText } from '@/lib/copy-text';
 
 /**
  * Pick a version (agent screen 166; ad studio 107): designs to choose, three
@@ -30,7 +31,7 @@ export function Versions({
     const [design, setDesign] = useState(0);
     const [caption, setCaption] = useState(0);
     const copy = (text: string) => {
-        void navigator.clipboard?.writeText(text);
+        void copyText(text);
         toast.success(t('studio.maker.copied'));
     };
     const chosen = generation.designs[design];

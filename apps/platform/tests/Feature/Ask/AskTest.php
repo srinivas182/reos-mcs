@@ -107,6 +107,13 @@ describe('Ask, the study mate (A10.1a, the done-when)', function () {
         ]);
     });
 
+    it('answers an off-topic question with a polite note, for free (S23.4, B017)', function () {
+        $this->actingAs($this->candidate)->postJson('/api/v1/ask', ['question' => "What's the weather in Austin?"])->assertCreated()
+            ->assertJsonPath('data.messages.1.tier', 'limited')
+            ->assertJsonPath('data.messages.1.body', fn (string $text): bool => str_contains($text, 'real estate and your exam'));
+        $this->getJson('/api/v1/ask/package')->assertOk()->assertJsonPath('data.free_left', 1000);
+    });
+
     it('then uses the sponsor\'s pool, then credits the candidate bought, then points to the instructor', function () {
         askCourse($this->ops);
         app(AiSettings::class)->save(['candidate_monthly_credits' => 0] + app(AiSettings::class)->current(), $this->ops);

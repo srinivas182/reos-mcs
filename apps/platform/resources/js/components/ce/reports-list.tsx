@@ -215,8 +215,12 @@ export function ReportsList({
                                                 htmlFor={`reason-${key}`}
                                                 className="sr-only"
                                             >
-                                                {t('ce.reports.reject.reason')}:{' '}
-                                                {line.student}
+                                                {t(
+                                                    'ce.reports.reject.reasonFor',
+                                                    {
+                                                        student: line.student,
+                                                    },
+                                                )}
                                             </Label>
                                             <Input
                                                 id={`reason-${key}`}

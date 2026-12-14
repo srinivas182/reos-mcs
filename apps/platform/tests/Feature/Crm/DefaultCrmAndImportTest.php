@@ -199,3 +199,16 @@ describe('screen 13 on the web (B8.3b)', function () {
             ->and(Contact::query()->where('first_name', 'Nora')->sole()->links()->where('connection_id', $lofty->id)->exists())->toBeFalse();
     });
 });
+
+it('adds a contact with tags, and deletes one with Undo (S23.4, B027)', function () {
+    $this->actingAs($this->james)->post('/contacts', ['first_name' => 'QA', 'last_name' => 'Buyer', 'email' => 'qa.buyer@example.com', 'tags' => 'Buyer, #Katy, ,Buyer'])->assertRedirect();
+    $contact = Contact::query()->where('owner_id', $this->james->id)->sole();
+    expect($contact->tags()->pluck('name')->sort()->values()->all())->toBe(['Buyer', 'Katy']);
+
+    $this->delete("/contacts/{$contact->uuid}")->assertRedirect('/contacts');
+    expect(Contact::query()->whereKey($contact->id)->exists())->toBeFalse();
+    $this->post("/contacts/{$contact->uuid}/restore")->assertRedirect();
+    expect(Contact::query()->whereKey($contact->id)->exists())->toBeTrue();
+
+    $this->actingAs(User::factory()->withRole(Role::Agent)->create())->delete("/contacts/{$contact->uuid}")->assertNotFound();
+});

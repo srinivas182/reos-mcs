@@ -175,11 +175,12 @@ final readonly class PayoutStatements
                 $order->uuid,
                 $order->product->name,
                 $order->state_code,
-                $order->amount_cents,
-                $order->discount_cents,
-                $seller instanceof PayoutLine ? $seller->platform_fee_cents : 0,
-                self::total($mine->where('payee_type', ConnectedAccount::USER), 'amount_cents'),
-                $seller instanceof PayoutLine ? $seller->amount_cents : 0,
+                // Dollars, not cents (S23.4, B082).
+                self::dollars($order->amount_cents),
+                self::dollars($order->discount_cents),
+                self::dollars($seller instanceof PayoutLine ? $seller->platform_fee_cents : 0),
+                self::dollars(self::total($mine->where('payee_type', ConnectedAccount::USER), 'amount_cents')),
+                self::dollars($seller instanceof PayoutLine ? $seller->amount_cents : 0),
                 $order->status->value,
                 $seller instanceof PayoutLine ? $seller->status->value : '',
             ];
@@ -235,5 +236,11 @@ final readonly class PayoutStatements
             ->latest('id')->limit(10)->get()
             ->map(static fn (Payout $p): array => ['id' => $p->uuid, 'amount' => $p->amount_cents, 'status' => $p->status, 'date' => $p->created_at?->toDateString()])
             ->all());
+    }
+
+    /** "499.00": dollars with cents, as spreadsheets read them. */
+    private static function dollars(int $cents): string
+    {
+        return number_format($cents / 100, 2, '.', '');
     }
 }

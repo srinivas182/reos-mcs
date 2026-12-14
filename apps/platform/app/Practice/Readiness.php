@@ -167,7 +167,8 @@ final readonly class Readiness
     /** Days in a row with study (seat time or a submitted test), ending today or yesterday. */
     public function streak(User $user, ?CarbonImmutable $today = null): int
     {
-        $today ??= CarbonImmutable::today();
+        // Days are Texas days everywhere (S23.4, B015): the dashboard, the weekly report and the studio agree.
+        $today ??= StudyPlans::today();
         $days = DB::table('seat_time_days')->where('user_id', $user->id)->where('seconds', '>', 0)->where('day', '>=', $today->subDays(366)->toDateString())->pluck('day')
             ->merge(TestAttempt::query()->where('user_id', $user->id)->whereNotNull('submitted_at')->where('submitted_at', '>=', $today->subDays(366))->pluck('submitted_at'))
             ->map(static fn (mixed $d): string => ($d instanceof \DateTimeInterface ? CarbonImmutable::instance($d)->setTimezone(StudyPlans::TIMEZONE) : CarbonImmutable::parse(is_string($d) ? $d : 'now'))->toDateString())

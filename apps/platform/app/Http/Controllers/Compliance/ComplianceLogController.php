@@ -37,7 +37,7 @@ final class ComplianceLogController extends Controller
             'brokerage' => $brokerage->name,
             'events' => $log->list($brokerage, $filters),
             'filters' => $filters,
-            'agents' => array_values(array_map(static fn (User $a): array => ['id' => $a->id, 'name' => (string) $a->name], User::query()->whereIn('id', $directory->agentsOf($brokerage))->orderBy('name')->get()->all())),
+            'agents' => array_values(array_map(static fn (User $a): array => ['id' => $a->id, 'name' => (string) $a->name], User::query()->whereIn('id', $directory->agentsInTree($brokerage))->orderBy('name')->get()->all())),
             // A provider's profile (B15.3) belongs to no brokerage's log.
             'channels' => array_values(array_diff(ComplianceEngine::CHANNELS, ['provider'])),
             'actions' => ComplianceEvent::ACTIONS,
@@ -76,7 +76,7 @@ final class ComplianceLogController extends Controller
     private static function filters(Request $request, Organisation $brokerage, MentorDirectory $directory): array
     {
         $request->validate([
-            'agent' => ['nullable', 'integer', Rule::in($directory->agentsOf($brokerage))],
+            'agent' => ['nullable', 'integer', Rule::in($directory->agentsInTree($brokerage))],
             'channel' => ['nullable', Rule::in(ComplianceEngine::CHANNELS)],
             'action' => ['nullable', Rule::in(ComplianceEvent::ACTIONS)],
             'from' => ['nullable', 'date_format:Y-m-d'],

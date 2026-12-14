@@ -64,6 +64,7 @@ describe('the virtual broker (A12.1)', function () {
             ->and($manual->conflicts)->toHaveCount(1)
             ->and($manual->conflicts[0])->toMatchArray(['rule' => 'brokerage.trust_money', 'citation' => '22 TAC §535.146'])
             ->and($manual->conflicts[0]['excerpt'])->toContain('within three business days')
+            ->and($manual->conflicts[0]['fix'])->toContain('second business day')
             ->and(PolicyPassage::query()->where('heading', '9. Showings')->value('content'))->toContain('ShowingTime');
 
         uploadManual($this, str_replace('within three business days', 'within two business days', LONE_STAR_MANUAL));

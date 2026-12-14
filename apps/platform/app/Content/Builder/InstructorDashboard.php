@@ -16,6 +16,7 @@ use App\Models\User;
 use App\Models\VideoSession;
 use App\Services\Authorization\Memberships;
 use App\Sessions\SessionBookings;
+use App\Teaching\InstructorInsights;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
 
@@ -30,7 +31,7 @@ final readonly class InstructorDashboard
     /** Practice score that counts as a pass (the TREC exam's passing score is 70%, 22 TAC §535.65(h)). */
     public const PASS_PERCENT = 70;
 
-    public function __construct(private Memberships $memberships) {}
+    public function __construct(private Memberships $memberships, private InstructorInsights $insights) {}
 
     /**
      * @return array{courses: int, reviews: int, drafts: int, sessions_week: int, pass_rate: int|null, rating: float|null, today: list<array{id: string, title: string, starts_at: string}>, missed: list<array{topic: string, missed: int, answered: int}>}
@@ -38,7 +39,8 @@ final readonly class InstructorDashboard
     public function for(User $instructor, Organisation $school, ?CarbonImmutable $now = null): array
     {
         $now ??= CarbonImmutable::now();
-        $courseIds = Course::query()->where('organisation_id', $school->id)
+        // The same courses as AI lessons and Insights: the school's and REOS's they review (S23.4, B071).
+        $courseIds = Course::query()->where(static fn ($q) => $q->where('organisation_id', $school->id)->orWhereNull('organisation_id'))
             ->whereHas('instructors', static fn ($q) => $q->where('users.id', $instructor->id))->pluck('id');
         $lessons = Lesson::query()->whereIn('course_id', $courseIds);
 
@@ -58,7 +60,8 @@ final readonly class InstructorDashboard
             'rating' => $this->rating($instructor),
             'today' => array_values($sessions->filter(static fn (VideoSession $s): bool => $s->starts_at->isSameDay($now))
                 ->map(static fn (VideoSession $s): array => ['id' => $s->uuid, 'title' => $s->title, 'starts_at' => $s->starts_at->toIso8601String()])->all()),
-            'missed' => $this->missed($attempts),
+            // The same answers Insights counts: practice and exams in the instructor's courses (S23.4, B071).
+            'missed' => $this->missedTopics($instructor, $attempts, $now),
         ];
     }
 
@@ -97,5 +100,21 @@ final readonly class InstructorDashboard
         usort($tally, static fn (array $a, array $b): int => [$b['missed'], $a['topic']] <=> [$a['missed'], $b['topic']]);
 
         return array_slice(array_values(array_filter($tally, static fn (array $t): bool => $t['missed'] > 0)), 0, 3);
+    }
+
+    /**
+     * The most-missed topics, from the same answers Insights counts when
+     * there are any (S23.4, B071), else from lesson quizzes.
+     *
+     * @param  Collection<int, QuizAttempt>  $attempts
+     * @return list<array{topic: string, missed: int, answered: int}>
+     */
+    private function missedTopics(User $instructor, Collection $attempts, CarbonImmutable $now): array
+    {
+        $fromTests = array_values(array_filter($this->insights->insights($instructor, 'en', $now)['topics'], static fn (array $t): bool => $t['missed'] > 0));
+
+        return $fromTests === []
+            ? $this->missed($attempts)
+            : array_slice(array_map(static fn (array $t): array => ['topic' => $t['topic'], 'missed' => $t['missed'], 'answered' => $t['answered']], $fromTests), 0, 3);
     }
 }

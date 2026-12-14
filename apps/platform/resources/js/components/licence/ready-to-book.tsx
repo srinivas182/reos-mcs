@@ -157,12 +157,31 @@ export function ReadyToBook({
                     </div>
                 </div>
                 <p className="text-sm text-muted-foreground">
-                    {t('licence.book.dateHint')}
+                    {exam.estimated
+                        ? t('licence.book.estimated', {
+                              date: dayText(exam.estimated, i18n.language),
+                          })
+                        : t('licence.book.dateHint')}
                 </p>
                 <div className="flex flex-wrap gap-3">
                     <Button type="submit" disabled={date === ''}>
                         {t('licence.book.save')}
                     </Button>
+                    {/* A booked date can be cleared (S23.4, B019). */}
+                    {exam.on ? (
+                        <Button
+                            type="button"
+                            variant="outline"
+                            onClick={() => {
+                                setDate('');
+                                setTime('');
+                                setCentre('');
+                                onBook(null, null, null);
+                            }}
+                        >
+                            {t('licence.book.clear')}
+                        </Button>
+                    ) : null}
                     {exam.on ? (
                         <Button asChild variant="outline">
                             <Link href={examDay().url}>

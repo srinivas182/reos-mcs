@@ -108,6 +108,11 @@ final readonly class AdvertisingPolicy
             if ($membership->role === Role::Agent && $membership->organisation->type === OrganisationType::Brokerage) {
                 return $membership->organisation;
             }
+
+            // An agent on a team works under the team's brokerage (S23.4, B052).
+            if ($membership->role === Role::Agent && $membership->organisation->type === OrganisationType::Team && $membership->organisation->parent?->type === OrganisationType::Brokerage) {
+                return $membership->organisation->parent;
+            }
         }
 
         return null;

@@ -11,6 +11,14 @@ import {
 } from '@/components/review/starter-bank';
 import type { DisputeRow, QuestionRow } from '@/components/review/types';
 import { Button } from '@/components/ui/button';
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+} from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
@@ -48,12 +56,15 @@ export default function QuestionBankPage({
 }) {
     const { t } = useTranslation();
     const [editing, setEditing] = useState<QuestionRow | null>(null);
+    const [rejecting, setRejecting] = useState<QuestionRow | null>(null);
     const choose = (question: QuestionRow, decision: 'approve' | 'reject') =>
-        router.post(
-            decide(question.id).url,
-            { decision },
-            { preserveScroll: true },
-        );
+        decision === 'reject'
+            ? setRejecting(question)
+            : router.post(
+                  decide(question.id).url,
+                  { decision },
+                  { preserveScroll: true },
+              );
 
     return (
         <>
@@ -160,6 +171,17 @@ export default function QuestionBankPage({
                                             <span className="block text-sm text-muted-foreground">
                                                 {q.lesson} · {q.course}
                                             </span>
+                                            {q.status === 'rejected' &&
+                                            q.reject_reason ? (
+                                                <span className="block text-sm">
+                                                    {t(
+                                                        'questions.rejectedBecause',
+                                                        {
+                                                            reason: q.reject_reason,
+                                                        },
+                                                    )}
+                                                </span>
+                                            ) : null}
                                         </th>
                                         <td className={td}>
                                             {q.topic
@@ -232,6 +254,10 @@ export default function QuestionBankPage({
                     </section>
                 )}
             </div>
+            <RejectDialog
+                question={rejecting}
+                onClose={() => setRejecting(null)}
+            />
             <QuestionDialog
                 question={editing}
                 topics={topics}
@@ -308,5 +334,99 @@ function Dispute({ dispute }: { dispute: DisputeRow }) {
                 </Button>
             </div>
         </li>
+    );
+}
+
+/** Reject with a reason, shown under Rejected (S23.4, B069). */
+function RejectDialog({
+    question,
+    onClose,
+}: {
+    question: QuestionRow | null;
+    onClose: () => void;
+}) {
+    const { t } = useTranslation();
+    const [reason, setReason] = useState('');
+    const [error, setError] = useState<string | null>(null);
+
+    return (
+        <Dialog
+            open={question !== null}
+            onOpenChange={(open) => {
+                if (!open) {
+                    setReason('');
+                    setError(null);
+                    onClose();
+                }
+            }}
+        >
+            <DialogContent>
+                <DialogHeader>
+                    <DialogTitle>{t('questions.rejectTitle')}</DialogTitle>
+                    <DialogDescription>
+                        {question?.en?.prompt}
+                    </DialogDescription>
+                </DialogHeader>
+                <form
+                    className="space-y-4"
+                    onSubmit={(e) => {
+                        e.preventDefault();
+                        if (question === null) {
+                            return;
+                        }
+                        router.post(
+                            decide(question.id).url,
+                            { decision: 'reject', reason },
+                            {
+                                preserveScroll: true,
+                                onSuccess: () => {
+                                    setReason('');
+                                    onClose();
+                                },
+                                onError: (errors) =>
+                                    setError(errors.reason ?? null),
+                            },
+                        );
+                    }}
+                >
+                    <div className="space-y-2">
+                        <Label htmlFor="reject-reason">
+                            {t('questions.rejectReason')}
+                        </Label>
+                        <Textarea
+                            id="reject-reason"
+                            value={reason}
+                            maxLength={500}
+                            required
+                            aria-invalid={error !== null}
+                            onChange={(e) => setReason(e.target.value)}
+                        />
+                        {error ? (
+                            <p
+                                role="alert"
+                                className="text-sm text-destructive"
+                            >
+                                {error}
+                            </p>
+                        ) : null}
+                    </div>
+                    <DialogFooter>
+                        <Button
+                            type="button"
+                            variant="outline"
+                            onClick={onClose}
+                        >
+                            {t('common.cancel')}
+                        </Button>
+                        <Button
+                            type="submit"
+                            disabled={reason.trim().length < 3}
+                        >
+                            {t('questions.reject')}
+                        </Button>
+                    </DialogFooter>
+                </form>
+            </DialogContent>
+        </Dialog>
     );
 }

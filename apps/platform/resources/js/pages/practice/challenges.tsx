@@ -62,15 +62,16 @@ export default function ChallengesPage({
     };
     const [error, setError] = useState<string | null>(null);
     const [busy, setBusy] = useState(false);
+    const [made, setMade] = useState(false);
     const create = async () => {
         setBusy(true);
         try {
-            const made = await postJson<{ data: ChallengeBoard }>(store().url);
+            await postJson<{ data: ChallengeBoard }>(store().url);
+            // Stay here (S23.4, B014): the new challenge's card has the link to
+            // share and an Answer button for when they're ready.
             router.reload({ only: ['challenges'] });
             setError(null);
-            if (made.data.attempt_id !== null) {
-                router.visit(openAttempt(made.data.attempt_id).url);
-            }
+            setMade(true);
         } catch (e) {
             setError(e instanceof Error ? e.message : String(e));
         } finally {
@@ -95,6 +96,11 @@ export default function ChallengesPage({
                 {error ? (
                     <p role="alert" className="text-body text-destructive">
                         {error}
+                    </p>
+                ) : null}
+                {made ? (
+                    <p role="status" className="text-body">
+                        {t('practice.challenges.made')}
                     </p>
                 ) : null}
                 {challenges.length === 0 ? (

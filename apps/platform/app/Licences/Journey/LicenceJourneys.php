@@ -38,7 +38,7 @@ use Illuminate\Validation\ValidationException;
  *   then readiness) and the attempts left before more education.
  *
  * @phpstan-type Portion array{passed: bool|null, attempts: int, failed: int, on: string|null}
- * @phpstan-type JourneyData array{state: array{code: string, name: string}, steps: list<array{code: string, title: string, detail: string, url: string|null, done_on: string|null, auto: bool}>, window: array{filed_on: string|null, ends_on: string|null, days_left: int|null, months: int}, readiness: array{percent: int|null, national: int|null, state: int|null, line: int, ready: bool, simulations: int, needed: int}, exam: array{vendor: string|null, book_url: string|null, on: string|null, time: string|null, centre: string|null, days_to: int|null, directions_url: string|null}, kit: array{items: list<array{key: string, done: bool}>, rules: string|null}, results: array{national: Portion, state: Portion, can_enter: bool, attempts_allowed: int, passed_both: bool}, retake: array{portions: list<string>, topics: list<string>, more_education: bool, attempts_left: array<string, int>}|null, news: 'prompt'|'shared'|'skipped'|null, offers: array{opted_in: bool, city: string|null, open: int}}
+ * @phpstan-type JourneyData array{state: array{code: string, name: string}, steps: list<array{code: string, title: string, detail: string, url: string|null, done_on: string|null, auto: bool}>, window: array{filed_on: string|null, ends_on: string|null, days_left: int|null, months: int}, readiness: array{percent: int|null, national: int|null, state: int|null, line: int, ready: bool, simulations: int, needed: int}, exam: array{vendor: string|null, book_url: string|null, on: string|null, estimated: string|null, time: string|null, centre: string|null, days_to: int|null, directions_url: string|null}, kit: array{items: list<array{key: string, done: bool}>, rules: string|null}, results: array{national: Portion, state: Portion, can_enter: bool, attempts_allowed: int, passed_both: bool}, retake: array{portions: list<string>, topics: list<string>, more_education: bool, attempts_left: array<string, int>}|null, news: 'prompt'|'shared'|'skipped'|null, offers: array{opted_in: bool, city: string|null, open: int}}
  */
 final readonly class LicenceJourneys
 {
@@ -110,6 +110,8 @@ final readonly class LicenceJourneys
                 'vendor' => is_string($vendor) ? $vendor : null,
                 'book_url' => $map['booking']['url'],
                 'on' => $journey->exam_on?->toDateString(),
+                // Until it's booked, the date the plan and dashboard use: mid-month of the month chosen (S23.4, B019).
+                'estimated' => $journey->exam_on === null ? Readiness::examOn($user)?->toDateString() : null,
                 'time' => $journey->exam_time,
                 'centre' => $journey->test_centre,
                 'days_to' => $journey->exam_on === null ? null : (int) $today->diffInDays(self::day($journey->exam_on), false),

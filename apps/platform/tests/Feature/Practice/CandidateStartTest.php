@@ -14,6 +14,7 @@ use App\Models\StudyPlan;
 use App\Models\StudyTask;
 use App\Models\TestAttempt;
 use App\Models\User;
+use App\Practice\PracticeAccess;
 use App\Practice\StudyPlans;
 use App\Practice\Tests;
 use App\Services\Content\Courses;
@@ -114,6 +115,18 @@ describe('the Texas diagnostic (decision 4)', function () {
 
         $done = app(Tests::class)->submit($attempt->refresh());
         expect($done->by_topic)->toBe(['math' => ['correct' => 1, 'total' => 1]])->and($done->score)->toBe(100);
+    });
+
+    it('says how many questions a topic quiz really has, and points a wrong answer to a lesson (S23.4, B011, B013)', function () {
+        $hub = app(PracticeAccess::class)->hub($this->sofia);
+        $math = collect($hub)->firstWhere('topic', 'math');
+        $this->actingAs($this->sofia)->post('/practice/tests', ['kind' => 'topic', 'topic' => 'math']);
+        $attempt = TestAttempt::query()->sole();
+        expect($math['questions'])->toBe($attempt->total);
+
+        $question = QuizQuestion::query()->findOrFail($attempt->question_ids[0]);
+        $feedback = $this->putJson("/practice/attempts/{$attempt->id}/answers/{$question->id}", ['choice' => ($question->correct_option + 1) % 4])->json('data.feedback');
+        expect($feedback['correct'])->toBeFalse()->and($feedback)->toHaveKey('lesson');
     });
 
     it('is for candidates only', function () {

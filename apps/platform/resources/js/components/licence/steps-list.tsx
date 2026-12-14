@@ -75,12 +75,18 @@ export function StepsList({
                                         href={step.url}
                                         target="_blank"
                                         rel="noreferrer"
-                                        aria-label={t('licence.openLink', {
-                                            title: step.title,
-                                        })}
+                                        aria-label={`${t(
+                                            'licence.officialPage',
+                                            {
+                                                site: siteOf(step.url),
+                                            },
+                                        )} · ${step.title}`}
                                     >
                                         <ExternalLink aria-hidden />
-                                        {t('licence.whatToDo')}
+                                        {/* What to do is the text above; this is the official page (S23.4, B046). */}
+                                        {t('licence.officialPage', {
+                                            site: siteOf(step.url),
+                                        })}
                                     </a>
                                 </Button>
                             ) : null}
@@ -124,4 +130,13 @@ export function StepsList({
             })}
         </ol>
     );
+}
+
+/** "trec.texas.gov" from a link, or the link itself if it can't be read. */
+function siteOf(url: string): string {
+    try {
+        return new URL(url).hostname.replace(/^www\./, '');
+    } catch {
+        return url;
+    }
 }

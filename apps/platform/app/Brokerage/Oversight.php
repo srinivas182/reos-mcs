@@ -164,7 +164,11 @@ final readonly class Oversight
     /** @return Collection<int, User> */
     public function agents(Organisation $brokerage, ?Organisation $team): Collection
     {
-        return $team === null ? $this->memberships->holdersInTree(Role::Agent, $brokerage) : $this->memberships->holdersIn(Role::Agent, $team);
+        $agents = $team === null ? $this->memberships->holdersInTree(Role::Agent, $brokerage) : $this->memberships->holdersIn(Role::Agent, $team);
+        // The brokers themselves aren't agents who may need help (S23.4, B055).
+        $brokers = $this->memberships->holdersInTree(Role::Broker, $brokerage)->pluck('id')->all();
+
+        return $agents->reject(static fn (User $a): bool => in_array($a->id, $brokers, true))->values();
     }
 
     /**
@@ -251,7 +255,8 @@ final readonly class Oversight
 
         foreach ($deals as $deal) {
             $reasons = [];
-            $next = $deal->dates->first();
+            // "Next" is still to come; one already past shows as missed (S23.4, B055).
+            $next = $deal->dates->first(static fn (DealDate $d): bool => $d->due_on->gte($now->startOfDay()));
 
             if ($deal->dates->contains(static fn (DealDate $d): bool => $d->due_on->lt($now->startOfDay()))) {
                 $reasons[] = 'date_missed';

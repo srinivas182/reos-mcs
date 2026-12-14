@@ -133,7 +133,8 @@
       "platform": "Plataforma",
       "trust": "Confianza y seguridad"
     },
-    "sessionHours": "Horario y precios de sesiones"
+    "sessionHours": "Horario y precios de sesiones",
+    "skipToTopBar": "Ir a la barra superior y la página"
   },
   "tour": {
     "stepOf": "Paso {{step}} de {{total}}",
@@ -485,7 +486,8 @@
       "addedToKnowledge": "Agregada al conocimiento del curso",
       "select": "Elija una pregunta para responderla."
     },
-    "bookInstructor": "Reservar un instructor"
+    "bookInstructor": "Reservar un instructor",
+    "offTopic": "Puedo ayudarle con bienes raíces y su examen: términos, reglas de Texas, contratos y las matemáticas. Pregunte sobre alguno de esos temas."
   },
   "options": {
     "correct": "Respuesta correcta",
@@ -821,7 +823,8 @@
       "noAccount": "¿Es nuevo en RealPod?",
       "createAccount": "Crear una cuenta",
       "securityNote": "La verificación en dos pasos es obligatoria para brókers y administradores de escuelas y asociaciones. Los dispositivos nuevos se confirman por correo electrónico.",
-      "haveCode": "¿Tiene un código de invitación?"
+      "haveCode": "¿Tiene un código de invitación?",
+      "previewTwoStep": "En esta vista previa no se pide, para que se puedan probar todos los roles; el sitio real siempre la pide."
     },
     "providers": {
       "google": "Continuar con Google",
@@ -3500,7 +3503,8 @@
       "attorneyGeneral": "Comunicarse con el Procurador General de Texas"
     },
     "inbox": {
-      "updated": "Se actualizó su solicitud de privacidad"
+      "updated": "Se actualizó su solicitud de privacidad",
+      "ready": "Sus datos están listos para descargar (el enlace funciona durante :days días)"
     },
     "optOut": "No permitir publicidad dirigida, venta ni perfiles",
     "optOutHint": "RealPod no vende datos personales ni los usa para publicidad dirigida. Aun así puede pedirlo y se lo confirmaremos por escrito.",
@@ -3853,7 +3857,8 @@
       "title": "Eliminado en su aplicación de calendario",
       "body": "{{title}} se eliminó allí después de que usted lo cambió en RealPod. Su versión se conserva hasta el {{date}}.",
       "bringBack": "Recuperarlo"
-    }
+    },
+    "timesIn": "Las horas están en {{zone}}, la zona horaria de su calendario."
   },
   "voice": {
     "hold": "Mantenga presionado para agregar una tarea",
@@ -4452,7 +4457,8 @@
         "reason": "Motivo",
         "save": "Marcar como rechazado",
         "done": "Marcado como rechazado",
-        "undo": "Deshacer"
+        "undo": "Deshacer",
+        "reasonFor": "Por qué TREC rechazó la finalización de {{student}}"
       },
       "rejectedBefore": "Rechazado: {{reason}}",
       "logged": "Cada envío queda registrado.",
@@ -5360,11 +5366,11 @@
       "order": "Pedido",
       "product": "Producto",
       "state": "Estado",
-      "price": "Precio (centavos)",
-      "discount": "Descuento de patrocinador (centavos)",
-      "fee": "Comisión de plataforma (centavos)",
-      "payees": "Pagos a instructores y mentores (centavos)",
-      "net": "Neto para la escuela (centavos)",
+      "price": "Precio ($)",
+      "discount": "Descuento de patrocinador ($)",
+      "fee": "Comisión de plataforma ($)",
+      "payees": "Pagos a instructores y mentores ($, la parte de cada instructor del precio después del descuento)",
+      "net": "Neto para la escuela ($)",
       "orderStatus": "Estado del pedido",
       "payoutStatus": "Estado del pago"
     },
@@ -6641,7 +6647,7 @@
       "emptyTitle": "Aún sin material",
       "empty": "Suba el guion, las diapositivas o una clase grabada de la que enseña este módulo.",
       "read": "Leído: {{words}} palabras",
-      "readPages": "Leído: {{pages}} páginas, {{words}} palabras",
+      "readPages": "Leído. Páginas: {{pages}} · palabras: {{words}}",
       "recordingReady": "Lista. Agregue su archivo de subtítulos para que se lean sus palabras.",
       "statuses": {
         "awaiting_upload": "Subiendo",
@@ -6846,7 +6852,9 @@
       "sentTo": "Enviada a {{tools}}",
       "sources": "Orígenes",
       "stage": "Etapa",
-      "campaign": "Campaña inteligente en {{source}}: {{name}} ({{status}})"
+      "campaign": "Campaña inteligente en {{source}}: {{name}} ({{status}})",
+      "delete": "Eliminar a {{name}}",
+      "deleted": "{{name}} eliminado."
     },
     "hub": {
       "title": "Contactos",
@@ -6976,7 +6984,9 @@
       "saved": "Contacto guardado en RealPod.",
       "sent": "Contacto guardado y agregado a :tool.",
       "defaultSaved": "Guardado. Desde ahora, los contactos nuevos van ahí.",
-      "cannotDefault": "Ese CRM no puede recibir contactos nuevos desde RealPod."
+      "cannotDefault": "Ese CRM no puede recibir contactos nuevos desde RealPod.",
+      "tags": "Etiquetas",
+      "tagsHint": "Separe las etiquetas con comas, por ejemplo: Comprador, Katy"
     },
     "import": {
       "action": "Importar CSV",
@@ -6985,7 +6995,9 @@
       "upload": {
         "label": "Archivo CSV",
         "hint": "Hasta {{max}} filas y 5 MB. La primera fila nombra las columnas.",
-        "submit": "Subir"
+        "submit": "Subir",
+        "columns": "RealPod lee estas columnas: {{columns}}. Puede usar cualquier nombre de etapa.",
+        "template": "Descargar una plantilla"
       },
       "map": {
         "title": "Indique qué contiene cada columna",
@@ -7224,7 +7236,10 @@
       "retired": "Pregunta retirada. Ya no aparece en las pruebas.",
       "emptyTitle": "Todo revisado",
       "empty": "Todas las preguntas iniciales de este tema se aprobaron o se retiraron."
-    }
+    },
+    "rejectTitle": "Rechazar esta pregunta",
+    "rejectReason": "¿Por qué? El autor lo verá.",
+    "rejectedBecause": "Rechazada: {{reason}}"
   },
   "player": {
     "speed": "Velocidad",
@@ -7410,7 +7425,8 @@
       "pause": "Pausar",
       "resume": "Reanudar",
       "pausedNote": "En pausa. El tiempo se detuvo. Reanude para continuar.",
-      "nextPortion": "Terminar y empezar la siguiente parte"
+      "nextPortion": "Terminar y empezar la siguiente parte",
+      "rewatch": "Vuelva a ver: {{lesson}}"
     },
     "results": {
       "title": "Sus resultados",
@@ -7991,7 +8007,8 @@
       "hint": "Pista (cuesta 5 puntos)",
       "share": "Compartir el desafío",
       "shareMessage": "Le desafío a 10 preguntas del examen de Texas en RealPod: {{link}}",
-      "hub": "Desafíe a un amigo con las mismas 10 preguntas."
+      "hub": "Desafíe a un amigo con las mismas 10 preguntas.",
+      "made": "Desafío creado. Copie el enlace de abajo y envíelo a un amigo; luego responda sus 10 preguntas cuando esté listo."
     },
     "groups": {
       "errors": {
@@ -8579,7 +8596,9 @@
       "time": "Hora",
       "centre": "Centro de examen",
       "dateHint": "De su confirmación. Su plan de estudio y los recordatorios la siguen.",
-      "save": "Guardar fecha del examen"
+      "save": "Guardar fecha del examen",
+      "estimated": "Su plan usa el {{date}}, según el mes que eligió. Ingrese la fecha que le dé el centro de exámenes.",
+      "clear": "Borrar la fecha"
     },
     "kit": {
       "title": "Kit para el día del examen",
@@ -8805,7 +8824,8 @@
         "body": "TREC muestra la licencia :number como activa. Cámbiese a agente en RealPod.",
         "open": "Cambiarse a agente"
       }
-    }
+    },
+    "officialPage": "Abrir {{site}} (pestaña nueva)"
   },
   "recruiting": {
     "title": "Reclutamiento",
@@ -9803,7 +9823,7 @@
       "addToKnowledge": "Agregar a las políticas",
       "send": "Enviar respuesta",
       "manual": "Manual de políticas",
-      "manualLine": "{{file}} · versión {{version}} · {{pages}} páginas · {{passages}} fragmentos · {{date}}",
+      "manualLine": "{{file}} · versión {{version}} · páginas: {{pages}} · fragmentos: {{passages}} · {{date}}",
       "upload": "Subir el manual de políticas",
       "replace": "Subir una nueva versión",
       "topics": "Temas encontrados",
@@ -9831,7 +9851,8 @@
       "saved": "Guardado.",
       "sent": "Se envió la respuesta al agente.",
       "overdue": "Atrasada",
-      "noDraft": "El bróker virtual no pudo responder esto con su manual. Escriba su respuesta para {{agent}}."
+      "noDraft": "El bróker virtual no pudo responder esto con su manual. Escriba su respuesta para {{agent}}.",
+      "suggestedFix": "Redacción sugerida:"
     },
     "errors": {
       "noText": "RealPod no encontró texto en ese archivo. Suba un PDF con texto (no escaneado), un archivo de Word o de texto.",
@@ -9869,6 +9890,12 @@
       "noBrokerage": "Para agentes de una agencia",
       "noBrokerageBody": "El bróker virtual responde con el manual de políticas de su agencia. Aparece cuando usted se une a una agencia como agente.",
       "trained": "Entrenado con el manual de políticas de {{brokerage}}"
+    },
+    "fixes": {
+      "brokerage_trust_money": "Deposite el dinero de garantía y la cuota de opción con el agente de depósito nombrado en el contrato a más tardar al cierre del segundo día hábil después de que el contrato entre en vigor.",
+      "brokerage_compensation": "Los agentes reciben pagos solo a través del bróker patrocinador, nunca directamente de un cliente ni de otro agente.",
+      "advertising_broker_name_size": "Todo anuncio muestra el nombre del bróker, al menos de la mitad del tamaño de la información de contacto más grande.",
+      "forms_promulgated": "Use los formularios y anexos promulgados por TREC; no redacte sus propias cláusulas. Consulte al bróker cuando un trato necesite una redacción especial."
     }
   },
   "contracts": {
@@ -10901,7 +10928,8 @@
       "who": "Para quién es",
       "everyone": "Todos en la agencia",
       "teamOnly": "Equipo: {{team}}",
-      "askBroker": "Para iniciar una campaña para su equipo, pida a su bróker designado el permiso Organizar campañas de bono."
+      "askBroker": "Para iniciar una campaña para su equipo, pida a su bróker designado el permiso Organizar campañas de bono.",
+      "endedEarly": "Terminada antes, el {{date}}: se dieron {{spent}} de {{budget}} puntos"
     },
     "admin": {
       "title": "Puntos",
@@ -11766,7 +11794,7 @@
     "roster": {
       "title": "Traiga a sus agentes",
       "purpose": "Todos los agentes que TREC muestra hoy bajo la licencia de su agencia. Invítelos a todos en un solo paso.",
-      "counts": "{{sponsored}} patrocinados en TREC · {{member}} en su agencia · {{invited}} invitados · {{ready}} listos para invitar · {{needs}} necesitan un correo o teléfono",
+      "counts": "{{sponsored}} patrocinados en TREC · {{member}} en su agencia · {{invited}} de ellos invitados · {{ready}} listos para invitar · {{needs}} necesitan un correo o teléfono",
       "states": {
         "member": "En su agencia",
         "invited": "Invitado",
@@ -11964,7 +11992,15 @@
       "countsCoordinators_other": "{{count}} solicitudes de coordinador",
       "coordinatorWants": "{{agent}} quiere compartir {{property}} con {{coordinator}} de {{business}}.",
       "coordinatorParts": "Vería:",
-      "coordinatorRest": "Todo lo demás queda oculto, y el acceso termina al cierre."
+      "coordinatorRest": "Todo lo demás queda oculto, y el acceso termina al cierre.",
+      "n": {
+        "posts_one": "{{count}} publicación",
+        "posts_other": "{{count}} publicaciones",
+        "pages_one": "{{count}} página",
+        "pages_other": "{{count}} páginas",
+        "questions_one": "{{count}} pregunta",
+        "questions_other": "{{count}} preguntas"
+      }
     },
     "oversight": {
       "title": "Agentes y operaciones",
@@ -11983,7 +12019,8 @@
         "ce_behind": "Atrasado en educación continua",
         "plan_behind": "Atrasado en su plan",
         "deadline_missed": "Venció una fecha límite",
-        "new": "Agente nuevo"
+        "new": "Agente nuevo",
+        "neverActive": "Aún sin actividad"
       },
       "reasons": {
         "date_soon": "Fecha clave en menos de 72 horas",

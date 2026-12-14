@@ -23,9 +23,11 @@ export function sessionTime(session: Session, language: string): string {
         month: 'short',
         day: 'numeric',
     });
+    // In the viewer's own time zone, with its name (S23.4, B010).
     const time = new Intl.DateTimeFormat(language, {
         hour: 'numeric',
         minute: '2-digit',
+        timeZoneName: 'short',
     }).formatRange(start, end);
 
     return `${day} · ${time}`;
@@ -53,7 +55,7 @@ export function SessionCard({ session, me }: { session: Session; me: number }) {
     const Icon = session.kind === 'live_class' ? Users : Video;
     const opens = new Date(session.join_opens_at).toLocaleTimeString(
         i18n.language,
-        { hour: 'numeric', minute: '2-digit' },
+        { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' },
     );
 
     const label =
@@ -87,17 +89,25 @@ export function SessionCard({ session, me }: { session: Session; me: number }) {
                         </Link>
                     </Button>
                 ) : (
-                    <Button asChild variant="outline">
-                        <Link
-                            href={show(session.id).url}
-                            aria-label={t('sessions.open', {
-                                action: label,
-                                title: session.title,
-                            })}
-                        >
-                            {label}
-                        </Link>
-                    </Button>
+                    <>
+                        {/* Not a button until it opens (S23.4, B022): the time, then the details. */}
+                        {session.status === 'scheduled' ? (
+                            <span className="text-base text-muted-foreground">
+                                {label}
+                            </span>
+                        ) : null}
+                        <Button asChild variant="outline">
+                            <Link
+                                href={show(session.id).url}
+                                aria-label={t('sessions.open', {
+                                    action: t('sessions.view'),
+                                    title: session.title,
+                                })}
+                            >
+                                {t('sessions.view')}
+                            </Link>
+                        </Button>
+                    </>
                 )}
             </div>
         </article>

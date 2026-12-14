@@ -197,7 +197,7 @@ describe('sales and payouts (school screen 53)', function () {
 
         $csv = $this->actingAs($this->paul)->get('/organisation/sales/export')->assertOk()->streamedContent();
 
-        expect($csv)->toContain('Platform fee (cents)')->toContain($order->uuid)->toContain(',49900,10000,3990,5386,30524,paid,pending');
+        expect($csv)->toContain('Platform fee ($)')->toContain($order->uuid)->toContain(',499.00,100.00,39.90,53.86,305.24,paid,pending');
     });
 
     it('sets up payouts on Stripe (the Simulator here) and audits it', function () {
