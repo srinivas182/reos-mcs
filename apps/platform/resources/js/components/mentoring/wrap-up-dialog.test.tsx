@@ -12,9 +12,19 @@ describe('WrapUpDialog (S23.5, B094)', () => {
         const calls: { url: string; body: unknown }[] = [];
         vi.spyOn(globalThis, 'fetch').mockImplementation(
             async (input, init) => {
-                const url = String(input);
+                const url =
+                    typeof input === 'string'
+                        ? input
+                        : input instanceof URL
+                          ? input.href
+                          : input.url;
                 if (init?.method === 'POST') {
-                    calls.push({ url, body: JSON.parse(String(init.body)) });
+                    calls.push({
+                        url,
+                        body: JSON.parse(
+                            typeof init.body === 'string' ? init.body : '{}',
+                        ),
+                    });
                     return new Response(JSON.stringify({ data: { sent: 1 } }), {
                         status: 200,
                         headers: { 'Content-Type': 'application/json' },
