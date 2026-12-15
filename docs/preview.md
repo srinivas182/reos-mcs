@@ -124,5 +124,5 @@ The `preview` profile points the app at `https://staging.realpod.app`.
   The usability findings live in GitHub issues, not in the preview.
 
 ### Reset the demo from GitHub (S23.4)
-Actions › **Reset preview demo** › Run workflow, type `RESET`. It rebuilds the demo data from scratch over the same SSH secrets as the deploy (the same as `bin/reset.sh` on the server) and removes testers' changes and pilot users. The demo password is `REOS_DEMO_PASSWORD` from `deploy/preview/.env`.
+Automatic: every night at 03:00 India time, and after any deploy whose merge changed the demo data (seeders, migrations, the simulated MLS). By hand: Actions › **Reset preview demo** › Run workflow, type `RESET`. It rebuilds the demo data from scratch over the same SSH secrets as the deploy (the same as `bin/reset.sh` on the server) and removes testers' changes and pilot users. The demo password is `REOS_DEMO_PASSWORD` from `deploy/preview/.env`.
 

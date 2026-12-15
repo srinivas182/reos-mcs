@@ -4,7 +4,10 @@
 # to main is already tested. GitHub connects to the server over SSH and runs
 # the same steps as a manual deploy: move the checkout to this exact commit
 # (fast-forward only), then deploy/preview/bin/deploy.sh (build the image,
-# migrate, start). Pilot users' data is kept: nothing here reseeds.
+# migrate, start). When the merge changed the demo data (seeders,
+# migrations, the simulated MLS), the demo is rebuilt from scratch after the
+# deploy, so testers always see the current demo. Otherwise testers' data is
+# kept. "Reset preview demo" also rebuilds it every night.
 #
 # One-time setup (docs/preview.md, "Automatic deploys"): repository secrets
 # PREVIEW_SSH_HOST, PREVIEW_SSH_USER, PREVIEW_SSH_KEY and
@@ -79,9 +82,17 @@ jobs:
           set -euo pipefail
           cd "$APP_DIR"
           git fetch --quiet origin main
+          # Did this merge change the demo data? Then the demo is rebuilt after the deploy (S23.4).
+          demo_changed=$(git diff --name-only HEAD "$SHA" -- apps/platform/database apps/platform/app/Mls/SimulatedMls.php | head -n 1)
           # Exactly this commit, and only forward: a server with local changes stops here.
           git merge --ff-only "$SHA"
           bash deploy/preview/bin/deploy.sh
+          if [ -n "$demo_changed" ]; then
+            echo "The demo data changed: rebuilding the demo personas."
+            cd deploy/preview
+            docker compose exec -T web php artisan migrate:fresh --seed --force
+            docker compose exec -T web php artisan cache:clear
+          fi
           REMOTE
 
       - name: Check realpod.app is up
