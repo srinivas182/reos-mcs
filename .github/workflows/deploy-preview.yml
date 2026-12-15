@@ -86,15 +86,16 @@ jobs:
           demo_changed=$(git diff --name-only HEAD "$SHA" -- apps/platform/database apps/platform/app/Mls/SimulatedMls.php | head -n 1)
           # Exactly this commit, and only forward: a server with local changes stops here.
           git merge --ff-only "$SHA"
-          bash deploy/preview/bin/deploy.sh
+          # </dev/null: the script is read from stdin, so nothing it runs may read the rest of it (S23.5).
+          bash deploy/preview/bin/deploy.sh </dev/null
           if [ -n "$demo_changed" ]; then
             echo "The demo data changed: rebuilding the demo personas."
             cd deploy/preview
             # Jobs queued for the old data would act on the new rows: drop them first (S23.5).
-            for q in urgent default billing connections content bulk; do docker compose exec -T web php artisan queue:clear redis --queue="$q" --force || true; done
-            docker compose exec -T web php artisan migrate:fresh --seed --force
-            docker compose exec -T web php artisan cache:clear
-            docker compose restart worker worker-background || true
+            for q in urgent default billing connections content bulk; do docker compose exec -T web php artisan queue:clear redis --queue="$q" --force </dev/null || true; done
+            docker compose exec -T web php artisan migrate:fresh --seed --force </dev/null
+            docker compose exec -T web php artisan cache:clear </dev/null
+            docker compose restart worker worker-background </dev/null || true
           fi
           REMOTE
 
