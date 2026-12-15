@@ -46,17 +46,17 @@
             </div>
             <label class="flex min-h-12 items-start gap-3 text-base">
                 <input type="hidden" name="has_agent" value="0">
-                <input type="checkbox" name="has_agent" value="1" class="mt-1 size-5" @checked(old('has_agent'))>
-                <span>{{ __('leads.form.hasAgent') }}</span>
+                <input type="checkbox" id="oh-has_agent" name="has_agent" value="1" aria-labelledby="oh-has_agent-label" class="mt-1 size-5" @checked(old('has_agent'))>
+                <span id="oh-has_agent-label">{{ __('leads.form.hasAgent') }}</span>
             </label>
             <label class="flex min-h-12 items-start gap-3 text-base">
                 <input type="hidden" name="pre_approved" value="0">
-                <input type="checkbox" name="pre_approved" value="1" class="mt-1 size-5" @checked(old('pre_approved'))>
-                <span>{{ __('leads.form.preApproved') }}</span>
+                <input type="checkbox" id="oh-pre_approved" name="pre_approved" value="1" aria-labelledby="oh-pre_approved-label" class="mt-1 size-5" @checked(old('pre_approved'))>
+                <span id="oh-pre_approved-label">{{ __('leads.form.preApproved') }}</span>
             </label>
             <label class="flex min-h-12 items-start gap-3 text-base">
-                <input type="checkbox" name="consent" value="1" required class="mt-1 size-5">
-                <span>{{ __('leads.form.consent', ['agent' => $house['agent']]) }}</span>
+                <input type="checkbox" id="oh-consent" name="consent" value="1" required aria-labelledby="oh-consent-label" class="mt-1 size-5">
+                <span id="oh-consent-label">{{ __('leads.form.consent', ['agent' => $house['agent']]) }}</span>
             </label>
             <button type="submit" class="inline-flex min-h-12 w-full items-center justify-center rounded-reos-md bg-primary px-5 text-base font-semibold text-primary-foreground">{{ __('leads.openHouse.signIn') }}</button>
         </form>

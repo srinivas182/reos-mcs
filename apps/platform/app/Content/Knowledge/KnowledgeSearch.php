@@ -34,6 +34,24 @@ final readonly class KnowledgeSearch
     public function __construct(private Embedders $embedders) {}
 
     /**
+     * A question's main words joined with "or" (S23.4, B011, B071), so a
+     * long quiz question finds the lesson that teaches it: the plain search
+     * needs every word to match, which a lesson rarely does.
+     */
+    public static function anyOf(string $text, ?string $topic = null): string
+    {
+        $stop = ['the', 'a', 'an', 'and', 'or', 'of', 'to', 'in', 'on', 'for', 'is', 'are', 'was', 'be', 'by', 'with', 'which', 'what', 'who', 'when', 'how', 'does', 'do', 'that', 'this', 'it', 'its', 'as', 'at', 'from', 'usually', 'most', 'kind', 'type', 'would', 'should', 'can', 'may', 'must', 'not', 'if', 'their', 'they', 'has', 'have', 'than', 'into', 'about', 'under', 'one', 'following'];
+        preg_match_all('/[\p{L}]{4,}/u', mb_strtolower($text), $m);
+        $words = array_filter($m[0], static fn (string $w): bool => ! in_array($w, $stop, true));
+        if ($topic !== null && $topic !== '') {
+            array_unshift($words, mb_strtolower(str_replace('_', ' ', $topic)));
+        }
+        $words = array_values(array_unique($words));
+
+        return implode(' or ', array_slice($words, 0, 8));
+    }
+
+    /**
      * @param  list<string>|null  $states  null: every state (admin preview)
      * @param  int|null  $courseId  only this course (Ask the instructor, mid-lesson)
      * @return list<SearchHit>

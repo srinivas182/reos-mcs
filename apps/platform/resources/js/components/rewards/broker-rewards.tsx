@@ -315,6 +315,8 @@ export function CampaignList({
             timeZone: 'UTC',
         }).format(new Date(`${d}T12:00:00Z`));
     const today = new Date().toISOString().slice(0, 10);
+    // Ending can't be undone, so it asks first (S23.5 B086).
+    const [confirming, setConfirming] = useState<string | null>(null);
 
     if (campaigns.length === 0) {
         return (
@@ -346,47 +348,84 @@ export function CampaignList({
                             {`${c.multiplier}× · ${c.goal === 'all' ? t('rewards.allGoals') : t(`rewards.goals.${c.goal as 'post'}`)} · ${day(c.starts_on)} – ${day(c.planned_ends_on ?? c.ends_on)}`}
                         </p>
                         <p className="text-sm">
-                            {/* Ended early: what was given of what was planned (S23.4, B060). */}
-                            {c.planned_budget
-                                ? t('rewards.campaignsAdmin.endedEarly', {
-                                      date: day(c.ends_on),
-                                      spent: c.spent.toLocaleString(
-                                          i18n.language,
-                                      ),
-                                      budget: c.planned_budget.toLocaleString(
-                                          i18n.language,
-                                      ),
-                                  })
-                                : t('rewards.campaignsAdmin.used', {
-                                      spent: c.spent.toLocaleString(
-                                          i18n.language,
-                                      ),
-                                      budget: c.budget.toLocaleString(
-                                          i18n.language,
-                                      ),
-                                  })}
+                            {/* Ended early: what was given of what was planned (S23.4, B060); called off before it began (S23.5, B086). */}
+                            {c.planned_budget && c.ends_on < c.starts_on
+                                ? t('rewards.campaignsAdmin.calledOff')
+                                : c.planned_budget
+                                  ? t('rewards.campaignsAdmin.endedEarly', {
+                                        date: day(c.ends_on),
+                                        spent: c.spent.toLocaleString(
+                                            i18n.language,
+                                        ),
+                                        budget: c.planned_budget.toLocaleString(
+                                            i18n.language,
+                                        ),
+                                    })
+                                  : t('rewards.campaignsAdmin.used', {
+                                        spent: c.spent.toLocaleString(
+                                            i18n.language,
+                                        ),
+                                        budget: c.budget.toLocaleString(
+                                            i18n.language,
+                                        ),
+                                    })}
                         </p>
                     </div>
                     <div className="flex items-center gap-2">
                         <Badge variant="outline">
                             {c.active
                                 ? t('rewards.campaignsAdmin.active')
-                                : c.starts_on > today
-                                  ? t('rewards.campaignsAdmin.scheduled', {
-                                        date: day(c.starts_on),
-                                    })
-                                  : t('rewards.campaignsAdmin.ended')}
+                                : c.ends_on < c.starts_on
+                                  ? t('rewards.campaignsAdmin.calledOffBadge')
+                                  : c.starts_on > today
+                                    ? t('rewards.campaignsAdmin.scheduled', {
+                                          date: day(c.starts_on),
+                                      })
+                                    : t('rewards.campaignsAdmin.ended')}
                         </Badge>
-                        {canEnd && !c.closed ? (
+                        {canEnd && !c.closed && confirming !== c.id ? (
                             <Button
                                 variant="outline"
                                 disabled={busy}
-                                onClick={() => onEnd(c)}
+                                onClick={() => setConfirming(c.id)}
                             >
                                 {t('rewards.campaignsAdmin.end')}
                             </Button>
                         ) : null}
                     </div>
+                    {canEnd && !c.closed && confirming === c.id ? (
+                        <div
+                            role="group"
+                            aria-label={t('rewards.campaignsAdmin.endConfirm')}
+                            className="flex w-full flex-wrap items-center justify-between gap-2 rounded-reos-md bg-muted p-3"
+                        >
+                            <p className="text-base">
+                                {c.starts_on > today
+                                    ? t(
+                                          'rewards.campaignsAdmin.endConfirmFuture',
+                                      )
+                                    : t('rewards.campaignsAdmin.endConfirm')}
+                            </p>
+                            <div className="flex gap-2">
+                                <Button
+                                    variant="outline"
+                                    onClick={() => setConfirming(null)}
+                                >
+                                    {t('rewards.campaignsAdmin.keep')}
+                                </Button>
+                                <Button
+                                    variant="destructive"
+                                    disabled={busy}
+                                    onClick={() => {
+                                        setConfirming(null);
+                                        onEnd(c);
+                                    }}
+                                >
+                                    {t('rewards.campaignsAdmin.endNow')}
+                                </Button>
+                            </div>
+                        </div>
+                    ) : null}
                 </li>
             ))}
         </ul>

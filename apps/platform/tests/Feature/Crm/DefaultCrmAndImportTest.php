@@ -5,7 +5,9 @@ declare(strict_types=1);
 use App\Authorization\Role;
 use App\Connections\Drivers\FollowUpBoss\FollowUpBossDriver;
 use App\Connections\Drivers\Lofty\LoftyDriver;
+use App\Crm\CsvImports;
 use App\Integrations\IntegrationMode;
+use App\Jobs\ImportContactsCsv;
 use App\Models\Connection;
 use App\Models\Contact;
 use App\Models\ContactImport;
@@ -17,6 +19,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
 
@@ -150,7 +153,9 @@ describe('CSV import, the last resort', function () {
                 return $p['new'] === 1 && $p['merged'] === 2 && $p['skipped'] === 1 && $p['samples'][0]['joins'] === 'Maria Lopez' && $p['samples'][0]['outcome'] === 'merged';
             });
 
-        $this->post("/contacts/import/{$import->uuid}")->assertRedirect()->assertSessionHas('success', __('crm.import.started'));
+        // A small file imports at once and is listed under Past imports (S23.5 B044).
+        $this->post("/contacts/import/{$import->uuid}")->assertRedirect()->assertSessionHas('success', __('crm.import.done'));
+        $this->get('/contacts/import')->assertInertia(fn (Assert $page) => $page->where('imports.0.status', 'imported')->where('imports.0.counts.new', 1));
         $import->refresh();
         $nora = Contact::query()->where('first_name', 'Nora')->sole();
         expect($import->status)->toBe('imported')
@@ -163,6 +168,20 @@ describe('CSV import, the last resort', function () {
         expect(Contact::query()->where('first_name', 'Nora')->exists())->toBeFalse()
             ->and(Contact::query()->where('first_name', 'Maria')->sole()->links()->pluck('source')->all())->toBe(['follow-up-boss'])
             ->and($import->refresh()->status)->toBe('undone');
+    });
+
+    it('imports a large file in the background, shown as importing, and as failed if the job gives up (S23.5 B044)', function () {
+        Queue::fake();
+        $rows = implode("\n", array_map(static fn (int $i): string => "Person {$i},person{$i}@example.com", range(1, CsvImports::RIGHT_AWAY + 1)));
+        $this->actingAs($this->james)->post('/contacts/import', ['file' => csvFile("Name,Email\n{$rows}\n")])->assertRedirect();
+        $import = ContactImport::query()->sole();
+        $this->post("/contacts/import/{$import->uuid}")->assertRedirect()->assertSessionHas('success', __('crm.import.started'));
+        Queue::assertPushed(ImportContactsCsv::class);
+        $this->get('/contacts/import')->assertInertia(fn (Assert $page) => $page->where('imports.0.status', 'queued'));
+        $this->delete("/contacts/import/{$import->uuid}")->assertSessionHasErrors('import');
+
+        (new ImportContactsCsv($import->id))->failed(new RuntimeException('worker gone'));
+        expect($import->refresh()->status)->toBe('failed');
     });
 
     it('refuses files it can\'t use, and mappings with nothing to match on', function () {

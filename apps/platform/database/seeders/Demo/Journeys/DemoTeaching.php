@@ -14,6 +14,7 @@ use App\Models\InstructorQuestion;
 use App\Models\Organisation;
 use App\Models\SessionBooking;
 use App\Models\User;
+use App\Models\VideoSession;
 use App\Sessions\SessionBookings;
 use App\Tenancy\Tenancy;
 use App\Video\Classes\LiveClasses;
@@ -108,6 +109,15 @@ final readonly class DemoTeaching
 
         if ($dana !== null && $james !== null) {
             $this->sessions($dana, $today, [[$james, 'First listing presentation', 5, 'Dana walked me through my first CMA. Hugely helpful.', ['helpful_examples', 'patient']]], free: true);
+            // The booked session with James (S23.5 B093): a booking, so Dana's workspace lists it too.
+            $practice = VideoSession::query()->where('host_id', $dana->id)->where('title', 'Listing presentation practice')->first();
+
+            if ($practice !== null) {
+                $minutes = (int) $practice->starts_at->diffInMinutes($practice->ends_at);
+                SessionBooking::query()->create(['uuid' => (string) Str::uuid(), 'student_id' => $james->id, 'instructor_id' => $dana->id, 'video_session_id' => $practice->id, 'starts_at' => $practice->starts_at->utc(),
+                    'ends_at' => $practice->starts_at->addMinutes($minutes)->utc(), 'minutes' => $minutes, 'topic' => $practice->title, 'status' => 'confirmed', 'price_cents' => 0, 'paid_with' => 'free']);
+            }
+
             $omar = DemoCast::user('Omar Haddad');
 
             if ($omar !== null) {
@@ -156,7 +166,8 @@ final readonly class DemoTeaching
         }
 
         $done = static fn (User $u, int $daysAgo): CeCompletion => CeCompletion::query()->create(['user_id' => $u->id, 'state_code' => 'TX', 'title' => $course->title, 'course_id' => $course->id,
-            'course_code' => 'contracts', 'hours' => 3, 'provider' => 'Texas Realty School', 'source' => 'reos', 'completed_on' => $today->subDays($daysAgo)->toDateString()]);
+            // The course's own hours, as on its approval and in Learn (S23.5 B084).
+            'course_code' => 'contracts', 'hours' => $course->hours ?? '4.0', 'provider' => 'Texas Realty School', 'source' => 'reos', 'completed_on' => $today->subDays($daysAgo)->toDateString()]);
         $earlier = [];
 
         foreach (['Elena Torres' => 34, 'Marcus Bell' => 31, 'Grace Kim' => 29] as $name => $daysAgo) {

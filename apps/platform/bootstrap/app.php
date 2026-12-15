@@ -3,6 +3,7 @@
 use App\Authorization\RoleRefused;
 use App\Features\FlagUsage;
 use App\Http\Middleware\EnsureAccountActive;
+use App\Http\Middleware\FollowBrowserTimezone;
 use App\Http\Middleware\HandleAppearance;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\LogSupportViews;
@@ -74,6 +75,7 @@ return Application::configure(basePath: dirname(__DIR__))
             HandleAppearance::class,
             ResolveTenant::class,
             LogSupportViews::class,
+            FollowBrowserTimezone::class,
             HandleInertiaRequests::class,
             AddLinkHeadersForPreloadedAssets::class,
         ]);

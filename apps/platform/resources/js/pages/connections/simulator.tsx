@@ -1,5 +1,11 @@
 import { Head } from '@inertiajs/react';
-import { Calendar, FlaskConical, ShieldCheck } from 'lucide-react';
+import {
+    Calendar,
+    Database,
+    FlaskConical,
+    ShieldCheck,
+    Users,
+} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { BrandMark } from '@/components/brand-mark';
 import { Button } from '@/components/ui/button';
@@ -8,6 +14,7 @@ import { decide } from '@/routes/connections/simulator';
 type Props = {
     integrationId: string;
     integration: string;
+    category?: string;
     csrfToken: string;
     account: string;
     state: string;
@@ -23,6 +30,7 @@ type Props = {
 export default function SimulatorSignIn({
     integrationId,
     integration,
+    category = 'other',
     csrfToken,
     account,
     state,
@@ -30,6 +38,21 @@ export default function SimulatorSignIn({
     redirectUri,
 }: Props) {
     const { t } = useTranslation();
+    // What the tool asks to see depends on what kind of tool it is (S23.5 B087).
+    const calendar = category === 'calendar_email' || category === 'meetings';
+    const people = ['crm', 'contacts', 'leads'].includes(category);
+    const scope = {
+        icon: calendar ? Calendar : people ? Users : Database,
+        wants: calendar
+            ? t('connections.simulator.readCalendar')
+            : people
+              ? t('connections.simulator.readContacts')
+              : t('connections.simulator.readData', { tool: integration }),
+        never: calendar
+            ? t('connections.simulator.never')
+            : t('connections.simulator.neverRecords'),
+    };
+    const ScopeIcon = scope.icon;
 
     return (
         <>
@@ -61,18 +84,18 @@ export default function SimulatorSignIn({
                             {t('connections.simulator.wants')}
                         </h2>
                         <p className="flex items-center gap-3 text-foreground">
-                            <Calendar
+                            <ScopeIcon
                                 aria-hidden
                                 className="size-5 text-primary"
                             />
-                            {t('connections.simulator.readCalendar')}
+                            {scope.wants}
                         </p>
                         <p className="flex items-center gap-3 text-muted-foreground">
                             <ShieldCheck
                                 aria-hidden
                                 className="size-5 text-reos-tone-success-fg"
                             />
-                            {t('connections.simulator.never')}
+                            {scope.never}
                         </p>
                     </section>
                     {/* A full-page post: the answer redirects to the callback address. */}

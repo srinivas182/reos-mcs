@@ -65,6 +65,20 @@ final readonly class ComplianceEngine
             $issues[] = self::issue($f['code'], $f['phrase'], $f['fix'], null, 'rule');
         }
 
+        // A provider offering agents money for clients (RESPA §8, S23.5 B095): always blocked.
+        if (TexasAdRules::rule('referral_pay')->appliesTo($channel)) {
+            $lower = mb_strtolower($text);
+
+            foreach (TexasAdRules::REFERRAL_PAY as $pattern) {
+                if (preg_match($pattern, $lower, $m) === 1) {
+                    $fix = __('compliance.fix.referralPay');
+                    $issues[] = self::issue('referral_pay', trim($m[0]), is_string($fix) ? $fix : null, null, 'rule');
+
+                    break;
+                }
+            }
+        }
+
         // A candidate (B13.3) isn't licensed yet: no broker to name, and no service advertising at all.
         $candidate = $this->roles->for($agent)?->role === Role::Candidate;
 

@@ -1079,6 +1079,8 @@ Route::middleware(['auth', 'verified', RequireFlag::class.':video_rooms'])->pref
     Route::post('{booking}/rating', [BookingController::class, 'rate'])->whereUuid('booking')->middleware('throttle:10,1,bookings-rate')->name('rating');
     Route::get('{booking}/tasks', [BookingController::class, 'suggestedTasks'])->whereUuid('booking')->name('tasks');
     Route::post('{booking}/tasks', [BookingController::class, 'sendTasks'])->whereUuid('booking')->middleware('throttle:10,1,bookings-tasks')->name('tasks.send');
+    // The mentor's wrap-up draft (S23.5 B094): summary and action items from the shared notes.
+    Route::get('{booking}/wrap-up', [BookingController::class, 'wrapUp'])->whereUuid('booking')->middleware('throttle:20,1,bookings-wrap-up')->name('wrap-up');
 });
 
 // Live classes (A10.2b): the schedule page, and the same JSON actions as the API for the web's room.

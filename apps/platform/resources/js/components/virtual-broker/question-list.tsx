@@ -39,8 +39,13 @@ export function QuestionList({
     const when = (value: string | null) =>
         value
             ? new Intl.DateTimeFormat(i18n.language, {
-                  dateStyle: 'medium',
-                  timeStyle: 'short',
+                  month: 'short',
+                  day: 'numeric',
+                  year: 'numeric',
+                  hour: 'numeric',
+                  minute: '2-digit',
+                  // With the zone's name (S23.5, B010).
+                  timeZoneName: 'short',
               }).format(new Date(value))
             : '';
 

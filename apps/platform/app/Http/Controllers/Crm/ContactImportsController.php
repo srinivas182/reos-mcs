@@ -39,7 +39,7 @@ final class ContactImportsController extends Controller
                 'id' => $current->uuid, 'file_name' => $current->file_name, 'rows' => $current->rows, 'headers' => $current->headers, 'mapping' => $current->mapping ?? [],
             ],
             'preview' => $request->session()->get('import_preview'),
-            'imports' => $this->mine($user)->whereIn('status', ['imported', 'undone'])->latest('id')->limit(20)->get()->map(static fn (ContactImport $i): array => [
+            'imports' => $this->mine($user)->whereIn('status', ['queued', 'imported', 'undone', 'failed'])->latest('id')->limit(20)->get()->map(static fn (ContactImport $i): array => [
                 'id' => $i->uuid, 'file_name' => $i->file_name, 'name' => $sources->name($i->source()), 'status' => $i->status,
                 'counts' => $i->counts, 'imported_at' => $i->imported_at?->toIso8601String(), 'undone_at' => $i->undone_at?->toIso8601String(),
             ])->values()->all(),
@@ -65,9 +65,10 @@ final class ContactImportsController extends Controller
 
     public function import(string $import, #[CurrentUser] User $user, ActiveRole $roles, CsvImports $imports): RedirectResponse
     {
-        $imports->import($this->find($user, $roles, $import));
+        $found = $this->find($user, $roles, $import);
+        $imports->import($found);
 
-        return to_route('contacts.import.index')->with('success', __('crm.import.started'));
+        return to_route('contacts.import.index')->with('success', $found->refresh()->status === 'imported' ? __('crm.import.done') : __('crm.import.started'));
     }
 
     public function undo(string $import, #[CurrentUser] User $user, ActiveRole $roles, CsvImports $imports): RedirectResponse

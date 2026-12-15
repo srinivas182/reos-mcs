@@ -1,6 +1,7 @@
 import { Head, router } from '@inertiajs/react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import InputError from '@/components/input-error';
 import { PageHeader } from '@/components/page-header';
 import type { VideoOverview } from '@/components/video-practice/types';
 import {
@@ -21,6 +22,7 @@ export default function VideoPracticePage({
 }: VideoOverview) {
     const { t } = useTranslation();
     const [busy, setBusy] = useState(false);
+    const [error, setError] = useState<string | null>(null);
 
     return (
         <>
@@ -36,13 +38,20 @@ export default function VideoPracticePage({
                     busy={busy}
                     onReview={(kind, transcript, seconds) => {
                         setBusy(true);
+                        setError(null);
                         router.post(
                             review().url,
                             { kind, transcript, duration_seconds: seconds },
-                            { onFinish: () => setBusy(false) },
+                            {
+                                // Too short to review: say so, instead of nothing happening (S23.5 B045).
+                                onError: (errors) =>
+                                    setError(Object.values(errors)[0] ?? null),
+                                onFinish: () => setBusy(false),
+                            },
                         );
                     }}
                 />
+                <InputError role="alert" message={error ?? undefined} />
                 <section aria-labelledby="video-recent" className="space-y-3">
                     <h2 id="video-recent" className="text-lg font-semibold">
                         {t('videopractice.recent')}

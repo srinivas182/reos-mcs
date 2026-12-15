@@ -57,9 +57,11 @@ final readonly class DemoContent
             .'An intermediary needs written consent from both parties and must treat them fairly.');
         $this->video($agency);
         $this->captions($agency);
-        $this->lesson($principles, '6.3 Intermediary and appointed agents', 'en', 20,
+        $appointed = $this->lesson($principles, '6.3 Intermediary and appointed agents', 'en', 20,
             "# Appointments\nWith written consent, the broker may appoint a different license holder to each party. "
             .'Appointed license holders may give opinions and advice to the party they were appointed to.');
+        // Every demo lesson in the module plays a video (S23.5, B002).
+        $this->video($appointed);
 
         $this->builderModule($principles);
         // Live with its TREC CE approval: agents completed it, and brokerages can assign it (S23.4, B054).
@@ -71,7 +73,7 @@ final readonly class DemoContent
         $james = User::query()->where('email', 'james.miller@demo.reos.test')->value('id');
         if (is_int($james)) {
             CeCompletion::query()->where('user_id', $james)->where('course_code', 'contracts')->whereNull('course_id')
-                ->update(['course_id' => $contracts->id, 'title' => 'Contracts for new agents']);
+                ->update(['course_id' => $contracts->id, 'title' => 'Contracts for new agents', 'hours' => $contracts->hours ?? '4.0']);
         }
 
         // Dr. Rachel Hughes teaches both (A7.1b, screen 52); her avatar consent is hers to give.
@@ -147,7 +149,9 @@ final readonly class DemoContent
     private function aiLesson(Course $course, CourseModule $module): void
     {
         $school = $course->owner;
-        $author = $course->instructors()->first() ?? User::query()->where('email', 'like', '%@%')->orderBy('id')->first();
+        // The school's administrator builds the lesson and Rachel reviews it, so a send-back
+        // goes to Paul, never to a student (S23.5 B091).
+        $author = User::query()->where('email', Personas::email('paul.diaz'))->first() ?? $course->instructors()->first();
 
         if ($school === null || $author === null) {
             return;

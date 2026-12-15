@@ -47,6 +47,8 @@ export function ListingCard({
             day: 'numeric',
             hour: 'numeric',
             minute: '2-digit',
+            // With the zone's name, so it's clear whose clock (S23.5, B010).
+            timeZoneName: 'short',
         }).format(new Date(iso));
     const facts = [
         listing.beds === null

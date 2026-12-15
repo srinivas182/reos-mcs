@@ -122,14 +122,37 @@ final readonly class AgentPages
     /**
      * Pages waiting for the broker (B13.2).
      *
-     * @return list<array{id: string, agent: string, bio: string|null, url: string, requested_at: string|null}>
+     * @return list<array{id: string, agent: string, bio: string|null, url: string, requested_at: string|null, issues: list<array{phrase: string|null, fix: string|null}>}>
      */
     public function pending(Organisation $brokerage): array
     {
         $agents = $this->memberships->holdersInTree(Role::Agent, $brokerage)->pluck('id')->all();
 
         return array_values(AgentPage::query()->whereIn('user_id', $agents)->whereNotNull('approval_requested_at')->with('user')->orderBy('approval_requested_at')->limit(100)->get()
-            ->map(static fn (AgentPage $p): array => ['id' => $p->handle, 'agent' => (string) $p->user->name, 'bio' => $p->bio, 'url' => route('agent-pages.show', $p->handle), 'requested_at' => $p->approval_requested_at?->toIso8601String()])->all());
+            ->map(fn (AgentPage $p): array => ['id' => $p->handle, 'agent' => (string) $p->user->name, 'bio' => $p->bio, 'url' => route('agent-pages.show', $p->handle), 'requested_at' => $p->approval_requested_at?->toIso8601String(),
+                // The wording checks for the broker to see before approving (S23.5, B063), as posts have.
+                'issues' => $this->issuesFor($p)])->all());
+    }
+
+    /**
+     * What the wording checks say about a waiting page's bio.
+     *
+     * @return list<array{phrase: string|null, fix: string|null}>
+     */
+    private function issuesFor(AgentPage $page): array
+    {
+        $bio = trim((string) $page->bio);
+        if ($bio === '') {
+            return [];
+        }
+        $shown = $this->brokerageShown($page->user);
+        $result = $this->compliance->check($page->user, ['channel' => 'page', 'text' => $bio, 'attribution' => $shown, 'broker' => $shown, 'links' => [TexasAdRules::IABS, TexasAdRules::CPN]]);
+
+        return array_map(static function (array $i): array {
+            $fix = __('compliance.fix.'.$i['code']);
+
+            return ['phrase' => $i['phrase'], 'fix' => $i['fix'] ?? (is_string($fix) && $fix !== 'compliance.fix.'.$i['code'] ? $fix : null)];
+        }, $result['issues']);
     }
 
     /** The broker approves a waiting page (it goes live) or sends it back with a note. */

@@ -135,6 +135,11 @@ export const Campaigns: StoryObj<typeof CampaignList> = {
         await userEvent.click(
             canvas.getAllByRole('button', { name: 'End now' })[0],
         );
+        // Ending asks first (S23.5, B086).
+        await expect(args.onEnd).not.toHaveBeenCalled();
+        await userEvent.click(
+            canvas.getByRole('button', { name: 'End campaign' }),
+        );
         await expect(args.onEnd).toHaveBeenCalled();
     },
 };

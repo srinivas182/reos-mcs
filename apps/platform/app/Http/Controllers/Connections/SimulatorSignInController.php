@@ -30,6 +30,8 @@ final class SimulatorSignInController extends Controller
             'integrationId' => $tool,
             'csrfToken' => csrf_token(),
             'integration' => $registry->definition($tool)->name ?? $tool,
+            // What the tool asks to see, by kind of tool: calendar, contacts and leads, ... (S23.5 B087).
+            'category' => $registry->definition($tool)->category ?? 'other',
             'account' => $authorization['account'],
             'state' => $request->string('state')->toString(),
             'codeChallenge' => $request->string('code_challenge')->toString(),

@@ -110,15 +110,17 @@ it('shows only the parts that were shared: documents and dates by default', func
         ->and(AuditEvent::query()->whereIn('action', ['coordinator.shared', 'coordinator.switches', 'coordinator.ticked', 'coordinator.messaged'])->count())->toBe(4);
 });
 
-it('shares only with a connected coordinator, and ends access when removed, cancelled or swept', function () {
+it('shares only with a connected provider, and ends access when removed, cancelled or swept', function () {
     $other = tcCoordinator('Omar Diaz');
     $inspector = tcCoordinator('Ivy Hart', 'home-inspector');
+    $this->actingAs($this->james, 'sanctum')->postJson("/api/v1/deals/{$this->deal->uuid}/coordinators", ['coordinator_id' => $other->id, 'switches' => []])
+        ->assertUnprocessable()->assertJsonValidationErrors('coordinator_id');
+    // Any connected provider, not only coordinators (S23.5 B098): here an inspector, with the dates only.
     tcConnect($inspector, $this->james);
-    foreach ([$other, $inspector] as $who) {
-        $this->actingAs($this->james, 'sanctum')->postJson("/api/v1/deals/{$this->deal->uuid}/coordinators", ['coordinator_id' => $who->id, 'switches' => []])
-            ->assertUnprocessable()->assertJsonValidationErrors('coordinator_id');
-    }
-    $this->actingAs($this->james, 'sanctum')->getJson("/api/v1/deals/{$this->deal->uuid}/coordinators")->assertJsonCount(1, 'data.coordinators');
+    $this->actingAs($this->james, 'sanctum')->getJson("/api/v1/deals/{$this->deal->uuid}/coordinators")->assertJsonCount(2, 'data.coordinators');
+    $this->actingAs($this->james, 'sanctum')->postJson("/api/v1/deals/{$this->deal->uuid}/coordinators", ['coordinator_id' => $inspector->id, 'switches' => ['dates' => true, 'documents' => false]])->assertSuccessful();
+    $this->actingAs($inspector, 'sanctum')->getJson('/api/v1/coordinator/files')->assertJsonCount(1, 'data.files');
+    DealShare::query()->where('coordinator_id', $inspector->id)->delete();
 
     // Only the deal's agent can share or change it; only the coordinator sees the file.
     $maria = User::factory()->withRole(Role::Agent, $this->lone)->create();

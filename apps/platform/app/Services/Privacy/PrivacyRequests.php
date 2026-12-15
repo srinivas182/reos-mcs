@@ -100,7 +100,12 @@ final readonly class PrivacyRequests
     {
         $user = $request->user ?? throw ValidationException::withMessages(['request' => __('privacy.errors.noAccount')]);
         $path = "privacy/exports/{$request->id}-".bin2hex(random_bytes(8)).'.json';
+        // The file shows this request as done, as it is once the file is ready (S23.5, B047).
+        $before = ['status' => $request->status, 'completed_at' => $request->completed_at];
+        $request->forceFill(['status' => PrivacyRequest::DONE, 'completed_at' => now()])->save();
         Storage::put($path, (string) json_encode($this->export->for($user), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+        // Back as it was, so the move below records the real before and after, and tells the person.
+        $request->forceFill($before)->save();
 
         return $this->finish($request, PrivacyRequest::DONE, null, $actor, ['export_path' => $path]);
     }

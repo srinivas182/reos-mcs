@@ -49,10 +49,7 @@ final readonly class DemoBilling
             ['CE for your license, tracked to renewal', 'Electives', 'AI help: 500 credits a month'], ['learn.ce', 'learn.elective', 'agent.core'], '500 AI credits a month', ProductStatus::Live, 500);
         $this->price($core, 'TX', PriceInterval::Month, 2900, null);
 
-        foreach ([['listed', 'Listed', 0], ['pro', 'Pro', 4900], ['partner', 'Partner', 14900]] as [$key, $name, $cents]) {
-            $plan = $this->product('provider-'.$key, $name, ProductKind::Plan, Buyer::Provider, ['Profile in agents’ service lists'], ['provider.'.$key], null, ProductStatus::Live);
-            $this->price($plan, 'TX', PriceInterval::Month, $cents, null);
-        }
+        // Provider plans come from each category's prices (ProviderPlans), not a separate list (S23.5 B096).
 
         $credits = $this->product('ai-credits-1000', '1,000 AI credits', ProductKind::CreditPack, Buyer::Agent, ['Top-up credits that never expire'], [], null, ProductStatus::Live, 1000);
         $this->price($credits, 'TX', PriceInterval::Once, 1500, null);

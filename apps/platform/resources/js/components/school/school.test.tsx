@@ -147,7 +147,9 @@ describe('A share per instructor (C21.7)', () => {
                 />
             </I18nextProvider>,
         );
-        expect(screen.getByText("The school's share: 70%")).toBeInTheDocument();
+        expect(
+            screen.getByText('Usual instructor share: 70%'),
+        ).toBeInTheDocument();
         await userEvent.type(
             screen.getByLabelText('Share for Dr. Rachel Hughes (%)'),
             '85',
@@ -163,7 +165,7 @@ describe('A share per instructor (C21.7)', () => {
         api.putJson.mockResolvedValueOnce({ data: rows });
         await userEvent.click(
             screen.getAllByRole('button', {
-                name: "Use the school's share",
+                name: 'Use the usual instructor share',
             })[1],
         );
         expect(api.putJson).toHaveBeenLastCalledWith('/shares/8', {

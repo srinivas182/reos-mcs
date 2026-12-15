@@ -1,5 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
-import { Users } from 'lucide-react';
+import { CheckCircle2, Target, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { InstructorCard } from '@/components/bookings/instructor-card';
 import type { InstructorOffer } from '@/components/bookings/types';
@@ -14,14 +14,30 @@ import { index as bookings } from '@/routes/bookings';
  * sessions. Exam instructors stay available for CE questions. The
  * assigned mentor comes first and is free (A13.1a, screens 114 and 116).
  */
+export type MentorGoal = {
+    id: number;
+    title: string;
+    due_date: string | null;
+    mentor: string | null;
+    done: boolean;
+};
+
 export default function MentorsPage({
     brokerage,
     mentors,
+    goals = [],
 }: {
     brokerage: string | null;
     mentors: (InstructorOffer & { assigned?: boolean; points?: boolean })[];
+    goals?: MentorGoal[];
 }) {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
+    const day = (d: string) =>
+        new Date(`${d}T12:00:00`).toLocaleDateString(i18n.language, {
+            weekday: 'short',
+            month: 'short',
+            day: 'numeric',
+        });
 
     return (
         <>
@@ -42,6 +58,59 @@ export default function MentorsPage({
                         </Button>
                     }
                 />
+                {/* Goals set with a mentor (S23.5 B097); they are also on Today as to-dos. */}
+                {goals.length > 0 ? (
+                    <section
+                        aria-labelledby="mentor-goals"
+                        className="space-y-2"
+                    >
+                        <h2 id="mentor-goals" className="text-lg font-semibold">
+                            {t('mentors.goals')}
+                        </h2>
+                        <ul className="space-y-2">
+                            {goals.map((g) => (
+                                <li
+                                    key={g.id}
+                                    className="flex items-start gap-2 rounded-reos-md border border-border bg-card p-3"
+                                >
+                                    {g.done ? (
+                                        <CheckCircle2
+                                            aria-hidden
+                                            className="mt-0.5 size-5 text-muted-foreground"
+                                        />
+                                    ) : (
+                                        <Target
+                                            aria-hidden
+                                            className="mt-0.5 size-5 text-muted-foreground"
+                                        />
+                                    )}
+                                    <span className="text-base">
+                                        {g.title}
+                                        <span className="block text-sm text-muted-foreground">
+                                            {[
+                                                g.mentor
+                                                    ? t('mentors.goalFrom', {
+                                                          name: g.mentor,
+                                                      })
+                                                    : null,
+                                                g.due_date
+                                                    ? t('mentors.goalDue', {
+                                                          date: day(g.due_date),
+                                                      })
+                                                    : null,
+                                                g.done
+                                                    ? t('mentors.goalDone')
+                                                    : null,
+                                            ]
+                                                .filter(Boolean)
+                                                .join(' · ')}
+                                        </span>
+                                    </span>
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+                ) : null}
                 {mentors.length === 0 ? (
                     <EmptyState
                         icon={Users}

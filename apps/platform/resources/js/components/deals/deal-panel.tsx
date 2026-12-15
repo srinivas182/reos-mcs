@@ -168,7 +168,7 @@ export function DealPanel({
                                             : ''
                                     }
                                 >
-                                    {dateText(date)}
+                                    {dateText(date, false)}
                                 </span>
                             </li>
                         ))}

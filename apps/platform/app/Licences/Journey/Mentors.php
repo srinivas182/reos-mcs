@@ -7,6 +7,7 @@ namespace App\Licences\Journey;
 use App\Authorization\Role;
 use App\Billing\Ledger\Points;
 use App\Mentoring\MentorDirectory;
+use App\Models\Todo;
 use App\Models\User;
 use App\Services\Authorization\Memberships;
 use App\Sessions\SessionBookings;
@@ -21,19 +22,20 @@ use App\Sessions\SessionBookings;
  *
  * @phpstan-import-type OfferRow from SessionBookings
  *
+ * @phpstan-type MentorGoal array{id: int, title: string, due_date: string|null, mentor: string|null, done: bool}
  * @phpstan-type MentorOffer array{id: int, user_id: int, name: string, school: string|null, bio: string|null, languages: list<string>, topics: list<string>, price_30: int, price_60: int, rating: float|null, ratings: int, next_slot: string|null, assigned: bool, free: bool, points: bool}
  */
 final readonly class Mentors
 {
     public function __construct(private Memberships $memberships, private SessionBookings $bookings, private MentorDirectory $directory, private Points $points) {}
 
-    /** @return array{brokerage: string|null, mentors: list<MentorOffer>, assigned: int|null, change_requested: bool, points_balance: int} */
+    /** @return array{brokerage: string|null, mentors: list<MentorOffer>, assigned: int|null, change_requested: bool, points_balance: int, goals: list<MentorGoal>} */
     public function for(User $agent): array
     {
         $brokerage = $this->directory->brokerageOf($agent);
 
         if ($brokerage === null) {
-            return ['brokerage' => null, 'mentors' => [], 'assigned' => null, 'change_requested' => false, 'points_balance' => $this->points->balance($agent)];
+            return ['brokerage' => null, 'mentors' => [], 'assigned' => null, 'change_requested' => false, 'points_balance' => $this->points->balance($agent), 'goals' => self::goals($agent)];
         }
 
         $assignment = MentorDirectory::assignment($brokerage, $agent);
@@ -59,6 +61,18 @@ final readonly class Mentors
 
         usort($rows, static fn (array $a, array $b): int => [$b['assigned'], $a['name']] <=> [$a['assigned'], $b['name']]);
 
-        return ['brokerage' => $brokerage->name, 'mentors' => $rows, 'assigned' => $assignment?->mentor_id, 'change_requested' => $assignment?->change_requested_at !== null, 'points_balance' => $this->points->balance($agent)];
+        return ['brokerage' => $brokerage->name, 'mentors' => $rows, 'assigned' => $assignment?->mentor_id, 'change_requested' => $assignment?->change_requested_at !== null, 'points_balance' => $this->points->balance($agent), 'goals' => self::goals($agent)];
+    }
+
+    /**
+     * Goals a mentor set with the agent (S23.5 B097): open first, then the last few done. The mentor's private notes never show.
+     *
+     * @return list<MentorGoal>
+     */
+    private static function goals(User $agent): array
+    {
+        return array_values(Todo::query()->where('user_id', $agent->id)->where('source', 'mentor')
+            ->orderByRaw('done_at is not null')->orderBy('due_date')->orderBy('id')->limit(10)->get()
+            ->map(static fn (Todo $t): array => ['id' => $t->id, 'title' => $t->title, 'due_date' => $t->due_date?->toDateString(), 'mentor' => $t->related_label, 'done' => $t->done()])->all());
     }
 }

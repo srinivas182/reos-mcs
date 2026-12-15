@@ -32,6 +32,9 @@ final class SyncConnection implements ShouldBeUniqueUntilProcessing, ShouldQueue
 
     public int $tries = 5;
 
+    /** A lost job's lock lapses, so a later sync is never silently skipped (S23.5 B065). */
+    public int $uniqueFor = 900;
+
     /** @var list<int> */
     public array $backoff = [30, 120, 600, 1800];
 

@@ -41,9 +41,12 @@ export function AgentToday({
     const [hidden, setHidden] = useState<string[]>([]);
     const items = today.items.filter((i) => !hidden.includes(i.key));
     const time = (iso: string) =>
-        new Intl.DateTimeFormat(i18n.language, { timeStyle: 'short' }).format(
-            new Date(iso),
-        );
+        // With the zone's name, so it's clear whose clock (S23.5, B010).
+        new Intl.DateTimeFormat(i18n.language, {
+            hour: 'numeric',
+            minute: '2-digit',
+            timeZoneName: 'short',
+        }).format(new Date(iso));
     const when = (item: TodayItem) => {
         if (item.at === null) return null;
         if (item.all_day || item.reason === 'overdue') {

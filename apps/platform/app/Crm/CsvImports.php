@@ -32,6 +32,9 @@ final readonly class CsvImports
 {
     public const MAX_ROWS = 5000;
 
+    /** Files up to this many rows import while the agent waits (S23.5 B044). */
+    public const RIGHT_AWAY = 200;
+
     /** Header words that suggest a field, lower case. */
     private const GUESSES = [
         'first_name' => ['first name', 'firstname', 'first', 'given name', 'nombre'],
@@ -133,14 +136,30 @@ final readonly class CsvImports
         return [...$counts, 'samples' => $samples];
     }
 
-    /** Imports in the background; the contacts page shows the result. */
+    /**
+     * A small file imports at once, so it's listed straight away; a larger one goes to the background
+     * and shows as importing until it's done (S23.5 B044).
+     */
     public function import(ContactImport $import): void
     {
         if ($import->status !== 'uploaded' || $import->mapping === null) {
             throw ValidationException::withMessages(['import' => __('crm.import.errors.state')]);
         }
 
+        if ($import->rows <= self::RIGHT_AWAY) {
+            $this->run($import->id);
+
+            return;
+        }
+
+        $import->forceFill(['status' => 'queued'])->save();
         ImportContactsCsv::dispatch($import->id);
+    }
+
+    /** A background import that gave up: listed as not imported, with nothing half-kept. */
+    public function failed(int $importId): void
+    {
+        ContactImport::query()->whereKey($importId)->where('status', 'queued')->update(['status' => 'failed']);
     }
 
     /** The queued half: every row through the same matching as any source. */
@@ -148,7 +167,7 @@ final readonly class CsvImports
     {
         $import = ContactImport::query()->find($importId);
 
-        if ($import === null || $import->status !== 'uploaded') {
+        if ($import === null || ! in_array($import->status, ['uploaded', 'queued'], true)) {
             return;
         }
 
@@ -173,6 +192,10 @@ final readonly class CsvImports
     /** Undo: people only this CSV knew go; the others keep everything else. */
     public function undo(ContactImport $import): void
     {
+        if (in_array($import->status, ['queued', 'failed'], true)) {
+            throw ValidationException::withMessages(['import' => __('crm.import.errors.state')]);
+        }
+
         if ($import->status === 'uploaded') {
             $this->discard($import);
             $import->delete();

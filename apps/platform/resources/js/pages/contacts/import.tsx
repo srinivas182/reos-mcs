@@ -1,6 +1,6 @@
 import { Head, Link, router, useForm } from '@inertiajs/react';
 import { Download, FileUp, History } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { EmptyState } from '@/components/empty-state';
 import InputError from '@/components/input-error';
@@ -57,7 +57,7 @@ type Props = {
         id: string;
         file_name: string;
         name: string;
-        status: 'imported' | 'undone';
+        status: 'queued' | 'imported' | 'undone' | 'failed';
         counts: { new?: number; merged?: number; skipped?: number } | null;
         imported_at: string | null;
         undone_at: string | null;
@@ -90,6 +90,21 @@ export default function ContactImportPage({
         current?.mapping ?? {},
     );
     const [errors, setErrors] = useState<Record<string, string>>({});
+    const importing = imports.some((i) => i.status === 'queued');
+
+    // A large import runs in the background: check every few seconds until it's listed (S23.5 B044).
+    useEffect(() => {
+        if (!importing) {
+            return;
+        }
+
+        const id = window.setInterval(
+            () => router.reload({ only: ['imports'] }),
+            4000,
+        );
+
+        return () => window.clearInterval(id);
+    }, [importing]);
 
     return (
         <>
@@ -388,21 +403,29 @@ export default function ContactImportPage({
                                             {' · '}
                                             {item.status === 'undone'
                                                 ? t('crm.import.past.undone')
-                                                : t(
-                                                      'crm.import.past.imported',
-                                                      {
-                                                          new:
-                                                              item.counts
-                                                                  ?.new ?? 0,
-                                                          merged:
-                                                              item.counts
-                                                                  ?.merged ?? 0,
-                                                          skipped:
-                                                              item.counts
-                                                                  ?.skipped ??
-                                                              0,
-                                                      },
-                                                  )}
+                                                : item.status === 'queued'
+                                                  ? t('crm.import.past.queued')
+                                                  : item.status === 'failed'
+                                                    ? t(
+                                                          'crm.import.past.failed',
+                                                      )
+                                                    : t(
+                                                          'crm.import.past.imported',
+                                                          {
+                                                              new:
+                                                                  item.counts
+                                                                      ?.new ??
+                                                                  0,
+                                                              merged:
+                                                                  item.counts
+                                                                      ?.merged ??
+                                                                  0,
+                                                              skipped:
+                                                                  item.counts
+                                                                      ?.skipped ??
+                                                                  0,
+                                                          },
+                                                      )}
                                             {item.imported_at
                                                 ? ` · ${timeAgo(item.imported_at, i18n.language)}`
                                                 : ''}

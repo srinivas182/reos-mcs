@@ -9,7 +9,8 @@ export type ComplianceIssue = {
         | 'title'
         | 'fair_housing'
         | 'unclear'
-        | 'banned';
+        | 'banned'
+        | 'referral_pay';
     severity: 'block' | 'warn';
     phrase: string | null;
     fix: string | null;

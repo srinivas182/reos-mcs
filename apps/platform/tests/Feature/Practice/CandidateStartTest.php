@@ -115,6 +115,9 @@ describe('the Texas diagnostic (decision 4)', function () {
 
         $done = app(Tests::class)->submit($attempt->refresh());
         expect($done->by_topic)->toBe(['math' => ['correct' => 1, 'total' => 1]])->and($done->score)->toBe(100);
+        // The results page says 1/1, and how many were left (S23.5).
+        $results = app(Tests::class)->results($done, 'en');
+        expect($results['total'])->toBe(1)->and($results['unanswered'])->toBe($attempt->total - 1);
     });
 
     it('says how many questions a topic quiz really has, and points a wrong answer to a lesson (S23.4, B011, B013)', function () {

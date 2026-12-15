@@ -188,6 +188,13 @@ export default function ResultsPage({
                         <p className="text-3xl font-semibold tabular-nums">
                             {`${results.correct}/${results.total}`}
                         </p>
+                        {results.unanswered ? (
+                            <p className="text-body text-muted-foreground">
+                                {t('practice.results.unanswered', {
+                                    count: results.unanswered,
+                                })}
+                            </p>
+                        ) : null}
                         {change !== null ? (
                             <p className="text-body text-muted-foreground">
                                 {t('practice.results.change', {

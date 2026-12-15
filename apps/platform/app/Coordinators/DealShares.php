@@ -66,7 +66,9 @@ final readonly class DealShares
     ) {}
 
     /**
-     * Coordinators the agent can share with: connected, in the coordinator category.
+     * Providers the agent can share with: any provider they're connected with (B16). A transaction
+     * coordinator usually gets the paperwork; a lender or title officer often only the dates (S23.5 B098).
+     * Still never anyone the agent isn't connected with.
      *
      * @return list<array{id: int, name: string, business: string}>
      */
@@ -75,7 +77,10 @@ final readonly class DealShares
         $out = [];
 
         foreach (ProviderRequest::query()->where('agent_id', $agent->id)->where('status', ProviderRequest::ACCEPTED)
-            ->whereHas('profile.category', static fn ($q) => $q->where('key', 'transaction-coordinator'))->with(['provider', 'profile'])->get() as $r) {
+            ->with(['provider', 'profile.category'])->orderBy('id')->get() as $r) {
+            if (in_array($r->provider_id, array_column($out, 'id'), true)) {
+                continue;
+            }
             $out[] = ['id' => $r->provider_id, 'name' => (string) $r->provider->name, 'business' => (string) ($r->profile->business_name ?? $r->provider->name)];
         }
 
