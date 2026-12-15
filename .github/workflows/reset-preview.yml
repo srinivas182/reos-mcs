@@ -1,6 +1,8 @@
 # Resets the preview (realpod.app) to the demo personas, from the Actions tab.
 #
-# Run it by hand (Actions › Reset preview demo › Run workflow) and type RESET.
+# Runs every night at 03:00 India time, and by hand (Actions › Reset preview
+# demo › Run workflow, type RESET). A deploy that changes the demo data also
+# rebuilds it (deploy-preview.yml).
 # It runs deploy/preview/bin/reset.sh's steps over the same SSH secrets as
 # "Deploy preview": migrate:fresh --seed, so the demo data is rebuilt from
 # scratch and every tester's changes and pilot users are removed. The demo
@@ -8,6 +10,9 @@
 name: Reset preview demo
 
 on:
+  # Every night at 03:00 India time (21:30 UTC), so each day's testing starts clean.
+  schedule:
+    - cron: '30 21 * * *'
   workflow_dispatch:
     inputs:
       confirm:
@@ -26,7 +31,7 @@ concurrency:
 jobs:
   reset:
     name: Reset realpod.app demo data
-    if: github.repository == 'srinivas182/reos-mcs' && inputs.confirm == 'RESET'
+    if: github.repository == 'srinivas182/reos-mcs' && (github.event_name == 'schedule' || inputs.confirm == 'RESET')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment:
