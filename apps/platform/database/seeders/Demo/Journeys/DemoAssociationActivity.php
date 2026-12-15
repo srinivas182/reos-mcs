@@ -13,6 +13,7 @@ use App\Models\AssociationEvent;
 use App\Models\AssociationEventRegistration;
 use App\Models\AssociationProgram;
 use App\Models\AssociationProgramEnrolment;
+use App\Models\CeCompletion;
 use App\Models\Product;
 use App\Models\User;
 use Carbon\CarbonImmutable;
@@ -63,12 +64,15 @@ final readonly class DemoAssociationActivity
             'capacity' => 300, 'ce_course_number' => 'TREC-LU1-2026', 'ce_hours' => 4.0, 'ce_course_code' => 'legal_update_1',
         ]);
 
-        foreach ($members as $member) {
+        // Members who already have Legal Update I this cycle don't sign up again, so it's in a wallet once (S23.5 B084).
+        $due = array_values(array_filter($members, static fn (User $u): bool => ! CeCompletion::query()->where('user_id', $u->id)->where('course_code', 'legal_update_1')->exists()));
+
+        foreach ($due as $member) {
             AssociationEventRegistration::query()->create(['organisation_id' => $association->id, 'association_event_id' => $held->id, 'user_id' => $member->id, 'status' => 'going']);
         }
 
-        // Five of six came; the sixth (Omar) is the one who's now overdue.
-        $came = array_map(static fn (User $u): int => $u->id, array_filter($members, static fn (User $u): bool => $u->name !== 'Omar Haddad'));
+        // All but Omar came; he is the one who's now overdue.
+        $came = array_map(static fn (User $u): int => $u->id, array_filter($due, static fn (User $u): bool => $u->name !== 'Omar Haddad'));
         $this->activities->attendance($association, $karen, $held->uuid, array_values($came));
 
         // Next week: a free webinar. In a month: a paid CE class for members and the public.

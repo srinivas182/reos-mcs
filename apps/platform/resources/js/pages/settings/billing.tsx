@@ -260,7 +260,7 @@ export default function Billing({
                     <EmptyState
                         icon={Receipt}
                         title={t('billing.index.noOrders')}
-                        description={t('billing.index.noAccess')}
+                        description={t('billing.index.noOrdersBody')}
                     />
                 ) : (
                     <ul className="divide-y divide-border rounded-reos-lg border border-border bg-card">

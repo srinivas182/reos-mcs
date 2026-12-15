@@ -104,6 +104,8 @@ export function OpenHousesView({
         day: 'numeric',
         hour: 'numeric',
         minute: '2-digit',
+        // With the zone's name, so it's clear whose clock (S23.5, B010).
+        timeZoneName: 'short',
     });
     const house = houses.find((h) => h.id === selected) ?? null;
     const [ending, setEnding] = useState(false);

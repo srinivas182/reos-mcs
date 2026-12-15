@@ -15,6 +15,7 @@ use App\Models\Order;
 use App\Models\Price;
 use App\Models\Subscription;
 use App\Models\User;
+use App\ProviderNetwork\ProviderPlans;
 use App\Services\Ai\AiCredits;
 use App\Services\Authorization\ActiveRole;
 use App\Services\States\PersonStates;
@@ -33,18 +34,20 @@ use Symfony\Component\HttpFoundation\Response as HttpResponse;
  */
 final class BillingController extends Controller
 {
-    public function index(#[CurrentUser] User $user, ActiveRole $role, PersonStates $states, Checkout $checkout, AiCredits $credits): Response
+    public function index(#[CurrentUser] User $user, ActiveRole $role, PersonStates $states, Checkout $checkout, AiCredits $credits, ProviderPlans $providerPlans): Response
     {
         $buyer = Buyer::forRole($role->for($user)?->role);
         $state = $states->current($user);
+        // A provider sees their own category's plans, priced as when joining (S23.5 B096).
+        $providerPrices = $buyer === Buyer::Provider ? $providerPlans->pricesFor($user, $state) : null;
 
-        $prices = $buyer === null ? collect() : Price::query()
+        $prices = $providerPrices !== null ? collect($providerPrices) : ($buyer === null ? collect() : Price::query()
             ->with('product')
             ->current()
             ->where('state_code', $state)
             ->whereHas('product', static fn ($q) => $q->where('buyer', $buyer)->where('status', ProductStatus::Live))
             ->orderBy('amount_cents')
-            ->get();
+            ->get());
 
         return Inertia::render('settings/billing', [
             // AI credits from the ledger (B5.3).

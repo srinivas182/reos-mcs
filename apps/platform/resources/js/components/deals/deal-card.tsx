@@ -9,15 +9,20 @@ export const money = (value: number | string, language: string) =>
         maximumFractionDigits: 0,
     }).format(Number(value));
 
-/** "Option period ends, Nov 26 (in 3 days)". */
+/**
+ * "Next: Option period ends, Nov 26 (in 3 days)"; in a list of every date
+ * (asNext false) just the name and date, and "2 days ago" once past (S23.5 B099).
+ */
 export function useDateText() {
     const { t, i18n } = useTranslation();
 
-    return (date: DealDate) =>
-        t('deals.next', {
-            name: date.name,
-            date: `${new Date(`${date.due_on}T12:00:00`).toLocaleDateString(i18n.language, { month: 'short', day: 'numeric' })} (${t('deals.days', { count: date.days })})`,
-        });
+    return (date: DealDate, asNext = true) => {
+        const when = `${new Date(`${date.due_on}T12:00:00`).toLocaleDateString(i18n.language, { month: 'short', day: 'numeric' })} (${date.days < 0 ? t('deals.ago', { count: -date.days }) : t('deals.days', { count: date.days })})`;
+
+        return asNext
+            ? t('deals.next', { name: date.name, date: when })
+            : t('deals.date', { name: date.name, date: when });
+    };
 }
 
 /**

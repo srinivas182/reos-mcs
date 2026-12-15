@@ -33,5 +33,7 @@ it('checks each role by what it does', function () {
     expect($compose)
         ->toContain('http://127.0.0.1:8000/up')
         ->toContain("fsockopen('127.0.0.1', 8080)")
-        ->and(substr_count($compose, 'healthcheck: { disable: true }'))->toBe(2);
+        // The worker, the background worker (S23.5) and the scheduler are checked by what they do.
+        ->toContain('QUEUES: connections,content,bulk')
+        ->and(substr_count($compose, 'healthcheck: { disable: true }'))->toBe(3);
 });

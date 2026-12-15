@@ -1703,7 +1703,10 @@
       "readCalendar": "Ver los eventos de su calendario",
       "never": "RealPod nunca cambia ni elimina sus eventos.",
       "allow": "Permitir",
-      "deny": "No permitir"
+      "deny": "No permitir",
+      "readContacts": "Ver sus contactos, clientes potenciales y operaciones",
+      "readData": "Ver sus datos en {{tool}}",
+      "neverRecords": "RealPod nunca elimina sus registros en la herramienta."
     },
     "alert": {
       "label": "Conexiones que dejaron de sincronizarse",
@@ -3655,7 +3658,8 @@
       "fairHousing": "Describa la vivienda, no a quién debería vivir en ella.",
       "unclear": "Revise que este texto describa la vivienda y no a quién debería vivir en ella.",
       "banned": "Quite la frase que su agencia inmobiliaria no permite.",
-      "unlicensed": "Hasta que su licencia esté activa, no ofrezca servicios: nada de listados, precios, \"llámeme\" ni invitaciones a una agencia inmobiliaria."
+      "unlicensed": "Hasta que su licencia esté activa, no ofrezca servicios: nada de listados, precios, \"llámeme\" ni invitaciones a una agencia inmobiliaria.",
+      "referralPay": "No ofrezca a los agentes dinero ni recompensas por enviarle clientes."
     },
     "blocked": {
       "broker": "Agregue el nombre de su bróker antes de publicar ({{citation}}).",
@@ -3667,7 +3671,8 @@
       "fair_housing": "\"{{phrase}}\" habla de quién debería vivir ahí, no de la vivienda ({{citation}}).",
       "unclear": "Revise \"{{phrase}}\" ({{citation}}).",
       "banned": "\"{{phrase}}\" es una frase que su agencia inmobiliaria no permite.",
-      "unlicensed": "\"{{phrase}}\" ofrece servicios de bienes raíces antes de que su licencia esté activa ({{citation}})."
+      "unlicensed": "\"{{phrase}}\" ofrece servicios de bienes raíces antes de que su licencia esté activa ({{citation}}).",
+      "referral_pay": "\"{{phrase}}\" ofrece a los agentes un pago por clientes, algo que la ley federal no permite ({{citation}})."
     },
     "review": "Revise este texto: {{phrases}}. Está bien si describe la vivienda y no a quién debería vivir en ella.",
     "check": "Revisar antes de enviar",
@@ -3693,7 +3698,8 @@
       "fair_housing": "Lenguaje de vivienda justa",
       "unclear": "Texto por revisar",
       "banned": "Frases que su agencia inmobiliaria no permite",
-      "unlicensed": "Publicidad de servicios antes de la licencia"
+      "unlicensed": "Publicidad de servicios antes de la licencia",
+      "referral_pay": "Pagos por referidos (RESPA)"
     },
     "share": "Compartir el enlace",
     "pageWaiting": "Su página espera la aprobación de su bróker. Se publica en cuanto la apruebe.",
@@ -4868,6 +4874,11 @@
       },
       "agent": {
         "core": "Herramientas para agentes"
+      },
+      "provider": {
+        "basic": "Plan de proveedor: Listado",
+        "pro": "Plan de proveedor: Pro",
+        "premium": "Plan de proveedor: Socio"
       }
     },
     "receipt": {
@@ -4961,7 +4972,7 @@
         "refunded": "Reembolsado"
       },
       "sponsorPays": "{{sponsor}} paga una parte",
-      "noOrdersBody": "Aquí aparecen los recibos de todo lo que compre en realpod.app."
+      "noOrdersBody": "Aquí aparecen los recibos de lo que compre."
     },
     "locked": {
       "title": "Forma parte de un plan",
@@ -7039,7 +7050,9 @@
         "undo": "Deshacer importación",
         "undoLabel": "Deshacer {{name}}",
         "imported": "{{new}} nuevos, {{merged}} unidos, {{skipped}} omitidos",
-        "undone": "Deshecha"
+        "undone": "Deshecha",
+        "queued": "Importando…",
+        "failed": "No se importó. Vuelva a subir el archivo para intentarlo de nuevo."
       },
       "started": "Importando. Sus contactos aparecerán en un momento.",
       "undone": "Importación deshecha. Se quitaron las personas que solo estaban en ese archivo.",
@@ -7051,7 +7064,8 @@
         "state": "Esa importación ya se hizo.",
         "infected": "Ese archivo parece inseguro, así que se eliminó.",
         "scanner": "En este momento no podemos revisar los archivos en busca de virus. Inténtelo de nuevo en unos minutos."
-      }
+      },
+      "done": "Importación lista. Sus contactos están en Contactos y aparecen en Importaciones anteriores."
     },
     "crms": {
       "title": "Si usa dos CRM",
@@ -7464,7 +7478,9 @@
       "showAnswer": "Ver la respuesta",
       "whyQuestion": "Pregunta: :question ¿Por qué “:answer” es la respuesta correcta?",
       "askWhy": "Preguntar por qué",
-      "noWhy": "Todavía no hay una lección disponible para usted que cubra esta pregunta."
+      "noWhy": "Todavía no hay una lección disponible para usted que cubra esta pregunta.",
+      "unanswered_one": "1 sin responder, no cuenta",
+      "unanswered_other": "{{count}} sin responder, no cuentan"
     },
     "tasks": {
       "diagnostic": "Hacer el diagnóstico de Texas",
@@ -8285,7 +8301,10 @@
         "infected": "Eliminado: se encontró un virus"
       }
     },
-    "listings": "Mis listados"
+    "listings": "Mis listados",
+    "date": "{{name}}, {{date}}",
+    "ago_one": "hace {{count}} día",
+    "ago_other": "hace {{count}} días"
   },
   "bookings": {
     "title": "Reservar un instructor",
@@ -8903,7 +8922,11 @@
     "empty": "Aún no hay mentores aceptando reservas",
     "emptyBody": "Cuando los mentores de {{brokerage}} abran su horario, aparecerán aquí.",
     "noBrokerage": "Únase a una correduría para ver sus mentores",
-    "noBrokerageBody": "Los mentores son de su propia correduría. Los instructores del examen siguen disponibles para preguntas de CE."
+    "noBrokerageBody": "Los mentores son de su propia correduría. Los instructores del examen siguen disponibles para preguntas de CE.",
+    "goals": "Metas con su mentor",
+    "goalFrom": "De {{name}}",
+    "goalDue": "Vence el {{date}}",
+    "goalDone": "Hecha"
   },
   "listings": {
     "title": "Mis listados",
@@ -10929,7 +10952,13 @@
       "everyone": "Todos en la agencia",
       "teamOnly": "Equipo: {{team}}",
       "askBroker": "Para iniciar una campaña para su equipo, pida a su bróker designado el permiso Organizar campañas de bono.",
-      "endedEarly": "Terminada antes, el {{date}}: se dieron {{spent}} de {{budget}} puntos"
+      "endedEarly": "Terminada antes, el {{date}}: se dieron {{spent}} de {{budget}} puntos",
+      "calledOff": "Cancelada antes de empezar: no se dieron puntos",
+      "calledOffBadge": "Cancelada",
+      "endConfirm": "¿Terminar esta campaña ahora? Los puntos extra se detienen hoy y no se puede deshacer.",
+      "endConfirmFuture": "¿Cancelar esta campaña? No empezará y no se puede deshacer.",
+      "keep": "Mantenerla",
+      "endNow": "Terminar campaña"
     },
     "admin": {
       "title": "Puntos",
@@ -12419,16 +12448,16 @@
     "notifyTitle": "{{agent}} le compartió un expediente",
     "notifyBody": "{{property}} estará en Mis expedientes hasta el cierre.",
     "errors": {
-      "notConnected": "Comparta con un coordinador de transacciones con quien esté conectado.",
+      "notConnected": "Comparta con un proveedor con quien esté conectado.",
       "closed": "Esta operación está cerrada, así que no se puede compartir.",
       "messagesOff": "El agente no activó los mensajes para este expediente.",
       "onReos": "Ese coordinador está en RealPod: elíjalo de la lista."
     },
     "share": {
-      "title": "Coordinador de transacciones",
-      "purpose": "Comparta esta operación con su coordinador. Verá solo lo que usted active, y el acceso termina al cierre.",
-      "coordinator": "Coordinador",
-      "choose": "Elija un coordinador",
+      "title": "Compartir con un proveedor",
+      "purpose": "Comparta esta operación con un coordinador, prestamista u otro proveedor con quien trabaje. Solo ve lo que usted active, y el acceso termina al cierre.",
+      "coordinator": "Proveedor",
+      "choose": "Elija un proveedor",
       "parts": {
         "dates": "Fechas clave",
         "documents": "Documentos",
@@ -12448,8 +12477,8 @@
         "removed": "El acceso terminó: se quitó",
         "declined": "Su bróker lo devolvió"
       },
-      "none": "Aún no hay coordinadores",
-      "noneHint": "Conéctese con un coordinador de transacciones en Proveedores de servicios y luego comparta operaciones con él aquí.",
+      "none": "Aún no tiene proveedores conectados",
+      "noneHint": "Conéctese con un coordinador, prestamista o compañía de títulos en Proveedores de servicios y luego comparta operaciones con ellos aquí.",
       "closedNote": "Las operaciones cerradas o canceladas no se pueden compartir.",
       "pending": "Esperando la aprobación de su bróker",
       "note": "Nota de su bróker: {{note}}",
@@ -12961,14 +12990,14 @@
     "saved": "Configuración guardada.",
     "shares": {
       "title": "La parte de cada instructor",
-      "purpose": "Acuerde con un instructor una parte distinta de las sesiones pagadas. Los demás reciben el {{percent}}% de la escuela. Un cambio se aplica desde la próxima venta.",
+      "purpose": "Acuerde con un instructor una parte distinta de las sesiones pagadas. Los demás reciben la parte habitual para instructores de la escuela, el {{percent}}%. Un cambio se aplica desde la próxima venta.",
       "none": "Todavía no hay instructores",
       "noneHint": "Aquí aparecen los instructores que invite.",
-      "usesDefault": "La parte de la escuela: {{percent}}%",
+      "usesDefault": "Parte habitual del instructor: {{percent}}%",
       "own": "Su propia parte: {{percent}}%",
       "label": "Parte de {{name}} (%)",
       "save": "Guardar la parte",
-      "reset": "Usar la parte de la escuela",
+      "reset": "Usar la parte habitual del instructor",
       "saved": "Parte guardada."
     }
   },

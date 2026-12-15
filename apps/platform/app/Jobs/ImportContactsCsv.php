@@ -49,4 +49,10 @@ final class ImportContactsCsv implements FairlyQueued, ShouldQueue
     {
         $imports->run($this->importId);
     }
+
+    /** Out of attempts: the import shows as not imported instead of importing forever. */
+    public function failed(?\Throwable $e): void
+    {
+        app(CsvImports::class)->failed($this->importId);
+    }
 }

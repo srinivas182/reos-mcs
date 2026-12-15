@@ -37,7 +37,7 @@ use Illuminate\Validation\ValidationException;
  * @phpstan-type Attempt array{id: int, kind: string, mode: string, topic: string|null, challenge: string|null, total: int, answered: int, started_at: string, ends_at: string|null, seconds_left: int|null, submitted: bool, paused: bool, section: array{index: int, of: int, portion: string, minutes: int, questions: int}|null, questions: list<Question>}
  * @phpstan-type TopicScore array{topic: string, correct: int, total: int, percent: int, weight: int}
  * @phpstan-type PortionScore array{portion: string, correct: int, total: int, pass: int, passed: bool, percent: int, previous: int|null, seconds: int, pace: int}
- * @phpstan-type Results array{id: int, kind: string, mode: string, challenge: string|null, score: int, correct: int, total: int, pass_line: int, passed: bool|null, previous: int|null, seconds: int, portions: list<PortionScore>, timing: array{seconds_per_question: int, pace: int}|null, topics: list<TopicScore>, weakest: list<string>, strongest: list<string>, review: list<array{id: int, n: int, topic: string, portion: string, prompt: string, options: list<string>, choice: int|null, right: int, correct: bool, scored: bool, explanation: string, source: string, lesson: array{id: int, seconds: int|null}|null, math: string|null}>}
+ * @phpstan-type Results array{id: int, kind: string, mode: string, challenge: string|null, score: int, correct: int, total: int, unanswered: int, pass_line: int, passed: bool|null, previous: int|null, seconds: int, portions: list<PortionScore>, timing: array{seconds_per_question: int, pace: int}|null, topics: list<TopicScore>, weakest: list<string>, strongest: list<string>, review: list<array{id: int, n: int, topic: string, portion: string, prompt: string, options: list<string>, choice: int|null, right: int, correct: bool, scored: bool, explanation: string, source: string, lesson: array{id: int, seconds: int|null}|null, math: string|null}>}
  */
 final readonly class Tests
 {
@@ -446,11 +446,14 @@ final readonly class Tests
             $answeredCount += $section['count'];
         }
 
-        $scoredTotal = $attempt->sections === null ? $attempt->total : array_sum(array_column($portions, 'total'));
+        // Practice counts only what was answered (S23.4, B012): the results say how many were left.
+        $practice = in_array($attempt->kind, [TestAttempt::TOPIC, TestAttempt::DRILL, TestAttempt::RETEST, TestAttempt::CHALLENGE], true);
+        $answeredTotal = (int) array_sum(array_column($attempt->by_topic ?? [], 'total'));
+        $scoredTotal = $attempt->sections !== null ? array_sum(array_column($portions, 'total')) : ($practice ? $answeredTotal : $attempt->total);
         $passLine = $portions === [] ? self::PASS : (int) round(100 * array_sum(array_column($portions, 'pass')) / max(1, $scoredTotal));
 
         return [
-            'id' => $attempt->id, 'kind' => $attempt->kind, 'mode' => $attempt->mode, 'challenge' => $attempt->challenge?->uuid, 'score' => $attempt->score ?? 0, 'correct' => $attempt->correct ?? 0, 'total' => $scoredTotal, 'pass_line' => $passLine,
+            'id' => $attempt->id, 'kind' => $attempt->kind, 'mode' => $attempt->mode, 'challenge' => $attempt->challenge?->uuid, 'score' => $attempt->score ?? 0, 'correct' => $attempt->correct ?? 0, 'total' => $scoredTotal, 'unanswered' => $practice ? max(0, $attempt->total - $answeredTotal) : 0, 'pass_line' => $passLine,
             'passed' => $portions === [] ? null : ! in_array(false, array_column($portions, 'passed'), true),
             'previous' => $earlier?->score,
             'seconds' => (int) $attempt->started_at->diffInSeconds($end),
@@ -643,7 +646,7 @@ final readonly class Tests
             return is_string($title) ? ['id' => (int) $from, 'title' => $title, 'seconds' => null] : null;
         }
 
-        $hit = $this->knowledge->search($prompt, [$state ?? 'TX'], $language, 1)[0] ?? null;
+        $hit = $this->knowledge->search(KnowledgeSearch::anyOf($prompt, $question->topic->value === 'math' ? null : $question->topic->value), [$state ?? 'TX'], $language, 1)[0] ?? null;
 
         return $hit === null ? null : ['id' => $hit->lessonId, 'title' => $hit->lessonTitle, 'seconds' => $hit->seconds];
     }

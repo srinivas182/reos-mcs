@@ -92,6 +92,7 @@ export type Results = {
     score: number;
     correct: number;
     total: number;
+    unanswered?: number;
     pass_line: number;
     /** Both portions passed (portion tests and simulations only). */
     passed: boolean | null;

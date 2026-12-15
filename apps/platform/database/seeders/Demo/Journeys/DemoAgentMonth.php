@@ -130,8 +130,10 @@ final readonly class DemoAgentMonth
             ]));
         }
 
-        $saturday = $today->next(CarbonImmutable::SATURDAY);
-        $this->openHouses->start($james, '2418 Willow Bend Dr', 'Katy', $saturday->setTime(12, 0)->utc(), $saturday->setTime(15, 0)->utc());
+        // The same time as the open house the MLS lists for it (SimulatedMls: in three days, 1 to 4 PM),
+        // so My listings and Open houses agree (S23.5 B083).
+        $day = $today->addDays(3);
+        $this->openHouses->start($james, '2418 Willow Bend Dr', 'Katy', $day->setTime(13, 0)->utc(), $day->setTime(16, 0)->utc());
     }
 
     private function referrals(User $james): void

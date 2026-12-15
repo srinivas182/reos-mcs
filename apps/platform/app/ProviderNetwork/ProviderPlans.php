@@ -12,6 +12,8 @@ use App\Models\Price;
 use App\Models\Product;
 use App\Models\ProviderCategory;
 use App\Models\ProviderCategoryPrice;
+use App\Models\ProviderProfile;
+use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -65,6 +67,33 @@ final readonly class ProviderPlans
         return $plans;
     }
 
+    /**
+     * A provider's plans on Plan and billing (S23.5 B096): their own category's Listed, Pro and Partner
+     * prices, the same as when joining. Null when the person has no provider category yet.
+     *
+     * @return list<Price>|null
+     */
+    public function pricesFor(User $user, string $state): ?array
+    {
+        $category = ProviderProfile::query()->where('user_id', $user->id)->with('category')->first()?->category;
+
+        if ($category === null) {
+            return null;
+        }
+
+        $prices = [];
+
+        foreach (ProviderCategory::TIERS as $tier) {
+            $price = $this->price($category, $tier, $state);
+
+            if ($price !== null) {
+                $prices[] = $price->load('product');
+            }
+        }
+
+        return $prices;
+    }
+
     /** The checkout price for a plan, made or brought in step with the admin's price. */
     public function price(ProviderCategory $category, string $tier, string $state): ?Price
     {
@@ -77,7 +106,7 @@ final readonly class ProviderPlans
         return DB::transaction(function () use ($category, $tier, $state, $row): Price {
             $product = Product::query()->firstOrCreate(['key' => "provider-{$category->key}-{$tier}"], [
                 'name' => $category->name.' · '.ucfirst(self::tierName($tier)), 'kind' => ProductKind::Plan, 'buyer' => Buyer::Provider,
-                'status' => ProductStatus::Live, 'includes' => [], 'features' => [],
+                'status' => ProductStatus::Live, 'includes' => [], 'features' => ['provider.'.$tier],
             ]);
             $current = Price::query()->where('product_id', $product->id)->where('state_code', $state)->current()->first();
 

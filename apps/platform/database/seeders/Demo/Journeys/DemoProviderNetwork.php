@@ -7,7 +7,7 @@ namespace Database\Seeders\Demo\Journeys;
 use App\Billing\Entitlements;
 use App\Billing\EntitlementSource;
 use App\Communities\Communities;
-use App\Models\Product;
+use App\Models\ProviderCategory;
 use App\Models\ProviderLicence;
 use App\Models\ProviderProfile;
 use App\Models\ProviderRequest;
@@ -16,6 +16,7 @@ use App\Models\User;
 use App\ProviderNetwork\NetworkRules;
 use App\ProviderNetwork\ProviderJoining;
 use App\ProviderNetwork\ProviderOnboarding;
+use App\ProviderNetwork\ProviderPlans;
 use App\ProviderNetwork\ProviderProfiles;
 use Carbon\CarbonImmutable;
 use Database\Seeders\Demo\Personas;
@@ -39,6 +40,7 @@ final readonly class DemoProviderNetwork
         private ProviderProfiles $profiles,
         private Entitlements $entitlements,
         private Communities $communities,
+        private ProviderPlans $plans,
     ) {}
 
     public function seed(): void
@@ -61,7 +63,9 @@ final readonly class DemoProviderNetwork
             $this->onboarding->addArea($ana, 'city', 'Houston', null, null);
             $this->onboarding->addArea($ana, 'zip', null, '77494', null);
 
-            $pro = Product::query()->where('key', 'provider-pro')->first();
+            // Her own category's Pro plan, priced as on Join and Plan and billing (S23.5 B096).
+            $category = ProviderCategory::query()->where('key', 'loan-officer')->first();
+            $pro = $category === null ? null : $this->plans->price($category, 'pro', 'TX')?->product;
 
             if ($pro !== null) {
                 $this->entitlements->grant($ana, ['provider.pro'], EntitlementSource::Admin, null, 'TX');

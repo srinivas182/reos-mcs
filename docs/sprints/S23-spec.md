@@ -303,3 +303,48 @@ No layout changes:
 - **Broker:** sidebar, Virtual broker, Bring in your agents, Rewards, Approvals, Integrations, CE compliance.
 - **Agent:** Connections.
 - **School:** CE reporting, the sales export.
+
+## S23.5 QA round 3 (15 December retest: Lakshmi B083–B099, Usha B011/B012/B024)
+
+### As built
+- **B095 (RESPA):** a new `referral_pay` rule (12 U.S.C. §2607(a)) blocks provider profiles that offer agents money or rewards for clients ("$200 for every client you send", "referral fee", "kickback", and Spanish equivalents). Every provider save still goes through the wording check; a blocked draft is kept and agents see the last version that passed.
+- **B094:** Wrap-ups to send open a wrap-up dialog (summary and action items from the shared notes, editable) that sends to the mentee's to-dos. There is a new web route `bookings.wrap-up`.
+- **B093:** the demo's upcoming session between Dana and James is a booking, so the mentor workspace lists it.
+- **B097:** the agent's Mentors page lists goals set with a mentor (they're also to-dos). The mentor's private notes stay hidden.
+- **B098:** a deal can be shared with any connected provider (lender, title, inspector), not only coordinators, using the same switches.
+- **B099:** the deal's dates list shows "Inspection, Dec 13 (2 days ago)". Only the next date to come is labeled "Next".
+- **B091:** the demo lesson is authored by the school administrator (Paul), so only he gets Rachel's send-back.
+- **B092:** a smart drill that was already started names its own topics on the card.
+- **B096:** Plan and billing shows a provider their own category's Listed, Pro and Partner prices, the same as Join. Plan names are readable. The generic provider products are gone. The receipts empty state no longer talks about lessons.
+- **B084:** the Contracts for new agents certificate shows 4 hours. James's wallet lists Legal Update I once (from his association; February is now Legal Update II).
+- **B086:** ending a campaign asks first. A campaign called off before it starts reads "Called off".
+- **B087:** the demo sign-in asks for what the tool holds: contacts and leads for a CRM, events for a calendar.
+- **B089:** the school's default share is described as the usual instructor share.
+- **B090 / B088 / B010:** until someone picks a time zone, their account follows the browser's zone (`FollowBrowserTimezone`, `notification_settings.timezone_chosen`). Quiet hours, notifications, Today and appointments now use the person's own clock. The open house list, Today, booking slots, listing cards and the virtual broker's question and answer times show the zone's name.
+- **B083:** the demo open house at 2418 Willow Bend is at the time the MLS lists.
+- **B044:** imports of up to 200 rows run at once and are listed straight away. Larger ones show "Importing…" until done, or "Didn't import" when the job gives up.
+- **B065 / B044:** the preview runs a second worker for `connections,content,bulk`. Sync locks lapse after 15 minutes. A demo reset clears queued jobs and restarts the workers.
+- **B045:** "Get my review" shows why a recording is too short (at least 10 seconds and 20 words) instead of doing nothing.
+- **B040:** server-rendered public pages (the open-house sign-in) show the preview notice. **B085:** visitor checkboxes are labeled by their text.
+- **B073:** sizes always have a space ("370 B").
+- **B063:** pages waiting for approval show the wording checks, as posts do.
+- **B054:** CE compliance offers and assigns live CE, post-license and elective courses from RealPod, the brokerage and schools.
+- **B011 / B071:** lesson matches for a missed question use any of its key words, so a wrong answer finds a lesson to rewatch. "Finance" is labeled consistently.
+- **B012:** practice results count only answered questions and say how many were left blank.
+- **B024:** the study plan schedules only lessons in the learner's language.
+- **B002:** lesson 6.3 has its video.
+- **B005:** the practice-score moment uses the score the results page shows, so Sofia's 82% simulation can be posted.
+- **B047:** the data file shows the request as done, and the demo's sales go to three different students.
+
+### Tests
+- `ProviderProfileTest` (RESPA block), `CoordinatorAccessTest` (any connected provider), `DefaultCrmAndImportTest` (at once, queued, failed), `FollowBrowserTimezoneTest`, `CandidateStartTest` (unanswered), `DemoJourneysTest` (15 December round), `PreviewKitTest` (background worker).
+- Web: `wrap-up-dialog.test.tsx`, `file-size.test.ts`, updated `coordinators`, `school`, `rewards` tests and the Campaigns story.
+
+### Journey screens
+- **Mentor:** Mentor workspace (screen 22), Wrap-ups to send opening the wrap-up (screen 27).
+- **Agent:** Your mentors (f04) with goals, the deal's dates and Share with a provider, Contacts › Import, Video practice.
+- **Provider:** Profile builder, Plan and billing.
+- **Broker:** Approvals (page detail), Rewards campaigns.
+- **School:** School settings, instructor shares.
+- **Public:** the open-house sign-in page.
+These are web screens with the existing shell and page header. The mobile journeys are unchanged.

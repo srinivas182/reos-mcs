@@ -136,10 +136,8 @@ final readonly class StudyPlans
         $language = $user->locale->value;
 
         foreach ($courses as $course) {
-            // Only lessons in the language they learn in (S23.4, B024); a course with none in it keeps all of its lessons.
-            $own = array_filter($course['lessons'], static fn (array $l): bool => $l['language'] === $language);
-
-            foreach ($own === [] ? $course['lessons'] : $own as $lesson) {
+            // Only lessons in the language they learn in (S23.4, B024): a Spanish course isn't planned for someone learning in English.
+            foreach (array_filter($course['lessons'], static fn (array $l): bool => $l['language'] === $language) as $lesson) {
                 if ($lesson['locked'] || $lesson['done']) {
                     continue;
                 }

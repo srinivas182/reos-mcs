@@ -18,6 +18,7 @@ use App\Services\Audit\AuditLogger;
 use App\Services\StateRules\CeRequirements;
 use App\Tenancy\Tenancy;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -80,10 +81,7 @@ final readonly class CeCompliance
             'brokerage' => $brokerage->name, 'scope' => $team === null ? 'brokerage' : 'team', 'team' => $team?->name,
             'counts' => ['agents' => count($rows), 'due' => count(array_filter($rows, static fn (array $r): bool => in_array($r['status'], self::DUE, true))), 'done' => count(array_filter($rows, static fn (array $r): bool => $r['status'] === 'done'))],
             'rows' => $rows,
-            'courses' => array_values(Course::query()->where('status', CourseStatus::Live)->whereIn('type', [CourseType::Ce, CourseType::Qualifying, CourseType::Elective])
-                // REOS's, the brokerage's own, and live courses from Texas schools (S23.4, B054).
-                ->where(static fn ($q) => $q->whereNull('organisation_id')->orWhere('organisation_id', $brokerage->id)
-                    ->orWhereIn('organisation_id', Organisation::query()->where('type', OrganisationType::School->value)->select('id')))->orderBy('title')->limit(200)->get(['id', 'title', 'type', 'hours'])
+            'courses' => array_values(self::assignable($brokerage)->orderBy('title')->limit(200)->get(['id', 'title', 'type', 'hours'])
                 ->map(static fn (Course $c): array => ['id' => $c->id, 'title' => $c->title, 'type' => $c->type->value, 'hours' => $c->hours])->all()),
         ];
     }
@@ -139,7 +137,7 @@ final readonly class CeCompliance
     {
         $today ??= CarbonImmutable::today();
         [$brokerage, $team] = $this->place($user);
-        $course = Course::query()->where('status', CourseStatus::Live)->where(static fn ($q) => $q->whereNull('organisation_id')->orWhere('organisation_id', $brokerage->id))->find($courseId)
+        $course = self::assignable($brokerage)->find($courseId)
             ?? throw ValidationException::withMessages(['course' => __('brokerage.ce.assign.errors.course')]);
         $mine = $this->oversight->agents($brokerage, $team)->keyBy('id');
         $context = $this->context($mine, $brokerage);
@@ -260,5 +258,20 @@ final readonly class CeCompliance
             'reminded_at' => is_string($reminded) ? CarbonImmutable::parse($reminded)->toIso8601String() : null,
             'assignments' => $context['assignments'][$agent->id] ?? [],
         ];
+    }
+
+    /**
+     * The courses a brokerage can assign (S23.4, S23.5, B054): live courses
+     * for licensed agents (CE, post-license, electives, not pre-license),
+     * from REOS, the brokerage itself and Texas schools. The list and the
+     * assignment check use the same rule.
+     *
+     * @return Builder<Course>
+     */
+    private static function assignable(Organisation $brokerage): Builder
+    {
+        return Course::query()->where('status', CourseStatus::Live)->whereIn('type', [CourseType::Ce, CourseType::PostLicence, CourseType::Elective])
+            ->where(static fn ($q) => $q->whereNull('organisation_id')->orWhere('organisation_id', $brokerage->id)
+                ->orWhereIn('organisation_id', Organisation::query()->where('type', OrganisationType::School->value)->select('id')));
     }
 }

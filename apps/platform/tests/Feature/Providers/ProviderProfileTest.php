@@ -81,6 +81,19 @@ describe('the provider profile (B15.3)', function () {
         expect(AuditEvent::query()->where('action', 'provider.profile_blocked')->count())->toBe(1);
     });
 
+    it('blocks a bio that offers agents money for clients (RESPA, S23.5 B095)', function () {
+        $this->actingAs($this->maya)->putJson('/api/v1/provider/profile/builder', $this->profileBody)->assertOk();
+
+        foreach (['I’ll pay you $200 for every client you send.', 'Referral fees paid on every closing.', 'Le pago $100 por cada cliente que me envíe.'] as $bio) {
+            $blocked = $this->putJson('/api/v1/provider/profile/builder', [...$this->profileBody, 'bio' => $bio])->assertOk()->json('data');
+            expect(array_column($blocked['issues'], 'code'))->toBe(['referral_pay'])
+                ->and($blocked['issues'][0]['severity'])->toBe('block')
+                ->and($blocked['issues'][0]['citation'])->toBe('12 U.S.C. §2607(a)');
+        }
+
+        $this->actingAs($this->james)->getJson("/api/v1/providers/{$this->profile->id}")->assertJsonPath('data.bio', $this->profileBody['bio']);
+    });
+
     it('writes a bio in English and Spanish', function () {
         $this->profile->forceFill(['services' => ['FHA loans', 'VA loans'], 'response_hours' => 2])->save();
         $draft = $this->actingAs($this->maya)->postJson('/api/v1/provider/profile/bio')->assertOk()->json('data');

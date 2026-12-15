@@ -311,7 +311,7 @@ final readonly class InstructorInsights
             if (! $question instanceof QuizQuestion || $question->topic->value !== $topic) {
                 continue;
             }
-            foreach ($this->knowledge->search($question->in('en')['question'], null, null, 10, false) as $hit) {
+            foreach ($this->knowledge->search(KnowledgeSearch::anyOf($question->in('en')['question'], $topic === 'math' ? null : $topic), null, null, 20, false) as $hit) {
                 if (in_array($hit->lessonId, $ids, true)) {
                     return ['id' => $hit->lessonId, 'title' => $hit->lessonTitle];
                 }

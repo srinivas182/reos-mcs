@@ -15,6 +15,8 @@ use App\Models\Organisation;
 use App\Models\Price;
 use App\Models\Product;
 use App\Models\User;
+use Database\Seeders\Demo\Journeys\DemoCast;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 /**
@@ -56,7 +58,13 @@ final readonly class DemoPayouts
 
         $exam = $products->firstWhere('key', 'texas-exam-prep') ?? $complete;
 
-        // Three demo sales this month (no real money), already paid.
+        // Three demo sales this month (no real money), already paid: Sofia's package, then two classmates'
+        // (made here as the cast makes them), so nobody has the same package twice (S23.5, B047).
+        $classmate = static fn (string $name): User => User::query()->firstOrCreate(['email' => DemoCast::email($name, DemoCast::LEARNER_DOMAIN)], [
+            'name' => $name, 'password' => Hash::make(Str::random(40)), 'email_verified_at' => now(),
+        ]);
+        $buyers = [1 => $buyer, 2 => $classmate('Jordan Lee'), 3 => $classmate('Camila Ortiz')];
+
         foreach (range(1, 3) as $n) {
             $price = Price::query()->where('product_id', $n === 3 ? $exam->id : $complete->id)->current()->first();
 
@@ -68,7 +76,7 @@ final readonly class DemoPayouts
             $charge = $price->amount_cents - $discount;
             $tax = intdiv($charge * 825 + 5000, 10000);
             $order = Order::query()->create([
-                'uuid' => (string) Str::uuid(), 'user_id' => $buyer->id, 'product_id' => $price->product_id, 'price_id' => $price->id,
+                'uuid' => (string) Str::uuid(), 'user_id' => $buyers[$n]->id, 'product_id' => $price->product_id, 'price_id' => $price->id,
                 'state_code' => $price->state_code, 'amount_cents' => $price->amount_cents, 'discount_cents' => $discount, 'tax_cents' => $tax,
                 'total_cents' => $charge + $tax, 'status' => OrderStatus::Paid, 'gateway' => 'stripe', 'environment' => 'simulator',
                 'gateway_session_id' => 'demo_payout_'.$n, 'paid_at' => now()->startOfMonth()->addDays($n),

@@ -96,10 +96,7 @@ describe('Coordinators (B17.1)', () => {
             />,
         );
 
-        await userEvent.selectOptions(
-            screen.getByLabelText('Coordinator'),
-            '41',
-        );
+        await userEvent.selectOptions(screen.getByLabelText('Provider'), '41');
         await userEvent.click(
             screen.getByRole('button', { name: 'Share deal' }),
         );
@@ -139,10 +136,7 @@ describe('Coordinators (B17.1)', () => {
             ),
         ).toBeInTheDocument();
 
-        await userEvent.selectOptions(
-            screen.getByLabelText('Coordinator'),
-            '41',
-        );
+        await userEvent.selectOptions(screen.getByLabelText('Provider'), '41');
         await userEvent.click(
             screen.getByRole('button', { name: 'Share deal' }),
         );
@@ -208,7 +202,9 @@ describe('Coordinators (B17.1)', () => {
                 initial={{ coordinators: [], approval: false, shares: [] }}
             />,
         );
-        expect(screen.getByText('No coordinators yet')).toBeInTheDocument();
+        expect(
+            screen.getByText('No connected providers yet'),
+        ).toBeInTheDocument();
         unmount();
         render(
             <SharePanel routes={routes} closed initial={dealCoordinators} />,

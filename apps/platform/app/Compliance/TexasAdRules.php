@@ -26,6 +26,8 @@ final class TexasAdRules
 
     private const FHA = 'https://www.law.cornell.edu/uscode/text/42/3604';
 
+    private const RESPA_8 = 'https://www.law.cornell.edu/uscode/text/12/2607';
+
     private const OCC_1101_351 = 'https://statutes.capitol.texas.gov/Docs/OC/htm/OC.1101.htm#1101.351';
 
     /** What a candidate can't say before their license is active: offering services, listings, prices, solicitation. */
@@ -86,6 +88,8 @@ final class TexasAdRules
             // Before the license is active, no service advertising: no listings, prices, "call me to buy or sell" or
             // brokerage solicitation (Tex. Occ. Code §1101.351). "Future agent" wording is fine (B13.3).
             new Rule('unlicensed', 'Tex. Occ. Code §1101.351', self::OCC_1101_351, self::ADS, 'block', 'compliance.fix.unlicensed'),
+            // A provider may not pay or reward agents for sending clients (RESPA §8, S23.5 B095).
+            new Rule('referral_pay', '12 U.S.C. §2607(a)', self::RESPA_8, ['provider'], 'block', 'compliance.fix.referralPay'),
             // The brokerage's own banned phrases (B12.1; every channel from B13.2).
             new Rule('banned', 'brokerage', '', self::WITH_PROVIDER, 'block', 'compliance.fix.banned'),
         ];
@@ -101,6 +105,21 @@ final class TexasAdRules
 
         throw new \InvalidArgumentException("Unknown compliance rule {$code}.");
     }
+
+    /**
+     * Offers to pay agents for clients (RESPA §8): "$200 for every client you send", "referral fee",
+     * "kickback", in English and Spanish. Matched on lower-case text.
+     */
+    public const REFERRAL_PAY = [
+        '/\\b(referral|finder[\'’]?s|per[- ]lead)\\s+(fees?|bonus(es)?|payments?|rewards?|commissions?)\\b/u',
+        '/\\bkick-?backs?\\b/u',
+        '/\\b(i|we)([\'’]ll| will)?\\s+(pay|give|send|reward)\\s+(you|agents?)\\b[^.!?\\n]{0,60}\\b(for|per)\\s+(every|each|any)?\\s*(client|referral|lead|buyer|seller|deal|closing|loan|customer)s?\\b/u',
+        '/\\$\\s?\\d[\\d,]*(\\.\\d+)?[^.!?\\n]{0,40}\\b(per|for\\s+(every|each))\\s+(client|referral|lead|buyer|seller|deal|closing|loan|customer)s?\\b/u',
+        '/\\b(for|per)\\s+(every|each)\\s+(client|referral|lead|buyer|seller|customer)s?\\s+(you\\s+)?(send|refer)/u',
+        '/(comisi[oó]n|pago|tarifa|bono|recompensa)\\s+por\\s+(cada\\s+)?(referid[oa]s?|referencias?|recomendaci[oó]n(es)?)/u',
+        '/\\$\\s?\\d[\\d,]*[^.!?\\n]{0,40}por\\s+cada\\s+(cliente|referid[oa]|referencia|comprador|vendedor)/u',
+        '/(le|les)\\s+(pago|pagar[eé]|pagamos|daremos|doy)\\b[^.!?\\n]{0,60}por\\s+cada\\s+(cliente|referid[oa]|referencia)/u',
+    ];
 
     /** Words a team name may not use (§535.154(e)). */
     public const TEAM_WORDS = [

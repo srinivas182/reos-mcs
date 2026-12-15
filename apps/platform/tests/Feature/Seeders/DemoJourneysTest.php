@@ -3,11 +3,13 @@
 declare(strict_types=1);
 
 use App\Associations\AssociationMembers;
+use App\Brokerage\CeCompliance;
 use App\Brokerage\Oversight;
 use App\Connections\ConnectionStatus;
 use App\Content\CourseStatus;
 use App\Licences\Journey\BrokerOffers;
 use App\Mentoring\MentorWorkspace;
+use App\Mls\AgentPages;
 use App\Models\AssociationEvent;
 use App\Models\CeCompletion;
 use App\Models\CeReportLine;
@@ -16,17 +18,25 @@ use App\Models\Connection;
 use App\Models\Course;
 use App\Models\Deal;
 use App\Models\InstructorQuestion;
+use App\Models\Lesson;
+use App\Models\LessonVersion;
 use App\Models\MlsListing;
 use App\Models\OpenHouseVisit;
+use App\Models\Order;
 use App\Models\Organisation;
 use App\Models\PodMember;
+use App\Models\Product;
 use App\Models\ProviderProfile;
 use App\Models\ProviderReview;
+use App\Models\QuizQuestion;
 use App\Models\Referral;
 use App\Models\SessionOffer;
+use App\Models\TestAttempt;
 use App\Models\User;
 use App\Practice\Readiness;
+use App\Practice\StudyPlans;
 use App\Schools\SchoolSettings;
+use App\Studio\Celebrations\CandidateStudio;
 use App\Tenancy\Tenancy;
 use App\VirtualBroker\VirtualBroker;
 use Database\Seeders\Demo\Journeys\DemoCast;
@@ -149,4 +159,57 @@ it('matches the 14 December QA round in the demo data (S23.4b)', function () {
     // B032: the virtual broker answers from the manual.
     $answer = app(VirtualBroker::class)->ask($james, 'Can I post a listing before the seller signs?', null);
     expect($answer->sources)->not->toBe([])->and($answer->answer)->toContain('listing agreement');
+});
+
+it('fixes the 15 December QA round in the demo (S23.5)', function () {
+    $this->seed(DemoSeeder::class);
+    $sofia = User::query()->where('email', Personas::email('sofia.reyes'))->firstOrFail();
+
+    // B024: Sofia learns in English, so the Spanish course isn't in her plan.
+    $planned = array_column(app(StudyPlans::class)->queue($sofia), 'lesson');
+    expect(Lesson::query()->whereIn('id', $planned)->where('language', 'es')->exists())->toBeFalse();
+
+    // B011: a wrong agency answer points to an agency lesson.
+    $this->actingAs($sofia)->post('/practice/tests', ['kind' => 'topic', 'topic' => 'agency']);
+    $attempt = TestAttempt::query()->where('user_id', $sofia->id)->latest('id')->firstOrFail();
+    $question = QuizQuestion::query()->findOrFail($attempt->question_ids[0]);
+    $lesson = $this->putJson("/practice/attempts/{$attempt->id}/answers/{$question->id}", ['choice' => ($question->correct_option + 1) % 4])->json('data.feedback.lesson');
+    expect($lesson)->not->toBeNull();
+
+    $linda = User::query()->where('email', Personas::email('linda.park'))->firstOrFail();
+    $james = User::query()->where('email', Personas::email('james.miller'))->firstOrFail();
+
+    // B054: the school's live CE course can be assigned; pre-license courses aren't offered.
+    $ce = app(CeCompliance::class);
+    $courses = collect($ce->table($linda)['courses']);
+    expect($courses->pluck('type')->unique()->values()->all())->not->toContain('qualifying');
+    $contracts = Course::query()->where('slug', 'contracts-for-new-agents')->value('id');
+    expect($ce->assign($linda, $contracts, [$james->id], null)['assigned'])->toBe(1);
+
+    // B063: the broker sees "young families" flagged on Dev's waiting page.
+    $page = collect(app(AgentPages::class)->pending(DemoCast::org('Lone Star Realty')))->firstWhere('agent', 'Dev Patel');
+    expect(array_column($page['issues'], 'phrase'))->toContain('young families');
+
+    // B093: Dana's booked session with James is in her workspace.
+    $dana = User::query()->where('email', Personas::email('dana.brooks'))->firstOrFail();
+    $today = app(MentorWorkspace::class)->today($dana);
+    expect(array_column($today['upcoming'], 'topic'))->toContain('Listing presentation practice')
+        ->and(array_column($today['wrap_ups'], 'agent'))->toContain('Omar Haddad');
+
+    // B084: Contracts for new agents counts 4 hours; Legal Update I is in James's wallet once.
+    expect((float) CeCompletion::query()->where('user_id', $james->id)->where('course_code', 'contracts')->value('hours'))->toBe(4.0)
+        ->and(CeCompletion::query()->where('user_id', $james->id)->where('course_code', 'legal_update_1')->count())->toBe(1);
+
+    // B091: the demo lesson's author is the school's administrator, never a student.
+    $version = LessonVersion::query()->latest('id')->first();
+    expect($version?->created_by)->not->toBe($sofia->id);
+
+    // B005: Sofia's simulation score is a moment she can post.
+    expect(array_column(app(CandidateStudio::class)->moments($sofia), 'milestone'))->toContain('practice_score');
+
+    // B096: Ana's plan is her category's Pro plan; B047: nobody bought the same package twice.
+    $ana = User::query()->where('email', Personas::email('ana.ruiz'))->firstOrFail();
+    expect(ProviderProfile::query()->where('user_id', $ana->id)->value('tier'))->toBe('pro')
+        ->and(Product::query()->where('key', 'provider-pro')->exists())->toBeFalse()
+        ->and(Order::query()->where('user_id', $sofia->id)->count())->toBe(Order::query()->where('user_id', $sofia->id)->distinct()->count('product_id'));
 });

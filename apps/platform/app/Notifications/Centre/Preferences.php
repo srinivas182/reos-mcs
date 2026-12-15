@@ -91,10 +91,33 @@ final readonly class Preferences
             $settings->fill(['quiet_enabled' => $changes['quiet']['enabled'], 'quiet_start' => $changes['quiet']['start'], 'quiet_end' => $changes['quiet']['end']]);
         }
 
-        if (isset($changes['timezone'])) {
+        // A zone the person picks themselves stays; sending back the same zone isn't a choice.
+        if (isset($changes['timezone']) && $changes['timezone'] !== $settings->timezone) {
             $settings->timezone = $changes['timezone'];
+            $settings->timezone_chosen = true;
         }
 
+        $settings->save();
+        $this->centre->forget($user);
+    }
+
+    /**
+     * Times in the person's own zone (S23.5, B090): until they pick one, follow the zone their browser
+     * is in, so Today, reminders, quiet hours and notifications match the clock on their screen.
+     */
+    public function adopt(User $user, string $zone): void
+    {
+        if (! in_array($zone, timezone_identifiers_list(), true)) {
+            return;
+        }
+
+        $settings = $this->centre->settings($user);
+
+        if ($settings->timezone_chosen || $settings->timezone === $zone) {
+            return;
+        }
+
+        $settings->timezone = $zone;
         $settings->save();
         $this->centre->forget($user);
     }

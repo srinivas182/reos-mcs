@@ -124,6 +124,10 @@ describe('goals and rewards on the web (A13.3a)', () => {
         await userEvent.click(
             screen.getAllByRole('button', { name: 'End now' })[0],
         );
+        // Ending can't be undone, so it asks first (S23.5, B086).
+        await userEvent.click(
+            screen.getByRole('button', { name: 'End campaign' }),
+        );
         expect(post).toHaveBeenCalledWith(
             '/organisation/rewards/campaigns/3a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d/end',
             {},

@@ -59,8 +59,11 @@ jobs:
               "$SSH_USER@$SSH_HOST" "APP_DIR='$APP_DIR' bash -s" <<'REMOTE'
           set -euo pipefail
           cd "$APP_DIR/deploy/preview"
+          # Jobs queued for the old data would act on the new rows: drop them first (S23.5).
+          for q in urgent default billing connections content bulk; do docker compose exec -T web php artisan queue:clear redis --queue="$q" --force || true; done
           docker compose exec -T web php artisan migrate:fresh --seed --force
           docker compose exec -T web php artisan cache:clear
+          docker compose restart worker worker-background || true
           echo "The preview is back to the demo personas."
           REMOTE
 

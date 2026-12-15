@@ -39,6 +39,16 @@ services:
     command: ['worker']
     healthcheck: { disable: true }
 
+  # A second worker for background work: imports, tool syncs, content and bulk jobs
+  # (S23.5, B044/B065), so a busy default queue never holds them up.
+  worker-background:
+    <<: *app
+    command: ['worker']
+    environment:
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-*}
+      QUEUES: connections,content,bulk
+    healthcheck: { disable: true }
+
   scheduler:
     <<: *app
     command: ['scheduler']

@@ -45,7 +45,8 @@ final readonly class DemoLicences
         }
 
         foreach ([
-            ['Legal Update I: Laws, Rules and Forms', 'legal_update_1', 4, '2026-02-10'],
+            // Legal Update I comes from his association's class in November, so the wallet lists it once (S23.5, B084).
+            ['Legal Update II: Agency and Ethics', 'legal_update_2', 4, '2026-02-10'],
             ['Real estate contracts', 'contracts', 3, '2026-05-18'],
             ['Negotiating offers in a shifting market', null, 2, '2026-09-03'],
         ] as [$title, $code, $hours, $on]) {

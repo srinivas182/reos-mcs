@@ -676,9 +676,28 @@ function Detail({ item }: { item: ApprovalItem }) {
     }
 
     if (item.kind === 'page') {
+        const issues = issueList(d.issues);
+
         return (
             <div className="space-y-3">
                 <p className="text-base whitespace-pre-line">{text(d.bio)}</p>
+                {/* The wording checks, as for posts (S23.5, B063). */}
+                <div className="space-y-1">
+                    <h3 className="font-medium">
+                        {t('brokerage.approvals.issues')}
+                    </h3>
+                    {issues.length === 0 ? (
+                        <p className="text-base text-muted-foreground">
+                            {t('brokerage.approvals.noIssues')}
+                        </p>
+                    ) : (
+                        <ul className="list-disc space-y-1 pl-5 text-base">
+                            {issues.map((i) => (
+                                <li key={i}>{i}</li>
+                            ))}
+                        </ul>
+                    )}
+                </div>
                 {text(d.url) ? (
                     <a
                         href={text(d.url) ?? '#'}

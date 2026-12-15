@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Link, router } from '@inertiajs/react';
 import {
     CalendarClock,
     ClipboardCheck,
@@ -24,6 +24,7 @@ import type {
     ReviewRow,
     Signal,
 } from './types';
+import { WrapUpDialog } from './wrap-up-dialog';
 
 const tone: Record<Signal, string> = {
     quiet: 'bg-reos-tone-warning-bg text-reos-tone-warning-fg',
@@ -104,6 +105,11 @@ export function MentorTodayView({
     wrapUpHref?: (uuid: string) => string;
 }) {
     const { t, i18n } = useTranslation();
+    // The wrap-up being written (S23.5 B094), and who it last went to.
+    const [wrapping, setWrapping] = useState<
+        MentorTodayData['wrap_ups'][number] | null
+    >(null);
+    const [sentTo, setSentTo] = useState<string | null>(null);
 
     return (
         <div className="space-y-6">
@@ -173,6 +179,24 @@ export function MentorTodayView({
                             {t('mentoring.workspace.noWrapUps')}
                         </p>
                     ) : null}
+                    {sentTo ? (
+                        <p role="status" className="text-base">
+                            {t('mentoring.workspace.sent', { name: sentTo })}
+                        </p>
+                    ) : null}
+                    {wrapping ? (
+                        <WrapUpDialog
+                            booking={wrapping.uuid}
+                            mentee={wrapping.agent}
+                            topic={wrapping.topic}
+                            onClose={() => setWrapping(null)}
+                            onSent={() => {
+                                setSentTo(wrapping.agent);
+                                setWrapping(null);
+                                router.reload({ only: ['today'] });
+                            }}
+                        />
+                    ) : null}
                     <ul className="space-y-2">
                         {today.wrap_ups.map((s) => (
                             <li
@@ -189,7 +213,11 @@ export function MentorTodayView({
                                             href={wrapUpHref(s.uuid)}
                                         >{`${t('mentoring.workspace.wrapUp')}: ${s.agent}`}</Link>
                                     ) : (
-                                        `${t('mentoring.workspace.wrapUp')}: ${s.agent}`
+                                        <Button
+                                            variant="link"
+                                            className="h-auto min-h-12 p-0 text-base"
+                                            onClick={() => setWrapping(s)}
+                                        >{`${t('mentoring.workspace.wrapUp')}: ${s.agent}`}</Button>
                                     )}
                                     <span className="block text-sm text-muted-foreground">
                                         {s.topic}

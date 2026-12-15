@@ -145,7 +145,8 @@ final readonly class BonusCampaigns
                 $before = ['ends_on' => $campaign->ends_on->toDateString(), 'budget' => $campaign->budget];
                 $campaign->forceFill([
                     'planned_ends_on' => $campaign->ends_on, 'planned_budget' => $campaign->budget,
-                    'ends_on' => $campaign->starts_on->gt($today) ? $campaign->starts_on : $today, 'budget' => $campaign->spent,
+                    // Not started yet: called off, so it ends the day before it would have begun (S23.5 B086).
+                    'ends_on' => $campaign->starts_on->gt($today) ? $campaign->starts_on->subDay() : $today, 'budget' => $campaign->spent,
                 ])->save();
                 $this->audit->record('points_campaign.ended', 'points_campaign', $campaign->uuid, ['before' => $before, 'after' => ['ends_on' => $campaign->ends_on->toDateString(), 'budget' => $campaign->budget]], $broker, $brokerage->id);
             }

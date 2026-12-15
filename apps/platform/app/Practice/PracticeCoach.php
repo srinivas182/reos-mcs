@@ -10,6 +10,7 @@ use App\Models\Course;
 use App\Models\Flashcard;
 use App\Models\Lesson;
 use App\Models\LessonProgress;
+use App\Models\QuizQuestion;
 use App\Models\TestAttempt;
 use App\Models\TopicPlan;
 use App\Models\User;
@@ -91,12 +92,21 @@ final readonly class PracticeCoach
             $ranked[] = $simulation;
         }
         $ranked[] = ['mode' => 'readiness', 'why' => 'map', 'topic' => null, 'plan_id' => null, 'count' => null];
-        $open = TestAttempt::query()->where('user_id', $user->id)->where('kind', TestAttempt::DRILL)->whereNull('topic')->whereNull('submitted_at')->value('id');
+        $open = TestAttempt::query()->where('user_id', $user->id)->where('kind', TestAttempt::DRILL)->whereNull('topic')->whereNull('submitted_at')->first();
+
+        // A drill already started keeps the questions it was given: name its topics, most questions first,
+        // so the card says what Start drill opens (S23.5 B092).
+        if ($open !== null) {
+            $counts = QuizQuestion::query()->whereIn('id', $open->question_ids)->pluck('topic')
+                ->map(static fn (mixed $t): string => $t instanceof \BackedEnum ? (string) $t->value : (is_string($t) ? $t : ''))
+                ->filter()->countBy()->sortDesc();
+            $topics = array_values(array_map('strval', $counts->keys()->take(Drills::TOPICS)->all()));
+        }
 
         return [
             'drill' => [
                 'topics' => $topics, 'questions' => Drills::QUESTIONS, 'misses' => min(Drills::MISSES, count($this->drills->misses($user, $topics))),
-                'open' => is_numeric($open) ? (int) $open : null,
+                'open' => $open?->id,
             ],
             'plans' => array_values(array_map(static fn (TopicPlan $p): array => [
                 'id' => $p->id, 'topic' => $p->topic, 'steps' => count($p->steps),

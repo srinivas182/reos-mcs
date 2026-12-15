@@ -180,8 +180,9 @@ final readonly class CandidateStudio
 
         $best = 0;
 
-        foreach (TestAttempt::query()->where('user_id', $candidate->id)->whereIn('kind', ['simulation', 'national', 'state'])->whereNotNull('submitted_at')->where('total', '>', 0)->get(['correct', 'total']) as $attempt) {
-            $best = max($best, (int) floor(100 * (int) $attempt->correct / max(1, $attempt->total)));
+        // The score the results page shows: unscored try-out questions don't count against it (S23.5 B005).
+        foreach (TestAttempt::query()->where('user_id', $candidate->id)->whereIn('kind', ['simulation', 'national', 'state'])->whereNotNull('submitted_at')->where('total', '>', 0)->get(['score', 'correct', 'total']) as $attempt) {
+            $best = max($best, $attempt->score !== null ? $attempt->score : (int) floor(100 * (int) $attempt->correct / max(1, $attempt->total)));
         }
 
         if ($best >= self::SCORE) {

@@ -124,13 +124,21 @@ export function fileSize(bytes: number, locale: string): string {
         unit++;
     }
 
-    return new Intl.NumberFormat(locale, {
+    const parts = new Intl.NumberFormat(locale, {
         style: 'unit',
         unit: units[unit],
         // "370 B", "12 kB": 'short' reads "370 byte" in English (S23.4, B073).
         unitDisplay: 'narrow',
         maximumFractionDigits: unit < 2 ? 0 : 1,
-    }).format(value);
+    }).formatToParts(value);
+    const number = parts
+        .filter((p) => p.type !== 'unit' && p.type !== 'literal')
+        .map((p) => p.value)
+        .join('');
+    const symbol = parts.find((p) => p.type === 'unit')?.value ?? '';
+
+    // Always a space between the number and the unit: "370 B", never "370B" (S23.5, B073).
+    return `${number} ${symbol}`.trim();
 }
 
 /** Splits a snippet into plain and matching parts ([[match]]). */

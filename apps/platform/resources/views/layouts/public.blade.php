@@ -30,6 +30,12 @@
 </head>
 <body class="bg-background font-sans text-foreground antialiased">
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded-reos-md focus:bg-card focus:p-3">{{ __('cards.skip') }}</a>
+    {{-- The preview's notice on every page, server pages included (S23.5 B040). --}}
+    @if (\App\Support\Preview::on())
+        <section aria-label="{{ __('preview.label') }}" class="bg-reos-tone-info-bg px-4 py-2 text-reos-tone-info-fg md:px-8">
+            <p><span class="font-semibold">{{ __('preview.title') }}</span> {{ __('preview.text', ['code' => \App\Support\Preview::code()]) }}</p>
+        </section>
+    @endif
     <main id="main">
         {{ $slot ?? '' }}
         @yield('content')
