@@ -8,6 +8,7 @@ use App\Models\AgentProfile;
 use App\Models\SocialPost;
 use App\Models\SocialPostTarget;
 use App\Models\User;
+use App\Support\PersonTimezone;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
@@ -144,7 +145,7 @@ final readonly class SocialCalendar
     {
         $tz = AgentProfile::query()->where('user_id', $agent->id)->value('brief_timezone');
 
-        return is_string($tz) && in_array($tz, timezone_identifiers_list(), true) ? $tz : self::TIMEZONE;
+        return PersonTimezone::valid($tz) ?? self::TIMEZONE;
     }
 
     /** @return CalendarPost */

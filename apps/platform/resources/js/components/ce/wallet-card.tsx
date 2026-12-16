@@ -10,6 +10,7 @@ import type { CompletionStatus, Wallet } from './types';
 
 const TONE: Record<CompletionStatus, string> = {
     reos_reported: 'bg-reos-tone-info-bg text-reos-tone-info-fg',
+    association_reported: 'bg-reos-tone-info-bg text-reos-tone-info-fg',
     self_reported: 'bg-reos-tone-warning-bg text-reos-tone-warning-fg',
     on_record: 'bg-reos-tone-success-bg text-reos-tone-success-fg',
 };

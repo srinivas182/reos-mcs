@@ -92,6 +92,10 @@ describe('the provider profile (B15.3)', function () {
         }
 
         $this->actingAs($this->james)->getJson("/api/v1/providers/{$this->profile->id}")->assertJsonPath('data.bio', $this->profileBody['bio']);
+
+        // The preview shows what agents really see while the draft is blocked (S23.6, B103).
+        $builder = $this->actingAs($this->maya)->getJson('/api/v1/provider/profile/builder')->assertOk()->json('data');
+        expect($builder['preview']['bio'])->toBe($this->profileBody['bio'])->and($builder['preview_published'])->toBeTrue();
     });
 
     it('writes a bio in English and Spanish', function () {

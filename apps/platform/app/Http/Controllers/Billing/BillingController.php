@@ -49,14 +49,18 @@ final class BillingController extends Controller
             ->orderBy('amount_cents')
             ->get());
 
+        $owned = array_values(Entitlement::query()->active()->where('user_id', $user->id)->pluck('feature')->all());
+
         return Inertia::render('settings/billing', [
             // AI credits from the ledger (B5.3).
             'credits' => $credits->summary($user),
             'state' => CheckoutController::stateName($state),
-            'plans' => $prices->map(static function (Price $price) use ($user, $checkout): array {
+            'plans' => $prices->map(static function (Price $price) use ($user, $checkout, $owned): array {
                 $quote = $checkout->quote($user, $price);
 
-                return [...CheckoutController::price($price), 'charge' => $quote['charge'], 'sponsor' => $quote['sponsor']?->name, 'ai_help' => $price->product->ai_help];
+                return [...CheckoutController::price($price), 'charge' => $quote['charge'], 'sponsor' => $quote['sponsor']?->name, 'ai_help' => $price->product->ai_help,
+                    // The plan they're on reads "Your plan", not "Choose plan" (S23.6, B096).
+                    'current' => array_intersect($price->product->features ?? [], $owned) !== []];
             })->values()->all(),
             'access' => Entitlement::query()->active()->where('user_id', $user->id)->orderBy('feature')->get()
                 ->map(static fn (Entitlement $e): array => ['feature' => $e->feature, 'source' => $e->source->value, 'state' => $e->state_code, 'ends_at' => $e->ends_at?->toIso8601String()])->values()->all(),

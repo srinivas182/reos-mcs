@@ -45,9 +45,9 @@ describe('Today on the agent dashboard (web journey screen 12)', () => {
         expect(rows.map((row) => row.textContent)).toEqual([
             'TypeWhatFromWhen',
             'Option period ends — 1234 Oak Ridge DrGoogle CalendarAll day',
-            'Call back Maria Lopez — pre-approvalGoogle Calendar10:00 AM',
-            'Showing — 1234 Oak Ridge DrGoogle Calendar2:00 PM',
-            'BusyGoogle Calendar6:00 PM',
+            'Call back Maria Lopez — pre-approvalGoogle Calendar10:00 AM CST',
+            'Showing — 1234 Oak Ridge DrGoogle Calendar2:00 PM CST',
+            'BusyGoogle Calendar6:00 PM CST',
         ]);
         expect(
             screen.getByText(
@@ -194,7 +194,7 @@ describe('Today on the agent dashboard (web journey screen 12)', () => {
         const dialog = within(screen.getByRole('dialog'));
         expect(
             dialog.getByText(
-                'The other version: Showing — 1234 Oak Ridge Dr (Garcias running late), Sat, Nov 21, 2:00 PM.',
+                'The other version: Showing — 1234 Oak Ridge Dr (Garcias running late), Sat, Nov 21, 2:00 PM CST.',
             ),
         ).toBeInTheDocument();
         expect(

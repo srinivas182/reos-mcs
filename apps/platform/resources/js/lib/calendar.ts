@@ -113,6 +113,8 @@ export function eventTime(
         timeZone,
         hour: 'numeric',
         minute: '2-digit',
+        // With the zone's name, so it's clear whose clock (S23.6, B010).
+        timeZoneName: 'short',
     }).format(new Date(event.starts_at));
 }
 
@@ -132,7 +134,9 @@ export function eventWhen(
         weekday: 'short',
         month: 'short',
         day: 'numeric',
-        ...(allDay ? {} : { hour: 'numeric', minute: '2-digit' }),
+        ...(allDay
+            ? {}
+            : { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }),
     }).format(new Date(startsAt));
 }
 

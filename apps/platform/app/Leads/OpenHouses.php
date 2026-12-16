@@ -106,10 +106,29 @@ final readonly class OpenHouses
     /** The open house behind a sign-in link, while sign-in is open. */
     public function byCode(string $code): ?OpenHouse
     {
-        $code = strtoupper(trim($code));
-        $house = $this->tenancy->asPlatform(static fn (): ?OpenHouse => OpenHouse::query()->where('code', $code)->with('user')->first());
+        $house = $this->anyByCode($code);
 
         return $house instanceof OpenHouse && self::isOpen($house) ? $house : null;
+    }
+
+    /** The open house for a link, open or not, so the page can say when sign-in opens or that it ended (S23.6, B101). */
+    public function anyByCode(string $code): ?OpenHouse
+    {
+        $code = strtoupper(trim($code));
+
+        return $this->tenancy->asPlatform(static fn (): ?OpenHouse => OpenHouse::query()->where('code', $code)->with('user')->first());
+    }
+
+    /** Whether a visitor can sign in now: 'open', 'upcoming' (before sign-in opens) or 'ended'. */
+    public static function state(OpenHouse $house, ?CarbonImmutable $now = null): string
+    {
+        $now ??= CarbonImmutable::now();
+
+        return match (true) {
+            self::isOpen($house, $now) => 'open',
+            $house->ended_at === null && $now->lessThan(self::opensAt($house)) => 'upcoming',
+            default => 'ended',
+        };
     }
 
     /**

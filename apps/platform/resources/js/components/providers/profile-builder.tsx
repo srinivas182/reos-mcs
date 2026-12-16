@@ -549,6 +549,11 @@ export function ProfileBuilder({
                     <h2 className="font-semibold">
                         {t('providers.profile.preview')}
                     </h2>
+                    {builder.preview_published ? (
+                        <p className="text-base text-muted-foreground">
+                            {t('providers.profile.previewPublished')}
+                        </p>
+                    ) : null}
                     <ProviderProfileCard provider={builder.preview} />
                 </aside>
             ) : null}

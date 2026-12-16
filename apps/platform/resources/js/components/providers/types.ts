@@ -155,6 +155,8 @@ export type ProfileBuilderData = {
     issues: ComplianceIssue[];
     published_at: string | null;
     preview: ProviderCard | null;
+    /** True while the draft is blocked: the preview is the last version that passed (S23.6, B103). */
+    preview_published?: boolean;
     response_choices: number[];
 };
 

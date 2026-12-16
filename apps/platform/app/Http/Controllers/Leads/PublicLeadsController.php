@@ -9,6 +9,7 @@ use App\Http\Requests\Leads\PageLeadRequest;
 use App\Http\Requests\Leads\VisitorRequest;
 use App\Leads\OpenHouses;
 use App\Leads\PageLeads;
+use App\Support\PersonTimezone;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Response;
@@ -23,11 +24,13 @@ final class PublicLeadsController extends Controller
 {
     public function openHouse(string $code, OpenHouses $houses): View
     {
-        $house = $houses->byCode($code) ?? throw new NotFoundHttpException;
+        // A known link before sign-in opens or after it ends says so, instead of a bare 404 (S23.6, B101).
+        $house = $houses->anyByCode($code) ?? throw new NotFoundHttpException;
         $view = $houses->publicView($house);
         app()->setLocale($view['language']);
 
-        return view('leads.open-house', ['house' => $view, 'code' => $house->code, 'timelines' => OpenHouses::TIMELINES, 'done' => session('signed_in', false)]);
+        return view('leads.open-house', ['house' => $view, 'code' => $house->code, 'timelines' => OpenHouses::TIMELINES, 'done' => session('signed_in', false),
+            'state' => OpenHouses::state($house), 'opens_at' => OpenHouses::opensAt($house)->setTimezone(PersonTimezone::of(request()))]);
     }
 
     public function signIn(string $code, VisitorRequest $request, OpenHouses $houses): RedirectResponse

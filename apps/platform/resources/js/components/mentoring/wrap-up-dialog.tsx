@@ -145,7 +145,9 @@ export function WrapUpDialog({
                                 />
                                 <Button
                                     variant="ghost"
-                                    aria-label={t('bookings.hours.remove')}
+                                    aria-label={t('bookings.tasks.remove', {
+                                        n: i + 1,
+                                    })}
                                     onClick={() =>
                                         setTasks(
                                             tasks.filter((_, j) => j !== i),

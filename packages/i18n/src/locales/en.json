@@ -4286,6 +4286,7 @@
       "emptyBody": "Take a RealPod CE course, or add a certificate from another provider.",
       "status": {
         "reos_reported": "Reported by RealPod",
+        "association_reported": "Recorded by your association",
         "self_reported": "Self-reported",
         "on_record": "On TREC’s record"
       },
@@ -4972,7 +4973,8 @@
         "refunded": "Refunded"
       },
       "sponsorPays": "{{sponsor}} pays part",
-      "noOrdersBody": "Receipts for what you buy appear here."
+      "noOrdersBody": "Receipts for what you buy appear here.",
+      "yourPlan": "Your plan"
     },
     "locked": {
       "title": "Part of a plan",
@@ -5221,7 +5223,9 @@
       "remove": "Remove",
       "add": "Add an instructor or mentor",
       "schoolKeeps": "The school keeps {{percent}}% of what remains."
-    }
+    },
+    "setBy": "Set by {{name}}",
+    "setBySetup": "Set up with RealPod"
   },
   "gateways": {
     "title": "Payment gateways",
@@ -5454,7 +5458,7 @@
     },
     "oneCell": "One cell until the AWS build adds more regions and a standby.",
     "integrations": "Integrations",
-    "liveHealthy": "Live and healthy",
+    "liveHealthy": "Switched on in the catalog",
     "paused": "Paused",
     "comingSoon": "Coming soon",
     "comingSoonValue": "{{count}} · {{taps}} notify-me taps",
@@ -5474,7 +5478,9 @@
       "default": "General jobs",
       "billing": "Payments",
       "content": "Lesson processing",
-      "connections": "Tool syncs"
+      "connections": "Tool syncs",
+      "urgent": "Urgent",
+      "bulk": "Bulk jobs"
     },
     "waiting_one": "{{count}} waiting",
     "waiting_other": "{{count}} waiting",
@@ -8384,7 +8390,8 @@
       "sent": "Sent to {{name}}.",
       "add": "Add a task",
       "label": "Task {{n}}",
-      "due": "Due date for task {{n}}"
+      "due": "Due date for task {{n}}",
+      "remove": "Remove action item {{n}}"
     },
     "points": {
       "payWith": "Pay with",
@@ -9355,7 +9362,8 @@
       "errors": {
         "contact": "Take out phone numbers, emails and web addresses. Agents reach you through RealPod.",
         "https": "Use a link that starts with https://."
-      }
+      },
+      "previewPublished": "Your new wording is blocked, so agents still see the version below, the last one that passed."
     },
     "directory": {
       "title": "Verified providers",
@@ -11551,11 +11559,12 @@
       "done": "Done",
       "qrClosed": "The QR code and sign-in link work from an hour before the open house until six hours after it ends.",
       "upcoming": "Sign-in opens {{when}}",
-      "ended": "Ended",
+      "ended": "This open house has ended. To see the home, contact {{agent}}.",
       "end": "End sign-in",
       "endedSummary_other": "Sign-in ended. {{count}} visitors signed in; each is in your contacts with a follow-up.",
       "endedSummary_one": "Sign-in ended. 1 visitor signed in and is in your contacts with a follow-up.",
-      "endError": "We couldn't end sign-in. Try again."
+      "endError": "We couldn't end sign-in. Try again.",
+      "notYet": "Sign-in opens {{time}}, an hour before the open house starts. Come back then."
     },
     "page": {
       "title": "Ask {{name}} a question",
@@ -13355,7 +13364,8 @@
       "noSeverity": "Not set",
       "surfaces": {
         "web": "Web",
-        "phone": "Phone"
+        "phone": "Phone",
+        "app": "App"
       },
       "from": "From {{name}}",
       "where": "Where",

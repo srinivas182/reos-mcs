@@ -28,6 +28,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property-read Product $product
+ * @property-read User|null $creator
  */
 final class Price extends Model
 {
@@ -59,5 +60,11 @@ final class Price extends Model
     public function isCurrent(): bool
     {
         return $this->starts_at->lte(now()) && ($this->ends_at === null || $this->ends_at->isFuture());
+    }
+
+    /** @return BelongsTo<User, $this> Who set the price (S23.6, B112). */
+    public function creator(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'created_by');
     }
 }

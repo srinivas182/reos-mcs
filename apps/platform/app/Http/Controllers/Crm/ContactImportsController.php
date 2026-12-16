@@ -38,7 +38,8 @@ final class ContactImportsController extends Controller
             'current' => $current === null ? null : [
                 'id' => $current->uuid, 'file_name' => $current->file_name, 'rows' => $current->rows, 'headers' => $current->headers, 'mapping' => $current->mapping ?? [],
             ],
-            'preview' => $request->session()->get('import_preview'),
+            // Not "preview": that name is the preview server's notice, shared with every page (S23.6, B040).
+            'check' => $request->session()->get('import_preview'),
             'imports' => $this->mine($user)->whereIn('status', ['queued', 'imported', 'undone', 'failed'])->latest('id')->limit(20)->get()->map(static fn (ContactImport $i): array => [
                 'id' => $i->uuid, 'file_name' => $i->file_name, 'name' => $sources->name($i->source()), 'status' => $i->status,
                 'counts' => $i->counts, 'imported_at' => $i->imported_at?->toIso8601String(), 'undone_at' => $i->undone_at?->toIso8601String(),

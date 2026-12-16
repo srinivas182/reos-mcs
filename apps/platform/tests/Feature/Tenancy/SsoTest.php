@@ -475,3 +475,13 @@ describe('security checks', function () {
         $this->get('/sso-test-idp/authorize?client_id=reos-test')->assertNotFound();
     });
 });
+
+it('keeps sign-in on the preview address, which has no tenant subdomains (S23.6, B106)', function () {
+    $tenant = Organisation::factory()->ofType(OrganisationType::Association)->create(['slug' => 'texas-realtors']);
+    config(['app.url' => 'https://realpod.app', 'reos.preview' => true]);
+
+    expect(app(SingleSignOn::class)->origin($tenant))->toBe('https://realpod.app');
+
+    config(['reos.preview' => false]);
+    expect(app(SingleSignOn::class)->origin($tenant))->toStartWith('https://texas-realtors.');
+});

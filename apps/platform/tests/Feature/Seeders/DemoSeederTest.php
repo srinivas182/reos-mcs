@@ -22,7 +22,7 @@ it('seeds one verified login for every journey persona', function () {
 
     $personas = Personas::all();
 
-    // The personas are the only demo logins; the people around them (S23.1) can't sign in.
+    // One login per persona on the demo domain; the people around them (S23.1) use other domains (S23.6: same password).
     expect(User::query()->where('email', 'like', '%@'.Personas::DOMAIN)->count())->toBe(count($personas));
 
     foreach ($personas as $persona) {

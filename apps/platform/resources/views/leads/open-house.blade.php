@@ -13,7 +13,11 @@
         <p class="text-base">{{ __('leads.openHouse.hostedBy', ['agent' => $house['agent']]) }}@if ($house['brokerage']) · {{ $house['brokerage'] }}@endif</p>
     </header>
 
-    @if ($done)
+    @if ($state === 'upcoming')
+        <p role="status" class="rounded-reos-lg bg-reos-tone-info-bg p-5 text-lg text-reos-tone-info-fg">{{ __('leads.openHouse.notYet', ['time' => $opens_at->locale(app()->getLocale())->isoFormat('dddd, MMM D, h:mm A') . ' ' . $opens_at->format('T')]) }}</p>
+    @elseif ($state === 'ended')
+        <p role="status" class="rounded-reos-lg bg-muted p-5 text-lg">{{ __('leads.openHouse.ended', ['agent' => $house['agent']]) }}</p>
+    @elseif ($done)
         <p role="status" class="rounded-reos-lg bg-reos-tone-success-bg p-5 text-lg text-reos-tone-success-fg">{{ __('leads.openHouse.thanks') }}</p>
     @else
         <form method="POST" action="{{ route('open-house.sign-in', $code) }}" class="space-y-4 rounded-reos-lg border border-border bg-card p-5">

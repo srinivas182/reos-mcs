@@ -40,6 +40,9 @@ final readonly class DemoContent
         ."00:04:05.000 --> 00:04:12.000\nSo before you talk about price or terms, hand them the IABS form.\n\n"
         ."00:04:12.500 --> 00:04:18.000\nThat is the Information About Brokerage Services notice.\n";
 
+    /** Lesson 6.3's own captions (S23.6, B100). */
+    private const APPOINTED_CAPTIONS = "WEBVTT\n\n00:00:01.000 --> 00:00:06.000\nWelcome back. This lesson covers intermediaries and appointed agents.\n\n00:00:20.000 --> 00:00:27.000\nA broker can be an intermediary if both parties agree in writing.\n\n00:01:00.000 --> 00:01:07.000\nThe intermediary must treat both parties fairly and honestly.\n\n00:01:40.000 --> 00:01:47.000\nThe broker may appoint one license holder to each party.\n\n00:02:20.000 --> 00:02:27.000\nAppointed license holders may advise the party they were appointed to.\n\n00:02:50.000 --> 00:02:57.000\nNext: disclosures that must stay confidential.\n";
+
     public function __construct(private Ingestion $ingestion, private LessonPipeline $pipeline, private Ledger $ledger) {}
 
     public function seed(): void
@@ -61,11 +64,26 @@ final readonly class DemoContent
             "# Appointments\nWith written consent, the broker may appoint a different license holder to each party. "
             .'Appointed license holders may give opinions and advice to the party they were appointed to.');
         // Every demo lesson in the module plays a video (S23.5, B002).
-        $this->video($appointed);
+        // Its own video and captions, not 6.2's (S23.6, B100).
+        $this->video($appointed, 'appointed-agents.mp4', 180);
+        $this->captions($appointed, self::APPOINTED_CAPTIONS, 'appointed-agents.vtt');
 
         $this->builderModule($principles);
         // Live with its TREC CE approval: agents completed it, and brokerages can assign it (S23.4, B054).
         $contracts = $this->course('contracts-for-new-agents', 'Contracts for new agents', CourseType::Ce, 4, CourseStatus::Live, is_int($school) ? $school : null);
+        // Its lessons, so a live course is never empty and "option period" finds a lesson (S23.6, B110).
+        $this->lesson($contracts, '1.1 The One to Four Family Residential Contract', 'en', 25,
+            'The One to Four Family Residential Contract (Resale) is the TREC promulgated form for most Texas home sales. '
+            .'License holders must use promulgated forms when one applies, and may not practice law by drafting new terms. '
+            .'Read every paragraph with your client before they sign, and fill in each blank or mark it not applicable.');
+        $this->lesson($contracts, '1.2 The option period and earnest money', 'en', 30,
+            'The option period gives the buyer the unrestricted right to end the contract by paying the option fee and giving notice in time. '
+            .'The option fee goes to the seller within three days after the effective date; the earnest money goes to the escrow agent named in the contract. '
+            .'Count option period days from the effective date, and the period ends at 5:00 p.m. local time where the property is on the last day.');
+        $this->lesson($contracts, '1.3 Addenda, amendments and closing dates', 'en', 25,
+            'Use the TREC third party financing addendum when the buyer needs a loan, and the seller’s disclosure notice for most resales. '
+            .'Changes after signing go on the amendment form, signed by both parties. '
+            .'Put every key date in the deal: effective date, option period end, financing deadline, survey, title commitment and closing.');
         // Expires in 25 days: on the school dashboard's "Needs attention".
         $this->approval($contracts, Delivery::SelfPaced, 'TREC CE 30117', CourseApproval::APPROVED, '2024-12-15', now()->addDays(25)->toDateString());
 
@@ -205,35 +223,35 @@ final readonly class DemoContent
      * line plays from its moment. Real lessons upload theirs in the content
      * library and stream through Mux.
      */
-    private function video(Lesson $lesson): void
+    private function video(Lesson $lesson, string $file = 'agency-disclosure.mp4', int $seconds = 262): void
     {
-        $path = 'platform/lessons/'.$lesson->id.'/demo-agency-disclosure.mp4';
-        $bytes = (string) file_get_contents(__DIR__.'/assets/agency-disclosure.mp4');
+        $path = 'platform/lessons/'.$lesson->id.'/demo-'.$file;
+        $bytes = (string) file_get_contents(__DIR__.'/assets/'.$file);
         LessonFiles::disk()->put($path, $bytes);
 
         $lesson->media()->updateOrCreate(['path' => $path], [
             'kind' => MediaKind::Video,
-            'original_name' => 'agency-disclosure.mp4',
+            'original_name' => $file,
             'mime' => 'video/mp4',
             'size' => strlen($bytes),
             'status' => MediaStatus::Ready,
-            'duration_seconds' => 262,
+            'duration_seconds' => $seconds,
             'scanned_at' => now(),
         ]);
     }
 
-    private function captions(Lesson $lesson): void
+    private function captions(Lesson $lesson, string $vtt = self::CAPTIONS, string $file = 'agency-disclosure.vtt'): void
     {
-        $path = 'platform/lessons/'.$lesson->id.'/demo-captions.vtt';
-        LessonFiles::disk()->put($path, self::CAPTIONS);
+        $path = 'platform/lessons/'.$lesson->id.'/demo-'.$file;
+        LessonFiles::disk()->put($path, $vtt);
 
         $lesson->media()->updateOrCreate(['path' => $path], [
             'kind' => MediaKind::Captions,
-            'original_name' => 'agency-disclosure.vtt',
+            'original_name' => $file,
             'mime' => 'text/vtt',
-            'size' => strlen(self::CAPTIONS),
+            'size' => strlen($vtt),
             'status' => MediaStatus::Ready,
-            'transcript' => self::CAPTIONS,
+            'transcript' => $vtt,
             'scanned_at' => now(),
         ]);
         $this->ingestion->ingest($lesson);

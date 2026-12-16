@@ -60,6 +60,7 @@ const time = (iso: string, language: string) =>
     new Date(iso).toLocaleTimeString(language, {
         hour: 'numeric',
         minute: '2-digit',
+        timeZoneName: 'short',
     });
 
 function PollResults({ poll }: { poll: ClassPoll }) {

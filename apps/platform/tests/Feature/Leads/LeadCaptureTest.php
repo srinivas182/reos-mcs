@@ -95,7 +95,10 @@ describe('open house sign-in (B14.3a)', function () {
 
         $this->from("/open-house/{$code}")->post("/open-house/{$code}", ['name' => 'Bot', 'email' => 'bot@example.com', 'consent' => '1', 'website' => 'http://spam.example'])->assertSessionHasErrors('website');
         $this->travelTo(CarbonImmutable::parse('2026-11-29 09:00', 'America/Chicago'));
-        $this->get("/open-house/{$code}")->assertNotFound();
+        // A known link that has closed says so, and takes no sign-ins (S23.6, B101).
+        $this->get("/open-house/{$code}")->assertOk()->assertSee(__('leads.openHouse.ended', ['agent' => 'Maria Garcia']), false)->assertDontSee('name="consent"', false);
+        $this->post("/open-house/{$code}", ['name' => 'Late', 'email' => 'late@example.com', 'consent' => '1'])->assertNotFound();
+        $this->get('/open-house/NOSUCHCODE')->assertNotFound();
         expect(OpenHouseVisit::query()->count())->toBe(0);
     });
 
@@ -109,6 +112,8 @@ describe('open house status and End (S23.4, B004, B031)', function () {
     it('says when sign-in opens, ends early on request, and keeps a double sign-in to one visitor', function () {
         $later = $this->actingAs($this->maria)->postJson('/api/v1/open-houses', ['address' => '7 Pecan St', 'city' => 'Katy', 'starts_at' => '2026-12-05T13:00:00-06:00', 'ends_at' => '2026-12-05T16:00:00-06:00'])->assertOk()->json('data');
         expect($later)->toMatchArray(['open' => false, 'state' => 'upcoming'])->and($later['opens_at'])->toStartWith('2026-12-05T18:00:00');
+        // Before sign-in opens, the link says when (S23.6, B101).
+        $this->get('/open-house/'.basename($later['url']))->assertOk()->assertSee('Sign-in opens', false)->assertDontSee('name="consent"', false);
 
         $house = startOpenHouse($this);
         expect($house['state'])->toBe('open');
@@ -119,7 +124,7 @@ describe('open house status and End (S23.4, B004, B031)', function () {
         $this->actingAs($this->maria);
 
         $this->postJson("/api/v1/open-houses/{$house['id']}/end")->assertOk()->assertJsonPath('data.state', 'ended')->assertJsonPath('data.open', false)->assertJsonPath('data.visits', 1);
-        $this->get("/open-house/{$code}")->assertNotFound();
+        $this->get("/open-house/{$code}")->assertOk()->assertSee('This open house has ended', false);
         $this->actingAs(User::factory()->withRole(Role::Agent, $this->org)->create())->postJson("/api/v1/open-houses/{$house['id']}/end")->assertNotFound();
     });
 });

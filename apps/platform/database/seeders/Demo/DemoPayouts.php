@@ -16,7 +16,6 @@ use App\Models\Price;
 use App\Models\Product;
 use App\Models\User;
 use Database\Seeders\Demo\Journeys\DemoCast;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 /**
@@ -61,7 +60,7 @@ final readonly class DemoPayouts
         // Three demo sales this month (no real money), already paid: Sofia's package, then two classmates'
         // (made here as the cast makes them), so nobody has the same package twice (S23.5, B047).
         $classmate = static fn (string $name): User => User::query()->firstOrCreate(['email' => DemoCast::email($name, DemoCast::LEARNER_DOMAIN)], [
-            'name' => $name, 'password' => Hash::make(Str::random(40)), 'email_verified_at' => now(),
+            'name' => $name, 'password' => DemoCast::password(), 'email_verified_at' => now(),
         ]);
         $buyers = [1 => $buyer, 2 => $classmate('Jordan Lee'), 3 => $classmate('Camila Ortiz')];
 
@@ -81,6 +80,8 @@ final readonly class DemoPayouts
                 'total_cents' => $charge + $tax, 'status' => OrderStatus::Paid, 'gateway' => 'stripe', 'environment' => 'simulator',
                 'gateway_session_id' => 'demo_payout_'.$n, 'paid_at' => now()->startOfMonth()->addDays($n),
             ]);
+            // Placed on the day it was paid, so "Payments today" doesn't count it (S23.6, B113).
+            $order->forceFill(['created_at' => $order->paid_at, 'updated_at' => $order->paid_at])->saveQuietly();
             $this->split->record($order);
             $this->money->orderPaid($order);
         }

@@ -75,7 +75,9 @@ export function TeachingCard({ teaching }: { teaching: Teaching }) {
                             {teaching.today.map((s) => (
                                 <li key={s.id}>
                                     {new Intl.DateTimeFormat(i18n.language, {
-                                        timeStyle: 'short',
+                                        hour: 'numeric',
+                                        minute: '2-digit',
+                                        timeZoneName: 'short',
                                     }).format(new Date(s.starts_at))}{' '}
                                     · {s.title}
                                 </li>

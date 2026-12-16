@@ -16,11 +16,14 @@ export function PlanCard({
     charge,
     sponsor,
     aiHelp,
+    current = false,
 }: {
     price: PriceView;
     charge: number;
     sponsor: string | null;
     aiHelp: string | null;
+    /** The plan they're on: says so instead of offering it (S23.6, B096). */
+    current?: boolean;
 }) {
     const { t, i18n } = useTranslation();
 
@@ -63,11 +66,17 @@ export function PlanCard({
                     </li>
                 ) : null}
             </ul>
-            <Button asChild className="mt-auto">
-                <Link href={checkout(price.id)}>
-                    {t('billing.index.choose')}
-                </Link>
-            </Button>
+            {current ? (
+                <p className="mt-auto flex min-h-12 items-center font-medium">
+                    {t('billing.index.yourPlan')}
+                </p>
+            ) : (
+                <Button asChild className="mt-auto">
+                    <Link href={checkout(price.id)}>
+                        {t('billing.index.choose')}
+                    </Link>
+                </Button>
+            )}
         </article>
     );
 }

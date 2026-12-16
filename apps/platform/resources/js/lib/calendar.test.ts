@@ -86,7 +86,7 @@ describe('calendar times (B4.1)', () => {
 
     it("writes when in the reader's language", () => {
         expect(eventWhen('2026-11-24T20:00:00Z', false, 'en-US', HOUSTON)).toBe(
-            'Tue, Nov 24, 2:00 PM',
+            'Tue, Nov 24, 2:00 PM CST',
         );
         expect(eventWhen('2026-11-27T00:00:00Z', true, 'en-US', HOUSTON)).toBe(
             'Fri, Nov 27',

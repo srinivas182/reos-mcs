@@ -35,3 +35,13 @@ it('ignores a cookie that is not a real zone', function () {
     $this->actingAs($user)->withUnencryptedCookie(PersonTimezone::COOKIE, 'Mars/Olympus')->get('/settings/notifications')->assertOk();
     expect(NotificationSetting::query()->find($user->id)?->timezone ?? 'America/Chicago')->toBe('America/Chicago');
 });
+
+it('takes the old zone names browsers still send, such as Asia/Calcutta (S23.6, B090)', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)->withUnencryptedCookie(PersonTimezone::COOKIE, 'Asia/Calcutta')->get('/settings/notifications')->assertOk();
+
+    expect(NotificationSetting::query()->find($user->id)?->timezone)->toBe('Asia/Kolkata')
+        ->and(PersonTimezone::valid('Asia/Calcutta'))->toBe('Asia/Kolkata')
+        ->and(PersonTimezone::valid('Mars/Olympus'))->toBeNull();
+});
