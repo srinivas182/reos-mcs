@@ -37,3 +37,14 @@ it('checks each role by what it does', function () {
         ->toContain('QUEUES: connections,content,bulk')
         ->and(substr_count($compose, 'healthcheck: { disable: true }'))->toBe(3);
 });
+
+it('gives the demo personas the GitHub secret password on every rebuild (S23.5)', function () {
+    $script = (string) file_get_contents(base_path('../../deploy/preview/bin/demo-password.sh'));
+    expect($script)->toContain("REOS_DEMO_PASSWORD='%s'")->toContain('::error::');
+
+    foreach (['deploy-preview.yml', 'reset-preview.yml'] as $workflow) {
+        $yaml = (string) file_get_contents(base_path('../../.github/workflows/'.$workflow));
+        expect($yaml)->toContain('secrets.REOS_DEMO_PASSWORD')
+            ->and(strpos($yaml, 'bin/demo-password.sh'))->toBeLessThan(strrpos($yaml, 'migrate:fresh --seed --force'));
+    }
+});
