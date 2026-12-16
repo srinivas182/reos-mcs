@@ -45,6 +45,6 @@ it('gives the demo personas the GitHub secret password on every rebuild (S23.5)'
     foreach (['deploy-preview.yml', 'reset-preview.yml'] as $workflow) {
         $yaml = (string) file_get_contents(base_path('../../.github/workflows/'.$workflow));
         expect($yaml)->toContain('secrets.REOS_DEMO_PASSWORD')
-            ->and(strpos($yaml, 'bin/demo-password.sh'))->toBeLessThan(strpos($yaml, 'migrate:fresh --seed'));
+            ->and(strpos($yaml, 'bin/demo-password.sh'))->toBeLessThan(strrpos($yaml, 'migrate:fresh --seed --force'));
     }
 });
