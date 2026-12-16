@@ -12,6 +12,12 @@ for key in POSTGRES_PASSWORD DB_PASSWORD REVERB_APP_SECRET MEILISEARCH_KEY REOS_
   if grep -q "^${key}=CHANGE-ME" .env; then echo "Set ${key} in deploy/preview/.env."; exit 1; fi
 done
 
+# A value with a $ must be in single quotes, or bash and Docker read "$1234" as a variable and the
+# demo personas get a different password from the one people type (S23.5).
+if grep -Eq "^[A-Z_]+=[^'].*\\$" .env; then
+  echo "::warning::A value in deploy/preview/.env has a \$ outside single quotes: $(grep -Eo "^[A-Z_]+=[^'].*\\$" .env | cut -d= -f1 | tr '\n' ' ')- write it as KEY='value'."
+fi
+
 # shellcheck source=/dev/null
 set -a; . ./.env; set +a
 tag="$(git -C "$root" rev-parse --short HEAD)"
