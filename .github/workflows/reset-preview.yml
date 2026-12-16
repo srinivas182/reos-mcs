@@ -6,7 +6,8 @@
 # It runs deploy/preview/bin/reset.sh's steps over the same SSH secrets as
 # "Deploy preview": migrate:fresh --seed, so the demo data is rebuilt from
 # scratch and every tester's changes and pilot users are removed. The demo
-# password comes from REOS_DEMO_PASSWORD in deploy/preview/.env on the server.
+# password is the GitHub secret REOS_DEMO_PASSWORD (bin/demo-password.sh writes it
+# into deploy/preview/.env), or the .env value when the secret is not set.
 name: Reset preview demo
 
 on:
@@ -42,6 +43,7 @@ jobs:
       SSH_USER: ${{ secrets.PREVIEW_SSH_USER }}
       SSH_KEY: ${{ secrets.PREVIEW_SSH_KEY }}
       SSH_KNOWN_HOSTS: ${{ secrets.PREVIEW_SSH_KNOWN_HOSTS }}
+      DEMO_PASSWORD: ${{ secrets.REOS_DEMO_PASSWORD }}
       APP_DIR: ${{ vars.PREVIEW_APP_DIR || '/opt/realpod' }}
     steps:
       - name: Prepare SSH
@@ -54,11 +56,14 @@ jobs:
 
       - name: Reset the demo data
         run: |
+          # The demo password from GitHub, so a rebuild never gives the personas another one (S23.5).
+          DEMO_PW_B64="$(printf '%s' "$DEMO_PASSWORD" | base64 -w0)"
           ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
               -o ServerAliveInterval=30 -o ServerAliveCountMax=10 \
-              "$SSH_USER@$SSH_HOST" "APP_DIR='$APP_DIR' bash -s" <<'REMOTE'
+              "$SSH_USER@$SSH_HOST" "APP_DIR='$APP_DIR' DEMO_PW_B64='$DEMO_PW_B64' bash -s" <<'REMOTE'
           set -euo pipefail
           cd "$APP_DIR/deploy/preview"
+          bash bin/demo-password.sh
           # Jobs queued for the old data would act on the new rows: drop them first (S23.5).
           for q in urgent default billing connections content bulk; do docker compose exec -T web php artisan queue:clear redis --queue="$q" --force </dev/null || true; done
           docker compose exec -T web php artisan migrate:fresh --seed --force </dev/null
