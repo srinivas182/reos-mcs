@@ -122,9 +122,12 @@ describe('the result and the retake plan (A10.3a, screens 15 and 19)', function 
     });
 
     it('serves the web pages', function () {
-        $this->actingAs($this->ana)->get('/licence-journey')->assertOk()->assertInertia(fn (Assert $page) => $page->component('licence/index')->where('journey.state.code', 'TX'));
-        $this->get('/licence-journey/exam-day')->assertOk()->assertInertia(fn (Assert $page) => $page->component('licence/exam-day'));
-        $this->get('/licence-journey/result')->assertOk()->assertInertia(fn (Assert $page) => $page->component('licence/result'));
+        $this->actingAs($this->ana)->get('/license-journey')->assertOk()->assertInertia(fn (Assert $page) => $page->component('licence/index')->where('journey.state.code', 'TX'));
+        $this->get('/license-journey/exam-day')->assertOk()->assertInertia(fn (Assert $page) => $page->component('licence/exam-day'));
+        $this->get('/license-journey/result')->assertOk()->assertInertia(fn (Assert $page) => $page->component('licence/result'));
+
+        // Old British-spelled links still work (S23.8, B129).
+        $this->get('/licence-journey/exam-day')->assertRedirect('/license-journey/exam-day');
     });
 });
 

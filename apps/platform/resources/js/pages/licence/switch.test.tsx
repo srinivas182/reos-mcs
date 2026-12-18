@@ -18,7 +18,7 @@ vi.mock('@inertiajs/react', async (original) => ({
     ...(await original<typeof import('@inertiajs/react')>()),
     Head: () => null,
     router,
-    usePage: () => ({ url: '/licence-journey/licence', props: { errors: {} } }),
+    usePage: () => ({ url: '/license-journey/licence', props: { errors: {} } }),
 }));
 
 const render = (ui: ReactElement) =>
@@ -79,7 +79,7 @@ describe('switching to agent (A10.3c: f03, 20, f04)', () => {
         await user.click(screen.getByRole('button', { name: 'Check' }));
         await waitFor(() => expect(router.reload).toHaveBeenCalled());
         expect(String(fetchMock.mock.calls[0]?.[0])).toContain(
-            '/licence-journey/licence/check',
+            '/license-journey/licence/check',
         );
     });
 

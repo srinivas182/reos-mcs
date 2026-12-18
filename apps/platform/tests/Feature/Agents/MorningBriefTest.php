@@ -57,7 +57,7 @@ describe('the morning brief (A11.1c)', function () {
             ->and($brief['commands'][1]['deal'])->toBe($deal->uuid)
             ->and($brief['script'][0])->toBe('Good morning, James.')
             ->and($brief['script'])->toContain('Call Ana Garcia first.')
-            ->and(end($brief['script']))->toBe('That’s your day. Say a command, or open Today.');
+            ->and(end($brief['script']))->toBe('That\'s your day. Say a command, or open Today.');
     });
 
     it('reads in Spanish and only the sections chosen', function () {

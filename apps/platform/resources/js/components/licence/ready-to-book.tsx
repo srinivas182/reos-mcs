@@ -2,7 +2,7 @@ import { Link } from '@inertiajs/react';
 import { CalendarCheck, ExternalLink, Luggage } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { dayText, type Journey } from '@/components/licence/types';
+import { dayText, examLine, type Journey } from '@/components/licence/types';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -121,6 +121,16 @@ export function ReadyToBook({
                           })
                         : t('licence.book.dateTitle')}
                 </h3>
+                {/* The time and centre too, not just the day (S23.8, B164). */}
+                {exam.on && (exam.time || exam.centre) ? (
+                    <p className="text-base text-muted-foreground">
+                        {examLine(
+                            { on: null, time: exam.time, centre: exam.centre },
+                            i18n.language,
+                            (time) => t('licence.kit.centreTime', { time }),
+                        )}
+                    </p>
+                ) : null}
                 <div className="grid gap-4 sm:grid-cols-3">
                     <div className="grid gap-2">
                         <Label htmlFor="exam-date">

@@ -16,7 +16,6 @@ import TextLink from '@/components/text-link';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { AgreementNote } from '@/components/consents';
 import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
@@ -122,10 +121,14 @@ export default function Login({
                             </div>
 
                             <div className="flex items-center gap-3">
-                                <Checkbox
+                                {/* One native control for one choice (S23.8, B119). */}
+                                <input
+                                    type="checkbox"
                                     id="remember"
                                     name="remember"
+                                    value="1"
                                     defaultChecked
+                                    className="size-6 shrink-0 accent-primary"
                                 />
                                 <Label htmlFor="remember">
                                     {t('signIn.login.remember')}

@@ -24,7 +24,7 @@ describe('Moderation (B18.1a)', () => {
 
         expect(
             screen.getByText(
-                'Reported because: Shares a phone number and isn’t about the inspection.',
+                "Reported because: Shares a phone number and isn't about the inspection.",
             ),
         ).toBeInTheDocument();
         await userEvent.click(

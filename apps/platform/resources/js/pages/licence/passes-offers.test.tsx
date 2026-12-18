@@ -22,7 +22,7 @@ vi.mock('@inertiajs/react', async (original) => ({
     ...(await original<typeof import('@inertiajs/react')>()),
     Head: () => null,
     router,
-    usePage: () => ({ url: '/licence-journey', props: { errors: {} } }),
+    usePage: () => ({ url: '/license-journey', props: { errors: {} } }),
 }));
 
 const render = (ui: ReactElement) =>
@@ -79,7 +79,7 @@ describe('after the exam (A10.3b)', () => {
         await user.click(screen.getByRole('button', { name: 'Share' }));
         await waitFor(() => expect(router.reload).toHaveBeenCalled());
         expect(String(fetchMock.mock.calls[0]?.[0])).toContain(
-            '/licence-journey/news',
+            '/license-journey/news',
         );
         expect(bodyOf(fetchMock.mock.calls[0])).toEqual({
             to_group: true,
@@ -104,7 +104,7 @@ describe('after the exam (A10.3b)', () => {
         await user.click(screen.getByRole('button', { name: 'Save' }));
         await waitFor(() => expect(fetchMock).toHaveBeenCalled());
         expect(String(fetchMock.mock.calls[0]?.[0])).toContain(
-            '/licence-journey/offers/opt-in',
+            '/license-journey/offers/opt-in',
         );
         expect(bodyOf(fetchMock.mock.calls[0])).toEqual({
             on: true,
@@ -123,7 +123,7 @@ describe('after the exam (A10.3b)', () => {
         await user.click(screen.getByRole('button', { name: 'Send congrats' }));
         await waitFor(() => expect(fetchMock).toHaveBeenCalled());
         expect(String(fetchMock.mock.calls[0]?.[0])).toContain(
-            '/licence-journey/passes/7/congrats',
+            '/license-journey/passes/7/congrats',
         );
         expect(bodyOf(fetchMock.mock.calls[0])).toEqual({
             message: 'Congratulations, Jordan!',
@@ -143,7 +143,7 @@ describe('after the exam (A10.3b)', () => {
         await user.click(screen.getByRole('button', { name: 'Accept' }));
         await waitFor(() => expect(router.reload).toHaveBeenCalled());
         expect(String(fetchMock.mock.calls[0]?.[0])).toContain(
-            `/licence-journey/offers/${offer().id}/accept`,
+            `/license-journey/offers/${offer().id}/accept`,
         );
     });
 

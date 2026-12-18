@@ -12,9 +12,11 @@ use App\Models\Organisation;
 use App\Models\SessionBooking;
 use App\Models\User;
 use App\Notifications\BrokerOfferNotice;
+use App\Privacy\ConsentPurpose;
 use App\Recruiting\SponsoredHelp;
 use App\Services\Audit\AuditLogger;
 use App\Services\Authorization\Memberships;
+use App\Services\Privacy\Consents;
 use App\Sessions\SessionBookings;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
@@ -36,7 +38,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  */
 final readonly class BrokerOffers
 {
-    public function __construct(private LicenceJourneys $journeys, private Memberships $memberships, private AuditLogger $audit) {}
+    public function __construct(private LicenceJourneys $journeys, private Memberships $memberships, private AuditLogger $audit, private Consents $consents) {}
 
     /** The candidate opts in (with the city they want to work in) or out. */
     public function optIn(User $candidate, bool $on, ?string $city): void
@@ -48,6 +50,13 @@ final readonly class BrokerOffers
         }
 
         $journey->forceFill(['offers_opt_in' => $on, 'offers_city' => $on ? trim((string) $city) : $journey->offers_city, 'offers_opted_at' => $on ? now() : null])->save();
+
+        // The same choice as Privacy's "Open to recruiting" (S23.8, B169).
+        if ($this->consents->allows($candidate, ConsentPurpose::Recruiting) !== $on) {
+            $on
+                ? $this->consents->grant($candidate, ConsentPurpose::Recruiting, $this->consents->method())
+                : $this->consents->withdraw($candidate, ConsentPurpose::Recruiting, $this->consents->method());
+        }
     }
 
     /**

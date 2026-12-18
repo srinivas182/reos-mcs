@@ -115,7 +115,9 @@ final readonly class SeatTime
             $audio = ($beat['mode'] ?? 'screen') === 'audio';
 
             $reason = match (true) {
-                ! $sameViewing && $last !== null => 'gap',
+                // Only within one viewing: opening the lesson again is a fresh
+                // start, not "you were away" (S23.8, B132).
+                ! $sameViewing && $last !== null && $progress->session === $beat['session'] => 'gap',
                 $audio && ! $this->audioAllowed($course) => 'audio_not_allowed',
                 ! $beat['playing'] => 'paused',
                 ! $beat['visible'] && ! $audio => 'hidden',
@@ -409,11 +411,26 @@ final readonly class SeatTime
             }
         }
 
-        $course = $lesson->course;
-        $lessons = Lesson::query()->learnable()->where('course_id', $course->id)->pluck('id');
-        $rows = LessonProgress::query()->where('user_id', $user->id)->whereIn('lesson_id', $lessons)->get();
+        $this->refreshCourse($user, $lesson->course);
+    }
+
+    /**
+     * The course's progress from its lessons. A lesson not opened yet counts
+     * at its own length, so the percent doesn't jump when one is opened
+     * (S23.8, B135).
+     */
+    public function refreshCourse(User $user, Course $course): void
+    {
+        $minutes = Lesson::query()->learnable()->where('course_id', $course->id)->pluck('minutes', 'id');
+        $lessons = $minutes->keys();
+        $rows = LessonProgress::query()->where('user_id', $user->id)->whereIn('lesson_id', $lessons)->get()->keyBy('lesson_id');
         $done = $rows->whereNotNull('completed_at')->count();
-        $required = max(1, (int) $rows->sum(static fn (LessonProgress $p): int => $p->required_seconds) + max(0, $lessons->count() - $rows->count()) * 60);
+        $required = 0;
+        foreach ($minutes as $id => $m) {
+            $row = $rows->get($id);
+            $required += $row instanceof LessonProgress ? $row->required_seconds : max(60, (is_numeric($m) ? (int) $m : 1) * 60);
+        }
+        $required = max(1, $required);
         $counted = (int) $rows->sum(static fn (LessonProgress $p): int => min($p->counted_seconds, $p->required_seconds));
         $percent = (int) min(100, floor(100 * $counted / $required));
         $complete = $lessons->isNotEmpty() && $done === $lessons->count();

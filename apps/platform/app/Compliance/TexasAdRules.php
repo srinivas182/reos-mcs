@@ -42,6 +42,20 @@ final class TexasAdRules
     ];
 
     /**
+     * A licence claim said about the future is true: "licensed agent soon",
+     * "future licensed agent", "soon-to-be Realtor" (S23.8, B161).
+     */
+    public static function future(string $lower, int $at, int $length): bool
+    {
+        $before = substr($lower, max(0, $at - 16), min($at, 16));
+        $after = substr($lower, $at + $length, 16);
+
+        return preg_match('/(?:future|to-be|to be|almost|nearly|aspiring|becoming|become)\s*$/u', $before) === 1
+            || preg_match('/^\s*(?:soon|in training|-to-be|to be|in the making|in progress)\b/u', $after) === 1
+            || preg_match('/^\s*\S+\s+(?:soon|in training)\b/u', $after) === 1;
+    }
+
+    /**
      * A candidate saying they already hold a license, or calling themselves a
      * REALTOR® (a member title they can't have yet), S23.4. Each pattern runs
      * on the lower-cased text; the matched words are shown back to them.

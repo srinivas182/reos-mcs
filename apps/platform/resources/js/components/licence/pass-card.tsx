@@ -14,7 +14,7 @@ export function PassCard({
     pass: PassRow;
     onCongrats: (message: string) => void;
 }) {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const [writing, setWriting] = useState(false);
     const [message, setMessage] = useState(
         t('licence.news.passes.defaultMessage', { name: pass.first_name }),
@@ -35,6 +35,13 @@ export function PassCard({
                           state: pass.state,
                       })}
             </h3>
+            {/* When (S23.8, B165). */}
+            <p className="text-sm text-muted-foreground">
+                {new Intl.DateTimeFormat(i18n.language, {
+                    month: 'short',
+                    day: 'numeric',
+                }).format(new Date(pass.on))}
+            </p>
             {pass.tip ? <p className="text-base">“{pass.tip}”</p> : null}
             <p className="flex items-center gap-1 text-sm text-muted-foreground">
                 <Heart aria-hidden className="size-4" />

@@ -32,9 +32,9 @@ final class BookingController extends Controller
      *
      * @response array{data: list<array{id: int, user_id: int, name: string, school: string|null, bio: string|null, languages: list<string>, topics: list<string>, price_30: int, price_60: int, rating: float|null, ratings: int, next_slot: string|null}>}
      */
-    public function instructors(SessionBookings $bookings): JsonResponse
+    public function instructors(SessionBookings $bookings, #[CurrentUser] User $user): JsonResponse
     {
-        return response()->json(['data' => $bookings->offers()]);
+        return response()->json(['data' => $bookings->offersFor($user)]);
     }
 
     /**

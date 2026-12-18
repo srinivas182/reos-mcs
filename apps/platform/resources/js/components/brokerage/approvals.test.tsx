@@ -176,7 +176,7 @@ describe('Approvals queue (A15.3)', () => {
         });
     });
 
-    it('sets the brokerage’s time zone, and the working-hours hint follows it (A21.3)', async () => {
+    it("sets the brokerage's time zone, and the working-hours hint follows it (A21.3)", async () => {
         api.putJson.mockResolvedValue({
             data: { ...loneStarQueue, timezone: 'America/Denver' },
         });

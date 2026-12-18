@@ -29,7 +29,7 @@ const render = (ui: ReactElement) =>
 const options = { google: true, apple: true, phone: false };
 
 describe('Sign in (journey screen 2)', () => {
-    it('offers the association’s single sign-on on a tenant address', () => {
+    it("offers the association's single sign-on on a tenant address", () => {
         render(
             <Login
                 canResetPassword

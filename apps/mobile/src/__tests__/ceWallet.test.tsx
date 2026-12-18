@@ -98,7 +98,7 @@ describe('The CE wallet on the phone (A11.2: screens 103, 105, 106)', () => {
     await render(wrap(<RenewScreen />));
 
     expect(await screen.findByText('Renew with TREC (To do)')).toBeTruthy();
-    await fireEvent.press(screen.getByText('I’ve renewed with TREC'));
+    await fireEvent.press(screen.getByText("I've renewed with TREC"));
     expect(mockApi.PUT).toHaveBeenCalledWith('/me/licences/{licence}/renewal', { params: { path: { licence: 1 } }, body: { renewed: true } });
     expect(await screen.findByText('Marked renewed')).toBeTruthy();
     expect(screen.getAllByText('Undo').length).toBeGreaterThan(0);

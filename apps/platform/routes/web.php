@@ -472,7 +472,10 @@ Route::middleware(['auth', 'verified', EnsureOnboarded::class])->group(function 
     // Your mentors (A10.3c, f04): the new agent's own brokerage's mentors.
     Route::get('mentors', [MentorsPageController::class, 'mentors'])->name('mentors.index');
     // The licence journey (A10.3a, screens 16, 15, 14 and 19): the learner's own pages and JSON actions (studying is checked in the controller).
-    Route::prefix('licence-journey')->name('licence.')->group(function () {
+    // The address uses US spelling, as the page does; old /licence-journey links redirect (S23.8, B129).
+    Route::get('licence-journey/{path?}', static fn (?string $path = null) => redirect('/license-journey'.($path === null ? '' : '/'.$path), 301))
+        ->where('path', '[a-z0-9/_-]+')->name('licence.old');
+    Route::prefix('license-journey')->name('licence.')->group(function () {
         Route::get('/', [LicenceJourneyPageController::class, 'show'])->name('show');
         Route::get('exam-day', [LicenceJourneyPageController::class, 'examDay'])->name('exam-day');
         Route::get('result', [LicenceJourneyPageController::class, 'result'])->name('result');

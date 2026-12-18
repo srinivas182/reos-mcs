@@ -1,5 +1,5 @@
 import { Head, router } from '@inertiajs/react';
-import { CalendarCheck } from 'lucide-react';
+import { CalendarCheck, Star } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSlotText } from '@/components/bookings/instructor-card';
@@ -29,7 +29,8 @@ export default function InstructorPage({
 }) {
     const { t, i18n } = useTranslation();
     const slotText = useSlotText();
-    const [minutes, setMinutes] = useState<'30' | '60'>('60');
+    // The first length listed is the one chosen (S23.8, B158).
+    const [minutes, setMinutes] = useState<'30' | '60'>('30');
     const [slot, setSlot] = useState<string | null>(null);
     const [topic, setTopic] = useState('');
     const [busy, setBusy] = useState(false);
@@ -76,6 +77,19 @@ export default function InstructorPage({
                         .filter(Boolean)
                         .join(' · ')}
                 />
+                {/* Their rating, as on the list (B158). */}
+                <p className="flex items-center gap-2 text-body">
+                    <Star
+                        aria-hidden
+                        className="size-5 text-reos-tone-warning-fg"
+                    />
+                    {instructor.rating === null
+                        ? t('bookings.new')
+                        : t('bookings.rating', {
+                              rating: instructor.rating,
+                              count: instructor.ratings,
+                          })}
+                </p>
                 {instructor.bio ? (
                     <p className="text-body">{instructor.bio}</p>
                 ) : null}

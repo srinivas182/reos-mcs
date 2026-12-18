@@ -162,6 +162,7 @@ export function AskAnswer({
                 ) : null}
                 {answer.tier !== 'limited' ? (
                     <SaveFlashcard
+                        key={answer.body}
                         source="ask"
                         front={question}
                         back={answer.body}

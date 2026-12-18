@@ -19,7 +19,7 @@ vi.mock('@inertiajs/react', () => ({
 }));
 
 describe('RoleShortcuts', () => {
-    it('links to each of the role’s areas, without Dashboard or Messages', () => {
+    it("links to each of the role's areas, without Dashboard or Messages", () => {
         render(
             <RoleShortcuts
                 items={roleNavigation('association_admin', { messages: true })}

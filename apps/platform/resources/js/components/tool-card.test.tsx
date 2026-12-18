@@ -15,7 +15,7 @@ afterEach(async () => {
 });
 
 describe('ToolCard (web journey screen 19)', () => {
-    it('offers Connect through the tool’s own sign-in', () => {
+    it("offers Connect through the tool's own sign-in", () => {
         render(<ToolCard tool={tool()} />);
 
         expect(
@@ -66,7 +66,7 @@ describe('ToolCard (web journey screen 19)', () => {
         );
     });
 
-    it('takes Notify me and Join beta, then says it’s noted', async () => {
+    it("takes Notify me and Join beta, then says it's noted", async () => {
         const onFollow = vi.fn();
         const { rerender } = render(
             <ToolCard

@@ -124,7 +124,7 @@ describe('Today and the 90-day plan on the phone (A11.1b: screens 10, 14, 15, 11
     expect(await screen.findByText(/Conversations are behind/)).toBeTruthy();
     await fireEvent.press(screen.getByLabelText('Done: Call 10 people you know'));
     expect(await screen.findByText('6 of 52 tasks done')).toBeTruthy();
-    await fireEvent.press(screen.getByText('I’m in'));
+    await fireEvent.press(screen.getByText("I'm in"));
     expect(await screen.findByText(/Promise made/)).toBeTruthy();
     expect(mockApi.POST).toHaveBeenCalledWith('/agent/plan/promise');
   });

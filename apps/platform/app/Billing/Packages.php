@@ -20,6 +20,9 @@ use App\Models\User;
  */
 final readonly class Packages
 {
+    /** The order kinds are listed in: packages and plans together by price, then the rest. */
+    private const ORDER = ['package' => 0, 'plan' => 0, 'course' => 1, 'credit_pack' => 2, 'session' => 3];
+
     public function __construct(private Checkout $checkout) {}
 
     /** @return list<Package> */
@@ -27,7 +30,11 @@ final readonly class Packages
     {
         $prices = Price::query()->with('product')->current()->where('state_code', $state)
             ->whereHas('product', static fn ($q) => $q->where('buyer', Buyer::Candidate)->where('status', ProductStatus::Live))
-            ->orderBy('amount_cents')->get();
+            ->orderBy('amount_cents')->get()
+            // Packages and plans first, then courses and credit packs, and
+            // instructor sessions last (S23.8, B116).
+            ->sortBy(static fn (Price $p): int => self::ORDER[$p->product->kind->value] ?? 4)
+            ->values();
         $discounts = SponsorDiscount::query()->with('sponsor')->where('active', true)->whereIn('product_id', $prices->pluck('product_id'))->get()->groupBy('product_id');
         $list = [];
 

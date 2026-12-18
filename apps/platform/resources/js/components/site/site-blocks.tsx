@@ -653,11 +653,13 @@ function PackagesBlock({
                                     index === featured ? 'default' : 'outline'
                                 }
                             >
-                                <Link href={choose}>
+                                <Link
+                                    href={choose}
+                                    aria-label={t('site.blocks.choosePlanFor', {
+                                        plan: plan.product,
+                                    })}
+                                >
                                     {t('site.blocks.choosePlan')}
-                                    <span className="sr-only">
-                                        : {plan.product}
-                                    </span>
                                 </Link>
                             </Button>
                         </li>

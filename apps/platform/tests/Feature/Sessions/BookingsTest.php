@@ -11,6 +11,7 @@ use App\Models\Organisation;
 use App\Models\PayoutLine;
 use App\Models\Price;
 use App\Models\SessionBooking;
+use App\Models\SessionOffer;
 use App\Models\Todo;
 use App\Models\User;
 use App\Models\VideoSession;
@@ -174,4 +175,15 @@ it('lists sessions set up for the student under Your sessions (S23.8, B127)', fu
     $this->actingAs($this->ana)->get('/bookings')->assertOk()
         ->assertInertia(fn ($page) => $page->component('bookings/index')->has('upcoming', 1)
             ->where('upcoming.0.title', 'Contract review')->where('upcoming.0.host', 'Nelle Hart')->where('upcoming.0.minutes', 45));
+});
+
+it('shows candidates instructors only, and not times they already have a session (S23.8, B159, B160)', function () {
+    nelleOffers($this, 0, 0);
+    $mentor = User::factory()->withRole(Role::Agent)->create(['name' => 'Dana Brooks']);
+    SessionOffer::query()->create(['user_id' => $mentor->id, 'languages' => ['en'], 'topics' => [], 'hours' => ['mon' => [['13:00', '17:00']]], 'timezone' => 'America/Chicago', 'price_30_cents' => 0, 'price_60_cents' => 0, 'active' => true]);
+    app(VideoSessions::class)->booked($this->nelle, $this->ana, 'Contract review', null, CarbonImmutable::parse('2026-11-23T19:00:00Z'), 45);
+
+    $this->actingAs($this->ana)->getJson('/api/v1/bookings/instructors')->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.name', 'Nelle Hart');
+    $this->get("/bookings/instructors/{$this->nelle->id}")->assertOk()
+        ->assertInertia(fn ($page) => $page->where('slots.30', fn ($slots) => ! collect($slots)->contains('2026-11-23T19:00:00Z') && ! collect($slots)->contains('2026-11-23T19:30:00Z')));
 });

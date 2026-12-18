@@ -31,7 +31,7 @@ final readonly class DemoBilling
     public function seed(): void
     {
         $complete = $this->product('texas-pre-license-complete', 'Texas Pre-license Complete', ProductKind::Package, Buyer::Candidate,
-            ['All 6 qualifying courses (180 hours), TREC approved', 'Exam success course, test prep, full simulations', 'Free answers from your course content', '2 instructor sessions included', 'Pass Promise: retake plan if you don’t pass'],
+            ['All 6 qualifying courses (180 hours), TREC approved', 'Exam success course, test prep, full simulations', 'Free answers from your course content', '2 instructor sessions included', 'Pass Promise: retake plan if you don\'t pass'],
             ['learn.qualifying', 'learn.test_prep'], 'Course answers free · sponsor fallback', ProductStatus::Live);
         $this->price($complete, 'TX', PriceInterval::Once, 49900, 29900);
 

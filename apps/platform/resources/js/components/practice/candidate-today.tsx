@@ -31,6 +31,19 @@ export function CandidateToday({ study }: { study: StudyToday }) {
                     className="justify-self-start rounded-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                 >
                     <ReadinessRing percent={study.readiness} />
+                    {/* Which portion the ring is (S23.8, B124). */}
+                    {study.portions?.national != null &&
+                    study.portions?.state != null ? (
+                        <span className="mt-2 block max-w-40 text-center text-sm text-muted-foreground">
+                            {study.portions.national <= study.portions.state
+                                ? t('practice.readiness.weakerNational', {
+                                      other: study.portions.state,
+                                  })
+                                : t('practice.readiness.weakerState', {
+                                      other: study.portions.national,
+                                  })}
+                        </span>
+                    ) : null}
                 </Link>
                 <div className="grid content-center gap-3 sm:grid-cols-2">
                     <p className="flex items-center gap-2 text-body">

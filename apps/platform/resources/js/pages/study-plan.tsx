@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import type { DragEvent } from 'react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
 import { PageHeader } from '@/components/page-header';
 import { taskTone, useTaskTitle } from '@/components/practice/task-row';
 import type { StudyTask, StudyToday } from '@/components/practice/types';
@@ -25,11 +26,14 @@ type Day = { day: string; minutes: number; tasks: StudyTask[] };
 export default function StudyPlanPage({
     week,
     days,
+    studied = [],
     summary,
     calendar,
 }: {
     week: { from: string; previous: string; next: string; today: string };
     days: Day[];
+    /** Minutes studied each day, Monday first (S23.8, B141). */
+    studied?: number[];
     summary: StudyToday;
     calendar: { tool: string; calendar: string } | null;
 }) {
@@ -45,6 +49,12 @@ export default function StudyPlanPage({
         new Date(`${day}T12:00:00`).toLocaleDateString(i18n.language, {
             weekday: 'short',
             month: 'short',
+            day: 'numeric',
+        });
+    // Short enough to fit the day's menu: "Thu 17" (S23.8, B140).
+    const short = (day: string) =>
+        new Date(`${day}T12:00:00`).toLocaleDateString(i18n.language, {
+            weekday: 'short',
             day: 'numeric',
         });
     const moveTo = (task: number, day: string) =>
@@ -111,8 +121,8 @@ export default function StudyPlanPage({
                     </p>
                 </section>
 
-                <ol className="grid gap-3 md:grid-cols-7">
-                    {days.map((day) => (
+                <ol className="grid gap-3 md:grid-cols-2 lg:grid-cols-4 2xl:grid-cols-7">
+                    {days.map((day, index) => (
                         <li
                             key={day.day}
                             onDragOver={(e) =>
@@ -128,14 +138,24 @@ export default function StudyPlanPage({
                         >
                             <h2 className="flex items-baseline justify-between gap-2 font-semibold">
                                 {label(day.day)}
-                                <span className="text-sm font-normal text-muted-foreground">
-                                    {day.minutes > 0
-                                        ? t('practice.tasks.minutes', {
-                                              count: day.minutes,
-                                          })
-                                        : ''}
-                                </span>
+                                {day.minutes > 0 ? (
+                                    <span className="text-sm font-normal text-muted-foreground">
+                                        {/* A pause for screen readers between the date and the minutes (B143). */}
+                                        <span className="sr-only">, </span>
+                                        {t('practice.tasks.minutes', {
+                                            count: day.minutes,
+                                        })}
+                                    </span>
+                                ) : null}
                             </h2>
+                            {day.day < week.today &&
+                            (studied[index] ?? 0) > 0 ? (
+                                <p className="text-sm text-muted-foreground">
+                                    {t('practice.plan.studied', {
+                                        count: studied[index],
+                                    })}
+                                </p>
+                            ) : null}
                             <ul className="space-y-2">
                                 {day.tasks.map((task) => (
                                     <li
@@ -180,7 +200,7 @@ export default function StudyPlanPage({
                                                         key={d.day}
                                                         value={d.day}
                                                     >
-                                                        {label(d.day)}
+                                                        {short(d.day)}
                                                     </option>
                                                 ))}
                                             </select>
@@ -195,7 +215,12 @@ export default function StudyPlanPage({
                 <form
                     onSubmit={(e) => {
                         e.preventDefault();
-                        form.put(settings().url, { preserveScroll: true });
+                        form.put(settings().url, {
+                            preserveScroll: true,
+                            // Say it worked (S23.8, B142).
+                            onSuccess: () =>
+                                toast.success(t('practice.plan.rebuilt')),
+                        });
                     }}
                     className="grid gap-4 rounded-reos-lg border border-border bg-card p-5 md:grid-cols-4 md:items-end"
                 >

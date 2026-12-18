@@ -99,7 +99,11 @@ describe('the website pages', function () {
                     $byBuyer[$block['settings']['buyer']] = array_column($props['plans'][$block['id']], 'product');
                 }
             }
-            expect($byBuyer)->toBe(['candidate' => ['Texas Pre-license Complete'], 'agent' => ['Agent Core'], 'provider' => []]);
+            expect($byBuyer)->toMatchArray(['candidate' => ['Texas Pre-license Complete'], 'agent' => ['Agent Core']])
+                // Providers: each live category with its Listed, Pro and Partner prices (S23.8, B115).
+                ->and($byBuyer['provider'])->toContain('Home inspector');
+            $inspector = collect($props['plans'])->flatten(1)->firstWhere('product', 'Home inspector');
+            expect($inspector['includes'][0])->toStartWith('Listed: $');
         });
     });
 

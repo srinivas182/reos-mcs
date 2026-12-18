@@ -173,6 +173,9 @@ describe('Spanish advertising (A21.3)', function () {
         foreach ([
             'I passed my Texas real estate exam today!',
             'One step closer to getting licensed. Studying every day.',
+            // Said about the future, it's true (S23.8, B161).
+            'Licensed agent soon!',
+            'Future licensed agent, studying every night.',
             'Estoy estudiando para mi licencia de bienes raíces en Texas.',
         ] as $text) {
             expect($claim($text)['ok'] ?? true)->toBeTrue("Wrongly flagged: {$text}");

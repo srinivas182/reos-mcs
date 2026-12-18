@@ -56,7 +56,7 @@ describe('ConnectionAlert', () => {
 });
 
 describe('timeAgo', () => {
-    it('picks the largest whole unit, in the reader’s language', () => {
+    it("picks the largest whole unit, in the reader's language", () => {
         expect(timeAgo('2026-11-19T12:00:00Z', 'en', now)).toBe('2 days ago');
         expect(timeAgo('2026-11-20T12:00:00Z', 'en', now)).toBe('Yesterday');
         expect(timeAgo('2026-11-21T09:00:00Z', 'en', now)).toBe('3 hours ago');

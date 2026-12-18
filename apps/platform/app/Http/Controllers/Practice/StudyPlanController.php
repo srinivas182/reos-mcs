@@ -10,6 +10,7 @@ use App\Models\User;
 use App\Practice\CandidateToday;
 use App\Practice\PracticeAccess;
 use App\Practice\StudyPlans;
+use App\Practice\WeeklyReports;
 use App\Services\Calendar\CalendarEvents;
 use App\Services\Onboarding\Onboarding;
 use Carbon\CarbonImmutable;
@@ -28,7 +29,7 @@ use Inertia\Response;
  */
 final class StudyPlanController extends Controller
 {
-    public function show(Request $request, #[CurrentUser] User $user, PracticeAccess $access, CandidateToday $today, StudyPlans $plans, CalendarEvents $calendar): Response
+    public function show(Request $request, #[CurrentUser] User $user, PracticeAccess $access, CandidateToday $today, StudyPlans $plans, CalendarEvents $calendar, WeeklyReports $reports): Response
     {
         $access->allow($user);
         $week = $request->validate(['week' => ['nullable', 'date_format:Y-m-d']])['week'] ?? null;
@@ -39,6 +40,8 @@ final class StudyPlanController extends Controller
         return Inertia::render('study-plan', [
             'week' => ['from' => $from->toDateString(), 'previous' => $from->subWeek()->toDateString(), 'next' => $from->addWeek()->toDateString(), 'today' => StudyPlans::today()->toDateString()],
             'days' => $today->week($user, $from),
+            // Minutes studied each day, so past days show what was done (S23.8, B141).
+            'studied' => $reports->for($user, $from)['per_day'],
             'summary' => $summary,
             'calendar' => $target === null ? null : ['tool' => $target[0]->integration_id, 'calendar' => $target[1]],
         ]);

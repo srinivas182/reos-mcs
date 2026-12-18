@@ -81,6 +81,8 @@ describe('seat time, the A8.2 done-when', function () {
         expect(beats($this, $lesson, 3, every: 60))->toMatchArray(['counted' => 0, 'reason' => 'gap']);
         // ...beats 40 seconds apart (2× speed claimed) count at most 20 each.
         expect(beats($this, $lesson, 4, every: 40, from: 10))->toMatchArray(['counted' => 60]);
+        // Opening the lesson again later is a fresh start, not "you were away" (S23.8, B132).
+        expect(beats($this, $lesson, 1, beat: ['session' => 'v2'], from: 200))->toMatchArray(['counted' => 60, 'reason' => null]);
     });
 
     it('stops counting at a check-in until it is answered', function () {

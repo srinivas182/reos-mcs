@@ -180,6 +180,8 @@ export function AskInstructor({
                     </p>
                     {answer.found ? (
                         <SaveFlashcard
+                            // A new answer gets its own Save (S23.8, B139).
+                            key={answer.answer}
                             source="ask"
                             front={asked}
                             back={answer.answer}

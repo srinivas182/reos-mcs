@@ -45,11 +45,20 @@ export type ConsentRecordRow = {
     withdrawable: boolean;
 };
 
+// With the time zone, so it's clear whose clock (S23.8, B166).
 const when = (iso: string, language: string) =>
-    new Date(iso).toLocaleString(language, {
-        dateStyle: 'medium',
-        timeStyle: 'short',
-    });
+    new Intl.DateTimeFormat(language, {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+        timeZoneName: 'short',
+    }).format(new Date(iso));
+
+/** What a consent is about, in words: never an internal id such as "recording:…". */
+const subjectText = (subject: string): string | null =>
+    /^[a-z_]+:\S+$/i.test(subject) ? null : subject;
 
 /**
  * The privacy switches (A6.3): provider network, recruiting, marketing
@@ -162,10 +171,11 @@ export function ConsentHistory({
                         <div className="min-w-0 flex-1 space-y-1">
                             <p className="font-medium">
                                 {title}
-                                {record.subject ? (
+                                {record.subject &&
+                                subjectText(record.subject) ? (
                                     <span className="text-muted-foreground">
                                         {' · '}
-                                        {record.subject}
+                                        {subjectText(record.subject)}
                                     </span>
                                 ) : null}
                             </p>
@@ -207,12 +217,21 @@ export function ConsentHistory({
 }
 
 /** "By continuing, you agree to the Terms and the Privacy notice" under every sign-up option (A6.3). */
-export function AgreementNote({ className }: { className?: string }) {
+export function AgreementNote({
+    className,
+    forProviders = false,
+}: {
+    className?: string;
+    /** Under the Google, Apple and phone buttons, when email sign-up below has its own checkbox (S23.8, B120). */
+    forProviders?: boolean;
+}) {
     const { t } = useTranslation();
 
     return (
         <p className={className ?? 'text-center text-sm text-muted-foreground'}>
-            {t('consents.agree.lead')}{' '}
+            {forProviders
+                ? t('consents.agree.leadProviders')
+                : t('consents.agree.lead')}{' '}
             <a
                 href={terms().url}
                 target="_blank"

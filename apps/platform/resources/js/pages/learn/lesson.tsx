@@ -1,6 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Cue, LessonVideo } from '@/components/lesson-player';
 import { LessonPlayer } from '@/components/lesson-player';
@@ -63,6 +63,7 @@ export default function LessonPage({
 }) {
     const { t, i18n } = useTranslation();
     const video = useRef<HTMLVideoElement>(null);
+    const [asking, setAsking] = useState(false);
     const seat = useSeatTime(lesson.id, player, video, lesson.video !== null);
     const target =
         at.page !== null
@@ -122,8 +123,9 @@ export default function LessonPage({
                 />
 
                 <SeatMeter state={seat.state} failed={seat.failed} />
+                {/* Not while they're typing a question: they're plainly here (S23.8, B136). */}
                 <CheckinDialog
-                    checkpoint={seat.state.checkin}
+                    checkpoint={asking ? null : seat.state.checkin}
                     onAnswer={seat.answer}
                 />
 
@@ -139,11 +141,24 @@ export default function LessonPage({
                     />
                 ) : null}
 
-                <AskInstructor
-                    lessonId={lesson.id}
-                    videoRef={video}
-                    initial={at.ask ?? null}
-                />
+                <div
+                    onFocusCapture={() => setAsking(true)}
+                    onBlurCapture={(e) => {
+                        if (
+                            !e.currentTarget.contains(
+                                e.relatedTarget as Node | null,
+                            )
+                        ) {
+                            setAsking(false);
+                        }
+                    }}
+                >
+                    <AskInstructor
+                        lessonId={lesson.id}
+                        videoRef={video}
+                        initial={at.ask ?? null}
+                    />
+                </div>
 
                 {lesson.documents.map((document) => (
                     <section

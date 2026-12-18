@@ -292,7 +292,7 @@ describe('Support sign-in with consent (A4.1c)', () => {
         );
     });
 
-    it('can’t ask a tenant with no owner', () => {
+    it("can't ask a tenant with no owner", () => {
         render(
             <TenantShow
                 tab="overview"

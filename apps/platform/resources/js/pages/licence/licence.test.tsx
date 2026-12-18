@@ -20,7 +20,7 @@ vi.mock('@inertiajs/react', async (original) => ({
     ...(await original<typeof import('@inertiajs/react')>()),
     Head: () => null,
     router,
-    usePage: () => ({ url: '/licence-journey', props: { errors: {} } }),
+    usePage: () => ({ url: '/license-journey', props: { errors: {} } }),
 }));
 
 const render = (ui: ReactElement) =>
@@ -77,11 +77,11 @@ describe('the licence journey (A10.3a)', () => {
         );
 
         await user.click(
-            screen.getAllByRole('button', { name: 'Mark done' })[0]!,
+            screen.getAllByRole('button', { name: /^Mark done/ })[0]!,
         );
         await waitFor(() => expect(router.reload).toHaveBeenCalled());
         expect(String(fetchMock.mock.calls[0]?.[0])).toContain(
-            '/licence-journey/steps/fingerprints',
+            '/license-journey/steps/fingerprints',
         );
         expect(bodyOf(fetchMock.mock.calls[0])).toEqual({
             done: true,
@@ -138,7 +138,7 @@ describe('the licence journey (A10.3a)', () => {
         );
         await waitFor(() => expect(router.reload).toHaveBeenCalled());
         expect(String(fetchMock.mock.calls[0]?.[0])).toContain(
-            '/licence-journey/kit/confirmation',
+            '/license-journey/kit/confirmation',
         );
         expect(
             screen.getByRole('link', { name: 'Directions' }),
@@ -161,7 +161,7 @@ describe('the licence journey (A10.3a)', () => {
         await user.click(screen.getByRole('button', { name: 'Save result' }));
 
         await waitFor(() =>
-            expect(router.visit).toHaveBeenCalledWith('/licence-journey'),
+            expect(router.visit).toHaveBeenCalledWith('/license-journey'),
         );
         expect(bodyOf(fetchMock.mock.calls[0])).toEqual({
             national: true,

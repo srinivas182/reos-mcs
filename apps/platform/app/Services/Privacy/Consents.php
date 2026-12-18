@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Services\Privacy;
 
 use App\Models\ConsentRecord;
+use App\Models\LicenceJourney;
 use App\Models\User;
 use App\Privacy\ConsentMethod;
 use App\Privacy\ConsentPurpose;
@@ -136,6 +137,12 @@ final readonly class Consents
             'ip_address' => $this->request->ip(),
             'user_agent' => Str::limit((string) $this->request->userAgent(), 300, ''),
         ]);
+
+        // One choice about recruiting: Privacy's switch and the licence journey's
+        // "Get offers from brokerages" stay the same (S23.8, B169).
+        if ($purpose === ConsentPurpose::Recruiting && ! $granted) {
+            LicenceJourney::query()->where('user_id', $user->id)->where('offers_opt_in', true)->update(['offers_opt_in' => false, 'offers_opted_at' => null]);
+        }
 
         // An admin acting for someone is in the audit log too; people's own choices are in their records.
         if ($record->actor_id !== null && $actor !== null) {

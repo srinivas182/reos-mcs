@@ -102,7 +102,10 @@ export function ReadinessView({ map }: { map: ReadinessMap }) {
                     </div>
                 </div>
 
-                {map.gain && map.gain.points > 0 ? (
+                {/* Only under the portion it's about (S23.8, B155). */}
+                {map.gain &&
+                map.gain.points > 0 &&
+                (filter === 'all' || filter === map.gain.portion) ? (
                     <div className="flex flex-wrap items-center justify-between gap-3 rounded-reos-md bg-reos-tone-info-bg p-4">
                         <p className="text-body">
                             {t('practice.readinessMap.gain', {

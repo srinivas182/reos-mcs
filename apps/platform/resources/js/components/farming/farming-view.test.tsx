@@ -60,7 +60,7 @@ const draft = (over: Partial<FarmDraft> = {}): FarmDraft => ({
 describe('Farming (B14.3c)', () => {
     beforeEach(() => vi.clearAllMocks());
 
-    it('opens this month’s update and sends it once it passes the check', async () => {
+    it("opens this month's update and sends it once it passes the check", async () => {
         api.getJson.mockResolvedValue({ data: draft() });
         api.postJson.mockResolvedValue({
             data: draft({
@@ -84,7 +84,7 @@ describe('Farming (B14.3c)', () => {
         ).toBeInTheDocument();
         expect(
             screen.getByText(
-                /Sale prices aren’t shown|Sale prices aren't shown/,
+                /Sale prices aren't shown|Sale prices aren't shown/,
             ),
         ).toBeInTheDocument();
 
@@ -103,7 +103,7 @@ describe('Farming (B14.3c)', () => {
         ).toBeDisabled();
     });
 
-    it('can’t send while the compliance check finds a problem', async () => {
+    it("can't send while the compliance check finds a problem", async () => {
         api.getJson.mockResolvedValue({
             data: draft({
                 check: {

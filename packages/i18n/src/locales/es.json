@@ -1532,7 +1532,9 @@
         "year": "al año"
       },
       "yourPrice": "Su precio: {{price}}",
-      "choosePlan": "Elegir este plan"
+      "choosePlan": "Elegir este plan",
+      "choosePlanFor": "Elegir este plan, {{plan}}",
+      "providerTier": "{{tier}}: {{price}} al mes (zonas de servicio: {{areas}})"
     },
     "contact": {
       "topic": "¿En qué podemos ayudarle?",
@@ -1581,7 +1583,7 @@
     },
     "visuals": {
       "lesson": {
-        "course": "Principios de Bienes Raíces I",
+        "course": "Cursos de calificación",
         "title": "Lección 3: Contratos",
         "hours": "{{done}} de {{total}} horas",
         "question": "¿Qué hace que un contrato sea exigible?",
@@ -4803,7 +4805,7 @@
       "notFound": "Este curso todavía no trata ese tema. Pruebe con otras palabras o pregunte sobre esta lección.",
       "sim": {
         "simpler": "En pocas palabras: :text",
-        "spanish": ":text",
+        "spanish": "Vista previa sin IA: las respuestas en español necesitan la IA conectada. Esto es lo que dice la lección: :text",
         "none": "Ninguna de estas",
         "quizPrompt": "¿Cuál de estas frases es de «:lesson»?",
         "quizWhy": "Es lo que dice la lección, con sus propias palabras."
@@ -4981,7 +4983,8 @@
       },
       "sponsorPays": "{{sponsor}} paga una parte",
       "noOrdersBody": "Aquí aparecen los recibos de lo que compre.",
-      "yourPlan": "Su plan"
+      "yourPlan": "Su plan",
+      "covered": "Incluido en su plan"
     },
     "locked": {
       "title": "Forma parte de un plan",
@@ -5862,7 +5865,8 @@
       "terms": "Términos de uso",
       "and": "y el",
       "privacy": "Aviso de privacidad",
-      "checkbox": "Acepto los"
+      "checkbox": "Acepto los",
+      "leadProviders": "Si continúa con una de estas opciones, usted acepta los"
     },
     "admin": {
       "title": "Opciones de privacidad y consentimientos",
@@ -7427,7 +7431,9 @@
       "unknown": "Aún no se conoce su preparación. Haga el diagnóstico para saberlo.",
       "notYet": "Sin evaluar",
       "byTopic": "Preparación por tema",
-      "takeDiagnostic": "Haga el diagnóstico para ver cómo va en cada tema."
+      "takeDiagnostic": "Haga el diagnóstico para ver cómo va en cada tema.",
+      "weakerNational": "Parte nacional (la más débil). Texas: {{other}}%",
+      "weakerState": "Parte de Texas (la más débil). Nacional: {{other}}%"
     },
     "test": {
       "rules": "{{count}} preguntas, {{mode}}. Cada respuesta se guarda al instante.",
@@ -7468,7 +7474,7 @@
       "time": "Tiempo",
       "above": "En la línea de aprobación del {{line}} % o por encima",
       "below": "Por debajo de la línea de aprobación del {{line}} %",
-      "change": "{{change}} puntos desde la última vez",
+      "change": "{{change}} puntos desde la última vez ({{previous}}% entonces)",
       "byTopic": "Por tema, primero los más débiles",
       "weight_one": "{{count}} pregunta en el temario del examen",
       "weight_other": "{{count}} preguntas en el temario del examen",
@@ -7495,7 +7501,7 @@
       "showAnswer": "Ver la respuesta",
       "whyQuestion": "Pregunta: :question ¿Por qué “:answer” es la respuesta correcta?",
       "askWhy": "Preguntar por qué",
-      "noWhy": "Todavía no hay una lección disponible para usted que cubra esta pregunta.",
+      "noWhy": "Todavía ninguna lección cubre esta pregunta, así que no hay lección donde preguntar. La explicación de arriba dice por qué la respuesta es correcta.",
       "unanswered_one": "1 sin responder, no cuenta",
       "unanswered_other": "{{count}} sin responder, no cuentan"
     },
@@ -7550,7 +7556,9 @@
       "minutes": "Minutos al día",
       "reminder": "Recordatorio diario",
       "rebuild": "Guardar y rehacer el plan",
-      "rebuilt": "Su plan de estudio se rehízo."
+      "rebuilt": "Guardado. Su plan se rehízo a partir de hoy.",
+      "studied_one": "Estudió {{count}} minuto",
+      "studied_other": "Estudió {{count}} minutos"
     },
     "calendar": {
       "title": "Estudio: {{minutes}} min",
@@ -7904,7 +7912,7 @@
       "misses_one": "{{count}} error guardado en sus tarjetas.",
       "misses_other": "{{count}} errores guardados en sus tarjetas.",
       "again": "Jugar otra vez",
-      "cardBack": "Respuesta: :answer. :why"
+      "cardBack": ":answer. :why"
     },
     "reports": {
       "title": "Progreso semanal",
@@ -7964,7 +7972,8 @@
           "readiness": "Preparación",
           "weakest": "Tema más débil"
         }
-      }
+      },
+      "planLine": "Plan: {{minutes}} min al día"
     },
     "handsFree": {
       "title": "Modo manos libres",
@@ -8042,7 +8051,9 @@
       "share": "Compartir el desafío",
       "shareMessage": "Le desafío a 10 preguntas del examen de Texas en RealPod: {{link}}",
       "hub": "Desafíe a un amigo con las mismas 10 preguntas.",
-      "made": "Desafío creado. Copie el enlace de abajo y envíelo a un amigo; luego responda sus 10 preguntas cuando esté listo."
+      "made": "Desafío creado. Copie el enlace de abajo y envíelo a un amigo; luego responda sus 10 preguntas cuando esté listo.",
+      "ownBody_one": "Su desafío de {{count}} pregunta. Comparta el enlace; quienes lo hagan aparecen abajo.",
+      "ownBody_other": "Su desafío de {{count}} preguntas. Comparta el enlace; quienes lo hagan aparecen abajo."
     },
     "groups": {
       "errors": {
@@ -8089,7 +8100,9 @@
       "schoolCreate": "Crear un grupo de clase",
       "schoolEmpty": "Aún no hay grupos de clase.",
       "hub": "Grupos privados con una tabla semanal."
-    }
+    },
+    "quizLength_one": "Este cuestionario: {{count}} pregunta",
+    "quizLength_other": "Este cuestionario: {{count}} preguntas"
   },
   "brokerageIntegrations": {
     "title": "Integraciones",
@@ -8662,7 +8675,8 @@
         "sleep": "Dormir bien la noche anterior"
       },
       "rules": "Reglas de {{vendor}}",
-      "readiness": "Su preparación: nacional {{national}} %, estatal {{state}} %."
+      "readiness": "Su preparación: nacional {{national}} %, estatal {{state}} %.",
+      "centreTime": "{{time}}, hora del centro de examen"
     },
     "calm": {
       "title": "Dos minutos para calmarse",
@@ -8872,7 +8886,9 @@
         "open": "Cambiarse a agente"
       }
     },
-    "officialPage": "Abrir {{site}} (pestaña nueva)"
+    "officialPage": "Abrir {{site}} (pestaña nueva)",
+    "doneOnFor": "Hecho el: {{title}}",
+    "markDoneFor": "Marcar como hecho: {{title}}"
   },
   "recruiting": {
     "title": "Reclutamiento",
@@ -14507,5 +14523,26 @@
       "removed": "Publicación quitada",
       "view": "Ver publicación"
     }
+  },
+  "errorPages": {
+    "403": {
+      "title": "No puede abrir esta página",
+      "body": "Su rol no incluye esta página. Si tiene otro rol, cámbielo desde su nombre en la parte superior, o pregunte al administrador de su organización."
+    },
+    "404": {
+      "title": "No encontramos esa página",
+      "body": "Es posible que el enlace sea antiguo o tenga un error. Revíselo o regrese."
+    },
+    "419": {
+      "title": "Esta página expiró",
+      "body": "Por su seguridad, la página expiró. Regrese, vuelva a cargarla e inténtelo de nuevo."
+    },
+    "429": {
+      "title": "Demasiados intentos",
+      "body": "Espere un minuto y vuelva a intentarlo."
+    },
+    "dashboard": "Ir a su panel",
+    "home": "Ir a la página de inicio",
+    "back": "Regresar"
   }
 }

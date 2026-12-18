@@ -294,7 +294,7 @@ describe('Sessions (web, B6.3)', () => {
                                 {
                                     id: 3,
                                     question:
-                                        'What does a buyer’s agent owe the buyer?',
+                                        "What does a buyer's agent owe the buyer?",
                                     options: [
                                         'Nothing',
                                         'Loyalty and disclosure',

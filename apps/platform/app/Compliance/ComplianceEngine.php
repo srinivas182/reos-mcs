@@ -97,8 +97,8 @@ final readonly class ComplianceEngine
 
             // "I'm a licensed agent", "#Realtor": not true until the license is active.
             foreach (TexasAdRules::LICENCE_CLAIMS as $pattern) {
-                if (preg_match($pattern, $lower, $claim) === 1) {
-                    $issues[] = self::issue('unlicensed', trim($claim[0]), '', null, 'rule');
+                if (preg_match($pattern, $lower, $claim, PREG_OFFSET_CAPTURE) === 1 && ! TexasAdRules::future($lower, $claim[0][1], mb_strlen($claim[0][0], '8bit'))) {
+                    $issues[] = self::issue('unlicensed', trim($claim[0][0]), '', null, 'rule');
                 }
             }
         }
