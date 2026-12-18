@@ -137,14 +137,20 @@ final class Wording
         $text = self::protect($text, $keep);
 
         foreach ($found as $issue) {
-            $text = (string) preg_replace('/(?<![\p{L}])'.preg_quote($issue['phrase'], '/').'(?![\p{L}])/iu', $issue['fix'], $text);
+            $fix = $issue['fix'];
+            // Keep a capital where the phrase had one, so a sentence still starts with one (S23.7, B033).
+            $text = (string) preg_replace_callback('/(?<![\p{L}])'.preg_quote($issue['phrase'], '/').'(?![\p{L}])/iu',
+                static fn (array $m): string => $fix !== '' && mb_strtoupper(mb_substr($m[0], 0, 1)) === mb_substr($m[0], 0, 1) && mb_strtolower(mb_substr($m[0], 0, 1)) !== mb_substr($m[0], 0, 1)
+                    ? mb_strtoupper(mb_substr($fix, 0, 1)).mb_substr($fix, 1) : $fix, $text);
         }
 
         $text = strtr($text, $keep);
         // Tidy what removals leave behind.
         $text = (string) preg_replace(['/[ \t]{2,}/u', '/\s+([,.!?])/u', '/,\s*,/u', '/,([.!?])/u', '/^\s*[,.]\s*/mu'], [' ', '$1', ',', '$1', ''], $text);
+        // A removal can leave a sentence starting in lower case: capitalise it.
+        $text = (string) preg_replace_callback('/(^|[.!?]\s+)(\p{Ll})/u', static fn (array $m): string => $m[1].mb_strtoupper($m[2]), trim($text));
 
-        return trim($text);
+        return $text;
     }
 
     private static function has(string $lower, string $phrase): bool

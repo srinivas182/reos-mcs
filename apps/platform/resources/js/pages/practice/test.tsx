@@ -306,6 +306,9 @@ export default function TestPage({ attempt }: { attempt: Attempt }) {
                                     <input
                                         type="radio"
                                         name={`q-${question.id}`}
+                                        // Read as the answer, not "on" (S23.7, B013).
+                                        value={String(i)}
+                                        aria-label={option}
                                         className="size-5 accent-primary"
                                         checked={question.choice === i}
                                         disabled={

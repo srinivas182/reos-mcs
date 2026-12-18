@@ -173,6 +173,10 @@ describe('expiry', function () {
             ->and($approval->reminded_days)->toBeNull()
             ->and($this->course->refresh()->load('approvals')->creditableIn('TX'))->toBeTrue()
             ->and(AuditEvent::query()->where('action', 'course.approval_renewed')->count())->toBe(1);
+
+        // The page keeps the old expiry in the renewal history (S23.7, B077).
+        $this->get('/school/approvals')->assertInertia(fn (Assert $page) => $page
+            ->where('approvals.0.renewals.0.from', '2027-04-25')->where('approvals.0.renewals.0.to', '2029-04-25')->where('approvals.0.renewals.0.by', 'Paul Diaz'));
     });
 
     it('shows what needs attention on the school dashboard', function () {

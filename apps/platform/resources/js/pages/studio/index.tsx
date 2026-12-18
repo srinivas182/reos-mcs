@@ -27,7 +27,7 @@ import type {
 } from '@/components/social/types';
 import { deleteJson, postForm, postJson, putJson } from '@/lib/content';
 import { undoToast } from '@/lib/undo-toast';
-import { index as connections } from '@/routes/connections';
+import { connect as connectTool } from '@/routes/connections';
 import {
     calendar as calendarRoute,
     media as mediaRoute,
@@ -165,7 +165,9 @@ export default function StudioPage({
             at:
                 draft.when === 'later' && draft.at
                     ? new Date(draft.at).toISOString()
-                    : null,
+                    : draft.when === 'draft' && draft.at
+                      ? draft.at.slice(0, 10)
+                      : null,
             listing: studioListing ?? listing?.listing ?? null,
             ask_broker: draft.ask_broker?.trim()
                 ? draft.ask_broker.trim()
@@ -380,7 +382,7 @@ export default function StudioPage({
                     />
                     <AccountsList
                         accounts={accounts}
-                        connectUrl={connections().url}
+                        connectUrl={(tool) => connectTool(tool).url}
                         onRefresh={(account) => {
                             if (!account.connection) return;
                             void postJson<{ data: SocialAccount['targets'] }>(

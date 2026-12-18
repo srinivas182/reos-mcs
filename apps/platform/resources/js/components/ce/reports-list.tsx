@@ -244,11 +244,15 @@ export function ReportsList({
                                                         reasons[key] ?? ''
                                                     ).trim() === ''
                                                 }
+                                                // One name for the button, read as a sentence (S23.7, B081).
+                                                aria-label={t(
+                                                    'ce.reports.reject.saveFor',
+                                                    {
+                                                        student: line.student,
+                                                    },
+                                                )}
                                             >
                                                 {t('ce.reports.reject.save')}
-                                                <span className="sr-only">
-                                                    : {line.student}
-                                                </span>
                                             </Button>
                                         </form>
                                     ) : null}

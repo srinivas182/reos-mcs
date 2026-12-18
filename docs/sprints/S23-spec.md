@@ -394,3 +394,29 @@ All are existing web screens in the shell; the mobile CE wallet gains the new st
 - **Decision (Srini, 18 December):** points stay per whole goal. Each goal now says what's left to earn its points ("Finish 2 more today to earn 15 points") or what it earned ("Done: 50 points earned"). A tip above the goals explains the rule.
 - **Tests:** the Daily goals story checks both lines.
 - **Journey screen:** Goals and rewards (screen 111).
+
+## S23.7 Leftovers before the next QA round (B034, B077 and low notes)
+
+### As built
+- **B034:** a draft can be planned for a day from the composer ("Plan for a day (optional)") and goes on that day of the content calendar; no social account is needed. Connect for Instagram, Facebook and other social tools goes to that tool's sign-in (a demo sign-in on the preview), not the Connections page.
+- **B077:** Renew asks only for the renewal date and the new expiry, and keeps the rest. The renewal is recorded with the expiry it replaced, and the approvals table shows the last renewal: date, who, and the old expiry.
+- **B013 low:** practice test answers are read as their text, not "on".
+- **B033 low:** an automatic fix keeps a capital where the phrase had one, and a sentence a removal leaves in lower case starts with a capital.
+- **B081 low:** the CE report's reject button reads "Mark rejected for <name>" (no stray ": <name>").
+- **B097 low:** the mentee page reloads in full after a goal or note, so a new goal shows at once.
+
+### Explained, no change
+- **B082:** the course-sales payouts are the instructor's 13.5% share of each course sale after discount, so payouts appear without sessions sold.
+- **B098 low:** a deal's current shares are listed in the deal under Share with a provider, with their switches and End.
+- **B104:** the members import replaces the list; QA guide 08 is corrected in the retest notes.
+
+### Tests
+- `ContentCalendarTest` (planned draft), `CourseApprovalsTest` (renewal history), compliance tests (capitals).
+- Web: the approvals renew test.
+
+### Journey screens
+- **School:** Approvals.
+- **Agent:** Content studio and calendar, Practice test.
+- **School:** CE reporting.
+- **Mentor:** mentee page.
+All in the existing shell.

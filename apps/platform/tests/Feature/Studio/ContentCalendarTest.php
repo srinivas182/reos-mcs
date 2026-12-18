@@ -94,6 +94,15 @@ describe('the content calendar (B12.3)', function () {
     });
 });
 
+describe('planning a draft for a day (S23.7, B034)', function () {
+    it('saves a draft on the chosen day, with no social account needed', function () {
+        $draft = $this->actingAs($this->james)->postJson('/api/v1/social/posts', ['body' => 'Open house Saturday at 1420 Pecan St', 'media' => [], 'targets' => [], 'when' => 'draft', 'at' => '2026-11-27'])->assertSuccessful()->json('data');
+
+        expect(SocialPost::query()->where('uuid', $draft['id'])->value('planned_on'))->toStartWith('2026-11-27')
+            ->and($draft['status'])->toBe('draft');
+    });
+});
+
 describe('celebration moments (B12.3, screen 163)', function () {
     it('makes milestones into free posts, shows one a day, and never names clients', function () {
         $left = app(AiCredits::class)->left($this->james);

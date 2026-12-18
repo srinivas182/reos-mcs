@@ -24,6 +24,7 @@ import type {
     Delivery,
     SeatTime,
 } from './types';
+import { approvalDate } from './types';
 
 export type DialogMode =
     | { kind: 'add'; courseId?: number }
@@ -119,7 +120,7 @@ function ApprovalForm({
     options: ApprovalOptions;
     onDone: () => void;
 }) {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const approval = mode.kind === 'add' ? null : mode.approval;
     const firstCourse =
         options.courses.find(
@@ -229,6 +230,46 @@ function ApprovalForm({
             <InputError message={errors[key]} />
         </div>
     );
+
+    // Renew asks only for the new dates and keeps the rest; the old expiry goes into the history (S23.7, B077).
+    if (mode.kind === 'renew' && approval) {
+        return (
+            <form
+                className="space-y-4"
+                onSubmit={(e) => {
+                    e.preventDefault();
+                    submit();
+                }}
+            >
+                <p className="text-base">
+                    {approval.expires_on
+                        ? t('approvals.form.renewCurrent', {
+                              date: approvalDate(
+                                  approval.expires_on,
+                                  i18n.language,
+                              ),
+                          })
+                        : t('approvals.noExpiry')}
+                </p>
+                <div className="grid gap-4 sm:grid-cols-2">
+                    {input(
+                        'approved_on',
+                        t('approvals.form.renewedOn'),
+                        'date',
+                    )}
+                    {input('expires_on', t('approvals.form.newExpiry'), 'date')}
+                </div>
+                <DialogFooter>
+                    <Button type="button" variant="outline" onClick={onDone}>
+                        {t('approvals.form.cancel')}
+                    </Button>
+                    <Button type="submit" disabled={processing}>
+                        {t('approvals.renew')}
+                    </Button>
+                </DialogFooter>
+            </form>
+        );
+    }
 
     return (
         <form
