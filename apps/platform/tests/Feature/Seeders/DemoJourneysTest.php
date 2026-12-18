@@ -173,9 +173,13 @@ it('fixes the 15 December QA round in the demo (S23.5)', function () {
     // B011: a wrong agency answer points to an agency lesson.
     $this->actingAs($sofia)->post('/practice/tests', ['kind' => 'topic', 'topic' => 'agency']);
     $attempt = TestAttempt::query()->where('user_id', $sofia->id)->latest('id')->firstOrFail();
-    $question = QuizQuestion::query()->findOrFail($attempt->question_ids[0]);
-    $lesson = $this->putJson("/practice/attempts/{$attempt->id}/answers/{$question->id}", ['choice' => ($question->correct_option + 1) % 4])->json('data.feedback.lesson');
-    expect($lesson)->not->toBeNull();
+    // Only questions a lesson teaches get one (S23.8, B146): at least one in the quiz does.
+    $lessons = [];
+    foreach ($attempt->question_ids as $id) {
+        $question = QuizQuestion::query()->findOrFail($id);
+        $lessons[] = $this->putJson("/practice/attempts/{$attempt->id}/answers/{$question->id}", ['choice' => ($question->correct_option + 1) % 4])->json('data.feedback.lesson');
+    }
+    expect(array_filter($lessons))->not->toBeEmpty();
 
     $linda = User::query()->where('email', Personas::email('linda.park'))->firstOrFail();
     $james = User::query()->where('email', Personas::email('james.miller'))->firstOrFail();
