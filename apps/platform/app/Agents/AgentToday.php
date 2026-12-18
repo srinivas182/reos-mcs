@@ -33,7 +33,7 @@ use Illuminate\Support\Facades\DB;
  *
  * @phpstan-type TodayItem array{key: string, kind: 'todo'|'deadline'|'event'|'plan', reason: 'overdue'|'deadline'|'appointment'|'follow_up'|'plan', title: string, detail: string|null, source: string, at: string|null, all_day: bool, todo_id: int|null, deal: string|null, plan: array{code: string, week: int}|null}
  * @phpstan-type Scorecard array{week_of: string, metrics: list<array{key: string, done: float|int, target: float|int}>, fix: string|null}
- * @phpstan-type Today array{goal: string, stats: list<array{key: string, value: int, target: float|int|null}>, items: list<TodayItem>, more: int, day_one: list<array{code: string, minutes: int, done: bool, link: string}>|null, plan_week: int}
+ * @phpstan-type Today array{goal: string, stats: list<array{key: string, value: int, target: float|int|null}>, items: list<TodayItem>, more: int, rest: list<TodayItem>, day_one: list<array{code: string, minutes: int, done: bool, link: string}>|null, plan_week: int}
  */
 final readonly class AgentToday
 {
@@ -61,6 +61,8 @@ final readonly class AgentToday
             'stats' => $this->stats($user, $goal, $items),
             'items' => array_slice($items, 0, self::SHOWN),
             'more' => max(0, count($items) - self::SHOWN),
+            // The rest, for "Show N more" (S23.8, B174).
+            'rest' => array_slice($items, self::SHOWN, 30),
             'day_one' => $this->dayOne($user),
             'plan_week' => $this->plans->week($this->plans->plan($user)),
         ];
@@ -238,7 +240,8 @@ final readonly class AgentToday
         $contract = Deal::query()->where('user_id', $user->id)->where('stage', 'under_contract')->count();
 
         if ($goal === 'grow') {
-            $hot = count(array_filter($items, static fn (array $i): bool => in_array($i['reason'], ['overdue', 'deadline', 'follow_up'], true)));
+            // Every item in the list below, so the two agree (S23.8, B173).
+            $hot = count($items);
 
             return [
                 ['key' => 'pipeline', 'value' => $active + $contract, 'target' => null],

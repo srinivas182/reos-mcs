@@ -61,7 +61,7 @@ export default function GoalsScreen() {
             />
           ))}
 
-          <ListRow icon={Gift} tone="info" title={t('rewards.balance')} subtitle={t('rewards.optionPoints', { count: today.balance })} onPress={() => router.push('/rewards')} />
+          <ListRow icon={Gift} tone="info" title={t('rewards.balance')} subtitle={t('rewards.optionPoints', { count: today.balance, points: today.balance.toLocaleString() })} onPress={() => router.push('/rewards')} />
         </>
       ) : null}
     </Screen>

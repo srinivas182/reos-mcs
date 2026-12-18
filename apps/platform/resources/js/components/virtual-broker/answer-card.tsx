@@ -128,18 +128,26 @@ export function AnswerCard({
                     <span className="font-semibold">
                         {t('virtualBroker.withBroker')}
                     </span>
-                    {question.due_at ? (
-                        <span>
-                            {t('virtualBroker.expected', {
-                                time: time(question.due_at),
-                            })}
-                        </span>
-                    ) : null}
-                    {question.reason ? (
-                        <span>
-                            · {t(`virtualBroker.reasons.${question.reason}`)}
-                        </span>
-                    ) : null}
+                    {/* Dots only between parts, and late once the time has passed (S23.8, B198, B199). */}
+                    <span>
+                        {[
+                            question.due_at
+                                ? new Date(question.due_at).getTime() <
+                                  Date.now()
+                                    ? t('virtualBroker.late', {
+                                          time: time(question.due_at),
+                                      })
+                                    : t('virtualBroker.expected', {
+                                          time: time(question.due_at),
+                                      })
+                                : null,
+                            question.reason
+                                ? t(`virtualBroker.reasons.${question.reason}`)
+                                : null,
+                        ]
+                            .filter(Boolean)
+                            .join(' · ')}
+                    </span>
                 </p>
             ) : null}
 

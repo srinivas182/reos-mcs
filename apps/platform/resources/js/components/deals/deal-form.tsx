@@ -319,6 +319,9 @@ export function DealFormDialog({
                                     {t('deals.fields.dueOn')}
                                     <Input
                                         type="date"
+                                        aria-label={t('deals.fields.dueOnN', {
+                                            n: i + 1,
+                                        })}
                                         value={d.due_on}
                                         onChange={(e) =>
                                             set(
@@ -339,7 +342,10 @@ export function DealFormDialog({
                                 <Button
                                     type="button"
                                     variant="ghost"
-                                    aria-label={t('deals.fields.remove')}
+                                    // Which one, for screen readers (S23.8, B191).
+                                    aria-label={t('deals.fields.removeDate', {
+                                        n: i + 1,
+                                    })}
                                     onClick={() =>
                                         set(
                                             'dates',
@@ -423,7 +429,9 @@ export function DealFormDialog({
                                 <Button
                                     type="button"
                                     variant="ghost"
-                                    aria-label={t('deals.fields.remove')}
+                                    aria-label={t('deals.fields.removeParty', {
+                                        n: i + 1,
+                                    })}
                                     onClick={() =>
                                         set(
                                             'parties',

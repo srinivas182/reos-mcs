@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Associations;
 
+use App\Authorization\Membership;
+use App\Authorization\Role;
 use App\Billing\Ledger\SponsorPools;
 use App\Models\AssociationEvent;
 use App\Models\AssociationEventRegistration;
@@ -15,6 +17,7 @@ use App\Models\Organisation;
 use App\Models\SponsorCode;
 use App\Models\User;
 use App\Services\Audit\AuditLogger;
+use App\Services\Authorization\Memberships;
 use App\Tenancy\Tenancy;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
@@ -278,7 +281,9 @@ final readonly class AssociationActivities
                 'id' => $association->id, 'name' => $association->name, 'nrds_id' => $record->nrds_id,
                 'events' => $this->platform(fn (): array => array_values(AssociationEvent::query()->where('organisation_id', $association->id)->where('status', '!=', 'cancelled')->where('starts_at', '>=', now()->subDays(1))->orderBy('starts_at')->limit(30)->get()
                     ->map(fn (AssociationEvent $e): array => $this->eventRow($e, $user))->all())),
+                // Only programs for them: a brokers' series isn't offered to an agent (S23.8, B210).
                 'programs' => $this->platform(fn (): array => array_values(AssociationProgram::query()->where('organisation_id', $association->id)->where('status', 'open')->orderBy('title')->get()
+                    ->filter(fn (AssociationProgram $p): bool => $p->audience !== 'brokers' || array_any(app(Memberships::class)->of($user), static fn (Membership $m): bool => $m->role === Role::Broker))
                     ->map(fn (AssociationProgram $p): array => $this->programRow($p, $user))->all())),
             ];
         }

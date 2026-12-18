@@ -26,9 +26,7 @@ export const InProgress: Story = {
     play: async ({ canvasElement, args }) => {
         const canvas = within(canvasElement);
         await expect(canvas.getByText('Self-reported')).toBeInTheDocument();
-        await expect(
-            canvas.getByText('Reported by RealPod'),
-        ).toBeInTheDocument();
+        await expect(canvas.getByText('Taken on RealPod')).toBeInTheDocument();
         await userEvent.click(
             canvas.getByRole('button', { name: 'Add a certificate' }),
         );

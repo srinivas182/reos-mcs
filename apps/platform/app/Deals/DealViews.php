@@ -15,12 +15,12 @@ use Carbon\CarbonImmutable;
  * and one deal.
  *
  * @phpstan-type DateRow array{id: int, kind: string, name: string, due_on: string, days: int, done: bool}
- * @phpstan-type Card array{id: int, uuid: string, property: string, city: string|null, side: string, stage: string, price: int|null, commission: string|null, source: string, read_only: bool, external_url: string|null, next: DateRow|null, documents: array{complete: int, total: int, missing: int}}
+ * @phpstan-type Card array{id: int, uuid: string, property: string, city: string|null, side: string, stage: string, price: int|null, commission: string|null, source: string, read_only: bool, external_url: string|null, next: DateRow|null, missed: DateRow|null, documents: array{complete: int, total: int, missing: int}}
  *
  * @phpstan-import-type FileRow from DealFiles
  * @phpstan-import-type RequestRow from Signatures
  *
- * @phpstan-type Full array{id: int, uuid: string, property: string, city: string|null, side: string, stage: string, price: int|null, commission: string|null, source: string, read_only: bool, external_url: string|null, next: DateRow|null, documents: array{complete: int, total: int, missing: int}, parties: list<array{name: string, role: string, email: string|null, phone: string|null}>, files: list<array{name: string, status: string, url: string|null}>, dates: list<DateRow>, kept_files: list<FileRow>, signatures: list<RequestRow>, can_sign: bool}
+ * @phpstan-type Full array{id: int, uuid: string, property: string, city: string|null, side: string, stage: string, price: int|null, commission: string|null, source: string, read_only: bool, external_url: string|null, next: DateRow|null, missed: DateRow|null, documents: array{complete: int, total: int, missing: int}, parties: list<array{name: string, role: string, email: string|null, phone: string|null}>, files: list<array{name: string, status: string, url: string|null}>, dates: list<DateRow>, kept_files: list<FileRow>, signatures: list<RequestRow>, can_sign: bool}
  */
 final readonly class DealViews
 {
@@ -148,6 +148,8 @@ final readonly class DealViews
             'id' => $deal->id, 'uuid' => $deal->uuid, 'property' => $deal->property, 'city' => $deal->city, 'side' => $deal->side, 'stage' => $deal->stage,
             'price' => $deal->price, 'commission' => $deal->commission, 'source' => $deal->source, 'read_only' => $deal->readOnly(), 'external_url' => $deal->external_url,
             'next' => $next === null ? null : self::date($next, $today, $user),
+            // A date still open but already past, so the card agrees with Today (S23.8, B207).
+            'missed' => ($missed = $deal->dates->first(static fn (DealDate $d): bool => $d->done_at === null && $d->due_on->toDateString() < $today->toDateString())) === null ? null : self::date($missed, $today, $user),
             'documents' => [
                 'complete' => count(array_filter($documents, static fn (array $d): bool => $d['status'] === 'complete')),
                 'total' => count($documents),

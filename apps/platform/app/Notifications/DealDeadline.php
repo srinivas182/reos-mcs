@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace App\Notifications;
 
+use App\Models\User;
 use App\Notifications\Centre\CentreNotification;
+use App\Notifications\Centre\NotificationCentre;
 use App\Notifications\Centre\NotificationKind;
+use Carbon\CarbonImmutable;
 use Illuminate\Notifications\Messages\MailMessage;
 
 /** A deal's key date is 72 or 24 hours away (B9.1, Deal alerts). */
@@ -21,7 +24,11 @@ final class DealDeadline extends CentreNotification
     /** @return array{title: string, body: string|null, url: string|null} */
     public function inbox(object $notifiable): array
     {
-        $title = __($this->hours === 24 ? 'deals.mail.tomorrow' : 'deals.mail.soon', ['date' => $this->date]);
+        // The day itself, not "in 3 days": the inbox keeps it, and it would go stale (S23.8, B211).
+        $zone = $notifiable instanceof User ? app(NotificationCentre::class)->settings($notifiable)->timezone : 'America/Chicago';
+        $at = CarbonImmutable::parse($this->dueAt)->setTimezone($zone)->locale(app()->getLocale());
+        $day = $at instanceof CarbonImmutable ? $at->isoFormat('ddd, MMM D') : $this->dueAt;
+        $title = __('deals.mail.on', ['date' => $this->date, 'day' => $day]);
         $body = __('deals.mail.body', ['property' => $this->property]);
 
         return ['title' => is_string($title) ? $title : '', 'body' => is_string($body) ? $body : null, 'url' => url('/deals?deal='.$this->deal)];

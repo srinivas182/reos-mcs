@@ -75,13 +75,17 @@ export function QuestionList({
                             >
                                 {t(`virtualBroker.status.${q.status}`)}
                             </Badge>
-                            {showAgent ? <span>{q.agent}</span> : null}
-                            {showAgent && q.reason ? (
-                                <span>
-                                    · {t(`virtualBroker.reasons.${q.reason}`)}
-                                </span>
-                            ) : null}
-                            <span>· {when(q.created_at)}</span>
+                            <span>
+                                {[
+                                    showAgent ? q.agent : null,
+                                    showAgent && q.reason
+                                        ? t(`virtualBroker.reasons.${q.reason}`)
+                                        : null,
+                                    when(q.created_at),
+                                ]
+                                    .filter(Boolean)
+                                    .join(' · ')}
+                            </span>
                         </span>
                     </button>
                 </li>

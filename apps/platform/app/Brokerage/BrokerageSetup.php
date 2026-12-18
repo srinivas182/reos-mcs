@@ -35,7 +35,7 @@ final readonly class BrokerageSetup
         $mentors = DB::table('model_has_roles')->join('roles', 'roles.id', '=', 'model_has_roles.role_id')
             ->where('roles.name', Role::Mentor->value)->where('model_has_roles.organisation_id', $brokerage->id)->exists();
         $steps = [
-            ['key' => 'verify', 'done' => $brokerage->trec_number !== null, 'href' => '/organisation/settings'],
+            ['key' => 'verify', 'done' => $brokerage->trec_number !== null, 'href' => '/organisation/settings#seats'],
             ['key' => 'agents', 'done' => $usage['used'] + $usage['pending'] > 0, 'href' => '/agents'],
             ['key' => 'seats', 'done' => is_array($brokerage->limits) && array_key_exists('payer', $brokerage->limits), 'href' => '/organisation/settings'],
             ['key' => 'manual', 'done' => PolicyManual::query()->where('organisation_id', $brokerage->id)->exists(), 'href' => '/organisation/virtual-broker'],

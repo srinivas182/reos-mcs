@@ -88,7 +88,7 @@ describe('brokerage rules on every channel (B13.2)', function () {
             ->where('events.0.action', 'fixed')->where('events.0.agent', 'James Miller')->where('filters.channel', 'text'));
 
         $csv = $this->get('/organisation/compliance-log/export?channel=text')->assertOk()->streamedContent();
-        expect($csv)->toContain('when,agent,by,channel,action,item,rules,phrases,note')->toContain('James Miller')->toContain('great for kids; motivated seller');
+        expect($csv)->toContain('When,Agent,By,Channel,"What happened",Rules,Wording,Note')->toContain(',Text,')->toContain('James Miller')->toContain('great for kids; motivated seller');
         $this->get('/organisation/compliance-log?channel=fax')->assertSessionHasErrors('channel');
 
         // Agents can't read the log.

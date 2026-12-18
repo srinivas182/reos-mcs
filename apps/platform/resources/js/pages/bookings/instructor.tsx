@@ -2,6 +2,7 @@ import { Head, router } from '@inertiajs/react';
 import { CalendarCheck, Star } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
 import { useSlotText } from '@/components/bookings/instructor-card';
 import type { Booking, InstructorOffer } from '@/components/bookings/types';
 import InputError from '@/components/input-error';
@@ -55,6 +56,9 @@ export default function InstructorPage({
                 topic,
             });
             // Checkout (a paid session) or back to your sessions; both are REOS pages.
+            if (!result.checkout_url) {
+                toast.success(t('bookings.booked')); // Say it worked (S23.8, B206).
+            }
             router.visit(result.checkout_url ?? index().url);
         } catch (e) {
             setError(e instanceof Error ? e.message : String(e));

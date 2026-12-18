@@ -2,6 +2,7 @@ import { Head, router, useForm } from '@inertiajs/react';
 import { Building2, RefreshCw } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
 import { CatalogueStatusBadge } from '@/components/catalogue-status-badge';
 import { PageHeader } from '@/components/page-header';
 import InputError from '@/components/input-error';
@@ -176,6 +177,14 @@ export default function BrokerageIntegrationsPage({
                                             <CatalogueStatusBadge
                                                 status={tool.status}
                                             />
+                                            {/* RealPod's status, and whether your agents see it (S23.8, B228). */}
+                                            {tool.allowed ? null : (
+                                                <span className="mt-1 block text-sm text-muted-foreground">
+                                                    {t(
+                                                        'brokerageIntegrations.offForAgents',
+                                                    )}
+                                                </span>
+                                            )}
                                         </td>
                                         <td className="p-3">
                                             <Switch
@@ -194,6 +203,22 @@ export default function BrokerageIntegrationsPage({
                                                         { allowed: on },
                                                         {
                                                             preserveScroll: true,
+                                                            onSuccess: () =>
+                                                                toast.success(
+                                                                    on
+                                                                        ? t(
+                                                                              'brokerageIntegrations.allowedOn',
+                                                                              {
+                                                                                  tool: tool.name,
+                                                                              },
+                                                                          )
+                                                                        : t(
+                                                                              'brokerageIntegrations.allowedOff',
+                                                                              {
+                                                                                  tool: tool.name,
+                                                                              },
+                                                                          ),
+                                                                ),
                                                         },
                                                     )
                                                 }

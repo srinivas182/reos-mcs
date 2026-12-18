@@ -86,6 +86,22 @@ export function ContactPanel({ panel, onClose }: Props) {
                             ? ` · ${t(`crm.hub.segments.${panel.segment}`)}`
                             : ''}
                     </p>
+                    {/* Its tags, as in the list (S23.8, B188). */}
+                    {contact.tags.length > 0 ? (
+                        <ul
+                            aria-label={t('crm.hub.tags')}
+                            className="flex flex-wrap gap-2"
+                        >
+                            {contact.tags.map((tag) => (
+                                <li
+                                    key={tag}
+                                    className="rounded-full bg-muted px-3 py-1 text-sm"
+                                >
+                                    #{tag}
+                                </li>
+                            ))}
+                        </ul>
+                    ) : null}
                 </div>
                 <div className="flex shrink-0 gap-1">
                     <Button
@@ -342,6 +358,7 @@ export function ContactPanel({ panel, onClose }: Props) {
                         <Input
                             id="task-due"
                             type="date"
+                            min={new Date().toISOString().slice(0, 10)}
                             value={task.data.due_date}
                             onChange={(e) =>
                                 task.setData('due_date', e.target.value)
@@ -384,15 +401,29 @@ export function ContactPanel({ panel, onClose }: Props) {
                                     >
                                         {item.title}
                                     </span>
-                                    <span className="text-sm whitespace-nowrap text-muted-foreground">
-                                        {item.done
-                                            ? t('crm.hub.taskDone')
-                                            : due
-                                              ? t('crm.hub.dueOn', {
-                                                    date: date(due),
-                                                })
-                                              : t('crm.hub.taskOpen')}
-                                    </span>
+                                    {/* Late tasks say so (S23.8, B184). */}
+                                    {!item.done &&
+                                    due &&
+                                    due.slice(0, 10) <
+                                        new Date()
+                                            .toISOString()
+                                            .slice(0, 10) ? (
+                                        <span className="rounded-full bg-reos-tone-warning-bg px-3 py-1 text-sm whitespace-nowrap text-reos-tone-warning-fg">
+                                            {t('crm.hub.overdueSince', {
+                                                date: date(due),
+                                            })}
+                                        </span>
+                                    ) : (
+                                        <span className="text-sm whitespace-nowrap text-muted-foreground">
+                                            {item.done
+                                                ? t('crm.hub.taskDone')
+                                                : due
+                                                  ? t('crm.hub.dueOn', {
+                                                        date: date(due),
+                                                    })
+                                                  : t('crm.hub.taskOpen')}
+                                        </span>
+                                    )}
                                 </li>
                             );
                         })}

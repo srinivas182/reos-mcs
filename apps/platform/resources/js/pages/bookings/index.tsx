@@ -2,6 +2,7 @@ import { Head, Link, router } from '@inertiajs/react';
 import { CalendarCog, GraduationCap } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
 import { BookingRow } from '@/components/bookings/booking-row';
 import {
     InstructorCard,
@@ -46,13 +47,17 @@ export default function BookingsPage({
     const slot = useSlotText();
     const [error, setError] = useState<string | null>(null);
     const [tasksFor, setTasksFor] = useState<Booking | null>(null);
-    const act = async (url: string, body: unknown = {}) => {
+    const act = async (url: string, body: unknown = {}): Promise<boolean> => {
         try {
             await postJson(url, body);
             setError(null);
-            router.reload({ only: ['bookings', 'instructors'] });
+            router.reload({ only: ['bookings', 'instructors', 'upcoming'] });
+
+            return true;
         } catch (e) {
             setError(e instanceof Error ? e.message : String(e));
+
+            return false;
         }
     };
 
@@ -115,7 +120,13 @@ export default function BookingsPage({
                                     key={b.uuid}
                                     booking={b}
                                     onCancel={() =>
-                                        void act(cancel(b.uuid).url)
+                                        void act(cancel(b.uuid).url).then(
+                                            (ok) =>
+                                                ok &&
+                                                toast.success(
+                                                    t('bookings.cancelled'),
+                                                ),
+                                        )
                                     }
                                     onRate={(stars) =>
                                         void act(rating(b.uuid).url, { stars })

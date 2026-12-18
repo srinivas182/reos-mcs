@@ -190,7 +190,18 @@ export function ApprovalsQueue({
 
     const waited = (item: ApprovalItem) =>
         item.hours < 0.1
-            ? t('brokerage.approvals.waitedNew')
+            ? // Counted in working hours: overnight it's "since 7:23 AM", not "just arrived" (S23.8, B215).
+              item.waiting_since &&
+              Date.now() - new Date(item.waiting_since).getTime() > 3_600_000
+                ? t('brokerage.approvals.waitedSince', {
+                      time: new Intl.DateTimeFormat(i18n.language, {
+                          weekday: 'short',
+                          hour: 'numeric',
+                          minute: '2-digit',
+                          timeZoneName: 'short',
+                      }).format(new Date(item.waiting_since)),
+                  })
+                : t('brokerage.approvals.waitedNew')
             : t('brokerage.approvals.waited', {
                   hours: item.hours.toLocaleString(i18n.language, {
                       maximumFractionDigits: 1,

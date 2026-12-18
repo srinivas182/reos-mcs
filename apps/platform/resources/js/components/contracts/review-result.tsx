@@ -205,7 +205,7 @@ export function ReviewResult({
                             </dt>
                             <dd className="flex flex-wrap items-center gap-2 text-base">
                                 <span className="font-medium">
-                                    {term.value}
+                                    {dollars(term.value)}
                                 </span>
                                 {term.changed ? (
                                     <>
@@ -214,7 +214,9 @@ export function ReviewResult({
                                         </Badge>
                                         <span className="text-muted-foreground">
                                             {t('contracts.web.was', {
-                                                value: term.previous ?? '—',
+                                                value: term.previous
+                                                    ? dollars(term.previous)
+                                                    : '—',
                                             })}
                                         </span>
                                     </>
@@ -240,4 +242,9 @@ export function ReviewResult({
             </p>
         </div>
     );
+}
+
+/** An amount read from the contract ("88,000.00") shown as money: "$88,000.00" (S23.8, B195). */
+export function dollars(value: string): string {
+    return /^[\d,]+\.\d{2}$/.test(value.trim()) ? `$${value.trim()}` : value;
 }

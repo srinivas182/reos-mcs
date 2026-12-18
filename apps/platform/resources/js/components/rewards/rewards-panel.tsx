@@ -58,7 +58,9 @@ export function RewardsPanel({
         }).format(new Date(iso));
     const optionName = (o: RewardOption) =>
         o.kind === 'credit_pack'
-            ? t('rewards.creditPack', { credits: o.credits ?? 0 })
+            ? t('rewards.creditPack', {
+                  credits: (o.credits ?? 0).toLocaleString(i18n.language),
+              })
             : o.interval === 'year'
               ? t('rewards.membershipYear', { name: o.name })
               : t('rewards.membership', { name: o.name });
@@ -122,8 +124,12 @@ export function RewardsPanel({
                                         {optionName(o)}
                                     </p>
                                     <p className="text-sm text-muted-foreground">
+                                        {/* 1,500, with the comma (S23.8, B212). */}
                                         {t('rewards.optionPoints', {
                                             count: o.points,
+                                            points: o.points.toLocaleString(
+                                                i18n.language,
+                                            ),
                                         })}
                                     </p>
                                 </div>

@@ -119,7 +119,7 @@ describe('Brokerage integrations (screen 40)', () => {
         expect(router.put).toHaveBeenCalledWith(
             '/organisation/integrations/tools/follow-up-boss',
             { allowed: false },
-            { preserveScroll: true },
+            expect.objectContaining({ preserveScroll: true }),
         );
         expect(
             screen.getByRole('switch', {

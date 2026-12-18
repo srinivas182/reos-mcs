@@ -28956,6 +28956,10 @@ export interface operations {
                                     kind: string;
                                     due_on: string;
                                 } | null;
+                                missed_date: {
+                                    kind: string;
+                                    due_on: string;
+                                } | null;
                             }[];
                         };
                     };
@@ -29098,6 +29102,10 @@ export interface operations {
                                 address: string | null;
                                 reasons: ("date_soon" | "date_missed" | "stuck")[];
                                 next_date: {
+                                    kind: string;
+                                    due_on: string;
+                                } | null;
+                                missed_date: {
                                     kind: string;
                                     due_on: string;
                                 } | null;

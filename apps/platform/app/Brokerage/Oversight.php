@@ -42,7 +42,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  *
  * @phpstan-type Signal 'licence_expired'|'quiet'|'no_deal'|'ce_behind'|'plan_behind'|'deadline_missed'|'new'
  * @phpstan-type AgentRow array{id: int, name: string, team: string|null, goal: string, last_active: string|null, signals: list<Signal>, deals: array{active: int, under_contract: int, closed_90: int}, ce: array{due_on: string|null, hours_left: float, first_renewal: bool, complete: bool}|null}
- * @phpstan-type RiskRow array{id: string, agent: string, agent_id: int, stage: string, city: string|null, address: string|null, reasons: list<'date_soon'|'date_missed'|'stuck'>, next_date: array{kind: string, due_on: string}|null}
+ * @phpstan-type RiskRow array{id: string, agent: string, agent_id: int, stage: string, city: string|null, address: string|null, reasons: list<'date_soon'|'date_missed'|'stuck'>, next_date: array{kind: string, due_on: string}|null, missed_date: array{kind: string, due_on: string}|null}
  * @phpstan-type Settings array{quiet_days: int, no_deal_days: int, new_days: int}
  * @phpstan-type Context array{teams: array<int, string>, goals: array<int, string>, licences: array<int, Licence>, completions: \Illuminate\Support\Collection<int, CeCompletion>, deals: array<int, Collection<int, Deal>>, worked: array<int, int>}
  * @phpstan-type Board array{brokerage: string, scope: 'brokerage'|'team', team: string|null, settings: Settings, can_change: bool, counts: array{agents: int, need_help: int, deals_at_risk: int}, agents: list<AgentRow>, at_risk: list<RiskRow>}
@@ -286,6 +286,8 @@ final readonly class Oversight
                 // The address only for deals the broker supervises (decision 1).
                 'address' => $deal->stage === 'under_contract' ? $deal->property : null, 'reasons' => $reasons,
                 'next_date' => $next === null ? null : ['kind' => $next->kind, 'due_on' => $next->due_on->toDateString()],
+                // Which date was missed, by name (S23.8, B220).
+                'missed_date' => ($missed = $deal->dates->first(static fn (DealDate $d): bool => $d->due_on->lt($now->startOfDay()))) === null ? null : ['kind' => $missed->kind, 'due_on' => $missed->due_on->toDateString()],
             ];
         }
 

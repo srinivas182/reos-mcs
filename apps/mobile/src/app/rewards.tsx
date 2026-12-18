@@ -61,7 +61,7 @@ export default function RewardsScreen() {
           {rewards.options.map((o) => (
             <Card key={o.price}>
               <Text weight="semibold">{name(o)}</Text>
-              <Text tone="muted">{t('rewards.optionPoints', { count: o.points })}</Text>
+              <Text tone="muted">{t('rewards.optionPoints', { count: o.points, points: o.points.toLocaleString() })}</Text>
               <Button label={o.affordable ? t('rewards.redeem', { count: o.points }) : t('rewards.notEnough')} disabled={!o.affordable} loading={busy} onPress={() => void redeem(o)} />
             </Card>
           ))}

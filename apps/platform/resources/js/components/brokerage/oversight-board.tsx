@@ -185,7 +185,15 @@ function RiskRow({
         r === 'date_soon'
             ? t('brokerage.oversight.reasons.date_soon')
             : r === 'date_missed'
-              ? t('brokerage.oversight.reasons.date_missed')
+              ? deal.missed_date
+                  ? // Which date, by name (S23.8, B220).
+                    t('brokerage.oversight.reasons.missedOn', {
+                        kind: t(
+                            `deals.kinds.${pick(KINDS, deal.missed_date.kind) ?? 'other'}`,
+                        ),
+                        date: date(deal.missed_date.due_on),
+                    })
+                  : t('brokerage.oversight.reasons.date_missed')
               : t('brokerage.oversight.reasons.stuck');
 
     return (

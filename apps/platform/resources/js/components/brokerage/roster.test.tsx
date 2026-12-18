@@ -81,7 +81,7 @@ describe('Bring in your agents (A15.1b)', () => {
         );
         expect(
             screen.getByText(
-                /2 sponsored on TREC · 0 in your brokerage · 0 of them invited · 1 ready to invite · 1 need an email or phone/,
+                /2 sponsored on TREC · 0 already in your brokerage on RealPod · 0 invited, not joined yet · 1 ready to invite · 1 need an email or phone/,
             ),
         ).toBeInTheDocument();
 

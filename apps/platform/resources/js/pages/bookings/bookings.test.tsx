@@ -61,6 +61,11 @@ describe('Book an instructor (candidate screen 18, A10.2a)', () => {
             }),
         ).toBeInTheDocument();
         await user.click(screen.getByRole('button', { name: 'Cancel' }));
+        // It asks once more before cancelling (S23.8, B206).
+        expect(fetchMock).not.toHaveBeenCalled();
+        await user.click(
+            screen.getByRole('button', { name: 'Yes, cancel it' }),
+        );
         expect(fetchMock.mock.calls[0]?.[0]).toBe(
             `/bookings/${anaBooking.uuid}/cancel`,
         );
