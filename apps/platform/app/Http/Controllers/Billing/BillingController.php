@@ -49,7 +49,7 @@ final class BillingController extends Controller
             ->orderBy('amount_cents')
             ->get());
 
-        $owned = array_values(Entitlement::query()->active()->where('user_id', $user->id)->pluck('feature')->all());
+        $owned = Entitlement::query()->active()->where('user_id', $user->id)->get()->map(static fn (Entitlement $e): string => $e->feature)->values()->all();
 
         return Inertia::render('settings/billing', [
             // AI credits from the ledger (B5.3).
