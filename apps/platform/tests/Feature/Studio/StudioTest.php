@@ -94,7 +94,7 @@ describe('the content studio (B12.1)', function () {
         $this->postJson('/api/v1/social/posts', ['body' => 'Perfect for families!', 'media' => [], 'targets' => [$this->facebook], 'when' => 'now'])->assertUnprocessable()->assertJsonValidationErrors('checks');
 
         $fixed = $this->postJson('/api/v1/social/posts/fix', ['body' => 'Perfect for families, in an exclusive neighborhood. Guaranteed to impress!'])->assertOk()->json('data');
-        expect($fixed['body'])->toBe('roomy layout, in an established neighborhood. to impress!')
+        expect($fixed['body'])->toBe('Roomy layout, in an established neighborhood. To impress!')
             ->and($check($fixed['body'])['ok'])->toBeTrue();
     });
 
