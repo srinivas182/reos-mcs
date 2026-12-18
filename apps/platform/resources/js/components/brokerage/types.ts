@@ -169,6 +169,7 @@ export type ApprovalsQueueData = {
 };
 
 export type OversightSignal =
+    | 'licence_expired'
     | 'quiet'
     | 'no_deal'
     | 'ce_behind'

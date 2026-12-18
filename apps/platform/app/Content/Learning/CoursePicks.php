@@ -9,6 +9,7 @@ use App\Authorization\Role;
 use App\Content\CourseType;
 use App\Content\Player\SeatTime;
 use App\Licences\Ce\CeWallet;
+use App\Models\CeCompletion;
 use App\Models\Course;
 use App\Models\User;
 use App\RolePlay\RolePlays;
@@ -65,7 +66,16 @@ final readonly class CoursePicks
             return [];
         }
 
-        $available = array_values(array_filter($this->learning->courses($user), static fn (array $c): bool => ! $c['progress']['completed']));
+        // Not a course already done, already in the CE wallet for this
+        // licence period, or with nothing in it yet (S23.8, B203).
+        $since = ($today ?? CarbonImmutable::today())->subYears(2)->toDateString();
+        $credited = CeCompletion::query()->where('user_id', $user->id)->whereDate('completed_on', '>=', $since)->get(['course_id', 'title']);
+        $creditedIds = $credited->map(static fn (CeCompletion $c): ?int => $c->course_id)->filter()->values()->all();
+        $creditedTitles = $credited->map(static fn (CeCompletion $c): string => mb_strtolower($c->title))->all();
+        $available = array_values(array_filter($this->learning->courses($user), static fn (array $c): bool => ! $c['progress']['completed']
+            && $c['lessons'] !== []
+            && ! in_array($c['id'], $creditedIds, true)
+            && ! in_array(mb_strtolower($c['title']), $creditedTitles, true)));
         $courses = Course::query()->with('approvals')->whereIn('id', array_column($available, 'id'))->get()->keyBy('id');
         // Candidates in order of priority: [course, why, skill].
         $wanted = [];
@@ -123,7 +133,7 @@ final readonly class CoursePicks
                     'reason' => $reason,
                     'skill' => $skill,
                     'audio' => $model instanceof Course && $this->seatTime->audioAllowed($model),
-                    'first_lesson' => $course['lessons'][0]['id'] ?? null,
+                    'first_lesson' => $course['lessons'][0]['id'],
                     'percent' => $course['progress']['percent'],
                 ];
             }

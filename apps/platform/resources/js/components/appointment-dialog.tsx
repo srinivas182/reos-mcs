@@ -28,10 +28,13 @@ import { Textarea } from '@/components/ui/textarea';
 import {
     blankForm,
     eventTitle,
+    endState,
     eventWhen,
     formFromEvent,
     KINDS,
+    nextDay,
     payload,
+    shiftedEnd,
     shortDate,
     sourceName,
 } from '@/lib/calendar';
@@ -96,7 +99,7 @@ function Body({
     day: Props['day'];
     onClose: () => void;
 }) {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const isNew = event === 'new';
     const [form, setForm] = useState<AppointmentForm>(() =>
         isNew
@@ -117,8 +120,14 @@ function Body({
     // A to-do's due date keeps its kind; other REOS events choose one.
     const madeInReos =
         isNew || (event.source === 'reos' && event.kind !== 'todo');
+    const ending = form.allDay ? 'same' : endState(form.start, form.end);
     const submit = (e: FormEvent) => {
         e.preventDefault();
+        if (ending === 'before') {
+            setErrors({ ends_at: t('calendar.endBeforeStart') });
+
+            return;
+        }
         setSaving(true);
         const body = payload(form, day.timezone, madeInReos);
         const options = {
@@ -238,7 +247,11 @@ function Body({
                             set('kind', value as AppointmentForm['kind'])
                         }
                     >
-                        <SelectTrigger id="appointment-kind" className="w-full">
+                        <SelectTrigger
+                            id="appointment-kind"
+                            className="w-full"
+                            aria-label={t('calendar.fields.kind')}
+                        >
                             <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -297,7 +310,17 @@ function Body({
                         label={t('calendar.fields.start')}
                         type="time"
                         value={form.start}
-                        onChange={(value) => set('start', value)}
+                        onChange={(value) =>
+                            setForm((current) => ({
+                                ...current,
+                                start: value,
+                                end: shiftedEnd(
+                                    current.start,
+                                    current.end,
+                                    value,
+                                ),
+                            }))
+                        }
                     />
                     <Field
                         id="appointment-end"
@@ -305,8 +328,27 @@ function Body({
                         type="time"
                         value={form.end}
                         onChange={(value) => set('end', value)}
-                        error={error('ends_at')}
+                        error={
+                            error('ends_at') ??
+                            (ending === 'before'
+                                ? t('calendar.endBeforeStart')
+                                : undefined)
+                        }
                     />
+                    {ending === 'overnight' ? (
+                        <p className="text-sm text-muted-foreground sm:col-span-3">
+                            {t('calendar.endsNextDay', {
+                                date: new Intl.DateTimeFormat(i18n.language, {
+                                    weekday: 'short',
+                                    month: 'short',
+                                    day: 'numeric',
+                                    timeZone: 'UTC',
+                                }).format(
+                                    new Date(`${nextDay(form.date)}T00:00:00Z`),
+                                ),
+                            })}
+                        </p>
+                    ) : null}
                     {/* Which clock the times are on (S23.4, B010). */}
                     <p className="text-sm text-muted-foreground sm:col-span-3">
                         {t('calendar.timesIn', {

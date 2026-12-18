@@ -27,12 +27,19 @@ final class ContactRequest extends FormRequest
             'topic' => ['required', 'string', Rule::in(SiteLead::TOPICS)],
             'name' => ['required', 'string', 'min:2', 'max:120'],
             'email' => ['required', 'string', 'email', 'max:254'],
-            'phone' => ['nullable', 'string', 'regex:/^\+?[0-9 ().-]{7,30}$/'],
+            // A US number, ten digits, written any usual way (S23.8).
+            'phone' => ['nullable', 'string', 'max:20', 'regex:/^(\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}$/'],
             'organisation' => ['nullable', 'string', 'max:160'],
             'audience' => ['nullable', 'string', Rule::in(PublicSiteController::AUDIENCES)],
             'message' => ['required', 'string', 'min:10', 'max:4000'],
             'website' => ['prohibited'],
         ];
+    }
+
+    /** @return array<string, string> */
+    public function messages(): array
+    {
+        return ['phone.regex' => (string) __('site.contact.errors.phone'), 'phone.max' => (string) __('site.contact.errors.phone')];
     }
 
     /** @return array{topic: string, name: string, email: string, phone: string|null, organisation: string|null, audience: string|null, message: string} */

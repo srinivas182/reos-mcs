@@ -1,6 +1,7 @@
 import { Link, usePage } from '@inertiajs/react';
-import { Bell, Search } from 'lucide-react';
+import { Bell } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { LessonSearch } from '@/components/lesson-search';
 import { HeaderRoleSwitcher } from '@/components/role-switcher';
 import { StateSwitcher } from '@/components/state-switcher';
 import {
@@ -8,12 +9,10 @@ import {
     DropdownMenuContent,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Input } from '@/components/ui/input';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { UserMenuContent } from '@/components/user-menu-content';
 import { useInitials } from '@/hooks/use-initials';
 import { activeMembership } from '@/lib/roles';
-import { index as learn } from '@/routes/learn';
 import { index as notificationsIndex } from '@/routes/notifications';
 import type { RoleName } from '@/types/auth';
 
@@ -43,30 +42,7 @@ export function AppSidebarHeader() {
             />
 
             {current && LEARNERS.includes(current.role) ? (
-                <form
-                    action={learn().url}
-                    method="get"
-                    role="search"
-                    className="hidden max-w-md flex-1 sm:block"
-                >
-                    <label htmlFor="top-search" className="sr-only">
-                        {t('nav.search')}
-                    </label>
-                    <div className="relative">
-                        <Search
-                            aria-hidden
-                            className="pointer-events-none absolute top-1/2 left-3 size-5 -translate-y-1/2 text-muted-foreground"
-                        />
-                        <Input
-                            id="top-search"
-                            name="q"
-                            type="search"
-                            maxLength={300}
-                            placeholder={t('nav.search')}
-                            className="pl-10"
-                        />
-                    </div>
-                </form>
+                <LessonSearch />
             ) : null}
 
             <div className="ml-auto flex min-w-0 items-center gap-2 sm:gap-3">

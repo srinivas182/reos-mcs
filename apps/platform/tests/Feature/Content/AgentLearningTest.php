@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Authorization\Role;
 use App\Content\CourseStatus;
 use App\Content\Player\SeatTime;
+use App\Models\CeCompletion;
 use App\Models\Course;
 use App\Models\CourseApproval;
 use App\Models\Lesson;
@@ -141,6 +142,11 @@ describe('course picks (A14.2)', function () {
             ->and(array_column($picks, 'reason'))->toBe(['renewal', 'skill', 'skill', 'mode'])
             ->and($picks[0]['audio'])->toBeTrue()
             ->and($picks[1])->toMatchArray(['skill' => 'asking_for_business', 'audio' => true, 'percent' => 0]);
+
+        // Not a course already in the CE wallet (S23.8, B203).
+        CeCompletion::query()->create(['user_id' => $this->maria->id, 'state_code' => 'TX', 'title' => 'Asking for the next step', 'hours' => '3.0', 'source' => 'other_provider', 'completed_on' => now()->subMonths(7)->toDateString()]);
+        expect(array_column($this->getJson('/api/v1/learn/picks')->json('data'), 'title'))->not->toContain('Asking for the next step');
+        CeCompletion::query()->where('user_id', $this->maria->id)->delete();
 
         // A fix's lesson link asks for one skill first.
         $this->getJson('/api/v1/learn/picks?topic=objection_handling')->assertJsonPath('data.1.title', 'Handling objections');

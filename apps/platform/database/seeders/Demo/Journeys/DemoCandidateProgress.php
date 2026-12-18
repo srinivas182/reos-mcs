@@ -143,7 +143,7 @@ final readonly class DemoCandidateProgress
         $this->courseProgress($sofia, $done?->course_id, 1, 25, $today->subDay());
 
         if ($next !== null) {
-            LessonProgress::query()->updateOrCreate(['user_id' => $sofia->id, 'lesson_id' => $next->id], ['counted_seconds' => 540, 'required_seconds' => 1200, 'position' => 540,
+            LessonProgress::query()->updateOrCreate(['user_id' => $sofia->id, 'lesson_id' => $next->id], ['counted_seconds' => 540, 'required_seconds' => 1200, 'position' => 105, // Within the 3-minute video (S23.8, B131).
                 'checkins' => [], 'last_beat_at' => $today->subDay()->setTime(20, 40)->utc()]);
         }
     }

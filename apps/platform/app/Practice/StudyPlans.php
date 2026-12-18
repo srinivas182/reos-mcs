@@ -191,7 +191,7 @@ final readonly class StudyPlans
         $queue = $this->queue($user);
         $diagnosed = TestAttempt::query()->where('user_id', $user->id)->where('kind', TestAttempt::DIAGNOSTIC)->whereNotNull('submitted_at')->exists();
         $days = max(1, (int) $today->diffInDays($exam, false));
-        $rotation = $weak === [] ? array_keys(DiagnosticBank::WEIGHTS) : $weak;
+        $rotation = self::rotation($weak);
         $turn = 0;
         $rows = [];
 
@@ -259,6 +259,32 @@ final readonly class StudyPlans
      * reminder time, written to the calendar they chose (B4.1). Existing
      * blocks are moved or retitled in place; days without study lose theirs.
      */
+    /**
+     * The quiz topics in turn: each weak topic, then another topic, so a
+     * single weak topic never fills the whole week (S23.8, B122).
+     *
+     * @param  list<string>  $weak
+     * @return list<string>
+     */
+    public static function rotation(array $weak): array
+    {
+        $others = array_values(array_diff(array_keys(DiagnosticBank::WEIGHTS), $weak));
+
+        if ($weak === [] || $others === []) {
+            return $weak === [] ? $others : $weak;
+        }
+
+        $rotation = [];
+        $count = max(count($weak), count($others));
+
+        for ($i = 0; $i < $count; $i++) {
+            $rotation[] = $weak[$i % count($weak)];
+            $rotation[] = $others[$i % count($others)];
+        }
+
+        return $rotation;
+    }
+
     private function place(User $user, StudyPlan $plan): void
     {
         $today = self::today();

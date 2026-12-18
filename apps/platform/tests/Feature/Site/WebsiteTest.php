@@ -144,7 +144,7 @@ describe('the contact form', function () {
         Notification::fake();
         $admins = User::factory()->count(2)->withRole(Role::SuperAdmin)->create();
 
-        $this->from('/contact')->post('/contact', $message)->assertRedirect('/contact')->assertSessionHas('contactSent', true);
+        $this->from('/contact')->post('/contact', [...$message, 'phone' => '(713) 555-0188'])->assertRedirect('/contact')->assertSessionHas('contactSent', true);
 
         $lead = SiteLead::query()->sole();
         expect($lead->email)->toBe('linda@example.com')->and($lead->status)->toBe('new')->and($lead->topic)->toBe('demo');
@@ -154,6 +154,9 @@ describe('the contact form', function () {
     it('refuses the hidden trap field and missing details', function () use ($message) {
         $this->post('/contact', [...$message, 'website' => 'spam.example'])->assertSessionHasErrors('website');
         $this->post('/contact', [...$message, 'email' => 'not-an-email', 'message' => 'hi'])->assertSessionHasErrors(['email', 'message']);
+        // A US phone number only, ten digits (S23.8).
+        $this->post('/contact', [...$message, 'phone' => '713-abc-0188'])->assertSessionHasErrors(['phone' => 'Enter a 10-digit US phone number, such as (713) 555-0188.']);
+        $this->post('/contact', [...$message, 'phone' => '12345678901234567890'])->assertSessionHasErrors('phone');
 
         expect(SiteLead::query()->count())->toBe(0);
     });

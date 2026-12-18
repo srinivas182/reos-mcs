@@ -25,6 +25,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia as Assert;
 
 uses(RefreshDatabase::class);
@@ -72,6 +73,20 @@ describe('the weekly progress report (screen 55, A9.2e)', function () {
         $this->postJson('/api/v1/practice/reports/weekly/share', ['with' => 'link', 'week' => '2026-11-23'])->assertOk();
         expect(ReportShare::query()->sole()->week_start->toDateString())->toBe('2026-11-23');
         $this->get('/practice/progress')->assertOk()->assertInertia(fn (Assert $page) => $page->component('practice/progress')->where('report.minutes', 70)->where('shares.can_share_school', true));
+    });
+
+    it('counts flashcards and Math Lab as time studied (S23.8, B156)', function () {
+        $card = DB::table('flashcards')->insertGetId(['user_id' => $this->sofia->id, 'source' => 'course', 'content' => json_encode(['en' => ['front' => 'a', 'back' => 'b']]), 'reps' => 0, 'lapses' => 0, 'created_at' => now(), 'updated_at' => now()]);
+        foreach (range(1, 12) as $i) {
+            DB::table('flashcard_reviews')->insert(['flashcard_id' => $card, 'user_id' => $this->sofia->id, 'client_id' => (string) Str::uuid(), 'rating' => 3,
+                'reviewed_at' => CarbonImmutable::parse('2026-11-24 19:00', StudyPlans::TIMEZONE)->utc(), 'interval_days' => 1, 'created_at' => now(), 'updated_at' => now()]);
+        }
+        $start = CarbonImmutable::parse('2026-11-24 19:10', StudyPlans::TIMEZONE)->utc();
+        DB::table('math_solves')->insert(['user_id' => $this->sofia->id, 'kind' => 'commission', 'seed' => 7, 'steps' => '[]', 'solved_at' => $start->addMinutes(4), 'created_at' => $start, 'updated_at' => $start->addMinutes(4)]);
+
+        $report = $this->actingAs($this->sofia)->getJson('/api/v1/practice/reports/weekly')->assertOk()->json('data.report');
+
+        expect($report['per_day'][1])->toBe(6)->and($report['cards'])->toBe(12);
     });
 
     it('is sent on Sunday evening to candidates who studied, by their notification settings', function () {

@@ -14,6 +14,7 @@ use App\Content\Knowledge\SearchHit;
 use App\Content\MediaKind;
 use App\Content\MediaStatus;
 use App\Content\Video\VideoHosts;
+use App\Enums\Locale;
 use App\Models\Course;
 use App\Models\CourseProgress;
 use App\Models\Lesson;
@@ -78,6 +79,8 @@ final readonly class Learning
         $courseProgress = CourseProgress::query()->where('user_id', $user->id)->get()->keyBy('course_id');
         $done = LessonProgress::query()->where('user_id', $user->id)->whereNotNull('completed_at')->pluck('lesson_id')->all();
 
+        $language = self::language($user);
+
         return array_values(Course::query()
             ->where('status', CourseStatus::Live)
             ->forStates([$this->state($user)])
@@ -85,6 +88,12 @@ final readonly class Learning
             ->with(['approvals', 'lessons' => static fn ($q) => $q->learnable()->select(['id', 'course_id', 'title', 'minutes', 'language', 'position'])])
             ->orderBy('title')
             ->get()
+            // An English learner isn't shown a course that is only in Spanish,
+            // unless they've started it (S23.8, B121). Spanish learners see
+            // every course: many are in English only.
+            ->filter(static fn (Course $course): bool => $language === 'es' || $course->lessons->isEmpty()
+                || $course->lessons->contains(static fn (Lesson $l): bool => $l->language === $language)
+                || $courseProgress->has($course->id))
             ->map(static function (Course $course) use ($features, $state, $courseProgress, $done): array {
                 $unlocked = in_array(Entitlements::courseFeature($course->type), $features, true);
                 $approval = $course->type->needsApproval() ? $course->approvalIn($state) : null;
@@ -108,6 +117,12 @@ final readonly class Learning
                 ];
             })
             ->all());
+    }
+
+    /** The learner's language: Spanish when they chose it, otherwise English. */
+    private static function language(User $user): string
+    {
+        return $user->locale === Locale::Spanish ? 'es' : 'en';
     }
 
     /** @return list<SearchHit> */

@@ -1,6 +1,7 @@
 import { Plus, X } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { Button } from '@/components/ui/button';
 import {
     Dialog,
@@ -73,6 +74,44 @@ export function valuesOf(deal: DealFull | null): DealValues {
           };
 }
 
+/**
+ * The commission in dollars. An entry ending in "%" is a rate on the price
+ * ("3%" of $425,000 is $12,750), so a rate is never saved as dollars (B190).
+ */
+export function commissionAmount(
+    v: Pick<DealValues, 'commission' | 'price'>,
+): number | null {
+    const raw = v.commission.trim();
+    if (raw === '') {
+        return null;
+    }
+    if (raw.endsWith('%')) {
+        const rate = Number(raw.slice(0, -1));
+        if (v.price === '' || !Number.isFinite(rate)) {
+            return null;
+        }
+        return Math.round(Number(v.price) * rate) / 100;
+    }
+    const amount = Number(raw);
+    return Number.isFinite(amount) ? amount : null;
+}
+
+function commissionHint(v: DealValues, t: TFunction): string {
+    const amount = commissionAmount(v);
+    if (v.commission.trim().endsWith('%') && amount === null) {
+        return t('deals.commissionHint.needPrice');
+    }
+    if (amount === null) {
+        return t('deals.commissionHint.empty');
+    }
+    return t('deals.commissionHint.amount', {
+        amount: amount.toLocaleString('en-US', {
+            style: 'currency',
+            currency: 'USD',
+        }),
+    });
+}
+
 /** The request body for a deal tracked in REOS. */
 export function bodyOf(v: DealValues) {
     return {
@@ -81,7 +120,7 @@ export function bodyOf(v: DealValues) {
         side: v.side,
         stage: v.stage,
         price: v.price === '' ? null : Number(v.price),
-        commission: v.commission === '' ? null : Number(v.commission),
+        commission: commissionAmount(v),
         parties: v.parties
             .filter((p) => p.name.trim() !== '')
             .map((p) => ({
@@ -221,14 +260,23 @@ export function DealFormDialog({
                         <Input
                             id="deal-commission"
                             inputMode="decimal"
+                            aria-describedby="deal-commission-hint"
                             value={v.commission}
                             onChange={(e) =>
                                 set(
                                     'commission',
-                                    e.target.value.replace(/[^0-9.]/g, ''),
+                                    e.target.value
+                                        .replace(/[^0-9.%]/g, '')
+                                        .replace(/%(?=.)/g, ''),
                                 )
                             }
                         />
+                        <p
+                            id="deal-commission-hint"
+                            className="text-sm text-muted-foreground"
+                        >
+                            {commissionHint(v, t)}
+                        </p>
                     </div>
 
                     <fieldset className="space-y-3 sm:col-span-2">

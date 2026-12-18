@@ -54,4 +54,15 @@ describe('the test calculator (screen 41)', () => {
         expect(apply(240000, '÷', 300000)).toBe(0.8);
         expect(apply(1, '÷', 0)).toBeNull();
     });
+
+    it('takes typing while open', async () => {
+        render(<Calculator />);
+        await userEvent.click(
+            screen.getByRole('button', { name: 'Calculator' }),
+        );
+        await userEvent.keyboard('250000*3%');
+        expect(screen.getByText('7500')).toBeInTheDocument();
+        await userEvent.keyboard('{Delete}12{Backspace}+4{Enter}');
+        expect(document.querySelector('output')).toHaveTextContent(/^5$/);
+    });
 });

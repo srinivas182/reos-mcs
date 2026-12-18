@@ -6,6 +6,7 @@ namespace App\Practice;
 
 use App\Content\Knowledge\KnowledgeSearch;
 use App\Enums\QuizTopic;
+use App\Models\KbPassage;
 use App\Models\Lesson;
 use App\Models\QuizQuestion;
 use App\Models\TestAttempt;
@@ -646,8 +647,40 @@ final readonly class Tests
             return is_string($title) ? ['id' => (int) $from, 'title' => $title, 'seconds' => null] : null;
         }
 
-        $hit = $this->knowledge->search(KnowledgeSearch::anyOf($prompt, $question->topic->value === 'math' ? null : $question->topic->value), [$state ?? 'TX'], $language, 1)[0] ?? null;
+        $hits = $this->knowledge->search(KnowledgeSearch::anyOf($prompt, $question->topic->value === 'math' ? null : $question->topic->value), [$state ?? 'TX'], $language, 5);
 
-        return $hit === null ? null : ['id' => $hit->lessonId, 'title' => $hit->lessonTitle, 'seconds' => $hit->seconds];
+        // Only a lesson that teaches the question's own idea: it shares a
+        // specific word with the question, not just "agent" or "property"
+        // (S23.8, B146). Otherwise no link, rather than the wrong lesson.
+        $words = self::specificWords($prompt);
+
+        foreach ($hits as $hit) {
+            $text = mb_strtolower((KbPassage::query()->find($hit->passageId)->content ?? '').' '.$hit->lessonTitle);
+
+            foreach ($words as $word) {
+                if (preg_match('/\b'.preg_quote($word, '/').'/u', $text) === 1) {
+                    return ['id' => $hit->lessonId, 'title' => $hit->lessonTitle, 'seconds' => $hit->seconds];
+                }
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * The question's words that name its idea: five letters or more, leaving
+     * out the words every real estate question uses.
+     *
+     * @return list<string>
+     */
+    public static function specificWords(string $prompt): array
+    {
+        $common = ['agent', 'agents', 'broker', 'brokers', 'buyer', 'buyers', 'seller', 'sellers', 'property', 'properties', 'license', 'licensed', 'holder',
+            'texas', 'state', 'estate', 'which', 'these', 'those', 'their', 'there', 'would', 'should', 'could', 'following', 'about', 'under', 'after',
+            'before', 'other', 'owner', 'owners', 'person', 'people', 'party', 'parties', 'means', 'called', 'known', 'usually', 'example', 'client', 'clients',
+            'transaction', 'contract', 'contracts', 'value', 'price', 'money', 'where', 'while', 'being', 'every', 'without', 'within', 'allowed', 'required'];
+        preg_match_all('/[\p{L}]{5,}/u', mb_strtolower($prompt), $m);
+
+        return array_values(array_unique(array_filter($m[0], static fn (string $w): bool => ! in_array($w, $common, true))));
     }
 }

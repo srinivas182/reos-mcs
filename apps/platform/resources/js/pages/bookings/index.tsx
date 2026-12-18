@@ -3,7 +3,10 @@ import { CalendarCog, GraduationCap } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BookingRow } from '@/components/bookings/booking-row';
-import { InstructorCard } from '@/components/bookings/instructor-card';
+import {
+    InstructorCard,
+    useSlotText,
+} from '@/components/bookings/instructor-card';
 import { SendTasksDialog } from '@/components/bookings/send-tasks-dialog';
 import type { Booking, InstructorOffer } from '@/components/bookings/types';
 import { EmptyState } from '@/components/empty-state';
@@ -12,22 +15,35 @@ import { PageHeader } from '@/components/page-header';
 import { Button } from '@/components/ui/button';
 import { postJson } from '@/lib/content';
 import { cancel, hours, rating } from '@/routes/bookings';
+import { show as sessionRoute } from '@/routes/sessions';
 
 /**
  * Book an instructor (candidate screen 18 on the web, A10.2a): instructors
  * and mentors with their rating, rate and next free hour; your bookings,
  * to join, pay, cancel or rate. Instructors also reach their hours here.
  */
+/** A session coming up that wasn't booked on this page (S23.8, B127). */
+type Upcoming = {
+    id: string;
+    title: string;
+    host: string | null;
+    starts_at: string;
+    minutes: number;
+};
+
 export default function BookingsPage({
     instructors,
     bookings,
+    upcoming = [],
     can_teach,
 }: {
     instructors: InstructorOffer[];
     bookings: Booking[];
+    upcoming?: Upcoming[];
     can_teach: boolean;
 }) {
     const { t } = useTranslation();
+    const slot = useSlotText();
     const [error, setError] = useState<string | null>(null);
     const [tasksFor, setTasksFor] = useState<Booking | null>(null);
     const act = async (url: string, body: unknown = {}) => {
@@ -60,7 +76,7 @@ export default function BookingsPage({
                 />
                 {error ? <InputError message={error} /> : null}
 
-                {bookings.length > 0 ? (
+                {bookings.length > 0 || upcoming.length > 0 ? (
                     <section
                         aria-labelledby="my-bookings"
                         className="space-y-3"
@@ -69,6 +85,31 @@ export default function BookingsPage({
                             {t('bookings.mine')}
                         </h2>
                         <ul className="space-y-3">
+                            {upcoming.map((u) => (
+                                <li
+                                    key={u.id}
+                                    className="flex flex-wrap items-center justify-between gap-3 rounded-reos-lg border border-border bg-card p-4"
+                                >
+                                    <div className="min-w-0">
+                                        <p className="font-semibold">
+                                            {u.host
+                                                ? t('bookings.upcoming.with', {
+                                                      title: u.title,
+                                                      host: u.host,
+                                                  })
+                                                : u.title}
+                                        </p>
+                                        <p className="text-sm text-muted-foreground">
+                                            {`${slot(u.starts_at)} · ${t('bookings.minutes', { count: u.minutes })}`}
+                                        </p>
+                                    </div>
+                                    <Button variant="outline" asChild>
+                                        <Link href={sessionRoute(u.id).url}>
+                                            {t('bookings.upcoming.open')}
+                                        </Link>
+                                    </Button>
+                                </li>
+                            ))}
                             {bookings.map((b) => (
                                 <BookingRow
                                     key={b.uuid}

@@ -48566,6 +48566,7 @@
                                                                 "items": {
                                                                     "type": "string",
                                                                     "enum": [
+                                                                        "licence_expired",
                                                                         "quiet",
                                                                         "no_deal",
                                                                         "ce_behind",
@@ -48791,6 +48792,7 @@
                                                             "items": {
                                                                 "type": "string",
                                                                 "enum": [
+                                                                    "licence_expired",
                                                                     "quiet",
                                                                     "no_deal",
                                                                     "ce_behind",
@@ -49125,6 +49127,7 @@
                                                                 "items": {
                                                                     "type": "string",
                                                                     "enum": [
+                                                                        "licence_expired",
                                                                         "quiet",
                                                                         "no_deal",
                                                                         "ce_behind",
@@ -49365,6 +49368,7 @@
                                                             "items": {
                                                                 "type": "string",
                                                                 "enum": [
+                                                                    "licence_expired",
                                                                     "quiet",
                                                                     "no_deal",
                                                                     "ce_behind",

@@ -40,7 +40,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  * - **Scope:** the designated broker and office admins see the brokerage
  *   and its teams; a team leader sees their own team.
  *
- * @phpstan-type Signal 'quiet'|'no_deal'|'ce_behind'|'plan_behind'|'deadline_missed'|'new'
+ * @phpstan-type Signal 'licence_expired'|'quiet'|'no_deal'|'ce_behind'|'plan_behind'|'deadline_missed'|'new'
  * @phpstan-type AgentRow array{id: int, name: string, team: string|null, goal: string, last_active: string|null, signals: list<Signal>, deals: array{active: int, under_contract: int, closed_90: int}, ce: array{due_on: string|null, hours_left: float, first_renewal: bool, complete: bool}|null}
  * @phpstan-type RiskRow array{id: string, agent: string, agent_id: int, stage: string, city: string|null, address: string|null, reasons: list<'date_soon'|'date_missed'|'stuck'>, next_date: array{kind: string, due_on: string}|null}
  * @phpstan-type Settings array{quiet_days: int, no_deal_days: int, new_days: int}
@@ -185,6 +185,11 @@ final readonly class Oversight
         $licence = $context['licences'][$agent->id] ?? null;
         $ce = $licence === null ? null : $this->ce->for($licence, $now->startOfDay(), $context['completions']);
         $signals = [];
+
+        // An expired licence first: they can't practise until it's renewed (S23.8, B216).
+        if ($licence !== null && $licence->expires_on !== null && $licence->expires_on->lt($now->startOfDay())) {
+            $signals[] = 'licence_expired';
+        }
 
         if (($active === null || $active->lt($quietFrom)) && $worked === 0) {
             $signals[] = 'quiet';

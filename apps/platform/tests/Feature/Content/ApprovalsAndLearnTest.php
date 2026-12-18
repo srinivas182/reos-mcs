@@ -130,8 +130,9 @@ describe('learn (A5.3b)', function () {
     it('shows live courses for my state, and search results that open at their place', function () {
         $this->actingAs($this->candidate)->get('/learn?q=IABS')->assertOk()->assertInertia(fn (Assert $page) => $page
             ->component('learn/index')
-            ->has('courses', 2)
-            ->where('courses', fn ($courses) => collect($courses)->pluck('title')->sort()->values()->all() === ['Principles of Real Estate II', 'Éxito en el examen: Texas'])
+            // Not the Spanish-only exam course for an English learner (S23.8, B121).
+            ->has('courses', 1)
+            ->where('courses.0.title', 'Principles of Real Estate II')
             ->where('search.results', fn ($results) => collect($results)->contains(fn ($r) => $r['seconds'] === 245)));
 
         $lesson = Lesson::query()->where('title', '6.2 Agency disclosure')->sole();
@@ -175,7 +176,10 @@ describe('learn (A5.3b)', function () {
     it('gives the phone courses, search and a lesson with its media', function () {
         $this->actingAs($this->candidate);
 
-        $this->getJson('/api/v1/learn/courses')->assertOk()->assertJsonPath('state', 'TX')->assertJsonCount(2, 'data');
+        $this->getJson('/api/v1/learn/courses')->assertOk()->assertJsonPath('state', 'TX')->assertJsonCount(1, 'data');
+        $this->candidate->forceFill(['locale' => 'es'])->save();
+        $this->getJson('/api/v1/learn/courses')->assertJsonCount(2, 'data');
+        $this->candidate->forceFill(['locale' => 'en'])->save();
         $this->getJson('/api/v1/learn/search?q=IABS')->assertOk()->assertJsonPath('data.0.course_title', 'Principles of Real Estate II');
         $this->getJson('/api/v1/learn/search?q=a')->assertUnprocessable();
 

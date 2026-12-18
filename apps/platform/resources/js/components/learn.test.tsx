@@ -4,7 +4,7 @@ import type { ReactElement } from 'react';
 import { I18nextProvider } from 'react-i18next';
 import { describe, expect, it, vi } from 'vitest';
 import { CourseChecks } from '@/components/course-checks';
-import { LessonPlayer } from '@/components/lesson-player';
+import { LessonPlayer, vttOf } from '@/components/lesson-player';
 import { i18n } from '@/lib/i18n';
 
 const post = vi.fn();
@@ -115,5 +115,22 @@ describe('LessonPlayer', () => {
         expect(
             screen.getByRole('button', { name: /^0:01/ }),
         ).not.toHaveAttribute('aria-current');
+    });
+
+    it('names its caption track by language, not "Track 1"', () => {
+        const { container } = render(
+            <LessonPlayer
+                title="6.2 Agency disclosure"
+                video={{ type: 'file', url: '', duration: 754, poster: null }}
+                transcript={[{ seconds: 1, text: 'Welcome back.' }]}
+            />,
+        );
+        const track = container.querySelector('track');
+
+        expect(track).toHaveAttribute('label', 'English');
+        expect(track).toHaveAttribute('srclang', 'en');
+        expect(
+            decodeURIComponent(vttOf([{ seconds: 1, text: 'Hi' }])),
+        ).toContain('00:00:01.000 --> 00:00:07.000\nHi');
     });
 });

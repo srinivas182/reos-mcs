@@ -12,6 +12,14 @@ function Toaster({ ...props }: ToasterProps) {
             theme={resolvedAppearance === 'dark' ? 'dark' : 'light'}
             className="toaster group"
             position="bottom-right"
+            // Large enough to notice and read: 16 px text, a 48 px action
+            // (design standard); confirmations were easy to miss (S23.8, B189).
+            toastOptions={{
+                classNames: {
+                    toast: 'text-base! p-5! gap-4! border-2! shadow-lg!',
+                    actionButton: 'min-h-12! px-4! text-base!',
+                },
+            }}
             style={
                 {
                     '--normal-bg': 'var(--popover)',

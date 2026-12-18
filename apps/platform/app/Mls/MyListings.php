@@ -13,6 +13,7 @@ use App\Models\MlsMember;
 use App\Models\MlsMemberLink;
 use App\Models\MlsOffice;
 use App\Models\MlsOpenHouse;
+use App\Models\OpenHouse;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
@@ -188,6 +189,7 @@ final readonly class MyListings
             ->orderByDesc('modified_at')->limit(200)->get();
 
         $openHouses = $this->nextOpenHouses($listings);
+        $own = $this->ownOpenHouses($user);
         $rows = [];
 
         foreach ($listings->sortBy(static fn (MlsListing $l): int => (int) array_search($l->status, MlsListing::ORDER, true)) as $l) {
@@ -202,11 +204,45 @@ final readonly class MyListings
                 ...$view,
                 'role' => in_array($l->list_agent_key, $keys[$l->integration] ?? [], true) ? 'list' : 'co_list',
                 'can_post' => $this->service->allows($l, ListingPurpose::Post, true),
-                'open_house' => $house === null ? null : ['starts_at' => $house->starts_at->toIso8601String(), 'ends_at' => $house->ends_at->toIso8601String(), 'kind' => $house->kind],
+                'open_house' => $this->openHouse($own[self::addressKey($l->street)] ?? null, $house),
             ];
         }
 
         return $rows;
+    }
+
+    /**
+     * The agent's own upcoming open houses (the ones with a sign-in link), by
+     * street address. The page shows these for a listing in place of the
+     * MLS feed's copy, so My listings and Open houses never disagree on the
+     * day (S23.8, B193).
+     *
+     * @return array<string, OpenHouse>
+     */
+    private function ownOpenHouses(User $user): array
+    {
+        $own = [];
+
+        foreach (OpenHouse::query()->where('user_id', $user->id)->whereNull('ended_at')->where('ends_at', '>', now())->orderBy('starts_at')->get() as $house) {
+            $own[self::addressKey($house->address)] ??= $house;
+        }
+
+        return $own;
+    }
+
+    /** @return array{starts_at: string, ends_at: string, kind: string}|null */
+    private function openHouse(?OpenHouse $own, ?MlsOpenHouse $feed): ?array
+    {
+        if ($own !== null) {
+            return ['starts_at' => $own->starts_at->toIso8601String(), 'ends_at' => $own->ends_at->toIso8601String(), 'kind' => 'public'];
+        }
+
+        return $feed === null ? null : ['starts_at' => $feed->starts_at->toIso8601String(), 'ends_at' => $feed->ends_at->toIso8601String(), 'kind' => $feed->kind];
+    }
+
+    private static function addressKey(?string $address): string
+    {
+        return mb_strtolower((string) preg_replace('/[^a-z0-9]+/i', '', (string) $address));
     }
 
     /**

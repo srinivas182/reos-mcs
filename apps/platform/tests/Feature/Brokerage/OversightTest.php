@@ -102,6 +102,14 @@ describe('agent oversight (A16.1)', function () {
         $this->actingAs($omar)->getJson('/api/v1/organisation/oversight')->assertNotFound();
     });
 
+    it('flags an expired licence first (S23.8, B216)', function () {
+        $omar = User::factory()->withRole(Role::Agent, $this->lone)->create(['name' => 'Omar Haddad', 'last_active_at' => now()]);
+        Licence::query()->create(['user_id' => $omar->id, 'state_code' => 'TX', 'type' => LicenceType::SalesAgent, 'number' => '0711111', 'status' => LicenceStatus::Active, 'licensed_on' => '2020-11-01', 'expires_on' => now()->subDays(5)->toDateString(), 'holder_name' => 'Omar Haddad', 'verified_by' => 'simulator', 'verified_at' => now()]);
+
+        $row = collect($this->actingAs($this->linda)->getJson('/api/v1/organisation/oversight')->json('data.agents'))->firstWhere('name', 'Omar Haddad');
+        expect($row['signals'][0])->toBe('licence_expired');
+    });
+
     it('flags a plan with past weeks still open', function () {
         $this->actingAs($this->linda)->getJson('/api/v1/organisation/oversight')->assertOk();
         $this->travel(3)->weeks();

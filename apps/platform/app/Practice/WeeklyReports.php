@@ -21,7 +21,7 @@ use Illuminate\Validation\ValidationException;
 /**
  * The weekly progress report (candidate screen 55, A9.2e, ADR 0035):
  * Monday to Sunday on the candidates' time (Texas). Time studied (lesson
- * seat time, tests and speed rounds), minutes a day against the plan,
+ * seat time, tests, speed rounds, flashcards and Math Lab), minutes a day against the plan,
  * questions answered, flashcards reviewed, the readiness change, lessons
  * finished and course hours, the weakest topic and the streak. Sent every
  * Sunday evening by push and email; shared with the school or a study
@@ -33,6 +33,10 @@ final readonly class WeeklyReports
 {
     /** A test longer than this (left open) counts as this long. */
     private const TEST_CAP_SECONDS = 4 * 3600;
+
+    private const CARD_SECONDS = 10;
+
+    private const SOLVE_CAP_SECONDS = 600;
 
     public const LINK_DAYS = 14;
 
@@ -70,6 +74,25 @@ final readonly class WeeklyReports
             $day = CarbonImmutable::parse($round->finished_at)->setTimezone(StudyPlans::TIMEZONE)->toDateString();
             $perDay[$day] = ($perDay[$day] ?? 0) + SpeedRounds::SECONDS;
             $questions += $round->answered ?? 0;
+        }
+
+        // Flashcard bursts and Math Lab count too (S23.8, B156): about ten
+        // seconds a card, and a solved problem's time up to ten minutes.
+        foreach (DB::table('flashcard_reviews')->where('user_id', $user->id)->whereBetween('reviewed_at', $utc)->get(['reviewed_at']) as $review) {
+            if (! is_string($review->reviewed_at)) {
+                continue;
+            }
+            $day = CarbonImmutable::parse($review->reviewed_at, 'UTC')->setTimezone(StudyPlans::TIMEZONE)->toDateString();
+            $perDay[$day] = ($perDay[$day] ?? 0) + self::CARD_SECONDS;
+        }
+        foreach (DB::table('math_solves')->where('user_id', $user->id)->whereBetween('updated_at', $utc)->get(['created_at', 'updated_at']) as $solve) {
+            if (! is_string($solve->created_at) || ! is_string($solve->updated_at)) {
+                continue;
+            }
+            $from = CarbonImmutable::parse($solve->created_at, 'UTC');
+            $to = CarbonImmutable::parse($solve->updated_at, 'UTC');
+            $day = $to->setTimezone(StudyPlans::TIMEZONE)->toDateString();
+            $perDay[$day] = ($perDay[$day] ?? 0) + max(self::CARD_SECONDS, min(self::SOLVE_CAP_SECONDS, (int) $from->diffInSeconds($to)));
         }
 
         $seat = (int) DB::table('seat_time_days')->where('user_id', $user->id)->whereBetween('day', [$days[0], $days[6]])->sum('seconds');

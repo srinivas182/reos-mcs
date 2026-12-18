@@ -1,5 +1,6 @@
 import { Calculator as CalculatorIcon } from 'lucide-react';
 import { useState } from 'react';
+import type { KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import {
@@ -34,7 +35,37 @@ export function show(value: number): string {
  * centre's: four operations, percent, memory (M+, M−, MR, MC), clear.
  * Keyboard digits and operators work while it's open.
  */
-export function Calculator() {
+export function Calculator({
+    triggerClassName,
+}: {
+    triggerClassName?: string;
+} = {}) {
+    const { t } = useTranslation();
+
+    return (
+        <Popover>
+            <PopoverTrigger asChild>
+                <Button variant="outline" className={triggerClassName}>
+                    <CalculatorIcon aria-hidden />
+                    {t('practice.calculator.title')}
+                </Button>
+            </PopoverTrigger>
+            <PopoverContent
+                collisionPadding={16}
+                className="w-72"
+                aria-label={t('practice.calculator.title')}
+            >
+                <CalculatorPad />
+            </PopoverContent>
+        </Popover>
+    );
+}
+
+/**
+ * The keys and display on their own, for a page that shows the calculator
+ * beside the question instead of over it (a test, S23.8, B150).
+ */
+export function CalculatorPad({ autoFocus = false }: { autoFocus?: boolean }) {
     const { t } = useTranslation();
     const [display, setDisplay] = useState('0');
     const [stored, setStored] = useState<number | null>(null);
@@ -99,6 +130,13 @@ export function Calculator() {
         setFresh(true);
     };
 
+    const clear = () => {
+        setDisplay('0');
+        setStored(null);
+        setOp(null);
+        setFresh(true);
+    };
+
     const keys: {
         label: string;
         aria?: string;
@@ -131,12 +169,7 @@ export function Calculator() {
         {
             label: 'C',
             aria: t('practice.calculator.clear'),
-            run: () => {
-                setDisplay('0');
-                setStored(null);
-                setOp(null);
-                setFresh(true);
-            },
+            run: clear,
         },
         {
             label: '%',
@@ -163,44 +196,70 @@ export function Calculator() {
         },
     ];
 
+    // Typing works while the calculator is open (S23.8): digits, the point,
+    // + - * / (or x), Enter or = for the result, % and Backspace.
+    const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
+        const k = e.key;
+        const ops: Record<string, Op> = {
+            '+': '+',
+            '-': '−',
+            '*': '×',
+            x: '×',
+            X: '×',
+            '/': '÷',
+        };
+        if (/^[0-9]$/.test(k) || k === '.' || k === ',') {
+            digit(k === ',' ? '.' : k);
+        } else if (k in ops) {
+            operate(ops[k]);
+        } else if (k === 'Enter' || k === '=') {
+            operate(null);
+        } else if (k === '%') {
+            percent();
+        } else if (k === 'Backspace') {
+            if (!fresh) {
+                const next = display.slice(0, -1);
+                setDisplay(next === '' || next === '-' ? '0' : next);
+                if (next === '' || next === '-') setFresh(true);
+            }
+        } else if (k === 'Delete' || k === 'c' || k === 'C') {
+            clear();
+        } else {
+            return;
+        }
+        e.preventDefault();
+    };
+
     return (
-        <Popover>
-            <PopoverTrigger asChild>
-                <Button variant="outline">
-                    <CalculatorIcon aria-hidden />
-                    {t('practice.calculator.title')}
-                </Button>
-            </PopoverTrigger>
-            <PopoverContent
-                className="w-72"
-                aria-label={t('practice.calculator.title')}
+        // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- keys typed on the pad's buttons
+        <div onKeyDown={onKey}>
+            <output
+                aria-live="polite"
+                className="mb-3 block rounded-reos-md bg-muted px-3 py-2 text-right text-2xl font-semibold tabular-nums"
             >
-                <output
-                    aria-live="polite"
-                    className="mb-3 block rounded-reos-md bg-muted px-3 py-2 text-right text-2xl font-semibold tabular-nums"
-                >
-                    {memory !== 0 ? (
-                        <span className="float-left text-sm text-muted-foreground">
-                            M
-                        </span>
-                    ) : null}
-                    {display}
-                </output>
-                <div className="grid grid-cols-4 gap-2">
-                    {keys.map((key) => (
-                        <Button
-                            key={key.label}
-                            type="button"
-                            variant="outline"
-                            aria-label={key.aria}
-                            className={key.wide ? 'col-span-2' : undefined}
-                            onClick={key.run}
-                        >
-                            {key.label}
-                        </Button>
-                    ))}
-                </div>
-            </PopoverContent>
-        </Popover>
+                {memory !== 0 ? (
+                    <span className="float-left text-sm text-muted-foreground">
+                        M
+                    </span>
+                ) : null}
+                {display}
+            </output>
+            <div className="grid grid-cols-4 gap-2">
+                {keys.map((key, i) => (
+                    <Button
+                        key={key.label}
+                        type="button"
+                        variant="outline"
+                        aria-label={key.aria}
+                        // eslint-disable-next-line jsx-a11y/no-autofocus -- opened on purpose to type into
+                        autoFocus={autoFocus && i === 0}
+                        className={key.wide ? 'col-span-2' : undefined}
+                        onClick={key.run}
+                    >
+                        {key.label}
+                    </Button>
+                ))}
+            </div>
+        </div>
     );
 }

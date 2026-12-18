@@ -1,6 +1,7 @@
 import { Head, Link, router } from '@inertiajs/react';
 import {
     ArrowLeft,
+    Calculator as CalculatorIcon,
     ArrowRight,
     Flag,
     Flame,
@@ -12,7 +13,7 @@ import {
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { PageHeader } from '@/components/page-header';
-import { Calculator } from '@/components/practice/calculator';
+import { CalculatorPad } from '@/components/practice/calculator';
 import type { Attempt, TestQuestion } from '@/components/practice/types';
 import { countdown, isExam } from '@/components/practice/types';
 import { Button } from '@/components/ui/button';
@@ -61,6 +62,7 @@ export default function TestPage({ attempt }: { attempt: Attempt }) {
     const [left, setLeft] = useState(attempt.seconds_left);
     const [paused, setPaused] = useState(attempt.paused);
     const [reviewing, setReviewing] = useState(false);
+    const [calculator, setCalculator] = useState(false);
     const [error, setError] = useState(false);
     const [eliminated, setEliminated] = useState<Record<number, number>>({});
     const submitted = useRef(false);
@@ -245,7 +247,16 @@ export default function TestPage({ attempt }: { attempt: Attempt }) {
                             ) : null}
                             {attempt.kind !== 'topic' ||
                             attempt.topic === 'math' ? (
-                                <Calculator />
+                                // Opens beside the question, never over it (S23.8, B150).
+                                <Button
+                                    variant="outline"
+                                    aria-expanded={calculator}
+                                    aria-controls="test-calculator"
+                                    onClick={() => setCalculator(!calculator)}
+                                >
+                                    <CalculatorIcon aria-hidden />
+                                    {t('practice.calculator.title')}
+                                </Button>
                             ) : null}
                             <Button
                                 variant="outline"
@@ -452,14 +463,25 @@ export default function TestPage({ attempt }: { attempt: Attempt }) {
                         </div>
                     </section>
 
-                    <QuestionMap
-                        questions={questions}
-                        current={at}
-                        onOpen={(i) => {
-                            setAt(i);
-                            setReviewing(false);
-                        }}
-                    />
+                    <div className="space-y-4">
+                        {calculator ? (
+                            <section
+                                id="test-calculator"
+                                aria-label={t('practice.calculator.title')}
+                                className="rounded-reos-lg border border-border bg-card p-4"
+                            >
+                                <CalculatorPad autoFocus />
+                            </section>
+                        ) : null}
+                        <QuestionMap
+                            questions={questions}
+                            current={at}
+                            onOpen={(i) => {
+                                setAt(i);
+                                setReviewing(false);
+                            }}
+                        />
+                    </div>
                 </div>
             </div>
 

@@ -420,3 +420,40 @@ All are existing web screens in the shell; the mobile CE wallet gains the new st
 - **School:** CE reporting.
 - **Mentor:** mentee page.
 All in the existing shell.
+
+## S23.8 QA round 5, part 1: the 17 December mediums and Usha's report
+
+Lakshmi's detailed rerun on 17 December (B114–B230: 15 medium, 102 low) and Usha's report (4 bugs, 1 suggestion). Both ran before round 4 went live on 18 December, so B010, B090, B100, B101 and B105 (still open in the report) were already fixed in S23.6, and B065 is confirmed working. This part covers the mediums and Usha's items; the lows follow in S23.9.
+
+### As built
+- **B121:** an English learner isn't shown a course that is only in Spanish (unless started); Spanish learners still see every course. The English exam course is the one waiting for Rachel's review in the demo, so Sofia sees it once it's published.
+- **B122:** the study plan's quizzes take turns: each weak topic, then another topic, so one weak topic never fills the week.
+- **B127:** Instructors › Your sessions also lists sessions coming up that weren't booked there (a session an instructor set up, a live class), with Open session.
+- **B131:** a saved spot at or past the end of the video starts from the top; the demo's 6.3 spot is inside its 3-minute video.
+- **B138:** Quiz me's wrong answers come only from other lessons, so a second line from the same lesson is never marked wrong.
+- **B146:** the rewatch link is shown only for a lesson that shares a specific word with the question (not "agent" or "property"); otherwise none, rather than the wrong lesson.
+- **B152:** Flashcards has a button on Practice and exams, and "Saved to your flashcards" links to it (candidates).
+- **B156:** Weekly progress counts flashcard bursts (about 10 seconds a card) and Math Lab problems (up to 10 minutes each) as time studied.
+- **B179, B180, B181:** the end time moves with the start and keeps the length; an end more than 12 hours "after midnight" (such as 10:00 to 9:00) is refused with a plain message; a short overnight end says "Ends the next day". The Type select has a name.
+- **B189:** delete already had Undo; toasts are now 16 px with a 48 px Undo button and a stronger border, so they're noticed.
+- **B190:** commission accepts a rate ("3%"), worked out on the price; the hint says what will be saved ("Saved as $12,750.00.").
+- **B193:** My listings shows the agent's own open house for a listing (the one with the sign-in link) in place of the MLS feed's copy, so both pages give the same day. (The simulated MLS feed re-dates its open houses each day.)
+- **B200:** "perfect for young families", "young families" and "great for families" are fair-housing flags with a fix (English and Spanish).
+- **B203:** Picked for you leaves out courses already in the CE wallet in the last two years and courses with no lessons.
+- **B216:** an expired licence shows "License expired: can't practice until renewed" on Agents, and "License expired" first among the reasons on Agents and deals.
+- **Usha 1:** the contact form's phone accepts digits only, at most ten, formatted (713) 555-0188 as you type; the server accepts only a 10-digit US number. Contact panels show stored numbers the same way (B183).
+- **Usha 2:** the video's caption menu lists "English" (and "Spanish" when there are Spanish captions), not "Track 1"; the tracks are real captions built from the transcript.
+- **Usha 3:** the calculator takes typing while open: digits, point, + − * / (or x), Enter or =, %, Backspace and Delete.
+- **Usha 4, B150, B151:** Math Lab's Calculator and Choose another kind are one column of equal buttons, and Choose another kind shows once. On tests, the calculator opens beside the question (above the question map) instead of over it.
+- **Usha's suggestion:** Search your lessons lists matching lesson names under the box as you type (arrow keys and Enter open one; Enter alone searches inside the lessons as before).
+
+### Tests
+- Pest: learn language filter, study-plan rotation, Your sessions, Quiz me options, rewatch words, weekly minutes, B193 listing open house, young-families flag, picks without credited courses, expired-licence signal, contact phone.
+- Web: commission amount, appointment end, calculator typing, caption track, phone format, lesson suggestions.
+
+### Journey screens
+- **Candidate (web):** Courses, Study plan, Instructors, Lesson player, Practice and exams, Math lab, Practice test, Weekly progress, top bar search.
+- **Agent (web):** Dashboard (New appointment), Contacts, Deals, My listings, Content studio, Learn and CE.
+- **Broker (web):** Agents, Agents and deals.
+- **Public site:** Contact.
+All in the existing shells; the test calculator moves into the page's right column.

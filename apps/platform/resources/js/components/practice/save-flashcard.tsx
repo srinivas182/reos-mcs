@@ -1,8 +1,11 @@
+import { Link } from '@inertiajs/react';
 import { BookmarkCheck, BookmarkPlus } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
+import { useActiveRole } from '@/hooks/use-active-role';
 import { postJson } from '@/lib/content';
+import { flashcards } from '@/routes/practice';
 import { store } from '@/routes/practice/flashcards';
 
 /**
@@ -21,6 +24,8 @@ export function SaveFlashcard({
     questionId?: number;
 }) {
     const { t } = useTranslation();
+    // Flashcards are a candidate's practice page (S23.8, B152).
+    const canOpen = useActiveRole() === 'candidate';
     const [state, setState] = useState<'idle' | 'saving' | 'saved' | 'failed'>(
         'idle',
     );
@@ -48,6 +53,14 @@ export function SaveFlashcard({
             >
                 <BookmarkCheck aria-hidden className="size-5" />
                 {t('practice.flashcards.saved')}
+                {canOpen ? (
+                    <Link
+                        href={flashcards()}
+                        className="font-medium text-foreground underline underline-offset-4"
+                    >
+                        {t('practice.flashcards.open')}
+                    </Link>
+                ) : null}
             </p>
         );
     }

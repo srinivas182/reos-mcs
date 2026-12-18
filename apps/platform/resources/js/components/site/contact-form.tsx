@@ -2,6 +2,7 @@ import { useForm } from '@inertiajs/react';
 import { CircleCheck } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
+import { typeUsPhone } from '@/lib/phone';
 import { AUDIENCES } from '@/components/public-header';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -82,7 +83,22 @@ export function ContactForm({ success }: { success?: string }) {
                 aria-describedby={
                     form.errors[name] ? `contact-${name}-error` : undefined
                 }
-                onChange={(event) => form.setData(name, event.target.value)}
+                {...(name === 'phone'
+                    ? {
+                          inputMode: 'tel' as const,
+                          maxLength: 14,
+                          placeholder: '(713) 555-0188',
+                      }
+                    : {})}
+                onChange={(event) =>
+                    form.setData(
+                        name,
+                        // US format as they type, digits only (S23.8).
+                        name === 'phone'
+                            ? typeUsPhone(event.target.value)
+                            : event.target.value,
+                    )
+                }
             />
             {form.errors[name] ? (
                 <p

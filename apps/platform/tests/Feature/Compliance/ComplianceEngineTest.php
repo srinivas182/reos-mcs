@@ -88,10 +88,13 @@ describe('the compliance engine (B13.1)', function () {
         $this->postJson('/api/v1/compliance/check', ['channel' => 'fax', 'text' => 'x'])->assertUnprocessable();
     });
 
-    it('takes out a whole "guaranteed best price" claim, and asks about "young families" (S23.4, B033, B063)', function () {
+    it('takes out a whole "guaranteed best price" claim, and flags "young families" (S23.4, B033; S23.8, B200)', function () {
         $text = '#KatyRealEstate Guaranteed best price in Katy!';
+        $families = 'Perfect for young families! Three bedrooms.';
         expect(Wording::fix($text, Wording::find($text)))->toBe('#KatyRealEstate Great value in Katy!')
-            ->and(array_column(Wording::unclear('First-time buyers and young families.'), 'phrase'))->toContain('young families');
+            ->and(array_column(Wording::find($families), 'phrase'))->toContain('perfect for young families')
+            ->and(Wording::fix($families, Wording::find($families)))->toBe('Roomy layout! Three bedrooms.')
+            ->and(Wording::unclear('First-time buyers and young families.'))->toBe([]);
     });
 
     it('keeps the public page compliant before it is published', function () {
