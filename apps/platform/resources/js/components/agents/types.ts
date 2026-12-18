@@ -81,6 +81,8 @@ export type AgentTodayData = {
     stats: { key: TodayStatKey; value: number; target: number | null }[];
     items: TodayItem[];
     more: number;
+    /** The items after the first six, behind Show more (S23.8, B174). */
+    rest?: TodayItem[];
     day_one:
         | { code: DayOneCode; minutes: number; done: boolean; link: string }[]
         | null;

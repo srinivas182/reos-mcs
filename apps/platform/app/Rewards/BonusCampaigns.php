@@ -114,6 +114,15 @@ final readonly class BonusCampaigns
             throw ValidationException::withMessages(['goal' => __('rewards.errors.goal')]);
         }
 
+        // Not a second campaign on the same goal and people at the same time (S23.8, B226).
+        $clash = $this->tenancy->run($brokerage->id, static fn (): ?PointsCampaign => PointsCampaign::query()->where('organisation_id', $brokerage->id)
+            ->where('team_id', $team?->id)->whereIn('goal', $goal === 'all' ? array_merge(['all'], PointRates::GOALS) : [$goal, 'all'])
+            ->whereDate('starts_on', '<=', $ends->toDateString())->whereDate('ends_on', '>=', $starts->toDateString())->first());
+
+        if ($clash !== null) {
+            throw ValidationException::withMessages(['goal' => __('rewards.errors.overlap', ['title' => $clash->title])]);
+        }
+
         // Campaigns are the brokerage's rows, also when a team leader (signed in to the team) starts one.
         return $this->tenancy->run($brokerage->id, function () use ($brokerage, $team, $broker, $title, $goal, $multiplier, $starts, $ends, $budget): PointsCampaign {
             $campaign = PointsCampaign::query()->create([

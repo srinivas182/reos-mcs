@@ -2,6 +2,7 @@ import { Form, Head, usePage } from '@inertiajs/react';
 import { FileUp } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
 /* @chisel-email-verification */
 import { Link } from '@inertiajs/react';
 /* @end-chisel-email-verification */
@@ -248,7 +249,15 @@ function StudyGroupsSetting({ initial }: { initial: boolean }) {
                     onCheckedChange={(next) => {
                         setOn(next);
                         void putJson(optInRoute().url, { opt_in: next })
-                            .then(() => setError(null))
+                            .then(() => {
+                                setError(null);
+                                // Say it was saved (S23.8, B023).
+                                toast.success(
+                                    next
+                                        ? t('practice.groups.optedIn')
+                                        : t('practice.groups.optedOut'),
+                                );
+                            })
                             .catch((e: unknown) => {
                                 setOn(!next);
                                 setError(

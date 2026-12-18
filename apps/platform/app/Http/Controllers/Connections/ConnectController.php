@@ -39,6 +39,10 @@ final class ConnectController extends Controller
         }
 
         $history = HistoryRange::tryFrom($request->string('history')->toString()) ?? HistoryRange::DEFAULT;
+        // Back to the page Reconnect was pressed on, such as the dashboard (S23.8, B172).
+        $previous = parse_url(url()->previous());
+        $path = is_array($previous) && ($previous['host'] ?? $request->getHost()) === $request->getHost() ? ($previous['path'] ?? null) : null;
+        $request->session()->put('connections.back', is_string($path) && str_starts_with($path, '/') && ! str_starts_with($path, '/connections') ? $path : null);
 
         return redirect()->away($authorizer->start($user, $tool, $owner[0], $owner[1], OAuthAuthorization::RETURN_WEB, $history));
     }

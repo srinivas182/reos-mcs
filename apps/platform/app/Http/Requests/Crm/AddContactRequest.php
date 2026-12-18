@@ -24,6 +24,13 @@ final class AddContactRequest extends FormRequest
         ];
     }
 
+    /** @return array<string, string> */
+    public function messages(): array
+    {
+        // Plain words (S23.8, B186).
+        return ['first_name.required_without_all' => (string) __('crm.add.needSomething')];
+    }
+
     /** @return array{first_name: string|null, last_name: string|null, emails: list<string>, phones: list<string>, stage: string|null, tags: list<string>} */
     public function person(): array
     {

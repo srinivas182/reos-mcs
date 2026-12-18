@@ -153,11 +153,19 @@ export default function BrokerRewardsPage({
                                 {},
                                 {
                                     ...done,
+                                    // The same word as the card: "called off" before it starts (S23.8, B226).
                                     onSuccess: () =>
                                         toast.success(
-                                            t(
-                                                'rewards.campaignsAdmin.endedToast',
-                                            ),
+                                            c.starts_on >
+                                                new Date()
+                                                    .toISOString()
+                                                    .slice(0, 10)
+                                                ? t(
+                                                      'rewards.campaignsAdmin.calledOffToast',
+                                                  )
+                                                : t(
+                                                      'rewards.campaignsAdmin.endedToast',
+                                                  ),
                                         ),
                                 },
                             );

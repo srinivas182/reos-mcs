@@ -145,12 +145,24 @@ export function CeRequirementList({ ce }: { ce: CeRequirement }) {
                 </p>
             ) : null}
             <p className="text-sm text-muted-foreground">
-                {t('ce.sources', {
-                    sources: [
-                        ...new Set(ce.sources.map((s) => s.citation)),
-                    ].join('; '),
-                })}
+                {t('ce.sources', { sources: citations(ce.sources) })}
             </p>
         </div>
     );
+}
+
+/**
+ * Each rule source once: "22 TAC §535.92(a)" isn't repeated when a more
+ * exact "22 TAC §535.92(a)(1)–(3)" is listed too (S23.8, B205).
+ */
+export function citations(sources: { citation: string }[]): string {
+    const parts = [
+        ...new Set(
+            sources.flatMap((s) => s.citation.split(';').map((c) => c.trim())),
+        ),
+    ].filter(Boolean);
+
+    return parts
+        .filter((c) => !parts.some((o) => o !== c && o.startsWith(c)))
+        .join('; ');
 }

@@ -150,8 +150,9 @@ export function DailyGoalsCard({
                                     goal:
                                         c.goal === 'all'
                                             ? t('rewards.allGoals')
-                                            : t(
-                                                  `rewards.goals.${c.goal as 'post'}`,
+                                            : // Lower case mid-sentence: "on a CE lesson" (B212).
+                                              t(
+                                                  `rewards.goalsInline.${c.goal as 'post'}`,
                                               ),
                                     date: day(c.ends_on),
                                 })}

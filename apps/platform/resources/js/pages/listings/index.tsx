@@ -140,7 +140,7 @@ export default function ListingsPage({
                             <span className="rounded-reos-pill bg-reos-tone-info-bg px-3 py-1 font-semibold text-reos-tone-info-fg">
                                 {t('listings.sample')}
                             </span>
-                        ) : null}
+                        ) : null}{' '}
                         {listings.sample ? (
                             <span>{t('listings.sampleNote')}</span>
                         ) : null}

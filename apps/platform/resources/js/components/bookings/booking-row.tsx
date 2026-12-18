@@ -27,6 +27,7 @@ export function BookingRow({
     const { t, i18n } = useTranslation();
     const slot = useSlotText();
     const [stars, setStars] = useState(0);
+    const [confirming, setConfirming] = useState(false);
 
     return (
         <li className="space-y-2 rounded-reos-lg border border-border bg-card p-4">
@@ -72,12 +73,38 @@ export function BookingRow({
                         {t('bookings.tasks.send')}
                     </Button>
                 ) : null}
-                {booking.can_cancel ? (
-                    <Button variant="outline" onClick={onCancel}>
+                {/* Cancelling can't be undone, so it asks once more (S23.8, B206). */}
+                {booking.can_cancel && !confirming ? (
+                    <Button
+                        variant="outline"
+                        onClick={() => setConfirming(true)}
+                    >
                         {booking.price > 0 && !booking.refund_on_cancel
                             ? t('bookings.cancelNoRefund')
                             : t('bookings.cancel')}
                     </Button>
+                ) : null}
+                {booking.can_cancel && confirming ? (
+                    <span className="flex flex-wrap items-center gap-2">
+                        <span className="text-sm">
+                            {t('bookings.cancelSure')}
+                        </span>
+                        <Button
+                            variant="destructive"
+                            onClick={() => {
+                                setConfirming(false);
+                                onCancel();
+                            }}
+                        >
+                            {t('bookings.cancelYes')}
+                        </Button>
+                        <Button
+                            variant="outline"
+                            onClick={() => setConfirming(false)}
+                        >
+                            {t('bookings.cancelKeep')}
+                        </Button>
+                    </span>
                 ) : null}
             </div>
             {booking.can_rate ? (

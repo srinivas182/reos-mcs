@@ -1706,8 +1706,8 @@
       "body": "This page stands in for the real {{tool}} sign-in while RealPod runs on demo data. Nothing is sent to the tool.",
       "account": "Signing in as {{account}}",
       "wants": "RealPod would like to:",
-      "readCalendar": "See the events on your calendar",
-      "never": "RealPod never changes or deletes your events.",
+      "readCalendar": "See your calendar's events and add the appointments you make in RealPod",
+      "never": "RealPod never changes or deletes events it didn't make.",
       "allow": "Allow",
       "deny": "Don't allow",
       "readContacts": "See your contacts, leads and deals",
@@ -3032,7 +3032,7 @@
       "noTeam": "No team",
       "language": "Language of the invite",
       "english": "English",
-      "spanish": "Español",
+      "spanish": "Spanish",
       "seatNote": "Takes a seat",
       "seats": "{{left}} of {{limit}} seats left · {{payer}}",
       "seatsNoLimit": "No seat limit · {{payer}}",
@@ -3311,7 +3311,9 @@
           "announce_licence": "Announce your license",
           "connect_tools": "Connect your CRM, calendar and email"
         }
-      }
+      },
+      "showMore_one": "Show {{count}} more",
+      "showMore_other": "Show {{count}} more"
     },
     "scorecard": {
       "title": "This week's scorecard",
@@ -3759,7 +3761,9 @@
         "sent_to_broker": "Sent to broker",
         "approved": "Approved",
         "sent_back": "Sent back"
-      }
+      },
+      "phrases": "Wording",
+      "note": "Note"
     }
   },
   "calendar": {
@@ -4293,7 +4297,7 @@
       "emptyTitle": "No CE yet this period",
       "emptyBody": "Take a RealPod CE course, or add a certificate from another provider.",
       "status": {
-        "reos_reported": "Reported by RealPod",
+        "reos_reported": "Taken on RealPod",
         "association_reported": "Recorded by your association",
         "self_reported": "Self-reported",
         "on_record": "On TREC's record"
@@ -6242,7 +6246,8 @@
     "emptyGuest": "When an instructor or mentor schedules a session with you, it shows here and on Today.",
     "kinds": {
       "one_on_one": "1-on-1 session",
-      "live_class": "Live class"
+      "live_class": "Live class",
+      "pod_call": "Pod call"
     },
     "statuses": {
       "scheduled": "Scheduled",
@@ -6979,7 +6984,10 @@
       "taskSentTo": "Task saved and sent to {{tool}}.",
       "added": "Contact saved in RealPod.",
       "addedTo": "Contact saved and added to {{tool}}.",
-      "addFailed": "Check the email and phone, then try again."
+      "addFailed": "Check the email and phone, then try again.",
+      "duePast": "Choose today or a later day.",
+      "overdueSince": "Overdue since {{date}}",
+      "tags": "Tags"
     },
     "insight": {
       "limit": "You've used AI a lot this hour. Please try again in a few minutes.",
@@ -7018,7 +7026,9 @@
       "defaultSaved": "Saved. New contacts go there from now on.",
       "cannotDefault": "That CRM can't take new contacts from RealPod.",
       "tags": "Tags",
-      "tagsHint": "Separate tags with commas, for example: Buyer, Katy"
+      "tagsHint": "Separate tags with commas, for example: Buyer, Katy",
+      "needSomething": "Add a name, an email or a phone number.",
+      "added": "Contact added."
     },
     "import": {
       "action": "Import CSV",
@@ -8099,7 +8109,9 @@
       "schoolDescription": "Make a study group for a class and share its invite link. You see how many joined, never their scores.",
       "schoolCreate": "Make a class group",
       "schoolEmpty": "No class groups yet.",
-      "hub": "Private groups with a weekly leaderboard."
+      "hub": "Private groups with a weekly leaderboard.",
+      "optedIn": "Saved. You can join study groups now.",
+      "optedOut": "Saved. You're out of study groups."
     },
     "quizLength_one": "This quiz: {{count}} question",
     "quizLength_other": "This quiz: {{count}} questions"
@@ -8112,7 +8124,7 @@
     "agentsTitle": "Tools for your agents",
     "columns": {
       "tool": "Tool",
-      "status": "Status",
+      "status": "On RealPod",
       "allowed": "Agents may use",
       "agents": "Agents connected",
       "actions": "Actions"
@@ -8156,7 +8168,10 @@
     "dealsPrivacy": "You see counts and deadlines only. Each agent sees their own deals; documents stay with them.",
     "accessKeyLabel": "{{tool}} access key",
     "secretLabel": "{{tool}} access secret",
-    "accessKeyHint": "A {{tool}} broker or admin user creates the key and secret under My Account › API keys. RealPod uses them to read your agents' sales and listings; it never changes them."
+    "accessKeyHint": "A {{tool}} broker or admin user creates the key and secret under My Account › API keys. RealPod uses them to read your agents' sales and listings; it never changes them.",
+    "offForAgents": "Off for your agents",
+    "allowedOn": "Your agents can use {{tool}} now.",
+    "allowedOff": "{{tool}} is off for your agents."
   },
   "deals": {
     "title": "Deals",
@@ -8192,7 +8207,8 @@
       "soon": ":date in 3 days",
       "tomorrow": ":date tomorrow",
       "body": ":property: check what's needed before the deadline.",
-      "open": "Open the deal"
+      "open": "Open the deal",
+      "on": ":date on :day"
     },
     "next": "Next: {{name}}, {{date}}",
     "noNext": "No deadline coming up",
@@ -8230,7 +8246,10 @@
       "dueOn": "Due on",
       "addParty": "Add a party",
       "addDate": "Add a key date",
-      "remove": "Remove"
+      "remove": "Remove",
+      "removeDate": "Remove key date {{n}}",
+      "removeParty": "Remove party {{n}}",
+      "dueOnN": "Due on, key date {{n}}"
     },
     "parties": "Parties",
     "dates": "Key dates",
@@ -8340,7 +8359,8 @@
       "empty": "Dollars, or a rate such as 3%.",
       "needPrice": "Add the price to work out a rate.",
       "amount": "Saved as {{amount}}."
-    }
+    },
+    "missed": "Missed: {{date}}"
   },
   "bookings": {
     "title": "Book an instructor",
@@ -8440,7 +8460,12 @@
     "upcoming": {
       "with": "{{title}} with {{host}}",
       "open": "Open session"
-    }
+    },
+    "cancelSure": "Cancel this session?",
+    "cancelYes": "Yes, cancel it",
+    "cancelKeep": "Keep it",
+    "cancelled": "Session canceled.",
+    "booked": "Booked. It's in Your sessions."
   },
   "classes": {
     "title": "Live classes",
@@ -9877,7 +9902,7 @@
       "questions": "Agent questions",
       "tabs": {
         "waiting": "Waiting ({{count}})",
-        "answered": "Answered ({{count}})"
+        "answered": "Answered by you ({{count}})"
       },
       "noneWaiting": "Nothing waiting",
       "noneWaitingBody": "Questions about money, legal risk or anything the manual doesn't answer clearly appear here.",
@@ -9965,7 +9990,8 @@
       "brokerage_compensation": "Agents are paid only through the sponsoring broker, never directly by a client or another agent.",
       "advertising_broker_name_size": "Every ad shows the brokerage's name, at least half the size of the largest contact information in it.",
       "forms_promulgated": "Use TREC's promulgated contract forms and addenda; don't write your own clauses. Ask the broker when a deal needs special wording."
-    }
+    },
+    "late": "Late: expected by {{time}}"
   },
   "contracts": {
     "forms": {
@@ -10829,7 +10855,7 @@
       "sun": "Sunday"
     },
     "title": "Accountability pod",
-    "purpose": "Five agents with the same goal: weekly goals, a 15-minute call, and peer support.",
+    "purpose": "Up to five agents with the same goal: weekly goals, a 15-minute call, and peer support.",
     "none": "You're not in a pod yet",
     "noneHint": "We match you with agents at your brokerage with the same goal, language and schedule.",
     "join": "Join a pod",
@@ -10846,7 +10872,7 @@
     "goalPlaceholder": "For example, 20 conversations and 2 appointments",
     "saveGoal": "Save goal",
     "saved": "Goal saved.",
-    "noGoal": "No goal yet",
+    "noGoal": "No goal for this week yet",
     "shares": "What you share",
     "sharesHint": "Your numbers come from your activity and are shown only inside the pod.",
     "you": "You",
@@ -10928,7 +10954,7 @@
     "creditPack": "{{credits}} AI credits",
     "membership": "{{name}}: one month",
     "membershipYear": "{{name}}: one year",
-    "optionPoints": "{{count}} points",
+    "optionPoints": "{{points}} points",
     "redeem": "Use {{count}} points",
     "notEnough": "Not enough points yet",
     "redeemed": "Done. Your points paid for it.",
@@ -10951,7 +10977,8 @@
       "dates": "Choose dates up to three months apart that haven't passed.",
       "goal": "Choose a goal.",
       "option": "That can't be paid with points.",
-      "team": "Choose one of your brokerage's teams."
+      "team": "Choose one of your brokerage's teams.",
+      "overlap": "\"{{title}}\" already gives extra points on this goal then. End it first, or choose other dates."
     },
     "broker": {
       "title": "Goals and rewards",
@@ -11004,7 +11031,8 @@
       "endConfirm": "End this campaign now? Bonus points stop today, and this can't be undone.",
       "endConfirmFuture": "Call off this campaign? It won't start, and this can't be undone.",
       "keep": "Keep it",
-      "endNow": "End campaign"
+      "endNow": "End campaign",
+      "calledOffToast": "Campaign called off."
     },
     "admin": {
       "title": "Points",
@@ -11050,7 +11078,13 @@
     },
     "howPoints": "Tip: you earn a goal's points when you finish the whole goal today.",
     "goalToGo": "Finish {{left}} more today to earn {{count}} points",
-    "goalEarned": "Done: {{count}} points earned"
+    "goalEarned": "Done: {{count}} points earned",
+    "goalsInline": {
+      "conversations": "conversations",
+      "ce_lesson": "a CE lesson",
+      "follow_ups": "follow-ups",
+      "post": "a post"
+    }
   },
   "feedback": {
     "title": "Feedback from agents",
@@ -11605,7 +11639,8 @@
       "endedSummary_other": "Sign-in ended. {{count}} visitors signed in; each is in your contacts with a follow-up.",
       "endedSummary_one": "Sign-in ended. 1 visitor signed in and is in your contacts with a follow-up.",
       "endError": "We couldn't end sign-in. Try again.",
-      "notYet": "Sign-in opens {{time}}, an hour before the open house starts. Come back then."
+      "notYet": "Sign-in opens {{time}}, an hour before the open house starts. Come back then.",
+      "timesIn": "Times are in {{zone}}."
     },
     "page": {
       "title": "Ask {{name}} a question",
@@ -11710,7 +11745,10 @@
       "toLine": "To {{name}}",
       "feeLine": "Referral fee {{fee}}%",
       "done": "Referral sent",
-      "acceptedToast": "Added to your contacts"
+      "acceptedToast": "Added to your contacts",
+      "needName": "Add the client's name to refer them.",
+      "needContact": "Add the client's email or phone.",
+      "needAgreed": "Tick that the client agreed to be referred."
     },
     "invites": {
       "cantClaim": "That code can't be used. Check it, or it may be too late to add who invited you.",
@@ -11873,7 +11911,7 @@
     "roster": {
       "title": "Bring in your agents",
       "purpose": "Every agent TREC lists under your brokerage's license today. Invite them all in one step.",
-      "counts": "{{sponsored}} sponsored on TREC · {{member}} in your brokerage · {{invited}} of them invited · {{ready}} ready to invite · {{needs}} need an email or phone",
+      "counts": "{{sponsored}} sponsored on TREC · {{member}} already in your brokerage on RealPod · {{invited}} invited, not joined yet · {{ready}} ready to invite · {{needs}} need an email or phone",
       "states": {
         "member": "In your brokerage",
         "invited": "Invited",
@@ -11918,7 +11956,7 @@
       "pooled": "Pool AI credits across all seats",
       "pooledHint": "{{credits}} credits per seat each month, shared by everyone. Unused credits don't roll over.",
       "pool": "Pool this month: {{credits}} credits",
-      "candidates": "Candidate sponsorship pool: {{credits}} credits",
+      "candidates": "Candidate sponsorship: your plan allows up to {{credits}} credits. The balance to spend now is on Recruiting.",
       "teams_one": "{{count}} team",
       "teams_other": "{{count}} teams",
       "save": "Save",
@@ -12081,7 +12119,8 @@
         "pages_other": "{{count}} pages",
         "questions_one": "{{count}} question",
         "questions_other": "{{count}} questions"
-      }
+      },
+      "waitedSince": "Waiting since {{time}} (no working hours yet)"
     },
     "oversight": {
       "title": "Agents and deals",
@@ -12107,7 +12146,8 @@
       "reasons": {
         "date_soon": "Key date within 72 hours",
         "date_missed": "Key date missed",
-        "stuck": "No movement for 30 days"
+        "stuck": "No movement for 30 days",
+        "missedOn": "Missed: {{kind}}, {{date}}"
       },
       "lastActive": "Last active {{date}}",
       "neverActive": "Not active yet",
@@ -12347,7 +12387,8 @@
       "atRisk_one": "{{count}} deal at risk",
       "atRisk_other": "{{count}} deals at risk",
       "ceDue_one": "{{count}} agent due for CE",
-      "ceDue_other": "{{count}} agents due for CE"
+      "ceDue_other": "{{count}} agents due for CE",
+      "seeAllNeedHelp": "See all {{count}} on Agents and deals"
     },
     "zones": {
       "eastern": "Eastern time",

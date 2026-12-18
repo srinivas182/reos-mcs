@@ -31,7 +31,7 @@ export const Result: Story = {
         await expect(
             canvas.getByRole('link', { name: /22 TAC §537.11/ }),
         ).toBeInTheDocument();
-        await expect(canvas.getByText('was 440,000.00')).toBeInTheDocument();
+        await expect(canvas.getByText('was $440,000.00')).toBeInTheDocument();
         await userEvent.click(
             canvas.getAllByRole('button', { name: 'p. 3' })[0],
         );

@@ -214,9 +214,6 @@ export default function BrokerageSettings({
                                 </table>
                             </div>
                         )}
-                        <p className="text-sm text-muted-foreground">
-                            {t('brokerageSettings.peopleNote')}
-                        </p>
                         <dl className="divide-y divide-border border-t border-border">
                             <div className="flex min-h-11 items-center justify-between gap-4 py-2">
                                 <dt className="text-muted-foreground">

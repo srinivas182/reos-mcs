@@ -214,7 +214,8 @@ final readonly class StudioGenerator
             return [
                 'type' => $pending ? 'pending' : 'listing', 'headline' => self::line($pending ? 'studio.headlines.pending' : ($listing->status === 'coming_soon' ? 'studio.headlines.coming_soon' : 'studio.headlines.listing'), [], $agent->locale->value),
                 'address' => $draft['address'], 'city' => $listing->city, 'price' => $money($listing->list_price), 'beds' => $listing->bedrooms === null ? null : (string) $listing->bedrooms,
-                'baths' => $listing->bathrooms, 'text' => $text, 'photos' => array_slice(array_column($draft['photos'], 'url'), 0, $draft['max_photos'] > 0 ? $draft['max_photos'] : 5), 'listing' => $id,
+                // "2 baths", not "2.0 baths"; "2.5" stays (S23.8, B202).
+                'baths' => self::baths($listing->bathrooms), 'text' => $text, 'photos' => array_slice(array_column($draft['photos'], 'url'), 0, $draft['max_photos'] > 0 ? $draft['max_photos'] : 5), 'listing' => $id,
             ];
         }
 
@@ -327,5 +328,17 @@ final readonly class StudioGenerator
         $line = __($key, $replace, $language);
 
         return is_string($line) ? $line : $key;
+    }
+
+    /** "2" for 2.0, "2.5" stays (S23.8, B202). */
+    private static function baths(mixed $baths): ?string
+    {
+        if (! is_numeric($baths)) {
+            return null;
+        }
+
+        $text = (string) $baths;
+
+        return str_contains($text, '.') ? rtrim(rtrim($text, '0'), '.') : $text;
     }
 }

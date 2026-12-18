@@ -62,6 +62,16 @@ final readonly class DemoBrokerageActivity
 
         $today = CarbonImmutable::now('America/Chicago');
 
+        // The brokerage's agents have used RealPod lately, so they aren't all
+        // "not active yet" on Agents and deals (S23.8, B219). Omar stays quiet.
+        foreach (['Elena Torres' => 1, 'Grace Kim' => 2, 'Dev Patel' => 3, 'Marcus Bell' => 4] as $name => $daysAgo) {
+            DemoCast::user($name)?->forceFill(['last_active_at' => $today->subDays($daysAgo)->setTime(10, 0)->utc()])->saveQuietly();
+        }
+
+        // The brokerage pays for seats, as its plan shows, so setup has that step done (S23.8, B214).
+        $limits = is_array($lone->limits) ? $lone->limits : [];
+        $lone->forceFill(['limits' => [...$limits, 'payer' => $limits['payer'] ?? 'organisation', 'credits_pooled' => $limits['credits_pooled'] ?? true]])->save();
+
         // Brokerage rules, checked against TREC as they're written.
         foreach ([
             ['Open houses', 'Two agents at every open house in a vacant home, and the IABS notice printed at the door.'],

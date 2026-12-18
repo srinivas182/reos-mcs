@@ -17,8 +17,15 @@ final class ContactTaskRequest extends FormRequest
         return [
             'title' => ['required', 'string', 'min:1', 'max:200'],
             /** The day it's due, `YYYY-MM-DD`. */
-            'due_date' => ['nullable', 'date_format:Y-m-d'],
+            // Not in the past: a new task can't already be late (S23.8, B184). A day of slack for time zones.
+            'due_date' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:'.CarbonImmutable::now()->subDay()->toDateString()],
         ];
+    }
+
+    /** @return array<string, string> */
+    public function messages(): array
+    {
+        return ['due_date.after_or_equal' => (string) __('crm.hub.duePast')];
     }
 
     public function title(): string

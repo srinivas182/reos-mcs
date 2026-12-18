@@ -52,6 +52,14 @@ export function DealCardView({
                     ? ` · ${money(deal.price, i18n.language)}`
                     : ''}
             </span>
+            {deal.missed ? (
+                <span className="flex items-center gap-2 text-sm font-medium text-reos-tone-warning-fg">
+                    <CalendarClock aria-hidden className="size-4" />
+                    {t('deals.missed', {
+                        date: dateText(deal.missed, false),
+                    })}
+                </span>
+            ) : null}
             <span className="flex items-center gap-2 text-sm">
                 <CalendarClock aria-hidden className="size-4 text-primary" />
                 {deal.next ? dateText(deal.next) : t('deals.noNext')}

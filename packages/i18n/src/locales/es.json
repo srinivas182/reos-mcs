@@ -1706,8 +1706,8 @@
       "body": "Esta página reemplaza el inicio de sesión real de {{tool}} mientras RealPod usa datos de demostración. No se envía nada a la herramienta.",
       "account": "Iniciando sesión como {{account}}",
       "wants": "RealPod quiere:",
-      "readCalendar": "Ver los eventos de su calendario",
-      "never": "RealPod nunca cambia ni elimina sus eventos.",
+      "readCalendar": "Ver los eventos de su calendario y agregar las citas que usted cree en RealPod",
+      "never": "RealPod nunca cambia ni elimina eventos que no creó.",
       "allow": "Permitir",
       "deny": "No permitir",
       "readContacts": "Ver sus contactos, clientes potenciales y operaciones",
@@ -3311,7 +3311,9 @@
           "announce_licence": "Anuncie su licencia",
           "connect_tools": "Conecte su CRM, calendario y correo"
         }
-      }
+      },
+      "showMore_one": "Mostrar {{count}} más",
+      "showMore_other": "Mostrar {{count}} más"
     },
     "scorecard": {
       "title": "Resultados de esta semana",
@@ -3759,7 +3761,9 @@
         "sent_to_broker": "Enviado al bróker",
         "approved": "Aprobado",
         "sent_back": "Devuelto"
-      }
+      },
+      "phrases": "Texto",
+      "note": "Nota"
     }
   },
   "calendar": {
@@ -4293,7 +4297,7 @@
       "emptyTitle": "Aún no tiene CE en este periodo",
       "emptyBody": "Tome un curso de CE de RealPod o agregue un certificado de otro proveedor.",
       "status": {
-        "reos_reported": "Reportado por RealPod",
+        "reos_reported": "Tomado en RealPod",
         "association_reported": "Registrado por su asociación",
         "self_reported": "Reportado por usted",
         "on_record": "En el registro de TREC"
@@ -6242,7 +6246,8 @@
     "emptyGuest": "Cuando un instructor o mentor programe una sesión con usted, aparecerá aquí y en Hoy.",
     "kinds": {
       "one_on_one": "Sesión individual",
-      "live_class": "Clase en vivo"
+      "live_class": "Clase en vivo",
+      "pod_call": "Llamada del grupo"
     },
     "statuses": {
       "scheduled": "Programada",
@@ -6979,7 +6984,10 @@
       "taskSentTo": "Tarea guardada y enviada a {{tool}}.",
       "added": "Contacto guardado en RealPod.",
       "addedTo": "Contacto guardado y agregado a {{tool}}.",
-      "addFailed": "Revise el correo y el teléfono, e inténtelo de nuevo."
+      "addFailed": "Revise el correo y el teléfono, e inténtelo de nuevo.",
+      "duePast": "Elija hoy o un día posterior.",
+      "overdueSince": "Vencida desde el {{date}}",
+      "tags": "Etiquetas"
     },
     "insight": {
       "limit": "Ha usado mucho la IA en esta hora. Inténtelo de nuevo en unos minutos.",
@@ -7018,7 +7026,9 @@
       "defaultSaved": "Guardado. Desde ahora, los contactos nuevos van ahí.",
       "cannotDefault": "Ese CRM no puede recibir contactos nuevos desde RealPod.",
       "tags": "Etiquetas",
-      "tagsHint": "Separe las etiquetas con comas, por ejemplo: Comprador, Katy"
+      "tagsHint": "Separe las etiquetas con comas, por ejemplo: Comprador, Katy",
+      "needSomething": "Agregue un nombre, un correo electrónico o un número de teléfono.",
+      "added": "Contacto agregado."
     },
     "import": {
       "action": "Importar CSV",
@@ -8099,7 +8109,9 @@
       "schoolDescription": "Cree un grupo de estudio para una clase y comparta su enlace de invitación. Usted ve cuántos se unieron, nunca sus resultados.",
       "schoolCreate": "Crear un grupo de clase",
       "schoolEmpty": "Aún no hay grupos de clase.",
-      "hub": "Grupos privados con una tabla semanal."
+      "hub": "Grupos privados con una tabla semanal.",
+      "optedIn": "Guardado. Ya puede unirse a grupos de estudio.",
+      "optedOut": "Guardado. Ya no participa en grupos de estudio."
     },
     "quizLength_one": "Este cuestionario: {{count}} pregunta",
     "quizLength_other": "Este cuestionario: {{count}} preguntas"
@@ -8112,7 +8124,7 @@
     "agentsTitle": "Herramientas para sus agentes",
     "columns": {
       "tool": "Herramienta",
-      "status": "Estado",
+      "status": "En RealPod",
       "allowed": "Los agentes pueden usarla",
       "agents": "Agentes conectados",
       "actions": "Acciones"
@@ -8156,7 +8168,10 @@
     "dealsPrivacy": "Usted ve solo cantidades y fechas límite. Cada agente ve sus propias operaciones; los documentos se quedan con ellos.",
     "accessKeyLabel": "Clave de acceso de {{tool}}",
     "secretLabel": "Secreto de acceso de {{tool}}",
-    "accessKeyHint": "Un usuario bróker o administrador de {{tool}} crea la clave y el secreto en Mi cuenta › Claves de API. RealPod los usa para leer las ventas y los listados de sus agentes; nunca los cambia."
+    "accessKeyHint": "Un usuario bróker o administrador de {{tool}} crea la clave y el secreto en Mi cuenta › Claves de API. RealPod los usa para leer las ventas y los listados de sus agentes; nunca los cambia.",
+    "offForAgents": "Desactivada para sus agentes",
+    "allowedOn": "Sus agentes ya pueden usar {{tool}}.",
+    "allowedOff": "{{tool}} está desactivada para sus agentes."
   },
   "deals": {
     "title": "Operaciones",
@@ -8192,7 +8207,8 @@
       "soon": ":date en 3 días",
       "tomorrow": ":date mañana",
       "body": ":property: revise lo que se necesita antes de la fecha límite.",
-      "open": "Abrir la operación"
+      "open": "Abrir la operación",
+      "on": ":date el :day"
     },
     "next": "Siguiente: {{name}}, {{date}}",
     "noNext": "No hay fechas límite próximas",
@@ -8230,7 +8246,10 @@
       "dueOn": "Vence el",
       "addParty": "Agregar una parte",
       "addDate": "Agregar una fecha clave",
-      "remove": "Quitar"
+      "remove": "Quitar",
+      "removeDate": "Quitar la fecha clave {{n}}",
+      "removeParty": "Quitar la parte {{n}}",
+      "dueOnN": "Vence el, fecha clave {{n}}"
     },
     "parties": "Partes",
     "dates": "Fechas clave",
@@ -8340,7 +8359,8 @@
       "empty": "En dólares, o un porcentaje como 3%.",
       "needPrice": "Agregue el precio para calcular el porcentaje.",
       "amount": "Se guardará como {{amount}}."
-    }
+    },
+    "missed": "Vencida: {{date}}"
   },
   "bookings": {
     "title": "Reservar un instructor",
@@ -8440,7 +8460,12 @@
     "upcoming": {
       "with": "{{title}} con {{host}}",
       "open": "Abrir sesión"
-    }
+    },
+    "cancelSure": "¿Cancelar esta sesión?",
+    "cancelYes": "Sí, cancelarla",
+    "cancelKeep": "Conservarla",
+    "cancelled": "Sesión cancelada.",
+    "booked": "Reservada. Está en Sus sesiones."
   },
   "classes": {
     "title": "Clases en vivo",
@@ -9877,7 +9902,7 @@
       "questions": "Preguntas de agentes",
       "tabs": {
         "waiting": "En espera ({{count}})",
-        "answered": "Respondidas ({{count}})"
+        "answered": "Respondidas por usted ({{count}})"
       },
       "noneWaiting": "Nada en espera",
       "noneWaitingBody": "Aquí aparecen las preguntas sobre dinero, riesgo legal o lo que el manual no responde con claridad.",
@@ -9965,7 +9990,8 @@
       "brokerage_compensation": "Los agentes reciben pagos solo a través del bróker patrocinador, nunca directamente de un cliente ni de otro agente.",
       "advertising_broker_name_size": "Todo anuncio muestra el nombre del bróker, al menos de la mitad del tamaño de la información de contacto más grande.",
       "forms_promulgated": "Use los formularios y anexos promulgados por TREC; no redacte sus propias cláusulas. Consulte al bróker cuando un trato necesite una redacción especial."
-    }
+    },
+    "late": "Con retraso: se esperaba para {{time}}"
   },
   "contracts": {
     "forms": {
@@ -10829,7 +10855,7 @@
       "sun": "domingo"
     },
     "title": "Grupo de responsabilidad",
-    "purpose": "Cinco agentes con la misma meta: metas semanales, una llamada de 15 minutos y apoyo entre colegas.",
+    "purpose": "Hasta cinco agentes con la misma meta: metas semanales, una llamada de 15 minutos y apoyo entre colegas.",
     "none": "Todavía no está en un grupo",
     "noneHint": "Lo emparejamos con agentes de su agencia inmobiliaria con la misma meta, idioma y horario.",
     "join": "Unirse a un grupo",
@@ -10846,7 +10872,7 @@
     "goalPlaceholder": "Por ejemplo, 20 conversaciones y 2 citas",
     "saveGoal": "Guardar meta",
     "saved": "Meta guardada.",
-    "noGoal": "Aún sin meta",
+    "noGoal": "Aún no hay meta para esta semana",
     "shares": "Lo que comparte",
     "sharesHint": "Sus números vienen de su actividad y solo se muestran dentro del grupo.",
     "you": "Usted",
@@ -10928,7 +10954,7 @@
     "creditPack": "{{credits}} créditos de IA",
     "membership": "{{name}}: un mes",
     "membershipYear": "{{name}}: un año",
-    "optionPoints": "{{count}} puntos",
+    "optionPoints": "{{points}} puntos",
     "redeem": "Usar {{count}} puntos",
     "notEnough": "Todavía no tiene suficientes puntos",
     "redeemed": "Listo. Sus puntos lo pagaron.",
@@ -10951,7 +10977,8 @@
       "dates": "Elija fechas con un máximo de tres meses de diferencia que no hayan pasado.",
       "goal": "Elija una meta.",
       "option": "Eso no se puede pagar con puntos.",
-      "team": "Elija uno de los equipos de su agencia."
+      "team": "Elija uno de los equipos de su agencia.",
+      "overlap": "«{{title}}» ya da puntos extra en esta meta en esas fechas. Termínela primero o elija otras fechas."
     },
     "broker": {
       "title": "Metas y recompensas",
@@ -11004,7 +11031,8 @@
       "endConfirm": "¿Terminar esta campaña ahora? Los puntos extra se detienen hoy y no se puede deshacer.",
       "endConfirmFuture": "¿Cancelar esta campaña? No empezará y no se puede deshacer.",
       "keep": "Mantenerla",
-      "endNow": "Terminar campaña"
+      "endNow": "Terminar campaña",
+      "calledOffToast": "Campaña cancelada."
     },
     "admin": {
       "title": "Puntos",
@@ -11050,7 +11078,13 @@
     },
     "howPoints": "Consejo: gana los puntos de una meta cuando la completa entera hoy.",
     "goalToGo": "Complete {{left}} más hoy para ganar {{count}} puntos",
-    "goalEarned": "Hecho: ganó {{count}} puntos"
+    "goalEarned": "Hecho: ganó {{count}} puntos",
+    "goalsInline": {
+      "conversations": "conversaciones",
+      "ce_lesson": "una lección de CE",
+      "follow_ups": "seguimientos",
+      "post": "una publicación"
+    }
   },
   "feedback": {
     "title": "Opiniones de agentes",
@@ -11605,7 +11639,8 @@
       "endedSummary_other": "Registro terminado. Se registraron {{count}} visitantes; cada uno está en sus contactos con un seguimiento.",
       "endedSummary_one": "Registro terminado. Se registró 1 visitante y está en sus contactos con un seguimiento.",
       "endError": "No pudimos terminar el registro. Inténtelo de nuevo.",
-      "notYet": "El registro abre el {{time}}, una hora antes de que empiece la casa abierta. Vuelva entonces."
+      "notYet": "El registro abre el {{time}}, una hora antes de que empiece la casa abierta. Vuelva entonces.",
+      "timesIn": "Las horas están en {{zone}}."
     },
     "page": {
       "title": "Hágale una pregunta a {{name}}",
@@ -11710,7 +11745,10 @@
       "toLine": "Para {{name}}",
       "feeLine": "Comisión por referencia {{fee}} %",
       "done": "Referencia enviada",
-      "acceptedToast": "Se agregó a sus contactos"
+      "acceptedToast": "Se agregó a sus contactos",
+      "needName": "Agregue el nombre del cliente para referirlo.",
+      "needContact": "Agregue el correo electrónico o el teléfono del cliente.",
+      "needAgreed": "Marque que el cliente aceptó ser referido."
     },
     "invites": {
       "cantClaim": "Ese código no se puede usar. Revíselo; también puede que ya sea tarde para indicar quién le invitó.",
@@ -11873,7 +11911,7 @@
     "roster": {
       "title": "Traiga a sus agentes",
       "purpose": "Todos los agentes que TREC muestra hoy bajo la licencia de su agencia. Invítelos a todos en un solo paso.",
-      "counts": "{{sponsored}} patrocinados en TREC · {{member}} en su agencia · {{invited}} de ellos invitados · {{ready}} listos para invitar · {{needs}} necesitan un correo o teléfono",
+      "counts": "{{sponsored}} patrocinados en TREC · {{member}} ya en su agencia en RealPod · {{invited}} invitados que aún no se unen · {{ready}} listos para invitar · {{needs}} necesitan un correo o teléfono",
       "states": {
         "member": "En su agencia",
         "invited": "Invitado",
@@ -11918,7 +11956,7 @@
       "pooled": "Compartir los créditos de IA entre todos los puestos",
       "pooledHint": "{{credits}} créditos por puesto cada mes, compartidos por todos. Los créditos sin usar no se acumulan.",
       "pool": "Fondo de este mes: {{credits}} créditos",
-      "candidates": "Fondo de patrocinio de candidatos: {{credits}} créditos",
+      "candidates": "Patrocinio de candidatos: su plan permite hasta {{credits}} créditos. El saldo disponible ahora está en Reclutamiento.",
       "teams_one": "{{count}} equipo",
       "teams_other": "{{count}} equipos",
       "save": "Guardar",
@@ -12081,7 +12119,8 @@
         "pages_other": "{{count}} páginas",
         "questions_one": "{{count}} pregunta",
         "questions_other": "{{count}} preguntas"
-      }
+      },
+      "waitedSince": "En espera desde {{time}} (aún sin horas hábiles)"
     },
     "oversight": {
       "title": "Agentes y operaciones",
@@ -12107,7 +12146,8 @@
       "reasons": {
         "date_soon": "Fecha clave en menos de 72 horas",
         "date_missed": "Fecha clave vencida",
-        "stuck": "Sin avance en 30 días"
+        "stuck": "Sin avance en 30 días",
+        "missedOn": "Vencida: {{kind}}, {{date}}"
       },
       "lastActive": "Activo por última vez el {{date}}",
       "neverActive": "Aún sin actividad",
@@ -12347,7 +12387,8 @@
       "atRisk_one": "{{count}} operación en riesgo",
       "atRisk_other": "{{count}} operaciones en riesgo",
       "ceDue_one": "{{count}} agente con CE pendiente",
-      "ceDue_other": "{{count}} agentes con CE pendiente"
+      "ceDue_other": "{{count}} agentes con CE pendiente",
+      "seeAllNeedHelp": "Ver los {{count}} en Agentes y operaciones"
     },
     "zones": {
       "eastern": "hora del Este",

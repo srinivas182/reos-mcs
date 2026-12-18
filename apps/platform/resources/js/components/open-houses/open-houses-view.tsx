@@ -236,6 +236,18 @@ export function OpenHousesView({
                                 }
                             />
                         </div>
+                        {/* Whose clock (S23.8, B196). */}
+                        <p className="text-sm text-muted-foreground sm:col-span-2">
+                            {t('leads.openHouse.timesIn', {
+                                zone:
+                                    new Intl.DateTimeFormat(i18n.language, {
+                                        timeZoneName: 'long',
+                                    })
+                                        .formatToParts(new Date())
+                                        .find((p) => p.type === 'timeZoneName')
+                                        ?.value ?? '',
+                            })}
+                        </p>
                     </div>
                     <InputError message={error ?? undefined} />
                     <Button

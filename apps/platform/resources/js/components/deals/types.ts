@@ -33,6 +33,8 @@ export type DealCard = {
     read_only: boolean;
     external_url: string | null;
     next: DealDate | null;
+    /** An open date already past (S23.8, B207). */
+    missed?: DealDate | null;
     documents: { complete: number; total: number; missing: number };
 };
 

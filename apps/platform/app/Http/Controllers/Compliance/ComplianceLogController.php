@@ -12,7 +12,9 @@ use App\Mentoring\MentorDirectory;
 use App\Models\ComplianceEvent;
 use App\Models\Organisation;
 use App\Models\User;
+use App\Notifications\Centre\NotificationCentre;
 use App\Services\Audit\AuditLogger;
+use Carbon\CarbonImmutable;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -50,19 +52,27 @@ final class ComplianceLogController extends Controller
         $filters = self::filters($request, $brokerage, $directory);
         $audit->record('compliance_log.exported', 'organisation', (string) $brokerage->id, ['filters' => $filters], $user, $brokerage->id);
 
-        return response()->streamDownload(static function () use ($log, $brokerage, $filters): void {
+        return response()->streamDownload(static function () use ($log, $brokerage, $filters, $user): void {
             $out = fopen('php://output', 'w');
 
             if ($out === false) {
                 return;
             }
 
-            fputcsv($out, ['when', 'agent', 'by', 'channel', 'action', 'item', 'rules', 'phrases', 'note'], escape: '');
+            // The words and times on screen, not codes and UTC (S23.8, B223).
+            $zone = app(NotificationCentre::class)->settings($user)->timezone;
+            $word = static function (string $key): string {
+                $line = __($key);
+
+                return is_string($line) ? $line : $key;
+            };
+            fputcsv($out, array_map($word, ['compliance.log.when', 'compliance.log.agent', 'compliance.log.by', 'compliance.log.channel', 'compliance.log.action', 'compliance.log.rules', 'compliance.log.phrases', 'compliance.log.note']), escape: '');
 
             foreach ($log->export($brokerage, $filters) as $row) {
                 fputcsv($out, array_map(self::cell(...), [
-                    $row['at'], $row['agent'], $row['actor'] ?? '', $row['channel'], $row['action'], $row['subject'] ?? '',
-                    implode('; ', array_unique(array_map(static fn (array $i): string => $i['code'].' ('.$i['citation'].')', $row['issues']))),
+                    CarbonImmutable::parse($row['at'])->setTimezone($zone)->format('M j, Y g:i A T'), $row['agent'], $row['actor'] ?? '',
+                    $word('compliance.log.channels.'.$row['channel']), $word('compliance.log.actions.'.$row['action']),
+                    implode('; ', array_unique(array_map(static fn (array $i): string => $word('compliance.engine.'.$i['code']).' ('.$i['citation'].')', $row['issues']))),
                     implode('; ', array_filter(array_map(static fn (array $i): ?string => $i['phrase'], $row['issues']))),
                     $row['note'] ?? '',
                 ]), escape: '');

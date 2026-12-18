@@ -146,7 +146,7 @@ export function CampaignForm({
             <div className="grid gap-4 md:grid-cols-2">
                 {teams.length > 0 ? (
                     <div className="space-y-2 md:col-span-2">
-                        <Label htmlFor="campaign-team">
+                        <Label htmlFor="campaign-team" id="campaign-team-label">
                             {t('rewards.campaignsAdmin.who')}
                         </Label>
                         <Select
@@ -158,7 +158,10 @@ export function CampaignForm({
                                 })
                             }
                         >
-                            <SelectTrigger id="campaign-team">
+                            <SelectTrigger
+                                id="campaign-team"
+                                aria-labelledby="campaign-team-label"
+                            >
                                 <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
@@ -189,7 +192,7 @@ export function CampaignForm({
                     />
                 </div>
                 <div className="space-y-2">
-                    <Label htmlFor="campaign-goal">
+                    <Label htmlFor="campaign-goal" id="campaign-goal-label">
                         {t('rewards.campaignsAdmin.goal')}
                     </Label>
                     <Select
@@ -198,7 +201,10 @@ export function CampaignForm({
                             setV({ ...v, goal: g as CampaignValues['goal'] })
                         }
                     >
-                        <SelectTrigger id="campaign-goal">
+                        <SelectTrigger
+                            id="campaign-goal"
+                            aria-labelledby="campaign-goal-label"
+                        >
                             <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -214,7 +220,10 @@ export function CampaignForm({
                     </Select>
                 </div>
                 <div className="space-y-2">
-                    <Label htmlFor="campaign-multiplier">
+                    <Label
+                        htmlFor="campaign-multiplier"
+                        id="campaign-multiplier-label"
+                    >
                         {t('rewards.campaignsAdmin.multiplier')}
                     </Label>
                     <Select
@@ -223,7 +232,10 @@ export function CampaignForm({
                             setV({ ...v, multiplier: Number(m) })
                         }
                     >
-                        <SelectTrigger id="campaign-multiplier">
+                        <SelectTrigger
+                            id="campaign-multiplier"
+                            aria-labelledby="campaign-multiplier-label"
+                        >
                             <SelectValue />
                         </SelectTrigger>
                         <SelectContent>

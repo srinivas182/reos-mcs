@@ -130,8 +130,9 @@ export function PlanView({
                 <h2 id="plan-week" className="text-lg font-semibold">
                     {t('agents.plan.thisWeek')}
                     {current ? (
-                        <span className="ml-2 font-normal text-muted-foreground">
-                            ·{' '}
+                        <span className="font-normal text-muted-foreground">
+                            {/* A space each side of the dot (S23.8, B176). */}
+                            {' · '}
                             {t('agents.plan.phase', {
                                 phase: t(`agents.plan.phases.${current.code}`),
                             })}

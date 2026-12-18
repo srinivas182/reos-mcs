@@ -57,6 +57,12 @@ final class OAuthCallbackController extends Controller
         // Also kept in the session for anything that needs the outcome itself. A brokerage's own account goes back to screen 40.
         $brokerage = ($result['connection']->owner_type ?? $authorization->owner_type ?? null) === Connection::OWNER_ORGANISATION;
 
+        $back = $request->session()->pull('connections.back');
+
+        if (! $brokerage && is_string($back) && $back !== '' && $result['outcome'] === ConnectionAuthorizer::OUTCOME_CONNECTED) {
+            return redirect($back)->with('connection', [...$summary, 'name' => $name]);
+        }
+
         return to_route($brokerage ? 'brokerage-integrations.index' : 'connections.index')->with('connection', [...$summary, 'name' => $name]);
     }
 }

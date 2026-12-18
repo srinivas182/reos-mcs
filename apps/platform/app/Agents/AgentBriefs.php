@@ -6,6 +6,7 @@ namespace App\Agents;
 
 use App\Authorization\Role;
 use App\Crm\Segments;
+use App\Crm\Sources;
 use App\Models\AgentProfile;
 use App\Models\Contact;
 use App\Models\Licence;
@@ -96,7 +97,8 @@ final readonly class AgentBriefs
             $section = match ($key) {
                 'todos' => $this->section('todos', count($todos), ['first' => $todos[0]['title'] ?? ''], count(array_filter($todos, static fn (array $i): bool => $i['reason'] === 'overdue'))),
                 'appointments' => $this->section('appointments', count($appointments), ['first' => $appointments[0]['title'] ?? '', 'time' => isset($appointments[0]['at']) ? $this->time($appointments[0]['at'], $profile->brief_timezone) : '']),
-                'deadlines' => $this->section('deadlines', count($deadlines), ['first' => trim(($deadlines[0]['title'] ?? '').(isset($deadlines[0]['detail']) ? ', '.$deadlines[0]['detail'] : ''))]),
+                // The address once, even when the title already has it (S23.8, B175).
+                'deadlines' => $this->section('deadlines', count($deadlines), ['first' => trim(($deadlines[0]['title'] ?? '').(isset($deadlines[0]['detail']) && ! str_contains($deadlines[0]['title'], $deadlines[0]['detail']) ? ', '.$deadlines[0]['detail'] : ''))]),
                 'leads' => $this->section('leads', count($leads), ['first' => isset($leads[0]) ? $leads[0]->name() : '']),
                 default => $this->ce($user, $now),
             };
@@ -226,7 +228,13 @@ final readonly class AgentBriefs
             $phone = $contact->phones[0]['value'] ?? null;
 
             if (is_string($phone) && $phone !== '' && $contact->name() !== '') {
-                return ['name' => $contact->name(), 'phone' => $phone, 'contact' => $contact->uuid];
+                // Two contacts with one name: say which, by where they're from (S23.8, B175).
+                $twins = Contact::query()->where('owner_type', 'user')->where('owner_id', $user->id)->where('uuid', '!=', $contact->uuid)->get()
+                    ->contains(static fn (Contact $c): bool => $c->name() === $contact->name());
+                $from = $contact->links()->value('source');
+                $name = $twins && is_string($from) ? $contact->name().' ('.app(Sources::class)->name($from).')' : $contact->name();
+
+                return ['name' => $name, 'phone' => $phone, 'contact' => $contact->uuid];
             }
         }
 

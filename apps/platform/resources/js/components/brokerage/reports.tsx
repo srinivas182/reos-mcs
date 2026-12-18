@@ -591,6 +591,18 @@ export function BrokerBriefCard({
                                 </li>
                             ))}
                         </ul>
+                        {/* The rest are on Agents and deals (S23.8, B213). */}
+                        {brief.need_help.count >
+                        brief.need_help.agents.length ? (
+                            <a
+                                href={links.oversight}
+                                className="font-medium text-primary underline-offset-4 hover:underline"
+                            >
+                                {t('brokerage.brief.seeAllNeedHelp', {
+                                    count: brief.need_help.count,
+                                })}
+                            </a>
+                        ) : null}
                     </li>
                 ) : null}
                 {brief.at_risk.count > 0 ? (

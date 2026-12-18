@@ -478,3 +478,29 @@ All in the existing shells; the test calculator moves into the page's right colu
 - **Public site:** Pricing, Packages, Home, Sign in, Create account, error pages.
 - **Candidate (web):** Dashboard, Courses, Lesson, Study plan, Practice and exams, Practice test, Results, Readiness, Weekly progress, Ask, Flashcards, Challenges, Instructors, License journey, Exam-day kit, Passes, Candidate studio, Account (Profile, Privacy, Plan and billing).
 All in the existing shells.
+
+## S23.10 QA round 5, part 3: lows on James's and Linda's pages (B171–B230)
+
+### As built
+- **Agent dashboard:** "Need you today" counts every item in its list (B173); "Show N more" opens the rest (B174); the morning brief names an address once and says which Mike Johnson by source (B175); "This week · Phase" spacing (B176); pod calls read "Pod call" (B177) and the pod notification gives the time on the reader's clock with its zone (B178).
+- **Calendar and connections:** the demo calendar sign-in says RealPod sees events and adds the appointments you make, and never changes or deletes events it didn't make (B171); after Reconnect, you return to the page you pressed it on (B172).
+- **Contacts:** a task can't be due in the past, and a late task says "Overdue since …" (B184); "Add a name, an email or a phone number." (B186); the CRM name isn't doubled (B187); tags show on the contact panel and adding says "Contact added." (B188).
+- **Deals and listings:** remove and due-date controls name which one (B191); "Spanish" everywhere (B192); "Sample data These are…" spaced, contract amounts with $ (B195); open house times say their zone (B196); a deal card shows a missed date as well as the next (B207); listing captions say "2 baths" (B202).
+- **Referrals:** one native checkbox with its label, and the reason Refer is waiting (B197, B208).
+- **Virtual broker:** "Late: expected by …" once past, and dots only between parts (B198, B199); the broker's tab reads "Answered by you" (B222).
+- **CE:** "Taken on RealPod" (the source) beside the reporting state (B204); each rule source once (B205).
+- **Mentors and sessions:** cancelling asks once more; booking and cancelling confirm (B206).
+- **Pods, association, rewards:** "Up to five agents" and "No goal for this week yet" (B209); brokers' programs only for brokers (B210); deal reminders name the day, not "in 3 days" (B211); "on a CE lesson", "1,500 points" (B212).
+- **Broker:** "See all 7 on Agents and deals" (B213); the demo brokerage has its payer chosen, and Start opens Seats (B214); overnight approvals say "Waiting since …" (B215); roster counts say who's already on RealPod and who is invited but not joined (B217); the demo's other agents have recent activity (B219); a missed deal date is named (B220); the compliance log CSV uses the words and times on screen (B223); campaign selects are named (B225); a second campaign on the same goal and dates is refused, and calling one off says "called off" (B226); the seats card says the plan's allowance and that the balance is on Recruiting (B227); integrations say "Off for your agents" and confirm each change (B228); no unfinished "Changing permissions comes next." (B230).
+
+### Explained, no change
+- **B182:** Last touch counts calls, texts and notes, not CRM syncs. **B185:** the two Mike Johnsons are different records in two sources; merge them from Contacts if they're one person. **B194, B224:** demo data mismatches. **B201:** fixed in S23.7. **B218:** the sample announcement was sent before the other agents were added; new ones count everyone. **B221:** the contracts course has lessons since S23.6. **B229:** the first sync runs on the background queue, usually within a minute; reload Connections to see it.
+
+### Tests
+- Pest: overlapping campaigns, CSV headers and wording, expired licences, studio facts, plus the existing suites for each area.
+- Web: integrations, bookings cancel, roster counts, CE sources, contract amounts.
+
+### Journey screens
+- **Agent (web):** Dashboard (Today, morning brief), Contacts, Deals, My listings, Open houses, Referrals, Virtual broker, Content studio, CE wallet, Instructors, Pod, Rewards, My association, Connections.
+- **Broker (web):** Dashboard brief, Setup, Approvals, Agents, Agents and deals, Announcements, Compliance log, Goals and rewards, Recruiting, Integrations, Brokerage settings.
+All in the existing shells.

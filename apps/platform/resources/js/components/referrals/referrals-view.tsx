@@ -6,7 +6,6 @@ import { CopyField } from '@/components/copy-field';
 import { EmptyState } from '@/components/empty-state';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
@@ -75,6 +74,14 @@ export function ReferralsView({
     });
     const set = (key: keyof typeof blank, value: string) =>
         setForm((now) => ({ ...now, [key]: value }));
+    const missing =
+        form.client_name.trim().length < 2
+            ? t('leads.referrals.needName')
+            : form.client_email.trim() === '' && form.client_phone.trim() === ''
+              ? t('leads.referrals.needContact')
+              : !agreed
+                ? t('leads.referrals.needAgreed')
+                : null;
     const replace = (list: Referral[], r: Referral) =>
         list.map((x) => (x.id === r.id ? r : x));
 
@@ -296,31 +303,38 @@ export function ReferralsView({
                         />
                     </div>
                 </div>
+                {/* One native checkbox, named by its label (S23.8, B197, B208). */}
                 <label
                     htmlFor={`${ids}-agreed`}
                     className="flex min-h-12 items-center gap-3 text-base"
                 >
-                    <Checkbox
+                    <input
+                        type="checkbox"
                         id={`${ids}-agreed`}
                         checked={agreed}
-                        onCheckedChange={(on) => setAgreed(on === true)}
+                        onChange={(e) => setAgreed(e.target.checked)}
+                        className="size-6 shrink-0 accent-primary"
                     />
                     {t('leads.referrals.agreed')}
                 </label>
                 <InputError message={error ?? undefined} />
                 <Button
                     type="submit"
-                    disabled={
-                        busy ||
-                        !agreed ||
-                        form.client_name.trim().length < 2 ||
-                        (form.client_email.trim() === '' &&
-                            form.client_phone.trim() === '')
-                    }
+                    disabled={busy || missing !== null}
+                    aria-describedby={missing ? `${ids}-missing` : undefined}
                 >
                     <Send aria-hidden />
                     {t('leads.referrals.send')}
                 </Button>
+                {/* Why the button waits (S23.8, B197). */}
+                {missing ? (
+                    <p
+                        id={`${ids}-missing`}
+                        className="text-sm text-muted-foreground"
+                    >
+                        {missing}
+                    </p>
+                ) : null}
             </form>
 
             <div className="space-y-6">

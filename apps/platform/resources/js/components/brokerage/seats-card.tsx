@@ -33,8 +33,9 @@ export function SeatsCard({
 
     return (
         <section
+            id="seats"
             aria-labelledby={`${ids}-title`}
-            className="space-y-4 rounded-reos-lg border border-border bg-card p-5"
+            className="scroll-mt-24 space-y-4 rounded-reos-lg border border-border bg-card p-5"
         >
             <header className="space-y-1">
                 <h2 id={`${ids}-title`} className="font-semibold">

@@ -75,7 +75,7 @@ export default function CmaPage({
                     <p className="text-base text-muted-foreground">
                         <span className="mr-3 rounded-reos-pill bg-reos-tone-info-bg px-3 py-1 font-semibold text-reos-tone-info-fg">
                             {t('listings.sample')}
-                        </span>
+                        </span>{' '}
                         {t('listings.sampleNote')}
                     </p>
                 ) : null}

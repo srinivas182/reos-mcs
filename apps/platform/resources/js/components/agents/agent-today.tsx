@@ -39,7 +39,11 @@ export function AgentToday({
 }) {
     const { t, i18n } = useTranslation();
     const [hidden, setHidden] = useState<string[]>([]);
-    const items = today.items.filter((i) => !hidden.includes(i.key));
+    const [showAll, setShowAll] = useState(false);
+    const items = [
+        ...today.items,
+        ...(showAll ? (today.rest ?? []) : []),
+    ].filter((i) => !hidden.includes(i.key));
     const time = (iso: string) =>
         // With the zone's name, so it's clear whose clock (S23.5, B010).
         new Intl.DateTimeFormat(i18n.language, {
@@ -223,10 +227,16 @@ export function AgentToday({
                     ))}
                 </ul>
             )}
-            {today.more > 0 ? (
-                <p className="text-base text-muted-foreground">
-                    {t('agents.today.more', { count: today.more })}
-                </p>
+            {today.more > 0 && !showAll ? (
+                (today.rest ?? []).length > 0 ? (
+                    <Button variant="outline" onClick={() => setShowAll(true)}>
+                        {t('agents.today.showMore', { count: today.more })}
+                    </Button>
+                ) : (
+                    <p className="text-base text-muted-foreground">
+                        {t('agents.today.more', { count: today.more })}
+                    </p>
+                )
             ) : null}
         </section>
     );

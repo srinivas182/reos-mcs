@@ -2,6 +2,7 @@ import { Link, router, useForm } from '@inertiajs/react';
 import { UserPlus } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
 import {
@@ -62,6 +63,8 @@ export function AddContactDialog({ crms }: { crms: CrmOption[] }) {
                         form.post(store().url, {
                             preserveScroll: true,
                             onSuccess: () => {
+                                // Say it worked (S23.8, B188).
+                                toast.success(t('crm.add.added'));
                                 form.reset();
                                 setOpen(false);
                             },
@@ -168,7 +171,9 @@ export function AddContactDialog({ crms }: { crms: CrmOption[] }) {
                                         key={crm.connection}
                                         value={crm.connection}
                                     >
-                                        {crm.account
+                                        {/* The account only when it adds something (S23.8, B187). */}
+                                        {crm.account &&
+                                        !crm.account.startsWith(crm.name)
                                             ? `${crm.name} (${crm.account})`
                                             : crm.name}
                                     </option>

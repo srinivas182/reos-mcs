@@ -48694,6 +48694,24 @@
                                                                     "kind",
                                                                     "due_on"
                                                                 ]
+                                                            },
+                                                            "missed_date": {
+                                                                "type": [
+                                                                    "object",
+                                                                    "null"
+                                                                ],
+                                                                "properties": {
+                                                                    "kind": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "due_on": {
+                                                                        "type": "string"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "kind",
+                                                                    "due_on"
+                                                                ]
                                                             }
                                                         },
                                                         "required": [
@@ -48704,7 +48722,8 @@
                                                             "city",
                                                             "address",
                                                             "reasons",
-                                                            "next_date"
+                                                            "next_date",
+                                                            "missed_date"
                                                         ]
                                                     }
                                                 }
@@ -49255,6 +49274,24 @@
                                                                     "kind",
                                                                     "due_on"
                                                                 ]
+                                                            },
+                                                            "missed_date": {
+                                                                "type": [
+                                                                    "object",
+                                                                    "null"
+                                                                ],
+                                                                "properties": {
+                                                                    "kind": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "due_on": {
+                                                                        "type": "string"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "kind",
+                                                                    "due_on"
+                                                                ]
                                                             }
                                                         },
                                                         "required": [
@@ -49265,7 +49302,8 @@
                                                             "city",
                                                             "address",
                                                             "reasons",
-                                                            "next_date"
+                                                            "next_date",
+                                                            "missed_date"
                                                         ]
                                                     }
                                                 }
