@@ -385,7 +385,7 @@ final readonly class SocialPosts
         // The brokerage sees this agent's posts first: they wait for approval, then go now or at their time.
         $approval = $when !== 'draft' && ($check['approval'] || $toBroker);
 
-        DB::transaction(function () use ($post, $body, $items, $link, $check, $listingPost, $when, $scheduled, $targets, $approval, $toBroker, $askBroker): void {
+        DB::transaction(function () use ($post, $body, $items, $link, $check, $listingPost, $when, $scheduled, $targets, $approval, $toBroker, $askBroker, $at): void {
             $post->forceFill([
                 'body' => $body, 'media' => $items, 'link' => $link, 'attribution' => $check['attribution'], 'listing_post_id' => $listingPost?->id,
                 'status' => match (true) {
@@ -396,7 +396,8 @@ final readonly class SocialPosts
                 },
                 'scheduled_at' => $scheduled,
                 // A planned draft leaves the plan once it's scheduled or sent (B12.3).
-                'planned_on' => $when === 'draft' ? $post->planned_on : null,
+                // A draft saved with a day goes on that day of the calendar (S23.7, B034).
+                'planned_on' => $when === 'draft' ? ($at !== null && preg_match('/^\d{4}-\d{2}-\d{2}/', $at) === 1 ? CarbonImmutable::parse(substr($at, 0, 10)) : $post->planned_on) : null,
                 'approval_requested_at' => $approval ? now() : null, 'approved_by' => null, 'approved_at' => null, 'approval_note' => $approval ? null : $post->approval_note,
                 'approval_reason' => $toBroker ? mb_substr(trim((string) $askBroker), 0, 500) : null,
             ])->save();

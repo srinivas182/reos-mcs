@@ -37,11 +37,14 @@ final class ApprovalsController extends Controller
     {
         $school = $this->school($user, $roles);
         $today = CarbonImmutable::today();
+        $list = $approvals->forSchool($school);
+        $renewals = $approvals->renewals(array_values($list->map(static fn (CourseApproval $a): int => $a->id)->all()));
         $courses = Course::query()->where('organisation_id', $school->id)->orderBy('title')->get(['id', 'title', 'type', 'delivery', 'hours', 'states', 'status']);
 
         return Inertia::render('school/approvals', [
             'school' => ['name' => $school->name],
-            'approvals' => $approvals->forSchool($school)->map(static fn (CourseApproval $a): array => self::row($a, $today))->all(),
+            'approvals' => $list->map(static fn (CourseApproval $a): array => [...self::row($a, $today),
+                'renewals' => $renewals[$a->id] ?? []])->all(),
             'courses' => $courses->map(static fn (Course $c): array => [
                 'id' => $c->id, 'title' => $c->title, 'type' => $c->type->value, 'delivery' => $c->delivery->value,
                 'hours' => $c->hours === null ? null : (float) $c->hours, 'states' => $c->states ?? [], 'needs_approval' => $c->type->needsApproval(),

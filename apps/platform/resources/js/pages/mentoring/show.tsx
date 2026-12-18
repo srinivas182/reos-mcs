@@ -22,7 +22,8 @@ import {
 export default function MenteePage({ detail }: { detail: MenteeDetailData }) {
     const { t } = useTranslation();
     const [busy, setBusy] = useState(false);
-    const reload = () => router.reload({ only: ['detail'] });
+    // The whole page, so a new goal or note shows at once (S23.7, B097).
+    const reload = () => router.reload();
     const run = (work: Promise<unknown>, done?: () => void) => {
         setBusy(true);
         void work

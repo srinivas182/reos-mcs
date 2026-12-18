@@ -1,4 +1,3 @@
-import { Link } from '@inertiajs/react';
 import { Plug, RefreshCw, Share2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { EmptyState } from '@/components/empty-state';
@@ -16,7 +15,8 @@ export function AccountsList({
     onRefresh,
 }: {
     accounts: SocialAccount[];
-    connectUrl: string;
+    /** Where Connect goes for a tool: its sign-in (a demo sign-in on the preview), not the Connections page (S23.7, B034). */
+    connectUrl: string | ((integration: string) => string);
     onRefresh: (account: SocialAccount) => void;
 }) {
     const { t } = useTranslation();
@@ -99,14 +99,23 @@ export function AccountsList({
                                     asChild
                                     variant={reconnect ? 'default' : 'outline'}
                                 >
-                                    <Link href={connectUrl}>
+                                    {/* A full page visit: the sign-in may be on the tool's own site. */}
+                                    <a
+                                        href={
+                                            typeof connectUrl === 'string'
+                                                ? connectUrl
+                                                : connectUrl(
+                                                      account.integration,
+                                                  )
+                                        }
+                                    >
                                         {reconnect
                                             ? t('social.accounts.reconnect')
                                             : t('social.accounts.connect')}
                                         <span className="sr-only">
                                             : {account.name}
                                         </span>
-                                    </Link>
+                                    </a>
                                 </Button>
                             ) : null}
                         </li>

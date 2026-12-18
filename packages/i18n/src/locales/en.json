@@ -4465,7 +4465,8 @@
         "save": "Mark rejected",
         "done": "Marked rejected",
         "undo": "Undo",
-        "reasonFor": "Why TREC rejected {{student}}'s completion"
+        "reasonFor": "Why TREC rejected {{student}}'s completion",
+        "saveFor": "Mark rejected for {{student}}"
       },
       "rejectedBefore": "Rejected: {{reason}}",
       "logged": "Every submission is logged.",
@@ -6482,7 +6483,10 @@
       "recordsLive": "Live classes may be recorded",
       "recordsLiveHint": "The recording goes to the course for its students after class.",
       "audioAllowed": "Audio-only study counts as seat time",
-      "audioAllowedHint": "Tick this only when the regulator has confirmed it. Learners can then listen on their phone with spoken check-ins and the screen off."
+      "audioAllowedHint": "Tick this only when the regulator has confirmed it. Learners can then listen on their phone with spoken check-ins and the screen off.",
+      "renewCurrent": "Expires now: {{date}}",
+      "renewedOn": "Renewed on",
+      "newExpiry": "New expiry date"
     },
     "dashboard": {
       "title": "Course approvals",
@@ -6511,7 +6515,8 @@
       "expiredBody": "Approval {{number}} for {{course}} in {{state}} expired on {{date}}. The course stays visible but can't be called CE or qualifying, or sold for credit, in {{state}} until it's renewed.",
       "action": "Open state approvals",
       "next": "You'll get these reminders 60 and 30 days before each approval expires."
-    }
+    },
+    "renewed": "Renewed {{date}} by {{by}} (was {{from}})"
   },
   "instructors": {
     "title": "Instructors",
@@ -9664,7 +9669,8 @@
       "repost": "Post again",
       "reposted": "Copied as a new draft",
       "removed": "Post removed",
-      "fixFirst": "Fix the checks before publishing."
+      "fixFirst": "Fix the checks before publishing.",
+      "planDay": "Plan for a day (optional)"
     },
     "checks": {
       "broker": "Your broker’s name is on the post",

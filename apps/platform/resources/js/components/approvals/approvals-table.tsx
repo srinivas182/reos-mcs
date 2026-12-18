@@ -124,6 +124,29 @@ export function ApprovalsTable({
                                 ) : (
                                     t('approvals.noExpiry')
                                 )}
+                                {/* The last renewal, with the expiry it replaced (S23.7, B077). */}
+                                {approval.renewals?.[0] ? (
+                                    <span className="block text-sm text-muted-foreground">
+                                        {t('approvals.renewed', {
+                                            date: approvalDate(
+                                                approval.renewals[0].at.slice(
+                                                    0,
+                                                    10,
+                                                ),
+                                                i18n.language,
+                                            ),
+                                            from: approval.renewals[0].from
+                                                ? approvalDate(
+                                                      approval.renewals[0].from,
+                                                      i18n.language,
+                                                  )
+                                                : t('approvals.noExpiry'),
+                                            by:
+                                                approval.renewals[0].by ??
+                                                'RealPod',
+                                        })}
+                                    </span>
+                                ) : null}
                             </td>
                             <td className={td}>
                                 {t(`approvals.deliveries.${approval.delivery}`)}

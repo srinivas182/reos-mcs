@@ -117,9 +117,11 @@ describe('State approvals (screen 50, A7.1)', () => {
                 name: 'Renew: Contracts for new agents, TX, Self-paced online',
             }),
         );
-        expect(screen.getByLabelText('Expires on')).toHaveValue('');
-        await user.type(screen.getByLabelText('Expires on'), '2029-03-26');
-        await user.click(screen.getByRole('button', { name: 'Save approval' }));
+        // Renew asks only for the new dates (S23.7, B077).
+        expect(screen.getByLabelText('New expiry date')).toHaveValue('');
+        expect(screen.queryByLabelText('Approval number')).toBeNull();
+        await user.type(screen.getByLabelText('New expiry date'), '2029-03-26');
+        await user.click(screen.getByRole('button', { name: 'Renew' }));
 
         expect(router.patch).toHaveBeenCalledWith(
             '/school/approvals/3',

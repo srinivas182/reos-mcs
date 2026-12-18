@@ -43,7 +43,7 @@ describe('brokerage rules on every channel (B13.2)', function () {
 
         // Fixed: the phrase comes out and the post goes.
         $fixed = $this->postJson('/api/v1/social/posts/fix', ['body' => 'Motivated seller on Willow Bend! Make an offer.'])->assertOk()->json('data.body');
-        expect($fixed)->toBe('on Willow Bend! Make an offer.');
+        expect($fixed)->toBe('On Willow Bend! Make an offer.');
 
         // Or sent to the broker with the reason.
         $sent = $post(['ask_broker' => 'The seller asked us to say this; it is the listing remark.'])->assertCreated()->json('data');

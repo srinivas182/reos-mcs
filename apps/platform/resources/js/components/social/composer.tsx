@@ -415,6 +415,21 @@ export function Composer({
                         />
                     </div>
                 ) : null}
+                {/* A draft can be planned for a day on the content calendar (S23.7, B034). */}
+                {value.when === 'draft' ? (
+                    <div className="space-y-2">
+                        <Label htmlFor="post-plan" className="text-base">
+                            {t('social.compose.planDay')}
+                        </Label>
+                        <Input
+                            id="post-plan"
+                            type="date"
+                            className="w-64"
+                            value={value.at.slice(0, 10)}
+                            onChange={(e) => set({ at: e.target.value })}
+                        />
+                    </div>
+                ) : null}
             </fieldset>
             {check && !check.ok && value.when !== 'draft' ? (
                 <p className="text-base text-destructive">

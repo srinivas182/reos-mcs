@@ -4465,7 +4465,8 @@
         "save": "Marcar como rechazado",
         "done": "Marcado como rechazado",
         "undo": "Deshacer",
-        "reasonFor": "Por qué TREC rechazó la finalización de {{student}}"
+        "reasonFor": "Por qué TREC rechazó la finalización de {{student}}",
+        "saveFor": "Marcar como rechazado para {{student}}"
       },
       "rejectedBefore": "Rechazado: {{reason}}",
       "logged": "Cada envío queda registrado.",
@@ -6482,7 +6483,10 @@
       "recordsLive": "Se pueden grabar las clases en vivo",
       "recordsLiveHint": "La grabación queda en el curso para sus estudiantes después de la clase.",
       "audioAllowed": "El estudio solo con audio cuenta como tiempo de estudio",
-      "audioAllowedHint": "Márquelo solo cuando el regulador lo haya confirmado. Así los estudiantes pueden escuchar en su teléfono con preguntas de control habladas y la pantalla apagada."
+      "audioAllowedHint": "Márquelo solo cuando el regulador lo haya confirmado. Así los estudiantes pueden escuchar en su teléfono con preguntas de control habladas y la pantalla apagada.",
+      "renewCurrent": "Vence ahora: {{date}}",
+      "renewedOn": "Renovada el",
+      "newExpiry": "Nueva fecha de vencimiento"
     },
     "dashboard": {
       "title": "Aprobaciones de cursos",
@@ -6511,7 +6515,8 @@
       "expiredBody": "La aprobación {{number}} de {{course}} en {{state}} venció el {{date}}. El curso sigue visible, pero no puede llamarse de educación continua o de calificación, ni venderse con créditos, en {{state}} hasta que se renueve.",
       "action": "Abrir aprobaciones estatales",
       "next": "Recibirá estos recordatorios 60 y 30 días antes de que venza cada aprobación."
-    }
+    },
+    "renewed": "Renovada el {{date}} por {{by}} (antes: {{from}})"
   },
   "instructors": {
     "title": "Instructores",
@@ -9664,7 +9669,8 @@
       "repost": "Publicar de nuevo",
       "reposted": "Copiada como un nuevo borrador",
       "removed": "Publicación eliminada",
-      "fixFirst": "Corrija las verificaciones antes de publicar."
+      "fixFirst": "Corrija las verificaciones antes de publicar.",
+      "planDay": "Planificar para un día (opcional)"
     },
     "checks": {
       "broker": "El nombre de su bróker aparece en la publicación",

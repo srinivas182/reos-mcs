@@ -6,6 +6,7 @@ namespace App\Content\Approvals;
 
 use App\Authorization\Role;
 use App\Content\Delivery;
+use App\Models\AuditEvent;
 use App\Models\Course;
 use App\Models\CourseApproval;
 use App\Models\Organisation;
@@ -171,9 +172,32 @@ final readonly class CourseApprovals
         $this->audit->record($renewed ? 'course.approval_renewed' : 'course.approval_changed', self::AUDIT_SUBJECT, (string) $approval->id, [
             'course_id' => $approval->course_id, 'state' => $approval->state_code, 'delivery' => $approval->delivery->value,
             'changes' => array_keys($approval->getChanges()), 'expires_on' => $approval->expires_on?->toDateString(),
+            // The expiry it replaced, for the renewal history (S23.7, B077).
+            'previous_expires_on' => $before['expires_on']?->toDateString(),
         ], $actor, $approval->course->organisation_id);
 
         return $approval;
+    }
+
+    /**
+     * Each approval's renewals, newest first: from which expiry to which, when and by whom (S23.7, B077).
+     *
+     * @param  list<int>  $ids
+     * @return array<int, list<array{from: string|null, to: string|null, at: string, by: string|null}>>
+     */
+    public function renewals(array $ids): array
+    {
+        $out = [];
+
+        foreach (AuditEvent::query()->where('action', 'course.approval_renewed')->where('subject_type', self::AUDIT_SUBJECT)
+            ->whereIn('subject_id', array_map('strval', $ids))->with('actor:id,name')->orderByDesc('id')->get() as $event) {
+            $from = $event->properties['previous_expires_on'] ?? null;
+            $to = $event->properties['expires_on'] ?? null;
+            $out[(int) $event->subject_id][] = ['from' => is_string($from) ? $from : null, 'to' => is_string($to) ? $to : null,
+                'at' => $event->created_at->toIso8601String(), 'by' => $event->actor?->name];
+        }
+
+        return $out;
     }
 
     /** Withdraws an approval (the course loses its label there), or puts it back (Undo). */

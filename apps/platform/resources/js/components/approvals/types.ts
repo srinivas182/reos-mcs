@@ -28,6 +28,13 @@ export type ApprovalRow = SeatTime & {
     records_live: boolean;
     audio_allowed: boolean;
     note: string | null;
+    /** Renewals, newest first (S23.7, B077). */
+    renewals?: {
+        from: string | null;
+        to: string | null;
+        at: string;
+        by: string | null;
+    }[];
 };
 
 export type ApprovalCourse = {

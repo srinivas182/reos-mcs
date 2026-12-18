@@ -67,7 +67,7 @@ describe('the compliance engine (B13.1)', function () {
         expect(collect(checkPost($this, $this->james, $text)['checks'])->firstWhere('code', 'fair_housing')['ok'])->toBeTrue();
 
         $fixed = $this->postJson('/api/v1/social/posts/fix', ['body' => 'Perfect for families: a big family room near Indian Wells.'])->assertOk()->json('data.body');
-        expect($fixed)->toBe('roomy layout: a big family room near Indian Wells.');
+        expect($fixed)->toBe('Roomy layout: a big family room near Indian Wells.');
 
         // "Walking distance" depends on how it's used. Without Claude configured, it's a warning, not a block.
         $check = checkPost($this, $this->james, 'Walking distance to the park and the farmers market.');
@@ -84,13 +84,13 @@ describe('the compliance engine (B13.1)', function () {
             ->and(array_column($issues['issues'], 'code'))->not->toContain('broker');
 
         $fixed = $this->postJson('/api/v1/compliance/fix', ['channel' => 'text', 'text' => 'Hi Ana! Great for kids, with a big family room.'])->assertOk()->json('data');
-        expect($fixed)->toMatchArray(['text' => 'Hi Ana! big backyard, with a big family room.', 'ok' => true]);
+        expect($fixed)->toMatchArray(['text' => 'Hi Ana! Big backyard, with a big family room.', 'ok' => true]);
         $this->postJson('/api/v1/compliance/check', ['channel' => 'fax', 'text' => 'x'])->assertUnprocessable();
     });
 
     it('takes out a whole "guaranteed best price" claim, and asks about "young families" (S23.4, B033, B063)', function () {
         $text = '#KatyRealEstate Guaranteed best price in Katy!';
-        expect(Wording::fix($text, Wording::find($text)))->toBe('#KatyRealEstate great value in Katy!')
+        expect(Wording::fix($text, Wording::find($text)))->toBe('#KatyRealEstate Great value in Katy!')
             ->and(array_column(Wording::unclear('First-time buyers and young families.'), 'phrase'))->toContain('young families');
     });
 
