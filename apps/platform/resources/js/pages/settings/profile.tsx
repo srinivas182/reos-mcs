@@ -62,57 +62,7 @@ export default function Profile(
         <>
             <Head title={t('settings.profile.title')} />
 
-            {auth.roles ? (
-                <div className="space-y-4">
-                    <Heading
-                        variant="small"
-                        title={t('settings.profile.rolesTitle')}
-                        description={t('settings.profile.rolesDescription')}
-                    />
-                    <MembershipList memberships={auth.roles.held} />
-                </div>
-            ) : null}
-
-            <div className="space-y-4">
-                <Heading
-                    variant="small"
-                    title={t('licences.heading')}
-                    description={t('licences.description')}
-                />
-                <LicenceList licences={licences} states={licenceStates} />
-                {licences.length > 0 ? (
-                    <>
-                        {/* CE taken elsewhere: read by OCR, checked, saved (B10.3b). */}
-                        <Button
-                            variant="outline"
-                            onClick={() => setCertificate(true)}
-                        >
-                            <FileUp aria-hidden />
-                            {t('certificates.add')}
-                        </Button>
-                        <CertificateDialog
-                            open={certificate}
-                            onOpenChange={setCertificate}
-                        />
-                    </>
-                ) : null}
-            </div>
-
-            {providerLicences ? (
-                <div className="space-y-4">
-                    <Heading
-                        variant="small"
-                        title={t('providers.licences.title')}
-                        description={t('providers.licences.description')}
-                    />
-                    <ProviderLicences licences={providerLicences} />
-                </div>
-            ) : null}
-
-            {studyGroups ? (
-                <StudyGroupsSetting initial={studyGroups.opt_in} />
-            ) : null}
-
+            {/* Name and email first (S23.8, B130). */}
             <div className="space-y-6">
                 <Heading
                     variant="small"
@@ -211,6 +161,57 @@ export default function Profile(
                     )}
                 </Form>
             </div>
+
+            {auth.roles ? (
+                <div className="space-y-4">
+                    <Heading
+                        variant="small"
+                        title={t('settings.profile.rolesTitle')}
+                        description={t('settings.profile.rolesDescription')}
+                    />
+                    <MembershipList memberships={auth.roles.held} />
+                </div>
+            ) : null}
+
+            <div className="space-y-4">
+                <Heading
+                    variant="small"
+                    title={t('licences.heading')}
+                    description={t('licences.description')}
+                />
+                <LicenceList licences={licences} states={licenceStates} />
+                {licences.length > 0 ? (
+                    <>
+                        {/* CE taken elsewhere: read by OCR, checked, saved (B10.3b). */}
+                        <Button
+                            variant="outline"
+                            onClick={() => setCertificate(true)}
+                        >
+                            <FileUp aria-hidden />
+                            {t('certificates.add')}
+                        </Button>
+                        <CertificateDialog
+                            open={certificate}
+                            onOpenChange={setCertificate}
+                        />
+                    </>
+                ) : null}
+            </div>
+
+            {providerLicences ? (
+                <div className="space-y-4">
+                    <Heading
+                        variant="small"
+                        title={t('providers.licences.title')}
+                        description={t('providers.licences.description')}
+                    />
+                    <ProviderLicences licences={providerLicences} />
+                </div>
+            ) : null}
+
+            {studyGroups ? (
+                <StudyGroupsSetting initial={studyGroups.opt_in} />
+            ) : null}
 
             <YourData requests={privacyRequests} />
 

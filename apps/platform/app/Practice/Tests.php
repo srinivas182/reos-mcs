@@ -483,8 +483,18 @@ final readonly class Tests
             return null;
         }
 
+        // Same topic, and the closest idea first: the most words in common
+        // with the question and its answer (S23.8, B149).
+        $source = $question->in('en');
+        $words = self::specificWords($source['question'].' '.($source['options'][$question->correct_option] ?? '').' '.$source['explanation']);
         $other = QuizQuestion::query()->where('topic', $question->topic)->whereNull('retired_at')->whereNotIn('id', $attempt->question_ids)
-            ->where(fn ($q) => $q->where('state_code', $attempt->state_code)->orWhereNull('state_code'))->inRandomOrder()->first();
+            ->where(fn ($q) => $q->where('state_code', $attempt->state_code)->orWhereNull('state_code'))->inRandomOrder()->limit(200)->get()
+            ->sortByDesc(static function (QuizQuestion $q) use ($words): int {
+                $text = $q->in('en');
+                $theirs = self::specificWords($text['question'].' '.($text['options'][$q->correct_option] ?? '').' '.$text['explanation']);
+
+                return count(array_intersect($words, $theirs));
+            })->first();
 
         if ($other === null) {
             return null;

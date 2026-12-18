@@ -118,7 +118,10 @@ final readonly class PassAnnouncements
 
         return [
             // Everyone who passed in the state this week, shared or not: a count, no names.
-            'week' => LicenceJourney::query()->where('state_code', $state)->where('passed_on', '>=', StudyPlans::today()->subDays(6)->toDateString())->count(),
+            // Passes recorded on journeys and announced passes, each person once (S23.8, B165).
+            'week' => LicenceJourney::query()->where('state_code', $state)->where('passed_on', '>=', StudyPlans::today()->subDays(6)->toDateString())->pluck('user_id')
+                ->merge(PassAnnouncement::query()->where('state_code', $state)->where('created_at', '>=', StudyPlans::today()->subDays(6)->startOfDay()->utc())->pluck('user_id'))
+                ->unique()->count(),
             'state' => $stateName,
             'readiness' => $this->readiness->of($viewer)['percent'],
             'passes' => $rows,

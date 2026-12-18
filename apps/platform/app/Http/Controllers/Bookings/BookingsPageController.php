@@ -11,6 +11,7 @@ use App\Models\User;
 use App\Models\VideoSession;
 use App\Sessions\SessionBookings;
 use App\Video\VideoSessions;
+use Carbon\CarbonImmutable;
 use Illuminate\Container\Attributes\CurrentUser;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -24,7 +25,7 @@ final class BookingsPageController extends Controller
         $booked = array_filter(array_column($mine, 'session'));
 
         return Inertia::render('bookings/index', [
-            'instructors' => $bookings->offers(),
+            'instructors' => $bookings->offersFor($user),
             'bookings' => $mine,
             // Sessions coming up that weren't booked here (a session an instructor
             // set up, a live class), so "Your sessions" lists them too (S23.8, B127).
@@ -39,13 +40,28 @@ final class BookingsPageController extends Controller
         ]);
     }
 
-    public function instructor(int $user, SessionBookings $bookings): Response
+    public function instructor(int $user, SessionBookings $bookings, VideoSessions $sessions, #[CurrentUser] User $viewer): Response
     {
         $offer = SessionOffer::query()->where('user_id', $user)->where('active', true)->firstOrFail();
+        // Not a time the learner already has a session (S23.8, B159).
+        $mine = $sessions->for($viewer)->filter(static fn (VideoSession $s): bool => in_array($s->status, [VideoSession::SCHEDULED, VideoSession::LIVE], true))
+            ->map(static fn (VideoSession $s): array => [$s->starts_at, $s->ends_at])->values()->all();
+        $free = static fn (array $slots, int $minutes): array => array_values(array_filter($slots, static function (string $slot) use ($mine, $minutes): bool {
+            $start = CarbonImmutable::parse($slot);
+            $end = $start->addMinutes($minutes);
+
+            foreach ($mine as [$from, $until]) {
+                if ($start->lt($until) && $end->gt($from)) {
+                    return false;
+                }
+            }
+
+            return true;
+        }));
 
         return Inertia::render('bookings/instructor', [
             'instructor' => $bookings->offers($user)[0],
-            'slots' => ['30' => $bookings->slots($offer, 30), '60' => $bookings->slots($offer, 60)],
+            'slots' => ['30' => $free($bookings->slots($offer, 30), 30), '60' => $free($bookings->slots($offer, 60), 60)],
         ]);
     }
 

@@ -120,6 +120,6 @@ describe('switching to agent (A10.3c, screen 20: the done-when)', function () {
     });
 
     it('serves the switch page', function () {
-        $this->actingAs($this->ana)->get('/licence-journey/licence')->assertOk()->assertInertia(fn (Assert $page) => $page->component('licence/switch')->where('switch.number', null));
+        $this->actingAs($this->ana)->get('/license-journey/licence')->assertOk()->assertInertia(fn (Assert $page) => $page->component('licence/switch')->where('switch.number', null));
     });
 });

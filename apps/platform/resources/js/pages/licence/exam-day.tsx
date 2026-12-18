@@ -2,7 +2,7 @@ import { Head, Link, router } from '@inertiajs/react';
 import { ArrowLeft, MapPin } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { CalmDown } from '@/components/licence/calm-down';
-import { dayText, type Journey } from '@/components/licence/types';
+import { examLine, type Journey } from '@/components/licence/types';
 import { PageHeader } from '@/components/page-header';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -43,9 +43,12 @@ export default function ExamDayPage({ journey }: { journey: Journey }) {
                 <section className="space-y-2 rounded-reos-lg border border-border bg-card p-5">
                     <p className="text-lg font-semibold">
                         {exam.on
-                            ? [dayText(exam.on, i18n.language), exam.time]
-                                  .filter(Boolean)
-                                  .join(' · ')
+                            ? examLine(
+                                  { ...exam, centre: null },
+                                  i18n.language,
+                                  (time) =>
+                                      t('licence.kit.centreTime', { time }),
+                              )
                             : t('licence.kit.noDate')}
                     </p>
                     {exam.centre ? (

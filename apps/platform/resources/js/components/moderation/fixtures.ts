@@ -9,7 +9,7 @@ export const waiting: ModerationRow[] = [
         author: 'Ava M.',
         rating: 1,
         text: 'Call me at 512-555-0199 for the real story.',
-        reason: 'Shares a phone number and isn’t about the inspection.',
+        reason: "Shares a phone number and isn't about the inspection.",
         reported_at: '2026-11-27T15:00:00Z',
         decision: null,
         note: null,

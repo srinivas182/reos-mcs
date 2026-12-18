@@ -64,7 +64,7 @@ describe('Ask on the web (candidate screen 13, A10.1)', () => {
         ).toBeInTheDocument();
         expect(
             screen.getByText(
-                '998 of 1000 free credits left this month for questions beyond your course.',
+                '998 of 1,000 free credits left this month for questions beyond your course.',
             ),
         ).toBeInTheDocument();
         await user.type(

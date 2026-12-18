@@ -63,7 +63,7 @@ describe('the CE wallet on the web (A11.2)', () => {
         );
 
         await user.click(
-            screen.getByRole('button', { name: 'I’ve renewed with TREC' }),
+            screen.getByRole('button', { name: "I've renewed with TREC" }),
         );
         await waitFor(() =>
             expect(

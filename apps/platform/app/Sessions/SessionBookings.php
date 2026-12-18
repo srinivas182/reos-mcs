@@ -34,6 +34,7 @@ use App\Notifications\SessionRefunded;
 use App\Schools\SchoolSettings;
 use App\Services\Audit\AuditLogger;
 use App\Services\Authorization\ActiveRole;
+use App\Services\Authorization\Memberships;
 use App\Services\States\PersonStates;
 use App\Services\Todos\Todos;
 use App\Video\VideoSessions;
@@ -564,6 +565,21 @@ final readonly class SessionBookings
             // The booking stays cancelled; REOS support refunds from screen 66.
             report($e);
         }
+    }
+
+    /**
+     * The people this viewer may book: candidates book instructors; mentors
+     * are for their own brokerage's agents (S23.8, B160).
+     *
+     * @return list<OfferRow>
+     */
+    public function offersFor(User $viewer): array
+    {
+        $among = app(ActiveRole::class)->for($viewer)?->role === Role::Candidate
+            ? array_values(app(Memberships::class)->holders(Role::Instructor)->map(static fn (User $u): int => $u->id)->all())
+            : null;
+
+        return $this->offers(null, $among);
     }
 
     /**

@@ -17,7 +17,14 @@ const date = (
 export function WeeklyReportView({ report }: { report: WeeklyReport }) {
     const { t, i18n } = useTranslation();
     const goalPerDay = report.goal_minutes / 7;
-    const top = Math.max(goalPerDay, ...report.per_day, 1);
+    // A little room above the plan line and the longest day.
+    const top = Math.max(goalPerDay, ...report.per_day, 1) * 1.15;
+    const dayName = (i: number) => {
+        const day = new Date(`${report.week_start}T12:00:00`);
+        day.setDate(day.getDate() + i);
+
+        return day.toLocaleDateString(i18n.language, { weekday: 'short' });
+    };
     const change = report.readiness.change;
     const tiles: [string, string][] = [
         [
@@ -97,25 +104,27 @@ export function WeeklyReportView({ report }: { report: WeeklyReport }) {
                         })}
                     </p>
                 </div>
-                <ul className="relative flex h-40 items-end gap-2">
+                {/* Bars in their own area, so heights and the plan line share one
+                    scale; day names below (S23.8, B125). */}
+                <div className="relative h-40">
                     <span
                         aria-hidden
-                        className="absolute inset-x-0 border-t border-dashed border-foreground/40"
+                        className="absolute inset-x-0 z-10 border-t-2 border-dashed border-foreground/60"
                         style={{ bottom: `${(goalPerDay / top) * 100}%` }}
-                    />
-                    {report.per_day.map((minutes, i) => {
-                        const day = new Date(`${report.week_start}T12:00:00`);
-                        day.setDate(day.getDate() + i);
-                        const name = day.toLocaleDateString(i18n.language, {
-                            weekday: 'short',
-                        });
-
-                        return (
+                    >
+                        <span className="absolute -top-6 right-0 bg-card px-1 text-sm text-muted-foreground">
+                            {t('practice.reports.planLine', {
+                                minutes: Math.round(goalPerDay),
+                            })}
+                        </span>
+                    </span>
+                    <ul className="flex h-full items-end gap-2">
+                        {report.per_day.map((minutes, i) => (
                             <li
-                                key={name}
-                                className="flex h-full flex-1 flex-col items-center justify-end gap-1"
+                                key={i}
+                                className="flex h-full flex-1 items-end"
                                 aria-label={t('practice.reports.day', {
-                                    day: name,
+                                    day: dayName(i),
                                     minutes,
                                 })}
                             >
@@ -130,16 +139,20 @@ export function WeeklyReportView({ report }: { report: WeeklyReport }) {
                                         height: `${Math.max(2, (minutes / top) * 100)}%`,
                                     }}
                                 />
-                                <span
-                                    aria-hidden
-                                    className="text-sm text-muted-foreground"
-                                >
-                                    {name}
-                                </span>
                             </li>
-                        );
-                    })}
-                </ul>
+                        ))}
+                    </ul>
+                </div>
+                <div aria-hidden className="flex gap-2">
+                    {report.per_day.map((_, i) => (
+                        <span
+                            key={i}
+                            className="flex-1 text-center text-sm text-muted-foreground"
+                        >
+                            {dayName(i)}
+                        </span>
+                    ))}
+                </div>
             </section>
         </div>
     );

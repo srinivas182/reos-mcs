@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Billing;
 use App\Billing\Buyer;
 use App\Billing\Checkout;
 use App\Billing\Gateways\Gateways;
+use App\Billing\ProductKind;
 use App\Billing\ProductStatus;
 use App\Billing\SponsorCodes;
 use App\Http\Controllers\Controller;
@@ -45,22 +46,31 @@ final class BillingController extends Controller
             ->with('product')
             ->current()
             ->where('state_code', $state)
-            ->whereHas('product', static fn ($q) => $q->where('buyer', $buyer)->where('status', ProductStatus::Live))
+            // Plans and packages; instructor sessions and credit packs are bought elsewhere (S23.8, B168).
+            ->whereHas('product', static fn ($q) => $q->where('buyer', $buyer)->where('status', ProductStatus::Live)->whereIn('kind', [ProductKind::Plan, ProductKind::Package]))
             ->orderBy('amount_cents')
             ->get());
 
         $owned = Entitlement::query()->active()->where('user_id', $user->id)->get()->map(static fn (Entitlement $e): string => $e->feature)->values()->all();
+        // What they bought or subscribe to is "Your plan"; others it already covers read "Included".
+        $bought = Order::query()->where('user_id', $user->id)->where('status', 'paid')->pluck('product_id')
+            ->merge(Subscription::query()->where('user_id', $user->id)->whereIn('status', ['active', 'trialing', 'past_due'])->pluck('product_id'))
+            ->map(static fn (mixed $id): int => is_numeric($id) ? (int) $id : 0)->all();
 
         return Inertia::render('settings/billing', [
             // AI credits from the ledger (B5.3).
             'credits' => $credits->summary($user),
             'state' => CheckoutController::stateName($state),
-            'plans' => $prices->map(static function (Price $price) use ($user, $checkout, $owned): array {
+            'plans' => $prices->map(static function (Price $price) use ($user, $checkout, $owned, $bought): array {
                 $quote = $checkout->quote($user, $price);
+                $features = $price->product->features ?? [];
+                $current = in_array($price->product_id, $bought, true) || ($bought === [] && $features !== [] && array_intersect($features, $owned) !== []);
 
                 return [...CheckoutController::price($price), 'charge' => $quote['charge'], 'sponsor' => $quote['sponsor']?->name, 'ai_help' => $price->product->ai_help,
                     // The plan they're on reads "Your plan", not "Choose plan" (S23.6, B096).
-                    'current' => array_intersect($price->product->features ?? [], $owned) !== []];
+                    'current' => $current,
+                    // Everything in it is already theirs through another plan (S23.8, B168).
+                    'covered' => ! $current && $features !== [] && array_diff($features, $owned) === []];
             })->values()->all(),
             'access' => Entitlement::query()->active()->where('user_id', $user->id)->orderBy('feature')->get()
                 ->map(static fn (Entitlement $e): array => ['feature' => $e->feature, 'source' => $e->source->value, 'state' => $e->state_code, 'ends_at' => $e->ends_at?->toIso8601String()])->values()->all(),

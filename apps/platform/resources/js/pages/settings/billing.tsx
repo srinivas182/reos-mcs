@@ -17,6 +17,7 @@ type Plan = PriceView & {
     sponsor: string | null;
     ai_help: string | null;
     current?: boolean;
+    covered?: boolean;
 };
 
 /**
@@ -210,6 +211,7 @@ export default function Billing({
                                 sponsor={plan.sponsor}
                                 aiHelp={plan.ai_help}
                                 current={plan.current}
+                                covered={plan.covered}
                             />
                         ))}
                     </div>

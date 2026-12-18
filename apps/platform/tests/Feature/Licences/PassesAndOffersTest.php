@@ -5,11 +5,15 @@ declare(strict_types=1);
 use App\Authorization\Role;
 use App\Enums\OrganisationType;
 use App\Models\AuditEvent;
+use App\Models\LicenceJourney;
 use App\Models\Organisation;
 use App\Models\StudyGroup;
 use App\Models\User;
 use App\Notifications\BrokerOfferNotice;
 use App\Notifications\PassNews;
+use App\Privacy\ConsentMethod;
+use App\Privacy\ConsentPurpose;
+use App\Services\Privacy\Consents;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
@@ -86,6 +90,8 @@ describe('broker offers (A10.3b: screen 17, decision 5)', function () {
 
         $this->actingAs($this->ana)->putJson('/api/v1/licence-journey/offers/opt-in', ['on' => true])->assertUnprocessable()->assertJsonValidationErrors('city');
         $this->putJson('/api/v1/licence-journey/offers/opt-in', ['on' => true, 'city' => 'Katy'])->assertOk()->assertJsonPath('data.opted_in', true);
+        // The same choice as Privacy's "Open to recruiting" (S23.8, B169).
+        expect(app(Consents::class)->allows($this->ana, ConsentPurpose::Recruiting))->toBeTrue();
 
         $this->actingAs($this->linda)->get('/recruiting')->assertInertia(fn (Assert $page) => $page
             ->where('candidates.0.first_name', 'Ana')->where('candidates.0.city', 'Katy')->where('candidates.0.stage', 'studying')->where('candidates.0.offer', null)
@@ -126,4 +132,11 @@ describe('broker offers (A10.3b: screen 17, decision 5)', function () {
         $this->actingAs($this->ana)->putJson('/api/v1/licence-journey/offers/opt-in', ['on' => false])->assertOk()->assertJsonPath('data.opted_in', false);
         $this->actingAs($this->linda)->get('/recruiting')->assertInertia(fn (Assert $page) => $page->has('candidates', 0));
     });
+});
+
+it('turns broker offers off when recruiting is withdrawn in Privacy (S23.8, B169)', function () {
+    $this->actingAs($this->ana)->putJson('/api/v1/licence-journey/offers/opt-in', ['on' => true, 'city' => 'Katy'])->assertOk();
+    app(Consents::class)->withdraw($this->ana, ConsentPurpose::Recruiting, ConsentMethod::Web);
+
+    expect(LicenceJourney::query()->where('user_id', $this->ana->id)->value('offers_opt_in'))->toBeFalsy();
 });

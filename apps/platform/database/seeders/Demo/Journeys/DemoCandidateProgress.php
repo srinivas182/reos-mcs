@@ -6,10 +6,13 @@ namespace Database\Seeders\Demo\Journeys;
 
 use App\Billing\Entitlements;
 use App\Billing\EntitlementSource;
+use App\Content\Player\SeatTime;
 use App\Enums\OnboardingPath;
+use App\Models\Course;
 use App\Models\CourseProgress;
 use App\Models\Lesson;
 use App\Models\LessonProgress;
+use App\Models\Order;
 use App\Models\PassAnnouncement;
 use App\Models\QuizQuestion;
 use App\Models\TestAttempt;
@@ -59,7 +62,9 @@ final readonly class DemoCandidateProgress
         // Setup done (S23.4, B008): she lands on her dashboard, not the three quick questions.
         $sofia->forceFill(['target_state' => 'TX', 'exam_month' => $today->addMonths(3)->startOfMonth()->toDateString(), 'minutes_per_day' => 30, 'onboarding_path' => OnboardingPath::BecomeAgent->value, 'reminder_time' => '19:00', 'onboarded_at' => $today->subDays(40)])->save();
         // The full package through her school: every qualifying course and test prep.
-        $this->entitlements->grant($sofia, ['learn.qualifying', 'learn.test_prep'], EntitlementSource::Admin, null, 'TX');
+        // From her paid order when there is one, so Plan and billing says so (S23.8, B167).
+        $order = Order::query()->where('user_id', $sofia->id)->where('status', 'paid')->oldest('id')->first();
+        $this->entitlements->grant($sofia, ['learn.qualifying', 'learn.test_prep'], $order === null ? EntitlementSource::Admin : EntitlementSource::Order, $order?->id, 'TX');
 
         foreach (self::DAYS as $i => $daysAgo) {
             $at = $today->subDays($daysAgo)->setTime(19, 30);
@@ -145,6 +150,13 @@ final readonly class DemoCandidateProgress
         if ($next !== null) {
             LessonProgress::query()->updateOrCreate(['user_id' => $sofia->id, 'lesson_id' => $next->id], ['counted_seconds' => 540, 'required_seconds' => 1200, 'position' => 105, // Within the 3-minute video (S23.8, B131).
                 'checkins' => [], 'last_beat_at' => $today->subDay()->setTime(20, 40)->utc()]);
+        }
+
+        // The percent from the lessons, as the player works it out (S23.8, B135).
+        $course = $done === null ? null : Course::query()->find($done->course_id);
+        if ($course instanceof Course) {
+            app(SeatTime::class)->refreshCourse($sofia, $course);
+            CourseProgress::query()->where('user_id', $sofia->id)->where('course_id', $course->id)->update(['updated_at' => $today->subDay()->utc()]);
         }
     }
 

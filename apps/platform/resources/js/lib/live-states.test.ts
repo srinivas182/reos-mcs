@@ -10,7 +10,7 @@ describe('liveStateWording', () => {
         });
     });
 
-    it('lists several states in the reader’s language, with no single state', () => {
+    it("lists several states in the reader's language, with no single state", () => {
         expect(liveStateWording(['Florida', 'Texas'], 'en')).toEqual({
             single: null,
             list: 'Florida and Texas',

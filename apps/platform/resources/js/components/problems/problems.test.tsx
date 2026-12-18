@@ -44,7 +44,7 @@ describe('Report a problem (B19.4)', () => {
         );
         await userEvent.type(
             screen.getByLabelText('What happened?'),
-            '  I couldn’t find where to change my exam date.  ',
+            "  I couldn't find where to change my exam date.  ",
         );
         const shot = new File(['png'], 'today.png', { type: 'image/png' });
         await userEvent.upload(
@@ -55,7 +55,7 @@ describe('Report a problem (B19.4)', () => {
 
         expect(onSend).toHaveBeenCalledWith({
             kind: 'hard',
-            body: 'I couldn’t find where to change my exam date.',
+            body: "I couldn't find where to change my exam date.",
             screenshot: shot,
         });
     });

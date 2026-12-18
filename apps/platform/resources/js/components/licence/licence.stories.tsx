@@ -28,7 +28,7 @@ export const Steps: Story = {
             canvas.getByText('1. Qualifying education'),
         ).toBeInTheDocument();
         await userEvent.click(
-            canvas.getAllByRole('button', { name: 'Mark done' })[0]!,
+            canvas.getAllByRole('button', { name: /^Mark done/ })[0]!,
         );
         await expect(args.onCheck).toHaveBeenCalledWith('fingerprints', true);
     },

@@ -35,10 +35,17 @@ export default function ChallengePage({
             <div className="space-y-6 px-4 py-6 md:px-8">
                 <PageHeader
                     title={t('practice.challenges.title')}
-                    description={t('practice.challenges.acceptBody', {
-                        name: challenge.from,
-                        count: challenge.questions,
-                    })}
+                    description={
+                        // Your own link reads as yours (S23.8, B154).
+                        challenge.mine
+                            ? t('practice.challenges.ownBody', {
+                                  count: challenge.questions,
+                              })
+                            : t('practice.challenges.acceptBody', {
+                                  name: challenge.from,
+                                  count: challenge.questions,
+                              })
+                    }
                 />
                 {error ? (
                     <p role="alert" className="text-body text-destructive">

@@ -231,7 +231,8 @@ export default function PracticeIndex({
                                         </h3>
                                         <p className="text-sm text-muted-foreground">
                                             {[
-                                                t('practice.questions', {
+                                                // The quiz's length, then the topic's share of the exam (S23.8, B123).
+                                                t('practice.quizLength', {
                                                     count: test.questions,
                                                 }),
                                                 test.topic

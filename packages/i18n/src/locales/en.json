@@ -1532,7 +1532,9 @@
         "year": "per year"
       },
       "yourPrice": "Your price: {{price}}",
-      "choosePlan": "Choose this plan"
+      "choosePlan": "Choose this plan",
+      "choosePlanFor": "Choose this plan, {{plan}}",
+      "providerTier": "{{tier}}: {{price}} a month (service areas: {{areas}})"
     },
     "contact": {
       "topic": "What can we help with?",
@@ -1581,7 +1583,7 @@
     },
     "visuals": {
       "lesson": {
-        "course": "Principles of Real Estate I",
+        "course": "Qualifying courses",
         "title": "Lesson 3: Contracts",
         "hours": "{{done}} of {{total}} hours",
         "question": "What makes a contract enforceable?",
@@ -1814,7 +1816,7 @@
         "change_deals": "Change a transaction or its dates",
         "delete_documents": "Delete or replace documents",
         "send_without_you": "Send anything without you pressing Send",
-        "post_without_you": "Post anything you didn’t create or schedule",
+        "post_without_you": "Post anything you didn't create or schedule",
         "read_messages": "Read your messages or comments"
       },
       "footer": "Disconnect any time from Connections. Your data stays yours.",
@@ -2674,7 +2676,7 @@
         "site.draft_discarded": "Discarded a website page draft",
         "site.page_reset": "Reset a website page to RealPod's default",
         "site.media_uploaded": "Uploaded a website image",
-        "site.media_described": "Changed a website image’s alt text",
+        "site.media_described": "Changed a website image's alt text",
         "site.media_removed": "Removed a website image",
         "site.media_restored": "Brought back a website image",
         "site.post_created": "Created a blog post",
@@ -2683,7 +2685,7 @@
         "site.post_removed": "Removed a blog post",
         "site.post_restored": "Brought back a blog post",
         "site.lead_updated": "Updated a website request",
-        "demo.passwords_changed": "Changed the demo accounts’ password"
+        "demo.passwords_changed": "Changed the demo accounts' password"
       }
     }
   },
@@ -3214,12 +3216,12 @@
       "ticked": "Marked done",
       "unticked": "Marked not done",
       "emptyTitle": "Nothing left this week",
-      "emptyBody": "Every task for this week is done. Next week’s tasks appear on Monday.",
+      "emptyBody": "Every task for this week is done. Next week's tasks appear on Monday.",
       "promise": {
         "title": "The First-Closing Promise",
         "body": "Follow the plan for 90 days and RealPod stays with you until your first closing.",
-        "action": "I’m in",
-        "made": "Promise made. We’re with you until your first closing."
+        "action": "I'm in",
+        "made": "Promise made. We're with you until your first closing."
       },
       "tasks": {
         "connect_tools": "Connect your tools",
@@ -3268,14 +3270,14 @@
         "launch": "Launch"
       },
       "errors": {
-        "task": "That task isn’t in this week’s plan."
+        "task": "That task isn't in this week's plan."
       }
     },
     "today": {
       "title": "Today",
       "more_one": "{{count}} more",
       "more_other": "{{count}} more",
-      "emptyTitle": "You’re clear for today",
+      "emptyTitle": "You're clear for today",
       "emptyBody": "Nothing due, no appointments and no plan tasks left. Good time to call someone you know.",
       "busy": "Busy",
       "planSource": "90-day plan",
@@ -3312,7 +3314,7 @@
       }
     },
     "scorecard": {
-      "title": "This week’s scorecard",
+      "title": "This week's scorecard",
       "weekOf": "Week of {{date}}",
       "metrics": {
         "conversations": "Conversations",
@@ -3322,7 +3324,7 @@
       },
       "value": "{{done}} of {{target}}",
       "fixTitle": "One thing to fix",
-      "onTrack": "You’re on track on every number this week.",
+      "onTrack": "You're on track on every number this week.",
       "fix": {
         "conversations": "Conversations are behind. Block an hour to call people you know.",
         "appointments": "Appointments are behind. Ask each conversation for a time to meet.",
@@ -3346,7 +3348,7 @@
         "ceComplete": "Your CE is complete for this renewal."
       },
       "firstCall": "Call {{name}} first.",
-      "outro": "That’s your day. Say a command, or open Today.",
+      "outro": "That's your day. Say a command, or open Today.",
       "commands": {
         "title": "What next?",
         "call": "Call {{name}}",
@@ -3364,7 +3366,7 @@
         "heard": "Heard: “{{text}}”",
         "notUnderstood": "Try “{{example}}”, or tap a command.",
         "transcript": "Transcript",
-        "unsupported": "Your browser can’t read aloud. The transcript is below."
+        "unsupported": "Your browser can't read aloud. The transcript is below."
       },
       "settings": {
         "title": "Brief settings",
@@ -4294,13 +4296,13 @@
         "reos_reported": "Reported by RealPod",
         "association_reported": "Recorded by your association",
         "self_reported": "Self-reported",
-        "on_record": "On TREC’s record"
+        "on_record": "On TREC's record"
       },
       "statusHint": {
-        "self_reported": "Counts toward your renewal now. RealPod checks TREC’s record each night and marks it confirmed when it appears."
+        "self_reported": "Counts toward your renewal now. RealPod checks TREC's record each night and marks it confirmed when it appears."
       },
       "trec": {
-        "title": "TREC’s record",
+        "title": "TREC's record",
         "mce": {
           "met": "TREC shows your CE requirement met.",
           "outstanding": "TREC shows CE still outstanding.",
@@ -4312,7 +4314,7 @@
           "none": "TREC shows no SAE requirement."
         },
         "checked": "Checked {{date}}",
-        "unknown": "Not on TREC’s file yet."
+        "unknown": "Not on TREC's file yet."
       },
       "addCertificate": "Add a certificate",
       "buy": "Get CE courses",
@@ -4320,10 +4322,10 @@
       "takeCe": "Take CE in Learn",
       "renew": {
         "title": "Renew your license",
-        "ready": "Your CE is complete. Here’s how to renew.",
+        "ready": "Your CE is complete. Here's how to renew.",
         "notReady": "Finish your CE first, then renew with TREC.",
         "expires": "Expires {{date}}",
-        "renewed": "I’ve renewed with TREC",
+        "renewed": "I've renewed with TREC",
         "renewedDone": "Marked renewed",
         "undoRenewed": "Undo",
         "confirmed": "Renewed through {{date}}",
@@ -4392,7 +4394,7 @@
     },
     "reports": {
       "title": "CE reporting to TREC",
-      "description": "Report your CE courses’ completions to TREC on time, and keep every submission on record.",
+      "description": "Report your CE courses' completions to TREC on time, and keep every submission on record.",
       "tabs": {
         "label": "CE reporting",
         "ready": "Ready ({{count}})",
@@ -4420,7 +4422,7 @@
       },
       "emptyReady": {
         "title": "Nothing to report",
-        "body": "Completions of your CE courses appear here until they’re in a report."
+        "body": "Completions of your CE courses appear here until they're in a report."
       },
       "emptyRejected": {
         "title": "No rejections",
@@ -4428,19 +4430,19 @@
       },
       "emptyReports": {
         "title": "No reports yet",
-        "body": "Submit a report for a date range: download TREC’s file to upload yourself, or let RealPod submit it."
+        "body": "Submit a report for a date range: download TREC's file to upload yourself, or let RealPod submit it."
       },
       "submit": {
         "title": "Submit a report",
         "from": "From",
         "to": "To",
         "method": "How to report",
-        "file": "Download TREC’s file",
-        "fileHint": "Upload it in TREC’s CE Posting System, then enter TREC’s reference here.",
+        "file": "Download TREC's file",
+        "fileHint": "Upload it in TREC's CE Posting System, then enter TREC's reference here.",
         "reos": "Let RealPod submit",
         "reosHint": "RealPod submits it to TREC for your school and records the reference.",
-        "reosUnavailable": "RealPod can’t submit to TREC yet. Download the file instead.",
-        "reosSimulated": "Test mode: TREC’s reference comes back at once.",
+        "reosUnavailable": "RealPod can't submit to TREC yet. Download the file instead.",
+        "reosSimulated": "Test mode: TREC's reference comes back at once.",
         "authorise": "I authorize RealPod to submit these completions to TREC on behalf of my school.",
         "action": "Submit",
         "created": "Report created",
@@ -4461,7 +4463,7 @@
       },
       "reference": {
         "label": "TREC reference",
-        "placeholder": "From TREC’s confirmation",
+        "placeholder": "From TREC's confirmation",
         "save": "Save reference",
         "saved": "Reported to TREC"
       },
@@ -4478,7 +4480,7 @@
       "logged": "Every submission is logged.",
       "errors": {
         "nothing": "No ready completions in that date range.",
-        "reosUnavailable": "RealPod can’t submit to TREC yet. Download the file instead.",
+        "reosUnavailable": "RealPod can't submit to TREC yet. Download the file instead.",
         "askedToday": "You already asked today. Try again tomorrow.",
         "noAuthority": "Your school hasn't given RealPod authority to submit to TREC. Tick it in Settings, or download the file."
       },
@@ -4803,7 +4805,7 @@
       "notFound": "This course doesn't cover that yet. Try other words, or ask about this lesson.",
       "sim": {
         "simpler": "In short: :text",
-        "spanish": ":text",
+        "spanish": "Preview without AI: answers in Spanish need the AI connected. Here is what the lesson says: :text",
         "none": "None of these",
         "quizPrompt": "Which of these is from “:lesson”?",
         "quizWhy": "It's what the lesson says, in its own words."
@@ -4981,7 +4983,8 @@
       },
       "sponsorPays": "{{sponsor}} pays part",
       "noOrdersBody": "Receipts for what you buy appear here.",
-      "yourPlan": "Your plan"
+      "yourPlan": "Your plan",
+      "covered": "Included in your plan"
     },
     "locked": {
       "title": "Part of a plan",
@@ -5862,7 +5865,8 @@
       "terms": "Terms of use",
       "and": "and the",
       "privacy": "Privacy notice",
-      "checkbox": "I agree to the"
+      "checkbox": "I agree to the",
+      "leadProviders": "If you continue with one of these, you agree to the"
     },
     "admin": {
       "title": "Privacy switches and consents",
@@ -6176,10 +6180,10 @@
       "on": "Notifications are on for this phone.",
       "off": "Turn on notifications to get messages and alerts on this phone, even when RealPod is closed.",
       "turnOn": "Turn on notifications",
-      "blocked": "Notifications for RealPod are off in your phone’s settings.",
+      "blocked": "Notifications for RealPod are off in your phone's settings.",
       "openSettings": "Open phone settings",
       "turnOff": "Turn off on this phone",
-      "failed": "We couldn’t turn on notifications. Try again."
+      "failed": "We couldn't turn on notifications. Try again."
     },
     "prompt": {
       "title": "Get messages on this phone",
@@ -6205,19 +6209,19 @@
       "onDescription": "By turning this on, you agree to receive text alerts from RealPod at this number. Message frequency varies. Message and data rates may apply. Reply HELP for help, STOP to stop.",
       "turnedOn": "Texts are on. Choose which alerts come by text below.",
       "turnedOff": "Texts are off.",
-      "unavailable": "Texts aren’t available yet.",
+      "unavailable": "Texts aren't available yet.",
       "columnHint": "Turn on texts above to choose alerts by text.",
       "errors": {
-        "wrongCode": "That code isn’t right or has expired.",
+        "wrongCode": "That code isn't right or has expired.",
         "locked": "Too many wrong codes. Try again in {{minutes}} minutes.",
         "usOnly": "Enter a US mobile number, starting with +1.",
         "taken": "That number belongs to another RealPod account.",
         "noPhone": "Add and verify your mobile number first.",
-        "signInPhone": "You sign in with this number, so it can’t be removed."
+        "signInPhone": "You sign in with this number, so it can't be removed."
       },
       "sms": {
         "alert": "RealPod: {{text}} Reply STOP to stop.",
-        "welcome": "RealPod: You’re signed up for RealPod alerts. Msg frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to cancel.",
+        "welcome": "RealPod: You're signed up for RealPod alerts. Msg frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to cancel.",
         "help": "RealPod alerts: get help at realpod.app/help or support@realpod.app. Msg frequency varies. Msg & data rates may apply. Reply STOP to cancel."
       }
     },
@@ -6270,14 +6274,14 @@
       "description": "Everyone you invite gets it in their notifications and can join from five minutes before.",
       "kind": "Type",
       "oneOnOne": "One person, both on camera.",
-      "liveClass": "Up to 100 people watch; you’re on camera.",
+      "liveClass": "Up to 100 people watch; you're on camera.",
       "name": "Title",
       "namePlaceholder": "Contract review with James",
       "date": "Date",
       "time": "Start time",
       "length": "Length",
       "who": "Who",
-      "whoMany": "Who’s invited",
+      "whoMany": "Who's invited",
       "find": "Find someone",
       "noContacts": "Nobody to invite yet. People you work with show here.",
       "agenda": "Agenda (optional)",
@@ -6292,12 +6296,12 @@
       "leave": "Leave",
       "end": "End for everyone",
       "twoMinutes": "Two minutes left. The room closes for everyone at {{time}}.",
-      "simulated": "Practice room: video isn’t set up here, so people show as name tiles. Everything else works as in a real session.",
+      "simulated": "Practice room: video isn't set up here, so people show as name tiles. Everything else works as in a real session.",
       "people": "People in the room",
       "you": "{{name}} (you)",
       "ended": "The session has ended.",
       "joining": "Joining…",
-      "failed": "We couldn’t open the room. Try again.",
+      "failed": "We couldn't open the room. Try again.",
       "view": "Show",
       "video": "Video"
     },
@@ -6316,10 +6320,10 @@
       "oneGuest": "A 1-on-1 session has exactly one other person.",
       "past": "Choose a time in the future.",
       "overlap": "You already have a session then.",
-      "cannotCancel": "This session can’t be canceled now.",
+      "cannotCancel": "This session can't be canceled now.",
       "over": "This session has ended.",
       "notYet": "The room opens five minutes before the start.",
-      "unavailable": "Video sessions aren’t available yet.",
+      "unavailable": "Video sessions aren't available yet.",
       "hostOnly": "Only the host can do that.",
       "cancelled": "This session was canceled."
     },
@@ -6371,7 +6375,7 @@
       "asking": "{{name}} asks to record this session.",
       "askBody": "It starts only if everyone in the room agrees. The recording is kept with the session for 90 days, and only the people in it can watch it.",
       "agree": "Agree to record",
-      "decline": "Don’t record",
+      "decline": "Don't record",
       "waiting": "Waiting for {{names}}",
       "recording": "Recording",
       "stop": "Stop recording",
@@ -6382,15 +6386,15 @@
       "expires": "Kept until {{date}}",
       "delete": "Delete recording",
       "deleted": "Recording deleted.",
-      "failed": "The recording couldn’t be saved.",
+      "failed": "The recording couldn't be saved.",
       "simulated": "Practice room: no video is recorded here.",
       "agreedBy": "Agreed: {{names}}",
       "joinFirst": "This session is being recorded",
       "joinBody": "You can join once you agree to be recorded. The recording is kept for 90 days, and only the people in this session can watch it.",
       "watch": "Watch recording",
       "errors": {
-        "storage": "Recording storage isn’t set up yet.",
-        "cannotAsk": "Recording can’t be started now.",
+        "storage": "Recording storage isn't set up yet.",
+        "cannotAsk": "Recording can't be started now.",
         "notAsking": "Nobody is asking to record now.",
         "agreeFirst": "This session is being recorded. Agree to be recorded to join."
       },
@@ -7427,7 +7431,9 @@
       "unknown": "Readiness not known yet. Take the diagnostic to find out.",
       "notYet": "Not tested yet",
       "byTopic": "Readiness by topic",
-      "takeDiagnostic": "Take the diagnostic to see where you stand in each topic."
+      "takeDiagnostic": "Take the diagnostic to see where you stand in each topic.",
+      "weakerNational": "National portion (your weaker one). Texas: {{other}}%",
+      "weakerState": "Texas portion (your weaker one). National: {{other}}%"
     },
     "test": {
       "rules": "{{count}} questions, {{mode}}. Every answer is saved as you go.",
@@ -7468,7 +7474,7 @@
       "time": "Time",
       "above": "At or above the {{line}}% pass line",
       "below": "Below the {{line}}% pass line",
-      "change": "{{change}} points since last time",
+      "change": "{{change}} points since last time ({{previous}}% then)",
       "byTopic": "By topic, weakest first",
       "weight_one": "{{count}} question on the exam outline",
       "weight_other": "{{count}} questions on the exam outline",
@@ -7495,7 +7501,7 @@
       "showAnswer": "Show the answer",
       "whyQuestion": "Question: :question Why is “:answer” the right answer?",
       "askWhy": "Ask why",
-      "noWhy": "No lesson you can open covers this one yet.",
+      "noWhy": "No lesson covers this one yet, so there's no lesson to ask in. The explanation above says why the answer is right.",
       "unanswered_one": "1 left unanswered, not counted",
       "unanswered_other": "{{count}} left unanswered, not counted"
     },
@@ -7550,7 +7556,9 @@
       "minutes": "Minutes a day",
       "reminder": "Daily reminder",
       "rebuild": "Save and rebuild plan",
-      "rebuilt": "Your study plan was rebuilt."
+      "rebuilt": "Saved. Your plan was rebuilt from today.",
+      "studied_one": "Studied {{count}} minute",
+      "studied_other": "Studied {{count}} minutes"
     },
     "calendar": {
       "title": "Study: {{minutes}} min",
@@ -7904,7 +7912,7 @@
       "misses_one": "{{count}} miss saved to your flashcards.",
       "misses_other": "{{count}} misses saved to your flashcards.",
       "again": "Play again",
-      "cardBack": "Answer: :answer. :why"
+      "cardBack": ":answer. :why"
     },
     "reports": {
       "title": "Weekly progress",
@@ -7964,7 +7972,8 @@
           "readiness": "Readiness",
           "weakest": "Weakest topic"
         }
-      }
+      },
+      "planLine": "Plan: {{minutes}} min a day"
     },
     "handsFree": {
       "title": "Hands-free mode",
@@ -8042,7 +8051,9 @@
       "share": "Share the challenge",
       "shareMessage": "I challenge you to 10 Texas exam questions on RealPod: {{link}}",
       "hub": "Challenge a friend with the same 10 questions.",
-      "made": "Challenge made. Copy its link below and send it to a friend, then answer your 10 questions when you’re ready."
+      "made": "Challenge made. Copy its link below and send it to a friend, then answer your 10 questions when you're ready.",
+      "ownBody_one": "Your challenge of {{count}} question. Share the link; everyone who takes it shows below.",
+      "ownBody_other": "Your challenge of {{count}} questions. Share the link; everyone who takes it shows below."
     },
     "groups": {
       "errors": {
@@ -8089,7 +8100,9 @@
       "schoolCreate": "Make a class group",
       "schoolEmpty": "No class groups yet.",
       "hub": "Private groups with a weekly leaderboard."
-    }
+    },
+    "quizLength_one": "This quiz: {{count}} question",
+    "quizLength_other": "This quiz: {{count}} questions"
   },
   "brokerageIntegrations": {
     "title": "Integrations",
@@ -8662,7 +8675,8 @@
         "sleep": "A good night's sleep"
       },
       "rules": "{{vendor}} rules",
-      "readiness": "Your readiness: national {{national}}%, state {{state}}%."
+      "readiness": "Your readiness: national {{national}}%, state {{state}}%.",
+      "centreTime": "{{time}}, test center time"
     },
     "calm": {
       "title": "Two-minute calm-down",
@@ -8819,7 +8833,7 @@
         "declined": ":name declined your offer",
         "open": "Open RealPod"
       },
-      "purposeShort": "Offers from brokerages in your state, best fit first: an office in your city, their mentors’ rating, then the terms.",
+      "purposeShort": "Offers from brokerages in your state, best fit first: an office in your city, their mentors' rating, then the terms.",
       "aiHelp": "Includes sponsored AI study help"
     },
     "switch": {
@@ -8872,7 +8886,9 @@
         "open": "Switch to agent"
       }
     },
-    "officialPage": "Open {{site}} (new tab)"
+    "officialPage": "Open {{site}} (new tab)",
+    "doneOnFor": "Done on: {{title}}",
+    "markDoneFor": "Mark done: {{title}}"
   },
   "recruiting": {
     "title": "Recruiting",
@@ -9586,7 +9602,7 @@
       "replyHours_one": "{{count}} hour",
       "replyHours_other": "{{count}} hours",
       "replyNone": "No conversations yet",
-      "replyHint": "The middle time to answer an agent’s first message, over the last 90 days.",
+      "replyHint": "The middle time to answer an agent's first message, over the last 90 days.",
       "rating": "Your rating",
       "ratingValue_one": "{{average}} from {{count}} review",
       "ratingValue_other": "{{average}} from {{count}} reviews",
@@ -9597,7 +9613,7 @@
       "monthAccepted": "Said yes",
       "monthConnected": "Connected with you",
       "community": "Your community",
-      "respa": "Results count requests, connections and replies only. Payments for referrals aren’t allowed (RESPA), so RealPod never records them.",
+      "respa": "Results count requests, connections and replies only. Payments for referrals aren't allowed (RESPA), so RealPod never records them.",
       "emptyTitle": "No results yet",
       "empty": "Send requests to agents in your areas, or wait for agents to connect from the directory. Results appear here.",
       "menu": "Results"
@@ -9638,7 +9654,7 @@
     },
     "accounts": {
       "title": "Social accounts",
-      "description": "Connect where your posts go. Tokens refresh automatically; you’ll be asked to reconnect if one lapses.",
+      "description": "Connect where your posts go. Tokens refresh automatically; you'll be asked to reconnect if one lapses.",
       "connect": "Connect",
       "connected": "Connected as {{label}}",
       "reconnect": "Reconnect",
@@ -9689,7 +9705,7 @@
       "planDay": "Plan for a day (optional)"
     },
     "checks": {
-      "broker": "Your broker’s name is on the post",
+      "broker": "Your broker's name is on the post",
       "targets": "At least one account chosen",
       "length": "Text fits {{channel}}",
       "media": "{{channel}} has a photo or video",
@@ -9740,9 +9756,9 @@
       "sent": "This post has already gone out. Post it again to change it.",
       "checks": "This post fails a check. Fix it before publishing.",
       "at": "Pick a time at least 5 minutes from now.",
-      "target": "Choose accounts you’ve connected.",
-      "media": "Use photos or videos you uploaded, or the listing’s photos.",
-      "upload": "That file couldn’t be saved. Try again.",
+      "target": "Choose accounts you've connected.",
+      "media": "Use photos or videos you uploaded, or the listing's photos.",
+      "upload": "That file couldn't be saved. Try again.",
       "imageSize": "Photos can be up to 8 MB.",
       "reconnect": "Reconnect the account in Social accounts, then post again."
     },
@@ -11032,7 +11048,7 @@
       "oldCampaign": "A campaign that was removed",
       "mentor": "A mentor"
     },
-    "howPoints": "Tip: you earn a goal’s points when you finish the whole goal today.",
+    "howPoints": "Tip: you earn a goal's points when you finish the whole goal today.",
     "goalToGo": "Finish {{left}} more today to earn {{count}} points",
     "goalEarned": "Done: {{count}} points earned"
   },
@@ -14507,5 +14523,26 @@
       "removed": "Post removed",
       "view": "View post"
     }
+  },
+  "errorPages": {
+    "403": {
+      "title": "You can't open this page",
+      "body": "Your role doesn't include this page. If you have another role, switch to it from your name at the top, or ask your organization's admin."
+    },
+    "404": {
+      "title": "We can't find that page",
+      "body": "The link may be old or mistyped. Check it, or go back."
+    },
+    "419": {
+      "title": "This page timed out",
+      "body": "For your security, the page expired. Go back, reload it and try again."
+    },
+    "429": {
+      "title": "Too many tries",
+      "body": "Please wait a minute, then try again."
+    },
+    "dashboard": "Go to your dashboard",
+    "home": "Go to the home page",
+    "back": "Go back"
   }
 }

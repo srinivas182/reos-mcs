@@ -88,8 +88,9 @@ describe('Book an instructor (candidate screen 18, A10.2a)', () => {
             />,
         );
 
+        // 30 minutes, the first length, is chosen at first (S23.8, B158).
         const book = screen.getByRole('button', {
-            name: 'Book and pay $60',
+            name: 'Book and pay $35',
         });
         expect(book).toBeDisabled();
         await user.click(screen.getAllByRole('button', { pressed: false })[0]!);
@@ -104,7 +105,7 @@ describe('Book an instructor (candidate screen 18, A10.2a)', () => {
         expect(JSON.parse(init.body as string)).toEqual({
             instructor: 12,
             starts_at: '2026-11-24T19:00:00Z',
-            minutes: 60,
+            minutes: 30,
             topic: 'Proration math',
         });
         expect(router.visit).toHaveBeenCalledWith('/checkout/9?booking=abc');

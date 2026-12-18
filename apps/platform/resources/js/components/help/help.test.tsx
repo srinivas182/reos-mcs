@@ -29,7 +29,7 @@ const render = (ui: ReactElement) =>
     baseRender(<I18nextProvider i18n={i18n}>{ui}</I18nextProvider>);
 
 describe('Help centre (B20.2a)', () => {
-    it('lists the role’s articles first, searches, and offers Report a problem', async () => {
+    it("lists the role's articles first, searches, and offers Report a problem", async () => {
         const onSearch = vi.fn();
         const opened = vi.fn();
         window.addEventListener(REPORT_PROBLEM_EVENT, opened);
@@ -86,7 +86,7 @@ describe('Help centre (B20.2a)', () => {
         expect(screen.getByText('No articles match')).toBeInTheDocument();
     });
 
-    it('shows an article’s headings, numbered steps and bold names', () => {
+    it("shows an article's headings, numbered steps and bold names", () => {
         render(
             <HelpArticleView article={article} href={(s) => `/help/${s}`} />,
         );

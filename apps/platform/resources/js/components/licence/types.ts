@@ -120,6 +120,32 @@ export type CandidateOffers = {
 };
 
 /** A day such as "Mon, Dec 14" from "2026-12-14", whatever the viewer's zone. */
+/** An exam time ("09:00") on the reader's clock style: "9:00 AM" (S23.8, B164). */
+export function clockText(time: string, language: string): string {
+    const [h, m] = time.split(':').map(Number);
+
+    return new Intl.DateTimeFormat(language, {
+        hour: 'numeric',
+        minute: '2-digit',
+        timeZone: 'UTC',
+    }).format(new Date(Date.UTC(2026, 0, 1, h ?? 0, m ?? 0)));
+}
+
+/** The booked exam in one line: day, time at the test centre, and the centre. */
+export function examLine(
+    exam: { on: string | null; time: string | null; centre: string | null },
+    language: string,
+    centreTime: (time: string) => string,
+): string {
+    return [
+        exam.on ? dayText(exam.on, language) : null,
+        exam.time ? centreTime(clockText(exam.time, language)) : null,
+        exam.centre,
+    ]
+        .filter(Boolean)
+        .join(' · ');
+}
+
 export function dayText(day: string, language: string): string {
     return new Intl.DateTimeFormat(language, {
         weekday: 'short',

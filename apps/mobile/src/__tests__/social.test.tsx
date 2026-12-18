@@ -79,7 +79,7 @@ describe('Social posting on the phone (B11.1: screens 108, 169, 170)', () => {
     await fireEvent.changeText(await screen.findByLabelText('Post text'), 'Just listed: 1420 Pecan St');
     await fireEvent(screen.getByLabelText('Facebook · James Miller, REALTOR®'), 'valueChange', true);
     expect(await screen.findByText('James Miller · Lone Star Realty')).toBeTruthy();
-    await waitFor(() => expect(screen.getByText('Your broker’s name is on the post')).toBeTruthy());
+    await waitFor(() => expect(screen.getByText("Your broker's name is on the post")).toBeTruthy());
     await fireEvent.press(screen.getByText('Publish now'));
 
     await waitFor(() =>

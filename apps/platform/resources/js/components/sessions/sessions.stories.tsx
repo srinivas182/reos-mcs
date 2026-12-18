@@ -101,16 +101,16 @@ export const Shared: Story = {
                         {
                             id: 3,
                             question:
-                                'A buyer’s agent learns the seller will accept less. The buyer asks. What should the agent do?',
+                                "A buyer's agent learns the seller will accept less. The buyer asks. What should the agent do?",
                             options: [
                                 'Keep it to themselves',
                                 'Share it with the buyer, their client',
-                                'Tell the seller’s agent first',
+                                "Tell the seller's agent first",
                                 'Ask the broker to decide',
                             ],
                             correct: 1,
                             explanation:
-                                'A buyer’s agent owes the buyer loyalty and disclosure of facts that matter to them.',
+                                "A buyer's agent owes the buyer loyalty and disclosure of facts that matter to them.",
                             source: 'TREC Rule 535.2',
                         },
                     ],

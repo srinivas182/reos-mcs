@@ -41,7 +41,7 @@ export default function Register({ passwordRules, signInOptions }: Props) {
                         <div className="space-y-3">
                             <ProviderButtons available={signInOptions} />
                             {signInOptions.phone ? <PhoneSignIn /> : null}
-                            <AgreementNote />
+                            <AgreementNote forProviders />
                         </div>
                         <OrDivider />
                     </>

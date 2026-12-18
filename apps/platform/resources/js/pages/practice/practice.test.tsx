@@ -742,7 +742,7 @@ describe('Ask why and the weekly report (screens 45 and 55, A9.2e)', () => {
         );
         expect(
             await screen.findByText(
-                'No lesson you can open covers this one yet.',
+                "No lesson covers this one yet, so there's no lesson to ask in. The explanation above says why the answer is right.",
             ),
         ).toBeInTheDocument();
     });

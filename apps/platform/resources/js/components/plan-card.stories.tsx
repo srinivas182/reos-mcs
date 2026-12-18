@@ -14,7 +14,7 @@ const meta = {
             includes: [
                 'All 6 qualifying courses (180 hours), TREC approved',
                 'Exam success course, test prep, full simulations',
-                'Pass Promise: retake plan if you don’t pass',
+                "Pass Promise: retake plan if you don't pass",
             ],
             state: 'TX',
             interval: 'once',

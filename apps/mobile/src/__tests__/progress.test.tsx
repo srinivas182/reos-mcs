@@ -113,6 +113,6 @@ describe('Ask why (screen 45, A9.2e)', () => {
 
     why = null;
     await fireEvent.press(screen.getByRole('button', { name: 'Ask why' }));
-    expect(await screen.findByText('No lesson you can open covers this one yet.')).toBeTruthy();
+    expect(await screen.findByText("No lesson covers this one yet, so there's no lesson to ask in. The explanation above says why the answer is right.")).toBeTruthy();
   });
 });

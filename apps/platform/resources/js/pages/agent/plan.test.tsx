@@ -73,7 +73,7 @@ describe('the 90-day plan and scorecard (A11.1b)', () => {
             JSON.parse(typeof init.body === 'string' ? init.body : '{}'),
         ).toEqual({ week: 3, done: true });
 
-        await user.click(screen.getByRole('button', { name: 'I’m in' }));
+        await user.click(screen.getByRole('button', { name: "I'm in" }));
         expect(await screen.findByText(/Promise made/)).toBeInTheDocument();
     });
 });

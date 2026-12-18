@@ -457,3 +457,24 @@ Lakshmi's detailed rerun on 17 December (B114–B230: 15 medium, 102 low) and Us
 - **Broker (web):** Agents, Agents and deals.
 - **Public site:** Contact.
 All in the existing shells; the test calculator moves into the page's right column.
+
+## S23.9 QA round 5, part 2: lows on the public site and Sofia's pages (B114–B170)
+
+### As built
+- **Public site:** pricing buttons say "Choose this plan, <plan>" (B114); providers see every live category with Listed, Pro and Partner prices (B115); Packages lists packages and plans before instructor sessions (B116); straight apostrophes throughout the English text (B117); the home sample card reads "Qualifying courses" (B118); one native "Keep me signed in" checkbox (B119); the note under Google, Apple and phone says it's for those (B120).
+- **Practice:** topic quiz cards say "This quiz: 9 questions" (B123); the dashboard ring says which portion it is (B124); weekly bars share one scale with a labelled plan line (B125); only the closest menu item is highlighted (B126); credits show 1,000 (B128); results give last time's score (B147); "Ask why" with no lesson says the explanation above answers it (B148); Similar question picks the closest idea in the topic (B149); flashcard backs drop "Answer:" (B153); your own challenge link reads as yours (B154); the readiness tip follows the portion filter (B155); questions are read once (B145); Enter sends in Ask (B157).
+- **Lessons:** opening a lesson again doesn't say "you were away" (B132); demo videos say "RealPod demo video" (B133); course percent counts unopened lessons at their own length, so it doesn't jump (B135); check-ins wait while you type a question (B136); "En español" in the preview explains that Spanish answers need the AI (B137); each answer gets its own Save to flashcards (B139).
+- **Study plan:** day menus read "Thu 17" and the week wraps to four columns on laptops (B140); past days show minutes studied (B141); "Saved. Your plan was rebuilt from today." (B142); headings read "Thu, Dec 17, 45 minutes" (B143).
+- **Account and journey:** the address is /license-journey (old links redirect) (B129); Profile's name and email come first (B130); instructor booking starts on 30 minutes and shows the rating (B158); times that clash with your own sessions aren't offered (B159); candidates book instructors only, not brokerage mentors (B160); "licensed agent soon" and "future licensed agent" are allowed (B161); license steps are named for screen readers (B162); exam time reads "9:00 AM, test center time" with the center, on the kit and the journey card (B164); the week's pass count includes announced passes, and each pass shows its date (B165); consents show no internal ids and times carry the zone (B166); Sofia's courses show "Bought" from her order (B167); Plan and billing shows packages and plans only, "Your plan" for what was bought and "Included in your plan" for what it already covers (B168); broker offers and Privacy's "Open to recruiting" are one choice (B169); 403, 404, 419 and 429 are plain RealPod pages with a way back (B170).
+
+### Explained, no change
+- **B134:** fixed in S23.6 (6.3 has its transcript). **B144:** a rebuild plans from today's state, so a plan rebuilt after changes isn't the first one. **B163:** steps can be marked in any order (people often do them out of order); the top shows the first step still open. **B121's** "6 qualifying courses": the demo has one qualifying course.
+
+### Tests
+- Pest: provider pricing, package order, billing plans, seat time (new viewing), study plan, bookings (clashes, instructors only), future licence wording, recruiting sync, error pages, licence-journey redirect.
+- Web and mobile tests updated for the new wording; stories pass axe.
+
+### Journey screens
+- **Public site:** Pricing, Packages, Home, Sign in, Create account, error pages.
+- **Candidate (web):** Dashboard, Courses, Lesson, Study plan, Practice and exams, Practice test, Results, Readiness, Weekly progress, Ask, Flashcards, Challenges, Instructors, License journey, Exam-day kit, Passes, Candidate studio, Account (Profile, Privacy, Plan and billing).
+All in the existing shells.

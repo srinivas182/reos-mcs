@@ -294,13 +294,12 @@ export default function TestPage({ attempt }: { attempt: Attempt }) {
                                 {t('practice.test.pausedNote')}
                             </p>
                         ) : null}
+                        {/* Named by the question heading, so it's read once (S23.8, B145). */}
                         <fieldset
                             className="space-y-2"
+                            aria-labelledby="question"
                             disabled={question.feedback !== null || paused}
                         >
-                            <legend className="sr-only">
-                                {question.prompt}
-                            </legend>
                             {question.options.map((option, i) => (
                                 <label
                                     key={i}

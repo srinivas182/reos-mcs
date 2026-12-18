@@ -100,6 +100,10 @@ export function StepsList({
                                     <Input
                                         id={`step-${step.code}`}
                                         type="date"
+                                        // Each step named for screen readers (S23.8, B162).
+                                        aria-label={t('licence.doneOnFor', {
+                                            title: step.title,
+                                        })}
                                         className="w-48"
                                         value={step.done_on ?? ''}
                                         onChange={(e) =>
@@ -115,6 +119,13 @@ export function StepsList({
                                 </div>
                                 <Button
                                     variant={done ? 'outline' : 'default'}
+                                    aria-label={
+                                        done
+                                            ? undefined
+                                            : t('licence.markDoneFor', {
+                                                  title: step.title,
+                                              })
+                                    }
                                     onClick={() => onCheck(step.code, !done)}
                                 >
                                     {done

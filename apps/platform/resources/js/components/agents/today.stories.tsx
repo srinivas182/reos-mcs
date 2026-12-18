@@ -94,7 +94,7 @@ export const Plan: Story = {
         const canvas = within(canvasElement);
         await expect(canvas.getByText('Week 3 of 13')).toBeInTheDocument();
         await expect(
-            canvas.getByRole('button', { name: 'I’m in' }),
+            canvas.getByRole('button', { name: "I'm in" }),
         ).toBeInTheDocument();
     },
 };

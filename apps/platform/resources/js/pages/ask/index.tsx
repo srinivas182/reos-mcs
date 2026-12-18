@@ -41,7 +41,8 @@ export default function AskPage({
     /** The person's state, for "From your course content · Texas". */
     state: string;
 }) {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
+    const count = new Intl.NumberFormat(i18n.language);
     const [thread, setThread] = useState<AskThread | null>(initial);
     const [question, setQuestion] = useState('');
     const [busy, setBusy] = useState(false);
@@ -116,8 +117,9 @@ export default function AskPage({
                     <p className="text-sm text-muted-foreground">
                         {[
                             t('ask.beyondLeft', {
-                                left: pack.free_left ?? 0,
-                                monthly: pack.free_monthly,
+                                // 1,000, with the comma (S23.8, B128).
+                                left: count.format(pack.free_left ?? 0),
+                                monthly: count.format(pack.free_monthly),
                             }),
                             pack.sponsor
                                 ? t('ask.sponsorNext', {
@@ -256,7 +258,7 @@ export default function AskPage({
                             className="space-y-2"
                             onSubmit={(e) => {
                                 e.preventDefault();
-                                if (question.trim().length >= 2) {
+                                if (!busy && question.trim().length >= 2) {
                                     void send('ask', question.trim());
                                 }
                             }}
@@ -271,6 +273,17 @@ export default function AskPage({
                                 rows={3}
                                 placeholder={t('ask.placeholder')}
                                 onChange={(e) => setQuestion(e.target.value)}
+                                // Enter sends, as in the lesson's Ask; Shift+Enter adds a line (S23.8, B157).
+                                onKeyDown={(e) => {
+                                    if (
+                                        e.key === 'Enter' &&
+                                        !e.shiftKey &&
+                                        !e.nativeEvent.isComposing
+                                    ) {
+                                        e.preventDefault();
+                                        e.currentTarget.form?.requestSubmit();
+                                    }
+                                }}
                             />
                             {error ? <InputError message={error} /> : null}
                             <Button

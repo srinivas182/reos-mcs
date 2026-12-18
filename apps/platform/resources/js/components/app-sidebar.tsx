@@ -18,7 +18,7 @@ import {
     type NavGroup,
 } from '@/lib/navigation';
 import { activeMembership } from '@/lib/roles';
-import { cn } from '@/lib/utils';
+import { cn, toUrl } from '@/lib/utils';
 import { dashboard } from '@/routes';
 
 /**
@@ -80,8 +80,22 @@ export function AppSidebar() {
         saveOpenedGroups([...next]);
     };
 
+    // Only the closest match is highlighted: Weekly progress, not also
+    // Practice and exams above it (S23.8, B126).
+    const matchLength = (entry: BuiltNavItem) =>
+        isCurrentOrParentUrl(entry.section ?? entry.href)
+            ? toUrl(entry.section ?? entry.href).length
+            : -1;
+    const best = items.reduce<BuiltNavItem | null>(
+        (found, entry) =>
+            matchLength(entry) > (found ? matchLength(found) : -1)
+                ? entry
+                : found,
+        null,
+    );
+
     const renderEntry = (entry: BuiltNavItem) => {
-        const active = isCurrentOrParentUrl(entry.section ?? entry.href);
+        const active = best !== null && entry.label === best.label;
 
         return (
             <SidebarMenuItem key={entry.label}>

@@ -93,7 +93,7 @@ describe('Texts in notification settings (B6.2c)', () => {
             />,
         );
         expect(
-            screen.getByText('Texts aren’t available yet.'),
+            screen.getByText("Texts aren't available yet."),
         ).toBeInTheDocument();
         expect(
             screen.queryByLabelText('Mobile number'),

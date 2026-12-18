@@ -197,8 +197,10 @@ export default function ResultsPage({
                         ) : null}
                         {change !== null ? (
                             <p className="text-body text-muted-foreground">
+                                {/* With last time's score, so the change makes sense (S23.8, B147). */}
                                 {t('practice.results.change', {
                                     change: change > 0 ? `+${change}` : change,
+                                    previous: results.previous,
                                 })}
                             </p>
                         ) : null}
