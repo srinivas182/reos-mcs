@@ -8109,7 +8109,9 @@
       "schoolDescription": "Make a study group for a class and share its invite link. You see how many joined, never their scores.",
       "schoolCreate": "Make a class group",
       "schoolEmpty": "No class groups yet.",
-      "hub": "Private groups with a weekly leaderboard."
+      "hub": "Private groups with a weekly leaderboard.",
+      "optedIn": "Saved. You can join study groups now.",
+      "optedOut": "Saved. You're out of study groups."
     },
     "quizLength_one": "This quiz: {{count}} question",
     "quizLength_other": "This quiz: {{count}} questions"

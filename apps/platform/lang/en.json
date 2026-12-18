@@ -6889,6 +6889,8 @@
     "practice.groups.name": "Group name",
     "practice.groups.noAnswers": "No answers yet",
     "practice.groups.off": "Study groups are off. Turn them on to start or join one.",
+    "practice.groups.optedIn": "Saved. You can join study groups now.",
+    "practice.groups.optedOut": "Saved. You're out of study groups.",
     "practice.groups.optInBody": "Let me join private study groups and appear on their weekly leaderboard by first name. Turning this off leaves every group.",
     "practice.groups.optInLabel": "Join study groups",
     "practice.groups.profileTitle": "Study groups",

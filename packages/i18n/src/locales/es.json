@@ -8109,7 +8109,9 @@
       "schoolDescription": "Cree un grupo de estudio para una clase y comparta su enlace de invitación. Usted ve cuántos se unieron, nunca sus resultados.",
       "schoolCreate": "Crear un grupo de clase",
       "schoolEmpty": "Aún no hay grupos de clase.",
-      "hub": "Grupos privados con una tabla semanal."
+      "hub": "Grupos privados con una tabla semanal.",
+      "optedIn": "Guardado. Ya puede unirse a grupos de estudio.",
+      "optedOut": "Guardado. Ya no participa en grupos de estudio."
     },
     "quizLength_one": "Este cuestionario: {{count}} pregunta",
     "quizLength_other": "Este cuestionario: {{count}} preguntas"

@@ -6889,6 +6889,8 @@
     "practice.groups.name": "Nombre del grupo",
     "practice.groups.noAnswers": "Aún sin respuestas",
     "practice.groups.off": "Los grupos de estudio están desactivados. Actívelos para crear uno o unirse a uno.",
+    "practice.groups.optedIn": "Guardado. Ya puede unirse a grupos de estudio.",
+    "practice.groups.optedOut": "Guardado. Ya no participa en grupos de estudio.",
     "practice.groups.optInBody": "Permitir que me una a grupos de estudio privados y aparezca en su tabla semanal con mi nombre de pila. Si lo desactiva, sale de todos los grupos.",
     "practice.groups.optInLabel": "Unirme a grupos de estudio",
     "practice.groups.profileTitle": "Grupos de estudio",
