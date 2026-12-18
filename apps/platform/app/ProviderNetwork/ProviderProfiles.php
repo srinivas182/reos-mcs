@@ -40,7 +40,7 @@ use Throwable;
  * @phpstan-type FreeResource array{title: string, url: string}
  * @phpstan-type Session array{title: string, minutes: int}
  * @phpstan-type Card array{id: int, name: string, category: string|null, photo_url: string|null, logo_url: string|null, bio: string|null, services: list<string>, specialities: list<string>, response_hours: int|null, resources: list<FreeResource>, sessions: list<Session>, licence: array{kind: string, number: string|null, verified: bool, checked_at: string|null, via: string|null}, areas: list<string>, tier: string|null, live: bool}
- * @phpstan-type Builder array{draft: array{bio: string|null, bio_es: string|null, services: list<string>, specialities: list<string>, response_hours: int|null, resources: list<FreeResource>, sessions: list<Session>}, issues: list<Issue>, published_at: string|null, preview: Card|null, response_choices: list<int>}
+ * @phpstan-type Builder array{draft: array{bio: string|null, bio_es: string|null, services: list<string>, specialities: list<string>, response_hours: int|null, resources: list<FreeResource>, sessions: list<Session>}, issues: list<Issue>, published_at: string|null, preview: Card|null, preview_published: bool, response_choices: list<int>}
  */
 final readonly class ProviderProfiles
 {
@@ -67,7 +67,9 @@ final readonly class ProviderProfiles
             ],
             'issues' => self::issues($profile),
             'published_at' => $profile->published_at?->toIso8601String(),
-            'preview' => $profile->category === null ? null : $this->card($profile, app()->getLocale(), true),
+            // While the draft is blocked, the preview is what agents really see: the last version that passed (S23.6, B103).
+            'preview' => $profile->category === null ? null : $this->card($profile, app()->getLocale(), ! self::blocked($profile)),
+            'preview_published' => self::blocked($profile),
             'response_choices' => self::RESPONSE_HOURS,
         ];
     }
@@ -257,6 +259,12 @@ final readonly class ProviderProfiles
         $path = $kind === 'logo' ? $profile->logo_path : $profile->photo_path;
 
         return $path === null ? null : URL::temporarySignedRoute('providers.photo', now()->addDay(), ['profile' => $profile->id, 'kind' => $kind]);
+    }
+
+    /** Whether the saved draft has wording agents can't be shown, and a passed version exists to show instead. */
+    private static function blocked(ProviderProfile $profile): bool
+    {
+        return $profile->published !== null && collect(self::issues($profile))->contains('severity', 'block');
     }
 
     /** @return list<Issue> */

@@ -18,6 +18,7 @@ export function classTime(row: LiveClassRow, language: string): string {
     const time = new Intl.DateTimeFormat(language, {
         hour: 'numeric',
         minute: '2-digit',
+        timeZoneName: 'short',
     }).formatRange(start, new Date(row.ends_at));
 
     return `${day} · ${time}`;

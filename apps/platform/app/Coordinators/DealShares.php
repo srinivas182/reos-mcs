@@ -205,7 +205,8 @@ final readonly class DealShares
             $deal = $this->dealOf($share);
             $sw = self::switches($share);
             $dates = $sw['dates'] ? $deal->dates->sortBy('due_on')->values() : collect();
-            $next = $dates->first(static fn ($d): bool => $d->done_at === null && ! in_array((string) $d->id, $share->checklist ?? [], true));
+            // The next date still to come; a past one isn't "next" (S23.6, B102, as on the agent's deal).
+            $next = $dates->first(static fn ($d): bool => $d->done_at === null && $d->due_on->toDateString() >= $today->toDateString() && ! in_array((string) $d->id, $share->checklist ?? [], true));
             $docs = $sw['documents'] ? ($deal->documents ?? []) : [];
             $missing = count(array_filter($docs, static fn (array $d): bool => $d['status'] === 'missing' && ! in_array('doc:'.$d['name'], $share->checklist ?? [], true)));
             $total = count($docs) + $dates->count();
@@ -233,7 +234,8 @@ final readonly class DealShares
         $sw = self::switches($share);
         $done = $share->checklist ?? [];
         $missing = array_values(array_map(static fn (array $d): string => $d['name'], array_filter($deal->documents ?? [], static fn (array $d): bool => $d['status'] === 'missing' && ! in_array('doc:'.$d['name'], $done, true))));
-        $next = $deal->dates->sortBy('due_on')->first(static fn ($d): bool => $d->done_at === null);
+        $today = CarbonImmutable::today()->toDateString();
+        $next = $deal->dates->sortBy('due_on')->first(static fn ($d): bool => $d->done_at === null && $d->due_on->toDateString() >= $today);
         $draft = __('coordinators.draft', [
             'coordinator' => (string) $coordinator->name, 'agent' => (string) $share->agent->name, 'property' => $deal->property,
             'missing' => $missing === [] || ! $sw['documents'] ? __('coordinators.nothingMissing') : implode(', ', $missing),

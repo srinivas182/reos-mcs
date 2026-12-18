@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Services\Onboarding;
 
+use App\Content\CourseStatus;
 use App\Enums\StateStatus;
+use App\Models\Course;
 use App\Models\State;
 use App\Models\User;
 use App\Models\WaitlistEntry;
@@ -45,6 +47,27 @@ final readonly class States
             ->orderByRaw('CASE WHEN status = ? THEN 0 ELSE 1 END', [StateStatus::Live->value])
             ->orderBy('name')
             ->get();
+    }
+
+    /**
+     * Live courses each state's learners can take (S23.6, B109): a course for every state counts for each.
+     *
+     * @param  list<string>  $codes
+     * @return array<string, int>
+     */
+    public function liveCourses(array $codes): array
+    {
+        $counts = array_fill_keys($codes, 0);
+
+        foreach (Course::query()->withoutGlobalScopes()->where('status', CourseStatus::Live)->get(['id', 'states']) as $course) {
+            foreach ($course->states ?? $codes as $code) {
+                if (isset($counts[$code])) {
+                    $counts[$code]++;
+                }
+            }
+        }
+
+        return $counts;
     }
 
     /** @return array<string, int> people waiting, by state code */

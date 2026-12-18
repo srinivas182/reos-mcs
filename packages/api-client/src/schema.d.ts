@@ -16415,7 +16415,7 @@ export interface operations {
                                 provider: string | null;
                                 course_code: string | null;
                                 /** @enum {string} */
-                                status: "reos_reported" | "self_reported" | "on_record";
+                                status: "reos_reported" | "association_reported" | "self_reported" | "on_record";
                                 certificate: boolean;
                                 reporting: {
                                     /** @enum {string} */
@@ -16494,7 +16494,7 @@ export interface operations {
                             provider: string | null;
                             course_number: string | null;
                             /** @enum {string} */
-                            status: "reos_reported" | "self_reported" | "on_record";
+                            status: "reos_reported" | "association_reported" | "self_reported" | "on_record";
                             issued: boolean;
                             reporting: {
                                 /** @enum {string} */
@@ -16585,7 +16585,7 @@ export interface operations {
                                 provider: string | null;
                                 course_code: string | null;
                                 /** @enum {string} */
-                                status: "reos_reported" | "self_reported" | "on_record";
+                                status: "reos_reported" | "association_reported" | "self_reported" | "on_record";
                                 certificate: boolean;
                                 reporting: {
                                     /** @enum {string} */

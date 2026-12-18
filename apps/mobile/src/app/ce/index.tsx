@@ -8,7 +8,7 @@ import { type CompletionStatus, useWallets, type Wallet } from '@/lib/ce';
 import { Button, Card, Chip, EmptyState, Icon, ListRow, ProgressBar, Screen, SectionTitle, Text, TitleBar } from '@/ui';
 import type { Tone } from '@/ui/tones';
 
-const TONE: Record<CompletionStatus, Tone> = { reos_reported: 'info', self_reported: 'warning', on_record: 'success' };
+const TONE: Record<CompletionStatus, Tone> = { reos_reported: 'info', association_reported: 'info', self_reported: 'warning', on_record: 'success' };
 
 const day = (iso: string, locale: string) => new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(new Date(`${iso.slice(0, 10)}T12:00:00`));
 

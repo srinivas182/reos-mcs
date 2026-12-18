@@ -35,6 +35,8 @@ export type PlanPrice = {
     current: boolean;
     starts_at: string;
     ends_at: string | null;
+    /** Who set the price; null for the platform's setup prices (S23.6, B112). */
+    set_by?: string | null;
 };
 
 export type PlanRow = {
@@ -474,6 +476,7 @@ export function PriceHistoryDialog({
                                                 {price.ends_at
                                                     ? ` ${t('plans.until', { date: date(price.ends_at) })}`
                                                     : ` · ${t('plans.current')}`}
+                                                {` · ${price.set_by ? t('plans.setBy', { name: price.set_by }) : t('plans.setBySetup')}`}
                                             </span>
                                         </li>
                                     ))}

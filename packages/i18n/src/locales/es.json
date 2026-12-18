@@ -4286,6 +4286,7 @@
       "emptyBody": "Tome un curso de CE de RealPod o agregue un certificado de otro proveedor.",
       "status": {
         "reos_reported": "Reportado por RealPod",
+        "association_reported": "Registrado por su asociación",
         "self_reported": "Reportado por usted",
         "on_record": "En el registro de TREC"
       },
@@ -4972,7 +4973,8 @@
         "refunded": "Reembolsado"
       },
       "sponsorPays": "{{sponsor}} paga una parte",
-      "noOrdersBody": "Aquí aparecen los recibos de lo que compre."
+      "noOrdersBody": "Aquí aparecen los recibos de lo que compre.",
+      "yourPlan": "Su plan"
     },
     "locked": {
       "title": "Forma parte de un plan",
@@ -5221,7 +5223,9 @@
       "remove": "Quitar",
       "add": "Agregar un instructor o mentor",
       "schoolKeeps": "La escuela conserva el {{percent}}% de lo que queda."
-    }
+    },
+    "setBy": "Fijado por {{name}}",
+    "setBySetup": "Configurado con RealPod"
   },
   "gateways": {
     "title": "Pasarelas de pago",
@@ -5454,7 +5458,7 @@
     },
     "oneCell": "Una celda hasta que la implementación en AWS agregue más regiones y una de respaldo.",
     "integrations": "Integraciones",
-    "liveHealthy": "En vivo y saludables",
+    "liveHealthy": "Activadas en el catálogo",
     "paused": "En pausa",
     "comingSoon": "Próximamente",
     "comingSoonValue": "{{count}} · {{taps}} pedidos de aviso",
@@ -5474,7 +5478,9 @@
       "default": "Tareas generales",
       "billing": "Pagos",
       "content": "Procesamiento de lecciones",
-      "connections": "Sincronizaciones"
+      "connections": "Sincronizaciones",
+      "urgent": "Urgentes",
+      "bulk": "Tareas masivas"
     },
     "waiting_one": "{{count}} en espera",
     "waiting_other": "{{count}} en espera",
@@ -8384,7 +8390,8 @@
       "sent": "Enviadas a {{name}}.",
       "add": "Agregar una tarea",
       "label": "Tarea {{n}}",
-      "due": "Fecha de la tarea {{n}}"
+      "due": "Fecha de la tarea {{n}}",
+      "remove": "Quitar la tarea {{n}}"
     },
     "points": {
       "payWith": "Pagar con",
@@ -9355,7 +9362,8 @@
       "errors": {
         "contact": "Quite los números de teléfono, correos y direcciones web. Los agentes se comunican con usted por RealPod.",
         "https": "Use un enlace que empiece con https://."
-      }
+      },
+      "previewPublished": "Su nuevo texto está bloqueado, así que los agentes siguen viendo la versión de abajo, la última que se aprobó."
     },
     "directory": {
       "title": "Proveedores verificados",
@@ -11551,11 +11559,12 @@
       "done": "Listo",
       "qrClosed": "El código QR y el enlace de registro funcionan desde una hora antes de la casa abierta hasta seis horas después de que termine.",
       "upcoming": "El registro abre {{when}}",
-      "ended": "Terminada",
+      "ended": "Esta casa abierta ya terminó. Para ver la casa, comuníquese con {{agent}}.",
       "end": "Terminar registro",
       "endedSummary_other": "Registro terminado. Se registraron {{count}} visitantes; cada uno está en sus contactos con un seguimiento.",
       "endedSummary_one": "Registro terminado. Se registró 1 visitante y está en sus contactos con un seguimiento.",
-      "endError": "No pudimos terminar el registro. Inténtelo de nuevo."
+      "endError": "No pudimos terminar el registro. Inténtelo de nuevo.",
+      "notYet": "El registro abre el {{time}}, una hora antes de que empiece la casa abierta. Vuelva entonces."
     },
     "page": {
       "title": "Hágale una pregunta a {{name}}",
@@ -13355,7 +13364,8 @@
       "noSeverity": "Sin definir",
       "surfaces": {
         "web": "Web",
-        "phone": "Teléfono"
+        "phone": "Teléfono",
+        "app": "Aplicación"
       },
       "from": "De {{name}}",
       "where": "Dónde",

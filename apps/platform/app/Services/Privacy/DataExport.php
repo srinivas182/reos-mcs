@@ -6,8 +6,10 @@ namespace App\Services\Privacy;
 
 use App\Models\AuditEvent;
 use App\Models\Connection;
+use App\Models\NotificationSetting;
 use App\Models\User;
 use App\Services\Authorization\Memberships;
+use App\Support\PersonTimezone;
 use App\Tenancy\Tenancy;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -34,6 +36,8 @@ final readonly class DataExport
                 'email_verified_at' => $user->email_verified_at?->toIso8601String(),
                 'phone' => $user->phone,
                 'locale' => $user->locale,
+                // The zone their times are shown in (S23.6, B090).
+                'timezone' => NotificationSetting::query()->whereKey($user->id)->value('timezone') ?? PersonTimezone::DEFAULT,
                 'target_state' => $user->target_state,
                 'current_state' => $user->current_state,
                 'created_at' => $user->created_at?->toIso8601String(),

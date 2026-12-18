@@ -43,6 +43,8 @@ export function useWhen() {
                 day: 'numeric',
                 hour: 'numeric',
                 minute: '2-digit',
+                // With the zone's name (S23.6, B010).
+                timeZoneName: 'short',
             }),
             minutes,
         });

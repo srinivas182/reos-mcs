@@ -40,6 +40,8 @@ const when = (iso: string, lang: string) =>
         day: 'numeric',
         hour: 'numeric',
         minute: '2-digit',
+        // With the zone's name (S23.6, B010).
+        timeZoneName: 'short',
     }).format(new Date(iso));
 
 /** A mentee in a list: name, signal, assigned, next session. */

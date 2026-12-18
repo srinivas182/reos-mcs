@@ -8,6 +8,7 @@ use App\Mail\Ses\EmailSuppressions;
 use App\Models\PushDevice;
 use App\Models\User;
 use App\Notifications\Centre\Sms\TextAlerts;
+use App\Support\PersonTimezone;
 use Illuminate\Validation\ValidationException;
 
 /**
@@ -107,7 +108,9 @@ final readonly class Preferences
      */
     public function adopt(User $user, string $zone): void
     {
-        if (! in_array($zone, timezone_identifiers_list(), true)) {
+        $zone = PersonTimezone::valid($zone);
+
+        if ($zone === null) {
             return;
         }
 

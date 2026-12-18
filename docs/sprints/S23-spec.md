@@ -348,3 +348,44 @@ No layout changes:
 - **School:** School settings, instructor shares.
 - **Public:** the open-house sign-in page.
 These are web screens with the existing shell and page header. The mobile journeys are unchanged.
+
+## S23.6 QA round 4 (16 December retest: Lakshmi B100–B113 and round 3 items still open)
+
+### As built
+- **B090 / B088 / B010:** Chrome reports India as `Asia/Calcutta`, an old zone name PHP's list leaves out, so India fell back to Texas time. `PersonTimezone::valid()` now accepts old names and maps common ones to their current names (`Asia/Kolkata`). It is used by the browser-zone follow, the player and the social calendar. The data file now includes the time zone. The Today calendar, association events, the mentor workspace, classes and the teaching card show the zone's name.
+- **B071:** Insights link a topic to the instructor's lesson that teaches it most, scored by topic words in the title and text. When no lesson covers the topic, there is no link, rather than a loose match.
+- **B100 / B002:** lesson 6.3 has its own demo video and captions (`appointed-agents.mp4`).
+- **B040:** the import page's `preview` prop was hiding the shared preview notice. It is renamed `check`.
+- **B094:** the people around the personas (such as Omar) sign in with the demo password.
+- **B101:** an open-house link before sign-in opens says when it opens, and one that has ended says so. Neither takes sign-ins; unknown codes are still 404.
+- **B102:** the provider's file card never labels a past date "Next".
+- **B103:** while a provider's draft is blocked, the preview shows the last version that passed, labeled as what agents see.
+- **B105:** CE hours from an association's own event read "Recorded by your association" (`association_reported`).
+- **B106:** on the preview, single sign-on stays on the preview address (it has no tenant subdomains).
+- **B107:** labels for the Urgent and Bulk queues and the App surface.
+- **B108:** the overview's cells come from the tenants' real cells. "Switched on in the catalog" counts the catalog's enabled tools.
+- **B109:** the States page counts live courses each state's learners can take.
+- **B110:** Contracts for new agents has three lessons, including the option period and earnest money.
+- **B112:** price history says who set each price.
+- **B113:** "Payments today" counts charges paid today, and the demo's past orders are dated when they were paid.
+- **B096 low:** the plan a person is on reads "Your plan". **B094 low:** the wrap-up's remove button names the action item.
+- **Preview operations:** the demo password is pinned from the GitHub secret `REOS_DEMO_PASSWORD` (PR #222).
+
+### Not changed
+- **B065:** Salesforce sync jobs run and finish on the server; we're waiting on two read-only queries to see what they record.
+- **B104:** the members import replaces the list by design; guide 08 is to be corrected.
+- **B111:** "[ES]" marks the simulated Spanish written without an AI key (as B067).
+
+### Tests
+- `DemoJourneysTest` (16 December round), `FollowBrowserTimezoneTest` (Asia/Calcutta), `LeadCaptureTest` (upcoming and ended pages), `ProviderProfileTest` (preview while blocked), `SsoTest` (preview origin), `InstructorInsightsTest`, `QueryBudgetTest`.
+- Web: calendar and Today time strings now include the zone.
+
+### Journey screens
+- **Instructor:** Insights.
+- **Agent:** Today calendar, CE wallet, Contacts › Import.
+- **Mentor:** workspace.
+- **Provider:** Profile builder, My files, Plan and billing.
+- **Association:** events, single sign-on.
+- **HQ:** Overview, States, Plans and pricing.
+- **Public:** open-house page.
+All are existing web screens in the shell; the mobile CE wallet gains the new status.

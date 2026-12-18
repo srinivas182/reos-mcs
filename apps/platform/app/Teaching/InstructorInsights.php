@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace App\Teaching;
 
 use App\Content\Builder\LessonReview;
-use App\Content\Knowledge\KnowledgeSearch;
 use App\Enums\QuizTopic;
 use App\Models\Course;
 use App\Models\CourseProgress;
+use App\Models\KbPassage;
 use App\Models\Lesson;
 use App\Models\LessonProgress;
 use App\Models\QuizAttempt;
@@ -52,7 +52,7 @@ final readonly class InstructorInsights
 
     public const WINDOW_DAYS = 30;
 
-    public function __construct(private AuditLogger $audit, private Tenancy $tenancy, private KnowledgeSearch $knowledge) {}
+    public function __construct(private AuditLogger $audit, private Tenancy $tenancy) {}
 
     /** @return Collection<int, Course> The courses the instructor teaches. */
     public function courses(User $instructor): Collection
@@ -283,6 +283,16 @@ final readonly class InstructorInsights
             ->with('course:id,title,organisation_id')->orderBy('course_id')->orderBy('position')->get();
     }
 
+    /** Words that show a lesson teaches the topic (S23.6, B071). */
+    private const TERMS = [
+        'agency' => ['agency', 'intermediary', 'fiduciary', 'represent', 'disclosure'],
+        'contracts' => ['contract', 'option period', 'earnest money', 'addendum', 'promulgated'],
+        'math' => ['calculat', 'commission', 'proration', 'square feet', 'percent', 'formula'],
+        'ownership' => ['ownership', 'deed', 'title', 'estate', 'easement'],
+        'finance' => ['loan', 'mortgage', 'financ', 'interest rate', 'lender'],
+        'state_rules' => ['trec', 'license', 'rule', 'texas'],
+    ];
+
     /**
      * The lesson behind the topic's most-missed question, when it's one of the instructor's.
      *
@@ -304,18 +314,32 @@ final readonly class InstructorInsights
             }
         }
 
-        // Questions from the starter bank aren't written from a lesson: the best match in the instructor's own lessons (S23.4, B071).
-        $ids = $lessons->pluck('id')->all();
-        foreach (array_slice($ranked, 0, 3) as $id) {
-            $question = $questions->get($id);
-            if (! $question instanceof QuizQuestion || $question->topic->value !== $topic) {
-                continue;
+        // Questions from the starter bank aren't written from a lesson: the instructor's own lesson that covers
+        // the topic most, by its title and text. None when no lesson covers it, rather than a loose match
+        // (S23.4 B071; S23.6: Contracts and math no longer point to the agency lesson).
+        $terms = self::TERMS[$topic] ?? [str_replace('_', ' ', $topic)];
+        // Each lesson's English text, in one read.
+        $texts = KbPassage::query()->whereIn('lesson_id', $lessons->pluck('id'))->where('language', 'en')->orderBy('position')->get(['lesson_id', 'content'])
+            ->groupBy('lesson_id')->map(static fn ($rows): string => mb_strtolower($rows->pluck('content')->implode(' ')));
+        $best = null;
+        $bestScore = 0;
+
+        foreach ($lessons as $lesson) {
+            $title = mb_strtolower($lesson->title);
+            $text = (string) ($texts->get($lesson->id) ?? '');
+            $score = 0;
+
+            foreach ($terms as $term) {
+                $score += 5 * substr_count($title, $term) + substr_count($text, $term);
             }
-            foreach ($this->knowledge->search(KnowledgeSearch::anyOf($question->in('en')['question'], $topic === 'math' ? null : $topic), null, null, 20, false) as $hit) {
-                if (in_array($hit->lessonId, $ids, true)) {
-                    return ['id' => $hit->lessonId, 'title' => $hit->lessonTitle];
-                }
+
+            if ($score > $bestScore) {
+                [$best, $bestScore] = [$lesson, $score];
             }
+        }
+
+        if ($best instanceof Lesson && $bestScore >= 2) {
+            return ['id' => $best->id, 'title' => $best->title];
         }
 
         return null;

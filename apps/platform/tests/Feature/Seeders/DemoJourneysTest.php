@@ -7,6 +7,7 @@ use App\Brokerage\CeCompliance;
 use App\Brokerage\Oversight;
 use App\Connections\ConnectionStatus;
 use App\Content\CourseStatus;
+use App\Licences\Ce\CeWallet;
 use App\Licences\Journey\BrokerOffers;
 use App\Mentoring\MentorWorkspace;
 use App\Mls\AgentPages;
@@ -18,6 +19,7 @@ use App\Models\Connection;
 use App\Models\Course;
 use App\Models\Deal;
 use App\Models\InstructorQuestion;
+use App\Models\KbPassage;
 use App\Models\Lesson;
 use App\Models\LessonVersion;
 use App\Models\MlsListing;
@@ -37,6 +39,7 @@ use App\Practice\Readiness;
 use App\Practice\StudyPlans;
 use App\Schools\SchoolSettings;
 use App\Studio\Celebrations\CandidateStudio;
+use App\Teaching\InstructorInsights;
 use App\Tenancy\Tenancy;
 use App\VirtualBroker\VirtualBroker;
 use Database\Seeders\Demo\Journeys\DemoCast;
@@ -50,7 +53,7 @@ uses(RefreshDatabase::class);
 
 /*
  * Demo data for every role's journey (S23.1): each persona finds real,
- * linked data on their screens, and the people around them can't sign in.
+ * linked data on their screens, and the people around them sign in with the same demo password (S23.6).
  */
 
 beforeEach(function () {
@@ -111,14 +114,12 @@ it('fills every role\'s journey with linked demo data', function () {
         ->and(CommunityMember::query()->count())->toBe(4);
 });
 
-it('keeps the people around the personas from signing in', function () {
+it('lets QA sign in as the people around the personas with the demo password (S23.6)', function () {
     $this->seed(DemoSeeder::class);
     $marcus = DemoCast::user('Marcus Bell');
 
     expect($marcus)->not->toBeNull()
-        ->and(Hash::check(config()->string('reos.demo_password'), (string) $marcus?->password))->toBeFalse();
-    $this->post(route('login.store'), ['email' => DemoCast::email('Marcus Bell'), 'password' => config()->string('reos.demo_password')]);
-    $this->assertGuest();
+        ->and(Hash::check(config()->string('reos.demo_password'), (string) $marcus?->password))->toBeTrue();
 });
 
 it('matches what QA expects on first sign-in (S23.4)', function () {
@@ -212,4 +213,35 @@ it('fixes the 15 December QA round in the demo (S23.5)', function () {
     expect(ProviderProfile::query()->where('user_id', $ana->id)->value('tier'))->toBe('pro')
         ->and(Product::query()->where('key', 'provider-pro')->exists())->toBeFalse()
         ->and(Order::query()->where('user_id', $sofia->id)->count())->toBe(Order::query()->where('user_id', $sofia->id)->distinct()->count('product_id'));
+});
+
+it('fixes the 16 December QA round in the demo (S23.6)', function () {
+    $this->seed(DemoSeeder::class);
+    $password = config()->string('reos.demo_password');
+
+    // B094: the people around the personas (Omar) sign in with the demo password too.
+    $omar = User::query()->where('email', DemoCast::email('Omar Haddad'))->firstOrFail();
+    expect(Hash::check($password, $omar->password))->toBeTrue();
+
+    // B100: lesson 6.3 has its own video and captions.
+    $appointed = Lesson::query()->where('title', '6.3 Intermediary and appointed agents')->firstOrFail();
+    expect($appointed->media()->pluck('original_name')->all())->toContain('appointed-agents.mp4')->toContain('appointed-agents.vtt');
+
+    // B110: the live Contracts course has lessons, and "option period" is in one.
+    $contracts = Course::query()->where('slug', 'contracts-for-new-agents')->firstOrFail();
+    expect(Lesson::query()->where('course_id', $contracts->id)->count())->toBe(3)
+        ->and(KbPassage::query()->where('course_id', $contracts->id)->where('content', 'like', '%option period%')->exists())->toBeTrue();
+
+    // B105: James's association Legal Update I reads as recorded by the association.
+    $james = User::query()->where('email', Personas::email('james.miller'))->firstOrFail();
+    $lu1 = CeCompletion::query()->where('user_id', $james->id)->where('course_code', 'legal_update_1')->firstOrFail();
+    expect(CeWallet::status($lu1))->toBe('association_reported');
+
+    // B071: Insights link each topic to a lesson that teaches it, never the agency lesson for contracts or math.
+    $rachel = User::query()->where('email', Personas::email('rachel.hughes'))->firstOrFail();
+    foreach (app(InstructorInsights::class)->insights($rachel)['topics'] as $topic) {
+        if ($topic['topic'] !== 'agency' && $topic['lesson'] !== null) {
+            expect($topic['lesson']['title'])->not->toContain('Agency disclosure');
+        }
+    }
 });

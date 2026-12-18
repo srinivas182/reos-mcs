@@ -17,6 +17,7 @@ use App\Models\OfflineGrant;
 use App\Models\QuizQuestion;
 use App\Models\ReviewItem;
 use App\Models\User;
+use App\Support\PersonTimezone;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -469,6 +470,6 @@ final readonly class SeatTime
 
     private static function zone(string $timezone): string
     {
-        return in_array($timezone, timezone_identifiers_list(), true) ? $timezone : 'America/Chicago';
+        return PersonTimezone::valid($timezone) ?? 'America/Chicago';
     }
 }

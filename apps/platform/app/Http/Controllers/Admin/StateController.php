@@ -26,6 +26,7 @@ final class StateController extends Controller
     public function index(States $states): Response
     {
         $waiting = $states->waiting();
+        $courses = $states->liveCourses(array_values($states->all()->map(static fn (State $s): string => $s->code)->all()));
         $rank = array_flip(array_map(static fn (StateStatus $status): string => $status->value, StateStatus::cases()));
 
         // Live, then in preparation, then the longest waitlists first.
@@ -45,8 +46,8 @@ final class StateController extends Controller
                 'qualifying_hours' => $state->qualifying_hours,
                 'ce_hours' => $state->ce_hours,
                 'waiting' => $waiting[$state->code] ?? 0,
-                // Course approvals arrive with schools (Sprint 7); 0 until then.
-                'courses_approved' => 0,
+                // Live courses for the state's learners (S23.6, B109).
+                'courses_approved' => $courses[$state->code] ?? 0,
                 'checklist' => array_map(static fn (?array $tick): bool => $tick !== null, States::checklist($state)),
                 'went_live_at' => $state->went_live_at?->toIso8601String(),
             ])->all(),

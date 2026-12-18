@@ -35,7 +35,7 @@ use Illuminate\Validation\ValidationException;
  * @phpstan-import-type Requirement from CeRequirements
  *
  * @phpstan-type Reporting array{status: 'waiting'|'pending_upload'|'submitted'|'reported'|'rejected', reference: string|null, reason: string|null, steps: list<array{code: 'completed'|'final_passed'|'reported'|'member_record'|'certificate', state: 'done'|'waiting'|'pending'|'rejected'|'not_connected'}>}
- * @phpstan-type Completion array{id: int, title: string, hours: float, completed_on: string, provider: string|null, course_code: string|null, status: 'reos_reported'|'self_reported'|'on_record', certificate: bool, reporting: Reporting|null}
+ * @phpstan-type Completion array{id: int, title: string, hours: float, completed_on: string, provider: string|null, course_code: string|null, status: 'reos_reported'|'association_reported'|'self_reported'|'on_record', certificate: bool, reporting: Reporting|null}
  * @phpstan-type Step array{code: string, title: string, detail: string, url: string|null, done: bool}
  * @phpstan-type Wallet array{licence: array{id: int, state_code: string, state_name: string, number: string, type: string, status: string, expires_on: string|null, sponsor_name: string|null}, ce: Requirement, completions: list<Completion>, trec: array{mce: 'met'|'outstanding'|'none'|null, education: 'met'|'outstanding'|'none'|null, checked_at: string|null}, renewal: array{due_on: string|null, ready: bool, renewed_at: string|null, confirmed_at: string|null, renewed_until: string|null, steps: list<Step>}, buy: array{price: int, product: string, amount: int, interval: string}|null, unlocked: bool}
  */
@@ -112,7 +112,7 @@ final readonly class CeWallet
      * 104). A REOS course's certificate is issued once TREC has it, with the
      * reference; it stays downloadable even if the membership lapses.
      *
-     * @return array{id: int, holder: string, licence: string|null, state_code: string, title: string, hours: float, completed_on: string, provider: string|null, course_number: string|null, status: 'reos_reported'|'self_reported'|'on_record', issued: bool, reporting: Reporting|null}
+     * @return array{id: int, holder: string, licence: string|null, state_code: string, title: string, hours: float, completed_on: string, provider: string|null, course_number: string|null, status: 'reos_reported'|'association_reported'|'self_reported'|'on_record', issued: bool, reporting: Reporting|null}
      */
     public function certificate(User $user, int $id): array
     {
@@ -266,12 +266,14 @@ final readonly class CeWallet
         ];
     }
 
-    /** @return 'reos_reported'|'self_reported'|'on_record' */
+    /** @return 'reos_reported'|'association_reported'|'self_reported'|'on_record' */
     public static function status(CeCompletion $completion): string
     {
         return match (true) {
             $completion->confirmed_at !== null => 'on_record',
             $completion->source === 'reos' => 'reos_reported',
+            // Attendance the association recorded at its own event isn't self-reported (S23.6, B105).
+            $completion->source === 'association_event' => 'association_reported',
             default => 'self_reported',
         };
     }

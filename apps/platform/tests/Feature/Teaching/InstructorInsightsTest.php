@@ -56,7 +56,7 @@ it('shows the most-missed topics and questions across the instructor’s courses
     $this->actingAs($this->rachel, 'sanctum')->getJson('/api/v1/teaching/insights')->assertOk()
         ->assertJsonPath('data.students', 2)
         ->assertJsonPath('data.answers', 4)
-        ->assertJsonPath('data.topics.0', ['topic' => 'math', 'missed' => 3, 'answered' => 3, 'students' => 2, 'lesson' => null])
+        ->assertJsonPath('data.topics.0', ['topic' => 'math', 'missed' => 3, 'answered' => 3, 'students' => 2, 'lesson' => ['id' => $this->lesson->id, 'title' => 'Proration at closing']]) // a lesson that teaches the topic (S23.6, B071)
         ->assertJsonCount(1, 'data.topics')
         ->assertJsonPath('data.questions.0.question', 'What is the seller’s tax credit at a June 20 closing?')
         ->assertJsonPath('data.questions.0.missed', 2)

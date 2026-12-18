@@ -24,6 +24,7 @@ use App\Sso\SsoProblem;
 use App\Sso\SsoProtocol;
 use App\Sso\SsoStatus;
 use App\Sso\TestIdentityProvider;
+use App\Support\Preview;
 use App\Tenancy\Tenancy;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Factory as Http;
@@ -163,6 +164,11 @@ final readonly class SingleSignOn
         $app = parse_url(config()->string('app.url'));
         $scheme = is_array($app) && isset($app['scheme']) ? $app['scheme'] : 'https';
         $port = is_array($app) && isset($app['port']) ? ':'.$app['port'] : '';
+        // The preview has one address (no tenant subdomains), so sign-in stays on it (S23.6, B106).
+        if (Preview::on() && is_array($app) && isset($app['host'])) {
+            return "{$scheme}://{$app['host']}{$port}";
+        }
+
         $domain = $this->domains->of($tenant);
         $host = $domain !== null && $domain->live() ? $domain->hostname : $tenant->slug.'.'.config()->string('reos.tenancy.base_domain');
 

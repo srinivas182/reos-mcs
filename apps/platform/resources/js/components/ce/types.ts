@@ -1,7 +1,11 @@
 import type { CeRequirement } from '@/types';
 
 /** The CE wallet (A11.2): what `CeWallet::wallet()` sends. */
-export type CompletionStatus = 'reos_reported' | 'self_reported' | 'on_record';
+export type CompletionStatus =
+    | 'reos_reported'
+    | 'association_reported'
+    | 'self_reported'
+    | 'on_record';
 
 export type TrecStatus = 'met' | 'outstanding' | 'none' | null;
 

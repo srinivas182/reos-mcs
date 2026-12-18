@@ -40,7 +40,7 @@ const base: Props = {
     ],
     max_rows: 5000,
     current: null,
-    preview: null,
+    check: null,
     imports: [],
 };
 
@@ -71,7 +71,7 @@ describe('CSV import (B8.3b)', () => {
             <ContactImportPage
                 {...base}
                 current={current}
-                preview={{
+                check={{
                     new: 1,
                     merged: 2,
                     skipped: 1,

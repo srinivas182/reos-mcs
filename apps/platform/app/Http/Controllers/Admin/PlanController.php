@@ -47,7 +47,7 @@ final class PlanController extends Controller
         $names = State::query()->pluck('name', 'code')->all();
 
         $products = Product::query()
-            ->with(['prices' => static fn ($q) => $q->orderBy('state_code')->orderByDesc('starts_at'), 'seller:id,name', 'splits.payee:id,name,email'])
+            ->with(['prices' => static fn ($q) => $q->orderBy('state_code')->orderByDesc('starts_at'), 'prices.creator:id,name', 'seller:id,name', 'splits.payee:id,name,email'])
             ->when($tab === 'credit_packs', static fn ($q) => $q->where('kind', ProductKind::CreditPack))
             ->when($tab !== 'credit_packs', static fn ($q) => $q->whereNotIn('kind', [ProductKind::CreditPack, ProductKind::Session])->whereIn('buyer', self::buyers($tab)))
             ->orderByRaw("CASE status WHEN 'live' THEN 0 WHEN 'draft' THEN 1 ELSE 2 END")
@@ -85,6 +85,8 @@ final class PlanController extends Controller
                     'current' => $price->isCurrent(),
                     'starts_at' => $price->starts_at->toIso8601String(),
                     'ends_at' => $price->ends_at?->toIso8601String(),
+                    // Who set it, for the price history (S23.6, B112); null for prices set up with the platform.
+                    'set_by' => $price->creator?->name,
                 ])->values()->all(),
             ])->values()->all(),
             'iosBuyLink' => app(Membership::class)->iosBuyLink(),

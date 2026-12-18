@@ -11564,6 +11564,7 @@
                                                                     "type": "string",
                                                                     "enum": [
                                                                         "reos_reported",
+                                                                        "association_reported",
                                                                         "self_reported",
                                                                         "on_record"
                                                                     ]
@@ -11895,6 +11896,7 @@
                                                     "type": "string",
                                                     "enum": [
                                                         "reos_reported",
+                                                        "association_reported",
                                                         "self_reported",
                                                         "on_record"
                                                     ]
@@ -12262,6 +12264,7 @@
                                                                 "type": "string",
                                                                 "enum": [
                                                                     "reos_reported",
+                                                                    "association_reported",
                                                                     "self_reported",
                                                                     "on_record"
                                                                 ]

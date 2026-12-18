@@ -7,12 +7,13 @@ namespace App\Monitoring;
 use App\Billing\GatewaySettings;
 use App\Billing\OrderStatus;
 use App\Enums\OrganisationType;
-use App\Integrations\IntegrationMode;
+use App\Models\CatalogueSetting;
 use App\Models\Order;
 use App\Models\Organisation;
 use App\Models\ReconciliationRun;
 use App\Models\Refund;
 use App\Models\User;
+use App\Services\Catalogue\IntegrationCatalogue;
 use App\Services\Integrations\IntegrationHub;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
@@ -36,7 +37,7 @@ final readonly class PlatformOverview
     /** Worker order: urgent first, bulk broadcasts last (A19.1). */
     public const QUEUES = ['urgent', 'default', 'billing', 'content', 'connections', 'bulk'];
 
-    public function __construct(private IntegrationHub $hub, private GatewaySettings $gateways) {}
+    public function __construct(private IntegrationHub $hub, private GatewaySettings $gateways, private IntegrationCatalogue $catalogue) {}
 
     /** @return array<string, mixed> */
     public function summary(string $range): array
@@ -56,12 +57,8 @@ final readonly class PlatformOverview
             'uptime_target' => self::UPTIME_TARGET,
             'health' => HealthChecks::latest(),
             'traffic' => $this->traffic($range, $now),
-            'cells' => [[
-                'cell' => 'tx-1',
-                'region' => config()->string('reos.aws_region', 'us-east-2'),
-                'tenants' => Organisation::query()->where('type', '!=', OrganisationType::Platform)->count(),
-                'status' => (HealthChecks::latest()['ok'] ?? true) ? 'healthy' : 'unhealthy',
-            ]],
+            // The cells tenants are really in, as on the tenant list (S23.6, B108).
+            'cells' => $this->cells(),
             'integrations' => $this->integrations(),
             'payments' => $this->payments($now),
             'queues' => $this->queues(),
@@ -135,6 +132,24 @@ final readonly class PlatformOverview
         return array_values($buckets);
     }
 
+    /** @return list<array{cell: string, region: string, tenants: int, status: string}> */
+    private function cells(): array
+    {
+        $status = (HealthChecks::latest()['ok'] ?? true) ? 'healthy' : 'unhealthy';
+
+        $cells = [];
+
+        foreach (Organisation::query()->where('type', '!=', OrganisationType::Platform)->get(['cell', 'region']) as $tenant) {
+            $key = $tenant->cell;
+            $cells[$key] ??= ['cell' => $key, 'region' => $tenant->region, 'tenants' => 0, 'status' => $status];
+            $cells[$key]['tenants']++;
+        }
+
+        ksort($cells);
+
+        return array_values($cells);
+    }
+
     /** @return array{healthy: int, paused: list<string>, coming_soon: int, interest: int} */
     private function integrations(): array
     {
@@ -142,12 +157,19 @@ final readonly class PlatformOverview
         $paused = [];
         $comingSoon = 0;
 
+        $settings = CatalogueSetting::query()->get()->keyBy('integration_id');
+
+        // Counted as on the Integrations catalog: people's tools only, switched on there (S23.6, B108).
         foreach ($this->hub->overview() as ['definition' => $definition, 'status' => $status]) {
+            if ($definition->kind !== 'integration') {
+                continue;
+            }
+
             if ($definition->launch === 'coming_soon') {
                 $comingSoon++;
             } elseif ($status->pausedAt !== null) {
                 $paused[] = $definition->name;
-            } elseif (in_array($status->mode, [IntegrationMode::Live, IntegrationMode::Sandbox, IntegrationMode::Simulator], true)) {
+            } elseif ($this->catalogue->status($definition, $settings->get($definition->id))->value === 'enabled') {
                 $healthy++;
             }
         }
@@ -159,7 +181,8 @@ final readonly class PlatformOverview
     private function payments(CarbonImmutable $now): array
     {
         $today = Order::query()->where('created_at', '>=', $now->startOfDay());
-        $paid = (clone $today)->where('status', OrderStatus::Paid);
+        // Charges paid today, whenever the order was started (S23.6, B113).
+        $paid = Order::query()->where('status', OrderStatus::Paid)->where('paid_at', '>=', $now->startOfDay());
         $started = (clone $today)->count();
         $default = collect($this->gateways->overview())->firstWhere('is_default', true);
         $run = ReconciliationRun::query()->latest('day')->latest('id')->first();

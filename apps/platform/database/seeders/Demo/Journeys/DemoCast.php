@@ -25,8 +25,9 @@ use Illuminate\Support\Str;
  *
  * Agents use the Texas REALTORS® membership simulator's addresses, so the
  * association's member sync links them and Member CE shows each CE state:
- * done, on track, behind, overdue and a first renewal. They can't sign in
- * (a random password): QA signs in as the personas only.
+ * done, on track, behind, overdue and a first renewal. They share the demo
+ * password, so QA can check the other side of a journey (Omar's to-dos after
+ * Dana's wrap-up, S23.6 B094).
  *
  * Safe to run again: each person is matched by email.
  */
@@ -132,12 +133,20 @@ final readonly class DemoCast
         return Organisation::query()->where('name', $name)->first();
     }
 
+    /** One hash of the demo password for the whole cast, so seeding stays quick. */
+    public static function password(): string
+    {
+        static $hash = null;
+
+        return $hash ??= Hash::make(config()->string('reos.demo_password'));
+    }
+
     private function person(string $name, string $domain): User
     {
         return User::query()->firstOrCreate(['email' => self::email($name, $domain)], [
             'name' => $name,
-            // Nobody signs in as the cast: a password no one knows.
-            'password' => Hash::make(Str::random(40)),
+            // The demo password, so QA can sign in as the cast too (S23.6 B094).
+            'password' => self::password(),
             'email_verified_at' => now(),
         ]);
     }

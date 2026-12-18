@@ -40,7 +40,7 @@ type Props = {
         headers: string[];
         mapping: Record<string, string>;
     } | null;
-    preview: {
+    check: {
         new: number;
         merged: number;
         skipped: number;
@@ -81,7 +81,7 @@ export default function ContactImportPage({
     fields,
     max_rows: maxRows,
     current,
-    preview,
+    check: preview,
     imports,
 }: Props) {
     const { t, i18n } = useTranslation();
