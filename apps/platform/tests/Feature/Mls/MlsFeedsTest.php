@@ -20,6 +20,7 @@ use App\Models\MlsFeed;
 use App\Models\MlsListing;
 use App\Models\MlsMember;
 use App\Models\MlsOpenHouse;
+use App\Models\OpenHouse;
 use App\Models\Organisation;
 use App\Models\User;
 use Carbon\CarbonImmutable;
@@ -29,6 +30,7 @@ use Illuminate\Http\Client\Factory;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia as Assert;
 
 uses(RefreshDatabase::class);
@@ -316,5 +318,17 @@ describe('My listings (B10.1)', function () {
 
         $this->get('/deals/listings')->assertOk()->assertInertia(fn (Assert $page) => $page->component('listings/index')
             ->where('listings.linked.0.name', 'James Miller')->has('listings.listings', 4)->where('listings.sample', true));
+    });
+
+    it('shows the agent\'s own open house for a listing, so both pages give the same day (S23.8, B193)', function () {
+        $this->actingAs($this->james)->post('/deals/listings/members', ['mls' => 'mls-har', 'member_key' => 'HAR-M1'], ['Accept' => 'application/json'])->assertOk();
+        $street = (string) MlsListing::query()->where('listing_key', 'HAR-L1')->value('street');
+        $starts = CarbonImmutable::parse('2026-11-29 14:00', 'America/Chicago')->utc();
+        OpenHouse::query()->forceCreate(['uuid' => (string) Str::uuid(), 'user_id' => $this->james->id, 'address' => $street, 'code' => 'B193TEST', 'starts_at' => $starts, 'ends_at' => $starts->addHours(2)]);
+
+        $rows = collect($this->get('/deals/listings')->assertOk()->viewData('page')['props']['listings']['listings']);
+        $row = $rows->firstWhere('address', $street);
+
+        expect($row['open_house']['starts_at'])->toBe($starts->toIso8601String());
     });
 });

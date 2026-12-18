@@ -1,5 +1,11 @@
 import { Head, Link, router } from '@inertiajs/react';
-import { ClipboardCheck, GraduationCap, Swords, Target } from 'lucide-react';
+import {
+    ClipboardCheck,
+    GraduationCap,
+    Layers,
+    Swords,
+    Target,
+} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { PageHeader } from '@/components/page-header';
 import { CoachPanel } from '@/components/practice/coach';
@@ -16,6 +22,7 @@ import { Button } from '@/components/ui/button';
 import {
     attempt as openAttempt,
     challenges as challengesPage,
+    flashcards as flashcardsPage,
     readiness as readinessPage,
     results as openResults,
     start,
@@ -61,12 +68,21 @@ export default function PracticeIndex({
                     title={t('practice.title')}
                     description={t('practice.description')}
                     actions={
-                        <Button variant="outline" asChild>
-                            <Link href={challengesPage()}>
-                                <Swords aria-hidden />
-                                {t('practice.challenges.title')}
-                            </Link>
-                        </Button>
+                        <>
+                            {/* Flashcards reachable from Practice (S23.8, B152). */}
+                            <Button variant="outline" asChild>
+                                <Link href={flashcardsPage()}>
+                                    <Layers aria-hidden />
+                                    {t('practice.flashcards.open')}
+                                </Link>
+                            </Button>
+                            <Button variant="outline" asChild>
+                                <Link href={challengesPage()}>
+                                    <Swords aria-hidden />
+                                    {t('practice.challenges.title')}
+                                </Link>
+                            </Button>
+                        </>
                     }
                 />
 

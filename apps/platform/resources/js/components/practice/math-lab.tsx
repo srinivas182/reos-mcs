@@ -1,4 +1,4 @@
-import { CircleCheck, Lightbulb, Sigma } from 'lucide-react';
+import { CircleCheck, LayoutGrid, Lightbulb, Sigma } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
@@ -257,11 +257,19 @@ export function MathLab({
                     </p>
                 ) : null}
             </section>
-            <aside className="space-y-3">
-                <Calculator />
-                <Button variant="outline" onClick={() => setProblem(null)}>
-                    {t('practice.math.choose')}
-                </Button>
+            {/* One column of equal buttons; "Choose another kind" once (S23.8, B151). */}
+            <aside className="flex flex-col gap-3 sm:w-64">
+                <Calculator triggerClassName="w-full justify-start" />
+                {solved ? null : (
+                    <Button
+                        variant="outline"
+                        className="w-full justify-start"
+                        onClick={() => setProblem(null)}
+                    >
+                        <LayoutGrid aria-hidden />
+                        {t('practice.math.choose')}
+                    </Button>
+                )}
             </aside>
         </div>
     );

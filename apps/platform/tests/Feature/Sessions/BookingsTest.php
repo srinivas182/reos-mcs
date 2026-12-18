@@ -16,6 +16,7 @@ use App\Models\User;
 use App\Models\VideoSession;
 use App\Models\VideoSessionParticipant;
 use App\Notifications\SessionRefunded;
+use App\Video\VideoSessions;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
@@ -165,4 +166,12 @@ describe('the school\'s price limit (A10.2d, decision 3)', function () {
             'timezone' => 'America/Chicago', 'price_30_cents' => 3500, 'price_60_cents' => 8000, 'active' => true,
         ])->assertUnprocessable()->assertJsonValidationErrors(['price_60_cents' => 'Your school allows at most $75.']);
     });
+});
+
+it('lists sessions set up for the student under Your sessions (S23.8, B127)', function () {
+    app(VideoSessions::class)->booked($this->nelle, $this->ana, 'Contract review', null, CarbonImmutable::now()->addDays(2), 45);
+
+    $this->actingAs($this->ana)->get('/bookings')->assertOk()
+        ->assertInertia(fn ($page) => $page->component('bookings/index')->has('upcoming', 1)
+            ->where('upcoming.0.title', 'Contract review')->where('upcoming.0.host', 'Nelle Hart')->where('upcoming.0.minutes', 45));
 });

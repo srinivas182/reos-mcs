@@ -17,6 +17,24 @@ export type LessonVideo = {
 
 export type Cue = { seconds: number; text: string };
 
+/**
+ * Cues as a WebVTT file, each shown until the next one starts (or for six
+ * seconds at the end), so the video's own caption menu has a real track.
+ */
+export function vttOf(cues: Cue[]): string {
+    const stamp = (s: number) =>
+        new Date(Math.max(0, s) * 1000).toISOString().slice(11, 23);
+    const body = cues
+        .map((cue, i) => {
+            const end = cues[i + 1]?.seconds ?? cue.seconds + 6;
+
+            return `${stamp(cue.seconds)} --> ${stamp(Math.max(end, cue.seconds + 1))}\n${cue.text}`;
+        })
+        .join('\n\n');
+
+    return `data:text/vtt;charset=utf-8,${encodeURIComponent(`WEBVTT\n\n${body}\n`)}`;
+}
+
 /** Playback speeds offered. Faster playback never adds seat time (ADR 0030). */
 export const SPEEDS = [0.75, 1, 1.25, 1.5, 1.75, 2] as const;
 
@@ -67,7 +85,15 @@ export function LessonPlayer({
 
         let destroy: (() => void) | undefined;
         const seek = () => {
-            if (startAt !== null) {
+            // A saved spot at or past the end starts from the top, so
+            // Continue never opens on a finished video (S23.8, B131).
+            if (
+                startAt !== null &&
+                !(
+                    Number.isFinite(player.duration) &&
+                    startAt >= player.duration - 5
+                )
+            ) {
                 player.currentTime = startAt;
             }
         };
@@ -135,7 +161,21 @@ export function LessonPlayer({
                             e.currentTarget.playbackRate = speed;
                         }}
                     >
-                        <track kind="captions" />
+                        {/* Named tracks, so the caption menu reads "English", not "Track 1" (S23.8). */}
+                        {(languages.length > 0 ? languages : [language]).map(
+                            (l) => (
+                                <track
+                                    key={l}
+                                    kind="captions"
+                                    srcLang={l}
+                                    label={t(`player.languages.${l}`)}
+                                    src={vttOf(
+                                        captions?.[l] ??
+                                            (l === language ? transcript : []),
+                                    )}
+                                />
+                            ),
+                        )}
                     </video>
                     <div className="flex flex-wrap items-center gap-3">
                         <Button

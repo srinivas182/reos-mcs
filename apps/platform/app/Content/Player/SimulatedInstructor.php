@@ -44,6 +44,11 @@ final class SimulatedInstructor
         $options = [$right];
 
         foreach (array_slice($passages, 1) as $passage) {
+            // Only other lessons' lines: another line from this lesson would be
+            // a second right answer marked wrong (S23.8, B138).
+            if ($passage['lesson'] === $passages[0]['lesson']) {
+                continue;
+            }
             $sentence = self::sentences($passage['text'], 1);
             if ($sentence !== $right && ! in_array($sentence, $options, true) && count($options) < 3) {
                 $options[] = $sentence;

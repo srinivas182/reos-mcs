@@ -60,8 +60,10 @@ describe('Interrupt and ask (Sprint 8 wrap-up)', function () {
             ->and($answer->json('sources.0.lesson'))->toBe('Agency basics')
             ->and(DB::table('ai_credit_uses')->where('feature', 'lesson_ask')->sum('credits'))->toBe(0);
 
-        $this->postJson("/learn/lessons/{$lesson->id}/ask", ['question' => 'IABS form given', 'mode' => 'quiz'])->assertOk()
-            ->assertJsonPath('quiz.correct', 0)->assertJsonPath('quiz.options.0', fn (string $o) => str_contains($o, 'substantive contact'));
+        $this->postJson("/learn/lessons/{$lesson->id}/ask", ['question' => 'IABS form license holder intermediary consent', 'mode' => 'quiz'])->assertOk()
+            ->assertJsonPath('quiz.correct', 0)->assertJsonPath('quiz.options.0', fn (string $o) => str_contains($o, 'substantive contact'))
+            // No other line from the same lesson as a wrong answer (S23.8, B138).
+            ->assertJsonPath('quiz.options', fn (array $o) => ! in_array('An intermediary needs written consent from both parties.', $o, true));
     });
 
     it('says when the course doesn\'t cover it, and never answers from another course', function () {

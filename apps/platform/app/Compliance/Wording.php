@@ -23,11 +23,15 @@ final class Wording
 {
     /** Wording about who should live there, with words about the home instead. */
     public const FAIR_HOUSING = [
+        // Longer phrases first, so "perfect for young families" goes as a whole (S23.8, B200).
+        'perfect for young families' => 'roomy layout', 'ideal for young families' => 'roomy layout', 'great for young families' => 'roomy layout',
+        'young families' => 'a roomy layout', 'great for families' => 'roomy layout', 'perfect for kids' => 'big backyard',
         'perfect for families' => 'roomy layout', 'family-friendly' => 'welcoming', 'family friendly' => 'welcoming', 'ideal for families' => 'roomy layout',
         'great for kids' => 'big backyard', 'no children' => '', 'no kids' => '', 'adults only' => '', 'perfect for couples' => 'inviting home',
         'ideal for singles' => 'easy-care home', 'bachelor pad' => 'stylish home', 'empty nesters' => 'easy-care living', 'exclusive neighborhood' => 'established neighborhood',
         'safe neighborhood' => 'quiet street', 'walking distance to church' => 'close to local amenities', 'christian' => '', 'no section 8' => '',
         // Spanish (B13.1, completed in A21.3): the same preferences, in the words Texas agents use.
+        'perfecta para familias jóvenes' => 'con distribución amplia', 'ideal para familias jóvenes' => 'con distribución amplia', 'familias jóvenes' => 'distribución amplia',
         'perfecta para familias' => 'con distribución amplia', 'perfecto para familias' => 'con distribución amplia', 'ideal para familias' => 'con distribución amplia',
         'ideal para niños' => 'con patio amplio', 'perfecta para niños' => 'con patio amplio', 'perfecto para niños' => 'con patio amplio',
         'sin niños' => '', 'no se aceptan niños' => '', 'solo adultos' => '', 'solo para adultos' => '',
@@ -69,7 +73,7 @@ final class Wording
      */
     public const UNCLEAR = [
         'walking distance', 'exclusive', 'private community', 'perfect for', 'ideal for', 'great for', 'mature', 'senior', 'seniors', 'student',
-        'students', 'young professionals', 'young families', 'retirees', 'handicap', 'able-bodied', 'master bedroom',
+        'students', 'young professionals', 'retirees', 'handicap', 'able-bodied', 'master bedroom',
         'perfecto para', 'perfecta para', 'ideal para', 'exclusivo', 'exclusiva', 'a poca distancia', 'a pasos de', 'comunidad privada',
         'personas mayores', 'tercera edad', 'estudiantes', 'jóvenes profesionales', 'jubilados', 'discapacitados',
     ];

@@ -28931,7 +28931,7 @@ export interface operations {
                                 team: string | null;
                                 goal: string;
                                 last_active: string | null;
-                                signals: ("quiet" | "no_deal" | "ce_behind" | "plan_behind" | "deadline_missed" | "new")[];
+                                signals: ("licence_expired" | "quiet" | "no_deal" | "ce_behind" | "plan_behind" | "deadline_missed" | "new")[];
                                 deals: {
                                     active: number;
                                     under_contract: number;
@@ -28988,7 +28988,7 @@ export interface operations {
                                 team: string | null;
                                 goal: string;
                                 last_active: string | null;
-                                signals: ("quiet" | "no_deal" | "ce_behind" | "plan_behind" | "deadline_missed" | "new")[];
+                                signals: ("licence_expired" | "quiet" | "no_deal" | "ce_behind" | "plan_behind" | "deadline_missed" | "new")[];
                                 deals: {
                                     active: number;
                                     under_contract: number;
@@ -29076,7 +29076,7 @@ export interface operations {
                                 team: string | null;
                                 goal: string;
                                 last_active: string | null;
-                                signals: ("quiet" | "no_deal" | "ce_behind" | "plan_behind" | "deadline_missed" | "new")[];
+                                signals: ("licence_expired" | "quiet" | "no_deal" | "ce_behind" | "plan_behind" | "deadline_missed" | "new")[];
                                 deals: {
                                     active: number;
                                     under_contract: number;
@@ -29144,7 +29144,7 @@ export interface operations {
                                 team: string | null;
                                 goal: string;
                                 last_active: string | null;
-                                signals: ("quiet" | "no_deal" | "ce_behind" | "plan_behind" | "deadline_missed" | "new")[];
+                                signals: ("licence_expired" | "quiet" | "no_deal" | "ce_behind" | "plan_behind" | "deadline_missed" | "new")[];
                                 deals: {
                                     active: number;
                                     under_contract: number;

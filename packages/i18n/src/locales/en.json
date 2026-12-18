@@ -134,7 +134,8 @@
       "trust": "Trust and safety"
     },
     "sessionHours": "Session hours and prices",
-    "skipToTopBar": "Skip to the top bar and page"
+    "skipToTopBar": "Skip to the top bar and page",
+    "lessonSuggestions": "Matching lessons"
   },
   "tour": {
     "stepOf": "Step {{step}} of {{total}}",
@@ -1553,7 +1554,10 @@
       "send": "Send message",
       "sent": "Thank you. We will reply by email.",
       "privacy": "We use your details only to reply to you.",
-      "trap": "Leave this empty"
+      "trap": "Leave this empty",
+      "errors": {
+        "phone": "Enter a 10-digit US phone number, such as (713) 555-0188."
+      }
     },
     "errors": {
       "blocks": "The page's sections could not be read. Reload and try again.",
@@ -3864,7 +3868,9 @@
       "body": "{{title}} was deleted there after you changed it in RealPod. Your version is kept until {{date}}.",
       "bringBack": "Bring it back"
     },
-    "timesIn": "Times are in {{zone}}, the time zone of your calendar."
+    "timesIn": "Times are in {{zone}}, the time zone of your calendar.",
+    "endBeforeStart": "The end is before the start. Choose a later end time.",
+    "endsNextDay": "Ends the next day, {{date}}."
   },
   "voice": {
     "hold": "Hold to add a to-do",
@@ -7875,7 +7881,8 @@
       "saved": "Saved to your flashcards.",
       "offline": "Offline: your reviews are saved on this phone and sync when you're back online.",
       "pending_one": "{{count}} review to sync",
-      "pending_other": "{{count}} reviews to sync"
+      "pending_other": "{{count}} reviews to sync",
+      "open": "Flashcards"
     },
     "speed": {
       "title": "Speed round",
@@ -8315,7 +8322,12 @@
     "listings": "My listings",
     "date": "{{name}}, {{date}}",
     "ago_one": "{{count}} day ago",
-    "ago_other": "{{count}} days ago"
+    "ago_other": "{{count}} days ago",
+    "commissionHint": {
+      "empty": "Dollars, or a rate such as 3%.",
+      "needPrice": "Add the price to work out a rate.",
+      "amount": "Saved as {{amount}}."
+    }
   },
   "bookings": {
     "title": "Book an instructor",
@@ -8411,6 +8423,10 @@
         "points": "Paid with {{points}} points",
         "free": "Free (your mentor)"
       }
+    },
+    "upcoming": {
+      "with": "{{title}} with {{host}}",
+      "open": "Open session"
     }
   },
   "classes": {
@@ -11868,7 +11884,9 @@
       "expires": "Expires {{date}}",
       "none": "TREC lists no agents under your brokerage yet",
       "noneHint": "The roster refreshes every night from TREC's records.",
-      "notVerified": "Verify your brokerage with TREC to see your roster."
+      "notVerified": "Verify your brokerage with TREC to see your roster.",
+      "expired": "Expired {{date}}",
+      "licenceExpired": "License expired: can't practice until renewed"
     },
     "seats": {
       "title": "Seats and who pays",
@@ -12067,7 +12085,8 @@
         "plan_behind": "Plan behind",
         "deadline_missed": "Missed a deadline",
         "new": "New agent",
-        "neverActive": "Not active yet"
+        "neverActive": "Not active yet",
+        "licence_expired": "License expired"
       },
       "reasons": {
         "date_soon": "Key date within 72 hours",

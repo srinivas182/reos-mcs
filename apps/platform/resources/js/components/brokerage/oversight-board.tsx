@@ -59,6 +59,8 @@ export function SignalList({
     const { t } = useTranslation();
     const label = (s: OversightSignal): string => {
         switch (s) {
+            case 'licence_expired':
+                return t('brokerage.oversight.signals.licence_expired');
             case 'quiet':
                 // The real number of days, or that they haven't started (S23.4, B055).
                 if (lastActive === null) {

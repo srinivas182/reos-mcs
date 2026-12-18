@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
     blankForm,
+    endState,
     eventWhen,
     formFromEvent,
     isoToZoned,
     payload,
+    shiftedEnd,
     zonedToIso,
 } from '@/lib/calendar';
 import { calendarEvent } from '@/components/calendar-fixtures';
@@ -82,6 +84,19 @@ describe('calendar times (B4.1)', () => {
         expect(payload(form, HOUSTON, false).ends_at).toBe(
             '2026-11-25T06:30:00.000Z',
         );
+    });
+
+    it('moves the end with the start and keeps the length (B180)', () => {
+        expect(shiftedEnd('14:00', '15:00', '10:00')).toBe('11:00');
+        expect(shiftedEnd('14:00', '14:00', '10:00')).toBe('11:00');
+        expect(shiftedEnd('14:00', '16:00', '23:00')).toBe('23:59');
+    });
+
+    it('tells a slip from an overnight end (B179)', () => {
+        expect(endState('10:00', '11:00')).toBe('same');
+        expect(endState('23:00', '00:30')).toBe('overnight');
+        expect(endState('10:00', '09:00')).toBe('before');
+        expect(endState('10:00', '10:00')).toBe('before');
     });
 
     it("writes when in the reader's language", () => {

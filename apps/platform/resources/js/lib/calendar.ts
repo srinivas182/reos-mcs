@@ -265,6 +265,50 @@ export function payload(
     };
 }
 
+function minutes(time: string): number {
+    const [h, m] = time.split(':').map(Number);
+
+    return (h ?? 0) * 60 + (m ?? 0);
+}
+
+function clock(total: number): string {
+    const m = Math.min(Math.max(total, 0), 23 * 60 + 59);
+
+    return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+}
+
+/**
+ * The end after the start moves: it keeps the length the appointment had
+ * (an hour when it had none), so changing the start never leaves the end
+ * behind it (S23.8, B180).
+ */
+export function shiftedEnd(
+    start: string,
+    end: string,
+    newStart: string,
+): string {
+    const length = minutes(end) - minutes(start);
+
+    return clock(minutes(newStart) + (length > 0 ? length : 60));
+}
+
+/**
+ * How the end reads against the start: the same day, after midnight (an end
+ * up to 12 hours past the start), or a mistake (longer, such as 10:00 to
+ * 9:00), which the form won't save (S23.8, B179).
+ */
+export function endState(
+    start: string,
+    end: string,
+): 'same' | 'overnight' | 'before' {
+    const length = minutes(end) - minutes(start);
+    if (length > 0) {
+        return 'same';
+    }
+
+    return length + 24 * 60 <= 12 * 60 ? 'overnight' : 'before';
+}
+
 export function nextDay(date: string): string {
     const day = new Date(`${date}T00:00:00Z`);
     day.setUTCDate(day.getUTCDate() + 1);

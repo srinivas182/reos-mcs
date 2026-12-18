@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { showPhone } from '@/lib/phone';
 import { timeAgo } from '@/lib/time-ago';
 import { undoToast } from '@/lib/undo-toast';
 import {
@@ -181,7 +182,13 @@ export function ContactPanel({ panel, onClose }: Props) {
                             </dt>
                             {contact.phones.map((number) => (
                                 <dd key={number} className="tabular-nums">
-                                    {number}
+                                    {/* (713) 555-0188, not +17135550188 (S23.8, B183). */}
+                                    <a
+                                        href={`tel:${number}`}
+                                        className="underline-offset-4 hover:underline"
+                                    >
+                                        {showPhone(number)}
+                                    </a>
                                 </dd>
                             ))}
                         </div>

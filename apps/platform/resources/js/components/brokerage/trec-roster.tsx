@@ -211,18 +211,48 @@ export function TrecRoster({
                                         number: a.licence,
                                     })}
                                     {a.expires_on
-                                        ? ` · ${t('brokerage.roster.expires', { date: day(a.expires_on) })}`
+                                        ? ` · ${
+                                              expired(a.expires_on)
+                                                  ? t(
+                                                        'brokerage.roster.expired',
+                                                        {
+                                                            date: day(
+                                                                a.expires_on,
+                                                            ),
+                                                        },
+                                                    )
+                                                  : t(
+                                                        'brokerage.roster.expires',
+                                                        {
+                                                            date: day(
+                                                                a.expires_on,
+                                                            ),
+                                                        },
+                                                    )
+                                          }`
                                         : ''}
                                     {a.contact ? ` · ${a.contact}` : ''}
                                 </span>
                             </span>
-                            <span className="text-sm font-medium">
-                                {t(`brokerage.roster.states.${a.state}`)}
-                            </span>
+                            {a.expires_on && expired(a.expires_on) ? (
+                                // An expired licence is called out (S23.8, B216).
+                                <span className="rounded-full bg-reos-tone-warning-bg px-3 py-1 text-sm font-medium text-reos-tone-warning-fg">
+                                    {t('brokerage.roster.licenceExpired')}
+                                </span>
+                            ) : (
+                                <span className="text-sm font-medium">
+                                    {t(`brokerage.roster.states.${a.state}`)}
+                                </span>
+                            )}
                         </li>
                     ))}
                 </ul>
             )}
         </section>
     );
+}
+
+/** A licence whose expiry day has passed. */
+function expired(day: string): boolean {
+    return day < new Date().toISOString().slice(0, 10);
 }
