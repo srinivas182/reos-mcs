@@ -11009,7 +11009,10 @@
       "alreadyPaid": "Este estado de cuenta ya está pagado.",
       "oldCampaign": "Una campaña que se eliminó",
       "mentor": "Un mentor"
-    }
+    },
+    "howPoints": "Consejo: gana los puntos de una meta cuando la completa entera hoy.",
+    "goalToGo": "Complete {{left}} más hoy para ganar {{count}} puntos",
+    "goalEarned": "Hecho: ganó {{count}} puntos"
   },
   "feedback": {
     "title": "Opiniones de agentes",

@@ -69,6 +69,9 @@ export function DailyGoalsCard({
                     {t('rewards.bestStreak', { count: today.best_streak })}
                 </p>
             ) : null}
+            <p className="text-base text-muted-foreground">
+                {t('rewards.howPoints')}
+            </p>
             <ul className="grid gap-3 md:grid-cols-2">
                 {today.goals.map((g) => (
                     <li
@@ -87,6 +90,24 @@ export function DailyGoalsCard({
                                     done: g.done,
                                     target: g.target,
                                 })}
+                            </p>
+                            {/* Points come for the whole goal, so say what's left to earn them (S23.6, B037). */}
+                            <p
+                                className={cn(
+                                    'text-sm',
+                                    g.met
+                                        ? 'text-reos-tone-success-fg'
+                                        : 'text-muted-foreground',
+                                )}
+                            >
+                                {g.met
+                                    ? t('rewards.goalEarned', {
+                                          count: g.points + g.bonus,
+                                      })
+                                    : t('rewards.goalToGo', {
+                                          left: Math.max(1, g.target - g.done),
+                                          count: g.points + g.bonus,
+                                      })}
                             </p>
                         </div>
                         <div className="flex flex-col items-end gap-1">
