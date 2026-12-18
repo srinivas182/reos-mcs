@@ -29,6 +29,13 @@ export const Today: Story = {
         const canvas = within(canvasElement);
         await expect(canvas.getByText('4-day streak')).toBeInTheDocument();
         await expect(canvas.getByText('+25 bonus')).toBeInTheDocument();
+        // What's left to earn a goal's points, and what a finished one earned (S23.6, B037).
+        await expect(
+            canvas.getByText('Finish 2 more today to earn 15 points'),
+        ).toBeInTheDocument();
+        await expect(
+            canvas.getByText('Done: 50 points earned'),
+        ).toBeInTheDocument();
         await userEvent.click(
             canvas.getByRole('button', { name: 'Share my streak' }),
         );

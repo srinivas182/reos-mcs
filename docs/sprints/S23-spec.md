@@ -389,3 +389,8 @@ These are web screens with the existing shell and page header. The mobile journe
 - **HQ:** Overview, States, Plans and pricing.
 - **Public:** open-house page.
 All are existing web screens in the shell; the mobile CE wallet gains the new status.
+
+### S23.6b Goal tips (B037)
+- **Decision (Srini, 18 December):** points stay per whole goal. Each goal now says what's left to earn its points ("Finish 2 more today to earn 15 points") or what it earned ("Done: 50 points earned"). A tip above the goals explains the rule.
+- **Tests:** the Daily goals story checks both lines.
+- **Journey screen:** Goals and rewards (screen 111).

@@ -11009,7 +11009,10 @@
       "alreadyPaid": "This statement is already paid.",
       "oldCampaign": "A campaign that was removed",
       "mentor": "A mentor"
-    }
+    },
+    "howPoints": "Tip: you earn a goal’s points when you finish the whole goal today.",
+    "goalToGo": "Finish {{left}} more today to earn {{count}} points",
+    "goalEarned": "Done: {{count}} points earned"
   },
   "feedback": {
     "title": "Feedback from agents",
