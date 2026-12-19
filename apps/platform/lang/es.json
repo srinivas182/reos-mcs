@@ -10689,6 +10689,7 @@
     "tenants.audit.actions.state.prepared": "Empezó a preparar un estado",
     "tenants.audit.actions.state.status_changed": "Cambió el estado de lanzamiento de un estado",
     "tenants.audit.actions.study_group.created": "Creó un grupo de estudio de clase",
+    "tenants.audit.actions.study_group.invited": "Invitó a estudiantes a un grupo de estudio de la clase",
     "tenants.audit.actions.support.approved": "Aprobó el acceso de soporte",
     "tenants.audit.actions.support.declined": "Rechazó el acceso de soporte",
     "tenants.audit.actions.support.ended": "Terminó el acceso de soporte",

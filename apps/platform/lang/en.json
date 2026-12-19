@@ -10689,6 +10689,7 @@
     "tenants.audit.actions.state.prepared": "Started preparing a state",
     "tenants.audit.actions.state.status_changed": "Changed a state's status",
     "tenants.audit.actions.study_group.created": "Made a class study group",
+    "tenants.audit.actions.study_group.invited": "Invited students to a class study group",
     "tenants.audit.actions.support.approved": "Approved support sign-in",
     "tenants.audit.actions.support.declined": "Declined support sign-in",
     "tenants.audit.actions.support.ended": "Support access ended",
