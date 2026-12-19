@@ -1,6 +1,8 @@
 import { Form, Head } from '@inertiajs/react';
-import { Users } from 'lucide-react';
+import { Copy, Send, Users } from 'lucide-react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
 import { EmptyState } from '@/components/empty-state';
 import InputError from '@/components/input-error';
 import { PageHeader } from '@/components/page-header';
@@ -8,7 +10,8 @@ import type { WeeklyReport } from '@/components/practice/types';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { store as storeGroup } from '@/routes/school/groups';
+import { copyText } from '@/lib/copy-text';
+import { invite, store as storeGroup } from '@/routes/school/groups';
 
 type Row = {
     id: number;
@@ -29,6 +32,8 @@ type ClassGroup = {
     link: string;
 };
 
+type Student = { id: number; name: string };
+
 /**
  * Students (school admin web, A9.2e): the weekly reports candidates have
  * shared with the school; and (A9.3c) class study groups with their invite
@@ -37,9 +42,11 @@ type ClassGroup = {
 export default function StudentsPage({
     reports,
     groups = [],
+    students = [],
 }: {
     reports: Row[];
     groups?: ClassGroup[];
+    students?: Student[];
 }) {
     const { t, i18n } = useTranslation();
 
@@ -170,23 +177,139 @@ export default function StudentsPage({
                     ) : (
                         <ul className="divide-y divide-border">
                             {groups.map((g) => (
-                                <li key={g.id} className="space-y-1 py-3">
-                                    <p className="font-semibold">{g.name}</p>
-                                    <p className="text-body text-muted-foreground">
-                                        {t('practice.groups.members', {
-                                            count: g.members,
-                                            max: g.max,
-                                        })}
-                                    </p>
-                                    <p className="text-sm break-all text-muted-foreground">
-                                        {g.link}
-                                    </p>
-                                </li>
+                                <ClassGroupRow
+                                    key={g.id}
+                                    group={g}
+                                    students={students}
+                                />
                             ))}
                         </ul>
                     )}
                 </section>
             </div>
         </>
+    );
+}
+
+/**
+ * One class group (A9.3c, B233): its size, the invite link with Copy, and
+ * Invite students, which sends the link to the students picked. Joining
+ * stays each student's choice.
+ */
+function ClassGroupRow({
+    group,
+    students,
+}: {
+    group: ClassGroup;
+    students: Student[];
+}) {
+    const { t } = useTranslation();
+    const [open, setOpen] = useState(false);
+    const [picked, setPicked] = useState<number[]>([]);
+
+    const toggle = (id: number) =>
+        setPicked((now) =>
+            now.includes(id) ? now.filter((x) => x !== id) : [...now, id],
+        );
+
+    return (
+        <li className="space-y-3 py-4">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="min-w-0 space-y-1">
+                    <p className="font-semibold">{group.name}</p>
+                    <p className="text-body text-muted-foreground">
+                        {t('practice.groups.members', {
+                            count: group.members,
+                            max: group.max,
+                        })}
+                    </p>
+                    <a
+                        href={group.link}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={t('practice.groups.inviteLink', {
+                            name: group.name,
+                        })}
+                        className="text-sm break-all text-primary underline-offset-4 hover:underline"
+                    >
+                        {group.link}
+                    </a>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                    <Button
+                        variant="outline"
+                        onClick={() =>
+                            void copyText(group.link).then(() =>
+                                toast.success(t('practice.groups.copied')),
+                            )
+                        }
+                    >
+                        <Copy aria-hidden />
+                        {t('practice.groups.copy')}
+                    </Button>
+                    <Button
+                        variant="outline"
+                        aria-expanded={open}
+                        onClick={() => setOpen((v) => !v)}
+                    >
+                        <Send aria-hidden />
+                        {t('practice.groups.inviteStudents')}
+                    </Button>
+                </div>
+            </div>
+            {open ? (
+                students.length === 0 ? (
+                    <p className="text-body text-muted-foreground">
+                        {t('practice.groups.noStudents')}
+                    </p>
+                ) : (
+                    <Form
+                        {...invite.form(group.id)}
+                        options={{ preserveScroll: true }}
+                        onSuccess={() => {
+                            setPicked([]);
+                            setOpen(false);
+                        }}
+                        className="space-y-3 rounded-reos-md border border-border p-4"
+                    >
+                        {({ processing, errors }) => (
+                            <fieldset className="space-y-3">
+                                <legend className="text-body text-muted-foreground">
+                                    {t('practice.groups.inviteHelp')}
+                                </legend>
+                                <ul className="grid gap-2 sm:grid-cols-2">
+                                    {students.map((s) => (
+                                        <li key={s.id}>
+                                            <label className="flex min-h-touch items-center gap-3">
+                                                <input
+                                                    type="checkbox"
+                                                    name="user_ids[]"
+                                                    value={s.id}
+                                                    checked={picked.includes(
+                                                        s.id,
+                                                    )}
+                                                    onChange={() =>
+                                                        toggle(s.id)
+                                                    }
+                                                    className="size-5 accent-primary"
+                                                />
+                                                {s.name}
+                                            </label>
+                                        </li>
+                                    ))}
+                                </ul>
+                                <InputError message={errors.user_ids} />
+                                <Button
+                                    type="submit"
+                                    disabled={processing || picked.length === 0}
+                                >
+                                    {t('practice.groups.sendInvites')}
+                                </Button>
+                            </fieldset>
+                        )}
+                    </Form>
+                )
+            ) : null}
+        </li>
     );
 }

@@ -18,6 +18,7 @@ use App\Services\Audit\AuditLogger;
 use App\Services\Authorization\Memberships;
 use App\Services\Privacy\Consents;
 use App\Sessions\SessionBookings;
+use App\Support\TexasCities;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -47,6 +48,11 @@ final readonly class BrokerOffers
 
         if ($on && ($city === null || trim($city) === '')) {
             throw ValidationException::withMessages(['city' => __('licence.offers.errors.city')]);
+        }
+
+        // Texas: a city from the list, so brokerages can match on it (S23.11).
+        if ($on && $journey->state_code === 'TX') {
+            $city = TexasCities::match($city) ?? throw ValidationException::withMessages(['city' => __('licence.offers.errors.texasCity')]);
         }
 
         $journey->forceFill(['offers_opt_in' => $on, 'offers_city' => $on ? trim((string) $city) : $journey->offers_city, 'offers_opted_at' => $on ? now() : null])->save();

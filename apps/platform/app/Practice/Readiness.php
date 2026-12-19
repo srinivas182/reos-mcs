@@ -124,7 +124,8 @@ final readonly class Readiness
             'booking' => $this->booking($user, $portions),
             'topics' => $topics,
             'gain' => $this->gain($user, $tally['topics'], $portions, $now['weakest']),
-            'computed_on' => ReadinessSnapshot::query()->where('user_id', $user->id)->latest('day')->first()?->day->toDateString(),
+            // Worked out now, from every answer so far: today's date, not the last nightly snapshot (S23.11).
+            'computed_on' => StudyPlans::today()->toDateString(),
         ];
     }
 

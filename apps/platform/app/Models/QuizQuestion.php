@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Content\Ai\SimulatedLessonWriter;
 use App\Enums\QuizTopic;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
@@ -35,13 +36,16 @@ final class QuizQuestion extends Model
     protected $fillable = ['state_code', 'topic', 'content', 'correct_option', 'source', 'is_sample', 'in_free_quiz', 'organisation_id', 'course_id', 'review_item_id', 'difficulty', 'portion', 'retired_at', 'key', 'in_diagnostic'];
 
     /**
-     * The question in one language (English if that language is missing).
+     * The question in one language: English if that language is missing, or
+     * is only the demo writer's stand-in Spanish (S23.11, B067).
      *
      * @return array{question: string, options: list<string>, explanation: string}
      */
     public function in(string $locale): array
     {
-        return $this->content[$locale] ?? $this->content['en'];
+        $content = $this->content[$locale] ?? null;
+
+        return $content === null || SimulatedLessonWriter::isPlaceholder($content['question']) ? $this->content['en'] : $content;
     }
 
     /** @return array<string, string> */

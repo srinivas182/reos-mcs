@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 
 /**
@@ -18,6 +19,7 @@ use Illuminate\Support\Carbon;
  * @property int $lessons_total
  * @property int $percent
  * @property Carbon|null $completed_at
+ * @property-read Course|null $course
  */
 final class CourseProgress extends Model
 {
@@ -28,5 +30,11 @@ final class CourseProgress extends Model
     protected function casts(): array
     {
         return ['completed_at' => 'datetime', 'counted_seconds' => 'integer', 'lessons_done' => 'integer', 'lessons_total' => 'integer', 'percent' => 'integer'];
+    }
+
+    /** @return BelongsTo<Course, $this> */
+    public function course(): BelongsTo
+    {
+        return $this->belongsTo(Course::class);
     }
 }

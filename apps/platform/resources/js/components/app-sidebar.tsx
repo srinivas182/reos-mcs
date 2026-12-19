@@ -1,6 +1,6 @@
 import { Link, usePage } from '@inertiajs/react';
 import { ChevronDown } from 'lucide-react';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
     Sidebar,
@@ -10,6 +10,7 @@ import {
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
+    useSidebar,
 } from '@/components/ui/sidebar';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import {
@@ -27,7 +28,15 @@ import { dashboard } from '@/routes';
  */
 export function AppSidebar() {
     const { t } = useTranslation();
-    const { auth, messages, sessions } = usePage().props;
+    const { props, url } = usePage();
+    const { auth, messages, sessions } = props;
+    const { setOpenMobile } = useSidebar();
+
+    // On a phone the menu is a sheet over the page: close it once a link is
+    // followed, so the new page shows (S23.11, Usha 16).
+    useEffect(() => {
+        setOpenMobile(false);
+    }, [url, setOpenMobile]);
     const { isCurrentOrParentUrl } = useCurrentUrl();
     const current = activeMembership(auth.roles);
     const items = roleNavigation(current?.role ?? null, {

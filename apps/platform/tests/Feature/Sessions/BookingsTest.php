@@ -144,6 +144,11 @@ describe('booking a session (A10.2a, the done-when)', function () {
         $this->actingAs($this->ana)->putJson('/api/v1/bookings/offer', ['languages' => ['en'], 'topics' => [], 'hours' => [], 'timezone' => 'America/Chicago', 'price_30_cents' => 0, 'price_60_cents' => 0, 'active' => true])->assertForbidden();
         $this->actingAs($this->nelle)->putJson('/api/v1/bookings/offer', ['languages' => ['en'], 'topics' => [], 'hours' => ['mon' => [['13:15', '12:00']]], 'timezone' => 'America/Chicago', 'price_30_cents' => 0, 'price_60_cents' => 0, 'active' => true])
             ->assertUnprocessable()->assertJsonValidationErrors('hours');
+
+        // The browser's old name for India is kept under its current name (S23.11, B090).
+        $this->putJson('/api/v1/bookings/offer', ['languages' => ['en'], 'topics' => [], 'hours' => ['mon' => [['13:00', '17:00']]], 'timezone' => 'Asia/Calcutta', 'price_30_cents' => 0, 'price_60_cents' => 0, 'active' => true])
+            ->assertOk();
+        expect(SessionOffer::query()->where('user_id', $this->nelle->id)->sole()->timezone)->toBe('Asia/Kolkata');
     });
 });
 

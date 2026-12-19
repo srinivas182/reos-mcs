@@ -63,7 +63,7 @@ export const Blocked: StoryObj<typeof MadePostEditor> = {
         const canvas = within(canvasElement);
         const box = canvas.getByLabelText('Caption');
         await userEvent.type(box, ' Call me to sell your home!');
-        await userEvent.click(canvas.getByRole('button', { name: 'Check' }));
+        await userEvent.click(canvas.getByRole('button', { name: 'Preview' }));
         await expect(
             await canvas.findByText(
                 '"call me" offers real estate services before your license is active (Tex. Occ. Code §1101.351).',

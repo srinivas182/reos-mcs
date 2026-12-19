@@ -7,6 +7,7 @@ namespace App\Practice;
 use App\Content\Learning\Learning;
 use App\Models\Lesson;
 use App\Models\LessonProgress;
+use App\Models\LicenceJourney;
 use App\Models\StudyPlan;
 use App\Models\StudyTask;
 use App\Models\TestAttempt;
@@ -20,7 +21,7 @@ use Carbon\CarbonImmutable;
  * minutes the person chose (the diagnostic day aside), each with why.
  *
  * @phpstan-type Task array{id: int, kind: 'diagnostic'|'lesson'|'practice'|'review', why: 'next'|'weak'|'review'|'catch_up'|'baseline', minutes: int, done: bool, day: string, lesson: array{id: int, title: string, course: string}|null, topic: string|null}
- * @phpstan-type Today array{readiness: int|null, portions: array{national: int|null, state: int|null}, ready_to_book: bool, topics: array<string, int|null>, weakest: list<string>, exam_on: string, days_to_exam: int, streak: int, minutes_per_day: int, reminder_time: string|null, diagnostic_done: bool, continue: array{lesson_id: int, title: string, course: string, position: int}|null, tasks: list<Task>, behind_minutes: int, plan: array{id: int, reason: string, built_at: string|null}}
+ * @phpstan-type Today array{readiness: int|null, portions: array{national: int|null, state: int|null}, ready_to_book: bool, topics: array<string, int|null>, weakest: list<string>, exam_on: string, days_to_exam: int, exam_booked: bool, streak: int, minutes_per_day: int, reminder_time: string|null, diagnostic_done: bool, continue: array{lesson_id: int, title: string, course: string, position: int}|null, tasks: list<Task>, behind_minutes: int, plan: array{id: int, reason: string, built_at: string|null}}
  */
 final readonly class CandidateToday
 {
@@ -42,6 +43,8 @@ final readonly class CandidateToday
             'weakest' => $readiness['weakest'],
             'exam_on' => $plan->exam_on->toDateString(),
             'days_to_exam' => max(0, (int) $today->diffInDays(CarbonImmutable::parse($plan->exam_on->toDateString(), StudyPlans::TIMEZONE), false)),
+            // Booked on the License journey, or estimated from the month chosen at sign-up (S23.11).
+            'exam_booked' => LicenceJourney::query()->where('user_id', $user->id)->whereNotNull('exam_on')->exists(),
             'streak' => $this->readiness->streak($user, $today),
             'minutes_per_day' => $plan->minutes_per_day,
             'reminder_time' => $user->reminder_time === null ? null : substr($user->reminder_time, 0, 5),

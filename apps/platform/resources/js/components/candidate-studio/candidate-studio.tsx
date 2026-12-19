@@ -1,4 +1,4 @@
-import { Copy, Download, PartyPopper, Send, ShieldCheck } from 'lucide-react';
+import { Copy, Download, PartyPopper, Send, Eye } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { EmptyState } from '@/components/empty-state';
@@ -172,9 +172,29 @@ export function MadePostEditor({
             </div>
             <div aria-live="polite">
                 {result?.ok ? (
-                    <p className="text-base text-reos-tone-success-fg">
-                        {t('studio.candidate.ok')}
-                    </p>
+                    <div className="space-y-3">
+                        <p className="text-base text-reos-tone-success-fg">
+                            {t('studio.candidate.ok')}
+                        </p>
+                        {/* The post as people will see it (S23.11, Usha's enhancement 1). */}
+                        <figure
+                            aria-label={t('studio.candidate.previewLabel')}
+                            className="max-w-md overflow-hidden rounded-reos-lg border border-border bg-background"
+                        >
+                            {image?.url ? (
+                                <img
+                                    src={image.url}
+                                    alt={t('studio.candidate.design', {
+                                        n: design + 1,
+                                    })}
+                                    className="aspect-square w-full object-cover"
+                                />
+                            ) : null}
+                            <figcaption className="p-4 text-base whitespace-pre-line">
+                                {text}
+                            </figcaption>
+                        </figure>
+                    </div>
                 ) : null}
                 {result && !result.ok ? (
                     <ul className="space-y-1 rounded-reos-md bg-reos-tone-danger-bg p-3 text-base text-reos-tone-danger-fg">
@@ -195,8 +215,8 @@ export function MadePostEditor({
                     disabled={busy}
                     onClick={() => void onCheck(text).then(setResult)}
                 >
-                    <ShieldCheck aria-hidden />
-                    {t('studio.candidate.check')}
+                    <Eye aria-hidden />
+                    {t('studio.candidate.preview')}
                 </Button>
                 {targets.length > 0 ? (
                     <Button

@@ -172,6 +172,9 @@ final readonly class Announcements
                 $recipient->forceFill(['read_at' => now()])->save();
             }
         });
+
+        // Its bell notification is read too (S23.11, Usha 13).
+        $user->unreadNotifications()->where('type', NewAnnouncement::class)->where('data', 'like', '%"announcement":"'.$uuid.'"%')->update(['read_at' => now()]);
     }
 
     /**

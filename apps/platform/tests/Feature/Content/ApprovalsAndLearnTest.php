@@ -165,6 +165,12 @@ describe('learn (A5.3b)', function () {
         $agent = User::factory()->withRole(Role::Agent)->create();
         $this->actingAs($agent)->get('/learn')->assertInertia(fn (Assert $page) => $page
             ->where('courses', fn ($courses) => collect($courses)->pluck('title')->all() === ['Contracts for new agents']));
+
+        // Search finds only the courses the role learns from (S23.11, Usha 18).
+        $this->get('/learn?q=agency')->assertInertia(fn (Assert $page) => $page
+            ->where('search.results', fn ($results) => ! collect($results)->contains(fn ($r) => str_contains((string) ($r['course'] ?? $r['course_title'] ?? ''), 'Principles'))));
+        $this->actingAs($this->candidate)->get('/learn?q=agency')->assertInertia(fn (Assert $page) => $page
+            ->where('search.results', fn ($results) => collect($results)->isNotEmpty()));
     });
 
     it('is for people who learn', function () {

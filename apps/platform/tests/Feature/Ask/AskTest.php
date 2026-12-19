@@ -114,6 +114,18 @@ describe('Ask, the study mate (A10.1a, the done-when)', function () {
         $this->getJson('/api/v1/ask/package')->assertOk()->assertJsonPath('data.free_left', 1000);
     });
 
+    it('doesn\'t answer a general question from a lesson that only shares the word Texas (S23.11)', function () {
+        askCourse($this->ops);
+        $this->actingAs($this->candidate)->postJson('/api/v1/ask', ['question' => 'What is the capital of Texas?'])->assertCreated()
+            ->assertJsonPath('data.messages.1.tier', 'limited')
+            ->assertJsonPath('data.messages.1.sources', [])
+            ->assertJsonPath('data.messages.1.body', fn (string $text): bool => str_contains($text, 'real estate and your exam'));
+
+        // A real question still finds the lesson.
+        $this->postJson('/api/v1/ask', ['question' => 'When is the IABS form given in Texas?'])->assertCreated()
+            ->assertJsonPath('data.messages.1.tier', 'content');
+    });
+
     it('then uses the sponsor\'s pool, then credits the candidate bought, then points to the instructor', function () {
         askCourse($this->ops);
         app(AiSettings::class)->save(['candidate_monthly_credits' => 0] + app(AiSettings::class)->current(), $this->ops);

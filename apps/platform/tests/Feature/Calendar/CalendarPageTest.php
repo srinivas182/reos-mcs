@@ -95,3 +95,13 @@ it('refuses what RealPod never does, and other people\'s events', function () {
         ->assertRedirect('/dashboard')->assertInertiaFlash('toast.message', 'Done. The other version is back.');
     expect($google->fresh()?->title)->toBe('Old');
 });
+
+it('refuses a new appointment in the past, but lets an old one be changed (S23.11, Usha 21)', function () {
+    $james = dashboardAgent();
+    $this->actingAs($james)->from('/dashboard')->post('/calendar/events', ['title' => 'Late note', 'starts_at' => '2026-11-20T16:00:00Z', 'ends_at' => '2026-11-20T17:00:00Z'])
+        ->assertSessionHasErrors(['starts_at' => 'Choose a time from now on. To note something that already happened, add it to the contact instead.']);
+    $this->post('/calendar/events', ['title' => 'All day', 'all_day' => true, 'start_date' => '2026-11-10', 'end_date' => '2026-11-10'])->assertSessionHasErrors('start_date');
+
+    $event = app(CalendarEvents::class)->create($james, ['title' => 'Showing', 'kind' => 'showing', 'starts_at' => CarbonImmutable::parse('2026-11-20T16:00:00Z'), 'ends_at' => CarbonImmutable::parse('2026-11-20T17:00:00Z')]);
+    $this->put("/calendar/events/{$event->id}", ['title' => 'Showing — 12 Oak St', 'starts_at' => '2026-11-20T16:00:00Z', 'ends_at' => '2026-11-20T17:00:00Z'])->assertSessionHasNoErrors();
+});

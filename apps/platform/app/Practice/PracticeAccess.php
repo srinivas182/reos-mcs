@@ -15,6 +15,11 @@ final readonly class PracticeAccess
 {
     public function __construct(private ActiveRole $roles, private Tests $tests, private ExamFormats $formats, private PersonStates $states) {}
 
+    public function isCandidate(User $user): bool
+    {
+        return $this->roles->for($user)?->role === Role::Candidate;
+    }
+
     public function allow(User $user): void
     {
         abort_unless($this->roles->for($user)?->role === Role::Candidate, 404);

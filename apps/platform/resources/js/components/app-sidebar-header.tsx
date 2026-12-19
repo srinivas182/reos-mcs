@@ -28,7 +28,10 @@ const LEARNERS: RoleName[] = ['candidate', 'agent', 'broker'];
  */
 export function AppSidebarHeader() {
     const { t } = useTranslation();
-    const { auth, region, notifications } = usePage().props;
+    const { props, url } = usePage();
+    const { auth, region, notifications } = props;
+    // Learn has its own search box: one is enough (S23.11, Usha 19).
+    const onLearn = url.split('?')[0] === '/learn';
     const unread = notifications?.unread ?? 0;
     const getInitials = useInitials();
     const current = activeMembership(auth.roles);
@@ -41,7 +44,7 @@ export function AppSidebarHeader() {
                 aria-label={t('nav.openMenu')}
             />
 
-            {current && LEARNERS.includes(current.role) ? (
+            {current && LEARNERS.includes(current.role) && !onLearn ? (
                 <LessonSearch />
             ) : null}
 

@@ -193,6 +193,8 @@ export type StudyToday = {
     weakest: Topic[];
     exam_on: string;
     days_to_exam: number;
+    /** False while the date is estimated from the month chosen at sign-up. */
+    exam_booked?: boolean;
     streak: number;
     minutes_per_day: number;
     reminder_time: string | null;

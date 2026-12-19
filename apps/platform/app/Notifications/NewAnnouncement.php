@@ -27,6 +27,17 @@ final class NewAnnouncement extends CentreNotification
         return ['title' => $this->reminder ? __('announcements.receipts.reminderTitle', ['title' => $this->announcement->title]) : $this->announcement->title, 'body' => Str::limit($this->announcement->body, 160), 'url' => url('/messages')];
     }
 
+    /**
+     * The announcement's id rides along, so reading the announcement also
+     * clears its bell notification (S23.11).
+     *
+     * @return array{kind: string, title: string, body: string|null, url: string|null, announcement: string}
+     */
+    public function toDatabase(object $notifiable): array
+    {
+        return [...parent::toDatabase($notifiable), 'announcement' => $this->announcement->uuid];
+    }
+
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)

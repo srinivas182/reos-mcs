@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Journey } from '@/components/licence/types';
 import { Button } from '@/components/ui/button';
+import InputError from '@/components/input-error';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
@@ -18,14 +19,17 @@ export function OffersOptIn({
     state,
     offers,
     onSave,
+    error = null,
 }: {
     state: string;
     offers: Journey['offers'];
     onSave: (on: boolean, city: string | null) => void;
+    error?: string | null;
 }) {
     const { t } = useTranslation();
     const [on, setOn] = useState(offers.opted_in);
     const [city, setCity] = useState(offers.city ?? '');
+    const cities = offers.cities ?? [];
 
     return (
         <section
@@ -57,8 +61,31 @@ export function OffersOptIn({
                         id="offers-city"
                         value={city}
                         maxLength={120}
+                        list={cities.length > 0 ? 'offers-cities' : undefined}
+                        autoComplete="off"
+                        aria-describedby={
+                            cities.length > 0 ? 'offers-city-hint' : undefined
+                        }
+                        aria-invalid={error ? true : undefined}
                         onChange={(e) => setCity(e.target.value)}
                     />
+                    {/* Texas: pick from the list so brokerages can match (S23.11). */}
+                    {cities.length > 0 ? (
+                        <>
+                            <datalist id="offers-cities">
+                                {cities.map((c) => (
+                                    <option key={c} value={c} />
+                                ))}
+                            </datalist>
+                            <p
+                                id="offers-city-hint"
+                                className="text-sm text-muted-foreground"
+                            >
+                                {t('licence.offers.cityHint', { state })}
+                            </p>
+                        </>
+                    ) : null}
+                    <InputError message={error ?? undefined} />
                 </div>
             ) : null}
             <div className="flex flex-wrap gap-3">

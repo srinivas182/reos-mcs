@@ -7,6 +7,7 @@ use App\Enums\OrganisationType;
 use App\Models\AuditEvent;
 use App\Models\Course;
 use App\Models\CourseProgress;
+use App\Models\KbPassage;
 use App\Models\Lesson;
 use App\Models\Organisation;
 use App\Models\QuizAttempt;
@@ -66,6 +67,20 @@ it('shows the most-missed topics and questions across the instructor’s courses
     $this->actingAs($this->marcus, 'sanctum')->getJson('/api/v1/teaching/insights')->assertOk()->assertJsonPath('data.students', 0)->assertJsonCount(0, 'data.topics');
     $this->actingAs($this->dana, 'sanctum')->getJson('/api/v1/teaching/insights')->assertForbidden();
     $this->actingAs($this->rachel)->get('/teaching/insights')->assertOk()->assertInertia(fn (Assert $page) => $page->component('teaching/insights')->where('insights.topics.0.topic', 'math'));
+});
+
+it('never links a topic to a lesson about something else (S23.11, B071)', function () {
+    // An agency lesson that mentions a contract once: not the lesson for Contracts.
+    $agencyLesson = Lesson::query()->create(['course_id' => $this->course->id, 'title' => '6.2 Agency disclosure', 'position' => 2, 'review_status' => 'approved']);
+    KbPassage::query()->create(['lesson_id' => $agencyLesson->id, 'course_id' => $this->course->id, 'language' => 'en', 'kind' => 'text', 'position' => 0,
+        'content' => 'Agency: tell each party who you represent. Intermediary and fiduciary duties come first; the contract comes later.', 'content_hash' => 'h1']);
+    QuizAttempt::query()->create(['user_id' => $this->dana->id, 'kind' => 'practice', 'state_code' => 'TX', 'answers' => [
+        ['question_id' => $this->pretest->id, 'choice' => 1, 'correct' => false], ['question_id' => $this->agency->id, 'choice' => 1, 'correct' => false],
+    ], 'correct' => 0, 'total' => 2, 'completed_at' => now()->subDay()]);
+
+    $topics = collect($this->actingAs($this->rachel, 'sanctum')->getJson('/api/v1/teaching/insights')->assertOk()->json('data.topics'))->keyBy('topic');
+    expect($topics['contracts']['lesson'])->toBeNull()
+        ->and($topics['agency']['lesson'])->toBe(['id' => $agencyLesson->id, 'title' => '6.2 Agency disclosure']);
 });
 
 it('lists students at risk first, with why', function () {

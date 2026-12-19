@@ -110,10 +110,10 @@ final readonly class PrivacyRequests
         return $this->finish($request, PrivacyRequest::DONE, null, $actor, ['export_path' => $path]);
     }
 
-    /** The 7-day link to the export, for the person who asked. */
-    public function downloadLink(PrivacyRequest $request): string
+    /** The 7-day link to the export, for the person who asked: the data file, or a readable page (S23.11). */
+    public function downloadLink(PrivacyRequest $request, bool $readable = false): string
     {
-        return URL::temporarySignedRoute('privacy.download', ($request->completed_at ?? now())->addDays(self::LINK_DAYS), ['privacyRequest' => $request->id]);
+        return URL::temporarySignedRoute('privacy.download', ($request->completed_at ?? now())->addDays(self::LINK_DAYS), ['privacyRequest' => $request->id, ...($readable ? ['format' => 'html'] : [])]);
     }
 
     /**

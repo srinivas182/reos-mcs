@@ -317,7 +317,6 @@ final readonly class InstructorInsights
         // Questions from the starter bank aren't written from a lesson: the instructor's own lesson that covers
         // the topic most, by its title and text. None when no lesson covers it, rather than a loose match
         // (S23.4 B071; S23.6: Contracts and math no longer point to the agency lesson).
-        $terms = self::TERMS[$topic] ?? [str_replace('_', ' ', $topic)];
         // Each lesson's English text, in one read.
         $texts = KbPassage::query()->whereIn('lesson_id', $lessons->pluck('id'))->where('language', 'en')->orderBy('position')->get(['lesson_id', 'content'])
             ->groupBy('lesson_id')->map(static fn ($rows): string => mb_strtolower($rows->pluck('content')->implode(' ')));
@@ -327,13 +326,20 @@ final readonly class InstructorInsights
         foreach ($lessons as $lesson) {
             $title = mb_strtolower($lesson->title);
             $text = (string) ($texts->get($lesson->id) ?? '');
-            $score = 0;
+            $scores = [];
 
-            foreach ($terms as $term) {
-                $score += 5 * substr_count($title, $term) + substr_count($text, $term);
+            foreach (self::TERMS + [$topic => [str_replace('_', ' ', $topic)]] as $key => $terms) {
+                $scores[$key] = 0;
+                foreach ($terms as $term) {
+                    $scores[$key] += 5 * substr_count($title, $term) + substr_count($text, $term);
+                }
             }
 
-            if ($score > $bestScore) {
+            $score = $scores[$topic];
+
+            // Only a lesson that is mostly about this topic: an agency lesson
+            // that mentions a contract once never stands in for Contracts (S23.11, B071).
+            if ($score > $bestScore && $score >= max($scores)) {
                 [$best, $bestScore] = [$lesson, $score];
             }
         }

@@ -56,7 +56,9 @@ export function TodayCard({ today }: { today: CalendarDay }) {
     return (
         <Card className="gap-4">
             <CardHeader className="flex flex-row items-center justify-between gap-4">
-                <CardTitle className="text-lg">{t('calendar.today')}</CardTitle>
+                <CardTitle className="text-lg">
+                    {t('calendar.todayCard')}
+                </CardTitle>
                 <Button onClick={() => setOpen('new')}>
                     <CalendarPlus aria-hidden className="size-5" />
                     {t('calendar.newAppointment')}

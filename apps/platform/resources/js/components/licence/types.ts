@@ -25,6 +25,8 @@ export type Journey = {
         done_on: string | null;
         /** Checked off by REOS (the exam, once both portions are passed). */
         auto: boolean;
+        /** Qualifying education: hours done on RealPod of the hours needed. */
+        progress?: { done: number; needed: number } | null;
     }[];
     window: {
         filed_on: string | null;
@@ -68,7 +70,13 @@ export type Journey = {
     /** After passing: share the news (f05) until shared or skipped (A10.3b). */
     news: 'prompt' | 'shared' | 'skipped' | null;
     /** Broker offers (screen 17). */
-    offers: { opted_in: boolean; city: string | null; open: number };
+    offers: {
+        opted_in: boolean;
+        city: string | null;
+        open: number;
+        /** Cities to pick from; empty means any city. */
+        cities?: string[];
+    };
 };
 
 /** A pass someone shared (f06). */

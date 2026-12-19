@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use App\Authorization\Role;
+use App\Models\Course;
+use App\Models\CourseProgress;
 use App\Models\LicenceJourney;
 use App\Models\Organisation;
 use App\Models\StudyPlan;
@@ -41,6 +43,13 @@ describe('the licence journey (A10.3a, screen 16)', function () {
 
         // Un-checking the application closes the window again.
         $this->putJson('/api/v1/licence-journey/steps/application', ['done' => false])->assertOk()->assertJsonPath('data.window.ends_on', null);
+
+        // Qualifying education shows the hours done on RealPod (S23.11, Usha 9): a finished
+        // 30-hour course, and 90 minutes of another.
+        $course = fn (string $slug) => Course::query()->create(['title' => $slug, 'slug' => $slug, 'type' => 'qualifying', 'states' => ['TX'], 'hours' => 30]);
+        CourseProgress::query()->create(['user_id' => $this->ana->id, 'course_id' => $course('principles-1')->id, 'counted_seconds' => 100, 'lessons_done' => 4, 'lessons_total' => 4, 'percent' => 100, 'completed_at' => now()]);
+        CourseProgress::query()->create(['user_id' => $this->ana->id, 'course_id' => $course('principles-2')->id, 'counted_seconds' => 5400, 'lessons_done' => 1, 'lessons_total' => 4, 'percent' => 25]);
+        $this->getJson('/api/v1/licence-journey')->assertJsonPath('data.steps.0.progress', ['done' => 31.5, 'needed' => 180])->assertJsonPath('data.steps.1.progress', null);
     });
 
     it('sets the exam date, which the study plan follows, and refuses one after the window closes', function () {

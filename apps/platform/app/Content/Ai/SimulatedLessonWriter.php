@@ -10,22 +10,15 @@ use App\Enums\QuizTopic;
 /**
  * The lesson writer when Claude isn't set up (demos, tests, the preview):
  * the lesson is the sources' own sentences in order, each citing its
- * passage; check-ins, questions and flashcards are built from those lines,
- * and the "Spanish" is the English marked [ES]. Never shown as real AI.
+ * passage; questions and flashcards blank out each line's key word, and
+ * the "Spanish" is the English marked [ES], which can't be published.
+ * Never shown as real AI.
  *
  * @phpstan-import-type Brief from LessonWriter
  * @phpstan-import-type Draft from LessonWriter
  */
 final class SimulatedLessonWriter implements LessonWriter
 {
-    /** Wrong answers for the simulator's questions. */
-    private const DISTRACTORS = [
-        'The sources do not cover this.',
-        'Only the broker decides this, without any written agreement.',
-        'This applies only outside Texas.',
-        'It is optional and has no deadline.',
-    ];
-
     public function engine(): string
     {
         return 'simulated';
@@ -60,25 +53,38 @@ final class SimulatedLessonWriter implements LessonWriter
 
         $questions = [];
         $flashcards = [];
+        // Key words from the whole lesson: each question's wrong answers are
+        // other lines' key words, so the options are real terms (B070).
+        $keys = array_map(static fn (array $l): ?string => self::keyWord($l['text']), $lines);
+        $pool = array_values(array_unique([...array_filter($keys, static fn (?string $k): bool => $k !== null), ...self::longWords(implode(' ', array_column($lines, 'text')))]));
 
         foreach ($lines as $i => $line) {
-            if (count($questions) < CourseBuilder::QUESTIONS_PER_LESSON && $i % 2 === 0) {
-                $options = [mb_substr($line['text'], 0, 200), ...array_slice(self::DISTRACTORS, 0, 3)];
-                $correct = $i % 4 === 0 ? 0 : 1;
-                [$options[0], $options[$correct]] = [$options[$correct], $options[0]];
+            $key = $keys[$i];
+
+            if ($key === null) {
+                continue;
+            }
+
+            $blanked = self::blank($line['text'], $key);
+            $others = array_values(array_filter($pool, static fn (string $k): bool => mb_strtolower($k) !== mb_strtolower($key)));
+
+            if (count($questions) < CourseBuilder::QUESTIONS_PER_LESSON && $i % 2 === 0 && count($others) >= 3) {
+                $wrong = array_slice([...array_slice($others, $i % count($others)), ...$others], 0, 3);
+                $correct = $i % 4;
+                $options = $wrong;
+                array_splice($options, $correct, 0, [$key]);
                 $questions[] = [
-                    'prompt' => 'Which statement matches the lesson?',
+                    'prompt' => 'Which word completes the sentence? '.mb_substr($blanked, 0, 220),
                     'options' => $options,
                     'correct' => $correct,
-                    'explanation' => 'It is what the source says.',
+                    'explanation' => 'The lesson says: '.mb_substr($line['text'], 0, 220),
                     'source' => $line['source'],
                     'topic' => QuizTopic::StateRules->value,
                 ];
             }
 
             if (count($flashcards) < CourseBuilder::FLASHCARDS_PER_LESSON) {
-                $parts = explode(' ', $line['text']);
-                $flashcards[] = ['front' => implode(' ', array_slice($parts, 0, 6)).(count($parts) > 6 ? ' …' : ''), 'back' => $line['text'], 'source' => $line['source']];
+                $flashcards[] = ['front' => mb_substr($blanked, 0, 220), 'back' => $key, 'source' => $line['source']];
             }
         }
 
@@ -87,7 +93,41 @@ final class SimulatedLessonWriter implements LessonWriter
 
     public function translate(array $texts): array
     {
-        return array_map(static fn (string $text): string => '[ES] '.$text, $texts);
+        return array_map(static fn (string $text): string => self::PLACEHOLDER.$text, $texts);
+    }
+
+    /** Spanish written by the simulator: the English with this mark in front. Never published (B067). */
+    public const PLACEHOLDER = '[ES] ';
+
+    public static function isPlaceholder(?string $text): bool
+    {
+        return $text !== null && str_starts_with($text, self::PLACEHOLDER);
+    }
+
+    /** The sentence's key word: its longest word of 6 letters or more, or null. */
+    private static function keyWord(string $sentence): ?string
+    {
+        return self::longWords($sentence)[0] ?? null;
+    }
+
+    /**
+     * Words of 6 letters or more, longest first.
+     *
+     * @return list<string>
+     */
+    private static function longWords(string $text): array
+    {
+        preg_match_all('/\p{L}[\p{L}\'’-]{5,}/u', $text, $m);
+        $words = $m[0];
+        usort($words, static fn (string $a, string $b): int => mb_strlen($b) <=> mb_strlen($a));
+
+        return $words;
+    }
+
+    /** The sentence with its key word replaced by a blank. */
+    private static function blank(string $sentence, string $key): string
+    {
+        return preg_replace('/'.preg_quote($key, '/').'/u', '_____', $sentence, 1) ?? $sentence;
     }
 
     /** @return list<string> */

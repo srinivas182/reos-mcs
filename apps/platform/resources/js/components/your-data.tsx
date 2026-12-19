@@ -18,6 +18,8 @@ export type MyPrivacyRequest = {
     due_at: string;
     response: string | null;
     download: string | null;
+    /** The same data as a page anyone can open and print (S23.11). */
+    readable?: string | null;
     /** An appeal of a decline (B18.1a, TDPSA §541.053). */
     appeal?: {
         status: 'open' | 'upheld' | 'reversed';
@@ -227,6 +229,13 @@ export function YourData({ requests }: { requests: MyPrivacyRequest[] }) {
                                             }
                                         >
                                             {t('privacy.appeal')}
+                                        </Button>
+                                    ) : null}
+                                    {request.readable ? (
+                                        <Button asChild>
+                                            <a href={request.readable}>
+                                                {t('privacy.getReadable')}
+                                            </a>
                                         </Button>
                                     ) : null}
                                     {request.download ? (

@@ -50,6 +50,8 @@ final class ApprovalRequest extends FormRequest
             // Live classes of the course may be recorded for the course (A10.2c).
             'records_live' => ['sometimes', 'boolean'],
             'audio_allowed' => ['sometimes', 'boolean'],
+            /** A renewal: the new expiry must be after the current one (B271). */
+            'renew' => ['sometimes', 'boolean'],
         ];
     }
 }

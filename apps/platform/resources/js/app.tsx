@@ -1,5 +1,6 @@
 import { createInertiaApp, router } from '@inertiajs/react';
 import { I18nextProvider } from 'react-i18next';
+import { toast } from 'sonner';
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { initializeTheme, setSignedIn } from '@/hooks/use-appearance';
@@ -64,6 +65,30 @@ void createInertiaApp({
 // sync: preference changes are saved to the account only when signed in.
 initializeTheme();
 rememberTimezone();
+// A server that is restarting (a release going live) or down answers with
+// the proxy's raw error page: show a short message instead (S23.11, Usha 12).
+router.on('httpException', (event) => {
+    const { response } = event.detail;
+
+    if (
+        !import.meta.env.DEV &&
+        response.status >= 500 &&
+        typeof response.data === 'string'
+    ) {
+        event.preventDefault();
+        toast.error(
+            i18n.t(
+                response.status === 500
+                    ? 'common.errors.server'
+                    : 'common.errors.unavailable',
+            ),
+        );
+    }
+});
+router.on('networkError', (event) => {
+    event.preventDefault();
+    toast.error(i18n.t('common.errors.offline'));
+});
 router.on('navigate', (event) => {
     const { page } = event.detail;
     const props = page.props as {

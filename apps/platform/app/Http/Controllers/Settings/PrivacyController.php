@@ -8,9 +8,11 @@ use App\Http\Controllers\Controller;
 use App\Models\PrivacyRequest;
 use App\Models\User;
 use App\Services\Privacy\PrivacyRequests;
+use App\Services\Privacy\ReadableExport;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
@@ -43,11 +45,25 @@ final class PrivacyController extends Controller
     }
 
     /** The export, for its owner only, through the signed 7-day link. */
-    public function download(PrivacyRequest $privacyRequest, #[CurrentUser] User $user): StreamedResponse
+    public function download(Request $request, PrivacyRequest $privacyRequest, #[CurrentUser] User $user): StreamedResponse|Response
     {
         abort_unless($privacyRequest->user_id === $user->id && $privacyRequest->export_path !== null && Storage::exists($privacyRequest->export_path), 404);
 
-        return Storage::download($privacyRequest->export_path, 'reos-my-data-'.$privacyRequest->completed_at?->format('Y-m-d').'.json', [
+        // A page anyone can open and print, from the same export (S23.11).
+        if ($request->query('format') === 'html') {
+            $data = json_decode((string) Storage::get($privacyRequest->export_path), true);
+            $date = $privacyRequest->completed_at?->format('Y-m-d') ?? '';
+
+            return response(ReadableExport::html(is_array($data) ? $data : [], (string) __('privacy.readable.title', ['name' => $user->name]), (string) __('privacy.readable.intro', ['date' => $date])), 200, [
+                'Content-Type' => 'text/html; charset=utf-8',
+                'Content-Disposition' => 'attachment; filename="realpod-my-data-'.$date.'.html"',
+                'X-Content-Type-Options' => 'nosniff',
+                'Cache-Control' => 'no-store',
+                'Content-Security-Policy' => "default-src 'none'; style-src 'unsafe-inline'",
+            ]);
+        }
+
+        return Storage::download($privacyRequest->export_path, 'realpod-my-data-'.$privacyRequest->completed_at?->format('Y-m-d').'.json', [
             'Content-Type' => 'application/json',
             'X-Content-Type-Options' => 'nosniff',
             'Cache-Control' => 'no-store',

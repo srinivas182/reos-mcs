@@ -21,6 +21,7 @@ use App\Services\Calendar\CalendarView;
 use App\Services\StateRules\CeRequirements;
 use App\Services\States\PersonStates;
 use App\Support\PersonTimezone;
+use Carbon\CarbonImmutable;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -65,7 +66,7 @@ final class DashboardController extends Controller
             /** Readiness, streak, exam date, Continue and today's plan (candidates, screen 4, A8.3). */
             'study' => $membership?->role === Role::Candidate ? $study->for($user) : null,
             /** Reviews, sessions, pass rate, today and the most-missed topics (instructors, screen 42, A7.2). */
-            'teaching' => $teaches === null ? null : $teaching->for($user, $teaches),
+            'teaching' => $teaches === null ? null : $teaching->for($user, $teaches, CarbonImmutable::now($from->tz)),
             /** The brokerage's setup checklist (brokers, broker journey screens 1–6, A15.1a). */
             /** The broker's morning brief: who needs help, deals at risk, approvals, CE due, closings (A16.3). */
             'brokerBrief' => app(BrokerBriefs::class)->shows($user) ? app(BrokerBriefs::class)->for($user) : null,

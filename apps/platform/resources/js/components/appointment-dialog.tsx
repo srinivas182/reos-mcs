@@ -101,6 +101,8 @@ function Body({
 }) {
     const { t, i18n } = useTranslation();
     const isNew = event === 'new';
+    // Days before today are greyed out for a new appointment (S23.11, Usha 21).
+    const today = new Date().toLocaleDateString('en-CA');
     const [form, setForm] = useState<AppointmentForm>(() =>
         isNew
             ? blankForm(day.date, day.timezone)
@@ -282,6 +284,7 @@ function Body({
                         id="appointment-date"
                         label={t('calendar.fields.startDate')}
                         type="date"
+                        min={isNew ? today : undefined}
                         value={form.date}
                         onChange={(value) => set('date', value)}
                         error={error('start_date')}
@@ -301,6 +304,7 @@ function Body({
                         id="appointment-date"
                         label={t('calendar.fields.date')}
                         type="date"
+                        min={isNew ? today : undefined}
                         value={form.date}
                         onChange={(value) => set('date', value)}
                         error={error('starts_at')}
@@ -468,6 +472,7 @@ function Field({
     onChange,
     error,
     type = 'text',
+    min,
 }: {
     id: string;
     label: string;
@@ -475,6 +480,8 @@ function Field({
     onChange: (value: string) => void;
     error?: string;
     type?: string;
+    /** Earliest date the picker offers (new appointments: today). */
+    min?: string;
 }) {
     return (
         <div className="space-y-2">
@@ -483,6 +490,7 @@ function Field({
                 id={id}
                 type={type}
                 value={value}
+                min={min}
                 onChange={(e) => onChange(e.target.value)}
                 aria-invalid={error ? true : undefined}
             />

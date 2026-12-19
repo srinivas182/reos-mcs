@@ -157,7 +157,21 @@ final readonly class CourseApprovals
     public function update(CourseApproval $approval, array $data, User $actor): CourseApproval
     {
         $before = $approval->only(['number', 'hours', 'status', 'approved_on', 'expires_on']);
+        $renewing = ($data['renew'] ?? false) === true;
+        unset($data['renew']);
         $fields = $this->fields($data, $approval->course, $approval);
+
+        // A renewal moves the expiry later, never earlier (S23.11, B271).
+        $current = $before['expires_on'] ?? null;
+
+        if ($renewing && $current instanceof CarbonImmutable) {
+            $next = is_string($fields['expires_on'] ?? null) ? CarbonImmutable::parse($fields['expires_on']) : null;
+
+            if ($next === null || $next->lte($current)) {
+                throw ValidationException::withMessages(['expires_on' => __('approvals.errors.renewLater', ['date' => $current->translatedFormat('F j, Y')])]);
+            }
+        }
+
         self::ensureComplete($fields + $approval->only(['number', 'status']));
 
         $approval->fill($fields);

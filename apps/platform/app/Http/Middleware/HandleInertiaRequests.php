@@ -23,6 +23,7 @@ use App\Support\Preview;
 use App\Video\VideoSessions;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\View;
+use Inertia\Inertia;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -55,6 +56,8 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        self::successToast($request);
+
         return [
             ...parent::share($request),
             'name' => config('app.name'),
@@ -199,5 +202,18 @@ class HandleInertiaRequests extends Middleware
             'twoStepEnabled' => ActiveRole::hasTwoStep($user),
             'twoStepRequired' => $active->needsTwoStep($user),
         ];
+    }
+
+    /**
+     * A controller's `->with('success', …)` becomes a toast (S23.11, B248):
+     * before, those confirmations were flashed but never shown.
+     */
+    private static function successToast(Request $request): void
+    {
+        $success = $request->hasSession() ? $request->session()->get('success') : null;
+
+        if (is_string($success) && $success !== '' && ! isset(Inertia::getFlashed($request)['toast'])) {
+            Inertia::flash('toast', ['type' => 'success', 'message' => $success]);
+        }
     }
 }

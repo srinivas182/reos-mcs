@@ -23,10 +23,15 @@ import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 import { block, destroy, send, unblock, update } from '@/routes/messages';
 
+// With the zone's name, like other times in RealPod (S23.11, Usha 14).
 const time = (iso: string, language: string) =>
     new Date(iso).toLocaleString(language, {
-        dateStyle: 'medium',
-        timeStyle: 'short',
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+        timeZoneName: 'short',
     });
 
 /** One message bubble: yours on the right; reply quote, edited, deleted; Reply, Edit and Delete. */

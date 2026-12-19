@@ -2,6 +2,7 @@ import { Head, Link, router } from '@inertiajs/react';
 import { ArrowLeft, Layers } from 'lucide-react';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
 import { AiPlan } from '@/components/builder/ai-plan';
 import { BuilderSettingsCard } from '@/components/builder/builder-settings';
 import { LessonList } from '@/components/builder/lesson-list';
@@ -107,7 +108,18 @@ export default function CourseBuilderCourse({
                                                         ? 'hidden'
                                                         : 'live',
                                             },
-                                            { preserveScroll: true },
+                                            {
+                                                preserveScroll: true,
+                                                onError: (errors) => {
+                                                    const message =
+                                                        errors.status ??
+                                                        errors.approvals;
+
+                                                    if (message) {
+                                                        toast.error(message);
+                                                    }
+                                                },
+                                            },
                                         )
                                     }
                                 >

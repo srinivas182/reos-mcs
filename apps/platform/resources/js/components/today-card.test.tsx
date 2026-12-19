@@ -280,7 +280,7 @@ describe('Today on the agent dashboard (web journey screen 12)', () => {
         await i18n.changeLanguage('es');
         render(<TodayCard today={calendarDay()} />);
 
-        expect(screen.getByText('Hoy')).toBeInTheDocument();
+        expect(screen.getByText('Citas de hoy')).toBeInTheDocument();
         expect(screen.getAllByText('Todo el día')).toHaveLength(1);
         expect(screen.getByText('Ocupado')).toBeInTheDocument();
     });
