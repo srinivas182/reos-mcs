@@ -2716,9 +2716,7 @@
         "site.lead_updated": "Updated a website request",
         "demo.passwords_changed": "Changed the demo accounts' password",
         "study_group.invited": "Invited students to a class study group",
-        "queue": {
-          "retried": "Retried a failed background job"
-        }
+        "queue.retried": "Retried a failed background job"
       }
     }
   },

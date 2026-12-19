@@ -2716,9 +2716,7 @@
         "site.lead_updated": "Actualizó una solicitud del sitio web",
         "demo.passwords_changed": "Cambió la contraseña de las cuentas de demostración",
         "study_group.invited": "Invitó a estudiantes a un grupo de estudio de la clase",
-        "queue": {
-          "retried": "Reintentó una tarea en segundo plano que falló"
-        }
+        "queue.retried": "Reintentó una tarea en segundo plano que falló"
       }
     }
   },
