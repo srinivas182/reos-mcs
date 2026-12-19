@@ -13,7 +13,6 @@ use App\Models\Organisation;
 use App\Models\ReportShare;
 use App\Models\StudyGroup;
 use App\Models\User;
-use App\Notifications\GroupInvite;
 use App\Practice\StudyGroups;
 use App\Services\Authorization\ActiveRole;
 use Illuminate\Container\Attributes\CurrentUser;
@@ -54,7 +53,7 @@ final class StudentsController extends Controller
      * choice: each gets the invite link in their notifications and joins
      * with one tap, after turning study groups on.
      */
-    public function inviteToGroup(Request $request, StudyGroup $group, #[CurrentUser] User $user, ActiveRole $roles): RedirectResponse
+    public function inviteToGroup(Request $request, StudyGroup $group, #[CurrentUser] User $user, ActiveRole $roles, StudyGroups $groups): RedirectResponse
     {
         $school = $this->school($user, $roles);
         abort_unless($group->organisation_id === $school->id, 404);
@@ -62,11 +61,8 @@ final class StudentsController extends Controller
         $wanted = array_map(static fn (mixed $id): int => is_numeric($id) ? (int) $id : 0, is_array($ids) ? $ids : []);
         $invited = $this->students($school)->filter(static fn (User $u): bool => in_array($u->id, $wanted, true));
 
-        foreach ($invited as $student) {
-            $student->notify(new GroupInvite($group->uuid, $group->name, $school->name));
-        }
-
-        Inertia::flash('toast', ['type' => 'success', 'message' => trans_choice('practice.groups.invitedToast', $invited->count(), ['count' => $invited->count(), 'group' => $group->name])]);
+        $count = $groups->invite($school, $user, $group, $invited);
+        Inertia::flash('toast', ['type' => 'success', 'message' => trans_choice('practice.groups.invitedToast', $count, ['count' => $count, 'group' => $group->name])]);
 
         return back();
     }

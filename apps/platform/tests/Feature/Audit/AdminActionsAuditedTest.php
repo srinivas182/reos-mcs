@@ -71,6 +71,7 @@ use App\Models\SocialPost;
 use App\Models\State;
 use App\Models\SupportAccessGrant;
 use App\Models\User;
+use App\Practice\StudyGroups;
 use App\Privacy\ConsentMethod;
 use App\Privacy\ConsentPurpose;
 use App\Rewards\PointRates;
@@ -990,6 +991,14 @@ function adminActions(): array
             [$school, $paul] = auditSchoolCourse();
 
             return auditCase($paul, 'POST', '/school/groups', ['name' => 'January evening class'], tenant: $school->id);
+        },
+        'school.groups.invite' => function () {
+            [$school, $paul, $course] = auditSchoolCourse();
+            $group = app(StudyGroups::class)->createForSchool($school, $paul, 'January cohort');
+            $sofia = User::factory()->withRole(Role::Candidate, $school)->create();
+            CourseProgress::query()->create(['user_id' => $sofia->id, 'course_id' => $course->id, 'counted_seconds' => 0, 'lessons_done' => 0, 'lessons_total' => 2, 'percent' => 0]);
+
+            return auditCase($paul, 'POST', "/school/groups/{$group->id}/invite", ['user_ids' => [$sofia->id]], tenant: $school->id);
         },
         // School: instructors (A7.1b, screen 52).
         'school.instructors.courses' => function () {
