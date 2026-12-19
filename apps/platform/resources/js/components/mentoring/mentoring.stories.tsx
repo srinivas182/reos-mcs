@@ -116,6 +116,7 @@ export const Mentee: Story = {
         );
         await expect(addNote).toHaveBeenCalledWith(
             'Practice the listing presentation.',
+            expect.any(Function),
         );
     },
 };

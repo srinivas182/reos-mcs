@@ -30,10 +30,13 @@ export function NewMessageDialog({
     open,
     contacts,
     onOpenChange,
+    to = null,
 }: {
     open: boolean;
     contacts: Contact[] | undefined;
     onOpenChange: (open: boolean) => void;
+    /** Someone to start with, from a Message button elsewhere (S23.12, B242). */
+    to?: number | null;
 }) {
     const { t } = useTranslation();
 
@@ -49,6 +52,7 @@ export function NewMessageDialog({
                 {open ? (
                     <NewMessageForm
                         contacts={contacts}
+                        to={to}
                         onDone={() => onOpenChange(false)}
                     />
                 ) : null}
@@ -60,13 +64,15 @@ export function NewMessageDialog({
 function NewMessageForm({
     contacts,
     onDone,
+    to,
 }: {
     contacts: Contact[] | undefined;
     onDone: () => void;
+    to: number | null;
 }) {
     const { t } = useTranslation();
     const [query, setQuery] = useState('');
-    const [chosen, setChosen] = useState<number[]>([]);
+    const [chosen, setChosen] = useState<number[]>(to === null ? [] : [to]);
     const [title, setTitle] = useState('');
     const [body, setBody] = useState('');
     const [errors, setErrors] = useState<Record<string, string>>({});

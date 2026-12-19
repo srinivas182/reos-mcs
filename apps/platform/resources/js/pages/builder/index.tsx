@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { statusTone } from '@/components/builder/types';
 import { EmptyState } from '@/components/empty-state';
 import { PageHeader } from '@/components/page-header';
+import { useActiveRole } from '@/hooks/use-active-role';
 import { Button } from '@/components/ui/button';
 import {
     Dialog,
@@ -53,6 +54,10 @@ export default function CourseBuilderIndex({
         hours: '',
     });
     const [errors, setErrors] = useState<Record<string, string>>({});
+    // The school admin's menu calls it Course catalog; the page says the same (S23.12, B247).
+    const role = useActiveRole();
+    const title =
+        role === 'school_admin' ? t('nav.courseCatalogue') : t('builder.title');
     const newButton = (
         <Button onClick={() => setCreating(true)}>
             <Plus aria-hidden />
@@ -62,10 +67,10 @@ export default function CourseBuilderIndex({
 
     return (
         <>
-            <Head title={t('builder.title')} />
+            <Head title={title} />
             <div className="space-y-6 px-4 py-6 md:px-8">
                 <PageHeader
-                    title={t('builder.title')}
+                    title={title}
                     description={t('builder.description')}
                     actions={newButton}
                 />

@@ -23,6 +23,7 @@ import {
 } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import InputError from '@/components/input-error';
 import { cn } from '@/lib/utils';
 import { show as courseShow } from '@/routes/builder';
 import { publish, render, sendBack } from '@/routes/builder/review';
@@ -67,6 +68,7 @@ export default function LessonReviewPage({
     const [editing, setEditing] = useState<ReviewLine | null>(null);
     const [sending, setSending] = useState(false);
     const [note, setNote] = useState('');
+    const [noteError, setNoteError] = useState<string | null>(null);
     const locked = version.review_state === 'approved';
     const video = videos.find((v) => v.language === language);
 
@@ -260,7 +262,20 @@ export default function LessonReviewPage({
                         className="space-y-4"
                         onSubmit={(e) => {
                             e.preventDefault();
-                            router.post(sendBack(lesson.id).url, { note });
+                            // Say what's missing rather than a button that does nothing (S23.12, B237).
+                            if (note.trim().length < 5) {
+                                setNoteError(t('review.page.sendBackNeeded'));
+
+                                return;
+                            }
+                            router.post(
+                                sendBack(lesson.id).url,
+                                { note },
+                                {
+                                    onError: (errors) =>
+                                        setNoteError(errors.note ?? null),
+                                },
+                            );
                         }}
                     >
                         <div className="grid gap-2">
@@ -271,8 +286,14 @@ export default function LessonReviewPage({
                                 id="send-back-note"
                                 value={note}
                                 maxLength={2000}
-                                onChange={(e) => setNote(e.target.value)}
+                                aria-required
+                                aria-invalid={noteError ? true : undefined}
+                                onChange={(e) => {
+                                    setNote(e.target.value);
+                                    setNoteError(null);
+                                }}
                             />
+                            <InputError message={noteError ?? undefined} />
                         </div>
                         <DialogFooter>
                             <Button
@@ -282,10 +303,7 @@ export default function LessonReviewPage({
                             >
                                 {t('review.page.cancel')}
                             </Button>
-                            <Button
-                                type="submit"
-                                disabled={note.trim().length < 5}
-                            >
+                            <Button type="submit">
                                 {t('review.page.sendBackGo')}
                             </Button>
                         </DialogFooter>

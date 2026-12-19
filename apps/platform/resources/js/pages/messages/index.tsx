@@ -72,7 +72,17 @@ export default function Messages({
     const { t } = useTranslation();
     const { messages } = usePage().props;
     const me = messages?.user ?? 0;
-    const [creating, setCreating] = useState(false);
+    // /messages?to=12 opens New message with that person chosen (S23.12, B242).
+    const to = (() => {
+        const id = Number(
+            new URLSearchParams(
+                typeof window === 'undefined' ? '' : window.location.search,
+            ).get('to'),
+        );
+
+        return Number.isInteger(id) && id > 0 ? id : null;
+    })();
+    const [creating, setCreating] = useState(to !== null);
     const [earlier, setEarlier] = useState<MessageItem[]>([]);
     const [more, setMore] = useState(true);
     const [loading, setLoading] = useState(false);
@@ -188,6 +198,7 @@ export default function Messages({
                 open={creating}
                 contacts={contacts}
                 onOpenChange={setCreating}
+                to={to}
             />
         </>
     );

@@ -261,7 +261,9 @@ describe('earnings (instructors and mentors)', function () {
             ->where('statement.net_this_month', 5386)
             ->where('statement.pending', 5386)
             ->where('statement.lines.0.product', 'Texas Pre-license Complete')
-            ->where('statement.lines.0.role', 'instructor'));
+            ->where('statement.lines.0.role', 'instructor')
+            // The sale's date, as on the school's export (S23.12, B244).
+            ->where('statement.lines.0.date', Order::query()->latest('id')->value('paid_at')?->toDateString()));
 
         $this->getJson('/api/v1/me/earnings')->assertOk()->assertJson(['net_this_month' => 5386, 'fee_percent' => 10, 'account' => null]);
     });

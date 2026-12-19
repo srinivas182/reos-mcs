@@ -17,6 +17,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
+import { show as showSession } from '@/routes/sessions';
 import type {
     MenteeDetailData,
     MenteeRow,
@@ -162,8 +163,21 @@ export function MentorTodayView({
                                     className="mt-0.5 size-5 text-muted-foreground"
                                 />
                                 <span className="text-base">
-                                    {s.agent} ·{' '}
-                                    {when(s.starts_at, i18n.language)}
+                                    {/* Opens the session (S23.12, B270). */}
+                                    {s.session ? (
+                                        <Link
+                                            href={showSession(s.session).url}
+                                            className="font-medium text-primary underline-offset-4 hover:underline"
+                                        >
+                                            {s.agent} ·{' '}
+                                            {when(s.starts_at, i18n.language)}
+                                        </Link>
+                                    ) : (
+                                        <>
+                                            {s.agent} ·{' '}
+                                            {when(s.starts_at, i18n.language)}
+                                        </>
+                                    )}
                                     <span className="block text-sm text-muted-foreground">
                                         {s.topic}
                                     </span>
@@ -265,9 +279,10 @@ export function MenteeDetailView({
 }: {
     detail: MenteeDetailData;
     busy?: boolean;
-    onAddNote: (body: string) => void;
+    onAddNote: (body: string, done: () => void) => void;
     onRemoveNote: (id: string) => void;
-    onAddGoal: (title: string, due: string | null) => void;
+    /** `done` clears the form once the goal is saved: a refused date keeps the text (S23.12, B262). */
+    onAddGoal: (title: string, due: string | null, done: () => void) => void;
 }) {
     const { t, i18n } = useTranslation();
     const [note, setNote] = useState('');
@@ -276,6 +291,23 @@ export function MenteeDetailView({
 
     return (
         <div className="space-y-6">
+            {detail.licence_expired_on ? (
+                <p
+                    role="status"
+                    className="rounded-reos-md bg-reos-tone-danger-bg p-3 text-base text-reos-tone-danger-fg"
+                >
+                    {t('mentoring.workspace.licenceExpired', {
+                        name: detail.mentee.name,
+                        date: new Date(
+                            `${detail.licence_expired_on}T12:00:00`,
+                        ).toLocaleDateString(i18n.language, {
+                            month: 'short',
+                            day: 'numeric',
+                            year: 'numeric',
+                        }),
+                    })}
+                </p>
+            ) : null}
             <div className="grid gap-4 md:grid-cols-3">
                 <section className="space-y-1 rounded-reos-lg border border-border bg-card p-4">
                     <h2 className="text-base font-semibold">
@@ -336,7 +368,18 @@ export function MenteeDetailView({
                                 </span>
                                 {g.due_date ? (
                                     <span className="text-sm text-muted-foreground">
-                                        {g.due_date}
+                                        {t('mentoring.workspace.dueOn', {
+                                            date: new Date(
+                                                `${g.due_date}T12:00:00`,
+                                            ).toLocaleDateString(
+                                                i18n.language,
+                                                {
+                                                    month: 'short',
+                                                    day: 'numeric',
+                                                    year: 'numeric',
+                                                },
+                                            ),
+                                        })}
                                     </span>
                                 ) : null}
                             </li>
@@ -346,8 +389,14 @@ export function MenteeDetailView({
                         className="grid gap-2 sm:grid-cols-[1fr_auto]"
                         onSubmit={(e) => {
                             e.preventDefault();
-                            onAddGoal(goal.trim(), due === '' ? null : due);
-                            setGoal('');
+                            onAddGoal(
+                                goal.trim(),
+                                due === '' ? null : due,
+                                () => {
+                                    setGoal('');
+                                    setDue('');
+                                },
+                            );
                         }}
                     >
                         <div className="space-y-2">
@@ -400,14 +449,30 @@ export function MenteeDetailView({
                                 key={n.id}
                                 className="flex items-start justify-between gap-2 rounded-reos-md border border-border p-3"
                             >
-                                <span className="text-base whitespace-pre-line">
-                                    {n.body}
+                                <span className="space-y-1">
+                                    <span className="block text-base whitespace-pre-line">
+                                        {n.body}
+                                    </span>
+                                    {n.created_at ? (
+                                        <span className="block text-sm text-muted-foreground">
+                                            {new Date(
+                                                n.created_at,
+                                            ).toLocaleDateString(
+                                                i18n.language,
+                                                {
+                                                    month: 'short',
+                                                    day: 'numeric',
+                                                    year: 'numeric',
+                                                },
+                                            )}
+                                        </span>
+                                    ) : null}
                                 </span>
                                 <Button
                                     variant="ghost"
                                     size="icon"
                                     aria-label={t(
-                                        'mentoring.workspace.noteRemoved',
+                                        'mentoring.workspace.removeNote',
                                     )}
                                     disabled={busy}
                                     onClick={() => onRemoveNote(n.id)}
@@ -421,8 +486,7 @@ export function MenteeDetailView({
                         className="space-y-2"
                         onSubmit={(e) => {
                             e.preventDefault();
-                            onAddNote(note.trim());
-                            setNote('');
+                            onAddNote(note.trim(), () => setNote(''));
                         }}
                     >
                         <Label htmlFor="note">

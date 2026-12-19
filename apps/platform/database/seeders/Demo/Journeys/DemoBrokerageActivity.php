@@ -67,6 +67,8 @@ final readonly class DemoBrokerageActivity
         foreach (['Elena Torres' => 1, 'Grace Kim' => 2, 'Dev Patel' => 3, 'Marcus Bell' => 4] as $name => $daysAgo) {
             DemoCast::user($name)?->forceFill(['last_active_at' => $today->subDays($daysAgo)->setTime(10, 0)->utc()])->saveQuietly();
         }
+        // James used RealPod yesterday, so Dana doesn't see him as quiet (S23.12, B260).
+        $james->forceFill(['last_active_at' => $today->subDay()->setTime(18, 0)->utc()])->saveQuietly();
 
         // The brokerage pays for seats, as its plan shows, so setup has that step done (S23.8, B214).
         $limits = is_array($lone->limits) ? $lone->limits : [];

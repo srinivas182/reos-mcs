@@ -8,6 +8,7 @@ use App\Http\Middleware\HandleAppearance;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\LogSupportViews;
 use App\Http\Middleware\PlatformScope;
+use App\Http\Middleware\RecordLastActive;
 use App\Http\Middleware\RecordRequestMetrics;
 use App\Http\Middleware\ResolveTenant;
 use App\Http\Middleware\SecurityHeaders;
@@ -63,7 +64,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // The phone app's language (B3.2b): tool descriptions and messages match its screen.
         // Tenancy (A4.1, ADR 0015): whose data this request may touch.
-        $middleware->api(append: [SetApiLocale::class, ResolveTenant::class]);
+        $middleware->api(append: [SetApiLocale::class, ResolveTenant::class, RecordLastActive::class]);
         $middleware->alias(['tenancy.platform' => PlatformScope::class]);
         // Before throttling (the API limit is per tenant) and route model binding (bound models are isolated).
         $middleware->throttleApi();
@@ -76,6 +77,7 @@ return Application::configure(basePath: dirname(__DIR__))
             ResolveTenant::class,
             LogSupportViews::class,
             FollowBrowserTimezone::class,
+            RecordLastActive::class,
             HandleInertiaRequests::class,
             AddLinkHeadersForPreloadedAssets::class,
         ]);

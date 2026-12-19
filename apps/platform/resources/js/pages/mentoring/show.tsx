@@ -53,8 +53,16 @@ export default function MenteePage({ detail }: { detail: MenteeDetailData }) {
                 <MenteeDetailView
                     detail={detail}
                     busy={busy}
-                    onAddNote={(body) =>
-                        run(postJson(noteStore(detail.mentee.id).url, { body }))
+                    onAddNote={(body, done) =>
+                        run(
+                            postJson(noteStore(detail.mentee.id).url, { body }),
+                            () => {
+                                done();
+                                toast.success(
+                                    t('mentoring.workspace.noteSaved'),
+                                );
+                            },
+                        )
                     }
                     onRemoveNote={(id) =>
                         run(deleteJson(noteDestroy(id).url), () =>
@@ -67,18 +75,20 @@ export default function MenteePage({ detail }: { detail: MenteeDetailData }) {
                             }),
                         )
                     }
-                    onAddGoal={(title, due) =>
+                    onAddGoal={(title, due, done) =>
                         run(
                             postJson(goalStore(detail.mentee.id).url, {
                                 title,
                                 due_date: due,
                             }),
-                            () =>
+                            () => {
+                                done();
                                 toast.success(
                                     t('mentoring.workspace.goalAdded', {
                                         name: detail.mentee.name,
                                     }),
-                                ),
+                                );
+                            },
                         )
                     }
                 />

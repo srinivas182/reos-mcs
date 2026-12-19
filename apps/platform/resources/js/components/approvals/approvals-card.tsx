@@ -67,7 +67,9 @@ export function ApprovalsCard({ summary }: { summary: ApprovalSummary }) {
                                           ? 'approvals.dashboard.expired'
                                           : 'approvals.dashboard.expiring',
                                     {
-                                        course: item.course,
+                                        course: item.delivery
+                                            ? `${item.course} (${t(`approvals.deliveries.${item.delivery}`)})`
+                                            : item.course,
                                         state: item.state_code,
                                         date: approvalDate(
                                             item.expires_on,

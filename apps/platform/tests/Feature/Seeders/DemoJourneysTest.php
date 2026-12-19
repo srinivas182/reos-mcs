@@ -154,7 +154,7 @@ it('matches the 14 December QA round in the demo data (S23.4b)', function () {
     // B054: a live CE course the brokerage can assign; B078: the school's TREC details.
     $school = DemoCast::org('Texas Realty School');
     expect(Course::query()->where('slug', 'contracts-for-new-agents')->value('status'))->toBe(CourseStatus::Live)
-        ->and(SchoolSettings::of($school)['trec_provider_number'])->toBe('0451')
+        ->and(SchoolSettings::of($school)['trec_provider_number'])->toBe('0187')
         ->and(SchoolSettings::of($school)['ce_authority'])->toBeTrue();
 
     // B032: the virtual broker answers from the manual.

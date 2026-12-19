@@ -11,6 +11,7 @@ use App\Models\Connection;
 use App\Models\Contact;
 use App\Models\Deal;
 use App\Models\DealDate;
+use App\Models\Licence;
 use App\Models\Todo;
 use App\Models\User;
 use App\Services\Calendar\CalendarEvents;
@@ -269,12 +270,15 @@ final readonly class AgentToday
 
         $plan = $this->plans->current($user);
         $announced = (bool) array_filter($plan['tasks'], static fn (array $t): bool => $t['code'] === 'announce_licence' && $t['done']);
+        // Announcing a license is for new agents: not for someone licensed for over a year (S23.12, B259).
+        $licensedOn = Licence::query()->where('user_id', $user->id)->whereNotNull('licensed_on')->min('licensed_on');
+        $seasoned = is_string($licensedOn) && CarbonImmutable::parse($licensedOn)->lt(CarbonImmutable::now()->subYear());
 
-        return [
+        return array_values(array_filter([
             ['code' => 'import_contacts', 'minutes' => 5, 'done' => false, 'link' => 'contacts'],
-            ['code' => 'announce_licence', 'minutes' => 2, 'done' => $announced, 'link' => 'announce'],
+            $seasoned ? null : ['code' => 'announce_licence', 'minutes' => 2, 'done' => $announced, 'link' => 'announce'],
             ['code' => 'connect_tools', 'minutes' => 3, 'done' => false, 'link' => 'connections'],
-        ];
+        ]));
     }
 
     /** Calls and emails from the CRMs, and touches logged in REOS, this week. */

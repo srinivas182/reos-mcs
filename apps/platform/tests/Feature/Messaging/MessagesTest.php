@@ -14,6 +14,7 @@ use App\Models\Conversation;
 use App\Models\Message;
 use App\Models\Organisation;
 use App\Models\User;
+use App\Services\Authorization\Memberships;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Broadcast;
 use Illuminate\Support\Facades\Event;
@@ -54,6 +55,11 @@ describe('who can message whom', function () {
             ->and($rules->canMessage($this->james, $this->james))->toBeFalse();
 
         expect(array_map(fn ($c) => $c['user']->name, $rules->contacts($this->linda)))->toBe(['Ana Okoye', 'Ben Okoye', 'James Miller']);
+
+        // Someone with two roles is shown by the senior one: Linda the broker, not an agent (S23.12, B267).
+        app(Memberships::class)->attach($this->linda, Role::Agent, $this->lone);
+        $mentor = User::factory()->withRole(Role::Mentor, $this->lone)->create();
+        expect(collect($rules->contacts($mentor))->firstWhere('user.id', $this->linda->id)['role'] ?? null)->toBe(Role::Broker);
     });
 
     it('refuses to start a conversation with someone outside them', function () {

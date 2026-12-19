@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
+import { browserZone, zoneName } from '@/lib/zone';
 import type { ClassCourse } from '@/components/classes/types';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
@@ -49,7 +51,7 @@ export function ScheduleClassDialog({
     lengths: number[];
     onScheduled: () => void;
 }) {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const start = nextWeekAtTen();
     const [course, setCourse] = useState(courses[0]?.id ?? 0);
     const [title, setTitle] = useState('');
@@ -80,6 +82,10 @@ export function ScheduleClassDialog({
             onOpenChange(false);
             setTitle('');
             setAgenda('');
+            // Said so (S23.12, B239).
+            toast.success(
+                t('classes.schedule.scheduled', { title: title.trim() }),
+            );
             onScheduled();
         } catch (e) {
             setError(e instanceof Error ? e.message : String(e));
@@ -94,7 +100,9 @@ export function ScheduleClassDialog({
                 <DialogHeader>
                     <DialogTitle>{t('classes.schedule.title')}</DialogTitle>
                     <DialogDescription>
-                        {t('classes.schedule.description')}
+                        {t('classes.schedule.description', {
+                            zone: zoneName(browserZone(), i18n.language),
+                        })}
                     </DialogDescription>
                 </DialogHeader>
                 <form

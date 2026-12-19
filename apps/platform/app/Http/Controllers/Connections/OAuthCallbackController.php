@@ -49,9 +49,12 @@ final class OAuthCallbackController extends Controller
 
         Inertia::flash('toast', [
             'type' => $result['outcome'] === ConnectionAuthorizer::OUTCOME_CONNECTED ? 'success' : ($result['outcome'] === ConnectionAuthorizer::OUTCOME_CANCELLED ? 'info' : 'error'),
-            'message' => $result['reason'] === null
-                ? __('connections.outcome.connected', ['tool' => $name])
-                : __('connections.outcome.'.$result['outcome'], ['tool' => $name]).' '.__($result['reason']),
+            // "Don't allow" says it once (S23.12, B274).
+            'message' => match (true) {
+                $result['reason'] === null => __('connections.outcome.connected', ['tool' => $name]),
+                $result['outcome'] === ConnectionAuthorizer::OUTCOME_CANCELLED => __($result['reason']),
+                default => __('connections.outcome.'.$result['outcome'], ['tool' => $name]).' '.__($result['reason']),
+            },
         ]);
 
         // Also kept in the session for anything that needs the outcome itself. A brokerage's own account goes back to screen 40.
@@ -59,7 +62,8 @@ final class OAuthCallbackController extends Controller
 
         $back = $request->session()->pull('connections.back');
 
-        if (! $brokerage && is_string($back) && $back !== '' && $result['outcome'] === ConnectionAuthorizer::OUTCOME_CONNECTED) {
+        // Back to the page Connect was pressed on, whether or not access was allowed (S23.12, B274).
+        if (! $brokerage && is_string($back) && $back !== '') {
             return redirect($back)->with('connection', [...$summary, 'name' => $name]);
         }
 

@@ -152,6 +152,31 @@ describe('State approvals (screen 50, A7.1)', () => {
         );
     });
 
+    it('folds withdrawn approvals behind a toggle (S23.12, B248)', async () => {
+        const user = userEvent.setup();
+        render(
+            <StateApprovals
+                school={{ name: 'Texas Realty School' }}
+                approvals={[
+                    ...approvals,
+                    {
+                        ...approvals[0],
+                        id: 99,
+                        number: 'TREC OLD-1',
+                        status: 'withdrawn',
+                    },
+                ]}
+                {...options}
+            />,
+        );
+
+        expect(screen.queryByText('TREC OLD-1')).not.toBeInTheDocument();
+        await user.click(
+            screen.getByRole('button', { name: 'Show 1 withdrawn approval' }),
+        );
+        expect(screen.getByText('TREC OLD-1')).toBeInTheDocument();
+    });
+
     it('says what to do when the school has no courses', () => {
         render(
             <StateApprovals

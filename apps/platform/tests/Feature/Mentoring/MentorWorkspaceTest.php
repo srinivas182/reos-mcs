@@ -3,9 +3,12 @@
 declare(strict_types=1);
 
 use App\Authorization\Role;
+use App\Enums\LicenceStatus;
+use App\Enums\LicenceType;
 use App\Features\Flags;
 use App\Mentoring\MentorProgram;
 use App\Models\AgentProfile;
+use App\Models\Licence;
 use App\Models\MenteeNote;
 use App\Models\Organisation;
 use App\Models\SessionBooking;
@@ -92,6 +95,22 @@ describe('the mentor workspace (A13.1b)', function () {
         $this->get("/mentoring/{$this->priya->id}")->assertOk()->assertInertia(fn (Assert $page) => $page->component('mentoring/show')->where('detail.mentee.name', 'Priya Shah')->has('detail.notes', 1));
         $this->post("/mentoring/{$this->priya->id}/notes", ['body' => 'Called her on Friday.'], ['Accept' => 'application/json'])->assertCreated();
         $this->actingAs($this->priya)->get('/mentoring')->assertNotFound();
+    });
+
+    it('shows who needs the mentor on the dashboard, warns of an expired license, and learns who is active (S23.12)', function () {
+        // B258: the dashboard card.
+        $this->actingAs($this->dana)->get('/dashboard')->assertInertia(fn (Assert $page) => $page
+            ->where('mentorNeeds.0', ['id' => $this->priya->id, 'name' => 'Priya Shah', 'signal' => 'quiet']));
+
+        // B264: an expired license shows on the mentee page.
+        Licence::query()->create(['user_id' => $this->priya->id, 'state_code' => 'TX', 'type' => LicenceType::SalesAgent, 'number' => '0712044',
+            'status' => LicenceStatus::Expired, 'expires_on' => '2026-11-01']);
+        $this->getJson("/api/v1/mentoring/mentees/{$this->priya->id}")->assertOk()->assertJsonPath('data.licence_expired_on', '2026-11-01');
+
+        // B260: using RealPod counts as activity, so Priya is no longer quiet.
+        $this->actingAs($this->priya)->get('/dashboard')->assertOk();
+        expect($this->priya->refresh()->last_active_at?->isToday())->toBeTrue();
+        $this->actingAs($this->dana)->get('/dashboard')->assertInertia(fn (Assert $page) => $page->where('mentorNeeds.0.signal', 'first_session'));
     });
 
     it('wraps a session up into the mentee\'s to-dos, and holds a low rating for the brokerage\'s review (the done-when)', function () {

@@ -479,7 +479,6 @@
       "purpose": "Lo que el contenido del curso no pudo responder. Responda una vez y ayude a cada estudiante futuro.",
       "waiting": "En espera",
       "answeredTab": "Respondidas",
-      "fromContent": "{{count}} preguntas respondidas con el contenido de su curso en los últimos 30 días.",
       "emptyTitle": "No hay preguntas en espera",
       "empty": "Aquí aparecen las preguntas que sus estudiantes envían desde Preguntar.",
       "contentSaid": "Lo que dijo el contenido del curso",
@@ -490,7 +489,11 @@
       "sentToStudent": "Respuesta enviada a {{name}}.",
       "askedBy": "{{student}} · {{course}}",
       "addedToKnowledge": "Agregada al conocimiento del curso",
-      "select": "Elija una pregunta para responderla."
+      "select": "Elija una pregunta para responderla.",
+      "fromContent_one": "Ask respondió {{count}} pregunta con el contenido de sus cursos en los últimos 30 días.",
+      "fromContent_other": "Ask respondió {{count}} preguntas con el contenido de sus cursos en los últimos 30 días.",
+      "youAnswered_one": "Usted respondió {{count}} pregunta.",
+      "youAnswered_other": "Usted respondió {{count}} preguntas."
     },
     "bookInstructor": "Reservar un instructor",
     "offTopic": "Puedo ayudarle con bienes raíces y su examen: términos, reglas de Texas, contratos y las matemáticas. Pregunte sobre alguno de esos temas."
@@ -1717,7 +1720,8 @@
       "deny": "No permitir",
       "readContacts": "Ver sus contactos, clientes potenciales y operaciones",
       "readData": "Ver sus datos en {{tool}}",
-      "neverRecords": "RealPod nunca elimina sus registros en la herramienta."
+      "neverRecords": "RealPod nunca elimina sus registros en la herramienta.",
+      "publish": "Ver sus páginas y cuentas en {{tool}}, y publicar las publicaciones que programe en RealPod"
     },
     "alert": {
       "label": "Conexiones que dejaron de sincronizarse",
@@ -4446,7 +4450,7 @@
       },
       "emptyRejected": {
         "title": "Sin rechazos",
-        "body": "Si TREC rechaza un curso completado, márquelo aquí con el motivo; volverá a Listos para el próximo reporte."
+        "body": "Cuando TREC rechaza una finalización, aparece aquí con el motivo de TREC, para que pueda corregir el número de licencia o preguntarle al estudiante."
       },
       "emptyReports": {
         "title": "Aún no hay reportes",
@@ -4530,7 +4534,10 @@
         "saved": "Guardado. Se incluirá en el próximo lote.",
         "fixed": "Número corregido guardado",
         "hint": "El número que TREC debería tener. Reemplaza el número del estudiante solo para este curso."
-      }
+      },
+      "waiting_one": "Esperando {{count}} día desde que terminó",
+      "waiting_other": "Esperando {{count}} días desde que terminó: repórtela pronto",
+      "licenceExpired": "Licencia vencida: consulte con el estudiante antes de reportar"
     }
   },
   "content": {
@@ -5451,7 +5458,8 @@
       "body": "Esto reemplaza la configuración de pagos de Stripe hasta que se conecte Stripe Connect. No se piden datos bancarios y no se mueve dinero.",
       "finish": "Terminar la configuración",
       "later": "Volver a RealPod"
-    }
+    },
+    "noPayoutsReady": "Todavía no hay pagos. Su cuenta está lista: los pagos salen cada lunes cuando hay dinero para enviar."
   },
   "overview": {
     "title": "Resumen de la plataforma",
@@ -6309,7 +6317,8 @@
       "agenda": "Agenda (opcional)",
       "submit": "Programar",
       "today": "Hoy",
-      "tomorrow": "Mañana"
+      "tomorrow": "Mañana",
+      "needs": "Agregue un título y elija con quién es; luego, Programar."
     },
     "room": {
       "label": "Sala de la sesión",
@@ -6549,7 +6558,10 @@
       "action": "Abrir aprobaciones estatales",
       "next": "Recibirá estos recordatorios 60 y 30 días antes de que venza cada aprobación."
     },
-    "renewed": "Renovada el {{date}} por {{by}} (antes: {{from}})"
+    "renewed": "Renovada el {{date}} por {{by}} (antes: {{from}})",
+    "showWithdrawn_one": "Mostrar {{count}} aprobación retirada",
+    "showWithdrawn_other": "Mostrar {{count}} aprobaciones retiradas",
+    "hideWithdrawn": "Ocultar aprobaciones retiradas"
   },
   "instructors": {
     "title": "Instructores",
@@ -6713,7 +6725,8 @@
       },
       "remove": "Quitar",
       "removeLabel": "Quitar {{name}}",
-      "uploadFailed": "La carga no terminó. Inténtelo de nuevo."
+      "uploadFailed": "La carga no terminó. Inténtelo de nuevo.",
+      "otherKinds": "Para una grabación (MP4) o subtítulos (VTT), elíjalo primero en Qué es."
     },
     "plan": {
       "title": "Lo que creará la IA",
@@ -7225,10 +7238,11 @@
         "rejected": "Rechazada"
       },
       "sendBackTitle": "Devolver al autor",
-      "sendBackLabel": "Qué debe cambiar",
+      "sendBackLabel": "Qué hay que cambiar (obligatorio)",
       "sendBackGo": "Devolver",
       "source": "{{source}}, página {{page}}",
-      "noSpanish": "Todavía no hay español: la vista previa escribe en español solo con el servicio de IA conectado. Hasta entonces, quienes aprenden en español escuchan la línea en inglés. Para agregarlo usted, use Editar."
+      "noSpanish": "Todavía no hay español: la vista previa escribe en español solo con el servicio de IA conectado. Hasta entonces, quienes aprenden en español escuchan la línea en inglés. Para agregarlo usted, use Editar.",
+      "sendBackNeeded": "Escriba qué hay que cambiar, para que el autor sepa qué corregir."
     }
   },
   "questions": {
@@ -8452,7 +8466,7 @@
       "to": "{{day}} hasta",
       "remove": "Quitar este horario",
       "add": "Agregar horario el {{day}}",
-      "languages": "Idiomas en que enseña",
+      "languages": "Idiomas de sus sesiones",
       "topics": "Con qué ayuda (separado por comas)",
       "bio": "Sobre usted",
       "save": "Guardar",
@@ -8535,14 +8549,15 @@
     "full": "Llena",
     "schedule": {
       "title": "Programar una clase",
-      "description": "Los estudiantes del curso pueden inscribirse. Las horas están en su zona horaria.",
+      "description": "Los estudiantes del curso pueden inscribirse. Las horas están en {{zone}}.",
       "course": "Curso",
       "ceNote": "Clase de CE: las verificaciones de asistencia siguen la aprobación del curso, y usted confirma después quién obtuvo el CE.",
       "noCeNote": "No hay aprobación de CE para entrega en vivo, así que es una clase de repaso sin verificaciones de asistencia.",
       "name": "Nombre de la clase",
       "namePlaceholder": "Actualización de contratos: repaso en vivo",
       "capacity": "Lugares",
-      "submit": "Programar clase"
+      "submit": "Programar clase",
+      "scheduled": "Clase «{{title}}» programada. Los estudiantes del curso ya pueden inscribirse."
     },
     "panel": "Herramientas de la clase",
     "viewers_one": "{{count}} viendo",
@@ -9865,7 +9880,9 @@
         "date": "Elija una fecha válida.",
         "move": "Las publicaciones que ya salieron no se pueden mover. Reutilícela.",
         "past": "Elija un día y una hora que no hayan pasado."
-      }
+      },
+      "planned_one": "{{count}} planificada",
+      "planned_other": "{{count}} planificadas"
     }
   },
   "virtualBroker": {
@@ -10874,7 +10891,13 @@
       "summary": "Resumen",
       "actions": "Acciones",
       "send": "Enviar a tareas",
-      "sent": "Enviado a las tareas de {{name}} con recordatorios."
+      "sent": "Enviado a las tareas de {{name}} con recordatorios.",
+      "dueOn": "Vence el {{date}}",
+      "removeNote": "Quitar esta nota",
+      "noteSaved": "Nota guardada. Solo usted puede verla.",
+      "licenceExpired": "La licencia de {{name}} venció el {{date}}. No puede ejercer hasta renovarla con TREC.",
+      "needsTitle": "Quién lo necesita",
+      "open": "Abrir el Espacio del mentor"
     }
   },
   "pods": {
@@ -13164,7 +13187,9 @@
       "empty": {
         "title": "Todavía no hay estudiantes",
         "description": "Los estudiantes aparecen aquí cuando empiezan uno de sus cursos."
-      }
+      },
+      "message": "Mensaje",
+      "messageLabel": "Enviar un mensaje a {{name}}"
     },
     "insights": {
       "title": "Análisis",
@@ -13180,7 +13205,8 @@
       "empty": {
         "title": "Todavía no hay suficientes respuestas",
         "description": "El análisis aparece cuando sus estudiantes responden preguntas de práctica."
-      }
+      },
+      "nudged": "Recordatorio enviado esta semana"
     },
     "nudge": {
       "title": "Recordatorio para quienes fallaron {{topic}}",
@@ -13196,8 +13222,7 @@
     },
     "reviews": {
       "title": "Reseñas",
-      "purpose": "Lo que dijeron los estudiantes después de sus sesiones, y sus respuestas.",
-      "average": "{{average}} de promedio · {{count}} reseñas",
+      "purpose": "Lo que dijeron las personas después de sus sesiones con usted, y sus respuestas.",
       "stars": "{{count}} de 5 estrellas",
       "topic": "Sesión: {{topic}}",
       "yourReply": "Su respuesta",
@@ -13211,7 +13236,11 @@
       "empty": {
         "title": "Todavía no hay reseñas",
         "description": "Las reseñas aparecen un día después de que los estudiantes califican sus sesiones."
-      }
+      },
+      "average_one": "Promedio {{average}} · {{count}} reseña",
+      "average_other": "Promedio {{average}} · {{count}} reseñas",
+      "noComment": "Solo estrellas, sin comentario.",
+      "replyNeeded": "Escriba una respuesta primero."
     },
     "errors": {
       "lesson": "Elija una lección de uno de sus cursos.",

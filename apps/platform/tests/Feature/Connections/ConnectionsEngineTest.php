@@ -110,6 +110,15 @@ describe('vendor sign-in (OAuth with PKCE) on demo data', function () {
         expect(Connection::query()->exists())->toBeFalse();
     });
 
+    it('goes back to the page Connect was pressed on, and says once that nothing was connected (S23.12, B274)', function () {
+        $start = $this->actingAs(User::factory()->create())->from('/studio')->get('/connections/'.CALENDAR.'/connect')->assertRedirect();
+        parse_str((string) parse_url((string) $start->headers->get('Location'), PHP_URL_QUERY), $query);
+        $answer = $this->post('/connections/simulator/'.CALENDAR, [...$query, 'allow' => '0'])->assertRedirect();
+
+        $this->get((string) $answer->headers->get('Location'))->assertRedirect('/studio')
+            ->assertInertiaFlash('toast.message', "You didn't allow access, so nothing was connected.");
+    });
+
     it('only shows the demo sign-in for a genuine sign-in to RealPod’s own callback', function () {
         $maria = User::factory()->create();
         $start = $this->actingAs($maria)->get('/connections/'.CALENDAR.'/connect');

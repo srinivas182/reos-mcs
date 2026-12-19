@@ -38,7 +38,7 @@ final readonly class DemoSessions
         $at = fn (int $days, string $time): CarbonImmutable => CarbonImmutable::parse($time, 'America/Chicago')->addDays($days)->utc();
 
         $this->sessions->schedule($rachel, ['kind' => VideoSession::ONE_ON_ONE, 'title' => 'Contract review: TREC One to Four', 'agenda' => "Paragraphs 5 and 6 (earnest money and option fee)\nYour questions from the practice exam", 'starts_at' => $at(1, '15:00'), 'minutes' => 45, 'guests' => [$sofia->id]]);
-        $this->sessions->schedule($dana, ['kind' => VideoSession::ONE_ON_ONE, 'title' => 'Listing presentation practice', 'agenda' => 'Run through the Elm St listing presentation before Thursday.', 'starts_at' => $at(2, '10:00'), 'minutes' => 30, 'guests' => [$james->id]]);
+        $this->sessions->schedule($dana, ['kind' => VideoSession::ONE_ON_ONE, 'title' => 'Listing presentation practice', 'agenda' => 'Run through the Elm St listing presentation before the listing appointment.', 'starts_at' => $at(2, '10:00'), 'minutes' => 30, 'guests' => [$james->id]]);
 
         // Last week's session, with its notes.
         $past = VideoSession::query()->create([

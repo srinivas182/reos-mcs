@@ -158,3 +158,11 @@ describe('Ask why (answer review, screen 45)', function () {
         $this->getJson("/api/v1/practice/attempts/{$attempt->id}/why/{$other->id}")->assertOk()->assertJsonPath('data', null);
     });
 });
+
+it('names the lowest topic as the weakest when none is below the pass mark (S23.12, B254)', function () {
+    $weakest = new ReflectionMethod(WeeklyReports::class, 'weakestOf');
+
+    expect($weakest->invoke(null, ['topics' => ['agency' => 92, 'finance' => 81, 'math' => null], 'weakest' => []]))->toBe('finance')
+        ->and($weakest->invoke(null, ['topics' => ['agency' => 50, 'finance' => 81], 'weakest' => ['agency']]))->toBe('agency')
+        ->and($weakest->invoke(null, ['topics' => ['math' => null], 'weakest' => []]))->toBeNull();
+});

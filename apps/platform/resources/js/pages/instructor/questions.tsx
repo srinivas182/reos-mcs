@@ -2,6 +2,7 @@ import { Head, Link, router } from '@inertiajs/react';
 import { Inbox } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
 import { AnswerQuestion } from '@/components/ask/answer-question';
 import type { StudentQuestion } from '@/components/ask/types';
 import { EmptyState } from '@/components/empty-state';
@@ -44,6 +45,10 @@ export default function StudentQuestionsPage({
         setError(null);
         try {
             await postJson(answer(open.uuid).url, values);
+            // A toast survives the reload below; the line on the page didn't (S23.12, B236).
+            toast.success(
+                t('ask.instructor.sentToStudent', { name: open.student }),
+            );
             setDone(t('ask.instructor.sentToStudent', { name: open.student }));
             router.visit(index({ query: { status: 'waiting' } }).url, {
                 preserveScroll: true,
@@ -66,6 +71,9 @@ export default function StudentQuestionsPage({
                 <p className="text-sm text-muted-foreground">
                     {t('ask.instructor.fromContent', {
                         count: counts.from_content,
+                    })}{' '}
+                    {t('ask.instructor.youAnswered', {
+                        count: counts.answered,
                     })}
                 </p>
                 {done ? (

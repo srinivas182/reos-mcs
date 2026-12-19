@@ -94,6 +94,8 @@ describe('the compliance engine (B13.1)', function () {
         expect(Wording::fix($text, Wording::find($text)))->toBe('#KatyRealEstate Great value in Katy!')
             ->and(array_column(Wording::find($families), 'phrase'))->toContain('perfect for young families')
             ->and(Wording::fix($families, Wording::find($families)))->toBe('Roomy layout! Three bedrooms.')
+            // The fix isn't said twice when the text already has it (S23.12, B272).
+            ->and(Wording::fix($twice = 'Roomy layout, perfect for families. to impress!', Wording::find($twice)))->toBe('Roomy layout. To impress!')
             ->and(Wording::unclear('First-time buyers and young families.'))->toBe([]);
     });
 

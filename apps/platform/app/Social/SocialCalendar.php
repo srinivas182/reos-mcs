@@ -26,7 +26,7 @@ use Illuminate\Validation\ValidationException;
  *
  * @phpstan-type CalendarPost array{id: string, status: string, body: string, time: string|null, channels: list<string>, thumb: string|null, kind: string|null, movable: bool}
  * @phpstan-type Day array{date: string, today: bool, posts: list<CalendarPost>}
- * @phpstan-type Calendar array{view: 'week'|'month', date: string, from: string, to: string, previous: string, next: string, timezone: string, days: list<Day>, scheduled: int}
+ * @phpstan-type Calendar array{view: 'week'|'month', date: string, from: string, to: string, previous: string, next: string, timezone: string, days: list<Day>, scheduled: int, planned: int}
  */
 final readonly class SocialCalendar
 {
@@ -82,6 +82,8 @@ final readonly class SocialCalendar
             'timezone' => $tz,
             'days' => $days,
             'scheduled' => $posts->whereIn('status', ['scheduled', 'approval'])->count(),
+            // Planned drafts count too, so a week with one says so (S23.12, B275).
+            'planned' => $posts->where('status', 'draft')->count(),
         ];
     }
 

@@ -138,8 +138,19 @@ describe('AI lesson review (screen 44, A8.1)', () => {
 
         await user.keyboard('{Escape}');
         await user.click(screen.getByRole('button', { name: 'Send back' }));
+        // An empty note says what's needed (S23.12, B237).
+        await user.click(
+            within(screen.getByRole('dialog')).getByRole('button', {
+                name: 'Send back',
+            }),
+        );
+        expect(
+            screen.getByText(
+                'Write what needs to change, so the author knows what to fix.',
+            ),
+        ).toBeInTheDocument();
         await user.type(
-            screen.getByLabelText('What needs to change'),
+            screen.getByLabelText('What needs to change (required)'),
             'Rework line 2.',
         );
         await user.click(
@@ -150,6 +161,7 @@ describe('AI lesson review (screen 44, A8.1)', () => {
         expect(router.post).toHaveBeenCalledWith(
             '/course-builder/lessons/23/review/send-back',
             { note: 'Rework line 2.' },
+            expect.anything(),
         );
     });
 

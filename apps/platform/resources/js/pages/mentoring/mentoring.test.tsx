@@ -63,7 +63,9 @@ describe('the mentor workspace on the web (A13.1b)', () => {
         const user = userEvent.setup();
         render(<MenteePage detail={menteeDetail()} />);
 
-        await user.click(screen.getByRole('button', { name: 'Note removed' }));
+        await user.click(
+            screen.getByRole('button', { name: 'Remove this note' }),
+        );
         await waitFor(() =>
             expect(fetchMock).toHaveBeenCalledWith(
                 '/mentoring/notes/n-1',

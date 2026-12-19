@@ -578,3 +578,80 @@ Lakshmi's detailed rerun of guides 04–06 on 18 December (B231–B270: 3 medium
 - **Public:** the group invite page.
 
 All are in the existing shells. Steps on License journey fold, but the page is unchanged otherwise.
+
+## S23.12 QA round 6, part 2: lows on Rachel's, Paul's and Dana's pages (B234–B275)
+
+### As built
+- **Instructor (Rachel):**
+  - The dashboard pass rate counts practice tests as well as lesson quizzes, from the same students Insights counts (B234).
+  - Answering a question confirms it. The header says "Ask answered N from your course content… You answered N yourself." (B236)
+  - Send back says the note is needed and confirms when sent (B237).
+  - Upload material says to choose Recorded class or Captions first for MP4 or VTT (B238).
+  - Schedule a class names the zone, lists the courses you teach first and confirms (B239).
+  - Reviews: an empty reply says "Write a reply first.", a stars-only review says so, and the count reads "1 review" (B241, B268).
+  - Students have a Message button that opens New message with them chosen (B242).
+  - Nudged topics say "Nudged this week" (B243).
+  - Earnings lines carry the sale's date (B244).
+- **School admin (Paul):**
+  - Attention items name the delivery, so "Principles II (AI avatar)" is the row waiting, not the course (B245).
+  - Next session includes the school's live classes (B246).
+  - The page is titled Course catalog, as in the menu (B247).
+  - Withdrawn approvals fold behind "Show N withdrawn approvals". Confirmations now show (see B248 in S23.11) (B248).
+  - The demo provider number is 0187 (B249).
+  - CE reporting marks completions waiting over 10 days and expired licenses (B252), and the empty Rejected box explains itself (B253).
+  - A shared weekly report names the lowest topic when none is below the pass mark (B254).
+  - Sales shows "Products and prices" once, and says payouts go out when there's money once the account is ready (B255).
+- **Mentor (Dana):**
+  - The dashboard has "Mentees who need you" (B258).
+  - "Announce your license" is left out for agents licensed over a year (B259).
+  - RealPod now records when people last used it (every 15 minutes at most), so the "Quiet for a week" signal reflects real use, and James has recent activity in the demo (B260).
+  - A goal refused for its date keeps its text (B262). Goals show "Due Dec 25, 2026", notes show their date, and adding a note confirms (B263).
+  - Expired licenses are flagged on the mentee page (B264).
+  - Remove buttons name their task (B265).
+  - Session notes are titled once, and the demo agenda no longer says "before Thursday" (B266).
+  - Schedule explains why it's waiting, and Linda shows as Broker (B267).
+  - Topics show their names ("First deals"), and the languages label suits mentors (B269).
+  - Upcoming sessions link to the session (B270).
+- **Round 4b follow-ups:**
+  - Fix automatically doesn't repeat words already there (B272).
+  - Connect and Refresh have no stray colon for screen readers (B273).
+  - Don't allow returns to the page Connect was pressed on, and says once that nothing was connected. The demo sign-in for social tools asks to publish (B274).
+  - The content calendar counts planned drafts (B275).
+
+### Explained, no change
+- **B235:** two of Principles II's four lessons are still in review, so students see the two published ones.
+- **B240, B261:** covered in S23.11 (zone names, and Use this time zone for my hours).
+- **B250:** consent to an AI avatar is the instructor's own choice in Account › AI avatar. The approval is the state's permission for the course. Use Messages to ask.
+- **B251:** "Exam success: Texas" is RealPod's own course, and RealPod assigns its reviewer, so it isn't in the school's list.
+- **B256:** the roles listed are the roles people in the school hold, so Mentor appears once a mentor joins.
+- **B257:** mentors set their session hours and prices, so the menu has Session hours and prices; the guide is corrected.
+- **B276:** the 500 happened while a release went live (see Usha 12 in S23.11).
+
+### Tests
+- Pest:
+  - Pass rate with tests.
+  - Class course order, and the school's next class.
+  - Earnings date.
+  - Delivery on attention items.
+  - CE waiting and expired flags.
+  - Weakest topic fallback.
+  - Mentor dashboard card, expired license, and recorded activity.
+  - Seasoned agents' first day.
+  - Senior role in contacts.
+  - Wording fix.
+  - Don't allow returning to the page.
+  - Planned drafts.
+- Web:
+  - Empty reply and the Message button.
+  - Withdrawn approvals toggle.
+  - Send back note, mentoring and questions wording.
+
+### Journey screens
+- **Instructor (web):** Dashboard, Student questions, AI lesson review, Course builder (Upload material), Live classes (Schedule), Reviews, Students, Insights, Earnings.
+- **School admin (web):**
+  - Dashboard (approvals, Next session), Course catalog, State approvals, School settings.
+  - CE reporting, Students, Sales and payouts.
+- **Mentor (web):** Dashboard, Mentor workspace, Mentee, Session, Schedule a session, Reviews, Session hours and prices.
+- **Agent (web):** Content studio (Fix automatically, Social accounts, Content calendar), demo sign-in.
+
+All are in the existing shells.

@@ -100,6 +100,9 @@ describe('planning a draft for a day (S23.7, B034)', function () {
 
         expect(SocialPost::query()->where('uuid', $draft['id'])->firstOrFail()->planned_on?->toDateString())->toBe('2026-11-27')
             ->and($draft['status'])->toBe('draft');
+
+        // The week's header counts it as planned (S23.12, B275).
+        $this->get('/studio/calendar?view=week&date=2026-11-27')->assertInertia(fn (Assert $page) => $page->where('calendar.planned', 1)->where('calendar.scheduled', 0));
     });
 });
 

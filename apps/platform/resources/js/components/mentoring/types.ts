@@ -113,6 +113,8 @@ export type Metric = 'conversations' | 'appointments' | 'clients' | 'ce_hours';
 
 export type MenteeDetailData = {
     mentee: MenteeRow;
+    /** The date the mentee's license expired, when it has. */
+    licence_expired_on?: string | null;
     plan: { week: number; weeks: number; done: number; total: number };
     scorecard: { key: Metric; done: number; target: number }[];
     fix: string | null;

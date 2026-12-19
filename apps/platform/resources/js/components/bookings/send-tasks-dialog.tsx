@@ -124,7 +124,10 @@ export function SendTasksDialog({
                             />
                             <Button
                                 variant="ghost"
-                                aria-label={t('bookings.hours.remove')}
+                                // Names the task it removes (S23.12, B265).
+                                aria-label={t('bookings.tasks.remove', {
+                                    n: i + 1,
+                                })}
                                 onClick={() =>
                                     setTasks(tasks.filter((_, j) => j !== i))
                                 }

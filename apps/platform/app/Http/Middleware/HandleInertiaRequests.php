@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use App\Authorization\Membership;
 use App\Authorization\Permission;
+use App\Authorization\Role;
 use App\Connections\ConnectionStatus;
 use App\Enums\StateStatus;
 use App\Features\Flags;
@@ -97,7 +98,7 @@ class HandleInertiaRequests extends Middleware
                 : null,
             // Video sessions (B6.3): null unless rolled out to the person; the next one for Home.
             'sessions' => fn (): ?array => $request->user() instanceof User && app(Flags::class)->forUser($request->user(), 'video_rooms')
-                ? ['next' => app(VideoSessions::class)->next($request->user())]
+                ? ['next' => app(VideoSessions::class)->next($request->user(), self::adminSchool($request->user()))]
                 : null,
             // "What's new" for the person's role (A6.2), until dismissed.
             'whatsNew' => fn (): ?array => $request->user() instanceof User ? app(Releases::class)->card($request->user()) : null,
@@ -215,5 +216,13 @@ class HandleInertiaRequests extends Middleware
         if (is_string($success) && $success !== '' && ! isset(Inertia::getFlashed($request)['toast'])) {
             Inertia::flash('toast', ['type' => 'success', 'message' => $success]);
         }
+    }
+
+    /** The school a school admin is working in, for its live classes on Home. */
+    private static function adminSchool(User $user): ?int
+    {
+        $membership = app(ActiveRole::class)->for($user);
+
+        return $membership !== null && $membership->role === Role::SchoolAdmin ? $membership->organisation->id : null;
     }
 }

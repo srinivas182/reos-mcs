@@ -215,7 +215,9 @@ export function SourceMaterial({
                         {t('builder.sources.accepts', {
                             types: rule.types.join(', ').toUpperCase(),
                             size: rule.max_mb,
-                        })}
+                        })}{' '}
+                        {/* Each kind takes its own files (S23.12, B238). */}
+                        {t('builder.sources.otherKinds')}
                     </p>
                 ) : null}
             </div>

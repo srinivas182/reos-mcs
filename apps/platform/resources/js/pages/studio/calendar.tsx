@@ -153,7 +153,19 @@ export default function StudioCalendarPage({
                     className="text-base text-muted-foreground"
                     aria-live="polite"
                 >
-                    {`${day(calendar.from)} – ${day(calendar.to)} · ${t('social.calendar.scheduled', { count: calendar.scheduled })}`}
+                    {[
+                        `${day(calendar.from)} – ${day(calendar.to)}`,
+                        t('social.calendar.scheduled', {
+                            count: calendar.scheduled,
+                        }),
+                        ...((calendar.planned ?? 0) > 0
+                            ? [
+                                  t('social.calendar.planned', {
+                                      count: calendar.planned,
+                                  }),
+                              ]
+                            : []),
+                    ].join(' · ')}
                 </p>
                 <ContentCalendar
                     calendar={calendar}

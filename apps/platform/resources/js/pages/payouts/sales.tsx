@@ -92,10 +92,10 @@ export default function SalesAndPayouts({
                             />
                         ) : (
                             <div className="overflow-x-auto">
-                                <table className="w-full text-left text-base">
-                                    <caption className="sr-only">
-                                        {t('payouts.sales.products')}
-                                    </caption>
+                                <table
+                                    className="w-full text-left text-base"
+                                    aria-labelledby="products"
+                                >
                                     <thead className="text-sm text-muted-foreground uppercase">
                                         <tr className="border-b border-border">
                                             {(
@@ -207,7 +207,10 @@ export default function SalesAndPayouts({
                             </h2>
                             {statement.payouts.length === 0 ? (
                                 <p className="text-body text-muted-foreground">
-                                    {t('payouts.noPayouts')}
+                                    {/* Once the account is ready, payouts only wait for money to send (S23.12, B255). */}
+                                    {statement.account?.state === 'ready'
+                                        ? t('payouts.noPayoutsReady')
+                                        : t('payouts.noPayouts')}
                                 </p>
                             ) : (
                                 <ul className="divide-y divide-border">

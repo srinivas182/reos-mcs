@@ -9,6 +9,7 @@ use App\Agents\AgentPlans;
 use App\Agents\AgentToday;
 use App\Authorization\Role;
 use App\Models\Deal;
+use App\Models\Licence;
 use App\Models\MenteeNote;
 use App\Models\MentorAssignment;
 use App\Models\Organisation;
@@ -98,7 +99,7 @@ final readonly class MentorWorkspace
     /**
      * Mentee detail (screen 24).
      *
-     * @return array{mentee: MenteeRow, plan: array{week: int, weeks: int, done: int, total: int}, scorecard: list<array{key: string, done: float|int, target: float|int}>, fix: string|null, deals: array{active: int, under_contract: int, closed: int}, sessions: list<SessionRow>, goals: list<array{id: int, title: string, due_date: string|null, done: bool}>, notes: list<array{id: string, body: string, created_at: string|null}>}
+     * @return array{mentee: MenteeRow, licence_expired_on: string|null, plan: array{week: int, weeks: int, done: int, total: int}, scorecard: list<array{key: string, done: float|int, target: float|int}>, fix: string|null, deals: array{active: int, under_contract: int, closed: int}, sessions: list<SessionRow>, goals: list<array{id: int, title: string, due_date: string|null, done: bool}>, notes: list<array{id: string, body: string, created_at: string|null}>}
      */
     public function mentee(User $mentor, int $agentId, ?CarbonImmutable $now = null): array
     {
@@ -113,8 +114,12 @@ final readonly class MentorWorkspace
             $card = ['metrics' => [], 'fix' => null];
         }
 
+        $licence = Licence::query()->where('user_id', $agent->id)->orderByDesc('expires_on')->first(['expires_on']);
+
         return [
             'mentee' => $this->row($mentor, $agent, $assigned, $now),
+            // A license already expired: the mentor should know before planning deals (S23.12, B264).
+            'licence_expired_on' => $licence?->expires_on !== null && $licence->expires_on->lt($now->startOfDay()) ? $licence->expires_on->toDateString() : null,
             'plan' => ['week' => $plan['week'], 'weeks' => $plan['weeks'], 'done' => $plan['done'], 'total' => $plan['total']],
             'scorecard' => $card['metrics'],
             'fix' => $card['fix'],

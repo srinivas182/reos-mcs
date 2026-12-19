@@ -61,7 +61,7 @@ describe('Student questions (instructor screens i09 and i10, A10.1b)', () => {
 
         expect(
             screen.getByText(
-                '37 questions answered from your course content in the last 30 days.',
+                /Ask answered 37 questions from your course content in the last 30 days\. You answered 4 questions yourself\./,
             ),
         ).toBeInTheDocument();
         expect(

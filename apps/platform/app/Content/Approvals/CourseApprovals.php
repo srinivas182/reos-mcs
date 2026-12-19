@@ -79,6 +79,8 @@ final readonly class CourseApprovals
             ->values()
             ->map(static fn (CourseApproval $a): array => [
                 'id' => $a->id, 'course' => $a->course->title, 'state_code' => $a->state_code, 'number' => $a->number,
+                // Which delivery: a course can be approved self-paced while its AI-avatar row waits (S23.12, B245).
+                'delivery' => $a->delivery->value,
                 'expires_on' => $a->expires_on?->toDateString(), 'days_left' => $a->daysLeft($today), 'status' => $a->shownStatus($today),
             ]);
 
