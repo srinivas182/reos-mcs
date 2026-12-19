@@ -55,7 +55,7 @@ describe('the candidate studio on the web (B13.3)', () => {
             '/candidate-studio/moments/exam_pass',
         );
         await userEvent.click(
-            await screen.findByRole('button', { name: 'Check' }),
+            await screen.findByRole('button', { name: 'Preview' }),
         );
         expect(await screen.findByText('Ready to share.')).toBeInTheDocument();
         await userEvent.click(screen.getByRole('button', { name: 'Post now' }));

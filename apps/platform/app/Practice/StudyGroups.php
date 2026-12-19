@@ -10,6 +10,7 @@ use App\Models\StudyGroup;
 use App\Models\TestAttempt;
 use App\Models\User;
 use App\Notifications\GroupChallenge;
+use App\Notifications\GroupInvite;
 use App\Services\Audit\AuditLogger;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
@@ -68,6 +69,26 @@ final readonly class StudyGroups
         $this->audit->record('study_group.created', 'study_group', (string) $group->id, ['name' => $group->name], $admin, $school->id);
 
         return $group;
+    }
+
+    /**
+     * Sends a class group's invite to some of the school's students (S23.11,
+     * B233). Joining stays their choice.
+     *
+     * @param  iterable<User>  $students
+     */
+    public function invite(Organisation $school, User $admin, StudyGroup $group, iterable $students): int
+    {
+        $count = 0;
+
+        foreach ($students as $student) {
+            $student->notify(new GroupInvite($group->uuid, $group->name, $school->name));
+            $count++;
+        }
+
+        $this->audit->record('study_group.invited', 'study_group', (string) $group->id, ['students' => $count], $admin, $school->id);
+
+        return $count;
     }
 
     /**

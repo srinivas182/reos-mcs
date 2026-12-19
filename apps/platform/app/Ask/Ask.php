@@ -54,7 +54,7 @@ final readonly class Ask
 
     /** Question words that say nothing about the topic. */
     /** Words that make a question about real estate, the exam or studying (English and Spanish stems). */
-    private const TOPIC_WORDS = '/\\b(real estate|realt|propert|propied|home|house|casa|vivienda|agent|agente|broker|corredor|licen|exam|examen|trec|texas|state|contract|contrato|deed|escritura|title|t[ií]tulo|mortgage|hipoteca|loan|pr[eé]stamo|lease|arrend|rent|alquil|tenant|inquilin|landlord|escrow|closing|cierre|apprais|tasaci|commission|comisi|listing|buyer|comprador|seller|vendedor|zoning|zonific|tax|impuest|interest|inter[eé]s|math|matem|square|acre|lot|land|terreno|easement|servidumbre|lien|grav|agency|agencia|disclos|divulg|fair housing|vivienda justa|financ|appraisal|equity|capital|depreci|study|estudi|lesson|lecci|quiz|flashcard|course|curso|option period|earnest|inspection|inspecci|survey|hoa|condo|homestead)/iu';
+    private const TOPIC_WORDS = '/\\b(real estate|realt|propert|propied|home|house|casa|vivienda|agent|agente|broker|corredor|licen|exam|examen|trec|contract|contrato|deed|escritura|title|t[ií]tulo|mortgage|hipoteca|loan|pr[eé]stamo|lease|arrend|rent|alquil|tenant|inquilin|landlord|escrow|closing|cierre|apprais|tasaci|commission|comisi|listing|buyer|comprador|seller|vendedor|zoning|zonific|tax|impuest|interest|inter[eé]s|math|matem|square|acre|lot|land|terreno|easement|servidumbre|lien|grav|agency|agencia|disclos|divulg|fair housing|vivienda justa|financ|appraisal|equity|capital gain|depreci|study|estudi|lesson|lecci|quiz|flashcard|course|curso|option period|earnest|inspection|inspecci|survey|hoa|condo|homestead)/iu';
 
     private const STOP = ['what', 'when', 'where', 'which', 'who', 'why', 'how', 'does', 'the', 'and', 'for', 'can', 'are', 'you', 'que', 'qué', 'cuándo', 'cuando', 'cómo', 'como', 'por', 'para', 'una', 'los', 'las', 'del'];
 
@@ -115,6 +115,9 @@ final readonly class Ask
     {
         $words = array_filter(KnowledgeSearch::words($question), static fn (string $w): bool => mb_strlen($w) >= 3 && ! in_array($w, self::STOP, true));
         $passages = $this->passages($this->search->search($words === [] ? $question : implode(' or ', $words), [$state], null, 5, true));
+        // A match on "Texas" alone isn't an answer: the passage must share a word
+        // that says what the question is about (S23.11: "What is the capital of Texas?").
+        $passages = self::onTopic($passages, $words);
         $claude = $this->claude->client(30);
 
         if ($passages !== []) {
@@ -126,7 +129,9 @@ final readonly class Ask
                     Log::warning('ask.failed', ['error' => $e->getMessage()]);
                 }
             }
-            $reply ??= self::fromSimulator($passages, $mode, $previous, $language);
+            $spanish = $reply === null && $mode === 'spanish' ? self::inSpanish($passages[0]) : null;
+            $reply ??= $spanish === null ? self::fromSimulator($passages, $mode, $previous, $language)
+                : ['answer' => $spanish['text'], 'sources' => [$spanish], 'quiz' => null, 'covered' => true];
             $this->credits->logFree($user, self::FEATURE, $claude === null ? 'simulator' : 'ai');
 
             if ($reply['covered']) {
@@ -253,6 +258,60 @@ final readonly class Ask
         $text = __($key, $replace, $language);
 
         return is_string($text) ? $text : $key;
+    }
+
+    /** Words that say where, not what: a passage matching only these doesn't answer the question. */
+    private const PLACE_WORDS = ['texas', 'state', 'states', 'estado', 'trec', 'real', 'estate', 'course', 'curso', 'lesson', 'exam', 'examen'];
+
+    /**
+     * Passages that share at least one of the question's subject words (the
+     * first five letters, so "disclose" finds "disclosure"). When the question
+     * has none (only "Texas", say), every passage stays.
+     *
+     * @param  list<Source>  $passages
+     * @param  array<int, string>  $words
+     * @return list<Source>
+     */
+    private static function onTopic(array $passages, array $words): array
+    {
+        $subject = array_values(array_filter($words, static fn (string $w): bool => ! in_array(mb_strtolower($w), self::PLACE_WORDS, true)));
+
+        if ($subject === []) {
+            return $passages;
+        }
+
+        return array_values(array_filter($passages, static function (array $p) use ($subject): bool {
+            $text = mb_strtolower($p['text'].' '.$p['lesson'].' '.($p['heading'] ?? ''));
+
+            foreach ($subject as $word) {
+                if (str_contains($text, mb_substr(mb_strtolower($word), 0, 5))) {
+                    return true;
+                }
+            }
+
+            return false;
+        }));
+    }
+
+    /**
+     * Without the AI service, the Spanish follow-up uses the lesson's own
+     * Spanish text when the lesson has one (S23.11), instead of the English again.
+     *
+     * @param  Source  $first
+     * @return Source|null
+     */
+    private static function inSpanish(array $first): ?array
+    {
+        $spanish = KbPassage::query()->where('lesson_id', $first['lesson_id'])->where('language', 'es')->orderBy('position')->get(['content', 'seconds', 'page']);
+        $match = $spanish->first(static fn (KbPassage $p): bool => $first['seconds'] !== null && $p->seconds === $first['seconds'])
+            ?? $spanish->first(static fn (KbPassage $p): bool => $first['page'] !== null && $p->page === $first['page'])
+            ?? ($spanish->count() === 1 ? $spanish->first() : null);
+
+        if (! $match instanceof KbPassage) {
+            return null;
+        }
+
+        return [...$first, 'text' => mb_substr(trim($match->content), 0, 1200)];
     }
 
     /** Whether a question is about real estate, the exam or studying, by its words. */

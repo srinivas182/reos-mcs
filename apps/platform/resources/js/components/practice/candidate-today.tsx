@@ -51,10 +51,15 @@ export function CandidateToday({ study }: { study: StudyToday }) {
                             aria-hidden
                             className="size-5 text-primary"
                         />
-                        {t('practice.today.daysToExam', {
-                            count: study.days_to_exam,
-                            date: exam,
-                        })}
+                        {study.exam_booked === false
+                            ? t('practice.today.daysToExamEstimated', {
+                                  count: study.days_to_exam,
+                                  date: exam,
+                              })
+                            : t('practice.today.daysToExam', {
+                                  count: study.days_to_exam,
+                                  date: exam,
+                              })}
                     </p>
                     <p className="flex items-center gap-2 text-body">
                         <Flame aria-hidden className="size-5 text-primary" />

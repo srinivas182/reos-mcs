@@ -136,7 +136,11 @@ function ApprovalForm({
         delivery: approval?.delivery ?? firstCourse?.delivery ?? 'self_paced',
         number: approval?.number ?? '',
         hours: text(approval?.hours ?? firstCourse?.hours),
-        approved_on: approval?.approved_on ?? '',
+        // A renewal is approved today unless the school says otherwise (B271).
+        approved_on:
+            mode.kind === 'renew'
+                ? new Date().toLocaleDateString('en-CA')
+                : (approval?.approved_on ?? ''),
         expires_on: mode.kind === 'renew' ? '' : (approval?.expires_on ?? ''),
         status: approval?.status ?? 'approved',
         note: approval?.note ?? '',
@@ -184,6 +188,7 @@ function ApprovalForm({
             records_live: draft.records_live,
             audio_allowed: draft.audio_allowed,
             ...numbers,
+            ...(mode.kind === 'renew' ? { renew: true } : {}),
         };
         const callbacks = {
             preserveScroll: true,

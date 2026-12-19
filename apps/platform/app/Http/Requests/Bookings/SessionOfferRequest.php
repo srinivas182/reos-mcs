@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Requests\Bookings;
 
 use App\Models\SessionOffer;
+use App\Support\PersonTimezone;
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
@@ -12,6 +13,16 @@ use Illuminate\Foundation\Http\FormRequest;
 /** An instructor's or mentor's hours, prices and topics for 1-on-1 sessions (A10.2a, screen i14 Hours). */
 final class SessionOfferRequest extends FormRequest
 {
+    /** Browsers still send some old zone names ("Asia/Calcutta"): keep their current name (B090). */
+    protected function prepareForValidation(): void
+    {
+        $zone = PersonTimezone::valid($this->input('timezone'));
+
+        if ($zone !== null) {
+            $this->merge(['timezone' => $zone]);
+        }
+    }
+
     /** @return array<string, array<int, ValidationRule|Closure|string>> */
     public function rules(): array
     {

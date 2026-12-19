@@ -68,7 +68,11 @@ final class ChallengePageController extends Controller
             return Inertia::render('public/group', ['name' => $found->name, 'members' => $found->members()->count()]);
         }
 
-        $access->allow($user);
+        // Staff (a school admin checking the link they share) see the page
+        // students see, not a 404 (B233).
+        if (! $access->isCandidate($user)) {
+            return Inertia::render('public/group', ['name' => $found->name, 'members' => $found->members()->count(), 'preview' => true]);
+        }
 
         return Inertia::render('practice/group', ['group' => $groups->show($found, $user, $groups->isMember($user, $found)), 'opt_in' => $user->study_groups_opt_in]);
     }

@@ -5,15 +5,19 @@ declare(strict_types=1);
 use App\Authorization\Role;
 use App\Enums\OnboardingPath;
 use App\Enums\OrganisationType;
+use App\Models\Course;
+use App\Models\CourseProgress;
 use App\Models\Organisation;
 use App\Models\StudyGroup;
 use App\Models\TestAttempt;
 use App\Models\User;
 use App\Notifications\GroupChallenge;
+use App\Notifications\GroupInvite;
 use App\Practice\StudyPlans;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia as Assert;
 
 uses(RefreshDatabase::class);
@@ -103,5 +107,29 @@ describe('study groups (screen 52, A9.3c)', function () {
 
         app('auth')->forgetGuards();
         $this->get("/groups/{$group->uuid}")->assertOk()->assertInertia(fn (Assert $page) => $page->component('public/group')->where('name', 'January evening class')->where('members', 1));
+    });
+    it('lets the school invite its students and preview the invite page (S23.11, B233)', function () {
+        Notification::fake();
+        $paul = User::factory()->withTwoFactor()->withRole(Role::SchoolAdmin, $this->school)->create(['name' => 'Paul Diaz']);
+        $course = Course::query()->create(['organisation_id' => $this->school->id, 'title' => 'Principles of Real Estate I', 'slug' => 'principles-1', 'type' => 'qualifying', 'states' => ['TX'], 'hours' => 30]);
+        CourseProgress::query()->create(['user_id' => $this->sofia->id, 'course_id' => $course->id, 'counted_seconds' => 0, 'lessons_done' => 0, 'lessons_total' => 4, 'percent' => 0]);
+        $outsider = User::factory()->withRole(Role::Candidate)->create();
+        $this->actingAs($paul)->post('/school/groups', ['name' => 'January cohort'])->assertRedirect();
+        $group = StudyGroup::query()->sole();
+
+        $this->get('/school/students')->assertInertia(fn (Assert $page) => $page->where('students', [['id' => $this->sofia->id, 'name' => 'Sofia Reyes']]));
+        // The link opens for staff as the page students see, not a 404.
+        $this->get("/groups/{$group->uuid}")->assertOk()->assertInertia(fn (Assert $page) => $page->component('public/group')->where('preview', true));
+
+        // Only the school's own students get the invite; joining stays their choice.
+        $this->from('/school/students')->post("/school/groups/{$group->id}/invite", ['user_ids' => [$this->sofia->id, $outsider->id]])
+            ->assertRedirect('/school/students')->assertInertiaFlash('toast.message', 'Invite sent to 1 student for January cohort.');
+        Notification::assertSentTo($this->sofia, GroupInvite::class, fn ($n) => $n->uuid === $group->uuid && $n->school === 'Texas Realty School');
+        Notification::assertNotSentTo($outsider, GroupInvite::class);
+        expect($group->members()->count())->toBe(0);
+
+        $other = Organisation::factory()->ofType(OrganisationType::School)->create();
+        $theirs = StudyGroup::query()->create(['uuid' => (string) Str::uuid(), 'name' => 'Theirs', 'owner_id' => $paul->id, 'organisation_id' => $other->id]);
+        $this->post("/school/groups/{$theirs->id}/invite", ['user_ids' => [$this->sofia->id]])->assertNotFound();
     });
 });

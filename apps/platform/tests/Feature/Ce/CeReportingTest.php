@@ -103,6 +103,23 @@ describe('CE reporting to TREC (A11.3)', function () {
         $this->postJson('/school/ce-reports', ['from_on' => '2026-11-01', 'to_on' => '2026-11-24', 'method' => 'reos', 'authorised' => true])->assertUnprocessable()->assertJsonValidationErrors('method');
     });
 
+    it('never sends a rejected line again unchanged: only once its license number is corrected (S23.11, B231)', function () {
+        $done = schoolCompletion($this->james, $this->course, '2026-11-10');
+        $this->actingAs($this->paul)->withSession(['auth.password_confirmed_at' => now()->timestamp]);
+        $report = $this->postJson('/school/ce-reports', ['from_on' => '2026-11-01', 'to_on' => '2026-11-24', 'method' => 'file'])->assertCreated()->json('data');
+        $this->putJson("/school/ce-reports/{$report['id']}/lines/{$done->id}", ['rejected' => true, 'reason' => 'License number does not match'])->assertOk();
+
+        // The same number again: refused, and the line stays under Rejected.
+        $this->postJson('/school/ce-reports', ['from_on' => '2026-11-01', 'to_on' => '2026-11-24', 'method' => 'file'])->assertUnprocessable()
+            ->assertJsonValidationErrors(['from_on' => 'rejected by TREC']);
+        $this->putJson("/school/ce-reports/completions/{$done->id}/licence", ['licence_number' => '0798765'])->assertOk()->assertJsonPath('data.rejected.0.completion', $done->id);
+
+        // Corrected: it goes in the next report with the new number.
+        $this->putJson("/school/ce-reports/completions/{$done->id}/licence", ['licence_number' => '0798766'])->assertOk();
+        $next = $this->postJson('/school/ce-reports', ['from_on' => '2026-11-01', 'to_on' => '2026-11-24', 'method' => 'file'])->assertCreated()->json('data');
+        expect(CeReportLine::query()->whereHas('report', fn ($q) => $q->where('uuid', $next['id']))->sole()->licence_number)->toBe('0798766');
+    });
+
     it('shows the agent each step to TREC, and the certificate once reported (screens 103, 104)', function () {
         $done = schoolCompletion($this->james, $this->course, '2026-11-10');
         $steps = fn () => $this->actingAs($this->james)->getJson("/api/v1/me/ce/completions/{$done->id}")->assertOk()->json('data');

@@ -58,7 +58,7 @@ final readonly class InstructorDashboard
             'pass_rate' => $attempts->isEmpty() ? null : (int) round(100 * $attempts->filter(static fn (QuizAttempt $a): bool => $a->total > 0 && 100 * $a->correct / $a->total >= self::PASS_PERCENT)->count() / $attempts->count()),
             // Session reviews that count (A18.3).
             'rating' => $this->rating($instructor),
-            'today' => array_values($sessions->filter(static fn (VideoSession $s): bool => $s->starts_at->isSameDay($now))
+            'today' => array_values($sessions->filter(static fn (VideoSession $s): bool => $s->starts_at->setTimezone($now->tz)->isSameDay($now))
                 ->map(static fn (VideoSession $s): array => ['id' => $s->uuid, 'title' => $s->title, 'starts_at' => $s->starts_at->toIso8601String()])->all()),
             // The same answers Insights counts: practice and exams in the instructor's courses (S23.4, B071).
             'missed' => $this->missedTopics($instructor, $attempts, $now),

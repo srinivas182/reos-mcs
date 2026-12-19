@@ -2,6 +2,7 @@ import { Head, Link, router } from '@inertiajs/react';
 import { ClipboardCheck, Hourglass } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
 import InputError from '@/components/input-error';
 import { OffersOptIn } from '@/components/licence/offers-opt-in';
 import { ReadyToBook } from '@/components/licence/ready-to-book';
@@ -56,6 +57,7 @@ export default function LicenceJourneyPage({ journey }: { journey: Journey }) {
         }
     };
 
+    const [offersError, setOffersError] = useState<string | null>(null);
     const run = async (url: string, body: unknown) => {
         try {
             await putJson(url, body);
@@ -183,7 +185,20 @@ export default function LicenceJourneyPage({ journey }: { journey: Journey }) {
                 <OffersOptIn
                     state={journey.state.name}
                     offers={journey.offers}
-                    onSave={(on, city) => void run(optIn().url, { on, city })}
+                    error={offersError}
+                    onSave={(on, city) =>
+                        void putJson(optIn().url, { on, city })
+                            .then(() => {
+                                setOffersError(null);
+                                toast.success(t('licence.offers.saved'));
+                                router.reload({ only: ['journey'] });
+                            })
+                            .catch((e: unknown) =>
+                                setOffersError(
+                                    e instanceof Error ? e.message : String(e),
+                                ),
+                            )
+                    }
                 />
                 <p className="flex flex-wrap gap-3">
                     <Button asChild variant="outline">

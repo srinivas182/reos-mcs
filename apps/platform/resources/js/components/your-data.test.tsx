@@ -65,7 +65,7 @@ describe('YourData', () => {
         ).toBeInTheDocument();
         expect(screen.getByText('In progress')).toBeInTheDocument();
         expect(
-            screen.getByRole('link', { name: 'Download file' }),
+            screen.getByRole('link', { name: 'Download the data file (JSON)' }),
         ).toHaveAttribute('href', '/settings/privacy/1/download?signature=x');
     });
 });

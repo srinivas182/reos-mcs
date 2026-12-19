@@ -177,6 +177,12 @@ describe('expiry', function () {
         // The page keeps the old expiry in the renewal history (S23.7, B077).
         $this->get('/school/approvals')->assertInertia(fn (Assert $page) => $page
             ->where('approvals.0.renewals.0.from', '2027-04-25')->where('approvals.0.renewals.0.to', '2029-04-25')->where('approvals.0.renewals.0.by', 'Paul Diaz'));
+
+        // A renewal never moves the expiry earlier (S23.11, B271); the success shows as a toast.
+        $this->patch("/school/approvals/{$approval->id}", ['expires_on' => '2028-01-01', 'renew' => true])->assertSessionHasErrors('expires_on');
+        expect($approval->refresh()->expires_on->toDateString())->toBe('2029-04-25');
+        $this->patch("/school/approvals/{$approval->id}", ['approved_on' => '2027-04-26', 'expires_on' => '2031-04-25', 'renew' => true])->assertSessionHasNoErrors()->assertSessionHas('success');
+        expect(AuditEvent::query()->where('action', 'course.approval_renewed')->count())->toBe(2);
     });
 
     it('shows what needs attention on the school dashboard', function () {

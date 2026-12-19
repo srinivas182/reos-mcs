@@ -61,6 +61,8 @@ class ProfileController extends Controller
                     'can_appeal' => $r->status === PrivacyRequest::DECLINED && $r->appeal_status === null && $r->completed_at?->copy()->addDays(PrivacyRequests::APPEAL_DAYS)->isFuture() === true,
                     'download' => $r->export_path !== null && $r->completed_at !== null && $r->completed_at->addDays(PrivacyRequests::LINK_DAYS)->isFuture()
                         ? $privacy->downloadLink($r) : null,
+                    'readable' => $r->export_path !== null && $r->completed_at !== null && $r->completed_at->addDays(PrivacyRequests::LINK_DAYS)->isFuture()
+                        ? $privacy->downloadLink($r, true) : null,
                 ])->all() : [],
         ]);
     }

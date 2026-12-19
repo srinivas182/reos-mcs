@@ -614,10 +614,15 @@ final readonly class LessonPipeline
         return $groups;
     }
 
-    /** @param  array{en: string, es: string}  $line */
+    /**
+     * The line in the language. Stand-in Spanish from the demo writer (no AI
+     * service) is never read out: learners get the English line (S23.11, B067).
+     *
+     * @param  array{en: string, es: string}  $line
+     */
     private static function said(array $line, string $language): string
     {
-        return $language === 'es' ? $line['es'] : $line['en'];
+        return $language === 'es' && ! SimulatedLessonWriter::isPlaceholder($line['es']) ? $line['es'] : $line['en'];
     }
 
     /** @param  list<Passage>  $passages */

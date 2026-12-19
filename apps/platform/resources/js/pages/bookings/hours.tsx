@@ -13,6 +13,7 @@ import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import { money } from '@/lib/billing';
 import { putJson } from '@/lib/content';
+import { browserZone, zoneName } from '@/lib/zone';
 import { save } from '@/routes/bookings/hours';
 
 const blank = (): SessionOfferValues => ({
@@ -20,8 +21,7 @@ const blank = (): SessionOfferValues => ({
     languages: ['en'],
     topics: [],
     hours: { mon: [['13:00', '17:00']] },
-    timezone:
-        Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Chicago',
+    timezone: browserZone() || 'America/Chicago',
     price_30_cents: 3500,
     price_60_cents: 6000,
     active: true,
@@ -45,6 +45,7 @@ export default function HoursPage({
     const [topics, setTopics] = useState((offer?.topics ?? []).join(', '));
     const [error, setError] = useState<string | null>(null);
     const [saved, setSaved] = useState(false);
+    const here = browserZone();
     const set = (patch: Partial<SessionOfferValues>) => {
         setValues((v) => ({ ...v, ...patch }));
         setSaved(false);
@@ -161,8 +162,24 @@ export default function HoursPage({
 
                 <fieldset className="space-y-2">
                     <legend className="font-semibold">
-                        {t('bookings.hours.week', { zone: values.timezone })}
+                        {t('bookings.hours.week', {
+                            zone: zoneName(values.timezone, i18n.language),
+                        })}
                     </legend>
+                    {here && here !== values.timezone ? (
+                        <p className="text-sm text-muted-foreground">
+                            {t('bookings.hours.otherZone', {
+                                zone: zoneName(here, i18n.language),
+                            })}{' '}
+                            <button
+                                type="button"
+                                className="min-h-touch font-medium text-primary underline underline-offset-4"
+                                onClick={() => set({ timezone: here })}
+                            >
+                                {t('bookings.hours.useZone')}
+                            </button>
+                        </p>
+                    ) : null}
                     {DAYS.map((day) => {
                         const ranges = values.hours[day] ?? [];
 

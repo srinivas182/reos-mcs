@@ -937,6 +937,7 @@ Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:organisat
 // Students (A9.2e): weekly reports candidates shared with the school.
 Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:courses.manage'])->get('school/students', [SchoolStudentsController::class, 'index'])->name('school.students.index');
 Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:courses.manage', 'throttle:20,1,school-groups'])->post('school/groups', [SchoolStudentsController::class, 'storeGroup'])->name('school.groups.store');
+Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:courses.manage', 'throttle:20,1,school-groups'])->post('school/groups/{group}/invite', [SchoolStudentsController::class, 'inviteToGroup'])->whereNumber('group')->name('school.groups.invite');
 // CE reporting to TREC (A11.3, school admin screen 51): TREC's file or REOS submits, the reference, rejections.
 Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:courses.manage'])->prefix('school/ce-reports')->name('school.ce-reports.')->controller(CeReportsController::class)->group(function () {
     Route::get('/', 'index')->name('index');

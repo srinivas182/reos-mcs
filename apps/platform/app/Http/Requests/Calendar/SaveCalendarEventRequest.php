@@ -27,11 +27,11 @@ final class SaveCalendarEventRequest extends FormRequest
             'kind' => ['sometimes', Rule::in(CalendarEvent::CHOSEN_KINDS)],
             'all_day' => ['sometimes', 'boolean'],
             /** Start, with its time zone offset (timed events). */
-            'starts_at' => ['required_unless:all_day,true', 'date'],
+            'starts_at' => ['required_unless:all_day,true', 'date', ...$this->notPast()],
             /** End, after the start (timed events). */
             'ends_at' => ['required_unless:all_day,true', 'date', 'after:starts_at', 'before_or_equal:'.$this->latestEnd()],
             /** First day, `YYYY-MM-DD` (all-day events). */
-            'start_date' => ['required_if:all_day,true', 'date_format:Y-m-d'],
+            'start_date' => ['required_if:all_day,true', 'date_format:Y-m-d', ...($this->isMethod('post') ? ['after_or_equal:'.CarbonImmutable::now()->subDay()->toDateString()] : [])],
             /** Last day, inclusive (all-day events). */
             'end_date' => ['required_if:all_day,true', 'date_format:Y-m-d', 'after_or_equal:start_date'],
             'location' => ['sometimes', 'nullable', 'string', 'max:1000'],
@@ -42,6 +42,14 @@ final class SaveCalendarEventRequest extends FormRequest
             /** Let the calendar email the guests an invitation. Off unless asked: REOS never sends messages for you. */
             'notify_guests' => ['sometimes', 'boolean'],
         ];
+    }
+
+    /** @return array<string, string> */
+    public function messages(): array
+    {
+        $past = __('calendar.errors.past');
+
+        return ['starts_at.after_or_equal' => is_string($past) ? $past : '', 'start_date.after_or_equal' => is_string($past) ? $past : ''];
     }
 
     /** @return array<string, mixed> What `CalendarEvents` saves. */
@@ -71,6 +79,18 @@ final class SaveCalendarEventRequest extends FormRequest
         }
 
         return $values;
+    }
+
+    /**
+     * A new appointment starts now or later (S23.11, Usha 21); a few minutes'
+     * grace for the time spent filling in the sheet. Changing an existing
+     * one may keep its past time.
+     *
+     * @return list<string>
+     */
+    private function notPast(): array
+    {
+        return $this->isMethod('post') ? ['after_or_equal:'.CarbonImmutable::now()->subMinutes(10)->toIso8601String()] : [];
     }
 
     /** Events up to 14 days long. */

@@ -46,7 +46,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  * A completion TREC rejects is marked with the reason and returns to Ready,
  * so it goes in the next report once fixed. Every submission is audited.
  *
- * @phpstan-type Row array{completion: int, student: string, licence: string|null, course: string, course_number: string|null, hours: float, completed_on: string, problem: 'no_licence'|'no_approval'|null, rejected: string|null, fixed: bool, asked_at: string|null}
+ * @phpstan-type Row array{completion: int, student: string, licence: string|null, course: string, course_number: string|null, hours: float, completed_on: string, problem: 'no_licence'|'no_approval'|null, rejected: string|null, rejected_licence: string|null, fixed: bool, asked_at: string|null}
  * @phpstan-type Summary array{id: string, from_on: string, to_on: string, method: string, status: string, reference: string|null, trec_status: string|null, trec_checked_at: string|null, count: int, reported: int, rejected: int, created_by: string|null, created_at: string|null, lines: list<array{completion: int, student: string, course: string, status: string, reason: string|null}>}
  */
 final readonly class CeReporting
@@ -91,10 +91,14 @@ final readonly class CeReporting
             throw ValidationException::withMessages(['method' => self::line('ce.reports.errors.noAuthority')]);
         }
 
-        $rows = array_values(array_filter($this->ready($school), static fn (array $r): bool => $r['problem'] === null && $r['completed_on'] >= $from && $r['completed_on'] <= $to));
+        $inRange = array_values(array_filter($this->ready($school), static fn (array $r): bool => $r['problem'] === null && $r['completed_on'] >= $from && $r['completed_on'] <= $to));
+        // A line TREC rejected goes again only once its licence number has
+        // changed (corrected by the school or by the student): never resent
+        // unchanged (B231).
+        $rows = array_values(array_filter($inRange, static fn (array $r): bool => $r['rejected'] === null || $r['licence'] !== $r['rejected_licence']));
 
         if ($rows === []) {
-            throw ValidationException::withMessages(['from_on' => self::line('ce.reports.errors.nothing')]);
+            throw ValidationException::withMessages(['from_on' => self::line($inRange === [] ? 'ce.reports.errors.nothing' : 'ce.reports.errors.onlyRejected')]);
         }
 
         $report = DB::transaction(function () use ($school, $actor, $from, $to, $method, $rows): CeReport {
@@ -277,7 +281,7 @@ final readonly class CeReporting
             ->whereDoesntHave('reportLines', static fn ($q) => $q->whereIn('status', ['included', 'reported']))
             ->with('user:id,name')->orderBy('completed_on')->orderBy('id')->limit(1000)->get();
         $licences = Licence::query()->whereIn('user_id', $completions->pluck('user_id')->unique()->all())->where('state_code', 'TX')->pluck('number', 'user_id');
-        $rejections = CeReportLine::query()->whereIn('ce_completion_id', $completions->pluck('id')->all())->where('status', 'rejected')->orderBy('id')->pluck('reason', 'ce_completion_id');
+        $rejectedLines = CeReportLine::query()->whereIn('ce_completion_id', $completions->pluck('id')->all())->where('status', 'rejected')->orderBy('id')->get(['ce_completion_id', 'reason', 'licence_number'])->keyBy('ce_completion_id');
         $rows = [];
 
         foreach ($completions as $completion) {
@@ -298,7 +302,8 @@ final readonly class CeReporting
                     $approval?->number === null => 'no_approval',
                     default => null,
                 },
-                'rejected' => $rejections->has($completion->id) ? self::text($rejections->get($completion->id)) : null,
+                'rejected' => $rejectedLines->has($completion->id) ? self::text($rejectedLines->get($completion->id)?->reason) : null,
+                'rejected_licence' => $rejectedLines->get($completion->id)?->licence_number,
                 'fixed' => $completion->licence_fix !== null,
                 'asked_at' => $completion->fix_requested_at?->toIso8601String(),
             ];

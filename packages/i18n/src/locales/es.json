@@ -10,7 +10,12 @@
     "cancel": "Cancelar",
     "tryAgain": "Intentar de nuevo",
     "offline": "Estás sin conexión. Nos pondremos al día cuando vuelvas a conectarte.",
-    "back": "Atrás"
+    "back": "Atrás",
+    "errors": {
+      "server": "Algo salió mal de nuestro lado. Inténtelo de nuevo en un minuto.",
+      "unavailable": "RealPod se está actualizando. Inténtelo de nuevo en un minuto.",
+      "offline": "Parece que no tiene conexión. Revísela e inténtelo de nuevo."
+    }
   },
   "nav": {
     "menu": "Menú",
@@ -2685,7 +2690,8 @@
         "site.post_removed": "Quitó una publicación del blog",
         "site.post_restored": "Recuperó una publicación del blog",
         "site.lead_updated": "Actualizó una solicitud del sitio web",
-        "demo.passwords_changed": "Cambió la contraseña de las cuentas de demostración"
+        "demo.passwords_changed": "Cambió la contraseña de las cuentas de demostración",
+        "study_group.invited": "Invitó a estudiantes a un grupo de estudio de la clase"
       }
     }
   },
@@ -3274,7 +3280,7 @@
       }
     },
     "today": {
-      "title": "Hoy",
+      "title": "Pendientes de hoy",
       "more_one": "{{count}} más",
       "more_other": "{{count}} más",
       "emptyTitle": "No tiene tareas para hoy",
@@ -3445,7 +3451,7 @@
     "yourRequests": "Sus solicitudes",
     "answerBy": "Responderemos a más tardar el {{date}}",
     "asked": "Solicitado el {{date}}",
-    "getFile": "Descargar archivo",
+    "getFile": "Descargar el archivo de datos (JSON)",
     "kinds": {
       "access": "Ver mis datos",
       "correct": "Corregir mis datos",
@@ -3529,7 +3535,15 @@
       "upheld": "Apelación resuelta: la decisión se mantiene",
       "reversed": "Apelación resuelta: estamos atendiendo su solicitud"
     },
-    "attorneyGeneral": "Comunicarse con el Procurador General de Texas"
+    "attorneyGeneral": "Comunicarse con el Procurador General de Texas",
+    "getReadable": "Descargar una copia legible",
+    "readable": {
+      "title": "Datos de RealPod de :name",
+      "intro": "Todo lo que RealPod guarda sobre usted, al :date. Abra este archivo en cualquier navegador; para guardar un PDF, imprímalo y elija Guardar como PDF.",
+      "none": "Ninguno",
+      "yes": "Sí",
+      "no": "No"
+    }
   },
   "compliance": {
     "title": "Cumplimiento y auditoría",
@@ -3776,7 +3790,8 @@
       "unknownCalendar": "Ese calendario no está en esta cuenta. Actualice e intente de nuevo.",
       "notWritable": "No puede agregar eventos a ese calendario. Elija otro.",
       "writeNeedsFull": "Para agregar eventos de RealPod a un calendario, configúrelo en «Leer y escribir».",
-      "notACalendar": "Solo las herramientas de calendario tienen calendarios para elegir."
+      "notACalendar": "Solo las herramientas de calendario tienen calendarios para elegir.",
+      "past": "Elija una hora a partir de ahora. Para anotar algo que ya pasó, agréguelo al contacto."
     },
     "today": "Hoy",
     "todayAgenda": "Su calendario de hoy",
@@ -3876,7 +3891,8 @@
     },
     "timesIn": "Las horas están en {{zone}}, la zona horaria de su calendario.",
     "endBeforeStart": "La hora de fin es anterior a la de inicio. Elija una hora de fin posterior.",
-    "endsNextDay": "Termina al día siguiente, {{date}}."
+    "endsNextDay": "Termina al día siguiente, {{date}}.",
+    "todayCard": "Citas de hoy"
   },
   "voice": {
     "hold": "Mantenga presionado para agregar una tarea",
@@ -4486,7 +4502,8 @@
         "nothing": "No hay cursos completados listos en ese rango de fechas.",
         "reosUnavailable": "RealPod aún no puede enviar a TREC. Descargue el archivo.",
         "askedToday": "Ya lo pidió hoy. Inténtelo de nuevo mañana.",
-        "noAuthority": "Su escuela no ha autorizado a RealPod a enviar a TREC. Márquelo en Configuración o descargue el archivo."
+        "noAuthority": "Su escuela no ha autorizado a RealPod a enviar a TREC. Márquelo en Configuración o descargue el archivo.",
+        "onlyRejected": "Las únicas finalizaciones en estas fechas fueron rechazadas por TREC. Corrija el número de licencia, o pida al estudiante que lo revise, antes de reportarlas otra vez."
       },
       "trec": {
         "invalidLicence": "El número de licencia no es un número de licencia de TREC.",
@@ -6521,7 +6538,8 @@
       "duplicate": "Este curso ya tiene una aprobación en ese estado para esa modalidad. Renuévela o edítela.",
       "number": "Una aprobación aprobada necesita el número del regulador.",
       "expiry": "La fecha de vencimiento debe ser posterior a la fecha de aprobación.",
-      "status": "Ese no es un estado de aprobación."
+      "status": "Ese no es un estado de aprobación.",
+      "renewLater": "Una renovación debe terminar después de la fecha de vencimiento actual (:date). Para corregir las fechas, use Editar."
     },
     "mail": {
       "subject": "{{course}}: la aprobación de {{state}} vence en {{days}} días",
@@ -6851,6 +6869,10 @@
       "close": "Cerrar",
       "regenerate": "Generar de nuevo",
       "view": "Ver borrador"
+    },
+    "toasts": {
+      "published": "Curso publicado. Los estudiantes ya pueden verlo.",
+      "unpublished": "Curso oculto. Los estudiantes ya no pueden iniciarlo."
     }
   },
   "crm": {
@@ -7205,7 +7227,8 @@
       "sendBackTitle": "Devolver al autor",
       "sendBackLabel": "Qué debe cambiar",
       "sendBackGo": "Devolver",
-      "source": "{{source}}, página {{page}}"
+      "source": "{{source}}, página {{page}}",
+      "noSpanish": "Todavía no hay español: la vista previa escribe en español solo con el servicio de IA conectado. Hasta entonces, quienes aprenden en español escuchan la línea en inglés. Para agregarlo usted, use Editar."
     }
   },
   "questions": {
@@ -7547,7 +7570,9 @@
       "focus": "{{topic}} es donde más puede avanzar.",
       "onTrack": "Va por buen camino. Siga así.",
       "continueLabel": "CONTINUAR",
-      "ask": "Pregunte sobre sus cursos"
+      "ask": "Pregunte sobre sus cursos",
+      "daysToExamEstimated_one": "{{count}} día para su examen (alrededor del {{date}}: agregue la fecha reservada en Camino a la licencia)",
+      "daysToExamEstimated_other": "{{count}} días para su examen (alrededor del {{date}}: agregue la fecha reservada en Camino a la licencia)"
     },
     "plan": {
       "title": "Plan de estudio",
@@ -8111,7 +8136,18 @@
       "schoolEmpty": "Aún no hay grupos de clase.",
       "hub": "Grupos privados con una tabla semanal.",
       "optedIn": "Guardado. Ya puede unirse a grupos de estudio.",
-      "optedOut": "Guardado. Ya no participa en grupos de estudio."
+      "optedOut": "Guardado. Ya no participa en grupos de estudio.",
+      "invite": {
+        "title": "Invitación de :school al grupo de estudio :group",
+        "body": "Únase para ver la tabla semanal de la clase. Puede salir en cualquier momento."
+      },
+      "inviteStudents": "Invitar estudiantes",
+      "inviteHelp": "Cada estudiante recibe la invitación en sus notificaciones y se une con un toque.",
+      "sendInvites": "Enviar invitaciones",
+      "noStudents": "Todavía no hay estudiantes en sus cursos. Comparta el enlace de invitación.",
+      "inviteLink": "Enlace de invitación de {{name}}",
+      "preview": "Esta es la página que ven sus estudiantes al abrir el enlace de invitación.",
+      "invitedToast": "{1} Invitación enviada a 1 estudiante para {{group}}.|[2,*] Invitación enviada a {{count}} estudiantes para {{group}}."
     },
     "quizLength_one": "Este cuestionario: {{count}} pregunta",
     "quizLength_other": "Este cuestionario: {{count}} preguntas"
@@ -8422,7 +8458,9 @@
       "save": "Guardar",
       "saved": "Guardado.",
       "overLimit": "Su escuela permite como máximo :price.",
-      "limitHint": "Su escuela permite como máximo {{price}}."
+      "limitHint": "Su escuela permite como máximo {{price}}.",
+      "otherZone": "Este dispositivo está en {{zone}}.",
+      "useZone": "Usar esta zona horaria para mis horas"
     },
     "days": {
       "mon": "Lunes",
@@ -8848,7 +8886,8 @@
       },
       "errors": {
         "city": "Indique la ciudad donde quiere trabajar.",
-        "answered": "Esta oferta ya tiene respuesta."
+        "answered": "Esta oferta ya tiene respuesta.",
+        "texasCity": "Elija una ciudad de Texas de la lista, por ejemplo Austin o Round Rock."
       },
       "mail": {
         "offer": ":brokerage le hizo una oferta",
@@ -8859,7 +8898,9 @@
         "open": "Abrir RealPod"
       },
       "purposeShort": "Ofertas de corredurías de su estado, primero las que mejor encajan: una oficina en su ciudad, la calificación de sus mentores y luego las condiciones.",
-      "aiHelp": "Incluye ayuda de estudio con IA patrocinada"
+      "aiHelp": "Incluye ayuda de estudio con IA patrocinada",
+      "cityHint": "Empiece a escribir y elija una ciudad de {{state}} de la lista.",
+      "saved": "Guardado."
     },
     "switch": {
       "title": "Ingrese su número de licencia",
@@ -8913,7 +8954,10 @@
     },
     "officialPage": "Abrir {{site}} (pestaña nueva)",
     "doneOnFor": "Hecho el: {{title}}",
-    "markDoneFor": "Marcar como hecho: {{title}}"
+    "markDoneFor": "Marcar como hecho: {{title}}",
+    "currentStep": "Su paso actual",
+    "hoursDone": "{{done}} de {{needed}} horas hechas en RealPod",
+    "hoursLabel": "Horas de educación previa hechas"
   },
   "recruiting": {
     "title": "Reclutamiento",
@@ -10667,7 +10711,9 @@
       },
       "errors": {
         "notYet": "Ese logro todavía no está listo para publicar."
-      }
+      },
+      "preview": "Vista previa",
+      "previewLabel": "Cómo se verá su publicación"
     }
   },
   "mentoring": {

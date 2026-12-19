@@ -93,9 +93,16 @@ export function LineCard({
             </div>
             <div className="grid gap-3 md:grid-cols-2">
                 <p className="text-base">{line.en}</p>
-                <p className="text-base" lang="es">
-                    {line.es}
-                </p>
+                {/* The demo writes no Spanish without the AI service (S23.11, B067). */}
+                {line.es.startsWith('[ES] ') ? (
+                    <p className="text-base text-muted-foreground italic">
+                        {t('review.page.noSpanish')}
+                    </p>
+                ) : (
+                    <p className="text-base" lang="es">
+                        {line.es}
+                    </p>
+                )}
             </div>
             {line.flags.map((flag) => (
                 <p

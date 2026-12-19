@@ -89,7 +89,9 @@ describe('broker offers (A10.3b: screen 17, decision 5)', function () {
         $this->actingAs($this->linda)->get('/recruiting')->assertOk()->assertInertia(fn (Assert $page) => $page->component('recruiting/index')->has('candidates', 0));
 
         $this->actingAs($this->ana)->putJson('/api/v1/licence-journey/offers/opt-in', ['on' => true])->assertUnprocessable()->assertJsonValidationErrors('city');
-        $this->putJson('/api/v1/licence-journey/offers/opt-in', ['on' => true, 'city' => 'Katy'])->assertOk()->assertJsonPath('data.opted_in', true);
+        // A Texas city from the list, so brokerages can match on it (S23.11).
+        $this->putJson('/api/v1/licence-journey/offers/opt-in', ['on' => true, 'city' => 'abc'])->assertUnprocessable()->assertJsonValidationErrors('city');
+        $this->putJson('/api/v1/licence-journey/offers/opt-in', ['on' => true, 'city' => '  katy '])->assertOk()->assertJsonPath('data.opted_in', true)->assertJsonPath('data.city', 'Katy');
         // The same choice as Privacy's "Open to recruiting" (S23.8, B169).
         expect(app(Consents::class)->allows($this->ana, ConsentPurpose::Recruiting))->toBeTrue();
 

@@ -128,7 +128,18 @@ final readonly class Learning
     /** @return list<SearchHit> */
     public function search(User $user, string $query, ?string $language = null): array
     {
-        return $this->search->search($query, [$this->state($user)], $language, 15);
+        $kinds = $this->kinds($user);
+        $hits = $this->search->search($query, [$this->state($user)], $language, $kinds === null ? 15 : 40);
+
+        if ($kinds === null) {
+            return $hits;
+        }
+
+        // Only the courses this role learns from: an agent searching "agency"
+        // doesn't get a pre-license course (S23.11, Usha 18).
+        $allowed = Course::query()->whereIn('id', array_unique(array_map(static fn (SearchHit $h): int => $h->courseId, $hits)))->whereIn('type', $kinds)->pluck('id')->all();
+
+        return array_slice(array_values(array_filter($hits, static fn (SearchHit $h): bool => in_array($h->courseId, $allowed, true))), 0, 15);
     }
 
     /** A lesson the person may open: in a live course for their state. */

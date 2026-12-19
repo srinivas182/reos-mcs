@@ -18,12 +18,15 @@ use App\Models\Organisation;
 use App\Models\QuizAttempt;
 use App\Models\QuizQuestion;
 use App\Models\User;
+use App\Models\VideoSession;
 use App\Notifications\SeatTimeChangeAsked;
 use App\Services\Content\LessonFiles;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia as Assert;
 
 uses(RefreshDatabase::class);
@@ -165,7 +168,9 @@ describe('settings and seat time', function () {
         $this->actingAs($this->paul)->put("/course-builder/{$this->course->id}/status", ['status' => 'live'])->assertSessionHasErrors('status');
 
         $this->course->approvals()->create(['state_code' => 'TX', 'delivery' => 'self_paced', 'number' => 'TREC 0451', 'status' => 'approved']);
-        $this->put("/course-builder/{$this->course->id}/status", ['status' => 'live'])->assertSessionHasNoErrors();
+        // Published: said so (S23.11, B232).
+        $this->put("/course-builder/{$this->course->id}/status", ['status' => 'live'])->assertSessionHasNoErrors()
+            ->assertInertiaFlash('toast.message', 'Course published. Students can see it now.');
         expect($this->course->refresh()->status)->toBe(CourseStatus::Live);
     });
 });
@@ -183,5 +188,16 @@ describe('the instructor dashboard (screen 42)', function () {
             ->where('teaching.drafts', 1)
             ->where('teaching.pass_rate', 0)
             ->where('teaching.missed.0', ['topic' => 'agency', 'missed' => 1, 'answered' => 1]));
+    });
+    it('lists today\'s sessions by the instructor\'s own day, not the server\'s (S23.11, B088)', function () {
+        // Friday 6:00 PM in India is 12:30 PM UTC; a session at 2:30 AM India time Saturday is 9:00 PM UTC Friday.
+        $this->travelTo(CarbonImmutable::parse('2026-12-18 12:30:00', 'UTC'));
+        VideoSession::query()->create(['uuid' => (string) Str::uuid(), 'organisation_id' => $this->school->id, 'host_id' => $this->rachel->id, 'kind' => VideoSession::ONE_ON_ONE,
+            'title' => 'Contract review', 'starts_at' => '2026-12-18 21:00:00', 'ends_at' => '2026-12-18 21:30:00', 'status' => VideoSession::SCHEDULED]);
+
+        $this->actingAs($this->rachel)->withUnencryptedCookie('reos_tz', 'Asia/Calcutta')->get('/dashboard')
+            ->assertInertia(fn (Assert $page) => $page->where('teaching.today', [])->where('teaching.sessions_week', 1));
+        $this->withUnencryptedCookie('reos_tz', 'America/Chicago')->get('/dashboard')
+            ->assertInertia(fn (Assert $page) => $page->where('teaching.today.0.title', 'Contract review'));
     });
 });

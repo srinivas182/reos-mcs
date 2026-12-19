@@ -504,3 +504,77 @@ All in the existing shells.
 - **Agent (web):** Dashboard (Today, morning brief), Contacts, Deals, My listings, Open houses, Referrals, Virtual broker, Content studio, CE wallet, Instructors, Pod, Rewards, My association, Connections.
 - **Broker (web):** Dashboard brief, Setup, Approvals, Agents, Agents and deals, Announcements, Compliance log, Goals and rewards, Recruiting, Integrations, Brokerage settings.
 All in the existing shells.
+
+## S23.11 QA round 6, part 1: 18 December mediums, time zones and Usha's report
+
+Lakshmi's detailed rerun of guides 04–06 on 18 December (B231–B270: 3 medium, 37 low), her round 4b retest (6 pass, 3 by design, follow-ups B271–B276), and Usha's report on guides 01 and 02 (22 bugs, 4 suggestions, 2 enhancements). This part covers the mediums, the older items still open, round 4b's renewal gap and Usha's report; the lows follow in S23.12.
+
+### As built
+- **B231:** a completion TREC rejected goes into a new report only once its license number has changed. Resending it unchanged is refused with "The only completions in these dates were rejected by TREC…", and the line stays under Rejected.
+- **B232:** Publish course says why it can't publish (for example "No approval number for TX…") and confirms when it does.
+- **B233:** a class group's link opens for the school admin as the page students see (it was a 404 for staff). Each group has Copy the invite link and Invite students: the school's students (anyone taking its courses) get the invite in their notifications and join with one tap. Joining stays their choice.
+- **B067:** the preview's stand-in Spanish ("[ES] …") is never shown to learners. Spanish captions, transcripts and questions use the English line until real Spanish is written, and the review page says "No Spanish yet…" instead of the stand-in.
+- **B070:** without the AI service, flashcards blank out each line's key word ("…at the first substantive _____." / "communication"), and questions ask which word completes the sentence, with other key words from the lesson as the wrong answers.
+- **B071:** Insights links a topic only to a lesson mostly about that topic. An agency lesson that mentions a contract no longer stands in for Contracts; a topic with no such lesson says "No matching lesson".
+- **B088:** the instructor dashboard's Today uses the instructor's own day (the browser's zone), not UTC.
+- **B090, B240:** Hours and prices names the zone ("Central Time (America/Chicago)"), says which zone the device is in, and offers Use this time zone for my hours. Old browser zone names are saved under their current names (Asia/Calcutta becomes Asia/Kolkata).
+- **B248:** every `->with('success', …)` confirmation now shows as a toast. There are 49 of them across the app, including approvals saved and renewed, nudges and review replies; before, they were flashed but never shown.
+- **B271:** Renew fills Renewed on with today, and refuses an expiry that isn't later than the current one. To correct dates, use Edit.
+- **Usha 2:** Readiness says it was updated today; it is worked out when the page opens.
+- **Usha 3:** Ask doesn't answer from a lesson that only shares a word like "Texas" with the question. "What is the capital of Texas?" gets the polite note that Ask helps with real estate and the exam.
+- **Usha 4:** En español uses the lesson's own Spanish text when the lesson has one. Otherwise the preview still explains that Spanish answers need the AI service.
+- **Usha 5:** the dashboard says when the exam date is only an estimate ("about March 15, 2027: add your booked date on License journey").
+- **Usha 8, 9, 10:** License journey steps fold away, and the current step is open and marked "Your current step". Qualifying education shows "31.5 of 180 hours done on RealPod" with a bar. The official page link sits under the text on every step.
+- **Usha 11:** the broker offers city is picked from a list of Texas cities (type-ahead), and the server refuses anything else. The error shows by the field.
+- **Usha 12, B276:** both errors happened while a release was going live (19:13 IST). A 5xx now shows "RealPod is updating. Try again in a minute." instead of the proxy's raw page, and a dropped connection says you seem to be offline.
+- **Usha 13:** reading an announcement clears its bell notification too.
+- **Usha 14:** message times show their zone.
+- **Usha 15:** Download a readable copy gives an HTML page that opens in any browser and prints to PDF. The JSON data file is still offered.
+- **Usha 16:** on a phone, the menu closes when you follow a link, so the page (Messages) shows.
+- **Usha 18, 19:** lesson search shows only the courses the role learns from (no pre-license courses for agents), and /learn has one search box.
+- **Usha 21:** a new appointment can't start in the past (days before today are greyed out, and the server refuses it). An existing one can still be changed.
+- **Usha's suggestion:** the agent dashboard's two lists are "To do today" and "Appointments today".
+- **Usha's enhancement 1:** Candidate studio's Check is Preview, and shows the post as people will see it.
+
+### Explained, no change
+- **B010, B261:** live classes, sessions and the mentor workspace show the zone since S23.6. The report was written before that release reached the preview.
+- **Usha 1:** fixed in S23.9.
+- **Usha 6:** the "What to do" text is each step's description. The guide is corrected in the retest notes.
+- **Usha 7, 22, and the mm/dd/yyyy suggestion:** date fields use the browser's own date picker, which follows the computer's regional setting. A US computer shows mm/dd/yyyy; Usha's shows dd-mm-yyyy. Dates RealPod writes out are US style ("Dec 18, 2026").
+- **Usha 17:** fixed (her own retest says so).
+- **Usha 20:** appointments leave Today when they end. Done is for tasks, deadlines and plan items.
+- **Usha's suggestions on full names and US currency:** names and amounts follow those rules already. Usha can send any screen where they don't.
+- **Usha's enhancement 2** (photo in candidate designs) is logged for a later sprint.
+
+### Tests
+- Pest:
+  - CE resend rule.
+  - Class group invites and staff preview.
+  - Publish toast.
+  - Instructor Today by zone.
+  - Renewal later only.
+  - Ask on-topic check.
+  - Texas city.
+  - Past appointments.
+  - Readable export.
+  - Role-filtered search.
+  - Announcement clears the bell.
+  - Education hours.
+  - Estimated exam flag.
+  - Readiness date.
+  - Zone names on hours.
+  - Insights matching.
+  - Cloze flashcards.
+  - Success flash as toast.
+- Web:
+  - License journey (current step, hours, city list and error).
+  - Wording updates in Today, Your data and Candidate studio.
+
+### Journey screens
+- **Candidate (web):** Dashboard, Readiness, Ask, License journey, Messages, Account (Your data), Candidate studio, and the phone-size menu.
+- **Agent (web):** Dashboard (To do today, Appointments today, New appointment), Learn and CE (search).
+- **Instructor (web):** Dashboard, Insights, Hours and prices, AI lesson review.
+- **School admin (web):** Course builder (Publish course), Students (class groups), State approvals (Renew), CE reporting.
+- **Public:** the group invite page.
+
+All are in the existing shells. Steps on License journey fold, but the page is unchanged otherwise.

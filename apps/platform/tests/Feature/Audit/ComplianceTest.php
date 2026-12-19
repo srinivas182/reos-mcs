@@ -62,7 +62,13 @@ describe('see my data', function () {
         $this->actingAs($rosa)->get('/settings/profile')->assertInertia(fn (Assert $page) => $page
             ->where('privacyRequests.0.kind', 'access')
             ->where('privacyRequests.0.status', 'done')
-            ->where('privacyRequests.0.download', fn ($url) => is_string($url) && str_contains($url, 'signature=')));
+            ->where('privacyRequests.0.download', fn ($url) => is_string($url) && str_contains($url, 'signature='))
+            ->where('privacyRequests.0.readable', fn ($url) => is_string($url) && str_contains($url, 'format=html')));
+
+        // The same data as a page anyone can open and print, escaped (S23.11).
+        $readable = (string) $this->get('/settings/profile')->viewData('page')['props']['privacyRequests'][0]['readable'];
+        $this->actingAs($rosa)->get($readable)->assertOk()->assertHeader('Content-Type', 'text/html; charset=utf-8')
+            ->assertSee('RealPod data for Rosa Lima')->assertSee('rosa@example.com')->assertDontSee('secret-password-1');
 
         // After 7 days the link expires and the file is deleted.
         $this->travel(8)->days();

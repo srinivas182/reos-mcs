@@ -104,6 +104,55 @@ describe('the licence journey (A10.3a)', () => {
         });
     });
 
+    it('opens only the current step, with the hours done, and the official page under the text (S23.11)', () => {
+        const data = journey();
+        data.steps[0] = {
+            ...data.steps[0],
+            done_on: null,
+            progress: { done: 31.5, needed: 180 },
+        };
+        render(<LicenceJourneyPage journey={data} />);
+
+        const current = screen
+            .getByText('Your current step')
+            .closest('details') as HTMLDetailsElement;
+        expect(current.open).toBe(true);
+        expect(current).toHaveTextContent('31.5 of 180 hours done on RealPod');
+        expect(
+            screen.getByText('2. Application').closest('details')?.open,
+        ).toBe(false);
+    });
+
+    it('offers Texas cities to pick from and shows a city error by the field (S23.11)', async () => {
+        const data = journey({
+            offers: {
+                opted_in: true,
+                city: 'Katy',
+                open: 0,
+                cities: ['Austin', 'Katy'],
+            },
+        });
+        fetchMock.mockResolvedValueOnce(
+            reply(
+                {
+                    message: 'Pick a Texas city from the list.',
+                    errors: { city: ['Pick a Texas city from the list.'] },
+                },
+                422,
+            ),
+        );
+        render(<LicenceJourneyPage journey={data} />);
+
+        const city = screen.getByLabelText('City you want to work in');
+        expect(city).toHaveAttribute('list', 'offers-cities');
+        await userEvent.clear(city);
+        await userEvent.type(city, 'abc');
+        await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+        expect(
+            await screen.findByText('Pick a Texas city from the list.'),
+        ).toBeInTheDocument();
+    });
+
     it('offers the retake plan after a missed portion', async () => {
         const user = userEvent.setup();
         render(

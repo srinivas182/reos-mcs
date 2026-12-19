@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Licences\Journey;
 
+use App\Content\CourseType;
 use App\Enums\QuizTopic;
 use App\Models\BrokerOffer;
+use App\Models\CourseProgress;
 use App\Models\LicenceJourney;
 use App\Models\State;
 use App\Models\StateRule;
@@ -18,6 +20,7 @@ use App\Practice\Readiness;
 use App\Practice\StudyPlans;
 use App\Services\StateRules\StateRules;
 use App\Services\States\PersonStates;
+use App\Support\TexasCities;
 use Carbon\CarbonImmutable;
 use Illuminate\Validation\ValidationException;
 
@@ -38,7 +41,7 @@ use Illuminate\Validation\ValidationException;
  *   then readiness) and the attempts left before more education.
  *
  * @phpstan-type Portion array{passed: bool|null, attempts: int, failed: int, on: string|null}
- * @phpstan-type JourneyData array{state: array{code: string, name: string}, steps: list<array{code: string, title: string, detail: string, url: string|null, done_on: string|null, auto: bool}>, window: array{filed_on: string|null, ends_on: string|null, days_left: int|null, months: int}, readiness: array{percent: int|null, national: int|null, state: int|null, line: int, ready: bool, simulations: int, needed: int}, exam: array{vendor: string|null, book_url: string|null, on: string|null, estimated: string|null, time: string|null, centre: string|null, days_to: int|null, directions_url: string|null}, kit: array{items: list<array{key: string, done: bool}>, rules: string|null}, results: array{national: Portion, state: Portion, can_enter: bool, attempts_allowed: int, passed_both: bool}, retake: array{portions: list<string>, topics: list<string>, more_education: bool, attempts_left: array<string, int>}|null, news: 'prompt'|'shared'|'skipped'|null, offers: array{opted_in: bool, city: string|null, open: int}}
+ * @phpstan-type JourneyData array{state: array{code: string, name: string}, steps: list<array{code: string, title: string, detail: string, url: string|null, done_on: string|null, auto: bool, progress: array{done: float, needed: int}|null}>, window: array{filed_on: string|null, ends_on: string|null, days_left: int|null, months: int}, readiness: array{percent: int|null, national: int|null, state: int|null, line: int, ready: bool, simulations: int, needed: int}, exam: array{vendor: string|null, book_url: string|null, on: string|null, estimated: string|null, time: string|null, centre: string|null, days_to: int|null, directions_url: string|null}, kit: array{items: list<array{key: string, done: bool}>, rules: string|null}, results: array{national: Portion, state: Portion, can_enter: bool, attempts_allowed: int, passed_both: bool}, retake: array{portions: list<string>, topics: list<string>, more_education: bool, attempts_left: array<string, int>}|null, news: 'prompt'|'shared'|'skipped'|null, offers: array{opted_in: bool, city: string|null, open: int, cities: list<string>}}
  */
 final readonly class LicenceJourneys
 {
@@ -90,6 +93,8 @@ final readonly class LicenceJourneys
             $steps[] = $step + [
                 'done_on' => $auto ? max((string) $results['national']['on'], (string) $results['state']['on']) : ($journey->steps[$step['code']] ?? null),
                 'auto' => $auto,
+                // Qualifying education: hours finished on RealPod of the hours needed (S23.11).
+                'progress' => $step['code'] === 'education' ? $this->educationHours($user, $rules) : null,
             ];
         }
 
@@ -135,6 +140,8 @@ final readonly class LicenceJourneys
                 'opted_in' => (bool) $journey->offers_opt_in,
                 'city' => $journey->offers_city,
                 'open' => BrokerOffer::query()->where('candidate_id', $user->id)->where('status', BrokerOffer::OPEN)->count(),
+                // The cities to pick from (Texas; S23.11). Empty means type any city.
+                'cities' => $state === 'TX' ? TexasCities::ALL : [],
             ],
         ];
     }
@@ -380,5 +387,25 @@ final readonly class LicenceJourneys
     private static function number(mixed $value): ?int
     {
         return is_array($value) && is_numeric($value['number'] ?? null) ? (int) $value['number'] : null;
+    }
+
+    /**
+     * Qualifying hours the candidate has done on RealPod: each qualifying
+     * course's counted seat time, up to its hours, of the state's total.
+     *
+     * @param  array<string, StateRule>  $rules
+     * @return array{done: float, needed: int}
+     */
+    private function educationHours(User $user, array $rules): array
+    {
+        $needed = $rules['licensing.qualifying_hours']->value['number'] ?? 180;
+        $done = 0.0;
+
+        foreach (CourseProgress::query()->where('user_id', $user->id)->whereHas('course', static fn ($q) => $q->where('type', CourseType::Qualifying->value))->with('course:id,hours')->get() as $progress) {
+            $hours = (float) ($progress->course->hours ?? 0);
+            $done += $progress->completed_at !== null ? $hours : min($hours, $progress->counted_seconds / 3600);
+        }
+
+        return ['done' => round($done, 1), 'needed' => is_numeric($needed) ? (int) $needed : 180];
     }
 }

@@ -17,6 +17,7 @@ use App\Models\MessageReport;
 use App\Models\Organisation;
 use App\Models\User;
 use App\Notifications\MessagesReported;
+use App\Notifications\NewAnnouncement;
 use App\Services\Privacy\DataExport;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -191,7 +192,10 @@ describe('announcements', function () {
         $this->actingAs($this->james)->get('/messages')->assertInertia(fn (Assert $page) => $page->where('announcements.0.title', 'Office closed Friday'));
         $this->actingAs($this->dana, 'sanctum')->getJson('/api/v1/announcements')->assertJsonPath('announcements', []);
 
+        // Reading the announcement also clears its bell notification (S23.11, Usha 13).
+        expect($this->ana->unreadNotifications()->where('type', NewAnnouncement::class)->count())->toBe(1);
         $this->actingAs($this->ana, 'sanctum')->postJson("/api/v1/announcements/{$announcement->uuid}/read")->assertOk();
+        expect($this->ana->unreadNotifications()->where('type', NewAnnouncement::class)->count())->toBe(0);
         $this->actingAs($this->linda)->get('/announcements')->assertInertia(fn (Assert $page) => $page
             ->where('sent.0.recipients', 2)
             ->where('sent.0.read', 1));

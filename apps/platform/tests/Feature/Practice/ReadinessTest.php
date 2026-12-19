@@ -128,7 +128,11 @@ describe('the Readiness map and What you\'re good at (screens 54 and 44)', funct
         $this->actingAs($this->sofia)->getJson('/api/v1/practice/readiness')->assertOk()
             ->assertJsonPath('data.line', 90)->assertJsonCount(6, 'data.topics')->assertJsonStructure(['data' => ['portions' => ['national', 'state'], 'booking' => ['ready', 'url'], 'gain']]);
         $this->get('/readiness')->assertOk()->assertInertia(fn (Assert $page) => $page->component('practice/readiness')->where('map.line', 90)->has('map.topics', 6));
-        $this->getJson('/api/v1/me/study')->assertOk()->assertJsonStructure(['data' => ['portions' => ['national', 'state'], 'ready_to_book']]);
+        $this->getJson('/api/v1/me/study')->assertOk()->assertJsonStructure(['data' => ['portions' => ['national', 'state'], 'ready_to_book']])
+            // The exam date is an estimate until it's booked on License journey (S23.11, Usha 5).
+            ->assertJsonPath('data.exam_booked', false);
+        // Worked out now, so "Updated" is today's date (S23.11, Usha 2).
+        $this->getJson('/api/v1/practice/readiness')->assertJsonPath('data.computed_on', StudyPlans::today()->toDateString());
 
         $agent = User::factory()->withRole(Role::Agent)->create();
         $this->actingAs($agent)->getJson('/api/v1/practice/readiness')->assertNotFound();

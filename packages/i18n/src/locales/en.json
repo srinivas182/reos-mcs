@@ -10,7 +10,12 @@
     "cancel": "Cancel",
     "tryAgain": "Try again",
     "offline": "You're offline. We'll catch up when you're back.",
-    "back": "Back"
+    "back": "Back",
+    "errors": {
+      "server": "Something went wrong on our side. Try again in a minute.",
+      "unavailable": "RealPod is updating. Try again in a minute.",
+      "offline": "You seem to be offline. Check your connection and try again."
+    }
   },
   "nav": {
     "menu": "Menu",
@@ -2685,7 +2690,8 @@
         "site.post_removed": "Removed a blog post",
         "site.post_restored": "Brought back a blog post",
         "site.lead_updated": "Updated a website request",
-        "demo.passwords_changed": "Changed the demo accounts' password"
+        "demo.passwords_changed": "Changed the demo accounts' password",
+        "study_group.invited": "Invited students to a class study group"
       }
     }
   },
@@ -3274,7 +3280,7 @@
       }
     },
     "today": {
-      "title": "Today",
+      "title": "To do today",
       "more_one": "{{count}} more",
       "more_other": "{{count}} more",
       "emptyTitle": "You're clear for today",
@@ -3445,7 +3451,7 @@
     "yourRequests": "Your requests",
     "answerBy": "We'll answer by {{date}}",
     "asked": "Asked {{date}}",
-    "getFile": "Download file",
+    "getFile": "Download the data file (JSON)",
     "kinds": {
       "access": "See my data",
       "correct": "Correct my data",
@@ -3529,7 +3535,15 @@
       "upheld": "Appeal decided: the decision stands",
       "reversed": "Appeal decided: we're acting on your request"
     },
-    "attorneyGeneral": "Contact the Texas Attorney General"
+    "attorneyGeneral": "Contact the Texas Attorney General",
+    "getReadable": "Download a readable copy",
+    "readable": {
+      "title": "RealPod data for :name",
+      "intro": "Everything RealPod holds about you, as of :date. Open this file in any web browser; to keep a PDF, print it and choose Save as PDF.",
+      "none": "None",
+      "yes": "Yes",
+      "no": "No"
+    }
   },
   "compliance": {
     "title": "Compliance and audit",
@@ -3776,7 +3790,8 @@
       "unknownCalendar": "That calendar isn't in this account. Refresh and try again.",
       "notWritable": "You can't add events to that calendar. Choose another one.",
       "writeNeedsFull": "To add RealPod events to a calendar, set it to Read + write.",
-      "notACalendar": "Only calendar tools have calendars to choose."
+      "notACalendar": "Only calendar tools have calendars to choose.",
+      "past": "Choose a time from now on. To note something that already happened, add it to the contact instead."
     },
     "today": "Today",
     "todayAgenda": "Today's calendar",
@@ -3876,7 +3891,8 @@
     },
     "timesIn": "Times are in {{zone}}, the time zone of your calendar.",
     "endBeforeStart": "The end is before the start. Choose a later end time.",
-    "endsNextDay": "Ends the next day, {{date}}."
+    "endsNextDay": "Ends the next day, {{date}}.",
+    "todayCard": "Appointments today"
   },
   "voice": {
     "hold": "Hold to add a to-do",
@@ -4486,7 +4502,8 @@
         "nothing": "No ready completions in that date range.",
         "reosUnavailable": "RealPod can't submit to TREC yet. Download the file instead.",
         "askedToday": "You already asked today. Try again tomorrow.",
-        "noAuthority": "Your school hasn't given RealPod authority to submit to TREC. Tick it in Settings, or download the file."
+        "noAuthority": "Your school hasn't given RealPod authority to submit to TREC. Tick it in Settings, or download the file.",
+        "onlyRejected": "The only completions in these dates were rejected by TREC. Correct the license number, or ask the student to check it, before you report them again."
       },
       "trec": {
         "invalidLicence": "The license number isn't a TREC license number.",
@@ -6521,7 +6538,8 @@
       "duplicate": "This course already has an approval in that state for that delivery. Renew or edit it instead.",
       "number": "An approved approval needs the regulator's number.",
       "expiry": "The expiry date must be after the approval date.",
-      "status": "That isn't an approval status."
+      "status": "That isn't an approval status.",
+      "renewLater": "A renewal must end after the current expiry date (:date). To correct the dates, use Edit."
     },
     "mail": {
       "subject": "{{course}}: the {{state}} approval expires in {{days}} days",
@@ -6851,6 +6869,10 @@
       "close": "Close",
       "regenerate": "Generate again",
       "view": "View draft"
+    },
+    "toasts": {
+      "published": "Course published. Students can see it now.",
+      "unpublished": "Course hidden. Students can no longer start it."
     }
   },
   "crm": {
@@ -7205,7 +7227,8 @@
       "sendBackTitle": "Send back to the author",
       "sendBackLabel": "What needs to change",
       "sendBackGo": "Send back",
-      "source": "{{source}}, page {{page}}"
+      "source": "{{source}}, page {{page}}",
+      "noSpanish": "No Spanish yet: the preview writes Spanish only with the AI service connected. Spanish learners hear the English line until then. To add it yourself, use Edit."
     }
   },
   "questions": {
@@ -7547,7 +7570,9 @@
       "focus": "{{topic}} is your fastest win.",
       "onTrack": "You're on track. Keep going.",
       "continueLabel": "CONTINUE",
-      "ask": "Ask about your courses"
+      "ask": "Ask about your courses",
+      "daysToExamEstimated_one": "{{count}} day to your exam (about {{date}}: add your booked date on License journey)",
+      "daysToExamEstimated_other": "{{count}} days to your exam (about {{date}}: add your booked date on License journey)"
     },
     "plan": {
       "title": "Study plan",
@@ -8111,7 +8136,18 @@
       "schoolEmpty": "No class groups yet.",
       "hub": "Private groups with a weekly leaderboard.",
       "optedIn": "Saved. You can join study groups now.",
-      "optedOut": "Saved. You're out of study groups."
+      "optedOut": "Saved. You're out of study groups.",
+      "invite": {
+        "title": ":school invited you to the study group :group",
+        "body": "Join to see the class's weekly leaderboard. You can leave at any time."
+      },
+      "inviteStudents": "Invite students",
+      "inviteHelp": "Each student gets the invite in their notifications and joins with one tap.",
+      "sendInvites": "Send invites",
+      "noStudents": "No students are taking your courses yet. Share the invite link instead.",
+      "inviteLink": "Invite link for {{name}}",
+      "preview": "This is the page your students see when they open the invite link.",
+      "invitedToast": "{1} Invite sent to 1 student for {{group}}.|[2,*] Invite sent to {{count}} students for {{group}}."
     },
     "quizLength_one": "This quiz: {{count}} question",
     "quizLength_other": "This quiz: {{count}} questions"
@@ -8422,7 +8458,9 @@
       "save": "Save",
       "saved": "Saved.",
       "overLimit": "Your school allows at most :price.",
-      "limitHint": "Your school allows at most {{price}}."
+      "limitHint": "Your school allows at most {{price}}.",
+      "otherZone": "This device is in {{zone}}.",
+      "useZone": "Use this time zone for my hours"
     },
     "days": {
       "mon": "Monday",
@@ -8848,7 +8886,8 @@
       },
       "errors": {
         "city": "Tell us the city you want to work in.",
-        "answered": "This offer has already been answered."
+        "answered": "This offer has already been answered.",
+        "texasCity": "Pick a Texas city from the list, for example Austin or Round Rock."
       },
       "mail": {
         "offer": ":brokerage made you an offer",
@@ -8859,7 +8898,9 @@
         "open": "Open RealPod"
       },
       "purposeShort": "Offers from brokerages in your state, best fit first: an office in your city, their mentors' rating, then the terms.",
-      "aiHelp": "Includes sponsored AI study help"
+      "aiHelp": "Includes sponsored AI study help",
+      "cityHint": "Start typing and pick a city in {{state}} from the list.",
+      "saved": "Saved."
     },
     "switch": {
       "title": "Enter your license number",
@@ -8913,7 +8954,10 @@
     },
     "officialPage": "Open {{site}} (new tab)",
     "doneOnFor": "Done on: {{title}}",
-    "markDoneFor": "Mark done: {{title}}"
+    "markDoneFor": "Mark done: {{title}}",
+    "currentStep": "Your current step",
+    "hoursDone": "{{done}} of {{needed}} hours done on RealPod",
+    "hoursLabel": "Qualifying hours done"
   },
   "recruiting": {
     "title": "Recruiting",
@@ -10667,7 +10711,9 @@
       },
       "errors": {
         "notYet": "That moment isn't ready to post yet."
-      }
+      },
+      "preview": "Preview",
+      "previewLabel": "How your post will look"
     }
   },
   "mentoring": {

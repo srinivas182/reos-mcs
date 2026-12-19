@@ -123,7 +123,8 @@ describe('one lesson end to end (the A7.3 done-when)', function () {
         $english = $videos[0];
         expect(array_keys($english->captions ?? []))->toBe(['en', 'es'])
             ->and(Captions::cues($english->captions['en'] ?? '')[0]['text'])->toStartWith('In Texas')
-            ->and(Captions::cues($english->captions['es'] ?? '')[0]['text'])->toStartWith('[ES] In Texas')
+            // The demo's stand-in Spanish is never shown: its captions use the English line (B067).
+            ->and(Captions::cues($english->captions['es'] ?? '')[0]['text'])->toStartWith('In Texas')
             ->and($english->transcript)->toBe($english->captions['en']);
 
         // Check-ins, questions and flashcards wait for review (A8.1).
@@ -131,6 +132,9 @@ describe('one lesson end to end (the A7.3 done-when)', function () {
         expect($items->pluck('status')->unique()->all())->toBe([ReviewItem::TO_REVIEW])
             ->and($items->where('kind', 'question')->count())->toBeGreaterThan(0)
             ->and($items->where('kind', 'flashcard')->count())->toBeGreaterThan(0);
+        // A flashcard is a line with its key word blanked out, and the word on the back (S23.11, B070).
+        $card = $items->firstWhere('kind', 'flashcard')->content['en'];
+        expect($card['front'])->toContain('_____')->and($card['back'])->not->toContain(' ');
         $question = $items->firstWhere('kind', 'question');
         expect($question->content)->toHaveKeys(['en', 'es', 'correct', 'source', 'page'])
             ->and($question->content['source'])->toBe('Agency script.pdf')
@@ -182,7 +186,7 @@ describe('one lesson end to end (the A7.3 done-when)', function () {
 
         expect($spanish['video'])->not->toBeNull()
             ->and($spanish['video']['url'])->toContain((string) $esVideo->id)
-            ->and($spanish['transcript'][0]['text'])->toStartWith('[ES]')
+            ->and($spanish['transcript'][0]['text'])->toStartWith('In Texas')
             ->and($english['transcript'][0]['text'])->toStartWith('In Texas');
     });
 

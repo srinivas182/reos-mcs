@@ -171,7 +171,9 @@ describe('question bank, screen 45', function () {
             ->and($question->course_id)->toBe($this->course->id)
             ->and($question->source)->toBe('Agency script.pdf, p. 2')
             ->and($question->portion)->toBe('state')
-            ->and($question->in('es')['question'])->toStartWith('[ES]');
+            ->and($question->content['es']['question'])->toStartWith('[ES]')
+            // Learners get the English while the Spanish is only the demo's stand-in (B067).
+            ->and($question->in('es')['question'])->toBe($question->in('en')['question']);
 
         $edit = ['en' => ['prompt' => 'When is the IABS form given?', 'options' => ['At first contact', 'At closing'], 'explanation' => 'At the first substantive contact.'],
             'es' => ['prompt' => '¿Cuándo se entrega el formulario IABS?', 'options' => ['En el primer contacto', 'Al cierre'], 'explanation' => 'En el primer contacto sustancial.'],

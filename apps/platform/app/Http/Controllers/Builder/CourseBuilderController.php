@@ -148,7 +148,9 @@ final class CourseBuilderController extends Controller
         $this->course($course, $user, $roles, $builder);
         abort_unless($roles->for($user)?->role === Role::SchoolAdmin, 403);
         $status = $request->validate(['status' => ['required', Rule::in([CourseStatus::Live->value, CourseStatus::Hidden->value, CourseStatus::Draft->value])]])['status'];
-        $courses->setStatus($course->load('approvals'), CourseStatus::from((string) $status), $user);
+        $to = CourseStatus::from((string) $status);
+        $courses->setStatus($course->load('approvals'), $to, $user);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __($to === CourseStatus::Live ? 'builder.toasts.published' : 'builder.toasts.unpublished')]);
 
         return back();
     }
