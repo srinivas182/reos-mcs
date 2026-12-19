@@ -48,7 +48,11 @@ final readonly class BrokerageStaff
         $designated = $this->designatedId($brokerage);
         $saved = $this->saved($brokerage);
 
-        foreach ($this->memberships->holdersIn(Role::Broker, $brokerage) as $user) {
+        // The designated broker first, then by name: a steady order, whatever the database returns.
+        $brokers = $this->memberships->holdersIn(Role::Broker, $brokerage)
+            ->sortBy(static fn (User $u): array => [$u->id === $designated ? 0 : 1, mb_strtolower((string) $u->name)]);
+
+        foreach ($brokers as $user) {
             $rows[] = $this->row($user, $user->id === $designated ? 'designated_broker' : 'office_admin', null, $saved[$user->id] ?? []);
         }
 
