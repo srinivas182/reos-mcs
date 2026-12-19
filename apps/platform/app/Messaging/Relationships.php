@@ -76,7 +76,16 @@ final readonly class Relationships
                 $role = Role::tryFrom(is_string($row->name) ? $row->name : '');
                 $id = is_numeric($row->model_id) ? (int) $row->model_id : 0;
 
-                if ($role === null || $id === 0 || isset($found[$id])) {
+                if ($role === null || $id === 0) {
+                    continue;
+                }
+
+                // Someone with two roles shows the senior one: Linda is the broker, not an agent (S23.12, B267).
+                if (isset($found[$id])) {
+                    if (self::rank($role) > self::rank($found[$id]['role'])) {
+                        $found[$id]['role'] = $role;
+                    }
+
                     continue;
                 }
 
@@ -191,5 +200,16 @@ final readonly class Relationships
         $ids = Organisation::query()->where('parent_id', $root)->pluck('id')->map(static fn (mixed $id): int => is_numeric($id) ? (int) $id : 0)->all();
 
         return array_values(array_unique([$root, $organisation->id, ...$ids]));
+    }
+
+    /** Which of a person's roles names them in a list. */
+    private static function rank(Role $role): int
+    {
+        return match ($role) {
+            Role::Broker, Role::SchoolAdmin, Role::AssociationAdmin => 3,
+            Role::Instructor, Role::Mentor => 2,
+            Role::Agent => 1,
+            default => 0,
+        };
     }
 }

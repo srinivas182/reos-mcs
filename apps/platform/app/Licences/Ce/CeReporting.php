@@ -46,7 +46,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  * A completion TREC rejects is marked with the reason and returns to Ready,
  * so it goes in the next report once fixed. Every submission is audited.
  *
- * @phpstan-type Row array{completion: int, student: string, licence: string|null, course: string, course_number: string|null, hours: float, completed_on: string, problem: 'no_licence'|'no_approval'|null, rejected: string|null, rejected_licence: string|null, fixed: bool, asked_at: string|null}
+ * @phpstan-type Row array{completion: int, student: string, licence: string|null, course: string, course_number: string|null, hours: float, completed_on: string, problem: 'no_licence'|'no_approval'|null, rejected: string|null, rejected_licence: string|null, fixed: bool, asked_at: string|null, waiting_days: int, licence_expired: bool}
  * @phpstan-type Summary array{id: string, from_on: string, to_on: string, method: string, status: string, reference: string|null, trec_status: string|null, trec_checked_at: string|null, count: int, reported: int, rejected: int, created_by: string|null, created_at: string|null, lines: list<array{completion: int, student: string, course: string, status: string, reason: string|null}>}
  */
 final readonly class CeReporting
@@ -280,7 +280,9 @@ final readonly class CeReporting
         $completions = CeCompletion::query()->whereIn('course_id', $courses->keys()->all())->where('state_code', 'TX')
             ->whereDoesntHave('reportLines', static fn ($q) => $q->whereIn('status', ['included', 'reported']))
             ->with('user:id,name')->orderBy('completed_on')->orderBy('id')->limit(1000)->get();
-        $licences = Licence::query()->whereIn('user_id', $completions->pluck('user_id')->unique()->all())->where('state_code', 'TX')->pluck('number', 'user_id');
+        $records = Licence::query()->whereIn('user_id', $completions->pluck('user_id')->unique()->all())->where('state_code', 'TX')->get(['user_id', 'number', 'expires_on'])->keyBy('user_id');
+        $licences = $records->map(static fn (Licence $l): string => $l->number);
+        $today = CarbonImmutable::today();
         $rejectedLines = CeReportLine::query()->whereIn('ce_completion_id', $completions->pluck('id')->all())->where('status', 'rejected')->orderBy('id')->get(['ce_completion_id', 'reason', 'licence_number'])->keyBy('ce_completion_id');
         $rows = [];
 
@@ -306,6 +308,9 @@ final readonly class CeReporting
                 'rejected_licence' => $rejectedLines->get($completion->id)?->licence_number,
                 'fixed' => $completion->licence_fix !== null,
                 'asked_at' => $completion->fix_requested_at?->toIso8601String(),
+                // Waiting more than 10 days, and a license already expired (S23.12, B252).
+                'waiting_days' => (int) CarbonImmutable::parse($completion->completed_on)->diffInDays($today),
+                'licence_expired' => ($expires = $records->get($completion->user_id)?->expires_on) !== null && CarbonImmutable::parse($expires)->lt($today),
             ];
         }
 

@@ -154,10 +154,12 @@ final readonly class VideoSessions
      *
      * @return SessionData|null
      */
-    public function next(User $user): ?array
+    public function next(User $user, ?int $school = null): ?array
     {
         $session = VideoSession::query()
-            ->whereHas('participants', fn ($q) => $q->where('user_id', $user->id))
+            // A school admin also sees the school's live classes (S23.12, B246).
+            ->where(fn ($q) => $q->whereHas('participants', fn ($p) => $p->where('user_id', $user->id))
+                ->when($school !== null, fn ($q) => $q->orWhere(fn ($o) => $o->where('organisation_id', $school)->where('kind', VideoSession::LIVE_CLASS))))
             ->whereIn('status', [VideoSession::SCHEDULED, VideoSession::LIVE])
             ->where('ends_at', '>', now())
             ->with(['host', 'participants.user'])

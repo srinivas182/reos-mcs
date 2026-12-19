@@ -78,7 +78,13 @@ export function ReviewsList({
                                   )}`
                                 : ''}
                         </p>
-                        {r.comment ? <p>{r.comment}</p> : null}
+                        {r.comment ? (
+                            <p>{r.comment}</p>
+                        ) : (
+                            <p className="text-muted-foreground italic">
+                                {t('teaching.reviews.noComment')}
+                            </p>
+                        )}
                         {open === r.uuid ? (
                             <ReplyForm
                                 row={r}
@@ -129,12 +135,19 @@ function ReplyForm({
     const { t } = useTranslation();
     const id = useId();
     const [text, setText] = useState(row.reply ?? '');
+    const [empty, setEmpty] = useState(false);
 
     return (
         <form
             className="space-y-3"
             onSubmit={(e) => {
                 e.preventDefault();
+                // An empty reply says so instead of doing nothing (S23.12, B241).
+                if (text.trim() === '') {
+                    setEmpty(true);
+
+                    return;
+                }
                 onSave(text.trim());
             }}
         >
@@ -145,9 +158,15 @@ function ReplyForm({
                 id={id}
                 value={text}
                 maxLength={1000}
-                onChange={(e) => setText(e.target.value)}
+                aria-invalid={empty || error ? true : undefined}
+                onChange={(e) => {
+                    setText(e.target.value);
+                    setEmpty(false);
+                }}
             />
-            <InputError message={error} />
+            <InputError
+                message={empty ? t('teaching.reviews.replyNeeded') : error}
+            />
             <div className="flex flex-wrap gap-3">
                 <Button type="submit">{t('teaching.reviews.save')}</Button>
                 <Button type="button" variant="outline" onClick={onCancel}>

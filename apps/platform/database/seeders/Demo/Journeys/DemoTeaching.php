@@ -57,7 +57,7 @@ final readonly class DemoTeaching
 
         // The school's TREC details and its authority for RealPod to submit CE (S23.4, B078).
         $school->forceFill(['school_settings' => [...($school->school_settings ?? []),
-            'trec_provider_number' => '0451', 'contact_name' => 'Paul Diaz', 'contact_email' => 'paul.diaz@demo.reos.test', 'contact_phone' => '(512) 555-0142',
+            'trec_provider_number' => '0187', 'contact_name' => 'Paul Diaz', 'contact_email' => 'paul.diaz@demo.reos.test', 'contact_phone' => '(512) 555-0142',
             'ce_authority' => true, 'ce_authority_by' => 'Paul Diaz', 'ce_authority_at' => CarbonImmutable::now()->subMonths(2)->toIso8601String(),
         ]])->save();
 

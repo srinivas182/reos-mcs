@@ -25,6 +25,7 @@ use App\Services\Content\Courses;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
+use Inertia\Testing\AssertableInertia as Assert;
 
 uses(RefreshDatabase::class);
 
@@ -80,6 +81,17 @@ describe('scheduling and registering (A10.2b)', function () {
         // Ana changes her mind before it starts; the seat frees up.
         $this->actingAs($this->ana)->deleteJson("/api/v1/classes/{$class['id']}/registration")->assertOk()->assertJsonPath('data.me', null);
         $this->actingAs($this->ben)->postJson("/api/v1/classes/{$class['id']}/registration")->assertOk();
+    });
+
+    it('offers the instructor\'s own courses first, and shows the school admin the next class (S23.12, B239, B246)', function () {
+        $school = app(Courses::class)->create(['title' => 'A school course nobody teaches', 'type' => 'ce', 'states' => ['TX']], User::factory()->superAdmin()->create());
+        $school->forceFill(['status' => CourseStatus::Live, 'organisation_id' => $this->school->id])->save();
+        $this->course->instructors()->syncWithoutDetaching([$this->nelle->id]);
+        $this->actingAs($this->nelle)->getJson('/api/v1/classes')->assertOk()->assertJsonPath('courses.0.title', 'Texas Contract Update')->assertJsonPath('courses.1.title', 'A school course nobody teaches');
+
+        $class = scheduleClass($this);
+        $paul = User::factory()->withTwoFactor()->withRole(Role::SchoolAdmin, $this->school)->create();
+        $this->actingAs($paul)->get('/dashboard')->assertInertia(fn (Assert $page) => $page->where('sessions.next.id', $class['id']));
     });
 
     it('only lets instructors schedule for their own courses, and only the course\'s students see the class', function () {

@@ -479,7 +479,6 @@
       "purpose": "What the course content couldn't answer. Answer once, and help every future student.",
       "waiting": "Waiting",
       "answeredTab": "Answered",
-      "fromContent": "{{count}} questions answered from your course content in the last 30 days.",
       "emptyTitle": "No questions waiting",
       "empty": "Questions your students send from Ask appear here.",
       "contentSaid": "What the course content said",
@@ -490,7 +489,11 @@
       "sentToStudent": "Answer sent to {{name}}.",
       "askedBy": "{{student}} · {{course}}",
       "addedToKnowledge": "Added to course knowledge",
-      "select": "Choose a question to answer it."
+      "select": "Choose a question to answer it.",
+      "fromContent_one": "Ask answered {{count}} question from your course content in the last 30 days.",
+      "fromContent_other": "Ask answered {{count}} questions from your course content in the last 30 days.",
+      "youAnswered_one": "You answered {{count}} question yourself.",
+      "youAnswered_other": "You answered {{count}} questions yourself."
     },
     "bookInstructor": "Book an instructor",
     "offTopic": "I can help with real estate and your exam: terms, Texas rules, contracts and the math. Try asking about one of those."
@@ -1717,7 +1720,8 @@
       "deny": "Don't allow",
       "readContacts": "See your contacts, leads and deals",
       "readData": "See your data in {{tool}}",
-      "neverRecords": "RealPod never deletes your records in the tool."
+      "neverRecords": "RealPod never deletes your records in the tool.",
+      "publish": "See your pages and accounts in {{tool}}, and publish the posts you schedule in RealPod"
     },
     "alert": {
       "label": "Connections that stopped syncing",
@@ -4446,7 +4450,7 @@
       },
       "emptyRejected": {
         "title": "No rejections",
-        "body": "If TREC rejects a completion, mark it here with the reason; it returns to Ready for the next report."
+        "body": "When TREC rejects a completion, it shows here with TREC's reason, so you can correct the license number or ask the student."
       },
       "emptyReports": {
         "title": "No reports yet",
@@ -4530,7 +4534,10 @@
         "saved": "Saved. It goes in the next batch.",
         "fixed": "Corrected number saved",
         "hint": "The number TREC should have. It replaces the student's number for this course only."
-      }
+      },
+      "waiting_one": "Waiting {{count}} day since the student finished",
+      "waiting_other": "Waiting {{count}} days since the student finished: report it soon",
+      "licenceExpired": "License expired: check with the student before you report"
     }
   },
   "content": {
@@ -5451,7 +5458,8 @@
       "body": "This stands in for Stripe's payout setup until Stripe Connect is connected. No bank details are asked for and no money moves.",
       "finish": "Finish setup",
       "later": "Back to RealPod"
-    }
+    },
+    "noPayoutsReady": "No payouts yet. Your account is ready: payouts go out every Monday when there's money to send."
   },
   "overview": {
     "title": "Platform overview",
@@ -6309,7 +6317,8 @@
       "agenda": "Agenda (optional)",
       "submit": "Schedule",
       "today": "Today",
-      "tomorrow": "Tomorrow"
+      "tomorrow": "Tomorrow",
+      "needs": "Add a title and choose who it's with, then Schedule."
     },
     "room": {
       "label": "Session room",
@@ -6549,7 +6558,10 @@
       "action": "Open state approvals",
       "next": "You'll get these reminders 60 and 30 days before each approval expires."
     },
-    "renewed": "Renewed {{date}} by {{by}} (was {{from}})"
+    "renewed": "Renewed {{date}} by {{by}} (was {{from}})",
+    "showWithdrawn_one": "Show {{count}} withdrawn approval",
+    "showWithdrawn_other": "Show {{count}} withdrawn approvals",
+    "hideWithdrawn": "Hide withdrawn approvals"
   },
   "instructors": {
     "title": "Instructors",
@@ -6713,7 +6725,8 @@
       },
       "remove": "Remove",
       "removeLabel": "Remove {{name}}",
-      "uploadFailed": "The upload didn't finish. Try again."
+      "uploadFailed": "The upload didn't finish. Try again.",
+      "otherKinds": "For a recording (MP4) or captions (VTT), choose it in What it is first."
     },
     "plan": {
       "title": "What AI will make",
@@ -7225,10 +7238,11 @@
         "rejected": "Rejected"
       },
       "sendBackTitle": "Send back to the author",
-      "sendBackLabel": "What needs to change",
+      "sendBackLabel": "What needs to change (required)",
       "sendBackGo": "Send back",
       "source": "{{source}}, page {{page}}",
-      "noSpanish": "No Spanish yet: the preview writes Spanish only with the AI service connected. Spanish learners hear the English line until then. To add it yourself, use Edit."
+      "noSpanish": "No Spanish yet: the preview writes Spanish only with the AI service connected. Spanish learners hear the English line until then. To add it yourself, use Edit.",
+      "sendBackNeeded": "Write what needs to change, so the author knows what to fix."
     }
   },
   "questions": {
@@ -8452,7 +8466,7 @@
       "to": "{{day}} to",
       "remove": "Remove these hours",
       "add": "Add hours on {{day}}",
-      "languages": "Languages you teach in",
+      "languages": "Languages for your sessions",
       "topics": "What you help with (separated by commas)",
       "bio": "About you",
       "save": "Save",
@@ -8479,7 +8493,7 @@
       "add": "Add a task",
       "label": "Task {{n}}",
       "due": "Due date for task {{n}}",
-      "remove": "Remove action item {{n}}"
+      "remove": "Remove task {{n}}"
     },
     "points": {
       "payWith": "Pay with",
@@ -8535,14 +8549,15 @@
     "full": "Full",
     "schedule": {
       "title": "Schedule a class",
-      "description": "Students of the course can register. Times are in your time zone.",
+      "description": "Students of the course can register. Times are in {{zone}}.",
       "course": "Course",
       "ceNote": "CE class: attendance checks follow the course's approval, and you confirm who earned CE afterward.",
       "noCeNote": "No CE approval for live delivery, so this is a review class without attendance checks.",
       "name": "Class name",
       "namePlaceholder": "Contract update: live review",
       "capacity": "Seats",
-      "submit": "Schedule class"
+      "submit": "Schedule class",
+      "scheduled": "Scheduled “{{title}}”. Students of the course can register now."
     },
     "panel": "Class tools",
     "viewers_one": "{{count}} watching",
@@ -9865,7 +9880,9 @@
         "date": "Choose a valid date.",
         "move": "Posts that went out can't move. Reuse it instead.",
         "past": "Choose a day and time that hasn't passed."
-      }
+      },
+      "planned_one": "{{count}} planned",
+      "planned_other": "{{count}} planned"
     }
   },
   "virtualBroker": {
@@ -10874,7 +10891,13 @@
       "summary": "Summary",
       "actions": "Action items",
       "send": "Send to to-dos",
-      "sent": "Sent to {{name}}'s to-dos with reminders."
+      "sent": "Sent to {{name}}'s to-dos with reminders.",
+      "dueOn": "Due {{date}}",
+      "removeNote": "Remove this note",
+      "noteSaved": "Note saved. Only you can see it.",
+      "licenceExpired": "{{name}}'s license expired on {{date}}. They can't practice until it's renewed with TREC.",
+      "needsTitle": "Mentees who need you",
+      "open": "Open Mentor workspace"
     }
   },
   "pods": {
@@ -13164,7 +13187,9 @@
       "empty": {
         "title": "No students yet",
         "description": "Students appear here when they start one of your courses."
-      }
+      },
+      "message": "Message",
+      "messageLabel": "Message {{name}}"
     },
     "insights": {
       "title": "Insights",
@@ -13180,7 +13205,8 @@
       "empty": {
         "title": "Not enough answers yet",
         "description": "Insights appear when your students answer practice questions."
-      }
+      },
+      "nudged": "Nudged this week"
     },
     "nudge": {
       "title": "Nudge students who missed {{topic}}",
@@ -13196,8 +13222,7 @@
     },
     "reviews": {
       "title": "Reviews",
-      "purpose": "What students said after their sessions, and your replies.",
-      "average": "{{average}} average · {{count}} reviews",
+      "purpose": "What people said after their sessions with you, and your replies.",
       "stars": "{{count}} of 5 stars",
       "topic": "Session: {{topic}}",
       "yourReply": "Your reply",
@@ -13211,7 +13236,11 @@
       "empty": {
         "title": "No reviews yet",
         "description": "Reviews appear a day after students rate their sessions."
-      }
+      },
+      "average_one": "{{average}} average · {{count}} review",
+      "average_other": "{{average}} average · {{count}} reviews",
+      "noComment": "Stars only, no comment.",
+      "replyNeeded": "Write a reply first."
     },
     "errors": {
       "lesson": "Choose a lesson from one of your courses.",

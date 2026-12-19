@@ -41,13 +41,17 @@ export default function SimulatorSignIn({
     // What the tool asks to see depends on what kind of tool it is (S23.5 B087).
     const calendar = category === 'calendar_email' || category === 'meetings';
     const people = ['crm', 'contacts', 'leads'].includes(category);
+    // Social tools: RealPod posts for you, so it asks for that too (S23.12, B274).
+    const social = category === 'social';
     const scope = {
         icon: calendar ? Calendar : people ? Users : Database,
         wants: calendar
             ? t('connections.simulator.readCalendar')
             : people
               ? t('connections.simulator.readContacts')
-              : t('connections.simulator.readData', { tool: integration }),
+              : social
+                ? t('connections.simulator.publish', { tool: integration })
+                : t('connections.simulator.readData', { tool: integration }),
         never: calendar
             ? t('connections.simulator.never')
             : t('connections.simulator.neverRecords'),

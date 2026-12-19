@@ -30,7 +30,7 @@ export function RejectedFixes({
             <EmptyState
                 icon={FileX2}
                 title={t('ce.reports.emptyRejected.title')}
-                description={t('ce.reports.fix.hint')}
+                description={t('ce.reports.emptyRejected.body')}
             />
         );
     }

@@ -71,6 +71,11 @@ describe('Today, the 90-day plan and the scorecard (A11.1b)', function () {
         expect($overdue->refresh()->done_at)->toBeNull();
     });
 
+    it('leaves "Announce your license" out for someone licensed for years (S23.12, B259)', function () {
+        $this->james->licences()->update(['licensed_on' => '2017-12-19']);
+        expect(array_column($this->getJson('/api/v1/agent/today')->assertOk()->json('data.day_one'), 'code'))->toBe(['import_contacts', 'connect_tools']);
+    });
+
     it('drops day one at 20 contacts and ticks import_contacts itself', function () {
         foreach (range(1, 20) as $n) {
             todayContact($this->james, "Contact {$n}");

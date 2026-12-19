@@ -17,6 +17,7 @@ use App\Models\ModuleSource;
 use App\Models\Organisation;
 use App\Models\QuizAttempt;
 use App\Models\QuizQuestion;
+use App\Models\TestAttempt;
 use App\Models\User;
 use App\Models\VideoSession;
 use App\Notifications\SeatTimeChangeAsked;
@@ -183,10 +184,14 @@ describe('the instructor dashboard (screen 42)', function () {
         $agency = QuizQuestion::query()->create(['state_code' => 'TX', 'topic' => 'agency', 'content' => ['question' => 'Q', 'options' => ['a', 'b']], 'correct_option' => 0, 'source' => 'TREC']);
         QuizAttempt::query()->create(['user_id' => $candidate->id, 'kind' => 'practice', 'state_code' => 'TX', 'answers' => [['question_id' => $agency->id, 'choice' => 1, 'correct' => false]], 'correct' => 0, 'total' => 1, 'completed_at' => now()]);
 
+        // A practice test counts as well as lesson quizzes, as on Insights (S23.12, B234).
+        TestAttempt::query()->create(['user_id' => $candidate->id, 'kind' => 'topic', 'mode' => 'practice', 'state_code' => 'TX', 'question_ids' => [], 'correct' => 8, 'total' => 10,
+            'started_at' => now()->subHour(), 'submitted_at' => now()->subMinutes(30)]);
+
         $this->actingAs($this->rachel)->get('/dashboard')->assertInertia(fn (Assert $page) => $page
             ->where('teaching.courses', 1)
             ->where('teaching.drafts', 1)
-            ->where('teaching.pass_rate', 0)
+            ->where('teaching.pass_rate', 50)
             ->where('teaching.missed.0', ['topic' => 'agency', 'missed' => 1, 'answered' => 1]));
     });
     it('lists today\'s sessions by the instructor\'s own day, not the server\'s (S23.11, B088)', function () {

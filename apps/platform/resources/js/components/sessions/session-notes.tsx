@@ -5,7 +5,6 @@ import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
 import type { Session } from '@/components/sessions/types';
 import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { notes as notesRoute } from '@/routes/sessions';
 
@@ -48,11 +47,10 @@ export function SessionNotes({ session }: { session: Session }) {
                     );
                 }}
             >
-                <Label htmlFor="session-notes" className="sr-only">
-                    {t('sessions.notes.title')}
-                </Label>
+                {/* Named by the heading above, so the words aren't written twice (S23.12, B266). */}
                 <Textarea
                     id="session-notes"
+                    aria-label={t('sessions.notes.title')}
                     rows={8}
                     value={text}
                     placeholder={t('sessions.notes.placeholder')}

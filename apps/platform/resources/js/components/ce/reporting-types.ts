@@ -13,6 +13,10 @@ export type ReadyRow = {
     fixed?: boolean;
     /** When the school asked the student to check their licence. */
     asked_at?: string | null;
+    /** Days since the student finished. */
+    waiting_days?: number;
+    /** The student's license had expired by today. */
+    licence_expired?: boolean;
 };
 
 export type ReportStatus = 'pending_upload' | 'submitted' | 'reported';

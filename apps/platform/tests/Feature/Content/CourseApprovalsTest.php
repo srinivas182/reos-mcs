@@ -193,7 +193,9 @@ describe('expiry', function () {
             ->where('approvals.courses', 1)
             ->where('approvals.in_force', 1)
             ->where('approvals.attention.0.days_left', 25)
-            ->where('approvals.attention.1.status', 'pending'));
+            ->where('approvals.attention.1.status', 'pending')
+            // Which delivery is waiting: the course is approved self-paced (S23.12, B245).
+            ->where('approvals.attention.1.delivery', 'ai_avatar'));
 
         $agent = User::factory()->withRole(Role::Agent)->create();
         $this->actingAs($agent)->get('/dashboard')->assertInertia(fn (Assert $page) => $page->where('approvals', null));

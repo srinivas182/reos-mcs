@@ -1,9 +1,11 @@
-import { Users } from 'lucide-react';
+import { Link } from '@inertiajs/react';
+import { MessageSquare, Users } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { EmptyState } from '@/components/empty-state';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { index as messages } from '@/routes/messages';
 import type { StudentRow } from './types';
 
 /**
@@ -87,6 +89,21 @@ export function StudentsList({ students }: { students: StudentRow[] }) {
                             ))}
                         </ul>
                         <div className="flex flex-wrap items-start gap-2">
+                            {/* Reach a student from here (S23.12, B242). */}
+                            <Button asChild variant="outline">
+                                <Link
+                                    href={`${messages().url}?to=${s.id}`}
+                                    aria-label={t(
+                                        'teaching.students.messageLabel',
+                                        {
+                                            name: s.name,
+                                        },
+                                    )}
+                                >
+                                    <MessageSquare aria-hidden />
+                                    {t('teaching.students.message')}
+                                </Link>
+                            </Button>
                             {s.at_risk ? (
                                 <>
                                     <Badge variant="destructive">

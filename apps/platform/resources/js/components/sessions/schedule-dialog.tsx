@@ -256,6 +256,12 @@ export function ScheduleDialog({
                         />
                     </div>
                 </form>
+                {/* Why Schedule waits (S23.12, B267). */}
+                {guests.length === 0 || title.trim() === '' ? (
+                    <p className="text-sm text-muted-foreground">
+                        {t('sessions.schedule.needs')}
+                    </p>
+                ) : null}
                 <DialogFooter>
                     <Button
                         variant="outline"

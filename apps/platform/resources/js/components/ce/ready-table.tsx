@@ -90,7 +90,24 @@ export function ReadyTable({
                                         )}
                                     </span>
                                 ) : (
-                                    t('ce.reports.status.ready')
+                                    <span className="space-y-1">
+                                        <span className="block">
+                                            {t('ce.reports.status.ready')}
+                                        </span>
+                                        {/* Long waits and expired licenses stand out (S23.12, B252). */}
+                                        {(row.waiting_days ?? 0) > 10 ? (
+                                            <span className="block text-reos-tone-warning-fg">
+                                                {t('ce.reports.waiting', {
+                                                    count: row.waiting_days,
+                                                })}
+                                            </span>
+                                        ) : null}
+                                        {row.licence_expired ? (
+                                            <span className="block text-destructive">
+                                                {t('ce.reports.licenceExpired')}
+                                            </span>
+                                        ) : null}
+                                    </span>
                                 )}
                             </td>
                         </tr>

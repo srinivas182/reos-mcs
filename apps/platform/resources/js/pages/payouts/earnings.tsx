@@ -183,7 +183,10 @@ export default function Earnings({
                             </h2>
                             {statement.payouts.length === 0 ? (
                                 <p className="text-body text-muted-foreground">
-                                    {t('payouts.noPayouts')}
+                                    {/* Once the account is ready, payouts only wait for money to send (S23.12, B255). */}
+                                    {statement.account?.state === 'ready'
+                                        ? t('payouts.noPayoutsReady')
+                                        : t('payouts.noPayouts')}
                                 </p>
                             ) : (
                                 <ul className="divide-y divide-border">

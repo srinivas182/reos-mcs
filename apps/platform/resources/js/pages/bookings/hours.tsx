@@ -3,6 +3,18 @@ import { Plus, Save, X } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DAYS, type SessionOfferValues } from '@/components/bookings/types';
+import type { Topic } from '@/components/mentoring/types';
+
+const TOPICS: readonly Topic[] = [
+    'first_deals',
+    'buyers',
+    'listings',
+    'contracts',
+    'negotiation',
+    'marketing',
+    'investors',
+    'leading_a_team',
+];
 import InputError from '@/components/input-error';
 import { PageHeader } from '@/components/page-header';
 import { Button } from '@/components/ui/button';
@@ -42,7 +54,21 @@ export default function HoursPage({
 }) {
     const { t, i18n } = useTranslation();
     const [values, setValues] = useState<SessionOfferValues>(offer ?? blank());
-    const [topics, setTopics] = useState((offer?.topics ?? []).join(', '));
+    // Topics a brokerage chose are stored as keys ("first_deals"): shown and
+    // saved as their names (S23.12, B269).
+    const known = (offer?.topics ?? []).filter((k): k is Topic =>
+        (TOPICS as readonly string[]).includes(k),
+    );
+    const label = (k: string) =>
+        known.find((x) => x === k) ? t(`mentoring.topics.${k as Topic}`) : k;
+    const keyOf = (name: string) =>
+        known.find(
+            (k) =>
+                t(`mentoring.topics.${k}`).toLowerCase() === name.toLowerCase(),
+        ) ?? name;
+    const [topics, setTopics] = useState(
+        (offer?.topics ?? []).map(label).join(', '),
+    );
     const [error, setError] = useState<string | null>(null);
     const [saved, setSaved] = useState(false);
     const here = browserZone();
@@ -67,7 +93,8 @@ export default function HoursPage({
                 topics: topics
                     .split(',')
                     .map((x) => x.trim())
-                    .filter(Boolean),
+                    .filter(Boolean)
+                    .map(keyOf),
             });
             setError(null);
             setSaved(true);

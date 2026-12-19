@@ -46,7 +46,12 @@ describe('CE reporting to TREC (A11.3)', function () {
 
         $this->actingAs($this->paul)->withSession(['auth.password_confirmed_at' => now()->timestamp])->get('/school/ce-reports')->assertInertia(fn (Assert $page) => $page->component('school/ce-reports')
             ->has('reporting.ready', 2)->where('reporting.ready.0.student', 'James Miller')->where('reporting.ready.0.course_number', '40123')->where('reporting.ready.0.problem', null)
-            ->where('reporting.ready.1.problem', 'no_licence')->where('reporting.reos', 'simulated'));
+            ->where('reporting.ready.1.problem', 'no_licence')->where('reporting.reos', 'simulated')
+            // How long it has waited, and whether the license had expired (S23.12, B252).
+            ->where('reporting.ready.0.waiting_days', 14)->where('reporting.ready.0.licence_expired', false));
+
+        Licence::query()->where('user_id', $this->james->id)->update(['expires_on' => '2026-11-01']);
+        $this->get('/school/ce-reports')->assertInertia(fn (Assert $page) => $page->where('reporting.ready.0.licence_expired', true));
     });
 
     it('keeps the approval in force when the student finished, even after a newer one is added (S23.4, B074)', function () {

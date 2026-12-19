@@ -113,7 +113,8 @@ final readonly class WeeklyReports
             'readiness' => ['now' => $now, 'before' => $before, 'change' => $now !== null && $before !== null ? $now - $before : null],
             'lessons' => LessonProgress::query()->where('user_id', $user->id)->whereBetween('completed_at', $utc)->count(),
             'hours' => round($seat / 3600, 1),
-            'weakest' => $this->readiness->of($user)['weakest'][0] ?? null,
+            // Below the pass mark first; otherwise the lowest topic, so it's never "—" when there's data (S23.12, B254).
+            'weakest' => self::weakestOf($this->readiness->of($user)),
             // This week's report counts the streak up to today, not to a Sunday still to come (S23.4, B015).
             'streak' => $this->readiness->streak($user, $end->min(StudyPlans::today()->endOfDay())->startOfDay()),
         ];
@@ -166,5 +167,18 @@ final readonly class WeeklyReports
             'can_share_school' => self::school($user) !== null,
             'link' => $link === null ? null : route('reports.shared', $link->uuid),
         ];
+    }
+
+    /** @param  array{topics: array<string, int|null>, weakest: list<string>}  $readiness */
+    private static function weakestOf(array $readiness): ?string
+    {
+        if ($readiness['weakest'] !== []) {
+            return $readiness['weakest'][0];
+        }
+
+        $known = array_filter($readiness['topics'], static fn (?int $p): bool => $p !== null);
+        asort($known);
+
+        return array_key_first($known);
     }
 }

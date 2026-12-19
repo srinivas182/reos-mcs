@@ -16,7 +16,12 @@ import type {
 } from '@/components/agents/types';
 import { CeHoursTile } from '@/components/ce-requirement';
 import { RoleShortcuts } from '@/components/role-shortcuts';
+import type { Signal } from '@/components/mentoring/types';
 import { PageHeader } from '@/components/page-header';
+import {
+    index as mentorWorkspace,
+    show as showMentee,
+} from '@/routes/mentoring';
 import { ApprovalsCard } from '@/components/approvals/approvals-card';
 import type { ApprovalSummary } from '@/components/approvals/types';
 import { SetupChecklist } from '@/components/brokerage/setup-checklist';
@@ -75,6 +80,7 @@ export default function Dashboard({
     agentToday = null,
     brokerSetup = null,
     brokerBrief = null,
+    mentorNeeds = null,
 }: {
     today?: CalendarDay | null;
     ce?: CeRequirement | null;
@@ -87,6 +93,8 @@ export default function Dashboard({
     brokerSetup?: BrokerageSetupData | null;
     /** The broker's morning brief (A16.3). */
     brokerBrief?: BrokerBrief | null;
+    /** Mentees who need the mentor (mentors). */
+    mentorNeeds?: { id: number; name: string; signal: Signal }[] | null;
 }) {
     const { t } = useTranslation();
     const { auth, sessions, messages } = usePage().props;
@@ -156,6 +164,51 @@ export default function Dashboard({
                     </div>
                 ) : null}
                 {approvals ? <ApprovalsCard summary={approvals} /> : null}
+                {mentorNeeds ? (
+                    <section
+                        aria-labelledby="mentor-needs"
+                        className="space-y-3 rounded-reos-lg border border-border bg-card p-5"
+                    >
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                            <h2
+                                id="mentor-needs"
+                                className="text-lg font-semibold"
+                            >
+                                {t('mentoring.workspace.needsTitle')}
+                            </h2>
+                            <Link
+                                href={mentorWorkspace().url}
+                                className="inline-flex min-h-12 items-center text-base font-medium text-primary underline-offset-4 hover:underline"
+                            >
+                                {t('mentoring.workspace.open')}
+                            </Link>
+                        </div>
+                        {mentorNeeds.length === 0 ? (
+                            <p className="text-base text-muted-foreground">
+                                {t('mentoring.workspace.noNeeds')}
+                            </p>
+                        ) : (
+                            <ul className="divide-y divide-border">
+                                {mentorNeeds.map((m) => (
+                                    <li key={m.id} className="py-2">
+                                        <Link
+                                            href={showMentee(m.id).url}
+                                            className="font-medium text-primary underline-offset-4 hover:underline"
+                                        >
+                                            {m.name}
+                                        </Link>
+                                        <span className="text-base text-muted-foreground">
+                                            {' · '}
+                                            {t(
+                                                `mentoring.workspace.signals.${m.signal}`,
+                                            )}
+                                        </span>
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+                    </section>
+                ) : null}
                 {teaching ? <TeachingCard teaching={teaching} /> : null}
                 {study ? <CandidateToday study={study} /> : null}
                 {today ? <TodayCard today={today} /> : null}

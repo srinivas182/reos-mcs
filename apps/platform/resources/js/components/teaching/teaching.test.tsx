@@ -70,6 +70,10 @@ describe('Students (A18.3)', () => {
         expect(screen.queryByText('James Carter')).not.toBeInTheDocument();
         expect(screen.getByText('No activity for 7 days')).toBeInTheDocument();
         expect(screen.getByText('Practice under 70%')).toBeInTheDocument();
+        // Each student can be messaged from here (S23.12, B242).
+        expect(
+            screen.getAllByRole('link', { name: /^Message / })[0],
+        ).toHaveAttribute('href', expect.stringContaining('/messages?to='));
     });
 });
 
@@ -86,6 +90,12 @@ describe('Reviews (A18.3)', () => {
         ).toBeInTheDocument();
 
         await userEvent.click(screen.getByRole('button', { name: 'Reply' }));
+        // An empty reply says so (S23.12, B241).
+        await userEvent.click(
+            screen.getByRole('button', { name: 'Save reply' }),
+        );
+        expect(screen.getByText('Write a reply first.')).toBeInTheDocument();
+        expect(onReply).not.toHaveBeenCalled();
         await userEvent.type(
             screen.getByLabelText('Your reply to Ava Martinez'),
             'So glad it clicked, Ava!',

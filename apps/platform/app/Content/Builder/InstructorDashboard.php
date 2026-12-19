@@ -12,6 +12,7 @@ use App\Models\Organisation;
 use App\Models\QuizAttempt;
 use App\Models\QuizQuestion;
 use App\Models\SessionBooking;
+use App\Models\TestAttempt;
 use App\Models\User;
 use App\Models\VideoSession;
 use App\Services\Authorization\Memberships;
@@ -47,15 +48,20 @@ final readonly class InstructorDashboard
         $sessions = VideoSession::query()->where('host_id', $instructor->id)->where('status', '!=', VideoSession::CANCELLED)
             ->whereBetween('starts_at', [$now->startOfDay(), $now->addDays(7)])->orderBy('starts_at')->get();
 
-        $candidates = $this->memberships->holdersIn(Role::Candidate, $school)->pluck('id');
+        // The same students Insights counts (those in the instructor's courses), and the school's candidates.
+        $candidates = $this->memberships->holdersIn(Role::Candidate, $school)->pluck('id')->merge($this->insights->studentIds($instructor))->unique()->values();
         $attempts = QuizAttempt::query()->whereIn('user_id', $candidates)->where('completed_at', '>=', $now->subDays(30))->get();
+        // Practice tests and exams count too, as on Insights and Students (S23.12, B234).
+        $tests = TestAttempt::query()->whereIn('user_id', $candidates)->whereNotNull('submitted_at')->where('submitted_at', '>=', $now->subDays(30))->where('total', '>', 0)->get(['correct', 'total']);
+        $scores = [...$attempts->filter(static fn (QuizAttempt $a): bool => $a->total > 0)->map(static fn (QuizAttempt $a): float => 100 * $a->correct / $a->total)->all(),
+            ...$tests->map(static fn (TestAttempt $t): float => 100 * (int) $t->correct / (int) $t->total)->all()];
 
         return [
             'courses' => $courseIds->count(),
             'reviews' => (clone $lessons)->where('review_status', LessonReview::InReview->value)->count(),
             'drafts' => (clone $lessons)->where('review_status', LessonReview::Draft->value)->count(),
             'sessions_week' => $sessions->count(),
-            'pass_rate' => $attempts->isEmpty() ? null : (int) round(100 * $attempts->filter(static fn (QuizAttempt $a): bool => $a->total > 0 && 100 * $a->correct / $a->total >= self::PASS_PERCENT)->count() / $attempts->count()),
+            'pass_rate' => $scores === [] ? null : (int) round(100 * count(array_filter($scores, static fn (float $p): bool => $p >= self::PASS_PERCENT)) / count($scores)),
             // Session reviews that count (A18.3).
             'rating' => $this->rating($instructor),
             'today' => array_values($sessions->filter(static fn (VideoSession $s): bool => $s->starts_at->setTimezone($now->tz)->isSameDay($now))

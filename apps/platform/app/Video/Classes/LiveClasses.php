@@ -60,7 +60,9 @@ final readonly class LiveClasses
 
         return array_values(Course::query()->where('status', CourseStatus::Live)
             ->where(fn ($q) => $q->where('organisation_id', $school->id)->orWhereHas('instructors', fn ($i) => $i->where('users.id', $host->id)))
-            ->with('approvals')->orderBy('title')->get()
+            ->with('approvals')->withExists(['instructors as taught' => fn ($i) => $i->where('users.id', $host->id)])->withCount('lessons')->orderBy('title')->get()
+            // The courses the instructor teaches first, then those with lessons (S23.12, B239).
+            ->sortBy(static fn (Course $course): array => [$course->getAttribute('taught') === true ? 0 : 1, is_numeric($n = $course->getAttribute('lessons_count')) && $n > 0 ? 0 : 1, $course->title])
             ->map(static fn (Course $course): array => ['id' => $course->id, 'title' => $course->title, 'ce' => self::liveApproval($course) !== null])
             ->all());
     }

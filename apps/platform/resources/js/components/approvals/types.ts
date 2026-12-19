@@ -63,6 +63,8 @@ export type ApprovalSummary = {
         course: string;
         state_code: string;
         number: string | null;
+        /** The way of teaching this approval is for. */
+        delivery?: Delivery;
         expires_on: string | null;
         days_left: number | null;
         status: ShownStatus;

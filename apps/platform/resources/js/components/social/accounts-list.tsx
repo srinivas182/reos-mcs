@@ -90,8 +90,9 @@ export function AccountsList({
                                 >
                                     <RefreshCw aria-hidden />
                                     {t('social.accounts.refresh')}
+                                    {/* "Refresh pages, Instagram and Facebook", no stray colon (S23.12, B273). */}
                                     <span className="sr-only">
-                                        : {account.name}
+                                        {`, ${account.name}`}
                                     </span>
                                 </Button>
                             ) : account.available ? (
@@ -113,7 +114,7 @@ export function AccountsList({
                                             ? t('social.accounts.reconnect')
                                             : t('social.accounts.connect')}
                                         <span className="sr-only">
-                                            : {account.name}
+                                            {` ${account.name}`}
                                         </span>
                                     </a>
                                 </Button>

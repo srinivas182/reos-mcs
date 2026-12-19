@@ -1,4 +1,5 @@
 import { router } from '@inertiajs/react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { undoToast } from '@/lib/undo-toast';
@@ -23,6 +24,12 @@ export function ApprovalsTable({
     onOpen: (mode: DialogMode) => void;
 }) {
     const { t, i18n } = useTranslation();
+    // Withdrawn rows fold away behind a toggle; they stay for the record (S23.12, B248).
+    const [showWithdrawn, setShowWithdrawn] = useState(false);
+    const withdrawn = approvals.filter((a) => a.status === 'withdrawn').length;
+    const shown = showWithdrawn
+        ? approvals
+        : approvals.filter((a) => a.status !== 'withdrawn');
 
     const withdraw = (approval: ApprovalRow) => {
         router.put(
@@ -48,7 +55,7 @@ export function ApprovalsTable({
     };
 
     return (
-        <section className="overflow-x-auto rounded-reos-lg border border-border bg-card p-2">
+        <section className="space-y-2 overflow-x-auto rounded-reos-lg border border-border bg-card p-2">
             <table className="w-full min-w-[60rem] text-sm">
                 <thead className="border-b border-border text-xs font-semibold tracking-wide text-muted-foreground uppercase">
                     <tr>
@@ -72,7 +79,7 @@ export function ApprovalsTable({
                     </tr>
                 </thead>
                 <tbody className="divide-y divide-border">
-                    {approvals.map((approval) => (
+                    {shown.map((approval) => (
                         <tr key={approval.id}>
                             <th
                                 scope="row"
@@ -217,6 +224,17 @@ export function ApprovalsTable({
                     ))}
                 </tbody>
             </table>
+            {withdrawn > 0 ? (
+                <Button
+                    variant="ghost"
+                    aria-pressed={showWithdrawn}
+                    onClick={() => setShowWithdrawn((v) => !v)}
+                >
+                    {showWithdrawn
+                        ? t('approvals.hideWithdrawn')
+                        : t('approvals.showWithdrawn', { count: withdrawn })}
+                </Button>
+            ) : null}
         </section>
     );
 }

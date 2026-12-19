@@ -28,6 +28,8 @@ export function InsightsView({
 }) {
     const { t } = useTranslation();
     const [open, setOpen] = useState<TopicRow['topic'] | null>(null);
+    // Nudged this visit: the button says so (S23.12, B243).
+    const [sent, setSent] = useState<TopicRow['topic'][]>([]);
 
     if (insights.topics.length === 0) {
         return (
@@ -74,7 +76,13 @@ export function InsightsView({
                                             : t('teaching.insights.noLesson')}
                                     </p>
                                 </div>
-                                {open === topic.topic ? null : (
+                                {open === topic.topic ? null : sent.includes(
+                                      topic.topic,
+                                  ) ? (
+                                    <Button variant="outline" disabled>
+                                        {t('teaching.insights.nudged')}
+                                    </Button>
+                                ) : (
                                     <Button
                                         variant="outline"
                                         onClick={() => setOpen(topic.topic)}
@@ -90,7 +98,13 @@ export function InsightsView({
                                     errors={errors}
                                     onCancel={() => setOpen(null)}
                                     onSend={(values) =>
-                                        onNudge(values, () => setOpen(null))
+                                        onNudge(values, () => {
+                                            setOpen(null);
+                                            setSent((now) => [
+                                                ...now,
+                                                topic.topic,
+                                            ]);
+                                        })
                                     }
                                 />
                             ) : null}

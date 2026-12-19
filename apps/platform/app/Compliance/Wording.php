@@ -142,6 +142,11 @@ final class Wording
 
         foreach ($found as $issue) {
             $fix = $issue['fix'];
+            // Already in the text ("Roomy layout, perfect for families"): take the phrase out
+            // rather than say it twice (S23.12, B272).
+            if ($fix !== '' && mb_stripos($text, $fix) !== false) {
+                $fix = '';
+            }
             // Keep a capital where the phrase had one, so a sentence still starts with one (S23.7, B033).
             $text = (string) preg_replace_callback('/(?<![\p{L}])'.preg_quote($issue['phrase'], '/').'(?![\p{L}])/iu',
                 static fn (array $m): string => $fix !== '' && mb_strtoupper(mb_substr($m[0], 0, 1)) === mb_substr($m[0], 0, 1) && mb_strtolower(mb_substr($m[0], 0, 1)) !== mb_substr($m[0], 0, 1)

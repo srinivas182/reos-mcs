@@ -127,7 +127,8 @@ final readonly class PayoutStatements
                 'role' => $l->role->value,
                 'amount' => $l->amount_cents,
                 'status' => $l->status->value,
-                'date' => $l->created_at?->toDateString(),
+                // The sale's date, as on the school's sales export (S23.12, B244).
+                'date' => ($l->order->paid_at ?? $l->created_at)?->toDateString(),
             ])->all()),
             'payouts' => $this->recentPayouts($user),
             // An instructor's share at each school they teach for (C21.7): their own, or the school's default.

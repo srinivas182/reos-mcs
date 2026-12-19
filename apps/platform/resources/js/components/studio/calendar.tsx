@@ -50,6 +50,8 @@ export type Calendar = {
     timezone: string;
     days: CalendarDay[];
     scheduled: number;
+    /** Planned drafts in the range. */
+    planned?: number;
 };
 
 const tone = (status: PostStatus) =>

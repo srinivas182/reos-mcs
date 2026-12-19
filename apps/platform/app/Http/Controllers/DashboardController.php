@@ -12,6 +12,7 @@ use App\Brokerage\BrokerBriefs;
 use App\Content\Approvals\CourseApprovals;
 use App\Content\Builder\InstructorDashboard;
 use App\Enums\OrganisationType;
+use App\Mentoring\MentorWorkspace;
 use App\Models\Licence;
 use App\Models\User;
 use App\Monitoring\PlatformOverview;
@@ -26,6 +27,7 @@ use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
+use Throwable;
 
 /**
  * Each role's dashboard (web journey screens 4, 12, 24, 30, 42, 49, 54, 58).
@@ -71,7 +73,19 @@ final class DashboardController extends Controller
             /** The broker's morning brief: who needs help, deals at risk, approvals, CE due, closings (A16.3). */
             'brokerBrief' => app(BrokerBriefs::class)->shows($user) ? app(BrokerBriefs::class)->for($user) : null,
             'brokerSetup' => $membership !== null && BrokerageSetup::shows($user, $membership->organisation, $membership->role) ? app(BrokerageSetup::class)->for($membership->organisation) : null,
+            /** Mentees who need the mentor (mentor journey M-2; S23.12, B258). */
+            'mentorNeeds' => $membership?->role === Role::Mentor ? $this->mentorNeeds($user) : null,
         ]);
+    }
+
+    /** @return list<array{id: int, name: string, signal: string}>|null */
+    private function mentorNeeds(User $user): ?array
+    {
+        try {
+            return array_map(static fn (array $m): array => ['id' => $m['id'], 'name' => $m['name'], 'signal' => $m['signal']], array_slice(app(MentorWorkspace::class)->today($user)['needs'], 0, 3));
+        } catch (Throwable) {
+            return null;
+        }
     }
 
     /** @return array<string, mixed>|null */
