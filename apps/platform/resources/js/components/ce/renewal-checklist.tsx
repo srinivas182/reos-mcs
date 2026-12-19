@@ -105,12 +105,10 @@ export function RenewalChecklist({
                                     href={step.url}
                                     target="_blank"
                                     rel="noreferrer"
+                                    aria-label={`${t('ce.wallet.renew.open')}, ${step.title}`}
                                 >
                                     <ExternalLink aria-hidden />
                                     {t('ce.wallet.renew.open')}
-                                    <span className="sr-only">
-                                        : {step.title}
-                                    </span>
                                 </a>
                             </Button>
                         ) : null}

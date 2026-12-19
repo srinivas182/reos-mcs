@@ -205,7 +205,7 @@ describe('Association events and programs (A18.1b)', () => {
             'Winter Conference',
         );
         await userEvent.type(
-            screen.getByLabelText('Starts'),
+            screen.getByLabelText(/^Starts/),
             '2026-12-03T09:00',
         );
         await userEvent.type(screen.getByLabelText('Member price ($)'), '45');

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, fn, userEvent, within } from 'storybook/test';
 import { HealthBoard } from './board';
 import { health } from './fixtures';
 
@@ -14,6 +15,20 @@ type Story = StoryObj<typeof meta>;
 
 /** SkySlope paused by REOS; Follow Up Boss failing its checks. */
 export const WithAlerts: Story = {};
+
+/** Two failed jobs, each with Retry (S23.13, B314). */
+export const FailedJobs: Story = {
+    args: { onRetry: fn() },
+    play: async ({ canvasElement, args }) => {
+        const canvas = within(canvasElement);
+        await userEvent.click(
+            canvas.getByRole('button', { name: 'Retry SyncConnection' }),
+        );
+        await expect(args.onRetry).toHaveBeenCalledWith(
+            '6f1c2a4e-1b2c-4d5e-8f90-1a2b3c4d5e6f',
+        );
+    },
+};
 
 /** All quiet. */
 export const AllClear: Story = {

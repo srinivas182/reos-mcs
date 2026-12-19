@@ -1,6 +1,7 @@
-import { CircleAlert, CircleCheck, Pause } from 'lucide-react';
+import { CircleAlert, CircleCheck, Pause, RotateCcw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import type { HealthBoard as Board, HealthIntegration } from './types';
 
@@ -15,9 +16,12 @@ const PARTS = ['database', 'cache', 'queue', 'storage'] as const;
 export function HealthBoard({
     health,
     manageHref,
+    onRetry,
 }: {
     health: Board;
     manageHref: (id: string) => string;
+    /** Puts a failed job back on its queue (S23.13, B314). */
+    onRetry?: (id: string) => void;
 }) {
     const { t, i18n } = useTranslation();
     const time = (iso: string) =>
@@ -26,6 +30,7 @@ export function HealthBoard({
             day: 'numeric',
             hour: 'numeric',
             minute: '2-digit',
+            timeZoneName: 'short',
         });
     const names = Object.fromEntries(
         health.integrations.map((i) => [i.id, i.name]),
@@ -181,6 +186,43 @@ export function HealthBoard({
                             count: health.queues.failed,
                         })}
                     </p>
+                    {(health.queues.failed_jobs ?? []).length > 0 ? (
+                        <div className="space-y-2">
+                            <h3 className="text-base font-semibold">
+                                {t('health.queues.failedTitle')}
+                            </h3>
+                            <ul className="divide-y divide-border">
+                                {(health.queues.failed_jobs ?? []).map((j) => (
+                                    <li
+                                        key={j.id}
+                                        className="flex flex-wrap items-start justify-between gap-3 py-3"
+                                    >
+                                        <div className="min-w-0 space-y-1">
+                                            <p className="text-body font-medium">
+                                                {`${j.job} · ${j.queue} · ${time(j.failed_at)}`}
+                                            </p>
+                                            <p className="text-sm break-words text-muted-foreground">
+                                                {j.error}
+                                            </p>
+                                        </div>
+                                        {onRetry ? (
+                                            <Button
+                                                variant="outline"
+                                                aria-label={t(
+                                                    'health.queues.retryJob',
+                                                    { job: j.job },
+                                                )}
+                                                onClick={() => onRetry(j.id)}
+                                            >
+                                                <RotateCcw aria-hidden />
+                                                {t('health.queues.retry')}
+                                            </Button>
+                                        ) : null}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ) : null}
                 </section>
 
                 <section className={card} aria-labelledby="health-errors">

@@ -23,7 +23,8 @@ use Throwable;
  * and every integration's health in one place, with open alerts.
  *
  * @phpstan-type IntegrationRow array{id: string, name: string, category: string, mode: string, paused: 'kill_switch'|'health'|null, last_check: array{outcome: string, environment: string, at: string, message: string}|null, failures: int, connections: int, demand: int}
- * @phpstan-type Board array{services: array{ok: bool|null, checked_at: string|null, parts: array<string, array{ok: bool, ms: int}>, uptime_day: float|null, uptime_month: float|null}, queues: array{waiting: list<array{queue: string, size: int|null}>, failed: int}, errors: array{requests: int, errors: int, rate: float|null}, integrations: list<IntegrationRow>, alerts: list<array{id: int, kind: string, subject: string, detail: string|null, opened_at: string, resolved_at: string|null}>, live: array{paused: list<string>, changed_at: string, ttl: int}}
+ * @phpstan-type FailedJob array{id: string, job: string, queue: string, failed_at: string, error: string}
+ * @phpstan-type Board array{services: array{ok: bool|null, checked_at: string|null, parts: array<string, array{ok: bool, ms: int}>, uptime_day: float|null, uptime_month: float|null}, queues: array{waiting: list<array{queue: string, size: int|null}>, failed: int, failed_jobs: list<FailedJob>}, errors: array{requests: int, errors: int, rate: float|null}, integrations: list<IntegrationRow>, alerts: list<array{id: int, kind: string, subject: string, detail: string|null, opened_at: string, resolved_at: string|null}>, live: array{paused: list<string>, changed_at: string, ttl: int}}
  */
 final readonly class PlatformHealth
 {
@@ -50,7 +51,7 @@ final readonly class PlatformHealth
         ];
     }
 
-    /** @return array{waiting: list<array{queue: string, size: int|null}>, failed: int} */
+    /** @return array{waiting: list<array{queue: string, size: int|null}>, failed: int, failed_jobs: list<FailedJob>} */
     private function queues(): array
     {
         $waiting = [];
@@ -64,7 +65,31 @@ final readonly class PlatformHealth
             $waiting[] = ['queue' => $queue, 'size' => $size];
         }
 
-        return ['waiting' => $waiting, 'failed' => DB::table('failed_jobs')->count()];
+        return ['waiting' => $waiting, 'failed' => DB::table('failed_jobs')->count(), 'failed_jobs' => self::failedJobs()];
+    }
+
+    /**
+     * The latest failed jobs, so they can be read and retried (S23.13, B314): the
+     * job's name, its queue, when and the first line of the error.
+     *
+     * @return list<FailedJob>
+     */
+    private static function failedJobs(): array
+    {
+        return array_values(DB::table('failed_jobs')->latest('failed_at')->limit(20)->get(['uuid', 'queue', 'payload', 'exception', 'failed_at'])
+            ->map(static function (object $row): array {
+                $payload = json_decode(is_string($row->payload ?? null) ? $row->payload : '', true);
+                $name = is_array($payload) && is_string($payload['displayName'] ?? null) ? $payload['displayName'] : '';
+                $error = is_string($row->exception ?? null) ? strtok($row->exception, "\n") : '';
+
+                return [
+                    'id' => is_string($row->uuid ?? null) ? $row->uuid : '',
+                    'job' => class_basename($name),
+                    'queue' => is_string($row->queue ?? null) ? $row->queue : '',
+                    'failed_at' => CarbonImmutable::parse(is_string($row->failed_at ?? null) ? $row->failed_at : 'now')->toIso8601String(),
+                    'error' => mb_substr(is_string($error) ? $error : '', 0, 300),
+                ];
+            })->all());
     }
 
     /** @return array{requests: int, errors: int, rate: float|null} Over the last 24 hours. */

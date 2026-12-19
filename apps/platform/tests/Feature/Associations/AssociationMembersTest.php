@@ -6,6 +6,7 @@ use App\Associations\SimulatedMembershipFeed;
 use App\Authorization\Role;
 use App\Enums\LicenceStatus;
 use App\Enums\OrganisationType;
+use App\Features\Flags;
 use App\Integrations\IntegrationMode;
 use App\Models\AssociationMember;
 use App\Models\AuditEvent;
@@ -23,6 +24,7 @@ use Database\Seeders\Demo\Personas;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Testing\TestResponse;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -163,4 +165,22 @@ it('shows Members and Member CE on the web', function () {
     $this->actingAs($this->karen, 'sanctum')->postJson('/api/v1/association/members/sync')->assertOk();
     $this->actingAs($this->karen)->get('/association/members?q=ava')->assertOk()->assertInertia(fn (Assert $page) => $page->component('association/members')->where('board.total', 1));
     $this->actingAs($this->karen)->get('/association/member-ce')->assertOk()->assertInertia(fn (Assert $page) => $page->component('association/member-ce')->where('ce.counts.no_licence', 1));
+});
+
+// S23.13, B309: an association's "everyone" is its active members who sign in, not only role holders.
+it('sends an association announcement to its signed-in active members', function () {
+    $flags = app(Flags::class);
+    $flag = $flags->flag('messages');
+    $flag->forceFill(['stage' => 'everyone'])->save();
+    $flags->changed($flag);
+    $linked = User::factory()->count(2)->create();
+    foreach ($linked as $i => $user) {
+        AssociationMember::query()->create(['organisation_id' => $this->tr->id, 'nrds_id' => '10000'.$i, 'first_name' => 'M', 'last_name' => (string) $i, 'member_type' => 'realtor', 'status' => 'active', 'user_id' => $user->id, 'linked_at' => now(), 'synced_at' => now()]);
+    }
+    AssociationMember::query()->create(['organisation_id' => $this->tr->id, 'nrds_id' => '200000', 'first_name' => 'Gone', 'last_name' => 'Member', 'member_type' => 'realtor', 'status' => 'dropped', 'user_id' => $this->james->id, 'linked_at' => now(), 'synced_at' => now()]);
+
+    $this->actingAs($this->karen)->withSession(['auth.password_confirmed_at' => time()])
+        ->post('/announcements', ['title' => 'Legal Update I: hours are in your CE wallet', 'body' => 'Check your wallet.', 'roles' => [], 'teams' => [], 'states' => []])->assertRedirect()->assertSessionHasNoErrors();
+
+    expect(DB::table('announcement_recipients')->pluck('user_id')->sort()->values()->all())->toBe($linked->pluck('id')->sort()->values()->all());
 });

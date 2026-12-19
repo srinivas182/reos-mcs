@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\ProviderNetwork;
 
 use App\Authorization\Role;
+use App\Enums\LicenceStatus;
 use App\Enums\OrganisationType;
 use App\Messaging\Safety;
 use App\Models\Deal;
@@ -201,11 +202,14 @@ final readonly class AgentsInArea
             $optedOut[$id] = true;
         }
         $firstLicensed = Licence::query()->whereIn('user_id', $agents->pluck('id'))->groupBy('user_id')->selectRaw('user_id, min(licensed_on) as first')->pluck('first', 'user_id');
+        // An agent whose license has expired can't take clients: not shown, and can't be asked (S23.13, B298).
+        $current = array_flip(Licence::query()->whereIn('user_id', $agents->pluck('id'))->where('status', LicenceStatus::Active->value)->distinct()->pluck('user_id')
+            ->filter(static fn (mixed $id): bool => is_int($id))->values()->all());
         $requests = ProviderRequest::query()->where('provider_profile_id', $profile->id)->whereIn('agent_id', $agents->pluck('id'))->orderBy('id')->get()->keyBy('agent_id');
         $rows = [];
 
         foreach ($agents as $agent) {
-            if (isset($optedOut[$agent->id])) {
+            if (isset($optedOut[$agent->id]) || ($firstLicensed->has($agent->id) && ! isset($current[$agent->id]))) {
                 continue;
             }
 

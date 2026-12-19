@@ -97,6 +97,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Routing\Route as LaravelRoute;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
@@ -986,6 +987,13 @@ function adminActions(): array
         // Certification (B18.3): a simulator run and a partner review.
         'integrations.certification.run' => fn () => auditCase(auditOps(), 'POST', '/admin/integrations/follow-up-boss/certification', ['level' => 'simulator'], confirmed: true),
         'integrations.review.update' => fn () => auditCase(auditOps(), 'PUT', '/admin/integrations/follow-up-boss/review', ['status' => 'submitted', 'submitted_on' => '2026-11-25'], confirmed: true),
+        // Platform health: retry a failed job (S23.13, B314).
+        'platform-health.retry' => function () {
+            $uuid = (string) Str::uuid();
+            DB::table('failed_jobs')->insert(['uuid' => $uuid, 'connection' => 'sync', 'queue' => 'default', 'payload' => json_encode(['displayName' => 'App\\Jobs\\ReviewContract', 'job' => 'x', 'data' => []]), 'exception' => 'RuntimeException: worker gone', 'failed_at' => now()]);
+
+            return auditCase(auditOps(), 'POST', "/admin/health/failed-jobs/{$uuid}/retry", confirmed: true);
+        },
         // School: class study groups (A9.3c).
         'school.groups.store' => function () {
             [$school, $paul] = auditSchoolCourse();

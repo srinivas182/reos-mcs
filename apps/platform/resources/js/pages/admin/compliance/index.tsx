@@ -1,4 +1,4 @@
-import { Form, Head, Link, router } from '@inertiajs/react';
+import { Form, Head, Link, router, usePage } from '@inertiajs/react';
 import { ChevronDown, Download, ShieldCheck } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -131,6 +131,7 @@ export default function Compliance({
     options,
 }: Props) {
     const { t, i18n } = useTranslation();
+    const { preview } = usePage().props;
     const [acting, setActing] = useState<{
         row: PrivacyRow;
         action: DialogAction;
@@ -399,7 +400,17 @@ export default function Compliance({
                                         aria-hidden
                                         className="mt-0.5 size-5 shrink-0 text-reos-tone-success-fg"
                                     />
-                                    {t(`compliance.rules.${rule}`)}
+                                    <span>
+                                        {t(`compliance.rules.${rule}`)}
+                                        {/* Said plainly where the preview relaxes it (S23.13, B323). */}
+                                        {rule === 'twoStep' && preview ? (
+                                            <span className="block text-sm text-muted-foreground">
+                                                {t(
+                                                    'compliance.rules.twoStepPreview',
+                                                )}
+                                            </span>
+                                        ) : null}
+                                    </span>
                                 </li>
                             ))}
                         </ul>

@@ -10,6 +10,7 @@ use App\Enums\OrganisationType;
 use App\Events\Messaging\AnnouncementPosted;
 use App\Models\Announcement;
 use App\Models\AnnouncementRecipient;
+use App\Models\AssociationMember;
 use App\Models\Organisation;
 use App\Models\User;
 use App\Notifications\NewAnnouncement;
@@ -199,7 +200,15 @@ final readonly class Announcements
             ->where('model_has_roles.model_id', '!=', $author)
             ->distinct()->pluck('model_has_roles.model_id');
 
-        return array_values($ids->map(static fn (mixed $id): int => is_numeric($id) ? (int) $id : 0)->filter()->all());
+        // An association's everyone is its active members who sign in to RealPod, not only
+        // the people who hold a role in it (S23.13, B309).
+        if ($organisation->type === OrganisationType::Association && $audience['roles'] === [] && $audience['teams'] === []) {
+            $ids = $ids->merge(AssociationMember::query()->where('organisation_id', $organisation->id)->where('status', 'active')->whereNotNull('user_id')->where('user_id', '!=', $author)
+                ->when($audience['states'] !== [], static fn ($q) => $q->whereIn('user_id', User::query()->whereIn('current_state', $audience['states'])->select('id')))
+                ->pluck('user_id'))->unique();
+        }
+
+        return array_values($ids->map(static fn (mixed $id): int => is_numeric($id) ? (int) $id : 0)->filter()->values()->all());
     }
 
     /** @return list<int> the organisation and its teams */

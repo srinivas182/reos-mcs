@@ -177,6 +177,8 @@ Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:audit.vie
 // Platform health (B18.2): services, queues, errors, every integration's health and alerts.
 Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:integrations.manage'])
     ->get('admin/health', PlatformHealthController::class)->name('platform-health');
+Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:integrations.manage', 'throttle:30,1,failed-jobs'])
+    ->post('admin/health/failed-jobs/{job}/retry', [PlatformHealthController::class, 'retry'])->whereUuid('job')->name('platform-health.retry');
 
 // Beta fix list (B19.4): every problem report, triaged each day.
 Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:audit.view'])

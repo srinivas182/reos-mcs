@@ -1735,7 +1735,7 @@
     },
     {
       "id": "trec-licence",
-      "name": "TREC licence lookup",
+      "name": "TREC license lookup",
       "kind": "integration",
       "category": "lookups",
       "purpose": "Verify agent, broker and inspector licences in seconds.",
@@ -1802,7 +1802,7 @@
     },
     {
       "id": "tdi-lookup",
-      "name": "Texas Department of Insurance licence lookup",
+      "name": "Texas Department of Insurance license lookup",
       "kind": "integration",
       "category": "lookups",
       "purpose": "Verify insurance agent licences for service providers.",

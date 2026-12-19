@@ -48,7 +48,7 @@ describe('the morning brief (A11.1c)', function () {
         expect($brief['date'])->toBe('2026-11-24')
             ->and(array_column($brief['sections'], 'key'))->toBe(['todos', 'appointments', 'deadlines', 'leads', 'ce'])
             ->and($brief['sections'][0]['text'])->toBe('2 to-dos, starting with Send the Nguyens comps. One is overdue.')
-            ->and($brief['sections'][1]['text'])->toBe('One appointment: Showing at Oak Ridge at 10:00 AM.')
+            ->and($brief['sections'][1]['text'])->toBe('One appointment: Showing at Oak Ridge at 10:00 AM CST.')
             ->and($brief['sections'][2]['text'])->toBe('One deal deadline coming up: Option period ends, Oak Ridge.')
             ->and($brief['sections'][3]['text'])->toBe('One new lead: Ana Garcia.')
             ->and($brief['sections'][4]['text'])->toStartWith('CE: 0 of ')

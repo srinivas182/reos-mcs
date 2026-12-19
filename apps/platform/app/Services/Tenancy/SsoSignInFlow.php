@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Services\Tenancy;
 
+use App\Associations\AssociationMembers;
+use App\Enums\OrganisationType;
 use App\Models\Organisation;
 use App\Models\User;
 use App\Services\Audit\AuditLogger;
@@ -138,7 +140,24 @@ final readonly class SsoSignInFlow
         }
 
         if ($test !== null) {
-            $detail = trim(($claims->email ?? __('sso.test.noEmail')).($claims->name !== null ? " ({$claims->name})" : ''));
+            // What arrived, so the admin can check it (guide 08 D6.2; S23.13, B311): email, name,
+            // member number and, for an association, which member record it matches.
+            $parts = [trim(($claims->email ?? __('sso.test.noEmail')).($claims->name !== null ? " ({$claims->name})" : ''))];
+
+            if ($claims->memberId !== null) {
+                $parts[] = __('sso.test.memberId', ['id' => $claims->memberId]);
+            }
+
+            if ($tenant->type === OrganisationType::Association) {
+                try {
+                    $record = app(AssociationMembers::class)->checkSignIn($tenant, $claims);
+                    $parts[] = $record === null ? __('sso.test.noRecord') : __('sso.test.record', ['name' => trim($record->first_name.' '.$record->last_name), 'status' => __('associations.members.statuses.'.$record->status)]);
+                } catch (SsoProblem $e) {
+                    $parts[] = __($e->reason);
+                }
+            }
+
+            $detail = implode(' · ', $parts);
             $this->sso->recordTest($tenant, true, $detail, User::query()->find($test['tester_id']));
 
             return ['test' => true, 'user' => null, 'created' => false, 'next' => $test['return']];

@@ -56,7 +56,7 @@ final class SimulatedLessonWriter implements LessonWriter
         // Key words from the whole lesson: each question's wrong answers are
         // other lines' key words, so the options are real terms (B070).
         $keys = array_map(static fn (array $l): ?string => self::keyWord($l['text']), $lines);
-        $pool = array_values(array_unique([...array_filter($keys, static fn (?string $k): bool => $k !== null), ...self::longWords(implode(' ', array_column($lines, 'text')))]));
+        $pool = array_values(array_unique([...array_filter($keys, static fn (?string $k): bool => $k !== null), ...array_filter(self::longWords(implode(' ', array_column($lines, 'text'))), static fn (string $w): bool => ! in_array(mb_strtolower($w), self::PLAIN, true))]));
 
         foreach ($lines as $i => $line) {
             $key = $keys[$i];
@@ -104,10 +104,32 @@ final class SimulatedLessonWriter implements LessonWriter
         return $text !== null && str_starts_with($text, self::PLACEHOLDER);
     }
 
-    /** The sentence's key word: its longest word of 6 letters or more, or null. */
+    /** Long words that say nothing about the subject, so they're never the blank (S23.13, B292). */
+    private const PLAIN = ['before', 'after', 'always', 'should', 'during', 'within', 'without', 'another', 'because', 'around', 'through', 'between',
+        'people', 'really', 'little', 'something', 'anything', 'everything', 'nothing', 'someone', 'anyone', 'everyone', 'whether', 'either', 'neither',
+        'though', 'although', 'therefore', 'however', 'instead', 'already', 'usually', 'often', 'things', 'thing', 'others', 'their', 'there', 'these', 'those',
+        'today', 'welcome', 'remember', 'important', 'example', 'talk', 'about', 'which', 'where', 'would', 'could'];
+
+    /**
+     * The sentence's key word: its longest subject word of 6 letters or more,
+     * or null. Not an everyday word, and not part of a name ("Information About
+     * Brokerage Services"), where a blank tests nothing (S23.13, B292).
+     */
     private static function keyWord(string $sentence): ?string
     {
-        return self::longWords($sentence)[0] ?? null;
+        $first = preg_match('/^\P{L}*(\p{L}+)/u', $sentence, $m) === 1 ? $m[1] : '';
+
+        foreach (self::longWords($sentence) as $word) {
+            $capital = mb_strtoupper(mb_substr($word, 0, 1)) === mb_substr($word, 0, 1);
+
+            if (in_array(mb_strtolower($word), self::PLAIN, true) || ($capital && $word !== $first)) {
+                continue;
+            }
+
+            return $word;
+        }
+
+        return null;
     }
 
     /**
@@ -127,7 +149,7 @@ final class SimulatedLessonWriter implements LessonWriter
     /** The sentence with its key word replaced by a blank. */
     private static function blank(string $sentence, string $key): string
     {
-        return preg_replace('/'.preg_quote($key, '/').'/u', '_____', $sentence, 1) ?? $sentence;
+        return preg_replace('/(?<!\p{L})'.preg_quote($key, '/').'(?!\p{L})/u', '_____', $sentence, 1) ?? $sentence;
     }
 
     /** @return list<string> */

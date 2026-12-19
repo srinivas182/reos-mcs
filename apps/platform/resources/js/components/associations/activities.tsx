@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { browserZone, zoneName } from '@/lib/zone';
 import { toast } from 'sonner';
 import { EmptyState } from '@/components/empty-state';
 import InputError from '@/components/input-error';
@@ -93,7 +94,7 @@ export function EventsPanel({
     routes: EventRoutes;
     onChanged: () => void;
 }) {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const ids = useId();
     const when = useWhen();
     const ce = useCeNote();
@@ -234,7 +235,8 @@ export function EventsPanel({
                     </div>
                     {field(
                         'starts_at',
-                        t('associations.events.startsAt'),
+                        // Entered on this device's clock, so the field names it (S23.13, B302, B308).
+                    `${t('associations.events.startsAt')} (${zoneName(browserZone(), i18n.language)})`,
                         'datetime-local',
                     )}
                     {field(

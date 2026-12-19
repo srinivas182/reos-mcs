@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Auth;
 
+use App\Authorization\Role;
 use App\Http\Controllers\Controller;
 use App\Sso\TestIdentityProvider;
 use Database\Seeders\Demo\Persona;
@@ -55,7 +56,10 @@ final class TestIdentityProviderController extends Controller
     private function page(string $protocol, \Closure $answer): Response
     {
         $people = [
-            ...array_map(static fn (Persona $persona): array => ['name' => $persona->name, 'email' => $persona->email, 'title' => $persona->title, 'organisation' => $persona->organisation], Personas::all()),
+            // Never the RealPod operations account: an outside provider has no business signing it in (S23.13, B312).
+            // The whole page is off in production (TestIdentityProvider::available).
+            ...array_map(static fn (Persona $persona): array => ['name' => $persona->name, 'email' => $persona->email, 'title' => $persona->title, 'organisation' => $persona->organisation],
+                array_values(array_filter(Personas::all(), static fn (Persona $persona): bool => ! in_array(Role::SuperAdmin->value, $persona->roles(), true)))),
             self::NEW_MEMBER,
         ];
 

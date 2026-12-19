@@ -131,6 +131,14 @@ final class Wording
     }
 
     /**
+     * Suggestions that describe the home ("roomy layout"): shown to the agent as
+     * ideas, but Fix automatically never writes them in, as the home may not
+     * have them (S23.13, B288).
+     */
+    private const HOME_FEATURES = ['roomy layout', 'a roomy layout', 'big backyard', 'welcoming', 'inviting home', 'easy-care home', 'stylish home', 'easy-care living',
+        'con distribución amplia', 'distribución amplia', 'con patio amplio', 'acogedora', 'fácil de mantener'];
+
+    /**
      * The text with each flagged phrase swapped or taken out (exceptions left alone).
      *
      * @param  list<Found>  $found
@@ -141,7 +149,7 @@ final class Wording
         $text = self::protect($text, $keep);
 
         foreach ($found as $issue) {
-            $fix = $issue['fix'];
+            $fix = in_array($issue['fix'], self::HOME_FEATURES, true) ? '' : $issue['fix'];
             // Already in the text ("Roomy layout, perfect for families"): take the phrase out
             // rather than say it twice (S23.12, B272).
             if ($fix !== '' && mb_stripos($text, $fix) !== false) {
@@ -155,7 +163,8 @@ final class Wording
 
         $text = strtr($text, $keep);
         // Tidy what removals leave behind.
-        $text = (string) preg_replace(['/[ \t]{2,}/u', '/\s+([,.!?])/u', '/,\s*,/u', '/,([.!?])/u', '/^\s*[,.]\s*/mu'], [' ', '$1', ',', '$1', ''], $text);
+        // A sentence taken out whole can leave its own punctuation ("Great house. ! Big yard."), so that goes first.
+        $text = (string) preg_replace(['/([.!?])\s+[,.:;!?]+(?=\s|$)/u', '/[ \t]{2,}/u', '/\s+([,.!?])/u', '/,\s*,/u', '/,([.!?])/u', '/^\s*[,.:;!?]\s*/mu'], ['$1', ' ', '$1', ',', '$1', ''], $text);
         // A removal can leave a sentence starting in lower case: capitalise it.
         $text = (string) preg_replace_callback('/(^|[.!?]\s+)(\p{Ll})/u', static fn (array $m): string => $m[1].mb_strtoupper($m[2]), trim($text));
 

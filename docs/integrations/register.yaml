@@ -1429,7 +1429,7 @@ entries:
 
   # ── Lookups and regulatory reporting ────────────────────────────────────────
   - id: trec-licence
-    name: TREC licence lookup
+    name: TREC license lookup
     kind: integration
     category: lookups
     purpose: Verify agent, broker and inspector licences in seconds.
@@ -1509,7 +1509,7 @@ entries:
     fallback: Manual verification by REOS staff with a screenshot on file.
 
   - id: tdi-lookup
-    name: Texas Department of Insurance licence lookup
+    name: Texas Department of Insurance license lookup
     kind: integration
     category: lookups
     purpose: Verify insurance agent licences for service providers.
@@ -1882,7 +1882,7 @@ entries:
       a live public page with a privacy policy and terms before review.
 
   - id: aws-organisation
-    name: AWS organisation
+    name: AWS organization
     kind: account
     category: platform
     purpose: Sandbox access for AWS services from Sprint 6 (SES, Bedrock, Textract, speech); staging and production cells in us-east-2 before the pilot.
@@ -1919,7 +1919,7 @@ entries:
     cost: Pro or Business plan plus Cloudflare for SaaS per custom hostname.
 
   - id: apple-developer
-    name: Apple Developer Program (organisation)
+    name: Apple Developer Program (organization)
     kind: account
     category: platform
     purpose: TestFlight and App Store releases; push notification key.
@@ -1938,7 +1938,7 @@ entries:
     notes: Organisation enrolment needs a D-U-N-S number for the client's legal entity; request it first. The team id goes in REOS_APPLE_TEAM_ID so invite links open the app (universal links, C21.6); it's public, not a secret.
 
   - id: google-play
-    name: Google Play Console (organisation)
+    name: Google Play Console (organization)
     kind: account
     category: platform
     purpose: Android internal testing and Play Store releases.
@@ -1957,7 +1957,7 @@ entries:
     notes: Organisation identity verification (D-U-N-S also used here). The SHA-256 fingerprints of the upload key and the Play app signing key go in REOS_ANDROID_SHA256 so invite links open the app (App Links, C21.6); they're public, not secrets.
 
   - id: expo
-    name: Expo organisation (EAS)
+    name: Expo organization (EAS)
     kind: account
     category: platform
     purpose: Mobile builds, store submission and over-the-air updates.

@@ -2,6 +2,7 @@ import { Head } from '@inertiajs/react';
 import { Plus, Save, X } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useActiveRole } from '@/hooks/use-active-role';
 import { DAYS, type SessionOfferValues } from '@/components/bookings/types';
 import type { Topic } from '@/components/mentoring/types';
 
@@ -53,6 +54,8 @@ export default function HoursPage({
     limits?: { max_30_cents: number | null; max_60_cents: number | null };
 }) {
     const { t, i18n } = useTranslation();
+    // Mentors are booked by agents, not students (S23.13, B295).
+    const mentor = useActiveRole() === 'mentor';
     const [values, setValues] = useState<SessionOfferValues>(offer ?? blank());
     // Topics a brokerage chose are stored as keys ("first_deals"): shown and
     // saved as their names (S23.12, B269).
@@ -109,7 +112,11 @@ export default function HoursPage({
             <div className="max-w-3xl space-y-6 px-4 py-6 md:px-8">
                 <PageHeader
                     title={t('bookings.hours.title')}
-                    description={t('bookings.hours.purpose')}
+                    description={
+                        mentor
+                            ? t('bookings.hours.mentorPurpose')
+                            : t('bookings.hours.purpose')
+                    }
                 />
                 <div className="flex min-h-12 items-center justify-between gap-3">
                     <Label htmlFor="offer-active">

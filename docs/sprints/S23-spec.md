@@ -707,3 +707,66 @@ All are in the existing shells.
 - **Instructor (web):** Course builder, Insights. **Broker (web):** Agents, Rewards. **Super admin (web):** Integrations.
 
 All are in the existing shells.
+
+## S23.14 QA round 7, part 2: lows on Sofia's, James's, instructors', Ana's, Karen's and HQ's pages (B279–B323)
+
+### As built
+- **Sofia (candidate):**
+  - The candidate studio's streak post names today's streak ("10-day study streak"), the same number as Dashboard (B280).
+  - Quiz me asks a different line from the lesson each time, in a different place (B281).
+  - "Up 1 point this week" (B282). Save exam date and Clear the date confirm (B283).
+- **James (agent):**
+  - The morning brief names the zone of its times ("11:00 AM CST") (B284).
+  - CE wallet and renewal links are named for screen readers without hidden text on the page (B285; also Website › Pages, posts and requests, B316).
+  - Fix automatically takes out a fair housing phrase and never writes in something about the home ("Roomy layout"); the suggestion is still shown as an idea (B288).
+  - Booking a mentor: the page is "Book a mentor"; the help field says it's needed to book; Cancel names its session; Join appears 10 minutes before the start; a session isn't "with James Miller" to James (B289).
+- **Instructors and school:**
+  - Nudge buttons name their topic (B290). A topic's lesson comes from the courses the students take, so pre-license students aren't sent to a CE lesson (B291).
+  - Simulated flashcards blank a subject word, never an everyday word or part of a form's name (B292).
+  - Course catalog leaves out "0 modules", and the course page's back link says Course catalog for school admins (B293). Making a class group confirms (B294).
+  - A mentor's Hours and prices says agents book them (B295). The first-day card counts the steps it shows (B296).
+- **Ana (provider, guide 07):**
+  - Dashboard shows requests waiting, agents connected and files shared, each a link (B297).
+  - Agents in my areas leaves out agents whose license expired, and explains Top producer (12 or more in 12 months) (B298).
+  - "Marcus B. has your request." (B299). Write it for me can be undone, and its draft reads like a sentence (B300).
+  - Dates read "Dec 19, 2026, 4:40 PM CST", with no seconds (B301). Community sessions and the Starts field name the zone (B302).
+  - Community counts members without its leader, as Results does (B303). Reply time says "No agent messages answered yet" (B304).
+- **Karen (association, guide 08):**
+  - Dashboard shows active members, members behind on CE and events coming up (B306).
+  - Last sync and the event Starts field name the zone (B308). An announcement to everyone reaches the active members who sign in (B309).
+  - Sponsorships say "Seats not on a code yet" (B310). Test sign-in shows what arrived: email, name, member number and the member record it matches (B311).
+  - The test identity provider never offers the RealPod operations account (B312). Nudge everyone behind asks once more, with the count (B313).
+- **HQ (guide 09):**
+  - Platform health lists the latest failed jobs with the error, and Retry (audited) (B314).
+  - The Spanish demo course is its own course, not a live translation of Exam success (B315).
+  - No sprint codes in feature descriptions or the refund note; "Uses: 1 · Errors: 0" (B317).
+  - Beta fix list dates and role names (B318). "License lookup" and "organization" in integration names (B319).
+  - Integrations show what people see when it differs from the setting (B320). Tenants count people on teams and linked association members (B322).
+  - The two-step rule says it's relaxed in the preview; audit changes show field names as words (B323).
+
+### Explained, no change
+- **B279:** a drill counts only the answers given; 3 wrong of 4 lowers readiness. Unanswered questions don't count.
+- **B286, B287:** in S23.13.
+- **B305:** the prices in the app are current (Listed $49, Pro $149, Partner $399); guide 07 is out of date. Ana's Pro plan is given by RealPod in the demo.
+- **B307:** Enter searches (covered by a test now); we couldn't repeat it.
+- **B321:** contacts from James's phone come from the app's own address book import; the "Phone contacts" catalog entry is the always-on sync, still coming.
+
+### Tests
+- Pest:
+  - Studio streak, Quiz me variety, morning brief zone, fair housing fixes.
+  - Bookings host and audience, insights lesson by course, flashcard blanks, class group toast.
+  - Provider and association Today, expired agents, bio sentence, community count.
+  - Association announcement recipients, test sign-in detail and identity provider list.
+  - Failed jobs list and retry (and its audit), integrations shown, tenant counts.
+- Web:
+  - Bookings Cancel names, nudge labels, Enter search, nudge confirm, dates helper, audit field names, health Retry story, role summary stories.
+
+### Journey screens
+- **Candidate (web):** Candidate studio, lesson player (Ask the instructor), Readiness, License journey.
+- **Agent (web):** Dashboard (morning brief, first day), CE wallet, Content studio, Book a mentor.
+- **Instructor, school admin, mentor (web):** Insights, Course catalog, Students (class groups), Hours and prices.
+- **Provider (web):** Dashboard, Agents in my areas, Profile, Joining, Community, Results.
+- **Association (web):** Dashboard, Members, Member CE, Events, Announcements, Programs, Single sign-on.
+- **Super admin (web):** Platform health, Content and approvals, Features, Beta fix list, Integrations, Tenants, Compliance and audit, Website.
+
+All are in the existing shells.

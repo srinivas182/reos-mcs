@@ -49,6 +49,7 @@ use Database\Seeders\DemoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
+use Inertia\Testing\AssertableInertia as Assert;
 
 uses(RefreshDatabase::class);
 
@@ -116,6 +117,12 @@ it('fills every role\'s journey with linked demo data', function () {
     expect(ProviderProfile::query()->where('user_id', $ana->id)->value('status'))->toBe(ProviderProfile::LIVE)
         ->and(ProviderReview::query()->count())->toBe(2)
         ->and(CommunityMember::query()->count())->toBe(4);
+
+    // Providers and association admins have a Today too (S23.13, B297, B306).
+    $this->actingAs($ana)->get('/dashboard')->assertOk()->assertInertia(fn (Assert $page) => $page
+        ->where('providerToday.connections', fn (int $n): bool => $n > 0)->where('associationToday', null));
+    $this->actingAs(persona('karen.webb'))->withSession(['auth.password_confirmed_at' => time()])->get('/dashboard')->assertOk()->assertInertia(fn (Assert $page) => $page
+        ->where('associationToday.active', fn (int $n): bool => $n > 0)->where('providerToday', null));
 });
 
 it('lets QA sign in as the people around the personas with the demo password (S23.6)', function () {

@@ -169,10 +169,12 @@ function RequestCard({ request }: { request: Request }) {
                     </p>
                 </div>
                 <Button asChild variant="outline">
-                    <a href={`mailto:${request.email}`}>
+                    <a
+                        href={`mailto:${request.email}`}
+                        aria-label={`${t('website.requests.reply')}, ${request.email}`}
+                    >
                         <Mail aria-hidden />
                         {t('website.requests.reply')}
-                        <span className="sr-only">: {request.email}</span>
                     </a>
                 </Button>
             </div>

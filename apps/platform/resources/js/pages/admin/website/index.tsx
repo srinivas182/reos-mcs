@@ -153,14 +153,12 @@ export default function WebsitePages({
                                             variant="outline"
                                             size="sm"
                                         >
-                                            <Link href={edit(page.id)}>
+                                            <Link
+                                                href={edit(page.id)}
+                                                aria-label={`${t('website.admin.edit')}, ${page.title[language] || page.title.en}`}
+                                            >
                                                 <Pencil aria-hidden />
                                                 {t('website.admin.edit')}
-                                                <span className="sr-only">
-                                                    :{' '}
-                                                    {page.title[language] ||
-                                                        page.title.en}
-                                                </span>
                                             </Link>
                                         </Button>
                                     </td>

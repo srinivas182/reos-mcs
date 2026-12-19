@@ -1,6 +1,8 @@
 import { Bug, CheckCircle2, ExternalLink, Image } from 'lucide-react';
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { dateTime } from '@/lib/when';
+import type { Membership } from '@/types/auth';
 import { EmptyState } from '@/components/empty-state';
 import InputError from '@/components/input-error';
 import { Badge } from '@/components/ui/badge';
@@ -308,7 +310,15 @@ function Report({
     const c = row.context;
     const details: [string, string | undefined][] = [
         [t('problems.board.where'), c.path ?? c.title],
-        [t('problems.board.role'), c.role],
+        // The role's name, not its key ("Candidate", not "candidate"; S23.13, B318).
+        [
+            t('problems.board.role'),
+            c.role === undefined
+                ? undefined
+                : t(`roles.names.${c.role as Membership['role']}`, {
+                      defaultValue: c.role,
+                  }),
+        ],
         [t('problems.board.organization'), c.organisation?.name],
         [
             t('problems.board.device'),
@@ -356,7 +366,7 @@ function Report({
                     {t('problems.board.from', {
                         name: row.reporter.name ?? row.reporter.email ?? '',
                     })}{' '}
-                    · {new Date(row.created_at).toLocaleString(i18n.language)}
+                    · {dateTime(row.created_at, i18n.language)}
                 </span>
             </div>
             <p className="whitespace-pre-line">{row.body}</p>

@@ -16,5 +16,8 @@ describe('describeChange', () => {
             'status: — → revoked',
         );
         expect(describeChange(null, null)).toBe('');
+        expect(describeChange(null, { ease_of_use: true })).toBe(
+            'ease of use: — → true',
+        );
     });
 });

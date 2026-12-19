@@ -58,10 +58,12 @@ export default function LicenceJourneyPage({ journey }: { journey: Journey }) {
     };
 
     const [offersError, setOffersError] = useState<string | null>(null);
-    const run = async (url: string, body: unknown) => {
+    const run = async (url: string, body: unknown, done?: string) => {
         try {
             await putJson(url, body);
             setError(null);
+            // Say it's saved (S23.13, B283).
+            if (done) toast.success(done);
             router.reload({ only: ['journey'] });
         } catch (e) {
             setError(e instanceof Error ? e.message : String(e));
@@ -172,11 +174,17 @@ export default function LicenceJourneyPage({ journey }: { journey: Journey }) {
                     <ReadyToBook
                         journey={journey}
                         onBook={(examOn, time, centre) =>
-                            void run(exam().url, {
-                                exam_on: examOn,
-                                time,
-                                centre,
-                            })
+                            void run(
+                                exam().url,
+                                {
+                                    exam_on: examOn,
+                                    time,
+                                    centre,
+                                },
+                                examOn === null
+                                    ? t('licence.book.cleared')
+                                    : t('licence.book.saved'),
+                            )
                         }
                     />
                 )}

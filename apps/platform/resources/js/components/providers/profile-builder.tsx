@@ -1,7 +1,8 @@
 import { Sparkles } from 'lucide-react';
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { toast } from 'sonner';
+import { undoToast } from '@/lib/undo-toast';
+import { dateTime } from '@/lib/when';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -176,14 +177,24 @@ export function ProfileBuilder({
                                     data: { bio: string; bio_es: string };
                                 }>(routes.bio)
                                     .then((res) => {
+                                        // The old words come back with Undo (S23.13, B300).
+                                        const before = draft;
                                         setDraft({
                                             ...draft,
                                             bio: res.data.bio,
                                             bio_es: res.data.bio_es,
                                         });
-                                        toast.success(
-                                            t('providers.profile.written'),
-                                        );
+                                        undoToast({
+                                            message: t(
+                                                'providers.profile.written',
+                                            ),
+                                            onUndo: () =>
+                                                setDraft((now) => ({
+                                                    ...now,
+                                                    bio: before.bio,
+                                                    bio_es: before.bio_es,
+                                                })),
+                                        });
                                     })
                                     .catch((err: unknown) =>
                                         setErrors(errorsOf(err)),
@@ -529,7 +540,8 @@ export function ProfileBuilder({
                 {builder.published_at ? (
                     <p className="text-base text-muted-foreground">
                         {t('providers.profile.lastPublished', {
-                            date: new Date(builder.published_at).toLocaleString(
+                            date: dateTime(
+                                builder.published_at,
                                 i18n.language,
                             ),
                         })}

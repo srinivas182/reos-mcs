@@ -94,7 +94,9 @@ final readonly class Ask
             AskMessage::query()->create(['ask_thread_id' => $thread->id, 'role' => 'question', 'body' => $question]);
         }
 
-        [$reply, $tier, $sponsor] = $this->reply($user, $question, $mode, $previous, $state, $language);
+        // Each Quiz me in a thread asks something new (S23.13, B281).
+        $seed = $mode === 'quiz' ? $thread->messages()->where('mode', 'quiz')->count() : 0;
+        [$reply, $tier, $sponsor] = $this->reply($user, $question, $mode, $previous, $state, $language, $seed);
 
         DB::transaction(function () use ($thread, $reply, $tier, $sponsor, $mode, $question): void {
             AskMessage::query()->create([
@@ -113,7 +115,7 @@ final readonly class Ask
      *
      * @return array{0: Reply, 1: string, 2: string|null} the reply, its tier and who paid
      */
-    private function reply(User $user, string $question, string $mode, ?string $previous, string $state, string $language): array
+    private function reply(User $user, string $question, string $mode, ?string $previous, string $state, string $language, int $seed = 0): array
     {
         $words = array_filter(KnowledgeSearch::words($question), static fn (string $w): bool => mb_strlen($w) >= 3 && ! in_array($w, self::STOP, true));
         $passages = $this->passages($this->search->search($words === [] ? $question : implode(' or ', $words), [$state], null, 5, true));
@@ -132,7 +134,7 @@ final readonly class Ask
                 }
             }
             $spanish = $reply === null && $mode === 'spanish' ? self::inSpanish($passages[0]) : null;
-            $reply ??= $spanish === null ? self::fromSimulator($passages, $mode, $previous, $language)
+            $reply ??= $spanish === null ? self::fromSimulator($passages, $mode, $previous, $language, $seed)
                 : ['answer' => $spanish['text'], 'sources' => [$spanish], 'quiz' => null, 'covered' => true];
             $this->credits->logFree($user, self::FEATURE, $claude === null ? 'simulator' : 'ai');
 
@@ -185,9 +187,9 @@ final readonly class Ask
      * @param  list<Source>  $passages
      * @return Reply
      */
-    private static function fromSimulator(array $passages, string $mode, ?string $previous, string $language): array
+    private static function fromSimulator(array $passages, string $mode, ?string $previous, string $language, int $seed = 0): array
     {
-        $answer = SimulatedInstructor::answer($passages, $mode, $previous, $language);
+        $answer = SimulatedInstructor::answer($passages, $mode, $previous, $language, $seed);
 
         return ['answer' => $answer['answer'], 'sources' => $answer['sources'], 'quiz' => $answer['quiz'], 'covered' => true];
     }

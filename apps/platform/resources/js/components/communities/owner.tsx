@@ -1,6 +1,7 @@
 import { BarChart3, QrCode, UserCheck } from 'lucide-react';
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { browserZone, zoneName } from '@/lib/zone';
 import { toast } from 'sonner';
 import { CopyField } from '@/components/copy-field';
 import { EmptyState } from '@/components/empty-state';
@@ -95,7 +96,7 @@ export function ScheduleForm({
     canCharge: boolean;
     onScheduled: () => void;
 }) {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const ids = useId();
     const [v, setV] = useState({
         title: '',
@@ -193,7 +194,8 @@ export function ScheduleForm({
                 </div>
                 {field(
                     'starts_at',
-                    t('communities.sessions.startsAt'),
+                    // Entered on this device's clock, so the field names it (S23.13, B302, B308).
+                    `${t('communities.sessions.startsAt')} (${zoneName(browserZone(), i18n.language)})`,
                     'datetime-local',
                 )}
                 {field('minutes', t('communities.sessions.minutes'), 'number')}

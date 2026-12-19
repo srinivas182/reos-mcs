@@ -179,7 +179,12 @@ it('lists sessions set up for the student under Your sessions (S23.8, B127)', fu
 
     $this->actingAs($this->ana)->get('/bookings')->assertOk()
         ->assertInertia(fn ($page) => $page->component('bookings/index')->has('upcoming', 1)
-            ->where('upcoming.0.title', 'Contract review')->where('upcoming.0.host', 'Nelle Hart')->where('upcoming.0.minutes', 45));
+            ->where('upcoming.0.title', 'Contract review')->where('upcoming.0.host', 'Nelle Hart')->where('upcoming.0.minutes', 45)
+            ->where('audience', 'instructor'));
+
+    // The host isn't told the session is "with" themselves (S23.13, B289).
+    $this->actingAs($this->nelle)->get('/bookings')->assertOk()
+        ->assertInertia(fn ($page) => $page->where('upcoming.0.host', null));
 });
 
 it('shows candidates instructors only, and not times they already have a session (S23.8, B159, B160)', function () {

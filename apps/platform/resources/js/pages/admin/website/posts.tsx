@@ -130,14 +130,12 @@ export default function WebsitePosts({ posts }: { posts: PostRow[] }) {
                                                 variant="outline"
                                                 size="sm"
                                             >
-                                                <Link href={edit(post.id)}>
+                                                <Link
+                                                    href={edit(post.id)}
+                                                    aria-label={`${t('website.posts.edit')}, ${post.title[language] || post.title.en}`}
+                                                >
                                                     <Pencil aria-hidden />
                                                     {t('website.posts.edit')}
-                                                    <span className="sr-only">
-                                                        :{' '}
-                                                        {post.title[language] ||
-                                                            post.title.en}
-                                                    </span>
                                                 </Link>
                                             </Button>
                                         </td>

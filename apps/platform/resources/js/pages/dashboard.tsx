@@ -1,3 +1,10 @@
+import { RoleSummary } from '@/components/dashboard/role-summary';
+import { index as associationEvents } from '@/routes/association/events';
+import { index as associationMemberCe } from '@/routes/association/member-ce';
+import { index as associationMembers } from '@/routes/association/members';
+import { index as providerAgents } from '@/routes/provider-agents';
+import { index as providerFiles } from '@/routes/provider-files';
+import { index as providerResults } from '@/routes/provider-results';
 import { BrokerBriefCard } from '@/components/brokerage/reports';
 import type { BrokerBrief } from '@/components/brokerage/types';
 import { index as approvalsIndex } from '@/routes/approvals';
@@ -81,6 +88,8 @@ export default function Dashboard({
     brokerSetup = null,
     brokerBrief = null,
     mentorNeeds = null,
+    providerToday = null,
+    associationToday = null,
 }: {
     today?: CalendarDay | null;
     ce?: CeRequirement | null;
@@ -95,6 +104,14 @@ export default function Dashboard({
     brokerBrief?: BrokerBrief | null;
     /** Mentees who need the mentor (mentors). */
     mentorNeeds?: { id: number; name: string; signal: Signal }[] | null;
+    /** Requests waiting, connections and shared files (providers). */
+    providerToday?: {
+        waiting: number;
+        connections: number;
+        files: number;
+    } | null;
+    /** Members, CE behind and coming events (association admins). */
+    associationToday?: { active: number; behind: number; events: number } | null;
 }) {
     const { t } = useTranslation();
     const { auth, sessions, messages } = usePage().props;
@@ -164,6 +181,70 @@ export default function Dashboard({
                     </div>
                 ) : null}
                 {approvals ? <ApprovalsCard summary={approvals} /> : null}
+                {providerToday ? (
+                    <RoleSummary
+                        id="provider-today"
+                        title={t('dashboard.provider.title')}
+                        items={[
+                            {
+                                key: 'waiting',
+                                label: t('dashboard.provider.waiting', {
+                                    count: providerToday.waiting,
+                                }),
+                                value: providerToday.waiting,
+                                href: providerAgents().url,
+                            },
+                            {
+                                key: 'connections',
+                                label: t('dashboard.provider.connections', {
+                                    count: providerToday.connections,
+                                }),
+                                value: providerToday.connections,
+                                href: providerResults().url,
+                            },
+                            {
+                                key: 'files',
+                                label: t('dashboard.provider.files', {
+                                    count: providerToday.files,
+                                }),
+                                value: providerToday.files,
+                                href: providerFiles().url,
+                            },
+                        ]}
+                    />
+                ) : null}
+                {associationToday ? (
+                    <RoleSummary
+                        id="association-today"
+                        title={t('dashboard.association.title')}
+                        items={[
+                            {
+                                key: 'active',
+                                label: t('dashboard.association.active', {
+                                    count: associationToday.active,
+                                }),
+                                value: associationToday.active,
+                                href: associationMembers().url,
+                            },
+                            {
+                                key: 'behind',
+                                label: t('dashboard.association.behind', {
+                                    count: associationToday.behind,
+                                }),
+                                value: associationToday.behind,
+                                href: associationMemberCe().url,
+                            },
+                            {
+                                key: 'events',
+                                label: t('dashboard.association.events', {
+                                    count: associationToday.events,
+                                }),
+                                value: associationToday.events,
+                                href: associationEvents().url,
+                            },
+                        ]}
+                    />
+                ) : null}
                 {mentorNeeds ? (
                     <section
                         aria-labelledby="mentor-needs"

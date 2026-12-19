@@ -42,14 +42,16 @@ describe('Tenants (screen 59)', function () {
     it('lists every tenant but RealPod itself, with people, domain, cell and status', function () {
         $lone = brokerage('Lone Star Realty', ['limits' => ['seats' => 142]]);
         User::factory()->count(3)->withRole(Role::Agent, $lone)->create();
-        Organisation::factory()->ofType(OrganisationType::Team)->create(['name' => 'Okoye Team', 'parent_id' => $lone->id]);
+        $okoye = Organisation::factory()->ofType(OrganisationType::Team)->create(['name' => 'Okoye Team', 'parent_id' => $lone->id]);
+        // An agent on a team counts for the brokerage too, as its broker sees them (S23.13, B322).
+        User::factory()->withRole(Role::Agent, $okoye)->create();
         tenantsAdmin($this);
 
         $this->get('/admin/tenants')->assertOk()->assertInertia(fn (Assert $page) => $page
             ->component('admin/tenants/index')
             ->has('tenants', 2)
             ->where('tenants.0.name', 'Lone Star Realty')
-            ->where('tenants.0.members', 3)
+            ->where('tenants.0.members', 4)
             ->where('tenants.0.seats', 142)
             ->where('tenants.0.domain', 'lone-star-realty.realpod.app')
             ->where('tenants.0.cell', 'cell-1')

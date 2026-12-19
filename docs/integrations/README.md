@@ -62,7 +62,7 @@ Credentials rules: [credentials policy](credentials-policy.md). Lead times are p
 | 1 Feb 2027 | [BrokerBay](#brokerbay) | Client + Mayura | Partner application | 8 wk | S9 (29 Mar 2027) | Not started |
 | 1 Feb 2027 | [ShowingTime](#showingtime) | Client + Mayura | Partner application | 8 wk | S9 (29 Mar 2027) | Not started |
 | 8 Feb 2027 | [Amazon SES (email)](#amazon-ses) | Client | Vendor review | 1 wk | S6 (15 Feb 2027) | Not started |
-| 8 Feb 2027 | [AWS organisation](#aws-organisation) | Client | Self-serve | 1 wk | S6 (15 Feb 2027) | Not started |
+| 8 Feb 2027 | [AWS organization](#aws-organisation) | Client | Self-serve | 1 wk | S6 (15 Feb 2027) | Not started |
 | 8 Feb 2027 | [Expo push notifications (APNs, FCM)](#expo-push) | Mayura | Self-serve | 1 wk | S6 (15 Feb 2027) | Not started |
 | 8 Feb 2027 | [LiveKit Cloud](#livekit) | Mayura | Self-serve | 1 wk | S6 (15 Feb 2027) | Not started |
 | 8 Feb 2027 | [Synthesia (AI avatar lessons)](#synthesia) | Client | Agreement | 3 wk | S7 (1 Mar 2027) | Not started |
@@ -77,19 +77,19 @@ Credentials rules: [credentials policy](credentials-policy.md). Lead times are p
 | 15 Mar 2027 | [Instagram and Facebook](#meta) | Client + Mayura | Vendor review | 6 wk | S11 (26 Apr 2027) | Not started |
 | 15 Mar 2027 | [TikTok](#tiktok) | Client + Mayura | Vendor review | 6 wk | S11 (26 Apr 2027) | Not started |
 | 15 Mar 2027 | [YouTube](#youtube) | Client + Mayura | OAuth verification | 6 wk | S11 (26 Apr 2027) | Not started |
-| 29 Mar 2027 | [Texas Department of Insurance licence lookup](#tdi-lookup) | Mayura | Self-serve | 2 wk | S10 (12 Apr 2027) | Not started |
+| 29 Mar 2027 | [Texas Department of Insurance license lookup](#tdi-lookup) | Mayura | Self-serve | 2 wk | S10 (12 Apr 2027) | Not started |
 | 29 Mar 2027 | [Google Business Profile](#google-business-profile) | Client + Mayura | Partner application | 4 wk | S11 (26 Apr 2027) | Not started |
 | 29 Mar 2027 | [Homes.com leads](#homes-com-leads) | Client + Mayura | Partner application | 10 wk | S14 (7 Jun 2027) | Not started |
 | 29 Mar 2027 | [Realtor.com leads](#realtor-com-leads) | Client + Mayura | Partner application | 10 wk | S14 (7 Jun 2027) | Not started |
 | 29 Mar 2027 | [Zillow leads](#zillow-leads) | Client + Mayura | Partner application | 10 wk | S14 (7 Jun 2027) | Not started |
 | 5 Apr 2027 | [Amazon Textract](#aws-textract) | Client | Self-serve | 1 wk | S10 (12 Apr 2027) | Not started |
-| 5 Apr 2027 | [TREC licence lookup](#trec-licence) | Mayura | Self-serve | 1 wk | S10 (12 Apr 2027) | Not started |
+| 5 Apr 2027 | [TREC license lookup](#trec-licence) | Mayura | Self-serve | 1 wk | S10 (12 Apr 2027) | Not started |
 | 10 May 2027 | [RESPA counsel review](#respa-review) | Client | Agreement | 6 wk | S15 (21 Jun 2027) | Not started |
 | 14 Jun 2027 | [Mapbox](#mapbox) | Mayura | Self-serve | 1 wk | S15 (21 Jun 2027) | Not started |
 | 28 Jun 2027 | [QuickBooks Online](#quickbooks-online) | Client + Mayura | Vendor review | 3 wk | S17 (19 Jul 2027) | Not started |
-| 19 Jul 2027 | [Apple Developer Program (organisation)](#apple-developer) | Client | Vendor review | 4 wk | S19 (16 Aug 2027) | Not started |
-| 2 Aug 2027 | [Google Play Console (organisation)](#google-play) | Client | Vendor review | 2 wk | S19 (16 Aug 2027) | Not started |
-| 9 Aug 2027 | [Expo organisation (EAS)](#expo) | Mayura | Self-serve | 1 wk | S19 (16 Aug 2027) | Not started |
+| 19 Jul 2027 | [Apple Developer Program (organization)](#apple-developer) | Client | Vendor review | 4 wk | S19 (16 Aug 2027) | Not started |
+| 2 Aug 2027 | [Google Play Console (organization)](#google-play) | Client | Vendor review | 2 wk | S19 (16 Aug 2027) | Not started |
+| 9 Aug 2027 | [Expo organization (EAS)](#expo) | Mayura | Self-serve | 1 wk | S19 (16 Aug 2027) | Not started |
 | 9 Aug 2027 | [OpenTelemetry and Grafana](#grafana-otel) | Mayura | Self-serve | 1 wk | S19 (16 Aug 2027) | Not started |
 | 9 Aug 2027 | [PostHog](#posthog) | Mayura | Self-serve | 1 wk | S19 (16 Aug 2027) | Not started |
 | 9 Aug 2027 | [Sentry](#sentry) | Mayura | Self-serve | 1 wk | S19 (16 Aug 2027) | Not started |
@@ -180,10 +180,10 @@ What users see in **Connections** on day one. Every row is also a back-office ca
 
 | Integration | Pilot status | Built in | Connects with | Personal data | Access |
 | --- | --- | --- | --- | --- | --- |
-| [TREC licence lookup](#trec-licence) | Enabled | B10.3 · S10 | None | Yes | Not started |
+| [TREC license lookup](#trec-licence) | Enabled | B10.3 · S10 | None | Yes | Not started |
 | [TREC CE completion reporting](#trec-ce-reporting) | Enabled | A11.3 · S11 | Customer's own account | Yes | Not started |
 | [NMLS Consumer Access](#nmls-lookup) | Enabled | B10.3 · S10 | None | Yes | Not started |
-| [Texas Department of Insurance licence lookup](#tdi-lookup) | Enabled | B10.3 · S10 | None | Yes | Not started |
+| [Texas Department of Insurance license lookup](#tdi-lookup) | Enabled | B10.3 · S10 | None | Yes | Not started |
 | [Pearson VUE (Texas exam booking)](#pearson-vue) | Enabled | A10.3 · S10 | None | No | Not needed |
 
 ### Social
@@ -243,11 +243,11 @@ Accounts the build and release process needs.
 | --- | --- | --- | --- | --- |
 | [GitHub repository and Actions](#github) | Source code, pull requests and CI. | Client | S1 (7 Dec 2026) | Approved |
 | [Product domain (realpod.app)](#product-domain) | Web app, API, email sender and tenant custom domains. | Client | S4 (18 Jan 2027) | Not started |
-| [AWS organisation](#aws-organisation) | Sandbox access for AWS services from Sprint 6 (SES, Bedrock, Textract, speech); staging and production cells in us-east-2 before the pilot. | Client | S6 (15 Feb 2027) | Not started |
+| [AWS organization](#aws-organisation) | Sandbox access for AWS services from Sprint 6 (SES, Bedrock, Textract, speech); staging and production cells in us-east-2 before the pilot. | Client | S6 (15 Feb 2027) | Not started |
 | [Cloudflare](#cloudflare) | DNS for realpod.app (domain verification, public privacy page) from Sprint 4; WAF and tenant custom domains when staging is built. | Client | S4 (18 Jan 2027) | Not started |
-| [Apple Developer Program (organisation)](#apple-developer) | TestFlight and App Store releases; push notification key. | Client | S19 (16 Aug 2027) | Not started |
-| [Google Play Console (organisation)](#google-play) | Android internal testing and Play Store releases. | Client | S19 (16 Aug 2027) | Not started |
-| [Expo organisation (EAS)](#expo) | Mobile builds, store submission and over-the-air updates. | Mayura | S19 (16 Aug 2027) | Not started |
+| [Apple Developer Program (organization)](#apple-developer) | TestFlight and App Store releases; push notification key. | Client | S19 (16 Aug 2027) | Not started |
+| [Google Play Console (organization)](#google-play) | Android internal testing and Play Store releases. | Client | S19 (16 Aug 2027) | Not started |
+| [Expo organization (EAS)](#expo) | Mobile builds, store submission and over-the-air updates. | Mayura | S19 (16 Aug 2027) | Not started |
 
 ## Outside approvals
 
@@ -956,7 +956,7 @@ Agents' listings for posts, CMAs, public pages and open houses.
 - **Notes:** Delivery vendor not published; confirm with SABOR's MLS department (SABOR runs connectMLS and publishes a third-party vendor agreement).
 - **Sources:** [1](https://SABOR.COM/-/media/Project/SABOR/SABOR/SABOR/PDFs/MLS/3RD-PARTY-VENDOR.pdf)
 
-### TREC licence lookup
+### TREC license lookup
 <a id="trec-licence"></a>
 
 **Integration** · Lookups and reporting · built in B10.3 (sprint 10) · pilot status **Enabled**
@@ -1000,7 +1000,7 @@ Verify mortgage loan officer licences for service providers.
 - **Notes:** Confirm an allowed automated route with NMLS before building; the public lookup's terms may restrict automated queries.
 - **Fallback:** Manual verification by REOS staff with a screenshot on file.
 
-### Texas Department of Insurance licence lookup
+### Texas Department of Insurance license lookup
 <a id="tdi-lookup"></a>
 
 **Integration** · Lookups and reporting · built in B10.3 (sprint 10) · pilot status **Enabled**
@@ -1209,7 +1209,7 @@ Web app, API, email sender and tenant custom domains.
 - **Cost:** Domain registration.
 - **Notes:** Decided 20 Nov 2026: realpod.app is the working domain; Nelle may change it before launch. Ownership is not confirmed yet. Every four-letter .com is registered, so confirm the client owns or can buy realpod.app. Google, Meta and the MLSs verify ownership through DNS, and each needs a live public page with a privacy policy and terms before review.
 
-### AWS organisation
+### AWS organization
 <a id="aws-organisation"></a>
 
 **Vendor account** · Platform · built in 19.1 (sprint 19)
@@ -1236,7 +1236,7 @@ DNS for realpod.app (domain verification, public privacy page) from Sprint 4; WA
 - **Credentials:** REOS app keys · **Personal data:** no
 - **Cost:** Pro or Business plan plus Cloudflare for SaaS per custom hostname.
 
-### Apple Developer Program (organisation)
+### Apple Developer Program (organization)
 <a id="apple-developer"></a>
 
 **Vendor account** · Platform · built in 19.2 (sprint 19)
@@ -1250,7 +1250,7 @@ TestFlight and App Store releases; push notification key.
 - **Cost:** Yearly membership fee.
 - **Notes:** Organisation enrolment needs a D-U-N-S number for the client's legal entity; request it first. The team id goes in REOS_APPLE_TEAM_ID so invite links open the app (universal links, C21.6); it's public, not a secret.
 
-### Google Play Console (organisation)
+### Google Play Console (organization)
 <a id="google-play"></a>
 
 **Vendor account** · Platform · built in 19.2 (sprint 19)
@@ -1264,7 +1264,7 @@ Android internal testing and Play Store releases.
 - **Cost:** One-off registration fee.
 - **Notes:** Organisation identity verification (D-U-N-S also used here). The SHA-256 fingerprints of the upload key and the Play app signing key go in REOS_ANDROID_SHA256 so invite links open the app (App Links, C21.6); they're public, not secrets.
 
-### Expo organisation (EAS)
+### Expo organization (EAS)
 <a id="expo"></a>
 
 **Vendor account** · Platform · built in 19.2 (sprint 19)

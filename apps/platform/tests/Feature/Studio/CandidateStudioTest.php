@@ -72,7 +72,8 @@ describe('the candidate studio (B13.3)', function () {
         TestAttempt::query()->create(['user_id' => $this->jordan->id, 'kind' => 'simulation', 'mode' => 'exam', 'state_code' => 'TX', 'question_ids' => [], 'correct' => 86, 'total' => 100, 'started_at' => now()->subHours(3), 'submitted_at' => now()->subHours(2)]);
 
         $moments = collect($this->actingAs($this->jordan)->getJson('/api/v1/candidate-studio')->json('data'))->keyBy('milestone');
-        expect($moments['study_streak']['label'])->toBe('7-day study streak')->and($moments['practice_score']['label'])->toBe('86% on a practice exam');
+        // The post names the streak Dashboard shows, not the milestone (S23.13, B280).
+        expect($moments['study_streak']['label'])->toBe('8-day study streak')->and($moments['practice_score']['label'])->toBe('86% on a practice exam');
         $this->get('/candidate-studio')->assertOk()->assertInertia(fn (Assert $page) => $page->component('candidate-studio/index')->has('moments', 2));
 
         $agent = User::factory()->withRole(Role::Agent)->create();

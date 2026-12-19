@@ -178,11 +178,17 @@ final readonly class InstructorInsights
         $byQuestion = array_filter($byQuestion, static fn (array $q): bool => $q['missed'] > 0);
         uksort($byQuestion, static fn (int $a, int $b): int => [$byQuestion[$b]['missed'], $a] <=> [$byQuestion[$a]['missed'], $b]);
 
+        // A topic's lesson comes from the courses these students take, so pre-license
+        // students aren't pointed to a CE course (S23.13, B291).
+        $taken = CourseProgress::query()->whereIn('user_id', $ids)->distinct()->pluck('course_id')->all();
+        $theirs = $lessons->whereIn('course_id', $taken);
+        $theirs = $theirs->isEmpty() ? $lessons : $theirs;
+
         $topicRows = [];
         foreach ($topics as $key => $t) {
             $topicRows[] = [
                 'topic' => $key, 'missed' => $t['missed'], 'answered' => $t['answered'], 'students' => count($t['who']),
-                'lesson' => $this->lessonFor($key, array_keys($byQuestion), $questions, $lessons),
+                'lesson' => $this->lessonFor($key, array_keys($byQuestion), $questions, $theirs),
             ];
         }
 

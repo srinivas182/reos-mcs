@@ -1116,7 +1116,25 @@
     "greeting": "Hola, {{name}}",
     "greetingNoName": "Le damos la bienvenida a RealPod",
     "description": "Usa RealPod como {{role}}.",
-    "shortcuts": "Su trabajo"
+    "shortcuts": "Su trabajo",
+    "provider": {
+      "title": "Su red hoy",
+      "waiting_one": "solicitud esperando respuesta",
+      "waiting_other": "solicitudes esperando respuesta",
+      "connections_one": "agente conectado con usted",
+      "connections_other": "agentes conectados con usted",
+      "files_one": "expediente compartido con usted",
+      "files_other": "expedientes compartidos con usted"
+    },
+    "association": {
+      "title": "Su asociación hoy",
+      "active_one": "miembro activo",
+      "active_other": "miembros activos",
+      "behind_one": "miembro atrasado en CE",
+      "behind_other": "miembros atrasados en CE",
+      "events_one": "evento próximo",
+      "events_other": "eventos próximos"
+    }
   },
   "states": {
     "title": "Estados",
@@ -2150,7 +2168,8 @@
       "perMinute_one": "{{count}} por minuto · cola equitativa",
       "perMinute_other": "{{count}} por minuto · cola equitativa"
     },
-    "shownAs": "Lo que ven las personas: {{status}} (todavía sin conector)"
+    "shownAs": "Lo que ven las personas: {{status}} (todavía sin conector)",
+    "shownOff": "Las personas ven: {{status}} (desactivado en este entorno)"
   },
   "tenants": {
     "title": "Organizaciones",
@@ -2696,7 +2715,10 @@
         "site.post_restored": "Recuperó una publicación del blog",
         "site.lead_updated": "Actualizó una solicitud del sitio web",
         "demo.passwords_changed": "Cambió la contraseña de las cuentas de demostración",
-        "study_group.invited": "Invitó a estudiantes a un grupo de estudio de la clase"
+        "study_group.invited": "Invitó a estudiantes a un grupo de estudio de la clase",
+        "queue": {
+          "retried": "Reintentó una tarea en segundo plano que falló"
+        }
       }
     }
   },
@@ -2913,7 +2935,10 @@
     "enabled": "El inicio de sesión único está activado. Los miembros de {{name}} ya lo ven en la página de inicio de sesión.",
     "disabled": "El inicio de sesión único está desactivado. Los miembros inician sesión con sus otros métodos.",
     "test": {
-      "noEmail": "no se envió correo"
+      "noEmail": "no se envió correo",
+      "memberId": "número de miembro {{id}}",
+      "record": "coincide con {{name}} ({{status}})",
+      "noRecord": "aún no coincide con ningún registro de miembro"
     },
     "errors": {
       "secret": "Escriba el secreto de cliente de su proveedor de identidad.",
@@ -2973,7 +2998,7 @@
       "testProvider": "Usar el proveedor de identidad de prueba de RealPod",
       "testProviderHint": "Solo fuera de producción: pruebe el inicio de sesión único con personas de demostración antes de que su proveedor esté listo.",
       "testProviderInUse": "Se usa el proveedor de identidad de prueba de RealPod (datos de demostración).",
-      "lastTestPassed": "{{when}}: el inicio de sesión de prueba fue exitoso para {{detail}}",
+      "lastTestPassed": "{{when}}: el inicio de sesión de prueba fue exitoso. Recibido: {{detail}}",
       "lastTestFailed": "{{when}}: el inicio de sesión de prueba falló. {{detail}}",
       "changeNote": "Al guardar una nueva configuración, el inicio de sesión único se desactiva hasta que pase un inicio de sesión de prueba.",
       "linking": "Primer inicio de sesión: las personas que ya pertenecen a {{name}} o a una de sus organizaciones se vinculan por correo. Las demás reciben una cuenta nueva de miembro. Nunca se toman cuentas fuera de {{name}}.",
@@ -3315,7 +3340,8 @@
       "statOf": "{{value}} de {{target}}",
       "dayOne": {
         "title": "Su primer día",
-        "body": "Tres pasos rápidos y Hoy se llena con su trabajo.",
+        "body_one": "Un paso rápido y Hoy se llena con su trabajo.",
+        "body_other": "{{count}} pasos rápidos y Hoy se llena con su trabajo.",
         "minutes": "{{minutes}} min",
         "steps": {
           "import_contacts": "Importe sus contactos",
@@ -3637,7 +3663,8 @@
       "fairHousing": "Revisión de lenguaje de vivienda justa en cada publicación",
       "noInAppPurchases": "Sin compras dentro de las aplicaciones móviles",
       "twoStep": "Verificación en dos pasos para todo rol de administrador",
-      "supportConsent": "Acceso de soporte solo con el consentimiento del propietario de la organización"
+      "supportConsent": "Acceso de soporte solo con el consentimiento del propietario de la organización",
+      "twoStepPreview": "Se relaja en esta vista previa para que los evaluadores entren a cuentas de administración. Siempre activo en producción."
     },
     "audit": {
       "title": "Registro de auditoría de la plataforma",
@@ -5111,7 +5138,7 @@
       "within_other": "Dentro de la política: comprado hace {{count}} días (reembolsos completos dentro de {{window}} días).",
       "outside_one": "Fuera de la política (comprado hace {{count}} día; reembolsos completos dentro de {{window}} días). Explique el motivo abajo.",
       "outside_other": "Fuera de la política (comprado hace {{count}} días; reembolsos completos dentro de {{window}} días). Explique el motivo abajo.",
-      "progressNote": "El avance del curso se revisará cuando el reproductor de cursos lo registre (Sprint 8).",
+      "progressNote": "El avance del curso aparece aquí cuando el reproductor del curso lo registra.",
       "amount": "Monto (USD)",
       "amountHelp": "Déjelo vacío para reembolsar todo lo que queda.",
       "reason": "Motivo (se guarda en el registro de auditoría)",
@@ -5740,7 +5767,7 @@
     },
     "everyRole": "Todos los roles",
     "onlyRoles": "Solo {{roles}}",
-    "uses": "{{errors}} errores en {{uses}} usos",
+    "uses": "Usos: {{uses}} · Errores: {{errors}}",
     "rate": "{{rate}} por cada 100 usos",
     "noUses": "Aún no hay usos",
     "tenantFeature": "Función de la organización: también se puede activar en el detalle de la organización",
@@ -7700,8 +7727,10 @@
         "percent": "{{percent}}% correctas",
         "needMore": "{{count}} de 10 respuestas hasta ahora",
         "noneYet": "Aún no hay respuestas",
-        "trendUp": "Subió {{count}} puntos esta semana",
-        "trendDown": "Bajó {{count}} puntos esta semana",
+        "trendUp_one": "Subió {{count}} punto esta semana",
+        "trendUp_other": "Subió {{count}} puntos esta semana",
+        "trendDown_one": "Bajó {{count}} punto esta semana",
+        "trendDown_other": "Bajó {{count}} puntos esta semana",
         "trendFlat": "Sin cambios esta semana",
         "weak": "Tema débil",
         "practice": "Practicar",
@@ -8165,7 +8194,8 @@
       "noStudents": "Todavía no hay estudiantes en sus cursos. Comparta el enlace de invitación.",
       "inviteLink": "Enlace de invitación de {{name}}",
       "preview": "Esta es la página que ven sus estudiantes al abrir el enlace de invitación.",
-      "invitedToast": "{1} Invitación enviada a 1 estudiante para {{group}}.|[2,*] Invitación enviada a {{count}} estudiantes para {{group}}."
+      "invitedToast": "{1} Invitación enviada a 1 estudiante para {{group}}.|[2,*] Invitación enviada a {{count}} estudiantes para {{group}}.",
+      "createdToast": "Se creó el grupo “{{group}}”. Copie su enlace o invite a estudiantes."
     },
     "quizLength_one": "Este cuestionario: {{count}} pregunta",
     "quizLength_other": "Este cuestionario: {{count}} preguntas"
@@ -8478,7 +8508,8 @@
       "overLimit": "Su escuela permite como máximo :price.",
       "limitHint": "Su escuela permite como máximo {{price}}.",
       "otherZone": "Este dispositivo está en {{zone}}.",
-      "useZone": "Usar esta zona horaria para mis horas"
+      "useZone": "Usar esta zona horaria para mis horas",
+      "mentorPurpose": "Cuándo pueden reservarle los agentes, por cuánto tiempo y a qué precio. Las sesiones terminan a la hora reservada."
     },
     "days": {
       "mon": "Lunes",
@@ -8521,7 +8552,14 @@
     "cancelYes": "Sí, cancelarla",
     "cancelKeep": "Conservarla",
     "cancelled": "Sesión cancelada.",
-    "booked": "Reservada. Está en Sus sesiones."
+    "booked": "Reservada. Está en Sus sesiones.",
+    "topicHint": "Necesario para reservar: unas palabras, para que se prepare.",
+    "joinOpens": "Puede unirse 10 minutos antes del inicio.",
+    "mentorTitle": "Reservar un mentor",
+    "mentorPurpose": "Una sesión en vivo, uno a uno, en RealPod con un mentor. Termina a la hora reservada.",
+    "mentors": "Mentores",
+    "mentorEmptyTitle": "Aún no hay mentores que acepten reservas",
+    "mentorEmpty": "Cuando los mentores abran su horario, aparecerán aquí."
   },
   "classes": {
     "title": "Clases en vivo",
@@ -8740,7 +8778,9 @@
       "dateHint": "De su confirmación. Su plan de estudio y los recordatorios la siguen.",
       "save": "Guardar fecha del examen",
       "estimated": "Su plan usa el {{date}}, según el mes que eligió. Ingrese la fecha que le dé el centro de exámenes.",
-      "clear": "Borrar la fecha"
+      "clear": "Borrar la fecha",
+      "saved": "Fecha del examen guardada. Su plan de estudio y los recordatorios la siguen.",
+      "cleared": "Se borró la fecha del examen."
     },
     "kit": {
       "title": "Kit para el día del examen",
@@ -9484,7 +9524,9 @@
         "intro": "{{name}} es {{category}} y trabaja con agentes inmobiliarios y sus clientes.",
         "areas": "Atiende {{areas}}.",
         "services": "Sus servicios incluyen {{services}}.",
-        "response": "Respondemos en un máximo de {{hours}} horas."
+        "response": "Respondemos en un máximo de {{hours}} horas.",
+        "and": "y",
+        "zip": "código postal {{zip}}"
       },
       "errors": {
         "contact": "Quite los números de teléfono, correos y direcciones web. Los agentes se comunican con usted por RealPod.",
@@ -9562,7 +9604,7 @@
     },
     "agents": {
       "title": "Agentes en mis zonas",
-      "purpose": "Agentes de RealPod que trabajan en sus zonas de servicio, según su actividad. Pida contacto a quienes le interesen.",
+      "purpose": "Agentes de RealPod que trabajan en sus zonas de servicio, según su actividad. Los grandes productores tienen 12 o más propiedades y operaciones en 12 meses. Pida contacto a quienes le interesen.",
       "privacy": "Usted ve el nombre y la actividad de cada agente. Los datos de contacto se comparten solo cuando ambos están de acuerdo.",
       "levels": {
         "new": "Agente nuevo",
@@ -9588,7 +9630,7 @@
         "send": "Enviar solicitud",
         "cancel": "Cancelar"
       },
-      "sent": "Solicitud enviada a {{name}}.",
+      "sent": "{{name}} recibió su solicitud.",
       "usage": "{{used}} de {{limit}} solicitudes usadas este mes · más el {{date}}",
       "usageLeft_one": "Le queda {{count}} solicitud",
       "usageLeft_other": "Le quedan {{count}} solicitudes",
@@ -9691,7 +9733,7 @@
       "replyValue_other": "{{count}} minutos",
       "replyHours_one": "{{count}} hora",
       "replyHours_other": "{{count}} horas",
-      "replyNone": "Todavía no hay conversaciones",
+      "replyNone": "Aún no ha respondido mensajes de agentes",
       "replyHint": "El tiempo medio para responder el primer mensaje de un agente, en los últimos 90 días.",
       "rating": "Su calificación",
       "ratingValue_one": "{{average}} de {{count}} reseña",
@@ -12986,7 +13028,11 @@
       "nudgedResult": "Se enviaron {{sent}}. Se omitieron {{skipped}} (ya recibieron uno esta semana o no van atrasados).",
       "empty": "No hay miembros aquí",
       "emptyHint": "Los miembros aparecen aquí cuando inician sesión en RealPod con el acceso de su asociación.",
-      "filterAll": "Todos"
+      "filterAll": "Todos",
+      "nudgeAllSure_one": "¿Enviar un correo a {{count}} miembro atrasado en CE?",
+      "nudgeAllSure_other": "¿Enviar un correo a {{count}} miembros atrasados en CE?",
+      "nudgeAllYes": "Sí, enviar",
+      "nudgeAllKeep": "Ahora no"
     },
     "nudge": {
       "title": "{{association}}: su CE está por vencer",
@@ -13108,7 +13154,7 @@
       "title": "Patrocinios",
       "purpose": "Lo que su asociación financia para los candidatos: créditos de ayuda de IA y lugares.",
       "credits": "Créditos de ayuda de IA disponibles",
-      "seats": "Lugares disponibles",
+      "seats": "Lugares aún sin código",
       "codes": "Códigos de patrocinio",
       "codeRow": "{{code}} · {{used}} de {{seats}} usados",
       "inactive": "Inactivo",
@@ -13131,7 +13177,7 @@
       "enrolled": "Inscritos",
       "completed": "Completaron",
       "credits": "Créditos de ayuda de IA disponibles",
-      "seats": "Lugares disponibles",
+      "seats": "Lugares aún sin código",
       "codesUsed": "Códigos de patrocinio usados"
     },
     "mine": {
@@ -13226,7 +13272,8 @@
         "title": "Todavía no hay suficientes respuestas",
         "description": "El análisis aparece cuando sus estudiantes responden preguntas de práctica."
       },
-      "nudged": "Recordatorio enviado esta semana"
+      "nudged": "Recordatorio enviado esta semana",
+      "nudgeTopic": "Enviar recordatorio sobre {{topic}}"
     },
     "nudge": {
       "title": "Recordatorio para quienes fallaron {{topic}}",
@@ -13354,7 +13401,11 @@
       "title": "Colas",
       "waiting": "{{queue}}: {{count}} en espera",
       "unknown": "{{queue}}: no se puede leer",
-      "failed": "Trabajos fallidos: {{count}}"
+      "failed": "Trabajos fallidos: {{count}}",
+      "retried": "De nuevo en su cola. Se ejecutará en breve.",
+      "failedTitle": "Últimas tareas que fallaron",
+      "retry": "Reintentar",
+      "retryJob": "Reintentar {{job}}"
     },
     "errors": {
       "title": "Errores (24 horas)",

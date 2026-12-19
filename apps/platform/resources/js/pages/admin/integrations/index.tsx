@@ -223,19 +223,29 @@ export default function IntegrationsIndex({ integrations }: Props) {
                                                         <CatalogueStatusBadge
                                                             status={c.status}
                                                         />
-                                                        {c.shown ===
-                                                            'coming_soon' &&
-                                                        c.status !==
-                                                            'coming_soon' ? (
+                                                        {/* What people see when it differs: no connector yet, or switched off (S23.13, B278, B320). */}
+                                                        {c.shown &&
+                                                        c.shown !==
+                                                            c.status ? (
                                                             <span className="block text-sm text-muted-foreground">
-                                                                {t(
-                                                                    'catalogue.shownAs',
-                                                                    {
-                                                                        status: t(
-                                                                            'catalogue.statuses.coming_soon',
-                                                                        ),
-                                                                    },
-                                                                )}
+                                                                {c.shown ===
+                                                                'coming_soon'
+                                                                    ? t(
+                                                                          'catalogue.shownAs',
+                                                                          {
+                                                                              status: t(
+                                                                                  'catalogue.statuses.coming_soon',
+                                                                              ),
+                                                                          },
+                                                                      )
+                                                                    : t(
+                                                                          'catalogue.shownOff',
+                                                                          {
+                                                                              status: t(
+                                                                                  `catalogue.statuses.${c.shown}`,
+                                                                              ),
+                                                                          },
+                                                                      )}
                                                             </span>
                                                         ) : null}
                                                     </span>

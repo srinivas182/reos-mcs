@@ -175,7 +175,8 @@ final readonly class CandidateStudio
 
         if ($reached !== []) {
             $days = (int) end($reached);
-            $found[] = ['study_streak', "study_streak:{$days}", self::line('studio.candidate.labels.study_streak', $candidate, ['days' => (string) $days])];
+            // The post names today's streak, the one Dashboard shows; the milestone keeps it to one post per step (S23.13, B280).
+            $found[] = ['study_streak', "study_streak:{$days}", self::line('studio.candidate.labels.study_streak', $candidate, ['days' => (string) $streak])];
         }
 
         $best = 0;

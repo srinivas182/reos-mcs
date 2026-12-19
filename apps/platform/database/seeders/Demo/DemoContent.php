@@ -29,7 +29,7 @@ use App\Services\Content\LessonFiles;
  * REOS content as on web journey screen 63 (A5.3): Principles of Real Estate
  * II (qualifying, TREC-approved, live) with the agency disclosure lesson and
  * its video captions; Contracts for new agents (CE, live with TREC CE
- * 30117); and Exam success: Texas in Spanish. Their passages are built,
+ * 30117); and a short Spanish review course. Their passages are built,
  * so the content library's search works at once; and Exam day strategies
  * waiting for review with a legal flag. Safe to run again.
  */
@@ -113,7 +113,9 @@ final readonly class DemoContent
         $rachelUser = is_int($rachel) ? User::query()->find($rachel) : null;
         app(ExamSuccess::class)->install($rachelUser === null ? [] : [$rachelUser]);
 
-        $exam = $this->course('exito-en-el-examen-texas', 'Éxito en el examen: Texas', CourseType::TestPrep, null, CourseStatus::Live);
+        // Its own short Spanish course, not a translation of Exam success (which waits for review),
+        // so the catalog doesn't show a Spanish version live before the English one (S23.13, B315).
+        $exam = $this->course('exito-en-el-examen-texas', 'Repaso en español: representación', CourseType::TestPrep, null, CourseStatus::Live);
         $this->lesson($exam, 'Representación y divulgación', 'es', 15,
             "# Primer contacto\nEntregue el formulario de Información sobre Servicios de Corretaje (IABS) en el primer contacto sustancial. "
             .'Explique a quién representa antes de hablar de precio o condiciones.');

@@ -57,10 +57,11 @@ describe('Book an instructor (candidate screen 18, A10.2a)', () => {
         expect(screen.getByText('From $35')).toBeInTheDocument();
         expect(
             screen.getByRole('button', {
-                name: 'Cancel (no refund within 24 hours)',
+                name: /^Cancel \(no refund within 24 hours\), /,
             }),
         ).toBeInTheDocument();
-        await user.click(screen.getByRole('button', { name: 'Cancel' }));
+        // Each Cancel names its session for screen readers (S23.13, B289).
+        await user.click(screen.getByRole('button', { name: /^Cancel, / }));
         // It asks once more before cancelling (S23.8, B206).
         expect(fetchMock).not.toHaveBeenCalled();
         await user.click(

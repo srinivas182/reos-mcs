@@ -1116,7 +1116,25 @@
     "greeting": "Hi {{name}}",
     "greetingNoName": "Welcome to RealPod",
     "description": "You're using RealPod as {{role}}.",
-    "shortcuts": "Your work"
+    "shortcuts": "Your work",
+    "provider": {
+      "title": "Your network today",
+      "waiting_one": "request waiting for an answer",
+      "waiting_other": "requests waiting for an answer",
+      "connections_one": "agent connected with you",
+      "connections_other": "agents connected with you",
+      "files_one": "file shared with you",
+      "files_other": "files shared with you"
+    },
+    "association": {
+      "title": "Your association today",
+      "active_one": "active member",
+      "active_other": "active members",
+      "behind_one": "member behind on CE",
+      "behind_other": "members behind on CE",
+      "events_one": "event coming up",
+      "events_other": "events coming up"
+    }
   },
   "states": {
     "title": "States",
@@ -2150,7 +2168,8 @@
       "perMinute_one": "{{count}} a minute · fair queue",
       "perMinute_other": "{{count}} a minute · fair queue"
     },
-    "shownAs": "People see: {{status}} (no connector yet)"
+    "shownAs": "People see: {{status}} (no connector yet)",
+    "shownOff": "People see: {{status}} (switched off in this environment)"
   },
   "tenants": {
     "title": "Tenants",
@@ -2696,7 +2715,10 @@
         "site.post_restored": "Brought back a blog post",
         "site.lead_updated": "Updated a website request",
         "demo.passwords_changed": "Changed the demo accounts' password",
-        "study_group.invited": "Invited students to a class study group"
+        "study_group.invited": "Invited students to a class study group",
+        "queue": {
+          "retried": "Retried a failed background job"
+        }
       }
     }
   },
@@ -2913,7 +2935,10 @@
     "enabled": "Single sign-on is on. {{name}} members now see it on the sign-in page.",
     "disabled": "Single sign-on is off. Members sign in with their other sign-in methods.",
     "test": {
-      "noEmail": "no email sent"
+      "noEmail": "no email sent",
+      "memberId": "member number {{id}}",
+      "record": "matches {{name}} ({{status}})",
+      "noRecord": "no member record matches yet"
     },
     "errors": {
       "secret": "Enter the client secret from your identity provider.",
@@ -2973,7 +2998,7 @@
       "testProvider": "Use the RealPod test identity provider",
       "testProviderHint": "Outside production only: try single sign-on with demo people before your provider is ready.",
       "testProviderInUse": "Using the RealPod test identity provider (demo data).",
-      "lastTestPassed": "{{when}}: test sign-in passed for {{detail}}",
+      "lastTestPassed": "{{when}}: test sign-in passed. Received: {{detail}}",
       "lastTestFailed": "{{when}}: test sign-in failed. {{detail}}",
       "changeNote": "Saving new settings turns single sign-on off until a test sign-in passes.",
       "linking": "First sign-in: people who already belong to {{name}} or one of its organizations are linked by email. Everyone else gets a new member account. Accounts outside {{name}} are never taken over.",
@@ -3315,7 +3340,8 @@
       "statOf": "{{value}} of {{target}}",
       "dayOne": {
         "title": "Your first day",
-        "body": "Three quick steps and Today fills with your work.",
+        "body_one": "One quick step and Today fills with your work.",
+        "body_other": "{{count}} quick steps and Today fills with your work.",
         "minutes": "{{minutes}} min",
         "steps": {
           "import_contacts": "Import your contacts",
@@ -3637,7 +3663,8 @@
       "fairHousing": "Fair housing wording checks on every post",
       "noInAppPurchases": "No purchases inside mobile apps",
       "twoStep": "Two-step sign-in for every admin role",
-      "supportConsent": "Support access only with tenant owner consent"
+      "supportConsent": "Support access only with tenant owner consent",
+      "twoStepPreview": "Relaxed in this preview so testers can sign in to admin accounts. Always on in production."
     },
     "audit": {
       "title": "Platform audit log",
@@ -5111,7 +5138,7 @@
       "within_other": "Within the policy: bought {{count}} days ago (full refunds within {{window}} days).",
       "outside_one": "Outside the policy (bought {{count}} day ago; full refunds within {{window}} days). Say why below.",
       "outside_other": "Outside the policy (bought {{count}} days ago; full refunds within {{window}} days). Say why below.",
-      "progressNote": "Course progress is checked once the course player tracks it (Sprint 8).",
+      "progressNote": "Course progress shows here once the course player has tracked it.",
       "amount": "Amount (USD)",
       "amountHelp": "Leave empty to refund everything left.",
       "reason": "Reason (kept in the audit log)",
@@ -5740,7 +5767,7 @@
     },
     "everyRole": "Every role",
     "onlyRoles": "Only {{roles}}",
-    "uses": "{{errors}} errors in {{uses}} uses",
+    "uses": "Uses: {{uses}} · Errors: {{errors}}",
     "rate": "{{rate}} per 100 uses",
     "noUses": "No uses yet",
     "tenantFeature": "Tenant feature: tenants can also switch it on Tenant detail",
@@ -7700,8 +7727,10 @@
         "percent": "{{percent}}% right",
         "needMore": "{{count}} of 10 answers so far",
         "noneYet": "No answers yet",
-        "trendUp": "Up {{count}} points this week",
-        "trendDown": "Down {{count}} points this week",
+        "trendUp_one": "Up {{count}} point this week",
+        "trendUp_other": "Up {{count}} points this week",
+        "trendDown_one": "Down {{count}} point this week",
+        "trendDown_other": "Down {{count}} points this week",
         "trendFlat": "No change this week",
         "weak": "Weak topic",
         "practice": "Practice",
@@ -8165,7 +8194,8 @@
       "noStudents": "No students are taking your courses yet. Share the invite link instead.",
       "inviteLink": "Invite link for {{name}}",
       "preview": "This is the page your students see when they open the invite link.",
-      "invitedToast": "{1} Invite sent to 1 student for {{group}}.|[2,*] Invite sent to {{count}} students for {{group}}."
+      "invitedToast": "{1} Invite sent to 1 student for {{group}}.|[2,*] Invite sent to {{count}} students for {{group}}.",
+      "createdToast": "Class group “{{group}}” made. Copy its link or invite students."
     },
     "quizLength_one": "This quiz: {{count}} question",
     "quizLength_other": "This quiz: {{count}} questions"
@@ -8478,7 +8508,8 @@
       "overLimit": "Your school allows at most :price.",
       "limitHint": "Your school allows at most {{price}}.",
       "otherZone": "This device is in {{zone}}.",
-      "useZone": "Use this time zone for my hours"
+      "useZone": "Use this time zone for my hours",
+      "mentorPurpose": "When agents can book you, for how long and at what price. Sessions end at the booked time."
     },
     "days": {
       "mon": "Monday",
@@ -8521,7 +8552,14 @@
     "cancelYes": "Yes, cancel it",
     "cancelKeep": "Keep it",
     "cancelled": "Session canceled.",
-    "booked": "Booked. It's in Your sessions."
+    "booked": "Booked. It's in Your sessions.",
+    "topicHint": "Needed to book: a few words, so they can prepare.",
+    "joinOpens": "Join opens 10 minutes before the start.",
+    "mentorTitle": "Book a mentor",
+    "mentorPurpose": "A live 1-on-1 session in RealPod with a mentor. It ends at the booked time.",
+    "mentors": "Mentors",
+    "mentorEmptyTitle": "No mentors taking bookings yet",
+    "mentorEmpty": "When mentors open their hours, they appear here."
   },
   "classes": {
     "title": "Live classes",
@@ -8740,7 +8778,9 @@
       "dateHint": "From your confirmation. Your study plan and reminders follow it.",
       "save": "Save exam date",
       "estimated": "Your plan uses {{date}}, from the month you chose. Enter the date the testing center gives you.",
-      "clear": "Clear the date"
+      "clear": "Clear the date",
+      "saved": "Exam date saved. Your study plan and reminders follow it.",
+      "cleared": "Exam date cleared."
     },
     "kit": {
       "title": "Exam-day kit",
@@ -9484,7 +9524,9 @@
         "intro": "{{name}} is a {{category}} working with real estate agents and their clients.",
         "areas": "Serving {{areas}}.",
         "services": "Services include {{services}}.",
-        "response": "We aim to reply within {{hours}} hours."
+        "response": "We aim to reply within {{hours}} hours.",
+        "and": "and",
+        "zip": "ZIP code {{zip}}"
       },
       "errors": {
         "contact": "Take out phone numbers, emails and web addresses. Agents reach you through RealPod.",
@@ -9562,7 +9604,7 @@
     },
     "agents": {
       "title": "Agents in my areas",
-      "purpose": "RealPod agents working in your service areas, by how active they are. Ask the ones you'd like to work with to connect.",
+      "purpose": "RealPod agents working in your service areas, by how active they are. Top producers have 12 or more listings and deals in 12 months. Ask the ones you'd like to work with to connect.",
       "privacy": "You see first names and how active agents are. Contact details are shared only when you both agree.",
       "levels": {
         "new": "New agent",
@@ -9588,7 +9630,7 @@
         "send": "Send request",
         "cancel": "Cancel"
       },
-      "sent": "Request sent to {{name}}.",
+      "sent": "{{name}} has your request.",
       "usage": "{{used}} of {{limit}} requests used this month · more on {{date}}",
       "usageLeft_one": "{{count}} request left",
       "usageLeft_other": "{{count}} requests left",
@@ -9691,7 +9733,7 @@
       "replyValue_other": "{{count}} minutes",
       "replyHours_one": "{{count}} hour",
       "replyHours_other": "{{count}} hours",
-      "replyNone": "No conversations yet",
+      "replyNone": "No agent messages answered yet",
       "replyHint": "The middle time to answer an agent's first message, over the last 90 days.",
       "rating": "Your rating",
       "ratingValue_one": "{{average}} from {{count}} review",
@@ -12986,7 +13028,11 @@
       "nudgedResult": "Nudged {{sent}}. {{skipped}} skipped (nudged this week, or not behind).",
       "empty": "No members here",
       "emptyHint": "Members show here once they sign in to RealPod with their association login.",
-      "filterAll": "Everyone"
+      "filterAll": "Everyone",
+      "nudgeAllSure_one": "Email {{count}} member who is behind on CE?",
+      "nudgeAllSure_other": "Email {{count}} members who are behind on CE?",
+      "nudgeAllYes": "Yes, send",
+      "nudgeAllKeep": "Not now"
     },
     "nudge": {
       "title": "{{association}}: your CE is due",
@@ -13108,7 +13154,7 @@
       "title": "Sponsorships",
       "purpose": "What your association funds for candidates: AI help credits and seats.",
       "credits": "AI help credits left",
-      "seats": "Seats left",
+      "seats": "Seats not on a code yet",
       "codes": "Sponsor codes",
       "codeRow": "{{code}} · {{used}} of {{seats}} used",
       "inactive": "Inactive",
@@ -13131,7 +13177,7 @@
       "enrolled": "Enrolled",
       "completed": "Completed",
       "credits": "AI help credits left",
-      "seats": "Seats left",
+      "seats": "Seats not on a code yet",
       "codesUsed": "Sponsor codes used"
     },
     "mine": {
@@ -13226,7 +13272,8 @@
         "title": "Not enough answers yet",
         "description": "Insights appear when your students answer practice questions."
       },
-      "nudged": "Nudged this week"
+      "nudged": "Nudged this week",
+      "nudgeTopic": "Nudge students on {{topic}}"
     },
     "nudge": {
       "title": "Nudge students who missed {{topic}}",
@@ -13354,7 +13401,11 @@
       "title": "Queues",
       "waiting": "{{queue}}: {{count}} waiting",
       "unknown": "{{queue}}: can't read",
-      "failed": "Failed jobs: {{count}}"
+      "failed": "Failed jobs: {{count}}",
+      "retried": "Back on its queue. It runs again shortly.",
+      "failedTitle": "Latest failed jobs",
+      "retry": "Retry",
+      "retryJob": "Retry {{job}}"
     },
     "errors": {
       "title": "Errors (24 hours)",

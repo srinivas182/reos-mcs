@@ -101,12 +101,14 @@ describe('Association members (A18.1a)', () => {
             screen.queryByRole('button', { name: 'Import this file' }),
         ).not.toBeInTheDocument();
 
+        // Enter searches too, not only the button (S23.13, B307).
         await userEvent.type(
             screen.getByLabelText('Search by name, email or NRDS number'),
-            'ava',
+            'ava{Enter}',
         );
-        await userEvent.click(screen.getByRole('button', { name: 'Search' }));
         expect(onFilter).toHaveBeenCalledWith({ q: 'ava', status: null });
+        await userEvent.click(screen.getByRole('button', { name: 'Search' }));
+        expect(onFilter).toHaveBeenCalledTimes(2);
         expect(onChanged).toHaveBeenCalledTimes(2);
     });
 
@@ -140,6 +142,10 @@ describe('Association members (A18.1a)', () => {
         await userEvent.click(
             screen.getByRole('button', { name: 'Nudge everyone behind' }),
         );
+        // It asks once more before emailing everyone (S23.13, B313).
+        expect(api.postJson).not.toHaveBeenCalled();
+        expect(screen.getByText(/^Email \d+ members? who/)).toBeInTheDocument();
+        await userEvent.click(screen.getByRole('button', { name: 'Yes, send' }));
         expect(api.postJson).toHaveBeenCalledWith('/n', {});
         await userEvent.click(
             screen.getByRole('button', { name: 'Nudge Elena Torres' }),

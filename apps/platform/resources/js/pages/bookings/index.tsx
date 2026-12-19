@@ -37,11 +37,14 @@ export default function BookingsPage({
     bookings,
     upcoming = [],
     can_teach,
+    audience = 'instructor',
 }: {
     instructors: InstructorOffer[];
     bookings: Booking[];
     upcoming?: Upcoming[];
     can_teach: boolean;
+    /** Candidates book instructors; agents book mentors (S23.13, B289). */
+    audience?: 'instructor' | 'mentor';
 }) {
     const { t } = useTranslation();
     const slot = useSlotText();
@@ -63,11 +66,25 @@ export default function BookingsPage({
 
     return (
         <>
-            <Head title={t('bookings.title')} />
+            <Head
+                title={
+                    audience === 'mentor'
+                        ? t('bookings.mentorTitle')
+                        : t('bookings.title')
+                }
+            />
             <div className="space-y-6 px-4 py-6 md:px-8">
                 <PageHeader
-                    title={t('bookings.title')}
-                    description={t('bookings.purpose')}
+                    title={
+                        audience === 'mentor'
+                            ? t('bookings.mentorTitle')
+                            : t('bookings.title')
+                    }
+                    description={
+                        audience === 'mentor'
+                            ? t('bookings.mentorPurpose')
+                            : t('bookings.purpose')
+                    }
                     actions={
                         can_teach ? (
                             <Button variant="outline" asChild>
@@ -140,13 +157,23 @@ export default function BookingsPage({
 
                 <section aria-labelledby="instructors" className="space-y-3">
                     <h2 id="instructors" className="text-lg font-semibold">
-                        {t('bookings.instructors')}
+                        {audience === 'mentor'
+                            ? t('bookings.mentors')
+                            : t('bookings.instructors')}
                     </h2>
                     {instructors.length === 0 ? (
                         <EmptyState
                             icon={GraduationCap}
-                            title={t('bookings.emptyTitle')}
-                            description={t('bookings.empty')}
+                            title={
+                                audience === 'mentor'
+                                    ? t('bookings.mentorEmptyTitle')
+                                    : t('bookings.emptyTitle')
+                            }
+                            description={
+                                audience === 'mentor'
+                                    ? t('bookings.mentorEmpty')
+                                    : t('bookings.empty')
+                            }
                         />
                     ) : (
                         <div className="grid gap-3 md:grid-cols-2">

@@ -85,6 +85,14 @@ export function InsightsView({
                                 ) : (
                                     <Button
                                         variant="outline"
+                                        aria-label={t(
+                                            'teaching.insights.nudgeTopic',
+                                            {
+                                                topic: t(
+                                                    `practice.topics.${topic.topic}`,
+                                                ),
+                                            },
+                                        )}
                                         onClick={() => setOpen(topic.topic)}
                                     >
                                         {t('teaching.insights.nudge')}

@@ -9399,6 +9399,7 @@ export interface components {
             last_name?: string | null;
             /** Format: email */
             email?: string | null;
+            /** @description Kept only if it's a number the contact can keep (S23.13). */
             phone?: string | null;
             stage?: string | null;
             /** @description Comma-separated tags (S23.4, B027). */

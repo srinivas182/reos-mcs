@@ -262,5 +262,7 @@ it('shows the admin what people see for each tool', function () {
 
     $rows = collect($this->actingAs(catalogueAdmin())->withSession(['auth.password_confirmed_at' => time()])->get('/admin/integrations')->assertOk()->viewData('page')['props']['integrations'])->keyBy('id');
     expect($rows['zillow-leads']['catalogue'])->toMatchArray(['status' => 'enabled', 'shown' => 'coming_soon'])
-        ->and($rows['google-calendar']['catalogue'])->toMatchArray(['status' => 'enabled', 'shown' => 'enabled']);
+        ->and($rows['google-calendar']['catalogue'])->toMatchArray(['status' => 'enabled', 'shown' => 'enabled'])
+        // A payment gateway isn't something people connect: Enabled in the catalog still shows them Coming soon, and the admin sees that (B320).
+        ->and($rows['paypal']['catalogue']['shown'] ?? null)->toBe('coming_soon');
 });

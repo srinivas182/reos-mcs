@@ -180,20 +180,31 @@ final readonly class Tenants
     /** @return SupportCollection<int, int> */
     private static function memberIds(int $organisationId): SupportCollection
     {
+        $family = DB::table('organisations')->where('parent_id', $organisationId)->pluck('id')->push($organisationId)->all();
+
         return DB::table('model_has_roles')
-            ->where('organisation_id', $organisationId)
+            ->whereIn('organisation_id', $family)
             ->where('model_type', (new User)->getMorphClass())
             ->distinct()
             ->pluck('model_id')
-            ->map(static fn (mixed $id): int => is_numeric($id) ? (int) $id : 0);
+            ->merge(DB::table('association_members')->where('organisation_id', $organisationId)->whereNotNull('user_id')->where('status', 'active')->pluck('user_id'))
+            ->map(static fn (mixed $id): int => is_numeric($id) ? (int) $id : 0)
+            ->unique()->values();
     }
 
+    /**
+     * People in the tenant and its teams, as its admin counts them (S23.13, B322): a
+     * brokerage's agents on a team count, and an association's members who sign in.
+     */
     private static function membersCount(): QueryBuilder
     {
-        return DB::table('model_has_roles')
-            ->selectRaw('count(distinct model_id)')
-            ->whereColumn('model_has_roles.organisation_id', 'organisations.id')
-            ->where('model_type', (new User)->getMorphClass());
+        return DB::query()->selectRaw('count(distinct people.user_id)')->fromSub(
+            DB::table('model_has_roles')->select('model_has_roles.model_id as user_id', 'model_has_roles.organisation_id as organisation_id')
+                ->where('model_type', (new User)->getMorphClass())
+                ->unionAll(DB::table('association_members')->select('user_id', 'organisation_id')->whereNotNull('user_id')->where('status', 'active')),
+            'people',
+        )->where(static fn ($q) => $q->whereColumn('people.organisation_id', 'organisations.id')
+            ->orWhereIn('people.organisation_id', DB::table('organisations', 'teams')->select('teams.id')->whereColumn('teams.parent_id', 'organisations.id')));
     }
 
     /** @return array<string, mixed> What an audit entry compares. */

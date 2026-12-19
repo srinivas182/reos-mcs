@@ -136,7 +136,8 @@ it('shows the community pages on the web', function () {
     $agent = User::factory()->withRole(Role::Agent, $this->lone)->create();
     $this->actingAs($agent)->get("/join/community/{$code}")->assertOk()->assertInertia(fn (Assert $page) => $page->component('community/join')->where('invite.verified', true));
     $this->actingAs($agent)->postJson("/communities/join/{$code}", ['via' => 'qr'])->assertOk();
-    $this->actingAs($agent)->get('/communities')->assertOk()->assertInertia(fn (Assert $page) => $page->component('community/mine')->has('communities', 1));
+    // The owner leads it and isn't counted as a member, as Results counts (S23.13, B303).
+    $this->actingAs($agent)->get('/communities')->assertOk()->assertInertia(fn (Assert $page) => $page->component('community/mine')->has('communities', 1)->where('communities.0.members', 1));
     $this->actingAs($this->maya)->get('/community')->assertOk()->assertInertia(fn (Assert $page) => $page->component('community/manage')->where('results.via.qr', 1));
     $this->actingAs($this->maya)->get('/community/qr.svg')->assertOk()->assertHeader('Content-Type', 'image/svg+xml');
     $this->actingAs($this->maya)->get('/community/results')->assertOk()->assertInertia(fn (Assert $page) => $page->component('community/results'));

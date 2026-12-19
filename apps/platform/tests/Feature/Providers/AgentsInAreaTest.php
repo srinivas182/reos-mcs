@@ -176,3 +176,11 @@ describe('requests to connect (B16.1)', function () {
             ->where('sent.0.agent', 'James M.'));
     });
 });
+
+// S23.13, B298: an agent whose license expired isn't listed, and so can't be asked.
+it('leaves out agents whose license has expired', function () {
+    Licence::query()->where('user_id', $this->omar->id)->update(['status' => LicenceStatus::Expired]);
+
+    $this->actingAs($this->maya)->get('/provider/agents')->assertOk()->assertInertia(fn (Assert $page) => $page
+        ->has('view.agents', 5)->where('view.agents', fn ($agents): bool => ! collect($agents)->pluck('name')->contains('Omar H.')));
+});

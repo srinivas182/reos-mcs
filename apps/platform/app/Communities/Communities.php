@@ -530,9 +530,10 @@ final readonly class Communities
         return CommunityMember::query()->where('community_id', $community->id)->where('user_id', $user->id)->whereNull('left_at')->first();
     }
 
+    /** Members, not counting the owner who leads it, as Results counts them (S23.13, B303). */
     private static function memberCount(Community $community): int
     {
-        return CommunityMember::query()->where('community_id', $community->id)->whereNull('left_at')->count();
+        return CommunityMember::query()->where('community_id', $community->id)->whereNull('left_at')->where('role', 'member')->count();
     }
 
     /** @param list<array{code: string, phrase: string}> $issues */
