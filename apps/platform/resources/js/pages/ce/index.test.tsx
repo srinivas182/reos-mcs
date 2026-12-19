@@ -56,7 +56,7 @@ describe('the CE wallet on the web (A11.2)', () => {
             screen.getByRole('link', { name: /Get CE courses/ }),
         ).toHaveAttribute('href', '/checkout/7');
         expect(
-            screen.getByRole('link', { name: /Open: Renew with TREC/ }),
+            screen.getByRole('link', { name: /^Open, Renew with TREC/ }),
         ).toHaveAttribute(
             'href',
             'https://aca-prod.accela.com/TREC/Default.aspx',

@@ -167,7 +167,8 @@ export default function StudyPlanPage({
                                         className={cn(
                                             'space-y-1 rounded-reos-md p-2 text-sm',
                                             taskTone[task.kind],
-                                            task.done && 'opacity-60',
+                                            // Done is shown by a line through, not by fading, so the text keeps its contrast (S23.14).
+                                            task.done && 'line-through',
                                         )}
                                     >
                                         <p className="font-medium">
