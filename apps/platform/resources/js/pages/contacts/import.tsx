@@ -159,7 +159,8 @@ export default function ContactImportPage({
                         <a
                             href={templateHref}
                             download="realpod-contacts.csv"
-                            className="inline-flex min-h-12 items-center gap-2 text-base font-semibold text-primary underline-offset-4 hover:underline"
+                            // Its own line, apart from Upload (S23.13, Usha 5).
+                            className="flex min-h-12 w-fit items-center gap-2 text-base font-semibold text-primary underline-offset-4 hover:underline"
                         >
                             <Download aria-hidden className="size-5" />
                             {t('crm.import.upload.template')}
@@ -388,6 +389,15 @@ export default function ContactImportPage({
                             description={t('crm.import.past.emptyBody')}
                         />
                     ) : (
+                        <>
+                        {/* Once a file is in, a clear way back (S23.13, Usha's suggestion). */}
+                        {current === null && imports[0]?.status === 'imported' ? (
+                            <Button asChild>
+                                <Link href={contacts()}>
+                                    {t('crm.import.backToContacts')}
+                                </Link>
+                            </Button>
+                        ) : null}
                         <ul className="divide-y divide-border rounded-reos-lg border border-border bg-card">
                             {imports.map((item) => (
                                 <li
@@ -451,6 +461,7 @@ export default function ContactImportPage({
                                 </li>
                             ))}
                         </ul>
+                        </>
                     )}
                 </section>
             </div>

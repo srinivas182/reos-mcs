@@ -50,6 +50,8 @@ final class IntegrationController extends Controller
                             'plans' => $setting?->plans,
                             'connected' => $connected[$definition->id] ?? 0,
                             'demand' => $demand[$definition->id] ?? 0,
+                            // What people see: an Enabled tool with no connector yet shows as Coming soon (S23.13, B278).
+                            'shown' => $catalogue->offerFor($definition, null)[0]->value,
                         ],
                     ];
                 },

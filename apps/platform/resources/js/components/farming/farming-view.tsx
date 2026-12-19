@@ -145,10 +145,8 @@ export function FarmingView({
                                 )
                             ).data;
                             setAreas((now) => [...now, made]);
-                            setForm({
-                                ...blank,
-                                mailing_address: form.mailing_address,
-                            });
+                            // Every field clears once the area is added (S23.13, Usha 15).
+                            setForm(blank);
                         });
                     }}
                 >
@@ -212,7 +210,7 @@ export function FarmingView({
                             id={`${ids}-tag`}
                             required
                             maxLength={60}
-                            list={`${ids}-tags`}
+                            list={tags.length > 0 ? `${ids}-tags` : undefined}
                             aria-describedby={`${ids}-tag-hint`}
                             value={form.tag}
                             onChange={(e) => set('tag', e.target.value)}

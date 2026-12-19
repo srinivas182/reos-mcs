@@ -339,12 +339,20 @@ final readonly class InstructorInsights
 
             // Only a lesson that is mostly about this topic: an agency lesson
             // that mentions a contract once never stands in for Contracts (S23.11, B071).
-            if ($score > $bestScore && $score >= max($scores)) {
+            $others = $scores;
+            unset($others[$topic]);
+
+            // Strictly more about this topic than any other, and named for it in its
+            // title, so an addenda lesson that mentions financing isn't the Finance
+            // lesson (S23.13, B071).
+            $named = array_filter(self::TERMS[$topic] ?? [str_replace('_', ' ', $topic)], static fn (string $term): bool => str_contains($title, $term)) !== [];
+
+            if ($named && $score > $bestScore && ($others === [] || $score > max($others))) {
                 [$best, $bestScore] = [$lesson, $score];
             }
         }
 
-        if ($best instanceof Lesson && $bestScore >= 2) {
+        if ($best instanceof Lesson && $bestScore >= 3) {
             return ['id' => $best->id, 'title' => $best->title];
         }
 

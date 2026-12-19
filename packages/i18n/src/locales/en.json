@@ -2149,7 +2149,8 @@
       "rateLimit": "Rate limit",
       "perMinute_one": "{{count}} a minute · fair queue",
       "perMinute_other": "{{count}} a minute · fair queue"
-    }
+    },
+    "shownAs": "People see: {{status}} (no connector yet)"
   },
   "tenants": {
     "title": "Tenants",
@@ -6792,7 +6793,8 @@
         "generating": "Generating",
         "in_review": "Waiting for review",
         "approved": "Approved"
-      }
+      },
+      "videoShort": "The video is {{video}} min, but the lesson counts {{minutes}} min. Time counts only while the video plays, so students could never finish it: lower the minutes or add a longer video."
     },
     "lessonApproved": "Lesson approved. Learners see it once the course is live.",
     "publish": "Publish course",
@@ -7057,13 +7059,14 @@
       "noCrm": "Connect a CRM to send new contacts to it.",
       "rule": "The same person in two CRMs is shown once, and the newest change wins.",
       "saved": "Contact saved in RealPod.",
-      "sent": "Contact saved and added to :tool.",
+      "sent": "Contact saved. Adding it to :tool now; it shows under Sources once :tool has it.",
       "defaultSaved": "Saved. New contacts go there from now on.",
       "cannotDefault": "That CRM can't take new contacts from RealPod.",
       "tags": "Tags",
       "tagsHint": "Separate tags with commas, for example: Buyer, Katy",
       "needSomething": "Add a name, an email or a phone number.",
-      "added": "Contact added."
+      "added": "Contact added.",
+      "exists": "A contact with this email or phone already exists: :name. Open that contact to update it, or use a different email and phone."
     },
     "import": {
       "action": "Import CSV",
@@ -7131,7 +7134,8 @@
         "infected": "That file looks unsafe, so it was deleted.",
         "scanner": "We can't check files for viruses right now. Please try again in a few minutes."
       },
-      "done": "Imported. Your contacts are in Contacts, and listed under Past imports."
+      "done": "Imported. Your contacts are in Contacts, and listed under Past imports.",
+      "backToContacts": "Back to Contacts"
     },
     "crms": {
       "title": "Using two CRMs",
@@ -8914,8 +8918,9 @@
       },
       "purposeShort": "Offers from brokerages in your state, best fit first: an office in your city, their mentors' rating, then the terms.",
       "aiHelp": "Includes sponsored AI study help",
-      "cityHint": "Start typing and pick a city in {{state}} from the list.",
-      "saved": "Saved."
+      "cityHint": "Pick the city in {{state}} where you want to work.",
+      "saved": "Saved.",
+      "chooseCity": "Choose a city"
     },
     "switch": {
       "title": "Enter your license number",
@@ -9135,8 +9140,8 @@
       "attributionLabel": "Always added",
       "save": "Save post",
       "saved": "Post saved",
-      "copy": "Copy post",
-      "copied": "Post copied",
+      "copy": "Copy caption",
+      "copied": "Caption copied",
       "channelsNext": "Save it, then publish or schedule it on your social accounts.",
       "beds": ":count bd",
       "baths": ":count ba",
@@ -9215,7 +9220,8 @@
       "cardHint": "Share it, print the QR code, or let people save your contact.",
       "openCard": "Open my card",
       "downloadCard": "Download contact file",
-      "qrAlt": "QR code for your page"
+      "qrAlt": "QR code for your page",
+      "cardLink": "Your card's address"
     },
     "public": {
       "title": "{{name}}, real estate agent",
@@ -10162,7 +10168,8 @@
       "unreadable": "RealPod couldn't read this contract. Try the PDF from your transaction tool.",
       "noText": "This PDF has no text RealPod can read (it may be a scan). Upload the PDF from your transaction tool, or photos once AI review is on.",
       "photos": "Photos of pages are read once AI review is on. Upload the PDF instead.",
-      "notReady": "The review isn't finished yet."
+      "notReady": "The review isn't finished yet.",
+      "fileGone": "The contract file isn't stored anymore. Upload it again to view it."
     },
     "notify": {
       "readyTitle": "Your contract review is ready",
@@ -10534,7 +10541,11 @@
       "checked": "Checked for fair housing, claims and your brokerage's rules.",
       "recent": "Made lately",
       "design": "Design {{n}}",
-      "slide": "Slide {{n}}"
+      "slide": "Slide {{n}}",
+      "useCarousel_one": "Use the carousel ({{count}} slide)",
+      "useCarousel_other": "Use the carousel ({{count}} slides)",
+      "useDesign": "Use this design and caption",
+      "added": "Added to your post below. Check it, then post or schedule."
     },
     "checks": {
       "fix": "Fix automatically",
@@ -11709,7 +11720,8 @@
       "endedSummary_one": "Sign-in ended. 1 visitor signed in and is in your contacts with a follow-up.",
       "endError": "We couldn't end sign-in. Try again.",
       "notYet": "Sign-in opens {{time}}, an hour before the open house starts. Come back then.",
-      "timesIn": "Times are in {{zone}}."
+      "timesIn": "Times are in {{zone}}.",
+      "endedStatus": "Ended: sign-in is closed"
     },
     "page": {
       "title": "Ask {{name}} a question",
@@ -11869,7 +11881,8 @@
         "soldPrice": "{{count}} homes sold, at a median price of {{price}}.",
         "days": "Homes for sale have been on the market a median of {{days}} days.",
         "supply": "There are {{months}} months of supply at the current pace of sales.",
-        "close": "Thinking about buying or selling in {{area}}? Reply to this email and I'll walk you through what these numbers mean for your home."
+        "close": "Thinking about buying or selling in {{area}}? Reply to this email and I'll walk you through what these numbers mean for your home.",
+        "activeOnly": "{{count}} homes for sale."
       },
       "mail": {
         "sender": "Sent by {{agent}}, {{broker}}, {{address}}.",
@@ -11920,7 +11933,14 @@
       "sent": "Market update sent",
       "remove": "Remove area",
       "removed": "Area removed",
-      "nextSend": "The next update can go on {{date}}."
+      "nextSend": "The next update can go on {{date}}.",
+      "errors": {
+        "twin": "You already farm {{name}} with this city and ZIP code.",
+        "unknownPlace": "Your MLS has no listings for this city or ZIP code. Check the spelling, or use the ZIP code."
+      }
+    },
+    "errors": {
+      "phone": "Enter a 10-digit US phone number, like (281) 555-0142, or a number starting with +."
     }
   },
   "brokerage": {

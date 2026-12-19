@@ -655,3 +655,55 @@ All are in the existing shells. Steps on License journey fold, but the page is u
 - **Agent (web):** Content studio (Fix automatically, Social accounts, Content calendar), demo sign-in.
 
 All are in the existing shells.
+
+## S23.13 QA round 7, part 1: 19 December mediums, retests and Usha's report
+
+### As built
+- **Mediums and retests (Lakshmi):**
+  - Demo lessons 6.2 and 6.3 count 5 and 3 minutes, the length of their videos. The course builder warns when a lesson's video is shorter than the minutes it counts, because the lesson could never be completed (B277).
+  - Super admin › Integrations says "Shows as Coming soon" when a tool is Enabled but its connector isn't built yet (B278).
+  - Practice tests link each question to the best-matching lesson: title words count three times, and common words ("sales", "first", "must") don't count (B146). Ask why uses the same lesson when there's no review item (B148).
+  - Insights names a lesson for a weak topic only when the topic clearly dominates and the lesson's title is about it (B071).
+  - Agents' Last active is the later of a device sign-in and the last time the person used RealPod. Dana is active today in the demo (B219).
+  - A campaign with no goal says so first (B226).
+  - Open houses that ended say "Ended" without a placeholder (B286). Adding a contact shows one confirmation (B287).
+- **Usha's report:**
+  - Only RealPod is kept when one CRM is connected (1).
+  - Adding a contact with an email or phone that's already a contact names that contact and adds nothing (2).
+  - Imports skip rows whose only email or phone isn't valid, and a row that joins an existing contact never renames them (3, 4). The template link has its own line (5), and a finished import has Back to Contacts (suggestion).
+  - Copy caption and "Your card's address" replace the repeated wording (7 and suggestion). The ended open house has no `{{agent}}` (8), and Open contact stays on the visitor's row (9).
+  - Phone numbers are checked at open house sign-in, page leads and Add contact, so a number that can't be kept is refused at the field instead of being dropped (10).
+  - Farming refuses the same area twice and a city or ZIP the MLS has no listings for (11, 12). The tag field shows a list only when there are tags (13). With no asking price the update says "N homes for sale." with no dash (14). Every field clears after adding (15). The demo's second area is Cross Creek Ranch, Fulshear, which has MLS figures.
+  - View the contract: a contract file that's no longer stored returns to the review with a message, not an error page (16).
+  - The contract reader allows line breaks inside the price labels, and the price is only added up from figures it read, so an unread line is never shown as $0.00 (17).
+  - The carousel has its own "Use the carousel (5 slides)" button. Using a version confirms and scrolls to the post (18).
+  - Ask needs both subject words of a short question (most of them for longer ones), ignores everyday words such as "today", and never answers from a greeting line (19).
+  - City you want to work in is a list of every Texas city (20).
+  - Role-play counts offers of a next step ("Can I show you…?") for The ask, and gives half credit to an answer that ends on a question (21).
+  - Video practice choices have a gap between them (22).
+  - James's four-day streak in the demo has the points those days earned (23).
+
+### Explained, no change
+- **Usha 6:** date fields are the browser's own date picker, which follows the computer's language and region settings.
+- **Usha 16:** we couldn't repeat the 404 with an upload: the file opens, with or without a deal. If it happens again, note the time; a demo rebuild removes uploads made before it.
+
+### Tests
+- Pest:
+  - Contract file opens, missing file message, price labels over lines, no $0.00.
+  - Farm twin and unknown place, price sentence without a figure.
+  - Only RealPod, existing contact named, import skips and no renaming.
+  - Visitor phone checked and kept.
+  - Ask off-topic and greeting lines.
+  - Role-play The ask.
+  - Agents' Last active, admin Shows as.
+  - Demo streak points and Fulshear listings.
+- Web:
+  - Studio carousel and design buttons.
+  - Texas city list.
+
+### Journey screens
+- **Agent (web):** Contacts (Add contact, Import), New contacts go to, Open houses, Farming, Contract review, Content studio (Pick a version), Role-play, Video practice, Goals and rewards, My page.
+- **Candidate (web):** Ask, License journey (Broker offers), Practice tests.
+- **Instructor (web):** Course builder, Insights. **Broker (web):** Agents, Rewards. **Super admin (web):** Integrations.
+
+All are in the existing shells.

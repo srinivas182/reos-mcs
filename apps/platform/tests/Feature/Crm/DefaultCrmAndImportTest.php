@@ -231,3 +231,31 @@ it('adds a contact with tags, and deletes one with Undo (S23.4, B027)', function
 
     $this->actingAs(User::factory()->withRole(Role::Agent)->create())->delete("/contacts/{$contact->uuid}")->assertNotFound();
 });
+
+describe('round 7 fixes (S23.13)', function () {
+    it('keeps Only RealPod when one CRM is connected (Usha 1)', function () {
+        crmConnect($this, 'lofty', 'lofty-demo-key');
+        expect(collect($this->getJson('/api/v1/contacts/crms')->json('data'))->firstWhere('is_default', true))->not->toBeNull();
+
+        $this->putJson('/api/v1/contacts/crms/default', ['connection' => null])->assertOk();
+        expect(collect($this->getJson('/api/v1/contacts/crms')->json('data'))->where('is_default', true))->toBeEmpty();
+        $this->postJson('/api/v1/contacts', ['first_name' => 'Nora', 'email' => 'nora@example.com'])->assertCreated()->assertJsonPath('sent_to', null);
+    });
+
+    it('says who already has that email instead of adding them again (Usha 2)', function () {
+        $this->actingAs($this->james)->post('/contacts', ['first_name' => 'Marcus', 'last_name' => 'Hill', 'email' => 'marcus@example.com'])->assertRedirect();
+        $this->post('/contacts', ['first_name' => 'Daniel', 'email' => 'MARCUS@example.com'])->assertSessionHasErrors(['email' => 'A contact with this email or phone already exists: Marcus Hill. Open that contact to update it, or use a different email and phone.']);
+        expect(Contact::query()->count())->toBe(1);
+    });
+
+    it('skips rows with no valid email or phone, and never renames someone already here (Usha 3, 4)', function () {
+        $this->actingAs($this->james)->post('/contacts', ['first_name' => 'Marcus', 'last_name' => 'Hill', 'email' => 'marcus@example.com'])->assertRedirect();
+        $csv = "Name,Email,Phone\nBad Email,not-an-email,\nDaniel Ruiz,marcus@example.com,\nShort Phone,,12\nNora Patel,nora@example.com,\n";
+        $this->post('/contacts/import', ['file' => csvFile($csv)])->assertRedirect();
+        $import = ContactImport::query()->sole();
+        $this->post("/contacts/import/{$import->uuid}")->assertRedirect();
+
+        expect($import->refresh()->counts)->toBe(['new' => 1, 'merged' => 1, 'skipped' => 2])
+            ->and(Contact::query()->orderBy('id')->get()->map(fn (Contact $c): string => $c->name())->all())->toBe(['Marcus Hill', 'Nora Patel']);
+    });
+});

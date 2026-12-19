@@ -158,6 +158,23 @@ export function Versions({
                             </li>
                         ))}
                     </ul>
+                    {/* The carousel goes to the post as its slides (S23.13, Usha 18). */}
+                    <Button
+                        type="button"
+                        variant="outline"
+                        disabled={busy}
+                        onClick={() =>
+                            onUse(
+                                generation.captions[caption]?.text ?? '',
+                                generation.carousel,
+                            )
+                        }
+                    >
+                        <Check aria-hidden />
+                        {t('studio.maker.useCarousel', {
+                            count: generation.carousel.length,
+                        })}
+                    </Button>
                 </div>
             ) : null}
             {generation.ad ? (
@@ -209,7 +226,9 @@ export function Versions({
                 }
             >
                 <Check aria-hidden />
-                {t('studio.maker.use')}
+                {generation.designs.length > 0
+                    ? t('studio.maker.useDesign')
+                    : t('studio.maker.use')}
             </Button>
         </section>
     );

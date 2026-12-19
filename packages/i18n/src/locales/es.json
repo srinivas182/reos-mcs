@@ -2149,7 +2149,8 @@
       "rateLimit": "Límite de uso",
       "perMinute_one": "{{count}} por minuto · cola equitativa",
       "perMinute_other": "{{count}} por minuto · cola equitativa"
-    }
+    },
+    "shownAs": "Lo que ven las personas: {{status}} (todavía sin conector)"
   },
   "tenants": {
     "title": "Organizaciones",
@@ -6792,7 +6793,8 @@
         "generating": "Generando",
         "in_review": "En espera de revisión",
         "approved": "Aprobada"
-      }
+      },
+      "videoShort": "El video dura {{video}} min, pero la lección cuenta {{minutes}} min. El tiempo solo cuenta mientras se reproduce el video, así que nunca podrían terminarla: reduzca los minutos o agregue un video más largo."
     },
     "lessonApproved": "Lección aprobada. Los estudiantes la ven cuando el curso está publicado.",
     "publish": "Publicar curso",
@@ -7057,13 +7059,14 @@
       "noCrm": "Conecte un CRM para enviarle los contactos nuevos.",
       "rule": "La misma persona en dos CRM se muestra una sola vez, y gana el cambio más reciente.",
       "saved": "Contacto guardado en RealPod.",
-      "sent": "Contacto guardado y agregado a :tool.",
+      "sent": "Contacto guardado. Agregándolo a :tool ahora; aparece en Fuentes cuando :tool lo tenga.",
       "defaultSaved": "Guardado. Desde ahora, los contactos nuevos van ahí.",
       "cannotDefault": "Ese CRM no puede recibir contactos nuevos desde RealPod.",
       "tags": "Etiquetas",
       "tagsHint": "Separe las etiquetas con comas, por ejemplo: Comprador, Katy",
       "needSomething": "Agregue un nombre, un correo electrónico o un número de teléfono.",
-      "added": "Contacto agregado."
+      "added": "Contacto agregado.",
+      "exists": "Ya existe un contacto con este correo o teléfono: :name. Abra ese contacto para actualizarlo, o use otro correo y teléfono."
     },
     "import": {
       "action": "Importar CSV",
@@ -7131,7 +7134,8 @@
         "infected": "Ese archivo parece inseguro, así que se eliminó.",
         "scanner": "En este momento no podemos revisar los archivos en busca de virus. Inténtelo de nuevo en unos minutos."
       },
-      "done": "Importación lista. Sus contactos están en Contactos y aparecen en Importaciones anteriores."
+      "done": "Importación lista. Sus contactos están en Contactos y aparecen en Importaciones anteriores.",
+      "backToContacts": "Volver a Contactos"
     },
     "crms": {
       "title": "Si usa dos CRM",
@@ -8914,8 +8918,9 @@
       },
       "purposeShort": "Ofertas de corredurías de su estado, primero las que mejor encajan: una oficina en su ciudad, la calificación de sus mentores y luego las condiciones.",
       "aiHelp": "Incluye ayuda de estudio con IA patrocinada",
-      "cityHint": "Empiece a escribir y elija una ciudad de {{state}} de la lista.",
-      "saved": "Guardado."
+      "cityHint": "Elija la ciudad de {{state}} donde quiere trabajar.",
+      "saved": "Guardado.",
+      "chooseCity": "Elija una ciudad"
     },
     "switch": {
       "title": "Ingrese su número de licencia",
@@ -9135,8 +9140,8 @@
       "attributionLabel": "Siempre se agrega",
       "save": "Guardar publicación",
       "saved": "Publicación guardada",
-      "copy": "Copiar publicación",
-      "copied": "Publicación copiada",
+      "copy": "Copiar el texto",
+      "copied": "Texto copiado",
       "channelsNext": "Guárdela y luego publíquela o prográmela en sus cuentas sociales.",
       "beds": ":count hab.",
       "baths": ":count baños",
@@ -9215,7 +9220,8 @@
       "cardHint": "Compártala, imprima el código QR o deje que la gente guarde su contacto.",
       "openCard": "Abrir mi tarjeta",
       "downloadCard": "Descargar archivo de contacto",
-      "qrAlt": "Código QR de su página"
+      "qrAlt": "Código QR de su página",
+      "cardLink": "Dirección de su tarjeta"
     },
     "public": {
       "title": "{{name}}, agente de bienes raíces",
@@ -10162,7 +10168,8 @@
       "unreadable": "RealPod no pudo leer este contrato. Pruebe con el PDF de su herramienta de transacciones.",
       "noText": "Este PDF no tiene texto que RealPod pueda leer (puede ser un escaneo). Suba el PDF de su herramienta de transacciones, o fotos cuando la revisión con IA esté activa.",
       "photos": "Las fotos de páginas se leen cuando la revisión con IA está activa. Suba el PDF.",
-      "notReady": "La revisión aún no termina."
+      "notReady": "La revisión aún no termina.",
+      "fileGone": "El archivo del contrato ya no está guardado. Súbalo de nuevo para verlo."
     },
     "notify": {
       "readyTitle": "Su revisión de contrato está lista",
@@ -10534,7 +10541,11 @@
       "checked": "Revisado por vivienda justa, afirmaciones y las reglas de su agencia.",
       "recent": "Creado recientemente",
       "design": "Diseño {{n}}",
-      "slide": "Diapositiva {{n}}"
+      "slide": "Diapositiva {{n}}",
+      "useCarousel_one": "Usar el carrusel ({{count}} diapositiva)",
+      "useCarousel_other": "Usar el carrusel ({{count}} diapositivas)",
+      "useDesign": "Usar este diseño y texto",
+      "added": "Se agregó a su publicación abajo. Revísela y luego publíquela o prográmela."
     },
     "checks": {
       "fix": "Corregir automáticamente",
@@ -11709,7 +11720,8 @@
       "endedSummary_one": "Registro terminado. Se registró 1 visitante y está en sus contactos con un seguimiento.",
       "endError": "No pudimos terminar el registro. Inténtelo de nuevo.",
       "notYet": "El registro abre el {{time}}, una hora antes de que empiece la casa abierta. Vuelva entonces.",
-      "timesIn": "Las horas están en {{zone}}."
+      "timesIn": "Las horas están en {{zone}}.",
+      "endedStatus": "Terminó: el registro está cerrado"
     },
     "page": {
       "title": "Hágale una pregunta a {{name}}",
@@ -11869,7 +11881,8 @@
         "soldPrice": "Se vendieron {{count}} casas, a un precio mediano de {{price}}.",
         "days": "Las casas a la venta llevan una mediana de {{days}} días en el mercado.",
         "supply": "Hay {{months}} meses de inventario al ritmo actual de ventas.",
-        "close": "¿Piensa comprar o vender en {{area}}? Responda a este correo y le explico qué significan estas cifras para su casa."
+        "close": "¿Piensa comprar o vender en {{area}}? Responda a este correo y le explico qué significan estas cifras para su casa.",
+        "activeOnly": "{{count}} casas a la venta."
       },
       "mail": {
         "sender": "Enviado por {{agent}}, {{broker}}, {{address}}.",
@@ -11920,7 +11933,14 @@
       "sent": "Actualización del mercado enviada",
       "remove": "Quitar zona",
       "removed": "Zona quitada",
-      "nextSend": "La próxima actualización puede salir el {{date}}."
+      "nextSend": "La próxima actualización puede salir el {{date}}.",
+      "errors": {
+        "twin": "Ya tiene la zona {{name}} con esta ciudad y código postal.",
+        "unknownPlace": "Su MLS no tiene propiedades en esta ciudad o código postal. Revise la ortografía o use el código postal."
+      }
+    },
+    "errors": {
+      "phone": "Escriba un teléfono de EE. UU. de 10 dígitos, como (281) 555-0142, o un número que empiece con +."
     }
   },
   "brokerage": {

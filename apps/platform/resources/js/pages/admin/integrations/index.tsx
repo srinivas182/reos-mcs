@@ -219,9 +219,26 @@ export default function IntegrationsIndex({ integrations }: Props) {
                                             </td>
                                             <td className="px-4 py-3">
                                                 {c ? (
-                                                    <CatalogueStatusBadge
-                                                        status={c.status}
-                                                    />
+                                                    <span className="space-y-1">
+                                                        <CatalogueStatusBadge
+                                                            status={c.status}
+                                                        />
+                                                        {c.shown ===
+                                                            'coming_soon' &&
+                                                        c.status !==
+                                                            'coming_soon' ? (
+                                                            <span className="block text-sm text-muted-foreground">
+                                                                {t(
+                                                                    'catalogue.shownAs',
+                                                                    {
+                                                                        status: t(
+                                                                            'catalogue.statuses.coming_soon',
+                                                                        ),
+                                                                    },
+                                                                )}
+                                                            </span>
+                                                        ) : null}
+                                                    </span>
                                                 ) : (
                                                     t('catalogue.none')
                                                 )}

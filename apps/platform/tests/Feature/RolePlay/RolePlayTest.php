@@ -229,3 +229,20 @@ it('has a fix and a lesson for every part of the score', function () {
         }
     }
 });
+
+// S23.13, Usha 21: an offer of a next step, or an answer ending on a question, counts toward The ask.
+it('gives The ask credit for offering a next step or ending on a question', function () {
+    $scorer = app(RolePlayScorer::class);
+    $said = [
+        'Hi, I understand. Commission is a fair thing to ask about.',
+        'My last three listings sold over asking because of the marketing I pay for.',
+        "Can I show you what I'd do in the first 30 days…?",
+    ];
+    expect($scorer->score('commission_pushback', $said, 'en')['scores']['ask'])->toBe(20);
+
+    $said[2] = 'What matters most to you in the sale?';
+    expect($scorer->score('commission_pushback', $said, 'en')['scores']['ask'])->toBe(10);
+
+    $said[2] = 'Thanks for your time.';
+    expect($scorer->score('commission_pushback', $said, 'en')['scores']['ask'])->toBe(0);
+});

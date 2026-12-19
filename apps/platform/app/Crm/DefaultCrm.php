@@ -54,7 +54,8 @@ final readonly class DefaultCrm
             }
         }
 
-        return count($takers) === 1 ? $takers[0][0] : null;
+        // One CRM is the default unless the agent chose Only RealPod, which saves "off" on it (S23.13).
+        return count($takers) === 1 && ! array_key_exists(self::SETTING, $takers[0][0]->settings) ? $takers[0][0] : null;
     }
 
     /** Picks the default (or none: new contacts stay in REOS). */
@@ -63,7 +64,8 @@ final readonly class DefaultCrm
         DB::transaction(function () use ($agent, $connection): void {
             foreach ($this->crms($agent) as [$crm]) {
                 $on = $connection !== null && $crm->id === $connection->id;
-                if (($crm->settings[self::SETTING] ?? false) !== $on) {
+                // Saved even when it's "off", so Only RealPod sticks with one CRM connected.
+                if (! array_key_exists(self::SETTING, $crm->settings) || $crm->settings[self::SETTING] !== $on) {
                     $crm->forceFill(['settings' => [...$crm->settings, self::SETTING => $on]])->save();
                 }
             }

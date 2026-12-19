@@ -78,7 +78,7 @@ final class CourseBuilderController extends Controller
     public function show(Request $request, Course $course, #[CurrentUser] User $user, ActiveRole $roles, CourseBuilder $builder, AiCredits $credits, AvatarVideos $videos): Response
     {
         $this->course($course, $user, $roles, $builder);
-        $course->load(['modules.sources', 'modules.lessons.versions.renders', 'approvals']);
+        $course->load(['modules.sources', 'modules.lessons.versions.renders', 'modules.lessons.media', 'approvals']);
         $chosen = $course->modules->firstWhere('id', $request->integer('module')) ?? $course->modules->first();
         $approval = $course->approvals->first(static fn ($a): bool => $a->valid());
         $checkin = $builder->checkinMinutes($course);
@@ -105,6 +105,8 @@ final class CourseBuilderController extends Controller
                 ])->all(),
                 'lessons' => $chosen->lessons->map(static fn (Lesson $l): array => [
                     'id' => $l->id, 'title' => $l->title, 'minutes' => $l->minutes, 'language' => $l->language,
+                    // A video shorter than the time the lesson counts can never complete it (S23.13, B277).
+                    'video_minutes' => self::videoMinutes($l),
                     'status' => $l->review_status === null ? 'approved' : $l->review_status->value, 'has_body' => trim((string) $l->body) !== '', 'body' => $l->body,
                     'ai' => self::aiSummary($l),
                 ])->all(),
@@ -352,5 +354,13 @@ final class CourseBuilderController extends Controller
     private function course(Course $course, User $user, ActiveRole $roles, CourseBuilder $builder): void
     {
         abort_unless($builder->canEdit($user, $this->membership($user, $roles, $builder), $course), 404);
+    }
+
+    /** The longest video's length in whole minutes, or null without a timed video. */
+    private static function videoMinutes(Lesson $lesson): ?int
+    {
+        $seconds = $lesson->media->where('kind', MediaKind::Video)->map(static fn (LessonMedia $m): ?int => $m->duration_seconds)->filter()->max();
+
+        return is_int($seconds) ? (int) ceil($seconds / 60) : null;
     }
 }

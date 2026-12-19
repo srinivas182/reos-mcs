@@ -325,6 +325,16 @@ export default function StudioPage({
                         }}
                         onUse={(caption, media) => {
                             setStudioListing(generation.listing);
+                            // Say where it went, and go there (S23.13, Usha 18).
+                            toast.success(t('studio.maker.added'));
+                            requestAnimationFrame(() =>
+                                document
+                                    .getElementById('studio-composer')
+                                    ?.scrollIntoView?.({
+                                        behavior: 'smooth',
+                                        block: 'start',
+                                    }),
+                            );
                             setEditing({
                                 id: null,
                                 draft: {
@@ -346,7 +356,10 @@ export default function StudioPage({
                         {error}
                     </p>
                 ) : null}
-                <div className="grid gap-6 xl:grid-cols-[3fr_2fr]">
+                <div
+                    id="studio-composer"
+                    className="grid scroll-mt-24 gap-6 xl:grid-cols-[3fr_2fr]"
+                >
                     <Composer
                         key={editing.key}
                         accounts={accounts}

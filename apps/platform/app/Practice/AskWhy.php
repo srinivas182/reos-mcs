@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\DB;
  */
 final readonly class AskWhy
 {
-    public function __construct(private Learning $learning) {}
+    public function __construct(private Learning $learning, private Tests $tests) {}
 
     /** @return array{lesson_id: int, seconds: int|null, question: string}|null */
     public function for(User $user, TestAttempt $attempt, int $questionId, string $language): ?array
@@ -34,11 +34,12 @@ final readonly class AskWhy
         $lessonId = $question->review_item_id === null ? null : DB::table('review_items')->where('id', $question->review_item_id)->value('lesson_id');
         $seconds = null;
 
+        // The same lesson the results page links, or none: never a lesson that
+        // only shares a common word (S23.13, B148).
         if (! is_numeric($lessonId)) {
-            $words = array_slice(array_filter(preg_split('/[^\pL]+/u', $question->in('en')['question']) ?: [], static fn (string $w): bool => mb_strlen($w) > 4), 0, 6);
-            $hit = $words === [] ? null : ($this->learning->search($user, implode(' or ', $words))[0] ?? null);
-            $lessonId = $hit?->lessonId;
-            $seconds = $hit?->seconds;
+            $found = $this->tests->lessonFor($question, $question->in('en')['question'], $attempt->state_code, 'en');
+            $lessonId = $found['id'] ?? null;
+            $seconds = $found['seconds'] ?? null;
         }
 
         $lesson = is_numeric($lessonId) ? $this->learning->find($user, (int) $lessonId) : null;

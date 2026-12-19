@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Associations\AssociationMembers;
+use App\Billing\Ledger\Points;
 use App\Brokerage\CeCompliance;
 use App\Brokerage\Oversight;
 use App\Connections\ConnectionStatus;
@@ -93,6 +94,9 @@ it('fills every role\'s journey with linked demo data', function () {
         ->and($platform(fn () => OpenHouseVisit::query()->count()))->toBe(5)
         ->and($platform(fn () => Referral::query()->count()))->toBe(2)
         ->and(PodMember::query()->where('user_id', $james->id)->exists())->toBeTrue();
+    // His four-day streak earned its points (S23.13, Usha 23), and his farm areas have MLS figures (Usha 14).
+    expect(app(Points::class)->balance($james))->toBeGreaterThan(0)
+        ->and(MlsListing::query()->where('city', 'Fulshear')->exists())->toBeTrue();
 
     // Candidate: three weeks of study, so readiness and the streak are real.
     $sofia = persona('sofia.reyes');

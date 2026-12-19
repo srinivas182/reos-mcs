@@ -49,6 +49,8 @@ export type CatalogueSummary = {
     plans: string[] | null;
     connected: number;
     demand: number;
+    /** What people see, when different: Enabled with no connector yet shows as Coming soon. */
+    shown?: CatalogueStatus;
 };
 
 export type CatalogueDetail = {

@@ -104,14 +104,17 @@ final class AgentsController extends Controller
 
         return User::query()->whereIn('id', $userIds)->orderBy('name')->limit(2000)->get()->map(static function (User $agent) use ($rows, $teams, $lastSeen): array {
             $team = $rows->where('model_id', $agent->id)->pluck('organisation_id')->map(static fn (mixed $id): mixed => $teams[$id] ?? null)->filter()->first();
-            $seen = $lastSeen[$agent->id] ?? null;
+            // The later of a known device's sign-in and the last time they used RealPod,
+            // the same as Agents and deals (S23.13, B219).
+            $device = $lastSeen[$agent->id] ?? null;
+            $times = array_filter([is_string($device) ? (int) strtotime($device) : null, $agent->last_active_at?->getTimestamp()]);
 
             return [
                 'id' => $agent->id,
                 'name' => (string) ($agent->name ?? $agent->email ?? ''),
                 'email' => $agent->email,
                 'team' => is_string($team) ? $team : null,
-                'last_active' => is_string($seen) ? date(DATE_ATOM, (int) strtotime($seen)) : null,
+                'last_active' => $times === [] ? null : date(DATE_ATOM, max($times)),
             ];
         });
     }

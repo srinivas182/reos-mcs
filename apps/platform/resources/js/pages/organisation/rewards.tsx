@@ -128,10 +128,13 @@ export default function BrokerRewardsPage({
                                 router.post(store().url, values, {
                                     ...done,
                                     onSuccess: () => reset(),
+                                    // The server's own reason, including a clashing campaign (S23.13, B226).
                                     onError: (errors) =>
                                         toast.error(
-                                            errors.team ??
+                                            errors.goal ??
+                                                errors.team ??
                                                 errors.ends_on ??
+                                                Object.values(errors)[0] ??
                                                 t('rewards.errors.dates'),
                                         ),
                                 });

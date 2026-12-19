@@ -181,6 +181,11 @@ final readonly class CsvImports
             }
 
             $before = $this->contacts->wouldJoin(Connection::OWNER_USER, $import->user_id, ['external_id' => 'row-'.$n, ...$record]);
+            // Joining someone already here fills their blanks, but never renames them:
+            // a row with Marcus's email doesn't turn Marcus into Daniel (S23.13, Usha 4).
+            if ($before !== null && ($before->first_name !== null || $before->last_name !== null)) {
+                $record = [...$record, 'first_name' => null, 'last_name' => null];
+            }
             $this->contacts->receive(Connection::OWNER_USER, $import->user_id, $import->source(), null, ['external_id' => 'row-'.$n, ...$record]);
             $counts[$before === null ? 'new' : 'merged']++;
         }
@@ -246,11 +251,15 @@ final readonly class CsvImports
             [$first, $last] = isset($values['first_name']) || isset($values['last_name'])
                 ? [$values['first_name'] ?? null, $values['last_name'] ?? null]
                 : self::split($values['full_name'] ?? null);
-            $emails = isset($values['email']) ? array_values(array_filter(preg_split('/[;,\s]+/', $values['email']) ?: [])) : [];
-            $phones = isset($values['phone']) ? array_values(array_filter(array_map('trim', preg_split('/[;,\/]+/', $values['phone']) ?: []))) : [];
+            // Only real addresses: "not-an-email" is left out (S23.13, Usha 3).
+            $emails = isset($values['email']) ? array_values(array_filter(preg_split('/[;,\s]+/', $values['email']) ?: [], static fn (string $e): bool => filter_var($e, FILTER_VALIDATE_EMAIL) !== false)) : [];
+            $phones = isset($values['phone']) ? array_values(array_filter(array_map('trim', preg_split('/[;,\/]+/', $values['phone']) ?: []), static fn (string $p): bool => strlen((string) preg_replace('/\D+/', '', $p)) >= 7)) : [];
+            // A row whose only email isn't valid, with no phone, is skipped; a name alone still imports.
+            $gaveContact = trim($values['email'] ?? '') !== '' || trim($values['phone'] ?? '') !== '';
+            $reachable = $emails !== [] || $phones !== [] || (! $gaveContact && ($first !== null || $last !== null));
             $birthday = isset($values['birthday']) && strtotime($values['birthday']) !== false ? CarbonImmutable::parse($values['birthday'])->toDateString() : null;
 
-            yield $n => $emails === [] && $phones === [] && $first === null && $last === null ? null : [
+            yield $n => ! $reachable ? null : [
                 'first_name' => $first, 'last_name' => $last, 'emails' => $emails, 'phones' => $phones,
                 'stage' => $values['stage'] ?? null, 'birthday' => $birthday,
                 'tags' => isset($values['tags']) ? array_values(array_filter(array_map('trim', explode(',', $values['tags'])))) : [],

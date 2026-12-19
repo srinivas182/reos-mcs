@@ -126,6 +126,20 @@ describe('Ask, the study mate (A10.1a, the done-when)', function () {
             ->assertJsonPath('data.messages.1.tier', 'content');
     });
 
+    it('doesn\'t answer from a lesson that shares one word, or from a greeting line (S23.13, Usha 19)', function () {
+        $lesson = askCourse($this->ops);
+        app(Lessons::class)->update($lesson, ['body' => "Welcome back. Today we talk about agency disclosure in Texas.\n\n## The IABS form\nA license holder gives the Information About Brokerage Services (IABS) form at the first substantive contact with a prospective client."], $this->ops);
+        $this->actingAs($this->candidate);
+
+        foreach (['What is an agency in the CIA?', 'What is the weather in Katy today?'] as $question) {
+            $this->postJson('/api/v1/ask', ['question' => $question])->assertCreated()
+                ->assertJsonPath('data.messages.1.sources', []);
+        }
+
+        $this->postJson('/api/v1/ask', ['question' => 'When is the IABS form given?'])->assertCreated()
+            ->assertJsonPath('data.messages.1.tier', 'content');
+    });
+
     it('then uses the sponsor\'s pool, then credits the candidate bought, then points to the instructor', function () {
         askCourse($this->ops);
         app(AiSettings::class)->save(['candidate_monthly_credits' => 0] + app(AiSettings::class)->current(), $this->ops);

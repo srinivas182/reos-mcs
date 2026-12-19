@@ -53,14 +53,15 @@ final readonly class DemoContent
         $this->approval($principles, Delivery::SelfPaced, 'TREC 0451', CourseApproval::APPROVED, '2024-09-01', '2028-08-31');
         // Filed with TREC for AI avatar delivery, waiting.
         $this->approval($principles, Delivery::AiAvatar, null, CourseApproval::PENDING, null, null);
-        $agency = $this->lesson($principles, '6.2 Agency disclosure', 'en', 25,
+        // Each lesson counts the time its video gives (S23.13, B277): 4:22 and 3:00.
+        $agency = $this->lesson($principles, '6.2 Agency disclosure', 'en', 5,
             "# First contact\nGive the Information About Brokerage Services (IABS) form at the first substantive contact with a party. "
             ."A substantive contact is any talk about a specific property, price or terms.\n\n"
             ."# Who you represent\nExplain whether you represent the buyer, the seller, or act as an intermediary. "
             .'An intermediary needs written consent from both parties and must treat them fairly.');
         $this->video($agency);
         $this->captions($agency);
-        $appointed = $this->lesson($principles, '6.3 Intermediary and appointed agents', 'en', 20,
+        $appointed = $this->lesson($principles, '6.3 Intermediary and appointed agents', 'en', 3,
             "# Appointments\nWith written consent, the broker may appoint a different license holder to each party. "
             .'Appointed license holders may give opinions and advice to the party they were appointed to.');
         // Every demo lesson in the module plays a video (S23.5, B002).
