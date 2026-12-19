@@ -64,7 +64,8 @@ final readonly class DemoBrokerageActivity
 
         // The brokerage's agents have used RealPod lately, so they aren't all
         // "not active yet" on Agents and deals (S23.8, B219). Omar stays quiet.
-        foreach (['Elena Torres' => 1, 'Grace Kim' => 2, 'Dev Patel' => 3, 'Marcus Bell' => 4] as $name => $daysAgo) {
+        // Dana mentors every day (S23.13, B219).
+        foreach (['Dana Brooks' => 0, 'Elena Torres' => 1, 'Grace Kim' => 2, 'Dev Patel' => 3, 'Marcus Bell' => 4] as $name => $daysAgo) {
             DemoCast::user($name)?->forceFill(['last_active_at' => $today->subDays($daysAgo)->setTime(10, 0)->utc()])->saveQuietly();
         }
         // James used RealPod yesterday, so Dana doesn't see him as quiet (S23.12, B260).
@@ -169,7 +170,7 @@ final readonly class DemoBrokerageActivity
             ['Dev Patel', 'post', 'fixed', 'Ready to help you buy in Katy. Let\'s talk about what you need.', 21],
             ['Grace Kim', 'page', 'sent_to_broker', 'Katy homes, first-time buyers, Spanish spoken.', 18],
             ['Grace Kim', 'page', 'approved', null, 17],
-            ['Elena Torres', 'email', 'checked', 'Your November market update for Cypress Creek Lakes.', 12],
+            ['Elena Torres', 'email', 'checked', 'Your November market update for Cross Creek Ranch.', 12],
             ['Dev Patel', 'post', 'sent_back', null, 9],
             ['James Miller', 'post', 'checked', 'Under contract in 9 days! Congratulations to the sellers of 2418 Willow Bend Dr.', 6],
         ];

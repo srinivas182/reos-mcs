@@ -147,12 +147,18 @@ final readonly class ProviderProfiles
 
             return is_string($text) ? $text : '';
         };
-        $place = $areas === [] ? null : implode(', ', array_slice($areas, 0, 3));
-        $services = array_slice($profile->services ?? [], 0, 3);
+        // Read like a sentence: "Katy, Houston and ZIP code 77494"; "conventional loans, FHA and VA" (S23.13, B300).
+        $list = static function (array $items, string $locale) use ($line): string {
+            $last = array_pop($items);
+
+            return $items === [] ? (string) $last : implode(', ', $items).' '.$line('providers.profile.draft.and', [], $locale).' '.$last;
+        };
+        $places = static fn (string $locale): array => array_map(static fn (string $a): string => preg_match('/^\d{5}$/', $a) === 1 ? $line('providers.profile.draft.zip', ['zip' => $a], $locale) : $a, array_slice($areas, 0, 3));
+        $services = array_map(static fn (string $s): string => preg_match('/^\p{Lu}\p{Ll}/u', $s) === 1 ? mb_strtolower(mb_substr($s, 0, 1)).mb_substr($s, 1) : $s, array_slice($profile->services ?? [], 0, 3));
         $bio = static fn (string $locale): string => trim(implode(' ', array_filter([
             $line('providers.profile.draft.intro', ['name' => (string) $facts['name'], 'category' => mb_strtolower($profile->category->name)], $locale),
-            $place === null ? null : $line('providers.profile.draft.areas', ['areas' => $place], $locale),
-            $services === [] ? null : $line('providers.profile.draft.services', ['services' => implode(', ', $services)], $locale),
+            $areas === [] ? null : $line('providers.profile.draft.areas', ['areas' => $list($places($locale), $locale)], $locale),
+            $services === [] ? null : $line('providers.profile.draft.services', ['services' => $list($services, $locale)], $locale),
             $profile->response_hours === null ? null : $line('providers.profile.draft.response', ['hours' => (string) $profile->response_hours], $locale),
         ])));
 

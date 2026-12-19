@@ -102,7 +102,9 @@ describe('the provider profile (B15.3)', function () {
         $this->profile->forceFill(['services' => ['FHA loans', 'VA loans'], 'response_hours' => 2])->save();
         $draft = $this->actingAs($this->maya)->postJson('/api/v1/provider/profile/bio')->assertOk()->json('data');
         expect($draft['engine'])->toBe('simulator')
-            ->and($draft['bio'])->toContain('Chen Home Lending')->toContain('Katy')->toContain('FHA loans')
+            ->and($draft['bio'])->toContain('Chen Home Lending')->toContain('Katy')
+            // A list reads like a sentence (S23.13, B300).
+            ->and($draft['bio'])->toContain('Services include FHA loans and VA loans.')
             ->and($draft['bio_es'])->toContain('Atiende');
     });
 

@@ -112,7 +112,9 @@ describe('the content studio (B11.1)', () => {
         await waitFor(() =>
             expect(screen.getByText('Pick a version')).toBeInTheDocument(),
         );
-        await user.click(screen.getByRole('button', { name: 'Use this' }));
+        await user.click(
+            screen.getByRole('button', { name: 'Use this design and caption' }),
+        );
         await waitFor(() =>
             expect(screen.getByLabelText('Post text')).toHaveValue(
                 generation().captions[0].text,

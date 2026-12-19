@@ -57,26 +57,29 @@ export function OffersOptIn({
                     <Label htmlFor="offers-city">
                         {t('licence.offers.city')}
                     </Label>
-                    <Input
-                        id="offers-city"
-                        value={city}
-                        maxLength={120}
-                        list={cities.length > 0 ? 'offers-cities' : undefined}
-                        autoComplete="off"
-                        aria-describedby={
-                            cities.length > 0 ? 'offers-city-hint' : undefined
-                        }
-                        aria-invalid={error ? true : undefined}
-                        onChange={(e) => setCity(e.target.value)}
-                    />
-                    {/* Texas: pick from the list so brokerages can match (S23.11). */}
+                    {/* Texas: a real list of cities, not a filtered suggestion box (S23.13, Usha 20). */}
                     {cities.length > 0 ? (
                         <>
-                            <datalist id="offers-cities">
-                                {cities.map((c) => (
-                                    <option key={c} value={c} />
+                            <select
+                                id="offers-city"
+                                value={city}
+                                aria-describedby="offers-city-hint"
+                                aria-invalid={error ? true : undefined}
+                                onChange={(e) => setCity(e.target.value)}
+                                className="h-12 rounded-reos-md border border-input bg-card px-3 text-base text-foreground"
+                            >
+                                <option value="">
+                                    {t('licence.offers.chooseCity')}
+                                </option>
+                                {(city !== '' && !cities.includes(city)
+                                    ? [city, ...cities]
+                                    : cities
+                                ).map((c) => (
+                                    <option key={c} value={c}>
+                                        {c}
+                                    </option>
                                 ))}
-                            </datalist>
+                            </select>
                             <p
                                 id="offers-city-hint"
                                 className="text-sm text-muted-foreground"
@@ -84,7 +87,16 @@ export function OffersOptIn({
                                 {t('licence.offers.cityHint', { state })}
                             </p>
                         </>
-                    ) : null}
+                    ) : (
+                        <Input
+                            id="offers-city"
+                            value={city}
+                            maxLength={120}
+                            autoComplete="off"
+                            aria-invalid={error ? true : undefined}
+                            onChange={(e) => setCity(e.target.value)}
+                        />
+                    )}
                     <InputError message={error ?? undefined} />
                 </div>
             ) : null}

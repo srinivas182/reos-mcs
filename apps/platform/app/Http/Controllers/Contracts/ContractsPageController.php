@@ -9,6 +9,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Services\Content\LessonFiles;
 use Illuminate\Container\Attributes\CurrentUser;
+use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 use Inertia\Response;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -31,9 +32,16 @@ final class ContractsPageController extends Controller
     }
 
     /** The contract itself, for the agent only. */
-    public function file(string $review, #[CurrentUser] User $user, ContractReviews $reviews): StreamedResponse
+    public function file(string $review, #[CurrentUser] User $user, ContractReviews $reviews): StreamedResponse|RedirectResponse
     {
         $found = $reviews->own($user, $review);
+
+        // A file that is no longer stored: say so on the review, not a bare error page (S23.13, Usha 16).
+        if (! LessonFiles::disk()->exists($found->path)) {
+            Inertia::flash('toast', ['type' => 'error', 'message' => __('contracts.errors.fileGone')]);
+
+            return to_route('contracts.show', $found->uuid);
+        }
 
         return LessonFiles::disk()->response($found->path, $found->file_name, ['Content-Type' => $found->mime, 'X-Content-Type-Options' => 'nosniff'], 'inline');
     }

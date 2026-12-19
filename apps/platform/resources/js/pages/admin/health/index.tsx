@@ -5,6 +5,7 @@ import { HealthBoard } from '@/components/health/board';
 import type { HealthBoard as Board } from '@/components/health/types';
 import { PageHeader } from '@/components/page-header';
 import { show as integrationShow } from '@/routes/integrations';
+import { retry as retryJob } from '@/routes/platform-health';
 
 /** Platform health (B18.2, back office: Platform health). Refreshes every 30 seconds. */
 export default function PlatformHealthPage({ health }: { health: Board }) {
@@ -30,6 +31,13 @@ export default function PlatformHealthPage({ health }: { health: Board }) {
                 <HealthBoard
                     health={health}
                     manageHref={(id) => integrationShow(id).url}
+                    onRetry={(id) =>
+                        router.post(
+                            retryJob(id).url,
+                            {},
+                            { preserveScroll: true },
+                        )
+                    }
                 />
             </div>
         </>

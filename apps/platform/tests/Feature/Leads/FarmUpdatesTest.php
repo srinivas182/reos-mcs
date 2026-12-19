@@ -123,3 +123,26 @@ describe('farming market updates (B14.3c)', function () {
         $this->getJson('/api/v1/farm-areas')->assertJsonPath('data', []);
     });
 });
+
+describe('round 7 fixes (S23.13)', function () {
+    it('refuses the same area twice, and a city the MLS has no listings for (Usha 11, 12)', function () {
+        $this->actingAs($this->james);
+        katy($this);
+        $this->postJson('/api/v1/farm-areas', ['name' => 'katy', 'city' => 'KATY', 'tag' => 'other', 'mailing_address' => '1200 Grand Pkwy, Katy, TX 77494'])
+            ->assertJsonValidationErrors(['name' => 'You already farm katy with this city and ZIP code.']);
+        $this->postJson('/api/v1/farm-areas', ['name' => 'Typo town', 'city' => 'Kayt', 'tag' => 'other', 'mailing_address' => '1200 Grand Pkwy, Katy, TX 77494'])
+            ->assertJsonValidationErrors(['city' => 'Your MLS has no listings for this city or ZIP code. Check the spelling, or use the ZIP code.']);
+        // The same name in another place is a different area.
+        $this->postJson('/api/v1/farm-areas', ['name' => 'Katy', 'postal_code' => '77494', 'tag' => 'other', 'mailing_address' => '1200 Grand Pkwy, Katy, TX 77494'])->assertOk();
+    });
+
+    it('leaves the price out of the sentence when there is no asking price, instead of a dash (Usha 14)', function () {
+        $this->actingAs($this->james);
+        $area = $this->postJson('/api/v1/farm-areas', ['name' => 'Fulshear', 'city' => 'Fulshear', 'tag' => 'fulshear', 'mailing_address' => '1200 Grand Pkwy, Katy, TX 77494'])->assertOk()->json('data');
+        $draft = $this->getJson("/api/v1/farm-areas/{$area['id']}/draft")->assertOk()->json('data');
+
+        expect($draft['stats']['median_price'])->toBeNull()
+            ->and($draft['body'])->not->toContain('—')
+            ->and($draft['body'])->toContain("{$draft['stats']['active']} homes for sale.");
+    });
+});

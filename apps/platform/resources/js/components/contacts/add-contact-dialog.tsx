@@ -2,7 +2,6 @@ import { Link, router, useForm } from '@inertiajs/react';
 import { UserPlus } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { toast } from 'sonner';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
 import {
@@ -63,8 +62,7 @@ export function AddContactDialog({ crms }: { crms: CrmOption[] }) {
                         form.post(store().url, {
                             preserveScroll: true,
                             onSuccess: () => {
-                                // Say it worked (S23.8, B188).
-                                toast.success(t('crm.add.added'));
+                                // The server says where it went, once (S23.13, B287).
                                 form.reset();
                                 setOpen(false);
                             },

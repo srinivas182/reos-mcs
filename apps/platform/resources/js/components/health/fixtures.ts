@@ -22,6 +22,22 @@ export const health: HealthBoard = {
             { queue: 'connections', size: 31 },
         ],
         failed: 2,
+        failed_jobs: [
+            {
+                id: '6f1c2a4e-1b2c-4d5e-8f90-1a2b3c4d5e6f',
+                job: 'SyncConnection',
+                queue: 'connections',
+                failed_at: '2026-12-19T08:35:00Z',
+                error: 'RuntimeException: Follow Up Boss answered 503 Service Unavailable',
+            },
+            {
+                id: '7a2d3b5f-2c3d-4e6f-9a01-2b3c4d5e6f70',
+                job: 'ReviewContract',
+                queue: 'content',
+                failed_at: '2026-12-19T07:10:00Z',
+                error: 'RuntimeException: The PDF has no text RealPod can read',
+            },
+        ],
     },
     errors: { requests: 48210, errors: 96, rate: 0.2 },
     integrations: [

@@ -2,6 +2,7 @@ import { Head, Link, router } from '@inertiajs/react';
 import { ArrowLeft, Layers } from 'lucide-react';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useActiveRole } from '@/hooks/use-active-role';
 import { toast } from 'sonner';
 import { AiPlan } from '@/components/builder/ai-plan';
 import { BuilderSettingsCard } from '@/components/builder/builder-settings';
@@ -49,6 +50,7 @@ export default function CourseBuilderCourse({
     vendors: string[];
 }) {
     const { t } = useTranslation();
+    const activeRole = useActiveRole();
     const generating =
         module?.lessons.some((l) => l.status === 'generating') ?? false;
 
@@ -79,7 +81,10 @@ export default function CourseBuilderCourse({
                             className="inline-flex min-h-touch items-center gap-2 font-medium text-primary underline-offset-4 hover:underline"
                         >
                             <ArrowLeft aria-hidden className="size-5" />
-                            {t('builder.back')}
+                            {/* Back to the page by its own name (S23.13, B293). */}
+                            {activeRole === 'school_admin'
+                                ? t('nav.courseCatalogue')
+                                : t('builder.back')}
                         </Link>
                     }
                     actions={

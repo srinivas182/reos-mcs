@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Crm;
 
 use App\Authorization\Role;
 use App\Crm\ContactHub;
+use App\Crm\Contacts;
 use App\Crm\CrmWriteBack;
 use App\Crm\DefaultCrm;
 use App\Crm\Insights\ContactInsights;
@@ -28,6 +29,7 @@ use App\Services\Authorization\ActiveRole;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -58,10 +60,18 @@ final class ContactsPageController extends Controller
     }
 
     /** Add contact: saved in REOS, and in the default CRM (B8.3b). */
-    public function add(AddContactRequest $request, #[CurrentUser] User $user, ActiveRole $roles, CrmWriteBack $writeBack): RedirectResponse
+    public function add(AddContactRequest $request, #[CurrentUser] User $user, ActiveRole $roles, CrmWriteBack $writeBack, Contacts $contacts): RedirectResponse
     {
         $this->agent($user, $roles);
-        [$contact, $sentTo] = $writeBack->addPerson($user, $request->person());
+        $person = $request->person();
+        // Same email or phone as someone already here: say who, never merge silently (S23.13, Usha 2).
+        $existing = $contacts->wouldJoin(Connection::OWNER_USER, $user->id, ['external_id' => 'new', ...$person, 'updated_at' => null]);
+
+        if ($existing !== null) {
+            throw ValidationException::withMessages([array_intersect(array_map(mb_strtolower(...), array_column($existing->emails, 'value')), array_map(mb_strtolower(...), $person['emails'])) !== [] ? 'email' : 'phone' => __('crm.add.exists', ['name' => $existing->name()])]);
+        }
+
+        [$contact, $sentTo] = $writeBack->addPerson($user, $person);
 
         return to_route('contacts.index', ['contact' => $contact->uuid])->with('success', $sentTo === null ? __('crm.add.saved') : __('crm.add.sent', ['tool' => $sentTo]));
     }

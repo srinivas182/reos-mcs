@@ -254,7 +254,10 @@ final readonly class AgentBriefs
 
     private function time(string $iso, string $zone): string
     {
-        return self::localised(CarbonImmutable::parse($iso)->setTimezone($zone))->isoFormat('LT');
+        // Named with its zone, as the calendar may show another one (S23.13, B284).
+        $at = CarbonImmutable::parse($iso)->setTimezone($zone);
+
+        return self::localised($at)->isoFormat('LT').' '.$at->format('T');
     }
 
     private static function localised(CarbonImmutable $date): CarbonImmutable

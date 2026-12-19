@@ -179,11 +179,12 @@ export function WalletCard({
                                     {t(`ce.wallet.status.${c.status}`)}
                                 </span>
                                 <Button asChild variant="outline">
-                                    <Link href={certificateUrl(c.id)}>
+                                    {/* Named for screen readers without hidden text on the page (S23.13, B285). */}
+                                    <Link
+                                        href={certificateUrl(c.id)}
+                                        aria-label={`${t('ce.wallet.certificate.open')}, ${c.title}`}
+                                    >
                                         {t('ce.wallet.certificate.open')}
-                                        <span className="sr-only">
-                                            : {c.title}
-                                        </span>
                                     </Link>
                                 </Button>
                             </li>

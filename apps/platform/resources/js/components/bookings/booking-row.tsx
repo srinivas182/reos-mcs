@@ -47,13 +47,20 @@ export function BookingRow({
                 </span>
             </div>
             <div className="flex flex-wrap gap-2">
+                {/* Join opens 10 minutes before the start, like the session itself (S23.13, B289). */}
                 {booking.status === 'confirmed' && booking.session ? (
-                    <Button asChild>
-                        <Link href={sessionRoute(booking.session).url}>
-                            <Video aria-hidden />
-                            {t('bookings.join')}
-                        </Link>
-                    </Button>
+                    Date.parse(booking.starts_at) - Date.now() > 10 * 60_000 ? (
+                        <p className="flex min-h-12 items-center text-sm text-muted-foreground">
+                            {t('bookings.joinOpens')}
+                        </p>
+                    ) : (
+                        <Button asChild>
+                            <Link href={sessionRoute(booking.session).url}>
+                                <Video aria-hidden />
+                                {t('bookings.join')}
+                            </Link>
+                        </Button>
+                    )
                 ) : null}
                 {booking.status === 'held' && booking.checkout_url ? (
                     <Button asChild>
@@ -77,6 +84,11 @@ export function BookingRow({
                 {booking.can_cancel && !confirming ? (
                     <Button
                         variant="outline"
+                        aria-label={`${
+                            booking.price > 0 && !booking.refund_on_cancel
+                                ? t('bookings.cancelNoRefund')
+                                : t('bookings.cancel')
+                        }, ${slot(booking.starts_at)}`}
                         onClick={() => setConfirming(true)}
                     >
                         {booking.price > 0 && !booking.refund_on_cancel

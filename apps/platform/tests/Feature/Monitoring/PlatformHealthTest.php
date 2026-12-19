@@ -16,6 +16,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia as Assert;
 
 uses(RefreshDatabase::class);
@@ -108,4 +109,20 @@ it('alerts on a high error rate and on a paused tool', function () {
         ['kind' => 'integration', 'subject' => 'google-calendar', 'detail' => null],
     ]);
     $this->actingAs($this->ops)->get('/admin/health')->assertInertia(fn (Assert $page) => $page->has('health.alerts', 2)->where('health.live.paused', ['google-calendar']));
+});
+
+// S23.13, B314: failed jobs are listed with what went wrong, and can go back on their queue.
+it('lists failed jobs and retries one', function () {
+    $uuid = (string) Str::uuid();
+    DB::table('failed_jobs')->insert(['uuid' => $uuid, 'connection' => 'database', 'queue' => 'content', 'payload' => json_encode(['displayName' => 'App\\Jobs\\ReviewContract', 'job' => 'Illuminate\\Queue\\CallQueuedHandler@call', 'data' => []]),
+        'exception' => "RuntimeException: The PDF has no text\n#0 trace", 'failed_at' => now()]);
+
+    $this->actingAs($this->ops)->get('/admin/health')->assertOk()->assertInertia(fn (Assert $page) => $page
+        ->where('health.queues.failed', 1)
+        ->where('health.queues.failed_jobs.0.job', 'ReviewContract')
+        ->where('health.queues.failed_jobs.0.error', 'RuntimeException: The PDF has no text'));
+
+    $this->actingAs($this->ops)->post("/admin/health/failed-jobs/{$uuid}/retry")->assertRedirect();
+    expect(DB::table('failed_jobs')->count())->toBe(0);
+    $this->actingAs($this->james)->post("/admin/health/failed-jobs/{$uuid}/retry")->assertForbidden();
 });

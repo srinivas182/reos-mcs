@@ -24,6 +24,8 @@ function useDate() {
             day: 'numeric',
             hour: 'numeric',
             minute: '2-digit',
+            // Whose clock (S23.13, B308).
+            timeZoneName: 'short',
         });
 }
 

@@ -655,3 +655,118 @@ All are in the existing shells. Steps on License journey fold, but the page is u
 - **Agent (web):** Content studio (Fix automatically, Social accounts, Content calendar), demo sign-in.
 
 All are in the existing shells.
+
+## S23.13 QA round 7, part 1: 19 December mediums, retests and Usha's report
+
+### As built
+- **Mediums and retests (Lakshmi):**
+  - Demo lessons 6.2 and 6.3 count 5 and 3 minutes, the length of their videos. The course builder warns when a lesson's video is shorter than the minutes it counts, because the lesson could never be completed (B277).
+  - Super admin › Integrations says "Shows as Coming soon" when a tool is Enabled but its connector isn't built yet (B278).
+  - Practice tests link each question to the best-matching lesson: title words count three times, and common words ("sales", "first", "must") don't count (B146). Ask why uses the same lesson when there's no review item (B148).
+  - Insights names a lesson for a weak topic only when the topic clearly dominates and the lesson's title is about it (B071).
+  - Agents' Last active is the later of a device sign-in and the last time the person used RealPod. Dana is active today in the demo (B219).
+  - A campaign with no goal says so first (B226).
+  - Open houses that ended say "Ended" without a placeholder (B286). Adding a contact shows one confirmation (B287).
+- **Usha's report:**
+  - Only RealPod is kept when one CRM is connected (1).
+  - Adding a contact with an email or phone that's already a contact names that contact and adds nothing (2).
+  - Imports skip rows whose only email or phone isn't valid, and a row that joins an existing contact never renames them (3, 4). The template link has its own line (5), and a finished import has Back to Contacts (suggestion).
+  - Copy caption and "Your card's address" replace the repeated wording (7 and suggestion). The ended open house has no `{{agent}}` (8), and Open contact stays on the visitor's row (9).
+  - Phone numbers are checked at open house sign-in, page leads and Add contact, so a number that can't be kept is refused at the field instead of being dropped (10).
+  - Farming refuses the same area twice and a city or ZIP the MLS has no listings for (11, 12). The tag field shows a list only when there are tags (13). With no asking price the update says "N homes for sale." with no dash (14). Every field clears after adding (15). The demo's second area is Cross Creek Ranch, Fulshear, which has MLS figures.
+  - View the contract: a contract file that's no longer stored returns to the review with a message, not an error page (16).
+  - The contract reader allows line breaks inside the price labels, and the price is only added up from figures it read, so an unread line is never shown as $0.00 (17).
+  - The carousel has its own "Use the carousel (5 slides)" button. Using a version confirms and scrolls to the post (18).
+  - Ask needs both subject words of a short question (most of them for longer ones), ignores everyday words such as "today", and never answers from a greeting line (19).
+  - City you want to work in is a list of every Texas city (20).
+  - Role-play counts offers of a next step ("Can I show you…?") for The ask, and gives half credit to an answer that ends on a question (21).
+  - Video practice choices have a gap between them (22).
+  - James's four-day streak in the demo has the points those days earned (23).
+
+### Explained, no change
+- **Usha 6:** date fields are the browser's own date picker, which follows the computer's language and region settings.
+- **Usha 16:** we couldn't repeat the 404 with an upload: the file opens, with or without a deal. If it happens again, note the time; a demo rebuild removes uploads made before it.
+
+### Tests
+- Pest:
+  - Contract file opens, missing file message, price labels over lines, no $0.00.
+  - Farm twin and unknown place, price sentence without a figure.
+  - Only RealPod, existing contact named, import skips and no renaming.
+  - Visitor phone checked and kept.
+  - Ask off-topic and greeting lines.
+  - Role-play The ask.
+  - Agents' Last active, admin Shows as.
+  - Demo streak points and Fulshear listings.
+- Web:
+  - Studio carousel and design buttons.
+  - Texas city list.
+
+### Journey screens
+- **Agent (web):** Contacts (Add contact, Import), New contacts go to, Open houses, Farming, Contract review, Content studio (Pick a version), Role-play, Video practice, Goals and rewards, My page.
+- **Candidate (web):** Ask, License journey (Broker offers), Practice tests.
+- **Instructor (web):** Course builder, Insights. **Broker (web):** Agents, Rewards. **Super admin (web):** Integrations.
+
+All are in the existing shells.
+
+## S23.14 QA round 7, part 2: lows on Sofia's, James's, instructors', Ana's, Karen's and HQ's pages (B279–B323)
+
+### As built
+- **Sofia (candidate):**
+  - The candidate studio's streak post names today's streak ("10-day study streak"), the same number as Dashboard (B280).
+  - Quiz me asks a different line from the lesson each time, in a different place (B281).
+  - "Up 1 point this week" (B282). Save exam date and Clear the date confirm (B283).
+- **James (agent):**
+  - The morning brief names the zone of its times ("11:00 AM CST") (B284).
+  - CE wallet and renewal links are named for screen readers without hidden text on the page (B285; also Website › Pages, posts and requests, B316).
+  - Fix automatically takes out a fair housing phrase and never writes in something about the home ("Roomy layout"); the suggestion is still shown as an idea (B288).
+  - Booking a mentor: the page is "Book a mentor"; the help field says it's needed to book; Cancel names its session; Join appears 10 minutes before the start; a session isn't "with James Miller" to James (B289).
+- **Instructors and school:**
+  - Nudge buttons name their topic (B290). A topic's lesson comes from the courses the students take, so pre-license students aren't sent to a CE lesson (B291).
+  - Simulated flashcards blank a subject word, never an everyday word or part of a form's name (B292).
+  - Course catalog leaves out "0 modules", and the course page's back link says Course catalog for school admins (B293). Making a class group confirms (B294).
+  - A mentor's Hours and prices says agents book them (B295). The first-day card counts the steps it shows (B296).
+- **Ana (provider, guide 07):**
+  - Dashboard shows requests waiting, agents connected and files shared, each a link (B297).
+  - Agents in my areas leaves out agents whose license expired, and explains Top producer (12 or more in 12 months) (B298).
+  - "Marcus B. has your request." (B299). Write it for me can be undone, and its draft reads like a sentence (B300).
+  - Dates read "Dec 19, 2026, 4:40 PM CST", with no seconds (B301). Community sessions and the Starts field name the zone (B302).
+  - Community counts members without its leader, as Results does (B303). Reply time says "No agent messages answered yet" (B304).
+- **Karen (association, guide 08):**
+  - Dashboard shows active members, members behind on CE and events coming up (B306).
+  - Last sync and the event Starts field name the zone (B308). An announcement to everyone reaches the active members who sign in (B309).
+  - Sponsorships say "Seats not on a code yet" (B310). Test sign-in shows what arrived: email, name, member number and the member record it matches (B311).
+  - The test identity provider never offers the RealPod operations account (B312). Nudge everyone behind asks once more, with the count (B313).
+- **HQ (guide 09):**
+  - Platform health lists the latest failed jobs with the error, and Retry (audited) (B314).
+  - The Spanish demo course is its own course, not a live translation of Exam success (B315).
+  - No sprint codes in feature descriptions or the refund note; "Uses: 1 · Errors: 0" (B317).
+  - Beta fix list dates and role names (B318). "License lookup" and "organization" in integration names (B319).
+  - Integrations show what people see when it differs from the setting (B320). Tenants count people on teams and linked association members (B322).
+  - The two-step rule says it's relaxed in the preview; audit changes show field names as words (B323).
+
+### Explained, no change
+- **B279:** a drill counts only the answers given; 3 wrong of 4 lowers readiness. Unanswered questions don't count.
+- **B286, B287:** in S23.13.
+- **B305:** the prices in the app are current (Listed $49, Pro $149, Partner $399); guide 07 is out of date. Ana's Pro plan is given by RealPod in the demo.
+- **B307:** Enter searches (covered by a test now); we couldn't repeat it.
+- **B321:** contacts from James's phone come from the app's own address book import; the "Phone contacts" catalog entry is the always-on sync, still coming.
+
+### Tests
+- Pest:
+  - Studio streak, Quiz me variety, morning brief zone, fair housing fixes.
+  - Bookings host and audience, insights lesson by course, flashcard blanks, class group toast.
+  - Provider and association Today, expired agents, bio sentence, community count.
+  - Association announcement recipients, test sign-in detail and identity provider list.
+  - Failed jobs list and retry (and its audit), integrations shown, tenant counts.
+- Web:
+  - Bookings Cancel names, nudge labels, Enter search, nudge confirm, dates helper, audit field names, health Retry story, role summary stories.
+
+### Journey screens
+- **Candidate (web):** Candidate studio, lesson player (Ask the instructor), Readiness, License journey.
+- **Agent (web):** Dashboard (morning brief, first day), CE wallet, Content studio, Book a mentor.
+- **Instructor, school admin, mentor (web):** Insights, Course catalog, Students (class groups), Hours and prices.
+- **Provider (web):** Dashboard, Agents in my areas, Profile, Joining, Community, Results.
+- **Association (web):** Dashboard, Members, Member CE, Events, Announcements, Programs, Single sign-on.
+- **Super admin (web):** Platform health, Content and approvals, Features, Beta fix list, Integrations, Tenants, Compliance and audit, Website.
+
+All are in the existing shells.

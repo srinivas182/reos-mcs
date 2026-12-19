@@ -146,3 +146,18 @@ describe('the question form on the agent page (B14.3a)', function () {
         $this->post('/agent/nobody/contact', ['name' => 'Kevin', 'email' => 'k@example.com', 'message' => 'Hi', 'consent' => '1'])->assertNotFound();
     });
 });
+
+// S23.13, Usha 10: a phone number that can't be a real number is refused by the field.
+it('refuses a phone number that is too short to keep', function () {
+    $code = basename(startOpenHouse($this)['url']);
+    $this->post("/open-house/{$code}", ['name' => 'Rosa Lima', 'phone' => '1234567', 'consent' => '1'])->assertSessionHasErrors(['phone' => __('leads.errors.phone')]);
+    $this->post("/open-house/{$code}", ['name' => 'Rosa Lima', 'phone' => '(713) 555-0166', 'consent' => '1'])->assertSessionHasNoErrors();
+});
+
+it('keeps the visitor phone on the contact, also when the email is already a contact', function () {
+    $code = basename(startOpenHouse($this)['url']);
+    $this->actingAs($this->maria)->postJson('/api/v1/contacts', ['first_name' => 'Nisha', 'last_name' => 'Rao', 'email' => 'nisha@example.com'])->assertCreated();
+    $this->post("/open-house/{$code}", ['name' => 'Nisha Rao', 'phone' => '(713) 555-0166', 'email' => 'nisha@example.com', 'consent' => '1'])->assertSessionHasNoErrors();
+    $contact = Contact::query()->where('first_name', 'Nisha')->sole();
+    expect(array_column($contact->phones, 'value'))->not->toBe([]);
+});

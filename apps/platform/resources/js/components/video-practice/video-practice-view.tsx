@@ -140,9 +140,11 @@ export function VideoRecorder({
                 <p className="text-base font-medium">
                     {t('videopractice.choose')}
                 </p>
+                {/* Separate choices with a gap, not a joined bar (S23.13, Usha 22). */}
                 <ToggleGroup
                     type="single"
                     variant="outline"
+                    className="flex-wrap gap-3 data-[variant=outline]:shadow-none"
                     value={kind}
                     disabled={state === 'recording'}
                     onValueChange={(value) =>
@@ -153,7 +155,7 @@ export function VideoRecorder({
                         <ToggleGroupItem
                             key={k}
                             value={k}
-                            className="h-12 px-4"
+                            className="h-12 rounded-reos-md! border-l! px-4 data-[state=on]:border-primary"
                         >
                             {t(`videopractice.kinds.${k}`)}
                         </ToggleGroupItem>

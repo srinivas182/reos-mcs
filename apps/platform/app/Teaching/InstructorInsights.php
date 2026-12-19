@@ -178,11 +178,17 @@ final readonly class InstructorInsights
         $byQuestion = array_filter($byQuestion, static fn (array $q): bool => $q['missed'] > 0);
         uksort($byQuestion, static fn (int $a, int $b): int => [$byQuestion[$b]['missed'], $a] <=> [$byQuestion[$a]['missed'], $b]);
 
+        // A topic's lesson comes from the courses these students take, so pre-license
+        // students aren't pointed to a CE course (S23.13, B291).
+        $taken = CourseProgress::query()->whereIn('user_id', $ids)->distinct()->pluck('course_id')->all();
+        $theirs = $lessons->whereIn('course_id', $taken);
+        $theirs = $theirs->isEmpty() ? $lessons : $theirs;
+
         $topicRows = [];
         foreach ($topics as $key => $t) {
             $topicRows[] = [
                 'topic' => $key, 'missed' => $t['missed'], 'answered' => $t['answered'], 'students' => count($t['who']),
-                'lesson' => $this->lessonFor($key, array_keys($byQuestion), $questions, $lessons),
+                'lesson' => $this->lessonFor($key, array_keys($byQuestion), $questions, $theirs),
             ];
         }
 
@@ -339,12 +345,20 @@ final readonly class InstructorInsights
 
             // Only a lesson that is mostly about this topic: an agency lesson
             // that mentions a contract once never stands in for Contracts (S23.11, B071).
-            if ($score > $bestScore && $score >= max($scores)) {
+            $others = $scores;
+            unset($others[$topic]);
+
+            // Strictly more about this topic than any other, and named for it in its
+            // title, so an addenda lesson that mentions financing isn't the Finance
+            // lesson (S23.13, B071).
+            $named = array_filter(self::TERMS[$topic] ?? [str_replace('_', ' ', $topic)], static fn (string $term): bool => str_contains($title, $term)) !== [];
+
+            if ($named && $score > $bestScore && ($others === [] || $score > max($others))) {
                 [$best, $bestScore] = [$lesson, $score];
             }
         }
 
-        if ($best instanceof Lesson && $bestScore >= 2) {
+        if ($best instanceof Lesson && $bestScore >= 3) {
             return ['id' => $best->id, 'title' => $best->title];
         }
 

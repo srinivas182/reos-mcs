@@ -112,13 +112,18 @@ export default function CourseBuilderIndex({
                                             t(
                                                 `approvals.deliveries.${course.delivery as 'self_paced'}`,
                                             ),
-                                            t('builder.modulesCount', {
-                                                count: course.modules,
-                                            }),
+                                            // No "0 modules" for a course whose lessons aren't in modules (S23.13, B293).
+                                            course.modules > 0
+                                                ? t('builder.modulesCount', {
+                                                      count: course.modules,
+                                                  })
+                                                : null,
                                             t('builder.lessonsCount', {
                                                 count: course.lessons,
                                             }),
-                                        ].join(' · ')}
+                                        ]
+                                            .filter(Boolean)
+                                            .join(' · ')}
                                     </p>
                                 </Link>
                             </li>

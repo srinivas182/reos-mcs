@@ -1,6 +1,7 @@
 import { CheckCircle2, Circle, MapPin, ShieldCheck } from 'lucide-react';
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { dateOnly } from '@/lib/when';
 import { EmptyState } from '@/components/empty-state';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
@@ -810,9 +811,7 @@ function RulesStep({
             {o.rules.current && o.rules.accepted_at ? (
                 <p className="text-base font-medium">
                     {t('providers.onboarding.rules.accepted', {
-                        date: new Date(o.rules.accepted_at).toLocaleDateString(
-                            i18n.language,
-                        ),
+                        date: dateOnly(o.rules.accepted_at, i18n.language),
                     })}
                 </p>
             ) : (

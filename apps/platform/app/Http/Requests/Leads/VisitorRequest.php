@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Http\Requests\Leads;
 
 use App\Leads\OpenHouses;
+use App\Support\PhoneNumber;
+use Closure;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -26,7 +28,12 @@ final class VisitorRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'min:2', 'max:120'],
             'email' => ['nullable', 'required_without:phone', 'string', 'email', 'max:160'],
-            'phone' => ['nullable', 'required_without:email', 'string', 'regex:/^\+?[0-9 ().-]{7,30}$/'],
+            // A number the contact can keep: a US number, or one starting with + (S23.13, Usha 10).
+            'phone' => ['nullable', 'required_without:email', 'string', 'regex:/^\+?[0-9 ().-]{7,30}$/', static function (string $attribute, mixed $value, Closure $fail): void {
+                if (is_string($value) && PhoneNumber::normalise($value) === null) {
+                    $fail(__('leads.errors.phone'));
+                }
+            }],
             'has_agent' => ['sometimes', 'boolean'],
             'pre_approved' => ['sometimes', 'boolean'],
             'timeline' => ['nullable', 'string', Rule::in(OpenHouses::TIMELINES)],

@@ -22,13 +22,13 @@ final class FlagCatalogue
         'contract_review' => ['name' => 'Contract review', 'description' => 'Checks contracts against the state forms before the broker sees them.', 'owner' => 'Team A', 'stage' => RolloutStage::Everyone, 'tenant' => true],
         'provider_marketplace' => ['name' => 'Provider marketplace', 'description' => 'Agents find and invite verified providers.', 'owner' => 'Team B', 'stage' => RolloutStage::Everyone, 'tenant' => true],
         // Decision 5 (Sprint 15): providers go live only where the RESPA counsel review is signed off; per tenant or state.
-        'provider_network' => ['name' => 'Provider network', 'description' => 'Provider profiles go live once every step is done (B15.2).', 'owner' => 'Team B', 'stage' => RolloutStage::Off, 'tenant' => false],
+        'provider_network' => ['name' => 'Provider network', 'description' => 'Provider profiles go live once every step is done.', 'owner' => 'Team B', 'stage' => RolloutStage::Off, 'tenant' => false],
         'recruiting_agents' => ['name' => 'Recruiting agents', 'description' => 'Brokerages see candidates who chose to be found.', 'owner' => 'Team A', 'stage' => RolloutStage::Off, 'tenant' => true],
         'ai_video_lessons' => ['name' => 'AI video lessons', 'description' => 'Lessons as narrated videos (paid add-on).', 'owner' => 'Team B', 'stage' => RolloutStage::Everyone, 'tenant' => true],
         'spanish_ui' => ['name' => 'Spanish', 'description' => 'The web app and the phone in Spanish.', 'owner' => 'Team A', 'stage' => RolloutStage::Everyone, 'tenant' => true],
-        'messages' => ['name' => 'Messages', 'description' => 'Conversations and announcements, live on the web and the phone (B6.1).', 'owner' => 'Team B', 'stage' => RolloutStage::Internal, 'tenant' => false],
-        'notification_centre' => ['name' => 'Notification center', 'description' => 'Push, email, SMS and the inbox with preferences and quiet hours (B6.2).', 'owner' => 'Team B', 'stage' => RolloutStage::Internal, 'tenant' => false],
-        'video_rooms' => ['name' => 'Video rooms', 'description' => 'Sessions and live classes inside RealPod with a whiteboard (B6.3).', 'owner' => 'Team B', 'stage' => RolloutStage::Internal, 'tenant' => false],
+        'messages' => ['name' => 'Messages', 'description' => 'Conversations and announcements, live on the web and the phone.', 'owner' => 'Team B', 'stage' => RolloutStage::Internal, 'tenant' => false],
+        'notification_centre' => ['name' => 'Notification center', 'description' => 'Push, email, SMS and the inbox with preferences and quiet hours.', 'owner' => 'Team B', 'stage' => RolloutStage::Internal, 'tenant' => false],
+        'video_rooms' => ['name' => 'Video rooms', 'description' => 'Sessions and live classes inside RealPod with a whiteboard.', 'owner' => 'Team B', 'stage' => RolloutStage::Internal, 'tenant' => false],
     ];
 
     /** @return list<string> */

@@ -56,7 +56,9 @@ final readonly class Ask
     /** Words that make a question about real estate, the exam or studying (English and Spanish stems). */
     private const TOPIC_WORDS = '/\\b(real estate|realt|propert|propied|home|house|casa|vivienda|agent|agente|broker|corredor|licen|exam|examen|trec|contract|contrato|deed|escritura|title|t[ií]tulo|mortgage|hipoteca|loan|pr[eé]stamo|lease|arrend|rent|alquil|tenant|inquilin|landlord|escrow|closing|cierre|apprais|tasaci|commission|comisi|listing|buyer|comprador|seller|vendedor|zoning|zonific|tax|impuest|interest|inter[eé]s|math|matem|square|acre|lot|land|terreno|easement|servidumbre|lien|grav|agency|agencia|disclos|divulg|fair housing|vivienda justa|financ|appraisal|equity|capital gain|depreci|study|estudi|lesson|lecci|quiz|flashcard|course|curso|option period|earnest|inspection|inspecci|survey|hoa|condo|homestead)/iu';
 
-    private const STOP = ['what', 'when', 'where', 'which', 'who', 'why', 'how', 'does', 'the', 'and', 'for', 'can', 'are', 'you', 'que', 'qué', 'cuándo', 'cuando', 'cómo', 'como', 'por', 'para', 'una', 'los', 'las', 'del'];
+    private const STOP = ['what', 'when', 'where', 'which', 'who', 'why', 'how', 'does', 'the', 'and', 'for', 'can', 'are', 'you', 'que', 'qué', 'cuándo', 'cuando', 'cómo', 'como', 'por', 'para', 'una', 'los', 'las', 'del',
+        // Everyday words that say nothing about the subject (S23.13, Usha 19).
+        'today', 'tonight', 'tomorrow', 'yesterday', 'now', 'best', 'good', 'tell', 'about', 'with', 'that', 'this', 'there', 'have', 'into', 'from', 'your', 'mean', 'hoy', 'mañana', 'mejor'];
 
     public function __construct(private KnowledgeSearch $search, private Claude $claude, private AiCredits $credits, private Learning $learning, private AiSettings $settings) {}
 
@@ -92,7 +94,9 @@ final readonly class Ask
             AskMessage::query()->create(['ask_thread_id' => $thread->id, 'role' => 'question', 'body' => $question]);
         }
 
-        [$reply, $tier, $sponsor] = $this->reply($user, $question, $mode, $previous, $state, $language);
+        // Each Quiz me in a thread asks something new (S23.13, B281).
+        $seed = $mode === 'quiz' ? $thread->messages()->where('mode', 'quiz')->count() : 0;
+        [$reply, $tier, $sponsor] = $this->reply($user, $question, $mode, $previous, $state, $language, $seed);
 
         DB::transaction(function () use ($thread, $reply, $tier, $sponsor, $mode, $question): void {
             AskMessage::query()->create([
@@ -111,7 +115,7 @@ final readonly class Ask
      *
      * @return array{0: Reply, 1: string, 2: string|null} the reply, its tier and who paid
      */
-    private function reply(User $user, string $question, string $mode, ?string $previous, string $state, string $language): array
+    private function reply(User $user, string $question, string $mode, ?string $previous, string $state, string $language, int $seed = 0): array
     {
         $words = array_filter(KnowledgeSearch::words($question), static fn (string $w): bool => mb_strlen($w) >= 3 && ! in_array($w, self::STOP, true));
         $passages = $this->passages($this->search->search($words === [] ? $question : implode(' or ', $words), [$state], null, 5, true));
@@ -130,7 +134,7 @@ final readonly class Ask
                 }
             }
             $spanish = $reply === null && $mode === 'spanish' ? self::inSpanish($passages[0]) : null;
-            $reply ??= $spanish === null ? self::fromSimulator($passages, $mode, $previous, $language)
+            $reply ??= $spanish === null ? self::fromSimulator($passages, $mode, $previous, $language, $seed)
                 : ['answer' => $spanish['text'], 'sources' => [$spanish], 'quiz' => null, 'covered' => true];
             $this->credits->logFree($user, self::FEATURE, $claude === null ? 'simulator' : 'ai');
 
@@ -183,9 +187,9 @@ final readonly class Ask
      * @param  list<Source>  $passages
      * @return Reply
      */
-    private static function fromSimulator(array $passages, string $mode, ?string $previous, string $language): array
+    private static function fromSimulator(array $passages, string $mode, ?string $previous, string $language, int $seed = 0): array
     {
-        $answer = SimulatedInstructor::answer($passages, $mode, $previous, $language);
+        $answer = SimulatedInstructor::answer($passages, $mode, $previous, $language, $seed);
 
         return ['answer' => $answer['answer'], 'sources' => $answer['sources'], 'quiz' => $answer['quiz'], 'covered' => true];
     }
@@ -280,16 +284,20 @@ final readonly class Ask
             return $passages;
         }
 
-        return array_values(array_filter($passages, static function (array $p) use ($subject): bool {
-            $text = mb_strtolower($p['text'].' '.$p['lesson'].' '.($p['heading'] ?? ''));
+        // Most of the subject words must be in the passage, not just one of them: "an agency in
+        // the CIA" shares "agency" with the agency lesson but isn't about it (S23.13, Usha 19).
+        $needed = count($subject) <= 2 ? count($subject) : (int) ceil(count($subject) / 2);
 
-            foreach ($subject as $word) {
-                if (str_contains($text, mb_substr(mb_strtolower($word), 0, 5))) {
-                    return true;
-                }
+        return array_values(array_filter($passages, static function (array $p) use ($subject, $needed): bool {
+            // A greeting line ("Welcome back…") is never the source of an answer.
+            if (preg_match('/^\s*(welcome|hi|hello|bienvenid|hola)\b/iu', $p['text']) === 1) {
+                return false;
             }
 
-            return false;
+            $text = mb_strtolower($p['text'].' '.$p['lesson'].' '.($p['heading'] ?? ''));
+            $hits = count(array_filter($subject, static fn (string $word): bool => str_contains($text, mb_substr(mb_strtolower($word), 0, 5))));
+
+            return $hits >= $needed;
         }));
     }
 

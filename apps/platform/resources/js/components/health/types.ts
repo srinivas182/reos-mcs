@@ -36,6 +36,14 @@ export type HealthBoard = {
     queues: {
         waiting: { queue: string; size: number | null }[];
         failed: number;
+        /** The latest failed jobs, to read and retry (S23.13, B314). */
+        failed_jobs?: {
+            id: string;
+            job: string;
+            queue: string;
+            failed_at: string;
+            error: string;
+        }[];
     };
     errors: { requests: number; errors: number; rate: number | null };
     integrations: HealthIntegration[];

@@ -83,7 +83,8 @@ describe('studio videos (B12.2)', function () {
 
         $this->putJson("/api/v1/studio/videos/{$video['id']}", ['render' => true])->assertUnprocessable()->assertJsonValidationErrors('video');
         $fixed = $this->putJson("/api/v1/studio/videos/{$video['id']}", ['fix' => true, 'render' => true])->assertOk()->json('data');
-        expect($fixed['scenes'][0]['caption'])->toBe('Roomy layout!')
+        // Fix automatically takes the phrase out and adds nothing about the home (S23.13, B288).
+        expect($fixed['scenes'][0]['caption'])->toBe('')
             ->and($fixed['issues'])->toBe([])
             ->and($fixed['status'])->toBe('ready')
             ->and($fixed['video']['path'])->toEndWith('-v2.mp4')

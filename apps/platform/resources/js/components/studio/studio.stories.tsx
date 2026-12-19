@@ -80,10 +80,20 @@ export const PickAVersion: StoryObj<typeof Versions> = {
             canvas.getAllByRole('button', { name: 'Español' })[0],
         );
         await expect(args.onRetone).toHaveBeenCalledWith(0, 'spanish');
-        await userEvent.click(canvas.getByRole('button', { name: 'Use this' }));
+        await userEvent.click(
+            canvas.getByRole('button', { name: 'Use this design and caption' }),
+        );
         await expect(args.onUse).toHaveBeenCalledWith(
             generation().captions[0].text,
             [generation().designs[1]],
+        );
+        // The carousel goes to the post as its slides (S23.13, Usha 18).
+        await userEvent.click(
+            canvas.getByRole('button', { name: /Use the carousel/ }),
+        );
+        await expect(args.onUse).toHaveBeenLastCalledWith(
+            generation().captions[0].text,
+            generation().carousel,
         );
     },
 };

@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 
 use App\Agents\AgentModes;
 use App\Agents\AgentToday;
+use App\Associations\AssociationMembers;
 use App\Authorization\Role;
 use App\Brokerage\BrokerageSetup;
 use App\Brokerage\BrokerBriefs;
@@ -13,10 +14,14 @@ use App\Content\Approvals\CourseApprovals;
 use App\Content\Builder\InstructorDashboard;
 use App\Enums\OrganisationType;
 use App\Mentoring\MentorWorkspace;
+use App\Models\AssociationEvent;
+use App\Models\DealShare;
 use App\Models\Licence;
+use App\Models\Organisation;
 use App\Models\User;
 use App\Monitoring\PlatformOverview;
 use App\Practice\CandidateToday;
+use App\ProviderNetwork\ProviderResults;
 use App\Services\Authorization\ActiveRole;
 use App\Services\Calendar\CalendarView;
 use App\Services\StateRules\CeRequirements;
@@ -75,7 +80,44 @@ final class DashboardController extends Controller
             'brokerSetup' => $membership !== null && BrokerageSetup::shows($user, $membership->organisation, $membership->role) ? app(BrokerageSetup::class)->for($membership->organisation) : null,
             /** Mentees who need the mentor (mentor journey M-2; S23.12, B258). */
             'mentorNeeds' => $membership?->role === Role::Mentor ? $this->mentorNeeds($user) : null,
+            /** Requests waiting, connections and shared files (providers, guide 07 Today; S23.13, B297). */
+            'providerToday' => $membership?->role === Role::Provider ? $this->providerToday($user) : null,
+            /** Members, CE behind and coming events (association admins, guide 08 D1.2; S23.13, B306). */
+            'associationToday' => $membership?->role === Role::AssociationAdmin ? $this->associationToday($membership->organisation) : null,
         ]);
+    }
+
+    /** @return array{waiting: int, connections: int, files: int}|null */
+    private function providerToday(User $user): ?array
+    {
+        try {
+            $totals = app(ProviderResults::class)->for($user)['totals'];
+        } catch (Throwable) {
+            return null;
+        }
+
+        return [
+            'waiting' => $totals['waiting'],
+            'connections' => $totals['connections'],
+            'files' => DealShare::query()->where('coordinator_id', $user->id)->where('status', 'active')->count(),
+        ];
+    }
+
+    /** @return array{active: int, behind: int, events: int}|null */
+    private function associationToday(Organisation $association): ?array
+    {
+        try {
+            $members = app(AssociationMembers::class);
+            $ce = $members->ce($association)['counts'];
+
+            return [
+                'active' => $members->board($association)['counts']['active'],
+                'behind' => $ce['behind'] + $ce['overdue'],
+                'events' => AssociationEvent::query()->where('organisation_id', $association->id)->where('starts_at', '>=', now())->where('status', 'scheduled')->count(),
+            ];
+        } catch (Throwable) {
+            return null;
+        }
     }
 
     /** @return list<array{id: int, name: string, signal: string}>|null */

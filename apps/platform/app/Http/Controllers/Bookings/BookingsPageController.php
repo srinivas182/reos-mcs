@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Bookings;
 
+use App\Authorization\Role;
 use App\Http\Controllers\Api\Bookings\BookingController;
 use App\Http\Controllers\Controller;
 use App\Models\SessionOffer;
 use App\Models\User;
 use App\Models\VideoSession;
+use App\Services\Authorization\ActiveRole;
 use App\Sessions\SessionBookings;
 use App\Video\VideoSessions;
 use Carbon\CarbonImmutable;
@@ -19,7 +21,7 @@ use Inertia\Response;
 /** Booking 1-on-1 sessions on the web (A10.2a): instructors, one instructor's slots, and an instructor's hours. */
 final class BookingsPageController extends Controller
 {
-    public function index(#[CurrentUser] User $user, SessionBookings $bookings, VideoSessions $sessions): Response
+    public function index(#[CurrentUser] User $user, SessionBookings $bookings, VideoSessions $sessions, ActiveRole $roles): Response
     {
         $mine = $bookings->for($user);
         $booked = array_filter(array_column($mine, 'session'));
@@ -33,10 +35,13 @@ final class BookingsPageController extends Controller
                 ->filter(static fn (VideoSession $s): bool => in_array($s->status, [VideoSession::SCHEDULED, VideoSession::LIVE], true)
                     && $s->ends_at->isFuture() && ! in_array($s->uuid, $booked, true))
                 ->map(static fn (VideoSession $s): array => [
-                    'id' => $s->uuid, 'title' => $s->title, 'host' => $s->host->name, 'starts_at' => $s->starts_at->toIso8601String(),
+                    // "with James Miller" isn't said to James himself (S23.13, B289).
+                    'id' => $s->uuid, 'title' => $s->title, 'host' => $s->host_id === $user->id ? null : $s->host->name, 'starts_at' => $s->starts_at->toIso8601String(),
                     'minutes' => (int) $s->starts_at->diffInMinutes($s->ends_at),
                 ])->values()->all(),
             'can_teach' => $sessions->canHost($user),
+            // Candidates book instructors; agents book mentors (S23.13, B289).
+            'audience' => $roles->for($user)?->role === Role::Candidate ? 'instructor' : 'mentor',
         ]);
     }
 

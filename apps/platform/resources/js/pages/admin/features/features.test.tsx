@@ -129,7 +129,7 @@ describe('Features and releases (screen 70)', () => {
         expect(within(messages).getByText('Summit Realty')).toBeInTheDocument();
         expect(within(messages).getByText('Every role')).toBeInTheDocument();
         expect(
-            within(messages).getByText('6 errors in 400 uses'),
+            within(messages).getByText('Uses: 400 · Errors: 6'),
         ).toBeInTheDocument();
         expect(
             within(messages).getByText('1.5 per 100 uses'),

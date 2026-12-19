@@ -271,7 +271,7 @@ describe('Agents (screen 32)', function () {
         $lone = inviteBrokerage();
         $linda = inviteBroker($lone);
         $okoye = Organisation::factory()->ofType(OrganisationType::Team)->create(['name' => 'Okoye Team', 'parent_id' => $lone->id]);
-        User::factory()->withRole(Role::Agent, $lone)->create(['name' => 'James Miller']);
+        User::factory()->withRole(Role::Agent, $lone)->create(['name' => 'James Miller', 'last_active_at' => '2026-12-19 14:00:00']);
         User::factory()->withRole(Role::Agent, $okoye)->create(['name' => '=HYPERLINK("x")']);
         $this->actingAs($linda)->post('/organisation/invites', ['mode' => 'one', 'contact' => 'rosa@example.com', 'role' => 'agent', 'locale' => 'en']);
 
@@ -279,6 +279,8 @@ describe('Agents (screen 32)', function () {
             ->component('organisation/agents')
             ->has('agents', 2)
             ->where('agents.1.name', 'James Miller')
+            // Last active counts using RealPod, not only a new device's sign-in (S23.13, B219).
+            ->where('agents.1.last_active', '2026-12-19T14:00:00+00:00')
             ->where('agents.0.team', 'Okoye Team')
             ->has('invitations', 1)
             ->where('invitations.0.contact', 'rosa@example.com')

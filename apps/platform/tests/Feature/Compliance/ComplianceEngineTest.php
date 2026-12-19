@@ -67,7 +67,7 @@ describe('the compliance engine (B13.1)', function () {
         expect(collect(checkPost($this, $this->james, $text)['checks'])->firstWhere('code', 'fair_housing')['ok'])->toBeTrue();
 
         $fixed = $this->postJson('/api/v1/social/posts/fix', ['body' => 'Perfect for families: a big family room near Indian Wells.'])->assertOk()->json('data.body');
-        expect($fixed)->toBe('Roomy layout: a big family room near Indian Wells.');
+        expect($fixed)->toBe('A big family room near Indian Wells.');
 
         // "Walking distance" depends on how it's used. Without Claude configured, it's a warning, not a block.
         $check = checkPost($this, $this->james, 'Walking distance to the park and the farmers market.');
@@ -84,7 +84,7 @@ describe('the compliance engine (B13.1)', function () {
             ->and(array_column($issues['issues'], 'code'))->not->toContain('broker');
 
         $fixed = $this->postJson('/api/v1/compliance/fix', ['channel' => 'text', 'text' => 'Hi Ana! Great for kids, with a big family room.'])->assertOk()->json('data');
-        expect($fixed)->toMatchArray(['text' => 'Hi Ana! Big backyard, with a big family room.', 'ok' => true]);
+        expect($fixed)->toMatchArray(['text' => 'Hi Ana! With a big family room.', 'ok' => true]);
         $this->postJson('/api/v1/compliance/check', ['channel' => 'fax', 'text' => 'x'])->assertUnprocessable();
     });
 
@@ -93,7 +93,7 @@ describe('the compliance engine (B13.1)', function () {
         $families = 'Perfect for young families! Three bedrooms.';
         expect(Wording::fix($text, Wording::find($text)))->toBe('#KatyRealEstate Great value in Katy!')
             ->and(array_column(Wording::find($families), 'phrase'))->toContain('perfect for young families')
-            ->and(Wording::fix($families, Wording::find($families)))->toBe('Roomy layout! Three bedrooms.')
+            ->and(Wording::fix($families, Wording::find($families)))->toBe('Three bedrooms.')
             // The fix isn't said twice when the text already has it (S23.12, B272).
             ->and(Wording::fix($twice = 'Roomy layout, perfect for families. to impress!', Wording::find($twice)))->toBe('Roomy layout. To impress!')
             ->and(Wording::unclear('First-time buyers and young families.'))->toBe([]);
@@ -132,7 +132,7 @@ describe('Spanish advertising (A21.3)', function () {
         expect($check['ok'])->toBeFalse()->and($fair)->toMatchArray(['ok' => false, 'citation' => '42 U.S.C. §3604(c)']);
 
         $fixed = $this->postJson('/api/v1/social/posts/fix', ['body' => 'Casa perfecta para familias en un vecindario seguro de Katy.'])->assertOk()->json('data.body');
-        expect($fixed)->toBe('Casa con distribución amplia en un vecindario tranquilo de Katy.');
+        expect($fixed)->toBe('Casa en un vecindario tranquilo de Katy.');
     });
 
     it('catches claims, Spanish team names that sound like a brokerage, and a sales agent as "su bróker"', function () {

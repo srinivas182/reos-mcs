@@ -223,13 +223,18 @@ describe('test sign-in', function () {
 
         $toIdp = followSso($this, $this->actingAs($karen)->post(TR.'/organisation/sso/test'));
         expect((string) $toIdp->headers->get('Location'))->toContain('/sso-test-idp/saml?SAMLRequest=');
+        // The test provider never offers the RealPod operations account (S23.13, B312).
+        $this->get((string) $toIdp->headers->get('Location'))->assertOk()->assertInertia(fn ($page) => $page
+            ->where('people', fn ($people): bool => collect($people)->isNotEmpty() && ! collect($people)->pluck('name')->contains('RealPod Operations')));
 
         $done = samlAnswer($this, (string) $toIdp->headers->get('Location'), 'karen.webb@texasrealtors.example', 'Karen Webb');
         $done->assertRedirect(TR.'/organisation/branding');
 
         expect(ssoSettings($tr)?->status)->toBe(SsoStatus::Tested)
             ->and(ssoSettings($tr)?->last_test_passed)->toBeTrue()
-            ->and(ssoSettings($tr)?->last_test_detail)->toBe('karen.webb@texasrealtors.example (Karen Webb)')
+            ->and(ssoSettings($tr)?->last_test_detail)
+            // What arrived: email, name, member number and the member record it matches (S23.13, B311).
+            ->toBe('karen.webb@texasrealtors.example (Karen Webb) · member number 144271275 · no member record matches yet')
             ->and(SsoIdentity::query()->count())->toBe(0)
             ->and(AuditEvent::query()->where('action', 'sso.tested')->sole()->actor_id)->toBe($karen->id);
     });

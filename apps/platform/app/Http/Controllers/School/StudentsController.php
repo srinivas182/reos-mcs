@@ -81,6 +81,8 @@ final class StudentsController extends Controller
         $school = $this->school($user, $roles);
         $name = $request->validate(['name' => ['required', 'string', 'min:2', 'max:80']])['name'];
         $groups->createForSchool($school, $user, is_string($name) ? $name : '');
+        // Making a group confirms, as inviting to it does (S23.13, B294).
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('practice.groups.createdToast', ['group' => is_string($name) ? $name : ''])]);
 
         return back();
     }

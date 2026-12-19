@@ -38,7 +38,9 @@ final class RolePlayScorer
     private const WORDS = [
         'en' => [
             'questions' => ['what', 'how', 'when', 'why', 'which', 'who', 'would you', 'could you', 'can you', 'do you', 'are you', 'have you', 'is it', 'tell me'],
-            'ask' => ['meet', 'appointment', 'schedule', 'sign', 'listing agreement', 'tomorrow', 'this week', 'next week', 'can we', "let's", 'next step', 'come by', 'set up a time', 'book', 'sit down'],
+            'ask' => ['meet', 'appointment', 'schedule', 'sign', 'listing agreement', 'tomorrow', 'this week', 'next week', 'can we', "let's", 'next step', 'come by', 'set up a time', 'book', 'sit down',
+                // Offers of a next step count too (S23.13, Usha 21).
+                'can i show you', 'let me show you', 'would you like', 'would you be open', 'are you open to', 'shall we', 'how about', 'when works', 'what time', 'walk you through', 'first 30 days', 'try it'],
             'acknowledge' => ['understand', 'makes sense', 'i hear you', 'fair', 'good question', 'great question', 'appreciate', 'that is normal', "that's normal"],
             'greeting' => ['hi', 'hello', 'thanks', 'thank you', 'my name', "i'm", 'this is', 'good morning', 'good afternoon'],
             'proof' => ['sold', 'homes', 'data', 'market', 'plan', 'days', 'experience', 'comparable', 'results', 'clients'],
@@ -46,7 +48,8 @@ final class RolePlayScorer
         ],
         'es' => [
             'questions' => ['qué', 'cómo', 'cuándo', 'por qué', 'cuál', 'quién', 'le gustaría', 'podría', 'puede', 'tiene', 'ha pensado', 'me cuenta'],
-            'ask' => ['reunión', 'reunirnos', 'cita', 'agendar', 'programar', 'firmar', 'mañana', 'esta semana', 'la próxima semana', 'podemos', 'siguiente paso', 'pasar a', 'sentarnos'],
+            'ask' => ['reunión', 'reunirnos', 'cita', 'agendar', 'programar', 'firmar', 'mañana', 'esta semana', 'la próxima semana', 'podemos', 'siguiente paso', 'pasar a', 'sentarnos',
+                'le puedo mostrar', 'puedo mostrarle', 'le gustaría', 'quiere que', 'qué le parece', 'cuándo le queda'],
             'acknowledge' => ['entiendo', 'comprendo', 'tiene sentido', 'es justo', 'buena pregunta', 'le agradezco', 'es normal'],
             'greeting' => ['hola', 'gracias', 'mi nombre', 'soy', 'buenos días', 'buenas tardes'],
             'proof' => ['vend', 'casas', 'datos', 'mercado', 'plan', 'días', 'experiencia', 'comparables', 'resultados', 'clientes'],
@@ -94,7 +97,9 @@ final class RolePlayScorer
 
         // The ask: in the last two answers, or at least somewhere.
         $last = implode(' ', array_slice($turns, -2));
-        $ask = $has($last, $words['ask']) ? 20 : ($has($all, $words['ask']) ? 10 : 0);
+        // An answer that ends on a question still asks for something: half credit (S23.13, Usha 21).
+        $endsAsking = array_filter(array_slice($turns, -2), static fn (string $t): bool => preg_match('/[?¿][\s.…"”\')]*$/u', $t) === 1) !== [];
+        $ask = $has($last, $words['ask']) ? 20 : ($has($all, $words['ask']) || $endsAsking ? 10 : 0);
 
         $scores = ['structure' => $structure, 'questions' => $questions, 'objections' => $objections, 'clarity' => $clarity, 'ask' => $ask];
 

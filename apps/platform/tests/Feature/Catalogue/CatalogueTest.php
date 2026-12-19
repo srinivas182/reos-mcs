@@ -255,3 +255,14 @@ describe('the super admin catalogue (web journey screens 64–65)', function () 
         $this->get('/admin/integrations/demand')->assertForbidden();
     });
 });
+
+// S23.13, B278: the admin list says when an Enabled tool shows as Coming soon because its connector isn't built.
+it('shows the admin what people see for each tool', function () {
+    setCatalogue('zillow-leads', ['status' => CatalogueStatus::Enabled]);
+
+    $rows = collect($this->actingAs(catalogueAdmin())->withSession(['auth.password_confirmed_at' => time()])->get('/admin/integrations')->assertOk()->viewData('page')['props']['integrations'])->keyBy('id');
+    expect($rows['zillow-leads']['catalogue'])->toMatchArray(['status' => 'enabled', 'shown' => 'coming_soon'])
+        ->and($rows['google-calendar']['catalogue'])->toMatchArray(['status' => 'enabled', 'shown' => 'enabled'])
+        // A payment gateway isn't something people connect: Enabled in the catalog still shows them Coming soon, and the admin sees that (B320).
+        ->and($rows['paypal']['catalogue']['shown'] ?? null)->toBe('coming_soon');
+});

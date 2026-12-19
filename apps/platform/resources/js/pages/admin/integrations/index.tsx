@@ -219,9 +219,35 @@ export default function IntegrationsIndex({ integrations }: Props) {
                                             </td>
                                             <td className="px-4 py-3">
                                                 {c ? (
-                                                    <CatalogueStatusBadge
-                                                        status={c.status}
-                                                    />
+                                                    <span className="space-y-1">
+                                                        <CatalogueStatusBadge
+                                                            status={c.status}
+                                                        />
+                                                        {/* What people see when it differs: no connector yet, or switched off (S23.13, B278, B320). */}
+                                                        {c.shown &&
+                                                        c.shown !== c.status ? (
+                                                            <span className="block text-sm text-muted-foreground">
+                                                                {c.shown ===
+                                                                'coming_soon'
+                                                                    ? t(
+                                                                          'catalogue.shownAs',
+                                                                          {
+                                                                              status: t(
+                                                                                  'catalogue.statuses.coming_soon',
+                                                                              ),
+                                                                          },
+                                                                      )
+                                                                    : t(
+                                                                          'catalogue.shownOff',
+                                                                          {
+                                                                              status: t(
+                                                                                  `catalogue.statuses.${c.shown}`,
+                                                                              ),
+                                                                          },
+                                                                      )}
+                                                            </span>
+                                                        ) : null}
+                                                    </span>
                                                 ) : (
                                                     t('catalogue.none')
                                                 )}

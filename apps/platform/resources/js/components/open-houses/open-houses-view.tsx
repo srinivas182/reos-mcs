@@ -117,7 +117,7 @@ export function OpenHousesView({
               })
             : h.state === 'open'
               ? t('leads.openHouse.open')
-              : t('leads.openHouse.ended');
+              : t('leads.openHouse.endedStatus');
 
     // Ends sign-in now (S23.4, B031): the link and QR code close; visitors stay.
     const end = async (id: string) => {
@@ -360,9 +360,10 @@ export function OpenHousesView({
                             {visits.map((v) => (
                                 <li
                                     key={v.id}
-                                    className="flex flex-wrap items-center justify-between gap-3 p-3"
+                                    // The button stays on the right however long the details are (S23.13, Usha 9).
+                                    className="flex items-center justify-between gap-3 p-3"
                                 >
-                                    <div className="min-w-0">
+                                    <div className="min-w-0 flex-1">
                                         <p className="text-base font-medium">
                                             {v.name}
                                         </p>
@@ -391,7 +392,11 @@ export function OpenHousesView({
                                         </p>
                                     </div>
                                     {v.contact ? (
-                                        <Button variant="outline" asChild>
+                                        <Button
+                                            variant="outline"
+                                            asChild
+                                            className="shrink-0"
+                                        >
                                             <a href={routes.contact(v.contact)}>
                                                 {t(
                                                     'leads.openHouse.openContact',

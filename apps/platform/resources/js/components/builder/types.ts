@@ -50,6 +50,8 @@ export type LessonRow = {
     id: number;
     title: string;
     minutes: number | null;
+    /** The lesson video's length in minutes, when it has one. */
+    video_minutes?: number | null;
     language: string;
     status: LessonStatus;
     has_body: boolean;

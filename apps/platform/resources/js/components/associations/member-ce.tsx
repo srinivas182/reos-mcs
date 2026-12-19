@@ -58,6 +58,7 @@ export function MemberCePanel({
     const { t, i18n } = useTranslation();
     const label = useStateLabel();
     const [busy, setBusy] = useState(false);
+    const [confirming, setConfirming] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const day = (d: string) =>
         new Date(d.length === 10 ? `${d}T12:00:00` : d).toLocaleDateString(
@@ -102,15 +103,41 @@ export function MemberCePanel({
                 ))}
             </ul>
             <div className="flex flex-wrap items-center gap-3">
-                <Button
-                    disabled={
-                        busy || ce.counts.behind + ce.counts.overdue === 0
-                    }
-                    onClick={() => void nudge(null)}
-                >
-                    <BellRing aria-hidden />
-                    {t('associations.ce.nudgeAll')}
-                </Button>
+                {/* Emails can't be taken back, so it asks once more, naming how many (S23.13, B313). */}
+                {confirming ? (
+                    <span className="flex flex-wrap items-center gap-2">
+                        <span className="text-base">
+                            {t('associations.ce.nudgeAllSure', {
+                                count: ce.counts.behind + ce.counts.overdue,
+                            })}
+                        </span>
+                        <Button
+                            disabled={busy}
+                            onClick={() => {
+                                setConfirming(false);
+                                void nudge(null);
+                            }}
+                        >
+                            {t('associations.ce.nudgeAllYes')}
+                        </Button>
+                        <Button
+                            variant="outline"
+                            onClick={() => setConfirming(false)}
+                        >
+                            {t('associations.ce.nudgeAllKeep')}
+                        </Button>
+                    </span>
+                ) : (
+                    <Button
+                        disabled={
+                            busy || ce.counts.behind + ce.counts.overdue === 0
+                        }
+                        onClick={() => setConfirming(true)}
+                    >
+                        <BellRing aria-hidden />
+                        {t('associations.ce.nudgeAll')}
+                    </Button>
+                )}
                 {filter !== null ? (
                     <Button variant="outline" onClick={() => onFilter(null)}>
                         {t('associations.ce.filterAll')}

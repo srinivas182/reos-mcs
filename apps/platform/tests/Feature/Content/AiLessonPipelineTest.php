@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Authorization\Role;
 use App\Billing\Ledger\Ledger;
 use App\Content\Ai\LessonPipeline;
+use App\Content\Ai\SimulatedLessonWriter;
 use App\Content\Avatars\HeyGenVideo;
 use App\Content\Avatars\SynthesiaVideo;
 use App\Content\Builder\LessonReview;
@@ -367,4 +368,13 @@ it('keeps library courses (no school) out of AI generation', function () {
     $module = CourseModule::query()->create(['course_id' => $library->id, 'title' => 'Agency', 'position' => 1]);
 
     expect(fn () => app(LessonPipeline::class)->generate($library, $module, 15, $this->paul))->toThrow(ValidationException::class);
+});
+
+// S23.13, B292: a blank is a subject word, never an everyday word or part of a name.
+it('blanks a subject word in simulated flashcards', function () {
+    $key = new ReflectionMethod(SimulatedLessonWriter::class, 'keyWord');
+
+    expect($key->invoke(null, 'So before you talk about price or terms, give the notice.'))->toBe('notice')
+        ->and($key->invoke(null, 'That is the Information About Brokerage Services notice.'))->toBe('notice')
+        ->and($key->invoke(null, 'Property taxes are prorated at closing.'))->toBe('Property');
 });

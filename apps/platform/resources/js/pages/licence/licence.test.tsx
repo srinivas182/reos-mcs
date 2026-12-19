@@ -143,10 +143,14 @@ describe('the licence journey (A10.3a)', () => {
         );
         render(<LicenceJourneyPage journey={data} />);
 
+        // A real list of every city, not a box filtered by what's typed (S23.13, Usha 20).
         const city = screen.getByLabelText('City you want to work in');
-        expect(city).toHaveAttribute('list', 'offers-cities');
-        await userEvent.clear(city);
-        await userEvent.type(city, 'abc');
+        expect(city.tagName).toBe('SELECT');
+        expect(city).toHaveValue('Katy');
+        expect(
+            Array.from((city as HTMLSelectElement).options).map((o) => o.value),
+        ).toEqual(['', 'Austin', 'Katy']);
+        await userEvent.selectOptions(city, 'Austin');
         await userEvent.click(screen.getByRole('button', { name: 'Save' }));
         expect(
             await screen.findByText('Pick a Texas city from the list.'),

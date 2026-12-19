@@ -127,7 +127,10 @@ export function AgentToday({
                         {t('agents.today.dayOne.title')}
                     </h3>
                     <p className="text-base text-muted-foreground">
-                        {t('agents.today.dayOne.body')}
+                        {/* Counts the steps shown: seasoned agents have no announce step (S23.13, B296). */}
+                        {t('agents.today.dayOne.body', {
+                            count: today.day_one.length,
+                        })}
                     </p>
                     <ol className="space-y-2">
                         {today.day_one.map((step) => (

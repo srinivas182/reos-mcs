@@ -159,7 +159,8 @@ export default function ContactImportPage({
                         <a
                             href={templateHref}
                             download="realpod-contacts.csv"
-                            className="inline-flex min-h-12 items-center gap-2 text-base font-semibold text-primary underline-offset-4 hover:underline"
+                            // Its own line, apart from Upload (S23.13, Usha 5).
+                            className="flex min-h-12 w-fit items-center gap-2 text-base font-semibold text-primary underline-offset-4 hover:underline"
                         >
                             <Download aria-hidden className="size-5" />
                             {t('crm.import.upload.template')}
@@ -388,69 +389,89 @@ export default function ContactImportPage({
                             description={t('crm.import.past.emptyBody')}
                         />
                     ) : (
-                        <ul className="divide-y divide-border rounded-reos-lg border border-border bg-card">
-                            {imports.map((item) => (
-                                <li
-                                    key={item.id}
-                                    className="flex flex-wrap items-center justify-between gap-3 p-4"
-                                >
-                                    <div>
-                                        <p className="font-medium">
-                                            {item.name}
-                                        </p>
-                                        <p className="text-sm text-muted-foreground">
-                                            {item.file_name}
-                                            {' · '}
-                                            {item.status === 'undone'
-                                                ? t('crm.import.past.undone')
-                                                : item.status === 'queued'
-                                                  ? t('crm.import.past.queued')
-                                                  : item.status === 'failed'
+                        <>
+                            {/* Once a file is in, a clear way back (S23.13, Usha's suggestion). */}
+                            {current === null &&
+                            imports[0]?.status === 'imported' ? (
+                                <Button asChild>
+                                    <Link href={contacts()}>
+                                        {t('crm.import.backToContacts')}
+                                    </Link>
+                                </Button>
+                            ) : null}
+                            <ul className="divide-y divide-border rounded-reos-lg border border-border bg-card">
+                                {imports.map((item) => (
+                                    <li
+                                        key={item.id}
+                                        className="flex flex-wrap items-center justify-between gap-3 p-4"
+                                    >
+                                        <div>
+                                            <p className="font-medium">
+                                                {item.name}
+                                            </p>
+                                            <p className="text-sm text-muted-foreground">
+                                                {item.file_name}
+                                                {' · '}
+                                                {item.status === 'undone'
                                                     ? t(
-                                                          'crm.import.past.failed',
+                                                          'crm.import.past.undone',
                                                       )
-                                                    : t(
-                                                          'crm.import.past.imported',
-                                                          {
-                                                              new:
-                                                                  item.counts
-                                                                      ?.new ??
-                                                                  0,
-                                                              merged:
-                                                                  item.counts
-                                                                      ?.merged ??
-                                                                  0,
-                                                              skipped:
-                                                                  item.counts
-                                                                      ?.skipped ??
-                                                                  0,
-                                                          },
-                                                      )}
-                                            {item.imported_at
-                                                ? ` · ${timeAgo(item.imported_at, i18n.language)}`
-                                                : ''}
-                                        </p>
-                                    </div>
-                                    {item.status === 'imported' ? (
-                                        <Button
-                                            variant="outline"
-                                            aria-label={t(
-                                                'crm.import.past.undoLabel',
-                                                { name: item.name },
-                                            )}
-                                            onClick={() =>
-                                                router.delete(
-                                                    undo(item.id).url,
-                                                    { preserveScroll: true },
-                                                )
-                                            }
-                                        >
-                                            {t('crm.import.past.undo')}
-                                        </Button>
-                                    ) : null}
-                                </li>
-                            ))}
-                        </ul>
+                                                    : item.status === 'queued'
+                                                      ? t(
+                                                            'crm.import.past.queued',
+                                                        )
+                                                      : item.status === 'failed'
+                                                        ? t(
+                                                              'crm.import.past.failed',
+                                                          )
+                                                        : t(
+                                                              'crm.import.past.imported',
+                                                              {
+                                                                  new:
+                                                                      item
+                                                                          .counts
+                                                                          ?.new ??
+                                                                      0,
+                                                                  merged:
+                                                                      item
+                                                                          .counts
+                                                                          ?.merged ??
+                                                                      0,
+                                                                  skipped:
+                                                                      item
+                                                                          .counts
+                                                                          ?.skipped ??
+                                                                      0,
+                                                              },
+                                                          )}
+                                                {item.imported_at
+                                                    ? ` · ${timeAgo(item.imported_at, i18n.language)}`
+                                                    : ''}
+                                            </p>
+                                        </div>
+                                        {item.status === 'imported' ? (
+                                            <Button
+                                                variant="outline"
+                                                aria-label={t(
+                                                    'crm.import.past.undoLabel',
+                                                    { name: item.name },
+                                                )}
+                                                onClick={() =>
+                                                    router.delete(
+                                                        undo(item.id).url,
+                                                        {
+                                                            preserveScroll: true,
+                                                        },
+                                                    )
+                                                }
+                                            >
+                                                {t('crm.import.past.undo')}
+                                            </Button>
+                                        ) : null}
+                                    </li>
+                                ))}
+                            </ul>
+                        </>
                     )}
                 </section>
             </div>

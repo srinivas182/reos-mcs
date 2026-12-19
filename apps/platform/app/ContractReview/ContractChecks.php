@@ -93,10 +93,11 @@ final class ContractChecks
         }
 
         $price = TrecForms::amount($reading->value('sales_price'));
-        $cash = TrecForms::amount($reading->value('cash_portion')) ?? 0.0;
-        $financing = TrecForms::amount($reading->value('financing')) ?? 0.0;
+        $cash = TrecForms::amount($reading->value('cash_portion'));
+        $financing = TrecForms::amount($reading->value('financing'));
 
-        if ($price !== null && abs($cash + $financing - $price) > 0.5) {
+        // Only figures read from the contract are added up: an unread line is never shown as $0.00 (S23.13, Usha 17).
+        if ($price !== null && $cash !== null && $financing !== null && abs($cash + $financing - $price) > 0.5) {
             $findings[] = self::finding($language, 'price_math', 'high', $reading->page('sales_price'), null, ['cash' => self::money($cash), 'financing' => self::money($financing), 'price' => self::money($price)]);
         }
 

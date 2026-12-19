@@ -226,7 +226,7 @@ export function PageCard({
                         </div>
                     </div>
                     <CopyField
-                        label={t('listings.page.cardTitle')}
+                        label={t('listings.page.cardLink')}
                         value={page.card_url}
                     />
                 </div>

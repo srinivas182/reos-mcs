@@ -49,10 +49,16 @@ export function describeChange(before: unknown, after: unknown): string {
         const now = isObject(after) ? after : {};
         const keys = [...new Set([...Object.keys(was), ...Object.keys(now)])];
 
-        return keys
-            .filter((key) => text(was[key]) !== text(now[key]))
-            .map((key) => `${key}: ${text(was[key])} → ${text(now[key])}`)
-            .join('; ');
+        return (
+            keys
+                .filter((key) => text(was[key]) !== text(now[key]))
+                // Field names as words ("ease of use", not "ease_of_use"; S23.13, B323).
+                .map(
+                    (key) =>
+                        `${key.replaceAll('_', ' ')}: ${text(was[key])} → ${text(now[key])}`,
+                )
+                .join('; ')
+        );
     }
 
     return `${text(before)} → ${text(after)}`;

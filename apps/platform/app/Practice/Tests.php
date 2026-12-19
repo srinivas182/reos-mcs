@@ -647,7 +647,7 @@ final readonly class Tests
      *
      * @return array{id: int, title: string, seconds: int|null}|null
      */
-    private function lessonFor(QuizQuestion $question, string $prompt, ?string $state, string $language): ?array
+    public function lessonFor(QuizQuestion $question, string $prompt, ?string $state, string $language): ?array
     {
         $from = $question->review_item_id === null ? null : DB::table('review_items')->where('id', $question->review_item_id)->value('lesson_id');
 
@@ -657,24 +657,33 @@ final readonly class Tests
             return is_string($title) ? ['id' => (int) $from, 'title' => $title, 'seconds' => null] : null;
         }
 
-        $hits = $this->knowledge->search(KnowledgeSearch::anyOf($prompt, $question->topic->value === 'math' ? null : $question->topic->value), [$state ?? 'TX'], $language, 5);
+        $hits = $this->knowledge->search(KnowledgeSearch::anyOf($prompt, $question->topic->value === 'math' ? null : $question->topic->value), [$state ?? 'TX'], $language, 8);
 
         // Only a lesson that teaches the question's own idea: it shares a
         // specific word with the question, not just "agent" or "property"
-        // (S23.8, B146). Otherwise no link, rather than the wrong lesson.
+        // (S23.8, B146). The lesson that shares the most wins, its title
+        // counting most, so "intermediary" goes to 6.3 Intermediary and
+        // appointed agents, not 6.2, which mentions it once (S23.13, B146).
         $words = self::specificWords($prompt);
+        $best = null;
+        $bestScore = 0;
 
         foreach ($hits as $hit) {
-            $text = mb_strtolower((KbPassage::query()->find($hit->passageId)->content ?? '').' '.$hit->lessonTitle);
+            $title = mb_strtolower($hit->lessonTitle);
+            $text = mb_strtolower(KbPassage::query()->find($hit->passageId)->content ?? '');
+            $score = 0;
 
             foreach ($words as $word) {
-                if (preg_match('/\b'.preg_quote($word, '/').'/u', $text) === 1) {
-                    return ['id' => $hit->lessonId, 'title' => $hit->lessonTitle, 'seconds' => $hit->seconds];
-                }
+                $stem = preg_quote(mb_substr($word, 0, 7), '/');
+                $score += 3 * preg_match_all('/\b'.$stem.'/u', $title) + preg_match_all('/\b'.$stem.'/u', $text);
+            }
+
+            if ($score > $bestScore) {
+                [$best, $bestScore] = [$hit, $score];
             }
         }
 
-        return null;
+        return $best === null ? null : ['id' => $best->lessonId, 'title' => $best->lessonTitle, 'seconds' => $best->seconds];
     }
 
     /**
@@ -688,7 +697,8 @@ final readonly class Tests
         $common = ['agent', 'agents', 'broker', 'brokers', 'buyer', 'buyers', 'seller', 'sellers', 'property', 'properties', 'license', 'licensed', 'holder',
             'texas', 'state', 'estate', 'which', 'these', 'those', 'their', 'there', 'would', 'should', 'could', 'following', 'about', 'under', 'after',
             'before', 'other', 'owner', 'owners', 'person', 'people', 'party', 'parties', 'means', 'called', 'known', 'usually', 'example', 'client', 'clients',
-            'transaction', 'contract', 'contracts', 'value', 'price', 'money', 'where', 'while', 'being', 'every', 'without', 'within', 'allowed', 'required'];
+            'transaction', 'contract', 'contracts', 'value', 'price', 'money', 'where', 'while', 'being', 'every', 'without', 'within', 'allowed', 'required',
+            'sales', 'salesperson', 'texas', 'first', 'always', 'never', 'given', 'gives', 'other', 'another', 'during', 'between', 'least', 'most', 'must'];
         preg_match_all('/[\p{L}]{5,}/u', mb_strtolower($prompt), $m);
 
         return array_values(array_unique(array_filter($m[0], static fn (string $w): bool => ! in_array($w, $common, true))));

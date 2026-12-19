@@ -26,7 +26,9 @@ describe('Insights (A18.3)', () => {
         ).toBeInTheDocument();
 
         await userEvent.click(
-            screen.getAllByRole('button', { name: 'Nudge students' })[0],
+            screen.getByRole('button', {
+                name: 'Nudge students on Real estate math',
+            }),
         );
         await userEvent.type(
             screen.getByLabelText('Note (optional)'),

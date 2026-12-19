@@ -36,9 +36,10 @@ final class TrecForms
         'seller' => '/PARTIES:.*?contract are\s+(.+?)\s*\(Seller\)/is',
         'buyer' => '/\(Seller\)\s*and\s+(.+?)\s*\(Buyer\)/is',
         'property' => '/known as\s+(.+?)\s*\(address\/zip code\)/is',
-        'cash_portion' => '/Cash portion of Sales Price[^$]*'.self::MONEY.'/is',
-        'financing' => '/Sum of all financing[^$]*'.self::MONEY.'/is',
-        'sales_price' => '/Sales Price \(Sum of A and B\)[^$]*'.self::MONEY.'/is',
+        // Line breaks and double spaces from PDF text are allowed inside the labels (S23.13, Usha 17).
+        'cash_portion' => '/Cash\s+portion\s+of\s+(?:the\s+)?Sales\s+Price[^$]*'.self::MONEY.'/is',
+        'financing' => '/Sum\s+of\s+all\s+financing[^$]*'.self::MONEY.'/is',
+        'sales_price' => '/Sales\s+Price\s*\(Sum\s+of\s+A\s+and\s+B\)[^$]*'.self::MONEY.'/is',
         'escrow_agent' => '/deliver to\s+(.+?)\s*\(Escrow Agent\)/is',
         'earnest_money' => '/'.self::MONEY.'\s+as earnest money/is',
         'option_fee' => '/'.self::MONEY.'\s+as the Option Fee/is',

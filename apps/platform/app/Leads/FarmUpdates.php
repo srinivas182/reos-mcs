@@ -81,9 +81,41 @@ final readonly class FarmUpdates
     public function add(User $agent, array $input): array
     {
         $this->access->allow($agent);
+        $city = self::clean($input['city']);
+        $zip = self::clean($input['postal_code']);
+
+        // The same area twice: say so, don't add a copy (S23.13, Usha 11).
+        $twin = FarmArea::query()->where('user_id', $agent->id)->whereRaw('lower(name) = ?', [mb_strtolower(trim($input['name']))]);
+        $known = MlsListing::query();
+
+        if ($city !== null) {
+            $twin->whereRaw('lower(city) = ?', [mb_strtolower($city)]);
+            $known->whereRaw('lower(city) = ?', [mb_strtolower($city)]);
+        } else {
+            $twin->whereNull('city');
+        }
+
+        if ($zip !== null) {
+            $twin->where('postal_code', $zip);
+            $known->where('postal_code', $zip);
+        } else {
+            $twin->whereNull('postal_code');
+        }
+
+        if ($twin->exists()) {
+            throw ValidationException::withMessages(['name' => __('leads.farm.errors.twin', ['name' => trim($input['name'])])]);
+        }
+
+        // A city or ZIP the MLS knows, so the update has figures (S23.13, Usha 12).
+        $integrations = MlsMemberLink::query()->where('user_id', $agent->id)->where('status', MlsMemberLink::CONFIRMED)->distinct()->pluck('integration')->filter(static fn (mixed $v): bool => is_string($v))->values()->all();
+
+        if ($integrations !== [] && MlsListing::query()->whereIn('integration', $integrations)->exists() && ! $known->whereIn('integration', $integrations)->exists()) {
+            throw ValidationException::withMessages([$city !== null ? 'city' : 'postal_code' => __('leads.farm.errors.unknownPlace')]);
+        }
+
         $area = FarmArea::query()->create([
             'uuid' => (string) Str::uuid7(), 'user_id' => $agent->id, 'organisation_id' => $this->roles->for($agent)?->organisation->id,
-            'name' => trim($input['name']), 'city' => self::clean($input['city']), 'postal_code' => self::clean($input['postal_code']),
+            'name' => trim($input['name']), 'city' => $city, 'postal_code' => $zip,
             'tag' => trim($input['tag']), 'mailing_address' => trim($input['mailing_address']),
         ]);
 
@@ -256,7 +288,10 @@ final readonly class FarmUpdates
         $words = ['area' => $area->name, 'month' => $month instanceof CarbonImmutable ? $month->isoFormat('MMMM YYYY') : ''];
         $lines = [
             self::tr('leads.farm.draft.intro', $words, $lang),
-            self::tr('leads.farm.draft.active', ['count' => (string) $stats['active'], 'price' => $money($stats['median_price'])], $lang),
+            // No price, no "—": the sentence leaves it out (S23.13, Usha 14).
+            $stats['median_price'] === null
+                ? self::tr('leads.farm.draft.activeOnly', ['count' => (string) $stats['active']], $lang)
+                : self::tr('leads.farm.draft.active', ['count' => (string) $stats['active'], 'price' => $money($stats['median_price'])], $lang),
             self::tr('leads.farm.draft.new', ['count' => (string) $stats['new_listings']], $lang),
             $stats['median_sold_price'] === null
                 ? self::tr('leads.farm.draft.sold', ['count' => (string) $stats['sold']], $lang)

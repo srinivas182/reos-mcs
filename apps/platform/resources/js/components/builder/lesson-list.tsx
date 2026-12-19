@@ -329,6 +329,17 @@ function LessonForm({
                     }
                 />
             </div>
+            {/* Time counts only while the video plays (S23.13, B277). */}
+            {lesson.video_minutes != null &&
+            draft.minutes !== '' &&
+            Number(draft.minutes) > lesson.video_minutes ? (
+                <p className="text-sm text-reos-tone-warning-fg">
+                    {t('builder.lessons.videoShort', {
+                        video: lesson.video_minutes,
+                        minutes: draft.minutes,
+                    })}
+                </p>
+            ) : null}
             <DialogFooter>
                 <Button type="button" variant="outline" onClick={onDone}>
                     {t('builder.cancel')}

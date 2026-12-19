@@ -94,7 +94,8 @@ describe('study groups (screen 52, A9.3c)', function () {
 
     it('lets a school make a class group; the school sees how many joined, never scores', function () {
         $paul = User::factory()->withTwoFactor()->withRole(Role::SchoolAdmin, $this->school)->create(['name' => 'Paul Diaz']);
-        $this->actingAs($paul)->post('/school/groups', ['name' => 'January evening class'])->assertRedirect();
+        $this->actingAs($paul)->post('/school/groups', ['name' => 'January evening class'])->assertRedirect()
+            ->assertInertiaFlash('toast.message', 'Class group “January evening class” made. Copy its link or invite students.');
         $group = StudyGroup::query()->sole();
         expect($group->organisation_id)->toBe($this->school->id);
 

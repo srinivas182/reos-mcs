@@ -152,9 +152,18 @@ export default function InstructorPage({
                         id="booking-topic"
                         value={topic}
                         maxLength={200}
+                        required
+                        aria-describedby="booking-topic-hint"
                         placeholder={t('bookings.topicPlaceholder')}
                         onChange={(e) => setTopic(e.target.value)}
                     />
+                    {/* Book waits for this, so say so (S23.13, B289). */}
+                    <p
+                        id="booking-topic-hint"
+                        className="text-sm text-muted-foreground"
+                    >
+                        {t('bookings.topicHint')}
+                    </p>
                 </div>
 
                 <p className="text-sm text-muted-foreground">

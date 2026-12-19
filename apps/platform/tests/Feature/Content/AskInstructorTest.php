@@ -60,10 +60,20 @@ describe('Interrupt and ask (Sprint 8 wrap-up)', function () {
             ->and($answer->json('sources.0.lesson'))->toBe('Agency basics')
             ->and(DB::table('ai_credit_uses')->where('feature', 'lesson_ask')->sum('credits'))->toBe(0);
 
-        $this->postJson("/learn/lessons/{$lesson->id}/ask", ['question' => 'IABS form license holder intermediary consent', 'mode' => 'quiz'])->assertOk()
-            ->assertJsonPath('quiz.correct', 0)->assertJsonPath('quiz.options.0', fn (string $o) => str_contains($o, 'substantive contact'))
-            // No other line from the same lesson as a wrong answer (S23.8, B138).
-            ->assertJsonPath('quiz.options', fn (array $o) => ! in_array('An intermediary needs written consent from both parties.', $o, true));
+        // The right answer is a line from the lesson, and no other line from it is a wrong answer (S23.8, B138).
+        // Which line, and where it sits, changes from one Quiz me to the next (S23.13, B281).
+        $fromLesson = static fn (string $o): bool => str_contains($o, 'substantive contact') || str_contains($o, 'who the license holder represents') || str_contains($o, 'intermediary needs');
+        $asked = [];
+
+        foreach (range(1, 12) as $press) {
+            $quiz = $this->postJson("/learn/lessons/{$lesson->id}/ask", ['question' => 'IABS form license holder intermediary consent', 'mode' => 'quiz'])->assertOk()->json('quiz');
+            $wrong = array_diff_key($quiz['options'], [$quiz['correct'] => true]);
+            expect($fromLesson($quiz['options'][$quiz['correct']]))->toBeTrue()
+                ->and(array_filter($wrong, $fromLesson))->toBe([]);
+            $asked[$quiz['options'][$quiz['correct']]] = true;
+        }
+
+        expect(count($asked))->toBeGreaterThan(1);
     });
 
     it('says when the course doesn\'t cover it, and never answers from another course', function () {

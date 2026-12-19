@@ -53,7 +53,7 @@ final readonly class DemoAgentMonth
         $this->openHouses($james, $today);
         $this->referrals($james);
         $this->farm->add($james, ['name' => 'Cinco Ranch', 'city' => 'Katy', 'postal_code' => '77494', 'tag' => 'Katy', 'mailing_address' => '23501 Cinco Ranch Blvd, Suite 120, Katy, TX 77494']);
-        $this->farm->add($james, ['name' => 'Cypress Creek Lakes', 'city' => 'Cypress', 'postal_code' => '77433', 'tag' => 'Cypress', 'mailing_address' => '23501 Cinco Ranch Blvd, Suite 120, Katy, TX 77494']);
+        $this->farm->add($james, ['name' => 'Cross Creek Ranch', 'city' => 'Fulshear', 'postal_code' => '77441', 'tag' => 'Fulshear', 'mailing_address' => '23501 Cinco Ranch Blvd, Suite 120, Katy, TX 77494']);
         $this->pod($james, $today);
         $this->feedback($james);
     }
