@@ -62,7 +62,9 @@ describe('Agents in my areas (B16.1)', () => {
             agent_id: 11,
             message: 'Happy to help.',
         });
-        expect(toast.success).toHaveBeenCalledWith('James M. has your request.');
+        expect(toast.success).toHaveBeenCalledWith(
+            'James M. has your request.',
+        );
         expect(
             await screen.findByText(/4 of 5 requests used this month/),
         ).toBeInTheDocument();

@@ -111,7 +111,11 @@ export default function Dashboard({
         files: number;
     } | null;
     /** Members, CE behind and coming events (association admins). */
-    associationToday?: { active: number; behind: number; events: number } | null;
+    associationToday?: {
+        active: number;
+        behind: number;
+        events: number;
+    } | null;
 }) {
     const { t } = useTranslation();
     const { auth, sessions, messages } = usePage().props;

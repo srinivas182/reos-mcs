@@ -49,8 +49,7 @@ export function BookingRow({
             <div className="flex flex-wrap gap-2">
                 {/* Join opens 10 minutes before the start, like the session itself (S23.13, B289). */}
                 {booking.status === 'confirmed' && booking.session ? (
-                    Date.parse(booking.starts_at) - Date.now() >
-                    10 * 60_000 ? (
+                    Date.parse(booking.starts_at) - Date.now() > 10 * 60_000 ? (
                         <p className="flex min-h-12 items-center text-sm text-muted-foreground">
                             {t('bookings.joinOpens')}
                         </p>

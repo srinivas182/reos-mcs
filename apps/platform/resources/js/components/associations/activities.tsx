@@ -236,7 +236,7 @@ export function EventsPanel({
                     {field(
                         'starts_at',
                         // Entered on this device's clock, so the field names it (S23.13, B302, B308).
-                    `${t('associations.events.startsAt')} (${zoneName(browserZone(), i18n.language)})`,
+                        `${t('associations.events.startsAt')} (${zoneName(browserZone(), i18n.language)})`,
                         'datetime-local',
                     )}
                     {field(

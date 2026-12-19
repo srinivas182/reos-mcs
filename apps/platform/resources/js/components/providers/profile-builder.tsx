@@ -540,10 +540,7 @@ export function ProfileBuilder({
                 {builder.published_at ? (
                     <p className="text-base text-muted-foreground">
                         {t('providers.profile.lastPublished', {
-                            date: dateTime(
-                                builder.published_at,
-                                i18n.language,
-                            ),
+                            date: dateTime(builder.published_at, i18n.language),
                         })}
                     </p>
                 ) : null}

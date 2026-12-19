@@ -225,8 +225,7 @@ export default function IntegrationsIndex({ integrations }: Props) {
                                                         />
                                                         {/* What people see when it differs: no connector yet, or switched off (S23.13, B278, B320). */}
                                                         {c.shown &&
-                                                        c.shown !==
-                                                            c.status ? (
+                                                        c.shown !== c.status ? (
                                                             <span className="block text-sm text-muted-foreground">
                                                                 {c.shown ===
                                                                 'coming_soon'

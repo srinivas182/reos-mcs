@@ -145,7 +145,9 @@ describe('Association members (A18.1a)', () => {
         // It asks once more before emailing everyone (S23.13, B313).
         expect(api.postJson).not.toHaveBeenCalled();
         expect(screen.getByText(/^Email \d+ members? who/)).toBeInTheDocument();
-        await userEvent.click(screen.getByRole('button', { name: 'Yes, send' }));
+        await userEvent.click(
+            screen.getByRole('button', { name: 'Yes, send' }),
+        );
         expect(api.postJson).toHaveBeenCalledWith('/n', {});
         await userEvent.click(
             screen.getByRole('button', { name: 'Nudge Elena Torres' }),
