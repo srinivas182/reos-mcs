@@ -44,7 +44,7 @@ describe('platform overview (screen 58)', function () {
             ->where('overview.health.ok', true)
             ->has('overview.traffic', 24)
             ->where('overview.traffic', fn ($traffic) => collect($traffic)->sum('requests') === 21 && collect($traffic)->sum('errors') === 1)
-            ->where('overview.online', 1)
+            ->where('overview.online', 2) // James, and the super admin using RealPod now (S23.12, B260)
             ->has('overview.queues.waiting', 6)
             ->has('overview.cells', 1));
 
