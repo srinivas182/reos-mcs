@@ -70,6 +70,10 @@ final readonly class WeeklyReports
             $perDay[$day] = ($perDay[$day] ?? 0) + min(self::TEST_CAP_SECONDS, (int) $test->started_at->diffInSeconds($test->submitted_at));
             $questions += count($test->answers ?? []);
         }
+        // Answers saved in a drill or test not finished yet still count as answered (S23.15, B329).
+        foreach (TestAttempt::query()->where('user_id', $user->id)->whereNull('submitted_at')->whereBetween('started_at', $utc)->get(['answers']) as $open) {
+            $questions += count($open->answers ?? []);
+        }
         foreach (SpeedRound::query()->where('user_id', $user->id)->whereNotNull('finished_at')->whereBetween('finished_at', $utc)->get(['finished_at', 'answered']) as $round) {
             $day = CarbonImmutable::parse($round->finished_at)->setTimezone(StudyPlans::TIMEZONE)->toDateString();
             $perDay[$day] = ($perDay[$day] ?? 0) + SpeedRounds::SECONDS;

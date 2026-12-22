@@ -112,7 +112,8 @@ final readonly class CandidateToday
     /** @return array{lesson_id: int, title: string, course: string, position: int}|null */
     private function continue(User $user, StudyPlan $plan): ?array
     {
-        $progress = LessonProgress::query()->where('user_id', $user->id)->whereNull('completed_at')->latest('updated_at')->with('lesson.course')->get()
+        // Not a lesson whose time is already all counted (S23.15, B327).
+        $progress = LessonProgress::query()->where('user_id', $user->id)->whereNull('completed_at')->whereColumn('counted_seconds', '<', 'required_seconds')->latest('updated_at')->with('lesson.course')->get()
             ->first(fn (LessonProgress $p): bool => $this->learning->find($user, $p->lesson_id) !== null && $this->learning->canOpen($user, $p->lesson));
 
         if ($progress !== null) {

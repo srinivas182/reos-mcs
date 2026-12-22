@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Notifications;
 
 use App\Models\MentorAssignment;
+use App\Models\SessionBooking;
 use App\Notifications\Centre\CentreNotification;
 use App\Notifications\Centre\NotificationKind;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -24,7 +25,10 @@ final class MentorAssigned extends CentreNotification
     {
         $name = (string) ($this->forMentor ? $this->assignment->agent->name : $this->assignment->mentor->name);
         $title = __($this->forMentor ? 'mentoring.notify.newMentee' : 'mentoring.notify.assigned', ['name' => $name]);
-        $body = __($this->forMentor ? 'mentoring.notify.newMenteeBody' : 'mentoring.notify.assignedBody', ['name' => $name]);
+        // Don't suggest a first session to people who already have one (S23.15, B363).
+        $met = SessionBooking::query()->where('instructor_id', $this->assignment->mentor_id)->where('student_id', $this->assignment->agent_id)
+            ->whereIn('status', ['held', 'confirmed', 'completed'])->exists();
+        $body = __($this->forMentor ? ($met ? 'mentoring.notify.newMenteeMet' : 'mentoring.notify.newMenteeBody') : ($met ? 'mentoring.notify.assignedMet' : 'mentoring.notify.assignedBody'), ['name' => $name]);
 
         return ['title' => is_string($title) ? $title : '', 'body' => is_string($body) ? $body : null, 'url' => url($this->forMentor ? '/bookings' : '/mentors')];
     }

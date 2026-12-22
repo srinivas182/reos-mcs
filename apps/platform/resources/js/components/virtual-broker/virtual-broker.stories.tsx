@@ -165,7 +165,7 @@ export const Knowledge: StoryObj<typeof PolicyKnowledge> = {
         await expect(
             canvas.getByText('1 conflict with TREC rules'),
         ).toBeInTheDocument();
-        await userEvent.click(canvas.getByRole('button', { name: 'Remove' }));
+        await userEvent.click(canvas.getByRole('button', { name: /^Remove/ }));
         await expect(args.onRemoveFaq).toHaveBeenCalledWith(4);
         await userEvent.selectOptions(
             canvas.getByLabelText('Escalations go to'),

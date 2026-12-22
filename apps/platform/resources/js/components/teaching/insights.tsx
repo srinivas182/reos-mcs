@@ -1,3 +1,4 @@
+import { Link } from '@inertiajs/react';
 import { ChartColumn } from 'lucide-react';
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -6,6 +7,7 @@ import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { lesson as lessonRoute } from '@/routes/learn';
 import type { Insights, NudgeValues, TopicRow } from './types';
 
 const card = 'space-y-4 rounded-reos-lg border border-border bg-card p-5';
@@ -69,11 +71,26 @@ export function InsightsView({
                                         })}
                                     </p>
                                     <p className="text-body">
-                                        {topic.lesson
-                                            ? t('teaching.insights.lesson', {
-                                                  lesson: topic.lesson.title,
-                                              })
-                                            : t('teaching.insights.noLesson')}
+                                        {/* The lesson opens from here (S23.15, B352). */}
+                                        {topic.lesson ? (
+                                            <>
+                                                {t(
+                                                    'teaching.insights.lessonLabel',
+                                                )}{' '}
+                                                <Link
+                                                    href={
+                                                        lessonRoute(
+                                                            topic.lesson.id,
+                                                        ).url
+                                                    }
+                                                    className="font-medium text-primary underline underline-offset-4"
+                                                >
+                                                    {topic.lesson.title}
+                                                </Link>
+                                            </>
+                                        ) : (
+                                            t('teaching.insights.noLesson')
+                                        )}
                                     </p>
                                 </div>
                                 {open === topic.topic ? null : sent.includes(

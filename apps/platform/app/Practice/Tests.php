@@ -422,7 +422,9 @@ final readonly class Tests
                 'id' => $id, 'n' => $n + 1 - $this->sectionStart($attempt, $n), 'topic' => $question->topic->value, 'portion' => ExamFormats::portionOf($question->topic, $question->portion),
                 'prompt' => $text['question'], 'options' => $text['options'], 'choice' => $choice, 'right' => $question->correct_option,
                 'correct' => $choice === $question->correct_option, 'scored' => ! in_array($id, $unscored, true), 'explanation' => $text['explanation'], 'source' => $question->source,
-                'lesson' => is_numeric($lesson) ? ['id' => (int) $lesson, 'seconds' => null] : null,
+                // The same lesson to rewatch as during the quiz, for a wrong answer (S23.15, B330).
+                'lesson' => is_numeric($lesson) ? ['id' => (int) $lesson, 'seconds' => null]
+                    : ($choice !== null && $choice !== $question->correct_option ? $this->lessonFor($question, $text['question'], $attempt->state_code, $language) : null),
                 // A math question opens its kind in the math lab (A9.2c).
                 'math' => MathLab::kindFor($question),
             ];
@@ -657,6 +659,10 @@ final readonly class Tests
             return is_string($title) ? ['id' => (int) $from, 'title' => $title, 'seconds' => null] : null;
         }
 
+        // The right answer names the idea too: "a broker who represents both sides is…" is
+        // about intermediaries because the answer says so (S23.15, B146).
+        $answer = $question->in('en')['options'][$question->correct_option] ?? '';
+        $prompt = trim($prompt.' '.$answer);
         $hits = $this->knowledge->search(KnowledgeSearch::anyOf($prompt, $question->topic->value === 'math' ? null : $question->topic->value), [$state ?? 'TX'], $language, 8);
 
         // Only a lesson that teaches the question's own idea: it shares a
@@ -683,7 +689,8 @@ final readonly class Tests
             }
         }
 
-        return $best === null ? null : ['id' => $best->lessonId, 'title' => $best->lessonTitle, 'seconds' => $best->seconds];
+        // A passage in the first few seconds is the lesson's start: no ?t= for it (S23.15, B146).
+        return $best === null ? null : ['id' => $best->lessonId, 'title' => $best->lessonTitle, 'seconds' => ($best->seconds ?? 0) > 5 ? $best->seconds : null];
     }
 
     /**

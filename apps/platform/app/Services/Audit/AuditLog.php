@@ -38,7 +38,9 @@ final readonly class AuditLog
      */
     public function page(array $filters, int $perPage = 50): CursorPaginator
     {
-        return $this->tenancy->asPlatform(fn (): CursorPaginator => $this->query($filters)->cursorPaginate($perPage)->withQueryString());
+        return $this->tenancy->asPlatform(fn (): CursorPaginator => $this->query($filters)
+            // Newest first by when it happened; backdated entries sit in their place (S23.15, B375).
+            ->orderByDesc('created_at')->orderByDesc('id')->cursorPaginate($perPage)->withQueryString());
     }
 
     /**
@@ -73,8 +75,7 @@ final readonly class AuditLog
                 $match->whereRaw('lower(action) like ?', [$like])
                     ->orWhereRaw('lower(ip_address) like ?', [$like])
                     ->orWhereHas('actor', static fn (Builder $actor) => $actor->whereRaw('lower(name) like ?', [$like])->orWhereRaw('lower(email) like ?', [$like]));
-            }))
-            ->orderByDesc('id');
+            }));
     }
 
     /**

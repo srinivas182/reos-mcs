@@ -135,8 +135,12 @@ export default function Announcements({
     const [busy, setBusy] = useState(false);
     const date = (iso: string) =>
         new Date(iso).toLocaleString(i18n.language, {
-            dateStyle: 'medium',
-            timeStyle: 'short',
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric',
+            hour: 'numeric',
+            minute: '2-digit',
+            timeZoneName: 'short',
         });
 
     const submit = () =>

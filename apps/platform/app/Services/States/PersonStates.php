@@ -72,7 +72,7 @@ final readonly class PersonStates
     /**
      * For the switcher: each live state, with the current one marked.
      *
-     * @return array{current: array{code: string, name: string}, options: list<array{code: string, name: string}>}
+     * @return array{current: array{code: string, name: string}, options: list<array{code: string, name: string}>, soon: list<array{code: string, name: string}>}
      */
     public function switcher(User $user): array
     {
@@ -81,9 +81,16 @@ final readonly class PersonStates
         $names = State::query()->whereIn('code', $codes)->pluck('name', 'code')->all();
         $name = static fn (string $code): string => is_string($names[$code] ?? null) ? $names[$code] : $code;
 
+        // Licensed states RealPod hasn't opened yet, so the chip can say why they're missing (S23.15, Usha).
+        $held = Licence::query()->where('user_id', $user->id)->where('status', '!=', LicenceStatus::Rejected->value)->pluck('state_code')->filter(static fn (mixed $c): bool => is_string($c))->unique()->values()->all();
+        $soon = State::query()->whereIn('code', array_values(array_diff($held, $codes)))->where('status', '!=', StateStatus::Live)->orderBy('name')->get(['code', 'name'])
+            ->map(static fn (State $s): array => ['code' => $s->code, 'name' => $s->name])->values()->all();
+        $soon = array_values($soon);
+
         return [
             'current' => ['code' => $current, 'name' => $name($current)],
             'options' => array_map(static fn (string $code): array => ['code' => $code, 'name' => $name($code)], $codes),
+            'soon' => $soon,
         ];
     }
 

@@ -173,6 +173,9 @@ describe('the audit log (screen 71)', function () {
         asComplianceAdmin($this, $ops)->get('/admin/compliance?from='.now()->subDays(2)->toDateString())->assertInertia(fn (Assert $page) => $page
             ->where('audit.rows', fn ($rows) => collect($rows)->doesntContain('action', 'state.status_changed'))
             ->where('audit.rows.0.before', 'active'));
+        // Newest first by when it happened: the backdated entry is last, though written last (S23.15, B375).
+        asComplianceAdmin($this, $ops)->get('/admin/compliance')->assertInertia(fn (Assert $page) => $page
+            ->where('audit.rows', fn ($rows) => collect($rows)->last()['action'] === 'state.status_changed'));
         asComplianceAdmin($this, $ops)->get('/admin/compliance?group=nope')->assertSessionHasErrors('group');
     });
 

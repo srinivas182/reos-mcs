@@ -47,8 +47,12 @@ export function CheckStatus({
     }
 
     const time = new Intl.DateTimeFormat(i18n.language, {
-        dateStyle: 'medium',
-        timeStyle: 'short',
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+        timeZoneName: 'short',
     }).format(new Date(check.created_at));
 
     return (

@@ -17,11 +17,14 @@ export function SaveFlashcard({
     front,
     back,
     questionId,
+    label,
 }: {
     source: 'checkin' | 'ask' | 'review';
     front: string;
     back: string;
     questionId?: number;
+    /** A name for screen readers when the page has several (S23.15, B330). */
+    label?: string;
 }) {
     const { t } = useTranslation();
     // Flashcards are a candidate's practice page (S23.8, B152).
@@ -71,6 +74,7 @@ export function SaveFlashcard({
                 type="button"
                 variant="outline"
                 disabled={state === 'saving'}
+                aria-label={label}
                 onClick={() => void save()}
             >
                 <BookmarkPlus aria-hidden />

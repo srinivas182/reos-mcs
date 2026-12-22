@@ -8,6 +8,7 @@ use App\Catalogue\CatalogueStatus;
 use App\Catalogue\LibraryGroup;
 use App\Connections\ConnectorRegistry;
 use App\Integrations\IntegrationDefinition;
+use App\Services\Catalogue\IntegrationCatalogue;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Lang;
@@ -52,7 +53,8 @@ final class CatalogueItemResource extends JsonResource
              *
              * @var 'connect'|'join_beta'|'notify'|'ask_broker'|'none'
              */
-            'action' => $item['action'],
+            // A tool set up on its own page (QuickBooks) has nothing to do here.
+            'action' => $item['action'] === IntegrationCatalogue::ACTION_OPEN ? IntegrationCatalogue::ACTION_NONE : $item['action'],
             /** They tapped "Notify me", "Join beta" or "Ask my broker". */
             'interested' => (bool) $item['interested'],
             /** Retired tools: the last day they work (YYYY-MM-DD). */

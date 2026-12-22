@@ -222,8 +222,12 @@ export default function StudioPage({
                     : draft.when === 'later' && data.scheduled_at
                       ? t('social.compose.scheduled', {
                             date: new Intl.DateTimeFormat(i18n.language, {
-                                dateStyle: 'medium',
-                                timeStyle: 'short',
+                                month: 'short',
+                                day: 'numeric',
+                                year: 'numeric',
+                                hour: 'numeric',
+                                minute: '2-digit',
+                                timeZoneName: 'short',
                             }).format(new Date(data.scheduled_at)),
                         })
                       : t('social.compose.saved'),
@@ -326,7 +330,13 @@ export default function StudioPage({
                         onUse={(caption, media) => {
                             setStudioListing(generation.listing);
                             // Say where it went, and go there (S23.13, Usha 18).
-                            toast.success(t('studio.maker.added'));
+                            toast.success(
+                                media.length > 1
+                                    ? t('studio.maker.addedCarousel', {
+                                          count: media.length,
+                                      })
+                                    : t('studio.maker.added'),
+                            );
                             requestAnimationFrame(() =>
                                 document
                                     .getElementById('studio-composer')

@@ -149,9 +149,12 @@ export function CoachPanel({ coach }: { coach: Coach }) {
                                 <div className="min-w-0">
                                     <p className="font-medium">{name}</p>
                                     <p className="text-sm text-muted-foreground">
-                                        {t(
-                                            `practice.coach.why.${item.why as 'map'}`,
-                                        )}
+                                        {/* A topic plan says what it is, not the drill's reason (S23.15, B331). */}
+                                        {item.mode === 'fix'
+                                            ? t('practice.fix.description')
+                                            : t(
+                                                  `practice.coach.why.${item.why as 'map'}`,
+                                              )}
                                     </p>
                                 </div>
                                 {item.mode === 'readiness' ? (

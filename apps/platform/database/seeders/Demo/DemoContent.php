@@ -85,6 +85,9 @@ final readonly class DemoContent
             'Use the TREC third party financing addendum when the buyer needs a loan, and the seller’s disclosure notice for most resales. '
             .'Changes after signing go on the amendment form, signed by both parties. '
             .'Put every key date in the deal: effective date, option period end, financing deadline, survey, title commitment and closing.');
+        // In a module, so the course page shows them as the catalog counts them (S23.15, B356).
+        $module = CourseModule::query()->firstOrCreate(['course_id' => $contracts->id, 'title' => 'The resale contract'], ['position' => 1]);
+        Lesson::query()->where('course_id', $contracts->id)->whereNull('course_module_id')->update(['course_module_id' => $module->id]);
         // Expires in 25 days: on the school dashboard's "Needs attention".
         $this->approval($contracts, Delivery::SelfPaced, 'TREC CE 30117', CourseApproval::APPROVED, '2024-12-15', now()->addDays(25)->toDateString());
 

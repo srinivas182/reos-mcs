@@ -195,7 +195,7 @@ export function ScheduleForm({
                 {field(
                     'starts_at',
                     // Entered on this device's clock, so the field names it (S23.13, B302, B308).
-                    `${t('communities.sessions.startsAt')} (${zoneName(browserZone(), i18n.language)})`,
+                    `${t('communities.sessions.startsAt')} · ${zoneName(browserZone(), i18n.language)}`,
                     'datetime-local',
                 )}
                 {field('minutes', t('communities.sessions.minutes'), 'number')}

@@ -78,10 +78,15 @@ export function FixList({
                     />
                     <Stat
                         label={t('problems.board.ease')}
-                        value={t('problems.board.easeValue', {
-                            fixed: summary.ease.fixed,
-                            total: summary.ease.total,
-                        })}
+                        value={
+                            // Nothing reported yet reads "None reported", not "0 of 0" (S23.15, B379).
+                            summary.ease.total === 0
+                                ? t('problems.board.easeNone')
+                                : t('problems.board.easeValue', {
+                                      fixed: summary.ease.fixed,
+                                      total: summary.ease.total,
+                                  })
+                        }
                     />
                     <Stat
                         label={t('problems.board.open')}

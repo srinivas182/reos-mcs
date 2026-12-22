@@ -131,17 +131,25 @@ export function TrecRoster({
                                     data: {
                                         saved: number;
                                         refused: string[];
+                                        unreadable?: string[];
                                         roster: TrecRosterData;
                                     };
                                 }>(routes.contacts, { lines })
                             ).data;
+                            const unreadable = r.unreadable ?? [];
                             setRoster(r.roster);
-                            setLines('');
+                            // Lines that weren't saved stay in the box to fix (S23.15, Usha bug 11).
+                            setLines([...unreadable, ...r.refused].join('\n'));
                             setNote(
                                 [
                                     t('brokerage.roster.saved', {
                                         count: r.saved,
                                     }),
+                                    unreadable.length > 0
+                                        ? t('brokerage.roster.unreadable', {
+                                              lines: unreadable.join('; '),
+                                          })
+                                        : null,
                                     r.refused.length > 0
                                         ? t('brokerage.roster.refused', {
                                               lines: r.refused.join('; '),

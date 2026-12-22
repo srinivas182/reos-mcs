@@ -75,7 +75,7 @@ export type ReviewRow = {
 };
 
 /** The mentor's workspace (A13.1b). */
-export type Signal = 'quiet' | 'first_session' | 'behind' | 'ok';
+export type Signal = 'not_active' | 'quiet' | 'first_session' | 'behind' | 'ok';
 
 export type MenteeRow = {
     id: number;

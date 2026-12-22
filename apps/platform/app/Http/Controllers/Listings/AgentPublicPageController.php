@@ -7,8 +7,11 @@ namespace App\Http\Controllers\Listings;
 use App\Http\Controllers\Controller;
 use App\Mls\AgentCards;
 use App\Mls\AgentPages;
+use App\Models\User;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
 
 /**
  * An agent's public page (B10.2b) and digital card (B14.1, ADR 0064): open
@@ -18,14 +21,20 @@ use Illuminate\Http\Response;
  */
 final class AgentPublicPageController extends Controller
 {
-    public function show(string $handle, AgentPages $pages, AgentCards $cards): View
+    public function show(string $handle, Request $request, AgentPages $pages, AgentCards $cards): View|SymfonyResponse
     {
         $page = $pages->public($handle);
+        // Not published yet: the broker approving it may preview it, never indexed (S23.15, Usha 8).
+        $viewer = $request->user();
+        $preview = $page === null && $viewer instanceof User && $pages->canPreview($viewer, $handle);
+        $page ??= $preview ? $pages->public($handle, true) : null;
         abort_if($page === null, 404);
         $faqs = $cards->faqs($page);
         app()->setLocale($page['language']);
 
-        return view('public.agent', ['page' => $page, 'faqs' => $faqs, 'schema' => $cards->schema($page, $faqs)]);
+        $view = view('public.agent', ['page' => $page, 'faqs' => $faqs, 'schema' => $cards->schema($page, $faqs)]);
+
+        return $preview ? response($view)->header('X-Robots-Tag', 'noindex, nofollow')->header('Cache-Control', 'private, no-store') : $view;
     }
 
     public function card(string $handle, AgentPages $pages, AgentCards $cards): View

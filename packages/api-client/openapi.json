@@ -10424,6 +10424,113 @@
                                                         ]
                                                     }
                                                 },
+                                                "me": {
+                                                    "type": [
+                                                        "object",
+                                                        "null"
+                                                    ],
+                                                    "properties": {
+                                                        "id": {
+                                                            "type": "integer"
+                                                        },
+                                                        "name": {
+                                                            "type": "string"
+                                                        },
+                                                        "team": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "licence": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "status": {
+                                                            "type": "string",
+                                                            "enum": [
+                                                                "done",
+                                                                "on_track",
+                                                                "due",
+                                                                "behind",
+                                                                "overdue",
+                                                                "no_licence"
+                                                            ]
+                                                        },
+                                                        "due_on": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "days_left": {
+                                                            "type": [
+                                                                "integer",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "hours_required": {
+                                                            "type": "number"
+                                                        },
+                                                        "hours_done": {
+                                                            "type": "number"
+                                                        },
+                                                        "hours_left": {
+                                                            "type": "number"
+                                                        },
+                                                        "sae": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "reminded_at": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "assignments": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "course": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "due_on": {
+                                                                        "type": [
+                                                                            "string",
+                                                                            "null"
+                                                                        ]
+                                                                    },
+                                                                    "done": {
+                                                                        "type": "boolean"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "course",
+                                                                    "due_on",
+                                                                    "done"
+                                                                ]
+                                                            }
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "id",
+                                                        "name",
+                                                        "team",
+                                                        "licence",
+                                                        "status",
+                                                        "due_on",
+                                                        "days_left",
+                                                        "hours_required",
+                                                        "hours_done",
+                                                        "hours_left",
+                                                        "sae",
+                                                        "reminded_at",
+                                                        "assignments"
+                                                    ]
+                                                },
                                                 "courses": {
                                                     "type": "array",
                                                     "items": {
@@ -10460,6 +10567,7 @@
                                                 "team",
                                                 "counts",
                                                 "rows",
+                                                "me",
                                                 "courses"
                                             ]
                                         }
@@ -10647,6 +10755,113 @@
                                                                 ]
                                                             }
                                                         },
+                                                        "me": {
+                                                            "type": [
+                                                                "object",
+                                                                "null"
+                                                            ],
+                                                            "properties": {
+                                                                "id": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "name": {
+                                                                    "type": "string"
+                                                                },
+                                                                "team": {
+                                                                    "type": [
+                                                                        "string",
+                                                                        "null"
+                                                                    ]
+                                                                },
+                                                                "licence": {
+                                                                    "type": [
+                                                                        "string",
+                                                                        "null"
+                                                                    ]
+                                                                },
+                                                                "status": {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "done",
+                                                                        "on_track",
+                                                                        "due",
+                                                                        "behind",
+                                                                        "overdue",
+                                                                        "no_licence"
+                                                                    ]
+                                                                },
+                                                                "due_on": {
+                                                                    "type": [
+                                                                        "string",
+                                                                        "null"
+                                                                    ]
+                                                                },
+                                                                "days_left": {
+                                                                    "type": [
+                                                                        "integer",
+                                                                        "null"
+                                                                    ]
+                                                                },
+                                                                "hours_required": {
+                                                                    "type": "number"
+                                                                },
+                                                                "hours_done": {
+                                                                    "type": "number"
+                                                                },
+                                                                "hours_left": {
+                                                                    "type": "number"
+                                                                },
+                                                                "sae": {
+                                                                    "type": "boolean"
+                                                                },
+                                                                "reminded_at": {
+                                                                    "type": [
+                                                                        "string",
+                                                                        "null"
+                                                                    ]
+                                                                },
+                                                                "assignments": {
+                                                                    "type": "array",
+                                                                    "items": {
+                                                                        "type": "object",
+                                                                        "properties": {
+                                                                            "course": {
+                                                                                "type": "string"
+                                                                            },
+                                                                            "due_on": {
+                                                                                "type": [
+                                                                                    "string",
+                                                                                    "null"
+                                                                                ]
+                                                                            },
+                                                                            "done": {
+                                                                                "type": "boolean"
+                                                                            }
+                                                                        },
+                                                                        "required": [
+                                                                            "course",
+                                                                            "due_on",
+                                                                            "done"
+                                                                        ]
+                                                                    }
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "id",
+                                                                "name",
+                                                                "team",
+                                                                "licence",
+                                                                "status",
+                                                                "due_on",
+                                                                "days_left",
+                                                                "hours_required",
+                                                                "hours_done",
+                                                                "hours_left",
+                                                                "sae",
+                                                                "reminded_at",
+                                                                "assignments"
+                                                            ]
+                                                        },
                                                         "courses": {
                                                             "type": "array",
                                                             "items": {
@@ -10683,6 +10898,7 @@
                                                         "team",
                                                         "counts",
                                                         "rows",
+                                                        "me",
                                                         "courses"
                                                     ]
                                                 }
@@ -10906,6 +11122,113 @@
                                                                 ]
                                                             }
                                                         },
+                                                        "me": {
+                                                            "type": [
+                                                                "object",
+                                                                "null"
+                                                            ],
+                                                            "properties": {
+                                                                "id": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "name": {
+                                                                    "type": "string"
+                                                                },
+                                                                "team": {
+                                                                    "type": [
+                                                                        "string",
+                                                                        "null"
+                                                                    ]
+                                                                },
+                                                                "licence": {
+                                                                    "type": [
+                                                                        "string",
+                                                                        "null"
+                                                                    ]
+                                                                },
+                                                                "status": {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "done",
+                                                                        "on_track",
+                                                                        "due",
+                                                                        "behind",
+                                                                        "overdue",
+                                                                        "no_licence"
+                                                                    ]
+                                                                },
+                                                                "due_on": {
+                                                                    "type": [
+                                                                        "string",
+                                                                        "null"
+                                                                    ]
+                                                                },
+                                                                "days_left": {
+                                                                    "type": [
+                                                                        "integer",
+                                                                        "null"
+                                                                    ]
+                                                                },
+                                                                "hours_required": {
+                                                                    "type": "number"
+                                                                },
+                                                                "hours_done": {
+                                                                    "type": "number"
+                                                                },
+                                                                "hours_left": {
+                                                                    "type": "number"
+                                                                },
+                                                                "sae": {
+                                                                    "type": "boolean"
+                                                                },
+                                                                "reminded_at": {
+                                                                    "type": [
+                                                                        "string",
+                                                                        "null"
+                                                                    ]
+                                                                },
+                                                                "assignments": {
+                                                                    "type": "array",
+                                                                    "items": {
+                                                                        "type": "object",
+                                                                        "properties": {
+                                                                            "course": {
+                                                                                "type": "string"
+                                                                            },
+                                                                            "due_on": {
+                                                                                "type": [
+                                                                                    "string",
+                                                                                    "null"
+                                                                                ]
+                                                                            },
+                                                                            "done": {
+                                                                                "type": "boolean"
+                                                                            }
+                                                                        },
+                                                                        "required": [
+                                                                            "course",
+                                                                            "due_on",
+                                                                            "done"
+                                                                        ]
+                                                                    }
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "id",
+                                                                "name",
+                                                                "team",
+                                                                "licence",
+                                                                "status",
+                                                                "due_on",
+                                                                "days_left",
+                                                                "hours_required",
+                                                                "hours_done",
+                                                                "hours_left",
+                                                                "sae",
+                                                                "reminded_at",
+                                                                "assignments"
+                                                            ]
+                                                        },
                                                         "courses": {
                                                             "type": "array",
                                                             "items": {
@@ -10942,6 +11265,7 @@
                                                         "team",
                                                         "counts",
                                                         "rows",
+                                                        "me",
                                                         "courses"
                                                     ]
                                                 }
@@ -29466,11 +29790,30 @@
                                                     "name"
                                                 ]
                                             }
+                                        },
+                                        "soon": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "code": {
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "code",
+                                                    "name"
+                                                ]
+                                            }
                                         }
                                     },
                                     "required": [
                                         "current",
-                                        "options"
+                                        "options",
+                                        "soon"
                                     ]
                                 }
                             }
@@ -29539,11 +29882,30 @@
                                                     "name"
                                                 ]
                                             }
+                                        },
+                                        "soon": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "code": {
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "code",
+                                                    "name"
+                                                ]
+                                            }
                                         }
                                     },
                                     "required": [
                                         "current",
-                                        "options"
+                                        "options",
+                                        "soon"
                                     ]
                                 }
                             }
@@ -42151,6 +42513,7 @@
                                                             "signal": {
                                                                 "type": "string",
                                                                 "enum": [
+                                                                    "not_active",
                                                                     "quiet",
                                                                     "first_session",
                                                                     "behind",
@@ -42371,6 +42734,7 @@
                                                     "signal": {
                                                         "type": "string",
                                                         "enum": [
+                                                            "not_active",
                                                             "quiet",
                                                             "first_session",
                                                             "behind",
@@ -42465,6 +42829,7 @@
                                                         "signal": {
                                                             "type": "string",
                                                             "enum": [
+                                                                "not_active",
                                                                 "quiet",
                                                                 "first_session",
                                                                 "behind",
@@ -65641,12 +66006,19 @@
                                                                         "items": {
                                                                             "type": "string"
                                                                         }
+                                                                    },
+                                                                    "last_active": {
+                                                                        "type": [
+                                                                            "string",
+                                                                            "null"
+                                                                        ]
                                                                     }
                                                                 },
                                                                 "required": [
                                                                     "id",
                                                                     "name",
-                                                                    "signals"
+                                                                    "signals",
+                                                                    "last_active"
                                                                 ]
                                                             }
                                                         }
@@ -68800,6 +69172,12 @@
                                                         "type": "string"
                                                     }
                                                 },
+                                                "unreadable": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    }
+                                                },
                                                 "roster": {
                                                     "type": "object",
                                                     "properties": {
@@ -68898,6 +69276,7 @@
                                             "required": [
                                                 "saved",
                                                 "refused",
+                                                "unreadable",
                                                 "roster"
                                             ]
                                         }

@@ -179,7 +179,8 @@ describe('requests to connect (B16.1)', function () {
 
 // S23.13, B298: an agent whose license expired isn't listed, and so can't be asked.
 it('leaves out agents whose license has expired', function () {
-    Licence::query()->where('user_id', $this->omar->id)->update(['status' => LicenceStatus::Expired]);
+    // Still marked Active, but its expiry date has passed (S23.15, B298 retest).
+    Licence::query()->where('user_id', $this->omar->id)->update(['status' => LicenceStatus::Active, 'expires_on' => now()->subDays(12)->toDateString()]);
 
     $this->actingAs($this->maya)->get('/provider/agents')->assertOk()->assertInertia(fn (Assert $page) => $page
         ->has('view.agents', 5)->where('view.agents', fn ($agents): bool => ! collect($agents)->pluck('name')->contains('Omar H.')));

@@ -19,7 +19,7 @@ final class CurrentStateController extends Controller
     /**
      * Your states.
      *
-     * @return array{current: array{code: string, name: string}, options: list<array{code: string, name: string}>}
+     * @return array{current: array{code: string, name: string}, options: list<array{code: string, name: string}>, soon: list<array{code: string, name: string}>}
      */
     public function show(#[CurrentUser] User $user, PersonStates $states): array
     {
@@ -29,7 +29,7 @@ final class CurrentStateController extends Controller
     /**
      * Switch state.
      *
-     * @return array{current: array{code: string, name: string}, options: list<array{code: string, name: string}>}
+     * @return array{current: array{code: string, name: string}, options: list<array{code: string, name: string}>, soon: list<array{code: string, name: string}>}
      */
     public function update(ChooseStateRequest $request, #[CurrentUser] User $user, PersonStates $states): array
     {

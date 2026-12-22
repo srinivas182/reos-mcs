@@ -50,7 +50,7 @@ final class SimulatedInstructor
                 continue;
             }
             foreach (preg_split('/(?<=[.!?])\s+/u', trim((string) preg_replace('/\s+/u', ' ', $passage['text']))) ?: [] as $line) {
-                if (mb_strlen($line) >= 20 && ! in_array($line, $lines, true) && preg_match('/^\s*(welcome|hi|hello|bienvenid|hola)\b/iu', $line) !== 1) {
+                if (mb_strlen($line) >= 20 && ! in_array($line, $lines, true) && preg_match('/^\s*(welcome|hi|hello|bienvenid|hola|next|up next|coming up|siguiente|a continuación)\b/iu', $line) !== 1) {
                     $lines[] = $line;
                 }
             }

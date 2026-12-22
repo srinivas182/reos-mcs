@@ -320,6 +320,29 @@ final readonly class InstructorInsights
             }
         }
 
+        // The most-missed question's own lesson, when one of these courses' lessons is named
+        // for what it asks: Texas rules' intermediary question is 6.3 (S23.15, B352).
+        $top = collect($ranked)->map(static fn (int $id): ?QuizQuestion => $questions->get($id))
+            ->first(static fn (?QuizQuestion $q): bool => $q instanceof QuizQuestion && $q->topic->value === $topic);
+
+        if ($top instanceof QuizQuestion) {
+            // A lesson whose title names what the question asks about ("intermediary").
+            $asked = mb_strtolower($top->in('en')['question']);
+            // A word that belongs to another topic ("disclosure" for a finance question) doesn't count;
+            // Texas rules cover every topic, so any word counts for them.
+            $others = $topic === 'state_rules' ? [] : array_merge(...array_values(array_diff_key(self::TERMS, [$topic => true])));
+            $named = $lessons->map(static function (Lesson $lesson) use ($asked, $others): array {
+                $words = array_filter(preg_split('/[^\p{L}]+/u', mb_strtolower($lesson->title)) ?: [], static fn (string $w): bool => mb_strlen($w) >= 6
+                    && array_filter($others, static fn (string $term): bool => str_starts_with($w, $term) || str_starts_with($term, $w)) === []);
+
+                return [$lesson, count(array_filter($words, static fn (string $w): bool => str_contains($asked, $w)))];
+            })->filter(static fn (array $row): bool => $row[1] > 0)->sortByDesc(static fn (array $row): int => $row[1])->first();
+
+            if ($named !== null) {
+                return ['id' => $named[0]->id, 'title' => $named[0]->title];
+            }
+        }
+
         // Questions from the starter bank aren't written from a lesson: the instructor's own lesson that covers
         // the topic most, by its title and text. None when no lesson covers it, rather than a loose match
         // (S23.4 B071; S23.6: Contracts and math no longer point to the agency lesson).

@@ -28,6 +28,7 @@ import type {
 import { WrapUpDialog } from './wrap-up-dialog';
 
 const tone: Record<Signal, string> = {
+    not_active: 'bg-reos-tone-warning-bg text-reos-tone-warning-fg',
     quiet: 'bg-reos-tone-warning-bg text-reos-tone-warning-fg',
     behind: 'bg-reos-tone-warning-bg text-reos-tone-warning-fg',
     first_session: 'bg-reos-tone-info-bg text-reos-tone-info-fg',

@@ -141,14 +141,15 @@ final readonly class DemoCandidateProgress
         $next = $lessons->get('6.3 Intermediary and appointed agents');
 
         if ($done !== null) {
-            LessonProgress::query()->updateOrCreate(['user_id' => $sofia->id, 'lesson_id' => $done->id], ['counted_seconds' => 1320, 'required_seconds' => 1200, 'position' => 1320,
+            LessonProgress::query()->updateOrCreate(['user_id' => $sofia->id, 'lesson_id' => $done->id], ['counted_seconds' => 320, 'required_seconds' => 300, 'position' => 262,
                 'checkins' => [], 'last_beat_at' => $today->subDays(2)->setTime(20, 10)->utc(), 'completed_at' => $today->subDays(2)->setTime(20, 10)->utc()]);
         }
 
         $this->courseProgress($sofia, $done?->course_id, 1, 25, $today->subDay());
 
         if ($next !== null) {
-            LessonProgress::query()->updateOrCreate(['user_id' => $sofia->id, 'lesson_id' => $next->id], ['counted_seconds' => 540, 'required_seconds' => 1200, 'position' => 105, // Within the 3-minute video (S23.8, B131).
+            // Part way through: the seat time matches the lesson's 3 minutes, so it's not already complete (S23.15, B327).
+            LessonProgress::query()->updateOrCreate(['user_id' => $sofia->id, 'lesson_id' => $next->id], ['counted_seconds' => 105, 'required_seconds' => 180, 'position' => 105, // Within the 3-minute video (S23.8, B131).
                 'checkins' => [], 'last_beat_at' => $today->subDay()->setTime(20, 40)->utc()]);
         }
 

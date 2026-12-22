@@ -52,6 +52,9 @@ function sofiaWeek(object $test): void
     }
     TestAttempt::query()->create(['user_id' => $test->sofia->id, 'kind' => 'topic', 'mode' => 'practice', 'state_code' => 'TX', 'question_ids' => [1, 2, 3], 'answers' => [1 => 0, 2 => 1, 3 => 2], 'total' => 3,
         'started_at' => CarbonImmutable::parse('2026-11-26 19:00', StudyPlans::TIMEZONE), 'submitted_at' => CarbonImmutable::parse('2026-11-26 19:30', StudyPlans::TIMEZONE), 'by_topic' => ['finance' => ['correct' => 1, 'total' => 3]]]);
+    // A drill left part way: its two saved answers count too (S23.15, B329).
+    TestAttempt::query()->create(['user_id' => $test->sofia->id, 'kind' => 'topic', 'mode' => 'practice', 'state_code' => 'TX', 'question_ids' => [4, 5, 6], 'answers' => [4 => 1, 5 => 0], 'total' => 3,
+        'started_at' => CarbonImmutable::parse('2026-11-27 19:00', StudyPlans::TIMEZONE)]);
     ReadinessSnapshot::query()->create(['user_id' => $test->sofia->id, 'day' => '2026-11-22', 'percent' => 58, 'topics' => [], 'weakest' => []]);
     ReadinessSnapshot::query()->create(['user_id' => $test->sofia->id, 'day' => '2026-11-28', 'percent' => 66, 'topics' => [], 'weakest' => []]);
 }
@@ -64,7 +67,7 @@ describe('the weekly progress report (screen 55, A9.2e)', function () {
 
         expect($report)->toMatchArray([
             'week_start' => '2026-11-23', 'week_end' => '2026-11-29', 'first_name' => 'Sofia',
-            'minutes' => 70, 'goal_minutes' => 140, 'per_day' => [25, 0, 15, 30, 0, 0, 0], 'questions' => 3,
+            'minutes' => 70, 'goal_minutes' => 140, 'per_day' => [25, 0, 15, 30, 0, 0, 0], 'questions' => 5,
             'readiness' => ['now' => 66, 'before' => 58, 'change' => 8], 'hours' => 0.7, 'weakest' => 'finance',
         ]);
         $this->getJson('/api/v1/practice/reports/weekly?week=2026-11-18')->assertJsonPath('data.report.week_start', '2026-11-16')->assertJsonPath('data.report.minutes', 10);
@@ -97,7 +100,7 @@ describe('the weekly progress report (screen 55, A9.2e)', function () {
         $this->artisan('reos:reports:weekly')->expectsOutputToContain('Sent 1 weekly reports.')->assertSuccessful();
 
         Notification::assertSentTo($this->sofia, WeeklyProgress::class, fn (WeeklyProgress $n) => $n->report['minutes'] === 70
-            && $n->inbox($this->sofia)['body'] === '70 minutes studied, 3 questions answered, a 0-day streak. Readiness: 66% (+8 this week).'
+            && $n->inbox($this->sofia)['body'] === '70 minutes studied, 5 questions answered, a 0-day streak. Readiness: 66% (+8 this week).'
             && $n->appPath() === '/practice/progress?week=2026-11-23');
         Notification::assertNotSentTo($idle, WeeklyProgress::class);
     });

@@ -587,6 +587,7 @@ export function BrokerBriefCard({
                                     <SignalList
                                         signals={a.signals}
                                         settings={brief.settings}
+                                        lastActive={a.last_active}
                                     />
                                 </li>
                             ))}

@@ -15,6 +15,8 @@ export type StateRegion = {
     code: string;
     name: string;
     options?: { code: string; name: string }[];
+    /** Licensed states RealPod hasn't opened yet. */
+    soon?: { code: string; name: string }[];
 };
 
 type Props = {
@@ -34,6 +36,7 @@ const chip =
 export function StateSwitcher({ region, onSwitch }: Props) {
     const { t } = useTranslation();
     const options = region.options ?? [];
+    const soon = region.soon ?? [];
     const switchTo =
         onSwitch ??
         ((code: string) =>
@@ -43,7 +46,7 @@ export function StateSwitcher({ region, onSwitch }: Props) {
                 { preserveScroll: true },
             ));
 
-    if (options.length < 2) {
+    if (options.length < 2 && soon.length === 0) {
         return (
             <span
                 className={`hidden sm:inline-flex ${chip}`}
@@ -90,6 +93,15 @@ export function StateSwitcher({ region, onSwitch }: Props) {
                         </DropdownMenuRadioItem>
                     ))}
                 </DropdownMenuRadioGroup>
+                {/* Why a licensed state isn't offered (S23.15, Usha). */}
+                {soon.map((state) => (
+                    <p
+                        key={state.code}
+                        className="px-2 py-2 text-sm text-muted-foreground"
+                    >
+                        {t('nav.stateSoon', { state: state.name })}
+                    </p>
+                ))}
             </DropdownMenuContent>
         </DropdownMenu>
     );

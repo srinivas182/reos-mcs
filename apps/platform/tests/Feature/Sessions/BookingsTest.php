@@ -17,9 +17,11 @@ use App\Models\User;
 use App\Models\VideoSession;
 use App\Models\VideoSessionParticipant;
 use App\Notifications\SessionRefunded;
+use App\Services\Authorization\Memberships;
 use App\Video\VideoSessions;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 
 uses(RefreshDatabase::class);
@@ -185,6 +187,24 @@ it('lists sessions set up for the student under Your sessions (S23.8, B127)', fu
     // The host isn't told the session is "with" themselves (S23.13, B289).
     $this->actingAs($this->nelle)->get('/bookings')->assertOk()
         ->assertInertia(fn ($page) => $page->where('upcoming.0.host', null));
+});
+
+it('shows someone booking as a learner neither herself nor the sessions she gives (S23.15, B361)', function () {
+    nelleOffers($this);
+    app(VideoSessions::class)->booked($this->nelle, $this->ana, 'Contract review', null, CarbonImmutable::now()->addDays(2), 45);
+    $brokerage = Organisation::factory()->create(['name' => 'Lone Star Realty']);
+    app(Memberships::class)->attach($this->nelle, Role::Agent, $brokerage);
+    $pick = fn (Role $role, int $org) => DB::table('known_devices')->updateOrInsert(['user_id' => $this->nelle->id, 'device_id' => '00000000-0000-4000-8000-000000000001'],
+        ['name' => 'Web', 'platform' => 'web', 'first_seen_at' => now(), 'last_seen_at' => now(), 'active_role' => $role->value, 'active_organisation_id' => $org, 'role_chosen_at' => now()]);
+    $pick(Role::Agent, $brokerage->id);
+
+    $this->actingAs($this->nelle)->get('/bookings')->assertOk()
+        ->assertInertia(fn ($page) => $page->has('upcoming', 0)
+            ->where('instructors', fn ($offers) => collect($offers)->doesntContain('user_id', $this->nelle->id)));
+
+    // As the instructor she sees the session she gives.
+    $pick(Role::Instructor, $this->school->id);
+    $this->actingAs($this->nelle)->get('/bookings')->assertOk()->assertInertia(fn ($page) => $page->has('upcoming', 1));
 });
 
 it('shows candidates instructors only, and not times they already have a session (S23.8, B159, B160)', function () {

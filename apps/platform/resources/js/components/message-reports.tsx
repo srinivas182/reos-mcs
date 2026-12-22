@@ -62,8 +62,12 @@ export function MessageReports({ reports }: { reports: MessageReportRow[] }) {
                                         ? new Date(
                                               report.created_at,
                                           ).toLocaleString(i18n.language, {
-                                              dateStyle: 'medium',
-                                              timeStyle: 'short',
+                                              month: 'short',
+                                              day: 'numeric',
+                                              year: 'numeric',
+                                              hour: 'numeric',
+                                              minute: '2-digit',
+                                              timeZoneName: 'short',
                                           })
                                         : null,
                                     t(

@@ -25,7 +25,7 @@ export const Provider: Story = {
             },
             {
                 key: 'connections',
-                label: 'agents connected with you',
+                label: 'agents you work with',
                 value: 3,
                 href: '/provider/results',
             },

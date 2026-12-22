@@ -770,3 +770,81 @@ All are in the existing shells.
 - **Super admin (web):** Platform health, Content and approvals, Features, Beta fix list, Integrations, Tenants, Compliance and audit, Website.
 
 All are in the existing shells.
+
+## S23.15 QA round 8: 21–22 December, Lakshmi (B324–B382 and round 7 retests) and Usha
+
+### As built
+- **Still failing and mediums (Lakshmi):**
+  - Agents in my areas counts a license only while it's in force: a past end date doesn't count (B298).
+  - Integrations: tools built elsewhere in RealPod (Stripe, PayPal, TREC, QuickBooks, Texas REALTORS®, the MLSs) show as enabled, and QuickBooks has "Set up QuickBooks Online" to its own page (B324, B370).
+  - Practice tests name the correct answer in the lesson prompt, and Ask why falls back to the best lesson (B146, B330). The simulated instructor skips "next" and "coming up" lines (B281).
+  - Campaign form errors show under the field, with a toast; "Every goal" in the goal list (B226, B348).
+  - The course builder shows "Counts N min · video about M min" (B277). The broker brief carries last active (B219).
+  - Seat time stops asking once a lesson is complete (B325). A study plan doesn't give the same topic twice a day (B326). Sofia's demo has 6.3 in progress (B327, B351). The weekly report counts answers in tests not yet finished (B329).
+  - Results buttons name the question; Fix mode explains itself; exam weights say "on the real exam" (B330, B331). Hours done has a hint (B332). Dates in another year show the year (B334). Candidates see Courses as the title (B335).
+  - Ask thread titles end on a whole word (B338). The contact panel drops "No stage" when there's a segment (B340).
+  - The wording check doesn't list a phrase inside another one; posts show their date and time with zone and named Edit and Remove (B342).
+  - Booking rules say free, mentor or candidate as fits (B343). James's demo points come only from his own goals (B344). Pod times name the zone (B345).
+  - Brokers can preview an agent's page waiting for approval (noindex); approvals say "Checks: no problems found." when clean, name the agent on Approve and Send back, and the longest wait is first (B346, Usha 6–10). Approval settings fold away (Usha suggestion).
+  - Closed deals say "Closed (last 90 days)" (B347). Buttons and filters have names (B349, B355).
+  - Insights link the lesson to review, named for the most-missed question ("intermediary" → 6.3) (B352). The lesson writer guesses the topic and skips signpost lines (B353).
+  - Earnings say payouts wait until the account is ready (B354). The demo Contracts course has the module "The resale contract" (B356).
+- **Lows (Lakshmi, 22 December):**
+  - Live class cards count registered students, as Live classes does (B357).
+  - Renew isn't offered on an approval still waiting (B358).
+  - The instructor share is "of paid sessions and course sales", in settings and on Earnings (B359).
+  - Every date with a time names its zone, announcements included (B360).
+  - Someone booking as a learner never sees herself as a mentor or the sessions she gives (B361).
+  - Mentor workspace says "Not active yet" for someone who never signed in and "Quiet for over a week" after (B362).
+  - "New mentee" doesn't suggest a first session when there already is one; the demo notes are written after the sessions (B363).
+  - Dana's done 1-on-1s are ended sessions, so they show under Past (B364).
+  - Zone labels have one pair of brackets: "Weekly hours · Central Time (America/Chicago)" (B365).
+  - The bio draft keeps "FHA and VA" whole, speaks in one voice and names the category in Spanish (B366). "Bring back my earlier bio" stays until the next save (B367).
+  - The provider dashboard says "agents you work with"; Results says "Agents who asked to connect with you" (B368). "Specialties"; every connection has a chat (B369).
+  - A broker's own CE shows above the agents' (B371). Programs label Starts and Ends, and one not started says "Open for sign-up" (B372). Member search shows how many match and Clear search (B373).
+  - Tenant plan "Partner" reads "Provider business", so it isn't confused with the provider plan (B374).
+  - The audit log is newest first by time; bare ids aren't shown; Yes/No and dates as words (B375).
+  - Platform overview explains cells, not the build (B376). Features show each its own traffic, no raw keys, and "Every role" when all are listed (B377).
+  - Integration badges are different for every tool (B378). The beta list says "None reported" (B379). Content and approvals name the school (B380). A page that only takes a form shows RealPod's not-found page (B381). Health says "Demo data" and "Nothing to check" for simulators (B382).
+- **Usha:**
+  - ← Service providers on a provider's profile (1). Providers near you aren't repeated in the list below, which is headed More providers (2). Expert sessions explain they're topics on request (3).
+  - Events show Online or In person, and the address opens a map (suggestions). Join online opens 15 minutes before the start, with "Opens …" until then (4).
+  - Your feedback explains how your own ratings show (5).
+  - The state chip lists licensed states not live yet with the reason (Louisiana).
+  - Roster contacts: a line without a license number says how to write it, and lines not saved stay in the box (11).
+  - Invited shows 10 at a time with Show more and "Showing 10 of 11" (enhancement).
+  - The chosen carousel or design is highlighted, and the toast says "Carousel selected" (update).
+  - Add contact formats US phone numbers as you type (update).
+
+### Explained, no change
+- **B322:** 12 people = 11 members plus Karen, the admin.
+- **B328:** a few answers move readiness little, by design.
+- **B333:** Ask follow-ups appear after asking; the demo uses the simulated AI.
+- **B336:** notifications use the account's time zone, named.
+- **B337:** Bookings lists booked 1-on-1s; Sessions lists every video session.
+- **B339:** two different people are named Mike Johnson.
+- **B341:** the native select is labelled.
+- **B350:** web addresses keep the code spelling.
+- **Usha 9:** the waiting reason is that Dev asked for approval.
+
+### Tests
+- Pest:
+  - License in force for areas, catalogue built-elsewhere and QuickBooks open.
+  - Seat time after completion, study plan topics, weekly report open answers, Ask title.
+  - Wording overlap, Insights lesson.
+  - Bookings for an agent who mentors, roster unreadable lines, state chip soon list.
+  - Provider bio wording, content tenant name, 405 page, audit order.
+  - Demo: ended sessions, mentee notes, Not active yet, chats, broker's own CE, feature traffic.
+- Web:
+  - Audit values, school share label, story names for approvals and FAQ.
+
+### Journey screens
+- **Candidate (web):** Learn, Practice results, Study plan, License journey.
+- **Agent (web):** Book a mentor, Mentors, Contacts, Content studio, Feedback, Service providers, My association.
+- **Broker (web):** Agents (roster, Invited), Approvals, CE compliance, Integrations, Rewards.
+- **Instructor, school admin, mentor (web):** Insights, Sessions, Mentor workspace, Approvals, Settings, Hours and prices.
+- **Provider (web):** Dashboard, Profile, Results.
+- **Association (web):** Members, Programs, Events.
+- **Super admin (web):** Platform overview, Features, Integrations, Platform health, Content and approvals, Beta fix list, Compliance and audit, Tenants.
+
+All are in the existing shells.

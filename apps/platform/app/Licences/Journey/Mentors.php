@@ -45,7 +45,8 @@ final readonly class Mentors
         foreach ($this->bookings->offers(null, array_values(array_map('intval', $mentors->keys()->all()))) as $offer) {
             $mentor = $mentors->get($offer['user_id']);
 
-            if ($mentor === null) {
+            // An agent who mentors too never books herself (S23.15, B361).
+            if ($mentor === null || $mentor->id === $agent->id) {
                 continue;
             }
 

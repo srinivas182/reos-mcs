@@ -8,6 +8,7 @@ use App\Brokerage\CeCompliance;
 use App\Brokerage\Oversight;
 use App\Connections\ConnectionStatus;
 use App\Content\CourseStatus;
+use App\Features\FlagWatch;
 use App\Licences\Ce\CeWallet;
 use App\Licences\Journey\BrokerOffers;
 use App\Mentoring\MentorWorkspace;
@@ -19,6 +20,7 @@ use App\Models\CommunityMember;
 use App\Models\Connection;
 use App\Models\Course;
 use App\Models\Deal;
+use App\Models\FeatureFlag;
 use App\Models\InstructorQuestion;
 use App\Models\KbPassage;
 use App\Models\Lesson;
@@ -36,8 +38,11 @@ use App\Models\Referral;
 use App\Models\SessionOffer;
 use App\Models\TestAttempt;
 use App\Models\User;
+use App\Models\VideoSession;
+use App\Notifications\MentorAssigned;
 use App\Practice\Readiness;
 use App\Practice\StudyPlans;
+use App\ProviderNetwork\ProviderConnections;
 use App\Schools\SchoolSettings;
 use App\Studio\Celebrations\CandidateStudio;
 use App\Teaching\InstructorInsights;
@@ -47,6 +52,7 @@ use Database\Seeders\Demo\Journeys\DemoCast;
 use Database\Seeders\Demo\Personas;
 use Database\Seeders\DemoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -259,4 +265,38 @@ it('fixes the 16 December QA round in the demo (S23.6)', function () {
             expect($topic['lesson']['title'])->not->toContain('Agency disclosure');
         }
     }
+});
+
+it('fixes the 22 December QA round in the demo (S23.15)', function () {
+    $this->seed(DemoSeeder::class);
+    $dana = persona('dana.brooks');
+
+    // B364: Dana's done 1-on-1s are ended sessions, so they show under Past.
+    $ended = VideoSession::query()->where('host_id', $dana->id)->where('status', VideoSession::ENDED)->count();
+    expect($ended)->toBeGreaterThanOrEqual(2);
+
+    // B363: James and Omar already have sessions with Dana, so no "suggest a first session".
+    foreach (DatabaseNotification::query()->where('notifiable_id', $dana->id)->where('type', MentorAssigned::class)->get() as $note) {
+        expect((string) json_encode($note->data))->not->toContain('Suggest a first session');
+    }
+
+    // B362: an agent who never signed in reads "Not active yet", not "Quiet".
+    foreach (app(MentorWorkspace::class)->mentees($dana) as $mentee) {
+        expect($mentee['signal'] === 'not_active')->toBe($mentee['last_active'] === null);
+    }
+
+    // B369: every connection of Ana's has a chat to open.
+    $ana = persona('ana.ruiz');
+    $chats = app(ProviderConnections::class)->forProvider($ana);
+    foreach ($chats as $connection) {
+        expect($connection['conversation'])->not->toBeNull();
+    }
+
+    // B371: Linda sees her own CE above her agents'.
+    expect(app(CeCompliance::class)->table(persona('linda.park'))['me'])->not->toBeNull();
+
+    // B377: each feature has its own traffic.
+    $uses = static fn (string $key): int => FlagWatch::sinceRollout(FeatureFlag::query()->where('key', $key)->sole())['uses'];
+    expect($uses('virtual_broker'))->not->toBe($uses('spanish_ui'))
+        ->and($uses('notification_centre'))->toBeGreaterThan(0);
 });

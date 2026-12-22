@@ -7,6 +7,8 @@ namespace Database\Seeders\Demo\Journeys;
 use App\Billing\Entitlements;
 use App\Billing\EntitlementSource;
 use App\Communities\Communities;
+use App\Messaging\Conversations;
+use App\Models\Conversation;
 use App\Models\ProviderCategory;
 use App\Models\ProviderLicence;
 use App\Models\ProviderProfile;
@@ -116,6 +118,18 @@ final readonly class DemoProviderNetwork
             [$elena, 4, 'Responsive and clear fee sheets. Closing moved two days, but she told us early.', 18]], static fn (array $r): bool => $r[0] instanceof User) as [$agent, $rating, $body, $daysAgo]) {
             /** @var User $agent */
             $accepted = $request($agent, ProviderRequest::ACCEPTED, $daysAgo, ProviderRequest::BY_PROVIDER);
+            // Accepting starts the chat, as in the app, so every connection has Message (S23.15, B369).
+            $hello = __('providers.network.hello', ['name' => (string) $agent->name], $agent->preferredLocale());
+
+            $chatting = Conversation::query()->where('kind', Conversation::DIRECT)->whereHas('participants', static fn ($q) => $q->where('user_id', $agent->id))
+                ->whereHas('participants', static fn ($q) => $q->where('user_id', $ana->id))->exists();
+
+            try {
+                $chatting || app(Conversations::class)->start($agent, [$ana->id], is_string($hello) ? $hello : '');
+            } catch (Throwable $e) {
+                report($e);
+            }
+
             ProviderReview::query()->create(['uuid' => (string) Str::uuid7(), 'provider_profile_id' => $profile->id, 'agent_id' => $agent->id, 'provider_request_id' => $accepted->id,
                 'rating' => $rating, 'body' => $body, 'created_at' => $today->subDays($daysAgo - 12)->utc()]);
         }

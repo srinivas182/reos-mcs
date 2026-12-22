@@ -63,12 +63,15 @@ export default function Earnings({
                     </div>
                     <div className="rounded-reos-lg border border-border bg-card p-5">
                         <p className="text-muted-foreground">
-                            {t('payouts.earnings.nextPayout', {
-                                date: shortDate(
-                                    statement.next_payout,
-                                    i18n.language,
-                                ),
-                            })}
+                            {/* No payout date until payouts are set up (S23.15, B354). */}
+                            {statement.account?.state === 'ready'
+                                ? t('payouts.earnings.nextPayout', {
+                                      date: shortDate(
+                                          statement.next_payout,
+                                          i18n.language,
+                                      ),
+                                  })
+                                : t('payouts.earnings.waiting')}
                         </p>
                         <p className="text-title font-semibold tabular-nums">
                             {money(statement.pending, i18n.language)}

@@ -98,7 +98,17 @@ final class Wording
             }
         }
 
-        return $found;
+        // A phrase inside a longer one found too ("young families" in "perfect for young
+        // families") is the same problem: listed once (S23.15, B342).
+        return array_values(array_filter($found, static function (array $f) use ($found): bool {
+            foreach ($found as $other) {
+                if ($other['phrase'] !== $f['phrase'] && str_contains($other['phrase'], $f['phrase'])) {
+                    return false;
+                }
+            }
+
+            return true;
+        }));
     }
 
     /**

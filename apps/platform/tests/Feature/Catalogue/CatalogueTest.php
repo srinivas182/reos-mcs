@@ -263,6 +263,8 @@ it('shows the admin what people see for each tool', function () {
     $rows = collect($this->actingAs(catalogueAdmin())->withSession(['auth.password_confirmed_at' => time()])->get('/admin/integrations')->assertOk()->viewData('page')['props']['integrations'])->keyBy('id');
     expect($rows['zillow-leads']['catalogue'])->toMatchArray(['status' => 'enabled', 'shown' => 'coming_soon'])
         ->and($rows['google-calendar']['catalogue'])->toMatchArray(['status' => 'enabled', 'shown' => 'enabled'])
-        // A payment gateway isn't something people connect: Enabled in the catalog still shows them Coming soon, and the admin sees that (B320).
-        ->and($rows['paypal']['catalogue']['shown'] ?? null)->toBe('coming_soon');
+        // Built in their own part of RealPod (payments, license checks, accounting): not Coming soon (S23.15, B324, B370).
+        ->and($rows['stripe']['catalogue']['shown'] ?? null)->toBe('enabled')
+        ->and($rows['trec-licence']['catalogue']['shown'] ?? null)->toBe('enabled')
+        ->and($rows['quickbooks-online']['catalogue']['shown'] ?? null)->toBe('enabled');
 });

@@ -146,7 +146,7 @@ export const AdvertisingPolicy: StoryObj<typeof AdvertisingPolicyView> = {
     },
     play: async ({ canvasElement, args }) => {
         const canvas = within(canvasElement);
-        await userEvent.click(canvas.getByRole('button', { name: 'Approve' }));
+        await userEvent.click(canvas.getByRole('button', { name: /^Approve/ }));
         await expect(args.onApprove).toHaveBeenCalledWith(
             '0193f1c2-7a10-7d43-9b1e-2f6a4c1d8e88',
         );
@@ -155,7 +155,7 @@ export const AdvertisingPolicy: StoryObj<typeof AdvertisingPolicyView> = {
             'Add the price.',
         );
         await userEvent.click(
-            canvas.getByRole('button', { name: 'Send back' }),
+            canvas.getByRole('button', { name: /^Send back/ }),
         );
         await expect(args.onSendBack).toHaveBeenCalledWith(
             '0193f1c2-7a10-7d43-9b1e-2f6a4c1d8e88',

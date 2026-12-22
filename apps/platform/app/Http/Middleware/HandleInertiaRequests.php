@@ -117,7 +117,7 @@ class HandleInertiaRequests extends Middleware
     /**
      * The state in use, and every state the person can switch to.
      *
-     * @return array{code: string, name: string, options: list<array{code: string, name: string}>}|null
+     * @return array{code: string, name: string, options: list<array{code: string, name: string}>, soon: list<array{code: string, name: string}>}|null
      */
     private function region(Request $request): ?array
     {
@@ -129,7 +129,7 @@ class HandleInertiaRequests extends Middleware
 
         $switcher = app(PersonStates::class)->switcher($user);
 
-        return [...$switcher['current'], 'options' => $switcher['options']];
+        return [...$switcher['current'], 'options' => $switcher['options'], 'soon' => $switcher['soon']];
     }
 
     /**

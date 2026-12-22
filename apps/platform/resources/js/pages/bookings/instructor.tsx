@@ -2,6 +2,7 @@ import { Head, router } from '@inertiajs/react';
 import { CalendarCheck, Star } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useActiveRole } from '@/hooks/use-active-role';
 import { toast } from 'sonner';
 import { useSlotText } from '@/components/bookings/instructor-card';
 import type { Booking, InstructorOffer } from '@/components/bookings/types';
@@ -37,6 +38,7 @@ export default function InstructorPage({
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const price = minutes === '30' ? instructor.price_30 : instructor.price_60;
+    const activeRole = useActiveRole();
     const shown = slots[minutes].slice(0, 24);
 
     const book = async () => {
@@ -166,8 +168,13 @@ export default function InstructorPage({
                     </p>
                 </div>
 
+                {/* No refund talk for a free session, and the right word for a mentor (S23.15, B343). */}
                 <p className="text-sm text-muted-foreground">
-                    {t('bookings.rules')}
+                    {price === 0
+                        ? t('bookings.rulesFree')
+                        : activeRole === 'candidate'
+                          ? t('bookings.rules')
+                          : t('bookings.rulesMentor')}
                 </p>
                 {error ? <InputError message={error} /> : null}
                 <Button

@@ -101,10 +101,14 @@ describe('School admin (A18.2)', () => {
             ),
         );
         await userEvent.clear(
-            screen.getByLabelText("Instructors' share of paid sessions (%)"),
+            screen.getByLabelText(
+                "Instructors' share of paid sessions and course sales (%)",
+            ),
         );
         await userEvent.type(
-            screen.getByLabelText("Instructors' share of paid sessions (%)"),
+            screen.getByLabelText(
+                "Instructors' share of paid sessions and course sales (%)",
+            ),
             '70',
         );
         await userEvent.click(

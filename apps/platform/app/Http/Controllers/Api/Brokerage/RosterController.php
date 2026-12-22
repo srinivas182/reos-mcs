@@ -34,7 +34,7 @@ final class RosterController extends Controller
      *
      * One line per agent: the TREC licence number, then an email or phone. Lines for agents TREC doesn't list under the brokerage are refused.
      *
-     * @response array{data: array{saved: int, refused: list<string>, roster: array{trec_number: string|null, counts: array{sponsored: int, member: int, invited: int, on_reos: int, contact: int, needs_contact: int}, agents: list<array{licence: string, name: string, type: string, expires_on: string|null, state: 'member'|'invited'|'on_reos'|'contact'|'needs_contact', contact: string|null}>}}}
+     * @response array{data: array{saved: int, refused: list<string>, unreadable: list<string>, roster: array{trec_number: string|null, counts: array{sponsored: int, member: int, invited: int, on_reos: int, contact: int, needs_contact: int}, agents: list<array{licence: string, name: string, type: string, expires_on: string|null, state: 'member'|'invited'|'on_reos'|'contact'|'needs_contact', contact: string|null}>}}}
      */
     public function contacts(RosterContactsRequest $request, #[CurrentUser] User $user, BrokerageAccess $access, Roster $roster, BrokerageStaff $staff): JsonResponse
     {

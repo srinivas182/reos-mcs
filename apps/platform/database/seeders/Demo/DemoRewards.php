@@ -9,8 +9,10 @@ use App\Models\DailyGoalDay;
 use App\Models\Organisation;
 use App\Models\PointsCampaign;
 use App\Models\User;
+use App\Rewards\DailyGoals;
 use App\Rewards\PointRates;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 /**
@@ -44,22 +46,24 @@ final readonly class DemoRewards
             // The streak's days earned their points, as settling them would (S23.13, Usha 23).
             $earned = 0;
 
-            foreach (['conversations', 'ce_lesson', 'follow_ups', 'post', 'all_done'] as $key) {
+            // Only the goals James's mode has (no CE lesson goal), dated on their own day (S23.15, B344).
+            // Grow: James is licensed over a year, which other demo data settles after this runs.
+            $mode = 'grow';
+            $goals = array_filter(app(DailyGoals::class)->targets($mode, $lone), static fn (int $n): bool => $n > 0);
+            $keys = [...array_keys($goals), 'all_done'];
+
+            foreach ($keys as $key) {
                 $award = min($key === 'all_done' ? $rates['all_done'] : ($rates['points'][$key] ?? 0), max(0, $rates['daily_cap'] - $earned));
 
                 if ($award > 0 && $points->award($james, $award, "goal:{$day}:{$key}")) {
                     $earned += $award;
                 }
             }
+            DB::table('ledger_entries')->where('reference_type', 'milestone')->where('reference_id', 'like', $james->id.":goal:{$day}:%")->update(['created_at' => $today->subDays($back)->setTime(19, 30)->utc()]);
 
             DailyGoalDay::query()->firstOrCreate(['user_id' => $james->id, 'day' => $day], [
-                'mode' => 'launch', 'met' => 4, 'total' => 4, 'points' => $earned, 'completed' => true,
-                'goals' => [
-                    ['key' => 'conversations', 'done' => 6, 'target' => 5, 'met' => true],
-                    ['key' => 'ce_lesson', 'done' => 1, 'target' => 1, 'met' => true],
-                    ['key' => 'follow_ups', 'done' => 3, 'target' => 3, 'met' => true],
-                    ['key' => 'post', 'done' => 1, 'target' => 1, 'met' => true],
-                ],
+                'mode' => $mode, 'met' => count($keys) - 1, 'total' => count($keys) - 1, 'points' => $earned, 'completed' => true,
+                'goals' => array_map(static fn (string $key, int $target): array => ['key' => $key, 'done' => $target, 'target' => $target, 'met' => true], array_keys($goals), array_values($goals)),
             ]);
         }
     }

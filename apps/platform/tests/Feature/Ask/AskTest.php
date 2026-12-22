@@ -9,6 +9,7 @@ use App\Enums\OrganisationType;
 use App\Integrations\CredentialEnvironment;
 use App\Integrations\Credentials\CredentialVault;
 use App\Integrations\IntegrationMode;
+use App\Models\AskThread;
 use App\Models\Flashcard;
 use App\Models\IntegrationSetting;
 use App\Models\Lesson;
@@ -226,4 +227,16 @@ describe('Instructor questions (A10.1b, screens i09 and i10)', function () {
 
         $this->postJson("/api/v1/ask/threads/{$uuid}/instructor")->assertUnprocessable()->assertJsonValidationErrors('thread');
     });
+});
+
+// S23.15, B338: a long question's title ends at a whole word, with one ellipsis.
+it('shortens a long question at a whole word', function () {
+    $this->actingAs($this->candidate);
+    $question = 'When the option period ends on a Saturday in Texas, does it move to the next business day, or does it end on the Saturday as written in the contract that both sides signed last week?';
+    $this->postJson('/api/v1/ask', ['question' => $question])->assertCreated();
+
+    $title = AskThread::query()->latest('id')->value('title');
+    expect($title)->toEndWith('…')->not->toContain('...')
+        ->and(mb_substr((string) $title, 0, -1))->toBe(rtrim(mb_substr((string) $title, 0, -1)))
+        ->and(str_contains($question, mb_substr((string) $title, 0, -1).' '))->toBeTrue();
 });

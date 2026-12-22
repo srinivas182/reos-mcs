@@ -30,6 +30,8 @@ export function Versions({
     const { t } = useTranslation();
     const [design, setDesign] = useState(0);
     const [caption, setCaption] = useState(0);
+    // Which one went to the post: only one is highlighted (S23.15, Usha).
+    const [picked, setPicked] = useState<'carousel' | 'design' | null>(null);
     const copy = (text: string) => {
         void copyText(text);
         toast.success(t('studio.maker.copied'));
@@ -161,14 +163,16 @@ export function Versions({
                     {/* The carousel goes to the post as its slides (S23.13, Usha 18). */}
                     <Button
                         type="button"
-                        variant="outline"
+                        variant={picked === 'carousel' ? 'default' : 'outline'}
+                        aria-pressed={picked === 'carousel'}
                         disabled={busy}
-                        onClick={() =>
+                        onClick={() => {
+                            setPicked('carousel');
                             onUse(
                                 generation.captions[caption]?.text ?? '',
                                 generation.carousel,
-                            )
-                        }
+                            );
+                        }}
                     >
                         <Check aria-hidden />
                         {t('studio.maker.useCarousel', {
@@ -217,13 +221,16 @@ export function Versions({
             ) : null}
             <Button
                 type="button"
+                variant={picked === 'carousel' ? 'outline' : 'default'}
+                aria-pressed={picked === 'design'}
                 disabled={busy}
-                onClick={() =>
+                onClick={() => {
+                    setPicked('design');
                     onUse(
                         generation.captions[caption]?.text ?? '',
                         chosen ? [chosen] : generation.carousel,
-                    )
-                }
+                    );
+                }}
             >
                 <Check aria-hidden />
                 {generation.designs.length > 0

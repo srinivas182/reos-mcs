@@ -46,6 +46,8 @@ export default function Agents({
 }: Props) {
     const { t, i18n } = useTranslation();
     const [tab, setTab] = useState<'all' | 'invited'>('all');
+    // Ten invites at a time, with Show more (S23.15, Usha enhancement).
+    const [invitesShown, setInvitesShown] = useState(10);
     const [inviting, setInviting] = useState(false);
     const seats = invite.seats;
     const payer =
@@ -239,113 +241,138 @@ export default function Agents({
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-border">
-                                {invitations.map((invitation) => (
-                                    <tr key={invitation.id}>
-                                        <th
-                                            scope="row"
-                                            className={cn(td, 'text-left')}
-                                        >
-                                            <span className="block font-semibold break-all">
-                                                {invitation.name ??
-                                                    invitation.contact}
-                                            </span>
-                                            <span className="block font-normal text-muted-foreground">
-                                                {invitation.name
-                                                    ? `${invitation.contact} · `
-                                                    : ''}
-                                                {t(
-                                                    `agents.channels.${invitation.channel}`,
-                                                )}
-                                            </span>
-                                        </th>
-                                        <td className={td}>
-                                            {roleName(t, invitation.role)}
-                                        </td>
-                                        <td className={td}>
-                                            {invitation.team ?? '—'}
-                                        </td>
-                                        <td className={td}>
-                                            {invitation.sent_at
-                                                ? dateOf(invitation.sent_at)
-                                                : '—'}
-                                        </td>
-                                        <td className={td}>
-                                            {dateOf(invitation.expires_at)}
-                                            {invitation.reminded ? (
-                                                <span className="block text-muted-foreground">
-                                                    {t('agents.reminded')}
-                                                </span>
-                                            ) : null}
-                                        </td>
-                                        <td className={td}>
-                                            <span
-                                                className={cn(
-                                                    'inline-flex rounded-reos-pill px-2.5 py-0.5 text-sm font-semibold whitespace-nowrap',
-                                                    invitation.state ===
-                                                        'expired'
-                                                        ? 'bg-reos-tone-neutral-bg text-reos-tone-neutral-fg'
-                                                        : 'bg-reos-tone-warning-bg text-reos-tone-warning-fg',
-                                                )}
+                                {invitations
+                                    .slice(0, invitesShown)
+                                    .map((invitation) => (
+                                        <tr key={invitation.id}>
+                                            <th
+                                                scope="row"
+                                                className={cn(td, 'text-left')}
                                             >
-                                                {t(
-                                                    `agents.states.${invitation.state}`,
-                                                )}
-                                            </span>
-                                        </td>
-                                        <td className={td}>
-                                            <span className="flex gap-1">
-                                                <Button
-                                                    variant="ghost"
-                                                    aria-label={t(
-                                                        'agents.resendTo',
-                                                        {
-                                                            contact:
-                                                                invitation.contact,
-                                                        },
+                                                <span className="block font-semibold break-all">
+                                                    {invitation.name ??
+                                                        invitation.contact}
+                                                </span>
+                                                <span className="block font-normal text-muted-foreground">
+                                                    {invitation.name
+                                                        ? `${invitation.contact} · `
+                                                        : ''}
+                                                    {t(
+                                                        `agents.channels.${invitation.channel}`,
                                                     )}
-                                                    onClick={() =>
-                                                        router.post(
-                                                            resend(
-                                                                invitation.id,
-                                                            ).url,
-                                                            {},
-                                                            {
-                                                                preserveScroll: true,
-                                                            },
-                                                        )
-                                                    }
-                                                >
-                                                    {t('agents.resend')}
-                                                </Button>
-                                                <Button
-                                                    variant="ghost"
-                                                    className="text-destructive"
-                                                    aria-label={t(
-                                                        'agents.revokeFor',
-                                                        {
-                                                            contact:
-                                                                invitation.contact,
-                                                        },
+                                                </span>
+                                            </th>
+                                            <td className={td}>
+                                                {roleName(t, invitation.role)}
+                                            </td>
+                                            <td className={td}>
+                                                {invitation.team ?? '—'}
+                                            </td>
+                                            <td className={td}>
+                                                {invitation.sent_at
+                                                    ? dateOf(invitation.sent_at)
+                                                    : '—'}
+                                            </td>
+                                            <td className={td}>
+                                                {dateOf(invitation.expires_at)}
+                                                {invitation.reminded ? (
+                                                    <span className="block text-muted-foreground">
+                                                        {t('agents.reminded')}
+                                                    </span>
+                                                ) : null}
+                                            </td>
+                                            <td className={td}>
+                                                <span
+                                                    className={cn(
+                                                        'inline-flex rounded-reos-pill px-2.5 py-0.5 text-sm font-semibold whitespace-nowrap',
+                                                        invitation.state ===
+                                                            'expired'
+                                                            ? 'bg-reos-tone-neutral-bg text-reos-tone-neutral-fg'
+                                                            : 'bg-reos-tone-warning-bg text-reos-tone-warning-fg',
                                                     )}
-                                                    onClick={() =>
-                                                        router.delete(
-                                                            destroy(
-                                                                invitation.id,
-                                                            ).url,
-                                                            {
-                                                                preserveScroll: true,
-                                                            },
-                                                        )
-                                                    }
                                                 >
-                                                    {t('agents.revoke')}
-                                                </Button>
-                                            </span>
-                                        </td>
-                                    </tr>
-                                ))}
+                                                    {t(
+                                                        `agents.states.${invitation.state}`,
+                                                    )}
+                                                </span>
+                                            </td>
+                                            <td className={td}>
+                                                <span className="flex gap-1">
+                                                    <Button
+                                                        variant="ghost"
+                                                        aria-label={t(
+                                                            'agents.resendTo',
+                                                            {
+                                                                contact:
+                                                                    invitation.contact,
+                                                            },
+                                                        )}
+                                                        onClick={() =>
+                                                            router.post(
+                                                                resend(
+                                                                    invitation.id,
+                                                                ).url,
+                                                                {},
+                                                                {
+                                                                    preserveScroll: true,
+                                                                },
+                                                            )
+                                                        }
+                                                    >
+                                                        {t('agents.resend')}
+                                                    </Button>
+                                                    <Button
+                                                        variant="ghost"
+                                                        className="text-destructive"
+                                                        aria-label={t(
+                                                            'agents.revokeFor',
+                                                            {
+                                                                contact:
+                                                                    invitation.contact,
+                                                            },
+                                                        )}
+                                                        onClick={() =>
+                                                            router.delete(
+                                                                destroy(
+                                                                    invitation.id,
+                                                                ).url,
+                                                                {
+                                                                    preserveScroll: true,
+                                                                },
+                                                            )
+                                                        }
+                                                    >
+                                                        {t('agents.revoke')}
+                                                    </Button>
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    ))}
                             </tbody>
                         </table>
+                        {invitations.length > 10 ? (
+                            <div className="flex flex-wrap items-center justify-between gap-3 p-2">
+                                <p className="text-sm text-muted-foreground">
+                                    {t('agents.showing', {
+                                        shown: Math.min(
+                                            invitesShown,
+                                            invitations.length,
+                                        ),
+                                        total: invitations.length,
+                                    })}
+                                </p>
+                                {invitesShown < invitations.length ? (
+                                    <Button
+                                        variant="outline"
+                                        onClick={() =>
+                                            setInvitesShown((n) => n + 10)
+                                        }
+                                    >
+                                        {t('agents.showMore')}
+                                    </Button>
+                                ) : null}
+                            </div>
+                        ) : null}
                     </section>
                 )}
 

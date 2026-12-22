@@ -20,4 +20,19 @@ describe('describeChange', () => {
             'ease of use: — → true',
         );
     });
+
+    it('says Yes and No, dates as dates, and hides bare ids (S23.15, B375)', () => {
+        const words = { yes: 'Yes', no: 'No', language: 'en-US' };
+
+        expect(describeChange(null, { ease_of_use: false }, words)).toBe(
+            'ease of use: — → No',
+        );
+        expect(describeChange('2026-11-11', '2026-12-01', words)).toBe(
+            'Nov 11, 2026 → Dec 1, 2026',
+        );
+        expect(describeChange(null, 4, words)).toBe('');
+        expect(
+            describeChange(null, { mentor_id: 4, status: 'active' }, words),
+        ).toBe('status: — → active');
+    });
 });

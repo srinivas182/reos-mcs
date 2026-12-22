@@ -23,7 +23,9 @@ export default function SupportAccessShow({
     const time = (iso: string | null) =>
         iso
             ? new Intl.DateTimeFormat(i18n.language, {
-                  timeStyle: 'short',
+                  hour: 'numeric',
+                  minute: '2-digit',
+                  timeZoneName: 'short',
               }).format(new Date(iso))
             : '';
     const post = (url: string) =>

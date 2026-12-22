@@ -32,6 +32,44 @@ const STATUS_TABS: CatalogueStatus[] = [
  * connected, its health and the "Notify me" demand. Platform services (keys
  * only, never connected by people) have their own tab.
  */
+/**
+ * Two letters for each tool's badge, different for every tool on the page
+ * (S23.15, B378): the first letters of its first two words ("Google Meet" →
+ * GM), else other letters of its name, so Google's tools don't all read "GO".
+ */
+function badges(names: string[]): Map<string, string> {
+    const used = new Set<string>();
+    const out = new Map<string, string>();
+
+    for (const name of names) {
+        const words = name
+            .replace(/[^\p{L}\p{N} ]/gu, ' ')
+            .split(/\s+/)
+            .filter(
+                (w) =>
+                    w !== '' &&
+                    !['and', 'for', 'of', 'the', 'with', 'on', 'in'].includes(
+                        w.toLowerCase(),
+                    ),
+            );
+        const first = words[0] ?? name;
+        const letters = words.join('').split('');
+        const tries = [
+            ...words.slice(1).map((w) => `${first[0]}${w[0]}`),
+            ...letters.slice(1).map((c) => `${first[0]}${c}`),
+            ...letters.map((c) => `${words[1]?.[0] ?? first[1] ?? ''}${c}`),
+        ].map((b) => b.toUpperCase());
+        const pick =
+            tries.find((b) => b.length === 2 && !used.has(b)) ??
+            first.slice(0, 2).toUpperCase();
+
+        used.add(pick);
+        out.set(name, pick);
+    }
+
+    return out;
+}
+
 export default function IntegrationsIndex({ integrations }: Props) {
     const { t, i18n } = useTranslation();
     const [tab, setTab] = useState<Tab>('all');
@@ -40,6 +78,11 @@ export default function IntegrationsIndex({ integrations }: Props) {
     const number = new Intl.NumberFormat(i18n.language);
 
     const tools = integrations.filter((i) => i.catalogue);
+    // Badges from the full list, so they stay the same while searching.
+    const initials = useMemo(
+        () => badges(integrations.map((i) => i.name)),
+        [integrations],
+    );
     const platform = integrations.filter((i) => !i.catalogue);
     const count = (status: CatalogueStatus) =>
         tools.filter((i) => i.catalogue?.status === status).length;
@@ -205,9 +248,9 @@ export default function IntegrationsIndex({ integrations }: Props) {
                                                         aria-hidden
                                                         className="flex size-8 shrink-0 items-center justify-center rounded-reos-pill bg-accent text-xs font-bold text-primary"
                                                     >
-                                                        {integration.name
-                                                            .slice(0, 2)
-                                                            .toUpperCase()}
+                                                        {initials.get(
+                                                            integration.name,
+                                                        )}
                                                     </span>
                                                     {integration.name}
                                                 </Link>

@@ -600,6 +600,15 @@ export default function Compliance({
                                                 {describeChange(
                                                     row.before,
                                                     row.after,
+                                                    {
+                                                        yes: t(
+                                                            'compliance.audit.yes',
+                                                        ),
+                                                        no: t(
+                                                            'compliance.audit.no',
+                                                        ),
+                                                        language: i18n.language,
+                                                    },
                                                 )}
                                             </td>
                                             <td className={td}>

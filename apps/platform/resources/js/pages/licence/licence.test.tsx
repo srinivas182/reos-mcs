@@ -66,7 +66,7 @@ describe('the licence journey (A10.3a)', () => {
         render(<LicenceJourneyPage journey={journey()} />);
 
         expect(
-            screen.getByText('344 days left, until Tue, Nov 2'),
+            screen.getByText(/^344 days left, until Tue, Nov 2(, 2027)?$/),
         ).toBeInTheDocument();
         expect(screen.getByText("You're ready to book")).toBeInTheDocument();
         expect(

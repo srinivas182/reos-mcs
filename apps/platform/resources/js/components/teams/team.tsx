@@ -91,7 +91,9 @@ function useLabels() {
             ).toLocaleDateString(i18n.language, { dateStyle: 'medium' }),
         time: (iso: string) =>
             new Date(iso).toLocaleTimeString(i18n.language, {
-                timeStyle: 'short',
+                hour: 'numeric',
+                minute: '2-digit',
+                timeZoneName: 'short',
             }),
         money: (cents: number) => money(cents, i18n.language),
     };

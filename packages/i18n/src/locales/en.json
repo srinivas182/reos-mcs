@@ -140,7 +140,8 @@
     },
     "sessionHours": "Session hours and prices",
     "skipToTopBar": "Skip to the top bar and page",
-    "lessonSuggestions": "Matching lessons"
+    "lessonSuggestions": "Matching lessons",
+    "stateSoon": "{{state}}: coming soon. RealPod isn't live there yet, so we track your renewal and remind you."
   },
   "tour": {
     "stepOf": "Step {{step}} of {{total}}",
@@ -1121,8 +1122,8 @@
       "title": "Your network today",
       "waiting_one": "request waiting for an answer",
       "waiting_other": "requests waiting for an answer",
-      "connections_one": "agent connected with you",
-      "connections_other": "agents connected with you",
+      "connections_one": "agent you work with",
+      "connections_other": "agents you work with",
       "files_one": "file shared with you",
       "files_other": "files shared with you"
     },
@@ -2204,7 +2205,7 @@
       "association": "Association",
       "brokerage": "Brokerage",
       "school": "School",
-      "partner": "Partner",
+      "partner": "Provider business",
       "inherits": "Inherits"
     },
     "planSeats_one": "{{plan}} · {{count}} seat",
@@ -3432,7 +3433,9 @@
         "time": "Choose a time such as 07:00.",
         "timezone": "Choose a valid time zone."
       }
-    }
+    },
+    "showing": "Showing {{shown}} of {{total}}",
+    "showMore": "Show more"
   },
   "invitePage": {
     "title": "Join {{tenant}}",
@@ -3698,7 +3701,9 @@
       "emptyBody": "Try fewer filters or a wider date range.",
       "pages": "Audit log pages",
       "newer": "Newer",
-      "older": "Older"
+      "older": "Older",
+      "yes": "Yes",
+      "no": "No"
     },
     "fix": {
       "broker": "Add your broker's name to every ad.",
@@ -5463,8 +5468,9 @@
       "empty": "Your share of each course or session sale appears here as soon as it is paid.",
       "held": "Plus {{amount}} for points sessions, paid once they happen.",
       "sharesTitle": "Your share",
-      "shareOwn": "Your share at {{school}}: {{percent}}% of each paid session (agreed with you).",
-      "shareDefault": "Your share at {{school}}: {{percent}}% of each paid session."
+      "shareOwn": "Your share at {{school}}: {{percent}}% of each paid session and course sale you teach (agreed with you).",
+      "shareDefault": "Your share at {{school}}: {{percent}}% of each paid session and course sale you teach.",
+      "waiting": "Waiting to be paid: set up payouts to get it"
     },
     "roles": {
       "seller": "School sale",
@@ -5521,7 +5527,7 @@
       "healthy": "Healthy",
       "unhealthy": "Needs attention"
     },
-    "oneCell": "One cell until the AWS build adds more regions and a standby.",
+    "oneCell": "Each cell is a separate copy of RealPod's servers. Tenants are placed in a cell and can be moved without downtime.",
     "integrations": "Integrations",
     "liveHealthy": "Switched on in the catalog",
     "paused": "Paused",
@@ -6819,7 +6825,9 @@
         "in_review": "Waiting for review",
         "approved": "Approved"
       },
-      "videoShort": "The video is {{video}} min, but the lesson counts {{minutes}} min. Time counts only while the video plays, so students could never finish it: lower the minutes or add a longer video."
+      "videoShort": "The video is {{video}} min, but the lesson counts {{minutes}} min. Time counts only while the video plays, so students could never finish it: lower the minutes or add a longer video.",
+      "rowMinutes": "Counts {{minutes}} min",
+      "rowVideo": "Counts {{minutes}} min · video about {{video}} min"
     },
     "lessonApproved": "Lesson approved. Learners see it once the course is live.",
     "publish": "Publish course",
@@ -7552,8 +7560,8 @@
       "below": "Below the {{line}}% pass line",
       "change": "{{change}} points since last time ({{previous}}% then)",
       "byTopic": "By topic, weakest first",
-      "weight_one": "{{count}} question on the exam outline",
-      "weight_other": "{{count}} questions on the exam outline",
+      "weight_one": "{{count}} question on the real exam",
+      "weight_other": "{{count}} questions on the real exam",
       "next": "Next, your plan spends extra time on {{topics}}.",
       "fixWeakest": "Fix my weakest topics",
       "seePlan": "See my study plan",
@@ -7579,7 +7587,8 @@
       "askWhy": "Ask why",
       "noWhy": "No lesson covers this one yet, so there's no lesson to ask in. The explanation above says why the answer is right.",
       "unanswered_one": "1 left unanswered, not counted",
-      "unanswered_other": "{{count}} left unanswered, not counted"
+      "unanswered_other": "{{count}} left unanswered, not counted",
+      "questionN": "question {{n}}"
     },
     "tasks": {
       "diagnostic": "Take the Texas diagnostic",
@@ -8196,7 +8205,8 @@
       "createdToast": "Class group “{{group}}” made. Copy its link or invite students."
     },
     "quizLength_one": "This quiz: {{count}} question",
-    "quizLength_other": "This quiz: {{count}} questions"
+    "quizLength_other": "This quiz: {{count}} questions",
+    "startExam": "Start {{exam}}"
   },
   "brokerageIntegrations": {
     "title": "Integrations",
@@ -8253,7 +8263,8 @@
     "accessKeyHint": "A {{tool}} broker or admin user creates the key and secret under My Account › API keys. RealPod uses them to read your agents' sales and listings; it never changes them.",
     "offForAgents": "Off for your agents",
     "allowedOn": "Your agents can use {{tool}} now.",
-    "allowedOff": "{{tool}} is off for your agents."
+    "allowedOff": "{{tool}} is off for your agents.",
+    "open": "Set up {{tool}}"
   },
   "deals": {
     "title": "Deals",
@@ -8442,7 +8453,8 @@
       "needPrice": "Add the price to work out a rate.",
       "amount": "Saved as {{amount}}."
     },
-    "missed": "Missed: {{date}}"
+    "missed": "Missed: {{date}}",
+    "closedRecent": "Closed (last 90 days)"
   },
   "bookings": {
     "title": "Book an instructor",
@@ -8493,7 +8505,7 @@
       "price_one": "{{count}}-minute session (US dollars)",
       "price_other": "{{count}}-minute session (US dollars)",
       "priceHint": "0 means included: free to book. Paid sessions are paid out to you after RealPod's platform fee, like courses.",
-      "week": "Weekly hours ({{zone}})",
+      "week": "Weekly hours · {{zone}}",
       "from": "{{day}} from",
       "to": "{{day}} to",
       "remove": "Remove these hours",
@@ -8557,7 +8569,9 @@
     "mentorPurpose": "A live 1-on-1 session in RealPod with a mentor. It ends at the booked time.",
     "mentors": "Mentors",
     "mentorEmptyTitle": "No mentors taking bookings yet",
-    "mentorEmpty": "When mentors open their hours, they appear here."
+    "mentorEmpty": "When mentors open their hours, they appear here.",
+    "rulesFree": "Free to book. Cancel any time before it starts so someone else can have the time.",
+    "rulesMentor": "Free cancellation until 24 hours before. If the mentor doesn't join within 10 minutes, you're refunded automatically."
   },
   "classes": {
     "title": "Live classes",
@@ -9015,7 +9029,8 @@
     "markDoneFor": "Mark done: {{title}}",
     "currentStep": "Your current step",
     "hoursDone": "{{done}} of {{needed}} hours done on RealPod",
-    "hoursLabel": "Qualifying hours done"
+    "hoursLabel": "Qualifying hours done",
+    "hoursHint": "Counts time studied, as TREC does. Learn shows how many lessons you've finished."
   },
   "recruiting": {
     "title": "Recruiting",
@@ -9496,7 +9511,7 @@
       "writing": "Writing…",
       "written": "Draft written in English and Spanish. Check it, then save.",
       "services": "Services",
-      "specialities": "Specialities",
+      "specialities": "Specialties",
       "listHint": "Separate them with commas.",
       "response": "Response-time goal",
       "responseNone": "No goal set",
@@ -9522,15 +9537,24 @@
         "intro": "{{name}} is a {{category}} working with real estate agents and their clients.",
         "areas": "Serving {{areas}}.",
         "services": "Services include {{services}}.",
-        "response": "We aim to reply within {{hours}} hours.",
+        "response": "{{name}} aims to reply within {{hours}} hours.",
         "and": "and",
-        "zip": "ZIP code {{zip}}"
+        "zip": "ZIP code {{zip}}",
+        "categories": {
+          "loan-officer": "loan officer",
+          "home-inspector": "home inspector",
+          "title-and-escrow": "title and escrow company",
+          "transaction-coordinator": "transaction coordinator",
+          "photographer": "photographer",
+          "solar-installer": "solar installer"
+        }
       },
       "errors": {
         "contact": "Take out phone numbers, emails and web addresses. Agents reach you through RealPod.",
         "https": "Use a link that starts with https://."
       },
-      "previewPublished": "Your new wording is blocked, so agents still see the version below, the last one that passed."
+      "previewPublished": "Your new wording is blocked, so agents still see the version below, the last one that passed.",
+      "restoreBio": "Bring back my earlier bio"
     },
     "directory": {
       "title": "Verified providers",
@@ -9548,7 +9572,7 @@
       "partner": "Partner",
       "areas": "Areas served",
       "services": "Services",
-      "specialities": "Specialities",
+      "specialities": "Specialties",
       "response": "Response-time goal",
       "resources": "Free resources",
       "sessions": "Expert sessions",
@@ -9598,7 +9622,9 @@
           "tooSoon": "You can review on {{date}}, 30 days after connecting.",
           "contact": "Leave out phone numbers, emails and links."
         }
-      }
+      },
+      "more": "More providers",
+      "sessionsHint": "Topics {{name}} covers on request, not set dates. Connect, then send a message to set a time."
     },
     "agents": {
       "title": "Agents in my areas",
@@ -9720,7 +9746,7 @@
       "declined": "Agents who said no",
       "noAnswer": "No answer in 14 days",
       "waiting": "Still waiting",
-      "connected": "Agents who connected with you",
+      "connected": "Agents who asked to connect with you",
       "connections": "Agents you work with now",
       "files": "Files shared with you",
       "rate": "Yes rate",
@@ -10529,7 +10555,8 @@
       "noteLabel": "Note to the agent",
       "scheduledFor": "Goes out {{time}}",
       "now": "Goes out when approved",
-      "issues": "Flagged: {{phrases}}"
+      "issues": "Flagged: {{phrases}}",
+      "checksPassed": "Checks: no problems found."
     },
     "maker": {
       "title": "Make content",
@@ -10585,7 +10612,9 @@
       "useCarousel_one": "Use the carousel ({{count}} slide)",
       "useCarousel_other": "Use the carousel ({{count}} slides)",
       "useDesign": "Use this design and caption",
-      "added": "Added to your post below. Check it, then post or schedule."
+      "added": "Added to your post below. Check it, then post or schedule.",
+      "addedCarousel_one": "Carousel selected: {{count}} slide added to your post below.",
+      "addedCarousel_other": "Carousel selected: {{count}} slides added to your post below."
     },
     "checks": {
       "fix": "Fix automatically",
@@ -10819,7 +10848,9 @@
       "newMenteeBody": "Your brokerage assigned {{name}} to you. Suggest a first session this week.",
       "change": "{{name}} asked for another mentor",
       "changeBody": "Their mentor now is {{mentor}}. Assign another from Mentor program.",
-      "open": "Open"
+      "open": "Open",
+      "newMenteeMet": "Your brokerage assigned {{name}} to you. You already have sessions together; they're on your Mentor workspace.",
+      "assignedMet": "Your brokerage matched you with {{name}}. Sessions with them are free from now on."
     },
     "program": {
       "title": "Mentor program",
@@ -10904,10 +10935,11 @@
         "booked": "Booked"
       },
       "signals": {
-        "quiet": "Quiet for a week",
+        "quiet": "Quiet for over a week",
         "first_session": "No first session yet",
         "behind": "Behind on their plan",
-        "ok": "On track"
+        "ok": "On track",
+        "not_active": "Not active yet"
       },
       "assigned": "Assigned",
       "nextSession": "Next session {{time}}",
@@ -11204,7 +11236,8 @@
       "ce_lesson": "a CE lesson",
       "follow_ups": "follow-ups",
       "post": "a post"
-    }
+    },
+    "allGoalsOption": "Every goal"
   },
   "feedback": {
     "title": "Feedback from agents",
@@ -11260,7 +11293,8 @@
       "notVerified": "You can rate an agent only after a closing they were on.",
       "already": "You've already rated this agent for this deal.",
       "decided": "RealPod already decided this report."
-    }
+    },
+    "mineHint": "Other agents' ratings of you show here once three have rated you, so no single rating can be traced."
   },
   "roleplay": {
     "title": "Role-play",
@@ -12069,7 +12103,8 @@
       "noneHint": "The roster refreshes every night from TREC's records.",
       "notVerified": "Verify your brokerage with TREC to see your roster.",
       "expired": "Expired {{date}}",
-      "licenceExpired": "License expired: can't practice until renewed"
+      "licenceExpired": "License expired: can't practice until renewed",
+      "unreadable": "Each line needs the license number first, then an email or phone, such as 0711111, dana@example.com. Check: {{lines}}"
     },
     "seats": {
       "title": "Seats and who pays",
@@ -12385,7 +12420,9 @@
         "title": "{{broker}} reminded you about CE",
         "body": "You have {{hours}} hours left before your renewal on {{date}}.",
         "sae": "You have {{hours}} SAE hours left before your first renewal on {{date}}. SAE can't be deferred."
-      }
+      },
+      "yours": "Your own CE",
+      "dueOn": "due {{date}}"
     },
     "sponsorship": {
       "title": "Sponsorship",
@@ -13005,7 +13042,10 @@
       "previewBody_one": "This file would add {{added}}, update {{updated}}, drop {{dropped}} and link {{linked}}. You'd have {{count}} active member.",
       "previewBody_other": "This file would add {{added}}, update {{updated}}, drop {{dropped}} and link {{linked}}. You'd have {{count}} active members.",
       "previewDrops_one": "{{count}} member isn't in this file and would be dropped. Check it's the full export before you import it.",
-      "previewDrops_other": "{{count}} members aren't in this file and would be dropped. Check it's the full export before you import it."
+      "previewDrops_other": "{{count}} members aren't in this file and would be dropped. Check it's the full export before you import it.",
+      "matches_one": "{{count}} member matches",
+      "matches_other": "{{count}} members match",
+      "clear": "Clear search"
     },
     "ce": {
       "title": "Member CE",
@@ -13117,7 +13157,8 @@
         "signIn": "Sign in to register",
         "copy": "Copy the event link",
         "copied": "Event link copied."
-      }
+      },
+      "mapFor": "{{place}} (opens a map in a new tab)"
     },
     "programs": {
       "title": "Programs",
@@ -13132,13 +13173,14 @@
         "new_agents": "New agents",
         "brokers": "Brokers"
       },
-      "startsOn": "Starts on",
-      "endsOn": "Ends on",
+      "startsOn": "Starts {{date}}",
+      "endsOn": "Ends {{date}}",
       "capacity": "Places (optional)",
       "enrolled": "{{enrolled}} enrolled, {{completed}} completed",
       "statuses": {
         "open": "Open",
-        "closed": "Closed"
+        "closed": "Closed",
+        "signUp": "Open for sign-up"
       },
       "close": "Close {{title}}",
       "reopen": "Reopen {{title}}",
@@ -13198,12 +13240,13 @@
       "empty": "Not a member yet",
       "emptyHint": "Sign in with your association login to see your association's events and programs.",
       "noEvents": "No upcoming events.",
-      "noPrograms": "No open programs."
+      "noPrograms": "No open programs.",
+      "joinOpens": "Opens {{time}}"
     }
   },
   "schoolSettings": {
     "title": "School settings",
-    "purpose": "Your TREC provider details, RealPod's authority to submit CE, contacts, and the instructors' share of paid sessions.",
+    "purpose": "Your TREC provider details, RealPod's authority to submit CE, contacts, and the instructors' share of paid sessions and course sales.",
     "provider": "TREC provider number",
     "contactName": "Contact name",
     "contactEmail": "Contact email",
@@ -13211,13 +13254,13 @@
     "authority": "RealPod may submit our CE completions to TREC for us",
     "authorityHint": "Lets you choose \"RealPod submits\" for each batch. You can turn it off at any time.",
     "authorityBy": "Given by {{name}} on {{date}}",
-    "share": "Instructors' share of paid sessions (%)",
+    "share": "Instructors' share of paid sessions and course sales (%)",
     "shareHint": "From 50 to 100. The school keeps the rest. It applies to session prices saved from now.",
     "save": "Save settings",
     "saved": "Settings saved.",
     "shares": {
       "title": "Each instructor's share",
-      "purpose": "Agree a different share of paid sessions with an instructor. Everyone else gets the school's usual instructor share of {{percent}}%. A change pays from the next sale.",
+      "purpose": "Agree a different share of paid sessions and course sales with an instructor. Everyone else gets the school's usual instructor share of {{percent}}%. A change pays from the next sale.",
       "none": "No instructors yet",
       "noneHint": "Instructors you invite show here.",
       "usesDefault": "Usual instructor share: {{percent}}%",
@@ -13271,7 +13314,8 @@
         "description": "Insights appear when your students answer practice questions."
       },
       "nudged": "Nudged this week",
-      "nudgeTopic": "Nudge students on {{topic}}"
+      "nudgeTopic": "Nudge students on {{topic}}",
+      "lessonLabel": "Lesson to review:"
     },
     "nudge": {
       "title": "Nudge students who missed {{topic}}",
@@ -13423,7 +13467,7 @@
       },
       "modes": {
         "off": "Off",
-        "simulator": "Simulator",
+        "simulator": "Demo data",
         "sandbox": "Sandbox",
         "live": "Live"
       },
@@ -13435,7 +13479,8 @@
       "noCheck": "Not checked yet",
       "failures": "{{count}} failures in a row",
       "usageLine": "{{connections}} connected · {{demand}} asked",
-      "manage": "Manage {{name}}"
+      "manage": "Manage {{name}}",
+      "noCheckSimulator": "Nothing to check: it uses demo data until keys are added."
     },
     "live": {
       "title": "What the apps see",
@@ -13631,7 +13676,8 @@
         "title": "No reports here",
         "description": "Nothing was reported for this view."
       },
-      "summaryTitle": "Where the beta stands"
+      "summaryTitle": "Where the beta stands",
+      "easeNone": "None reported"
     },
     "fixed": {
       "title": "We fixed what you reported",

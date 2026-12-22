@@ -317,10 +317,12 @@ export default function ResultsPage({
                                         front={q.prompt}
                                         back={`${q.options[q.right] ?? ''}. ${q.explanation}`}
                                         questionId={q.id}
+                                        label={`${t('practice.flashcards.save')}, ${t('practice.results.questionN', { n: q.n })}`}
                                     />
                                     {!q.correct && !noWhy[q.id] ? (
                                         <Button
                                             variant="outline"
+                                            aria-label={`${t('practice.results.askWhy')}, ${t('practice.results.questionN', { n: q.n })}`}
                                             onClick={() => void askWhy(q.id)}
                                         >
                                             <MessageCircleQuestion
@@ -350,6 +352,7 @@ export default function ResultsPage({
                                     similar[q.id] === undefined ? (
                                         <Button
                                             variant="outline"
+                                            aria-label={`${t('practice.results.similar')}, ${t('practice.results.questionN', { n: q.n })}`}
                                             onClick={() => void more(q.id)}
                                         >
                                             <Shuffle aria-hidden />

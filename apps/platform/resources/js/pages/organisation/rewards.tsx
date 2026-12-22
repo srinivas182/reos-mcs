@@ -49,6 +49,9 @@ export default function BrokerRewardsPage({
 }) {
     const { t } = useTranslation();
     const [busy, setBusy] = useState(false);
+    const [campaignErrors, setCampaignErrors] = useState<
+        Record<string, string>
+    >({});
     const done = { preserveScroll: true, onFinish: () => setBusy(false) };
 
     return (
@@ -123,20 +126,24 @@ export default function BrokerRewardsPage({
                             teams={teams}
                             team={team}
                             busy={busy}
+                            errors={campaignErrors}
                             onCreate={(values, reset) => {
                                 setBusy(true);
+                                setCampaignErrors({});
                                 router.post(store().url, values, {
                                     ...done,
                                     onSuccess: () => reset(),
-                                    // The server's own reason, including a clashing campaign (S23.13, B226).
-                                    onError: (errors) =>
+                                    // The server's own reason, next to its field and as a toast (S23.13, S23.15, B226).
+                                    onError: (errors) => {
+                                        setCampaignErrors(errors);
                                         toast.error(
                                             errors.goal ??
                                                 errors.team ??
                                                 errors.ends_on ??
                                                 Object.values(errors)[0] ??
                                                 t('rewards.errors.dates'),
-                                        ),
+                                        );
+                                    },
                                 });
                             }}
                         />

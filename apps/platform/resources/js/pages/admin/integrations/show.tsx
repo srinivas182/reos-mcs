@@ -297,8 +297,12 @@ function HealthPanel({
                     <AlertDescription>
                         {t('integrations.paused.body', {
                             time: new Intl.DateTimeFormat(i18n.language, {
-                                dateStyle: 'medium',
-                                timeStyle: 'short',
+                                month: 'short',
+                                day: 'numeric',
+                                year: 'numeric',
+                                hour: 'numeric',
+                                minute: '2-digit',
+                                timeZoneName: 'short',
                             }).format(new Date(integration.paused_at)),
                         })}
                     </AlertDescription>
@@ -962,8 +966,12 @@ function ActivityList({ activity }: { activity: AuditActivity[] }) {
     const { t } = useTranslation();
     const locale = i18n.language;
     const dates = new Intl.DateTimeFormat(locale, {
-        dateStyle: 'medium',
-        timeStyle: 'short',
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+        timeZoneName: 'short',
     });
     const lists = new Intl.ListFormat(locale, { type: 'conjunction' });
 

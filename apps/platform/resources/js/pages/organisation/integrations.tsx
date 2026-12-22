@@ -1,4 +1,4 @@
-import { Head, router, useForm } from '@inertiajs/react';
+import { Head, Link, router, useForm } from '@inertiajs/react';
 import { Building2, RefreshCw } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -36,6 +36,8 @@ type Tool = {
     allowed: boolean;
     may_hide: boolean;
     agents_connected: number;
+    /** Set up on its own page (QuickBooks under Accounting; S23.15, B324). */
+    href?: string | null;
     connects_with: 'api_key' | 'key_and_secret' | 'sign_in';
     account: {
         connection: number;
@@ -299,6 +301,14 @@ function OwnAccount({ tool, fields }: { tool: Tool; fields: Fields | null }) {
                             {t('brokerageIntegrations.disconnect')}
                         </Button>
                     </div>
+                ) : tool.action === 'open' && tool.href ? (
+                    <Button asChild>
+                        <Link href={tool.href}>
+                            {t('brokerageIntegrations.open', {
+                                tool: tool.name,
+                            })}
+                        </Link>
+                    </Button>
                 ) : tool.action === 'connect' &&
                   tool.connects_with !== 'sign_in' ? (
                     <KeyForm tool={tool} />
@@ -312,6 +322,7 @@ function OwnAccount({ tool, fields }: { tool: Tool; fields: Fields | null }) {
                     </Button>
                 ) : tool.action === 'notify' ? (
                     <Button
+                        aria-label={`${t('brokerageIntegrations.notify')}: ${tool.name}`}
                         variant="outline"
                         onClick={() =>
                             router.post(

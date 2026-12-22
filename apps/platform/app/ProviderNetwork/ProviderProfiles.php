@@ -151,15 +151,25 @@ final readonly class ProviderProfiles
         $list = static function (array $items, string $locale) use ($line): string {
             $last = array_pop($items);
 
-            return $items === [] ? (string) $last : implode(', ', $items).' '.$line('providers.profile.draft.and', [], $locale).' '.$last;
+            $and = $line('providers.profile.draft.and', [], $locale);
+            // An item that has its own "and" ("FHA and VA") is kept whole with semicolons (S23.15, B366).
+            $nested = array_filter([...$items, $last], static fn (mixed $i): bool => is_string($i) && preg_match('/\b(and|y)\b/u', $i) === 1) !== [];
+
+            return $items === [] ? (string) $last : implode($nested ? '; ' : ', ', $items).($nested ? '; ' : ' ').$and.' '.$last;
+        };
+        // The category in the bio's own language (S23.15, B366); a new category keeps its name.
+        $category = static function (string $locale) use ($line, $profile): string {
+            $text = $line("providers.profile.draft.categories.{$profile->category->key}", [], $locale);
+
+            return $text === '' || str_starts_with($text, 'providers.') ? mb_strtolower($profile->category->name) : $text;
         };
         $places = static fn (string $locale): array => array_map(static fn (string $a): string => preg_match('/^\d{5}$/', $a) === 1 ? $line('providers.profile.draft.zip', ['zip' => $a], $locale) : $a, array_slice($areas, 0, 3));
         $services = array_map(static fn (string $s): string => preg_match('/^\p{Lu}\p{Ll}/u', $s) === 1 ? mb_strtolower(mb_substr($s, 0, 1)).mb_substr($s, 1) : $s, array_slice($profile->services ?? [], 0, 3));
         $bio = static fn (string $locale): string => trim(implode(' ', array_filter([
-            $line('providers.profile.draft.intro', ['name' => (string) $facts['name'], 'category' => mb_strtolower($profile->category->name)], $locale),
+            $line('providers.profile.draft.intro', ['name' => (string) $facts['name'], 'category' => $category($locale)], $locale),
             $areas === [] ? null : $line('providers.profile.draft.areas', ['areas' => $list($places($locale), $locale)], $locale),
             $services === [] ? null : $line('providers.profile.draft.services', ['services' => $list($services, $locale)], $locale),
-            $profile->response_hours === null ? null : $line('providers.profile.draft.response', ['hours' => (string) $profile->response_hours], $locale),
+            $profile->response_hours === null ? null : $line('providers.profile.draft.response', ['name' => (string) $facts['name'], 'hours' => (string) $profile->response_hours], $locale),
         ])));
 
         return ['bio' => $bio('en'), 'bio_es' => $bio('es'), 'engine' => 'simulator'];

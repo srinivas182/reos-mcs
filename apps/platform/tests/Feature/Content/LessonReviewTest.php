@@ -158,7 +158,7 @@ describe('question bank, screen 45', function () {
 
         $this->actingAs($this->rachel)->get('/question-bank')->assertInertia(fn (Assert $page) => $page->component('builder/questions')
             ->where('tab', 'to_review')->where('counts.to_review', ReviewItem::query()->where('kind', 'question')->count())
-            ->where('questions.0.source', 'Agency script.pdf, p. 2')->where('questions.0.portion', 'state'));
+            ->where('questions.0.source', 'Agency script.pdf, p. 2')->where('questions.0.portion', 'national'));
 
         // A rejection needs a reason, shown under Rejected (S23.4, B069).
         $this->post("/question-bank/{$item->id}/decision", ['decision' => 'reject'])->assertSessionHasErrors('reason');
@@ -170,7 +170,7 @@ describe('question bank, screen 45', function () {
         expect($question->organisation_id)->toBe($this->school->id)
             ->and($question->course_id)->toBe($this->course->id)
             ->and($question->source)->toBe('Agency script.pdf, p. 2')
-            ->and($question->portion)->toBe('state')
+            ->and($question->portion)->toBe('national')
             ->and($question->content['es']['question'])->toStartWith('[ES]')
             // Learners get the English while the Spanish is only the demo's stand-in (B067).
             ->and($question->in('es')['question'])->toBe($question->in('en')['question']);

@@ -1,4 +1,5 @@
 import {
+    ChevronDown,
     ClipboardCheck,
     ExternalLink,
     Inbox,
@@ -422,10 +423,17 @@ export function ApprovalsQueue({
             )}
 
             {queue.can.settings ? (
-                <section aria-labelledby={`${ids}-settings`} className={card}>
-                    <h2 id={`${ids}-settings`} className="font-semibold">
-                        {t('brokerage.approvals.settings.title')}
-                    </h2>
+                // Folded away under the queue, so waiting items come first (S23.15, Usha suggestion).
+                <details className={`${card} group`}>
+                    <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3">
+                        <h2 id={`${ids}-settings`} className="font-semibold">
+                            {t('brokerage.approvals.settings.title')}
+                        </h2>
+                        <ChevronDown
+                            aria-hidden
+                            className="size-5 transition-transform group-open:rotate-180"
+                        />
+                    </summary>
                     <p className="text-base text-muted-foreground">
                         {t('brokerage.approvals.settings.purpose')}
                     </p>
@@ -487,7 +495,8 @@ export function ApprovalsQueue({
                         <h3 className="font-medium">
                             {t('brokerage.approvals.settings.zoneTitle')}
                         </h3>
-                        <Label htmlFor={`${ids}-zone`}>
+                        {/* A block, so the gap above the list applies (S23.15, Usha 7). */}
+                        <Label htmlFor={`${ids}-zone`} className="block">
                             {t('brokerage.approvals.settings.zoneLabel')}
                         </Label>
                         <select
@@ -580,7 +589,7 @@ export function ApprovalsQueue({
                             {t('brokerage.approvals.settings.coordinatorHint')}
                         </p>
                     </div>
-                </section>
+                </details>
             ) : null}
         </div>
     );

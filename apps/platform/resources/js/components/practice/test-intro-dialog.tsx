@@ -25,10 +25,13 @@ export function TestIntroDialog({
     test,
     kind,
     label,
+    ariaLabel,
 }: {
     test: HubTest;
     kind: ExamKind;
     label: string;
+    /** Names which exam it starts, for screen readers (S23.15, B331). */
+    ariaLabel?: string;
 }) {
     const { t } = useTranslation();
     const [mode, setMode] = useState<'exam' | 'practice'>('exam');
@@ -37,7 +40,7 @@ export function TestIntroDialog({
     return (
         <Dialog>
             <DialogTrigger asChild>
-                <Button>{label}</Button>
+                <Button aria-label={ariaLabel}>{label}</Button>
             </DialogTrigger>
             <DialogContent>
                 <DialogHeader>

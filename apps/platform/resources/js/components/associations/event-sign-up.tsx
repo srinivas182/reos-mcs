@@ -1,7 +1,11 @@
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { money } from '@/lib/billing';
+import { dateTime } from '@/lib/when';
 import type { AssociationEventRow } from './types';
+
+/** How long before the start Join online opens. */
+export const JOIN_EARLY_MINUTES = 15;
 
 type Registered = { status: string; checkout_url: string | null };
 
@@ -55,6 +59,10 @@ export function EventSignUp({
     const full = event.capacity !== null && event.going >= event.capacity;
     const paid = (event.my_price ?? 0) > 0;
     const price = paid ? money(event.my_price ?? 0, i18n.language) : null;
+    const opens =
+        new Date(event.starts_at).getTime() - JOIN_EARLY_MINUTES * 60_000;
+    const open = Date.now() >= opens;
+    const opensAt = dateTime(new Date(opens).toISOString(), i18n.language);
 
     if (event.mine === 'going') {
         return (
@@ -62,7 +70,8 @@ export function EventSignUp({
                 <span className="inline-flex min-h-12 items-center font-medium">
                     {t('associations.mine.registered')}
                 </span>
-                {event.join_url ? (
+                {/* Join opens shortly before the start, like sessions (S23.15, Usha bug 4). */}
+                {event.join_url && open ? (
                     <Button asChild>
                         <a
                             href={event.join_url}
@@ -72,6 +81,15 @@ export function EventSignUp({
                             {t('associations.mine.join')}
                         </a>
                     </Button>
+                ) : event.join_url ? (
+                    <>
+                        <Button disabled>{t('associations.mine.join')}</Button>
+                        <span className="text-sm text-muted-foreground">
+                            {t('associations.mine.joinOpens', {
+                                time: opensAt,
+                            })}
+                        </span>
+                    </>
                 ) : null}
                 <Button variant="outline" disabled={busy} onClick={onCancel}>
                     {t('associations.mine.unregister')}

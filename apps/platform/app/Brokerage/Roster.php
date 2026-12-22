@@ -67,13 +67,18 @@ final readonly class Roster
      * Adds emails or phones for sponsored agents, one per line ("0722222,
      * maria@example.com").
      *
-     * @return array{saved: int, refused: list<string>}
+     * A line without a license number, or without an email or phone, is
+     * "unreadable" and says how to fix it; only a readable line whose
+     * number TREC doesn't list under the brokerage is "refused" (S23.15).
+     *
+     * @return array{saved: int, refused: list<string>, unreadable: list<string>}
      */
     public function contacts(Organisation $brokerage, User $actor, string $text): array
     {
         $sponsored = collect($this->sponsored($brokerage))->keyBy(static fn (RegulatorRecord $r): string => $r->number_digits);
         $saved = 0;
         $refused = [];
+        $unreadable = [];
 
         foreach (preg_split('/\R/', trim($text)) ?: [] as $line) {
             $line = trim($line);
@@ -86,7 +91,13 @@ final readonly class Roster
             $parsed = $this->invitations->parse((string) preg_replace('/\b\d{5,9}\b/', '', $line, 1))['people'][0] ?? null;
             $record = isset($number[1]) ? $sponsored->get(ltrim($number[1], '0')) ?? $sponsored->get($number[1]) : null;
 
-            if ($record === null || $parsed === null) {
+            if (! isset($number[1]) || $parsed === null) {
+                $unreadable[] = mb_substr($line, 0, 120);
+
+                continue;
+            }
+
+            if ($record === null) {
                 $refused[] = mb_substr($line, 0, 120);
 
                 continue;
@@ -99,9 +110,9 @@ final readonly class Roster
             $saved++;
         }
 
-        $this->audit->record('roster.contacts_added', 'tenant', (string) $brokerage->id, ['saved' => $saved, 'refused' => count($refused)], $actor, $brokerage->id);
+        $this->audit->record('roster.contacts_added', 'tenant', (string) $brokerage->id, ['saved' => $saved, 'refused' => count($refused) + count($unreadable)], $actor, $brokerage->id);
 
-        return ['saved' => $saved, 'refused' => $refused];
+        return ['saved' => $saved, 'refused' => $refused, 'unreadable' => $unreadable];
     }
 
     /**

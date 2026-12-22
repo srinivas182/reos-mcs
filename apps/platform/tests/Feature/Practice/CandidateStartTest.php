@@ -166,6 +166,9 @@ describe('the study plan and Today, the A8.3 done-when', function () {
             ->and($today[0]->topic)->toBe('finance')
             ->and($today[1]->lesson_id)->toBe($this->first->id);
         expect(StudyTask::query()->where('study_plan_id', $plan->id)->get()->groupBy(fn ($t) => $t->day->toDateString())->every(fn ($day) => (int) $day->sum('minutes') === 20))->toBeTrue();
+        // No day holds the same topic's quiz twice (S23.15, B326).
+        expect(StudyTask::query()->where('study_plan_id', $plan->id)->whereNotNull('topic')->get()->groupBy(fn ($t) => $t->day->toDateString())
+            ->every(fn ($day) => $day->pluck('topic')->duplicates()->isEmpty()))->toBeTrue();
         // Every seventh day is a review day.
         expect(StudyTask::query()->where('study_plan_id', $plan->id)->where('day', '2026-11-29')->pluck('kind')->unique()->values()->all())->toBe(['review']);
 

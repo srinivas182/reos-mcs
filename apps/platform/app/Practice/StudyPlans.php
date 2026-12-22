@@ -195,6 +195,24 @@ final readonly class StudyPlans
         $turn = 0;
         $rows = [];
 
+        // The next topic in the rotation that the day doesn't already have: one
+        // Agency quiz a day, not two (S23.15, B326).
+        $next = static function (array $tasks) use (&$turn, $rotation): string {
+            $taken = array_column($tasks, 'topic');
+
+            for ($try = 0; $try < count($rotation); $try++) {
+                $topic = $rotation[($turn + $try) % count($rotation)];
+
+                if (! in_array($topic, $taken, true)) {
+                    $turn += $try + 1;
+
+                    return $topic;
+                }
+            }
+
+            return $rotation[$turn++ % count($rotation)];
+        };
+
         for ($i = 0; $i < $days; $i++) {
             $day = $today->addDays($i);
             $tasks = [];
@@ -206,7 +224,7 @@ final readonly class StudyPlans
             } elseif (($i + 1) % 7 === 0 || $i >= $days - 3) {
                 // Review day: weak-topic quizzes only.
                 while ($left >= self::QUIZ_MINUTES) {
-                    $tasks[] = ['kind' => 'review', 'lesson_id' => null, 'topic' => $rotation[$turn++ % count($rotation)], 'minutes' => self::QUIZ_MINUTES, 'why' => 'review'];
+                    $tasks[] = ['kind' => 'review', 'lesson_id' => null, 'topic' => $next($tasks), 'minutes' => self::QUIZ_MINUTES, 'why' => 'review'];
                     $left -= self::QUIZ_MINUTES;
                 }
             } else {
@@ -231,7 +249,7 @@ final readonly class StudyPlans
 
                 // Lessons all planned: the rest of the day is practice.
                 while ($left >= self::QUIZ_MINUTES) {
-                    $tasks[] = ['kind' => 'practice', 'lesson_id' => null, 'topic' => $rotation[$turn++ % count($rotation)], 'minutes' => self::QUIZ_MINUTES, 'why' => 'weak'];
+                    $tasks[] = ['kind' => 'practice', 'lesson_id' => null, 'topic' => $next($tasks), 'minutes' => self::QUIZ_MINUTES, 'why' => 'weak'];
                     $left -= self::QUIZ_MINUTES;
                 }
             }
@@ -241,7 +259,7 @@ final readonly class StudyPlans
             if ($left > 0 && $last !== null && in_array($tasks[$last]['kind'], ['practice', 'review'], true)) {
                 $tasks[$last]['minutes'] += $left;
             } elseif ($left > 0 && $tasks !== []) {
-                $tasks[] = ['kind' => 'practice', 'lesson_id' => null, 'topic' => $rotation[$turn++ % count($rotation)], 'minutes' => $left, 'why' => 'weak'];
+                $tasks[] = ['kind' => 'practice', 'lesson_id' => null, 'topic' => $next($tasks), 'minutes' => $left, 'why' => 'weak'];
             }
 
             foreach ($tasks as $position => $task) {

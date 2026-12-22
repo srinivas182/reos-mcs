@@ -40,7 +40,7 @@ use Illuminate\Validation\ValidationException;
  *
  * @phpstan-type Context array{licences: array<int, Licence>, reminded: array<int, string>, assignments: array<int, list<array{course: string, due_on: string|null, done: bool}>>, teams: array<int, string>, completions: \Illuminate\Support\Collection<int, CeCompletion>}
  * @phpstan-type Row array{id: int, name: string, team: string|null, licence: string|null, status: 'done'|'on_track'|'due'|'behind'|'overdue'|'no_licence', due_on: string|null, days_left: int|null, hours_required: float, hours_done: float, hours_left: float, sae: bool, reminded_at: string|null, assignments: list<array{course: string, due_on: string|null, done: bool}>}
- * @phpstan-type Table array{brokerage: string, scope: 'brokerage'|'team', team: string|null, counts: array{agents: int, due: int, done: int}, rows: list<Row>, courses: list<array{id: int, title: string, type: string, hours: string|null}>}
+ * @phpstan-type Table array{brokerage: string, scope: 'brokerage'|'team', team: string|null, counts: array{agents: int, due: int, done: int}, rows: list<Row>, me: Row|null, courses: list<array{id: int, title: string, type: string, hours: string|null}>}
  */
 final readonly class CeCompliance
 {
@@ -81,9 +81,19 @@ final readonly class CeCompliance
             'brokerage' => $brokerage->name, 'scope' => $team === null ? 'brokerage' : 'team', 'team' => $team?->name,
             'counts' => ['agents' => count($rows), 'due' => count(array_filter($rows, static fn (array $r): bool => in_array($r['status'], self::DUE, true))), 'done' => count(array_filter($rows, static fn (array $r): bool => $r['status'] === 'done'))],
             'rows' => $rows,
+            // The broker's own CE, as the association sees it, shown above the agents (S23.15, B371).
+            'me' => $agents->contains('id', $user->id) ? null : $this->mine($user, $brokerage, $today),
             'courses' => array_values(self::assignable($brokerage)->orderBy('title')->limit(200)->get(['id', 'title', 'type', 'hours'])
                 ->map(static fn (Course $c): array => ['id' => $c->id, 'title' => $c->title, 'type' => $c->type->value, 'hours' => $c->hours])->all()),
         ];
+    }
+
+    /** @return Row|null */
+    private function mine(User $user, Organisation $brokerage, CarbonImmutable $today): ?array
+    {
+        $row = $this->row($user, $brokerage, $today, $this->context(new Collection([$user]), $brokerage));
+
+        return $row['status'] === 'no_licence' ? null : $row;
     }
 
     /**

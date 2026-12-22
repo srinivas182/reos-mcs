@@ -236,7 +236,7 @@ export function EventsPanel({
                     {field(
                         'starts_at',
                         // Entered on this device's clock, so the field names it (S23.13, B302, B308).
-                        `${t('associations.events.startsAt')} (${zoneName(browserZone(), i18n.language)})`,
+                        `${t('associations.events.startsAt')} · ${zoneName(browserZone(), i18n.language)}`,
                         'datetime-local',
                     )}
                     {field(
@@ -812,15 +812,37 @@ export function ProgramsPanel({
                                 <p className="text-body text-muted-foreground">
                                     {[
                                         audience(p.audience),
-                                        p.starts_on ? day(p.starts_on) : null,
-                                        p.ends_on ? day(p.ends_on) : null,
-                                        p.status === 'open'
+                                        // Labelled dates; a program not started yet is open for sign-up (S23.15, B372).
+                                        p.starts_on
                                             ? t(
-                                                  'associations.programs.statuses.open',
+                                                  'associations.programs.startsOn',
+                                                  {
+                                                      date: day(p.starts_on),
+                                                  },
                                               )
-                                            : t(
+                                            : null,
+                                        p.ends_on
+                                            ? t(
+                                                  'associations.programs.endsOn',
+                                                  {
+                                                      date: day(p.ends_on),
+                                                  },
+                                              )
+                                            : null,
+                                        p.status !== 'open'
+                                            ? t(
                                                   'associations.programs.statuses.closed',
-                                              ),
+                                              )
+                                            : p.starts_on &&
+                                                new Date(
+                                                    `${p.starts_on}T23:59:59`,
+                                                ).getTime() > Date.now()
+                                              ? t(
+                                                    'associations.programs.statuses.signUp',
+                                                )
+                                              : t(
+                                                    'associations.programs.statuses.open',
+                                                ),
                                     ]
                                         .filter(Boolean)
                                         .join(' · ')}
@@ -1099,19 +1121,41 @@ export function MyAssociationPanel({
                                 return (
                                     <li key={e.id} className={card}>
                                         <div>
-                                            <p className="text-lg font-semibold">
+                                            <p className="flex flex-wrap items-center gap-2 text-lg font-semibold">
                                                 {e.title}
+                                                {/* Online or In person at a glance (S23.15, Usha suggestion). */}
+                                                <span className="rounded-reos-pill bg-muted px-2.5 py-0.5 text-sm font-medium">
+                                                    {t(
+                                                        `associations.events.formats.${e.format}`,
+                                                        {
+                                                            defaultValue:
+                                                                e.format,
+                                                        },
+                                                    )}
+                                                </span>
                                             </p>
                                             <p className="text-body text-muted-foreground">
-                                                {[
-                                                    when(
-                                                        e.starts_at,
-                                                        e.minutes,
-                                                    ),
-                                                    e.place,
-                                                ]
-                                                    .filter(Boolean)
-                                                    .join(' · ')}
+                                                {when(e.starts_at, e.minutes)}
+                                                {e.place ? (
+                                                    <>
+                                                        {' · '}
+                                                        {/* The address opens a map in a new tab. */}
+                                                        <a
+                                                            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.place)}`}
+                                                            target="_blank"
+                                                            rel="noreferrer"
+                                                            className="text-primary underline underline-offset-4"
+                                                            aria-label={t(
+                                                                'associations.events.mapFor',
+                                                                {
+                                                                    place: e.place,
+                                                                },
+                                                            )}
+                                                        >
+                                                            {e.place}
+                                                        </a>
+                                                    </>
+                                                ) : null}
                                             </p>
                                         </div>
                                         <p className="text-body font-medium">

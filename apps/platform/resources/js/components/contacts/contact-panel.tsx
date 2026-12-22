@@ -81,10 +81,16 @@ export function ContactPanel({ panel, onClose }: Props) {
                         {contact.name}
                     </h2>
                     <p className="text-body text-muted-foreground">
-                        {contact.stage ?? t('crm.hub.noStage')}
-                        {panel.segment
-                            ? ` · ${t(`crm.hub.segments.${panel.segment}`)}`
-                            : ''}
+                        {/* A new contact with no stage yet is simply a new lead, not "No stage · New leads" (S23.15, B340). */}
+                        {[
+                            contact.stage ??
+                                (panel.segment ? null : t('crm.hub.noStage')),
+                            panel.segment
+                                ? t(`crm.hub.segments.${panel.segment}`)
+                                : null,
+                        ]
+                            .filter(Boolean)
+                            .join(' · ')}
                     </p>
                     {/* Its tags, as in the list (S23.8, B188). */}
                     {contact.tags.length > 0 ? (

@@ -249,6 +249,7 @@ export function PolicyKnowledge({
                                 <Button
                                     type="button"
                                     variant="ghost"
+                                    aria-label={`${t('virtualBroker.broker.remove')}: ${f.question}`}
                                     onClick={() => onRemoveFaq(f.id)}
                                 >
                                     <Trash2 aria-hidden />

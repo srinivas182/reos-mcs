@@ -1,6 +1,7 @@
 import { Form, Head, Link, usePage } from '@inertiajs/react';
 import { BookOpen, CheckCircle2, Search, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { useActiveRole } from '@/hooks/use-active-role';
 import { EmptyState } from '@/components/empty-state';
 import { KnowledgeResults } from '@/components/knowledge-results';
 import { type CoursePick, CoursePicks } from '@/components/learn/course-picks';
@@ -64,16 +65,19 @@ export default function Learn({
     };
 }) {
     const { t } = useTranslation();
+    // The page carries the menu's name: Courses for candidates (S23.15, B335).
+    const title =
+        useActiveRole() === 'candidate' ? t('nav.courses') : t('learn.title');
     const { region, sessions } = usePage().props;
     const state = region?.name ?? '';
 
     return (
         <>
-            <Head title={t('learn.title')} />
+            <Head title={title} />
 
             <div className="space-y-6 px-4 py-6 md:px-8">
                 <PageHeader
-                    title={t('learn.title')}
+                    title={title}
                     description={t('learn.description', { state })}
                 />
 

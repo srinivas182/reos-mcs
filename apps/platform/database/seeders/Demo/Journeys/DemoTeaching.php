@@ -11,16 +11,21 @@ use App\Models\AskThread;
 use App\Models\CeCompletion;
 use App\Models\Course;
 use App\Models\InstructorQuestion;
+use App\Models\MentorAssignment;
 use App\Models\Organisation;
 use App\Models\SessionBooking;
 use App\Models\User;
 use App\Models\VideoSession;
+use App\Models\VideoSessionParticipant;
+use App\Notifications\MentorAssigned;
 use App\Sessions\SessionBookings;
 use App\Tenancy\Tenancy;
 use App\Video\Classes\LiveClasses;
+use App\Video\VideoSessions;
 use Carbon\CarbonImmutable;
 use Database\Seeders\Demo\DemoMentoring;
 use Database\Seeders\Demo\Personas;
+use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Support\Str;
 use Throwable;
 
@@ -122,9 +127,13 @@ final readonly class DemoTeaching
 
             if ($omar !== null) {
                 // Last week with Omar: the wrap-up is still to send.
-                SessionBooking::query()->create(['uuid' => (string) Str::uuid(), 'student_id' => $omar->id, 'instructor_id' => $dana->id, 'starts_at' => $today->subDays(4)->setTime(9, 0)->utc(),
+                SessionBooking::query()->create(['uuid' => (string) Str::uuid(), 'student_id' => $omar->id, 'instructor_id' => $dana->id, 'video_session_id' => $this->ended($dana, $omar, 'Getting back on track with CE and leads', $today->subDays(4)->setTime(9, 0), 30), 'starts_at' => $today->subDays(4)->setTime(9, 0)->utc(),
                     'ends_at' => $today->subDays(4)->setTime(9, 30)->utc(), 'minutes' => 30, 'topic' => 'Getting back on track with CE and leads', 'status' => 'completed', 'price_cents' => 0, 'paid_with' => 'free']);
             }
+        }
+
+        if ($dana !== null) {
+            $this->refreshAssignedNotes($dana);
         }
 
         $this->ceReporting($school, $paul, $today);
@@ -149,11 +158,43 @@ final readonly class DemoTeaching
             }
 
             $starts = $today->subDays(9 + $i * 6)->setTime(17, 0);
-            SessionBooking::query()->create(['uuid' => (string) Str::uuid(), 'student_id' => $student->id, 'instructor_id' => $host->id, 'starts_at' => $starts->utc(),
+            SessionBooking::query()->create(['uuid' => (string) Str::uuid(), 'student_id' => $student->id, 'instructor_id' => $host->id, 'video_session_id' => $this->ended($host, $student, $topic, $starts, 30), 'starts_at' => $starts->utc(),
                 'ends_at' => $starts->addMinutes(30)->utc(), 'minutes' => 30, 'topic' => $topic, 'status' => 'completed', 'price_cents' => $free ? 0 : 4000, 'paid_with' => $free ? 'free' : 'card',
                 'rating' => $rating, 'rating_tags' => $tags, 'rating_comment' => $comment, 'rated_at' => $starts->addHours(2)->utc(),
                 'summary' => 'Went through the topic with two worked examples. Next: one practice set before the next session.', 'tasks_sent_at' => $starts->addHours(1)->utc()]);
         }
+    }
+
+    /**
+     * Dana's mentees were assigned before their sessions were seeded: their
+     * "New mentee" notes are written again now that the sessions exist, so
+     * they don't suggest a first session (S23.15, B363).
+     */
+    private function refreshAssignedNotes(User $dana): void
+    {
+        foreach (MentorAssignment::query()->where('mentor_id', $dana->id)->with(['agent', 'mentor'])->get() as $assignment) {
+            foreach ([[$assignment->mentor, true, $assignment->agent], [$assignment->agent, false, $assignment->mentor]] as [$person, $forMentor, $other]) {
+                $note = new MentorAssigned($assignment, $forMentor);
+
+                DatabaseNotification::query()->where('notifiable_type', $person->getMorphClass())->where('notifiable_id', $person->id)
+                    ->where('type', MentorAssigned::class)->get()
+                    ->filter(static fn (DatabaseNotification $n): bool => str_contains((string) json_encode($n->data), (string) $other->name))
+                    ->each(static fn (DatabaseNotification $n) => $n->forceFill(['data' => $note->toDatabase($person)])->save());
+            }
+        }
+    }
+
+    /** The ended session behind a done 1-on-1, so both people's Sessions list it under Past (S23.15, B364). */
+    private function ended(User $host, User $guest, string $title, CarbonImmutable $starts, int $minutes): int
+    {
+        $session = VideoSession::query()->create([
+            'uuid' => (string) Str::uuid(), 'organisation_id' => app(VideoSessions::class)->hostOrganisation($host)?->id, 'host_id' => $host->id, 'kind' => VideoSession::ONE_ON_ONE,
+            'title' => $title, 'starts_at' => $starts->utc(), 'ends_at' => $starts->utc()->addMinutes($minutes), 'status' => VideoSession::ENDED, 'started_at' => $starts->utc(), 'ended_at' => $starts->utc()->addMinutes($minutes),
+        ]);
+        $session->participants()->create(['user_id' => $host->id, 'role' => VideoSessionParticipant::HOST, 'first_joined_at' => $starts->utc(), 'joins' => 1, 'seconds_present' => $minutes * 60]);
+        $session->participants()->create(['user_id' => $guest->id, 'role' => VideoSessionParticipant::GUEST, 'first_joined_at' => $starts->utc()->addMinute(), 'joins' => 1, 'seconds_present' => ($minutes - 1) * 60]);
+
+        return $session->id;
     }
 
     /** The school's CE course, completed by Lone Star agents: one report sent (a line rejected), newer completions ready. */

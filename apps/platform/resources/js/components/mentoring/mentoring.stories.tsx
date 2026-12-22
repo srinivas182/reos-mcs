@@ -86,7 +86,9 @@ export const MentorToday: Story = {
         await expect(
             canvas.getByText('2 mentees · 1 session this week'),
         ).toBeInTheDocument();
-        await expect(canvas.getAllByText('Quiet for a week')).toHaveLength(2);
+        await expect(canvas.getAllByText('Quiet for over a week')).toHaveLength(
+            2,
+        );
     },
 };
 

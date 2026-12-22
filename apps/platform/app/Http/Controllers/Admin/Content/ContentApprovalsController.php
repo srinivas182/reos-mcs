@@ -8,6 +8,7 @@ use App\Content\CourseStatus;
 use App\Content\Review\ContentChecks;
 use App\Http\Controllers\Controller;
 use App\Models\Course;
+use App\Models\Organisation;
 use App\Models\State;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -32,19 +33,20 @@ final class ContentApprovalsController extends Controller
             ->latest('updated_at')
             ->limit(100)
             ->get();
+        $schools = Organisation::query()->whereIn('id', $courses->pluck('organisation_id')->filter()->unique()->values()->all())->pluck('name', 'id')->all();
 
         return Inertia::render('admin/content/index', [
             'queueOnly' => $queueOnly,
             'waiting' => Course::query()->where('status', CourseStatus::InReview)->count(),
-            'items' => $courses->map(static function (Course $course) use ($checks, $names): array {
+            'items' => $courses->map(static function (Course $course) use ($checks, $names, $schools): array {
                 $result = $checks->for($course);
 
                 return [
                     'id' => $course->id,
                     'title' => $course->title,
                     'lessons' => $course->lessons_count ?? 0,
-                    // School content (Sprint 7) names its school here.
-                    'tenant' => null,
+                    // A school's course names its school; RealPod's own has none (S23.15, B380).
+                    'tenant' => $course->organisation_id === null ? null : ($schools[$course->organisation_id] ?? null),
                     'states' => $course->states === null ? null : array_map(static fn (string $code): string => is_string($names[$code] ?? null) ? $names[$code] : $code, $course->states),
                     'status' => $course->status->value,
                     'missing_approvals' => $result['approvals'],
