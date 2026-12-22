@@ -275,7 +275,7 @@ final readonly class VideoSessions
         $this->livekit->close($session);
         $ids = [];
 
-        foreach ($session->participants()->pluck('user_id') as $id) {
+        foreach ($session->participants()->orderBy('id')->pluck('user_id') as $id) {
             $ids[] = is_numeric($id) ? (int) $id : 0;
         }
 

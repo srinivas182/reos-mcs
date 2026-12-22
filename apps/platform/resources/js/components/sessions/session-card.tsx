@@ -74,8 +74,13 @@ export function SessionCard({ session, me }: { session: Session; me: number }) {
                     </p>
                     <p className="text-sm text-muted-foreground">
                         {t(`sessions.kinds.${session.kind}`)} ·{' '}
+                        {/* Registered students, as every other page counts them (S23.15, B357). */}
                         {session.kind === 'live_class'
-                            ? t('sessions.people', { count: others.length })
+                            ? t('sessions.people', {
+                                  count:
+                                      session.class?.registered ??
+                                      others.length,
+                              })
                             : t('sessions.with', { names: others.join(', ') })}
                     </p>
                 </div>

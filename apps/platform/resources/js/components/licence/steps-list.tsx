@@ -101,6 +101,10 @@ export function StepsList({
                                                 needed: step.progress.needed,
                                             })}
                                         </p>
+                                        {/* Why it differs from Learn's percent (S23.15, B332). */}
+                                        <p className="text-sm text-muted-foreground">
+                                            {t('licence.hoursHint')}
+                                        </p>
                                         <div
                                             className="h-2 w-full max-w-sm overflow-hidden rounded-reos-pill bg-muted"
                                             role="progressbar"

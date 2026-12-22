@@ -19,7 +19,7 @@ final class MentorWorkspaceController extends Controller
      *
      * Mentees, this week's sessions, who needs help (quiet for a week, no first session yet, behind on their plan), upcoming sessions and wrap-ups to send.
      *
-     * @response array{data: array{brokerage: string, mentees: int, sessions_this_week: int, needs: list<array{id: int, name: string, goal: string, assigned: bool, signal: 'quiet'|'first_session'|'behind'|'ok', last_active: string|null, next_session: string|null}>, upcoming: list<array{uuid: string, agent: string, agent_id: int, starts_at: string, minutes: int, topic: string, status: string, session: string|null, summary: string|null, tasks_sent: bool}>, wrap_ups: list<array{uuid: string, agent: string, agent_id: int, starts_at: string, minutes: int, topic: string, status: string, session: string|null, summary: string|null, tasks_sent: bool}>}}
+     * @response array{data: array{brokerage: string, mentees: int, sessions_this_week: int, needs: list<array{id: int, name: string, goal: string, assigned: bool, signal: 'not_active'|'quiet'|'first_session'|'behind'|'ok', last_active: string|null, next_session: string|null}>, upcoming: list<array{uuid: string, agent: string, agent_id: int, starts_at: string, minutes: int, topic: string, status: string, session: string|null, summary: string|null, tasks_sent: bool}>, wrap_ups: list<array{uuid: string, agent: string, agent_id: int, starts_at: string, minutes: int, topic: string, status: string, session: string|null, summary: string|null, tasks_sent: bool}>}}
      */
     public function today(#[CurrentUser] User $user, MentorWorkspace $workspace): JsonResponse
     {
@@ -31,7 +31,7 @@ final class MentorWorkspaceController extends Controller
      *
      * Assigned by the brokerage, or who booked me (`filter`: all, assigned or booked); who needs help first.
      *
-     * @response array{data: list<array{id: int, name: string, goal: string, assigned: bool, signal: 'quiet'|'first_session'|'behind'|'ok', last_active: string|null, next_session: string|null}>}
+     * @response array{data: list<array{id: int, name: string, goal: string, assigned: bool, signal: 'not_active'|'quiet'|'first_session'|'behind'|'ok', last_active: string|null, next_session: string|null}>}
      */
     public function mentees(Request $request, #[CurrentUser] User $user, MentorWorkspace $workspace): JsonResponse
     {
@@ -45,7 +45,7 @@ final class MentorWorkspaceController extends Controller
      *
      * The plan's week and progress, this week's scorecard, deal counts, sessions together, goals set together and my private notes. Never their CRM contacts.
      *
-     * @response array{data: array{mentee: array{id: int, name: string, goal: string, assigned: bool, signal: 'quiet'|'first_session'|'behind'|'ok', last_active: string|null, next_session: string|null}, plan: array{week: int, weeks: int, done: int, total: int}, scorecard: list<array{key: string, done: float|int, target: float|int}>, fix: string|null, deals: array{active: int, under_contract: int, closed: int}, sessions: list<array{uuid: string, agent: string, agent_id: int, starts_at: string, minutes: int, topic: string, status: string, session: string|null, summary: string|null, tasks_sent: bool}>, goals: list<array{id: int, title: string, due_date: string|null, done: bool}>, notes: list<array{id: string, body: string, created_at: string|null}>}}
+     * @response array{data: array{mentee: array{id: int, name: string, goal: string, assigned: bool, signal: 'not_active'|'quiet'|'first_session'|'behind'|'ok', last_active: string|null, next_session: string|null}, plan: array{week: int, weeks: int, done: int, total: int}, scorecard: list<array{key: string, done: float|int, target: float|int}>, fix: string|null, deals: array{active: int, under_contract: int, closed: int}, sessions: list<array{uuid: string, agent: string, agent_id: int, starts_at: string, minutes: int, topic: string, status: string, session: string|null, summary: string|null, tasks_sent: bool}>, goals: list<array{id: int, title: string, due_date: string|null, done: bool}>, notes: list<array{id: string, body: string, created_at: string|null}>}}
      */
     public function mentee(int $agent, #[CurrentUser] User $user, MentorWorkspace $workspace): JsonResponse
     {

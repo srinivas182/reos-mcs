@@ -180,6 +180,12 @@ export function ProviderProfileCard({
                             <h3 className="font-medium">
                                 {t('providers.directory.sessions')}
                             </h3>
+                            {/* These are topics on request, not dated events: say how to get one (S23.15, Usha bug 3). */}
+                            <p className="text-sm text-muted-foreground">
+                                {t('providers.directory.sessionsHint', {
+                                    name: provider.name,
+                                })}
+                            </p>
                             <ul className="space-y-1 text-base">
                                 {provider.sessions.map((s) => (
                                     <li key={s.title}>

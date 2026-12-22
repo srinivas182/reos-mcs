@@ -54,6 +54,18 @@ const TONE: Record<RolloutStage, string> = {
  * their notes per role and the flags they rolled out; New release.
  * Automatic rollback steps a failing flag back one stage on its own.
  */
+/** The roles a feature can be limited to; all of them is everyone. */
+const everyRole: RoleName[] = [
+    'agent',
+    'broker',
+    'mentor',
+    'instructor',
+    'candidate',
+    'school_admin',
+    'provider',
+    'association_admin',
+];
+
 export default function FeaturesAndReleases({
     flags,
     releases,
@@ -210,9 +222,6 @@ export default function FeaturesAndReleases({
                                                         {flag.description}
                                                     </span>
                                                 ) : null}
-                                                <span className="mt-1 block font-mono text-sm text-muted-foreground">
-                                                    {flag.key}
-                                                </span>
                                                 {flag.tenant_feature ? (
                                                     <span className="mt-1 block text-sm text-muted-foreground">
                                                         {t(
@@ -276,8 +285,12 @@ export default function FeaturesAndReleases({
                                                 ) : null}
                                             </td>
                                             <td className="px-3 py-4">
+                                                {/* A list naming every role says "Every role" (S23.15, B377). */}
                                                 {flag.roles &&
-                                                flag.roles.length > 0
+                                                flag.roles.length > 0 &&
+                                                !everyRole.every((r) =>
+                                                    flag.roles?.includes(r),
+                                                )
                                                     ? t('features.onlyRoles', {
                                                           roles: flag.roles
                                                               .map((r) =>

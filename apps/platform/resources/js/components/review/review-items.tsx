@@ -66,7 +66,7 @@ export function ReviewItems({
                                 <div className="flex gap-2">
                                     <Button
                                         size="sm"
-                                        aria-label={`${t('review.page.approve')}: ${label} ${item.id}`}
+                                        aria-label={`${t('review.page.approve')}: ${label}, ${(text ?? '').slice(0, 50)}`}
                                         onClick={() => decide(item, 'approve')}
                                     >
                                         {t('review.page.approve')}
@@ -74,7 +74,7 @@ export function ReviewItems({
                                     <Button
                                         size="sm"
                                         variant="ghost"
-                                        aria-label={`${t('review.page.reject')}: ${label} ${item.id}`}
+                                        aria-label={`${t('review.page.reject')}: ${label}, ${(text ?? '').slice(0, 50)}`}
                                         onClick={() => decide(item, 'reject')}
                                     >
                                         {t('review.page.reject')}

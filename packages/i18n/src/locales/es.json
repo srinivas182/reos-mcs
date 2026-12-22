@@ -140,7 +140,8 @@
     },
     "sessionHours": "Horario y precios de sesiones",
     "skipToTopBar": "Ir a la barra superior y la página",
-    "lessonSuggestions": "Lecciones que coinciden"
+    "lessonSuggestions": "Lecciones que coinciden",
+    "stateSoon": "{{state}}: próximamente. RealPod aún no está disponible allí; seguimos su renovación y se la recordamos."
   },
   "tour": {
     "stepOf": "Paso {{step}} de {{total}}",
@@ -1121,8 +1122,8 @@
       "title": "Su red hoy",
       "waiting_one": "solicitud esperando respuesta",
       "waiting_other": "solicitudes esperando respuesta",
-      "connections_one": "agente conectado con usted",
-      "connections_other": "agentes conectados con usted",
+      "connections_one": "agente con quien trabaja",
+      "connections_other": "agentes con quienes trabaja",
       "files_one": "expediente compartido con usted",
       "files_other": "expedientes compartidos con usted"
     },
@@ -2204,7 +2205,7 @@
       "association": "Asociación",
       "brokerage": "Agencia",
       "school": "Escuela",
-      "partner": "Socio",
+      "partner": "Empresa proveedora",
       "inherits": "Heredado"
     },
     "planSeats_one": "{{plan}} · {{count}} puesto",
@@ -3432,7 +3433,9 @@
         "time": "Elija una hora como 07:00.",
         "timezone": "Elija una zona horaria válida."
       }
-    }
+    },
+    "showing": "Se muestran {{shown}} de {{total}}",
+    "showMore": "Mostrar más"
   },
   "invitePage": {
     "title": "Unirse a {{tenant}}",
@@ -3698,7 +3701,9 @@
       "emptyBody": "Pruebe con menos filtros o un rango de fechas más amplio.",
       "pages": "Páginas del registro de auditoría",
       "newer": "Más recientes",
-      "older": "Más antiguos"
+      "older": "Más antiguos",
+      "yes": "Sí",
+      "no": "No"
     },
     "fix": {
       "broker": "Agregue el nombre de su bróker en todo anuncio.",
@@ -5463,8 +5468,9 @@
       "empty": "Su parte de cada venta de curso o sesión aparece aquí en cuanto se paga.",
       "held": "Más {{amount}} por sesiones pagadas con puntos, que se pagan cuando se realicen.",
       "sharesTitle": "Su parte",
-      "shareOwn": "Su parte en {{school}}: {{percent}}% de cada sesión pagada (acordada con usted).",
-      "shareDefault": "Su parte en {{school}}: {{percent}}% de cada sesión pagada."
+      "shareOwn": "Su parte en {{school}}: {{percent}}% de cada sesión pagada y cada venta de los cursos que enseña (acordada con usted).",
+      "shareDefault": "Su parte en {{school}}: {{percent}}% de cada sesión pagada y cada venta de los cursos que enseña.",
+      "waiting": "Pendiente de pago: configure los pagos para recibirlo"
     },
     "roles": {
       "seller": "Venta de la escuela",
@@ -5521,7 +5527,7 @@
       "healthy": "Saludable",
       "unhealthy": "Requiere atención"
     },
-    "oneCell": "Una celda hasta que la implementación en AWS agregue más regiones y una de respaldo.",
+    "oneCell": "Cada celda es una copia aparte de los servidores de RealPod. Cada organización está en una celda y se puede mover sin interrupciones.",
     "integrations": "Integraciones",
     "liveHealthy": "Activadas en el catálogo",
     "paused": "En pausa",
@@ -6819,7 +6825,9 @@
         "in_review": "En espera de revisión",
         "approved": "Aprobada"
       },
-      "videoShort": "El video dura {{video}} min, pero la lección cuenta {{minutes}} min. El tiempo solo cuenta mientras se reproduce el video, así que nunca podrían terminarla: reduzca los minutos o agregue un video más largo."
+      "videoShort": "El video dura {{video}} min, pero la lección cuenta {{minutes}} min. El tiempo solo cuenta mientras se reproduce el video, así que nunca podrían terminarla: reduzca los minutos o agregue un video más largo.",
+      "rowMinutes": "Cuenta {{minutes}} min",
+      "rowVideo": "Cuenta {{minutes}} min · video de unos {{video}} min"
     },
     "lessonApproved": "Lección aprobada. Los estudiantes la ven cuando el curso está publicado.",
     "publish": "Publicar curso",
@@ -7552,8 +7560,8 @@
       "below": "Por debajo de la línea de aprobación del {{line}} %",
       "change": "{{change}} puntos desde la última vez ({{previous}}% entonces)",
       "byTopic": "Por tema, primero los más débiles",
-      "weight_one": "{{count}} pregunta en el temario del examen",
-      "weight_other": "{{count}} preguntas en el temario del examen",
+      "weight_one": "{{count}} pregunta en el examen real",
+      "weight_other": "{{count}} preguntas en el examen real",
       "next": "A continuación, su plan dedica más tiempo a {{topics}}.",
       "fixWeakest": "Reforzar mis temas débiles",
       "seePlan": "Ver mi plan de estudio",
@@ -7579,7 +7587,8 @@
       "askWhy": "Preguntar por qué",
       "noWhy": "Todavía ninguna lección cubre esta pregunta, así que no hay lección donde preguntar. La explicación de arriba dice por qué la respuesta es correcta.",
       "unanswered_one": "1 sin responder, no cuenta",
-      "unanswered_other": "{{count}} sin responder, no cuentan"
+      "unanswered_other": "{{count}} sin responder, no cuentan",
+      "questionN": "pregunta {{n}}"
     },
     "tasks": {
       "diagnostic": "Hacer el diagnóstico de Texas",
@@ -8196,7 +8205,8 @@
       "createdToast": "Se creó el grupo “{{group}}”. Copie su enlace o invite a estudiantes."
     },
     "quizLength_one": "Este cuestionario: {{count}} pregunta",
-    "quizLength_other": "Este cuestionario: {{count}} preguntas"
+    "quizLength_other": "Este cuestionario: {{count}} preguntas",
+    "startExam": "Empezar {{exam}}"
   },
   "brokerageIntegrations": {
     "title": "Integraciones",
@@ -8253,7 +8263,8 @@
     "accessKeyHint": "Un usuario bróker o administrador de {{tool}} crea la clave y el secreto en Mi cuenta › Claves de API. RealPod los usa para leer las ventas y los listados de sus agentes; nunca los cambia.",
     "offForAgents": "Desactivada para sus agentes",
     "allowedOn": "Sus agentes ya pueden usar {{tool}}.",
-    "allowedOff": "{{tool}} está desactivada para sus agentes."
+    "allowedOff": "{{tool}} está desactivada para sus agentes.",
+    "open": "Configurar {{tool}}"
   },
   "deals": {
     "title": "Operaciones",
@@ -8442,7 +8453,8 @@
       "needPrice": "Agregue el precio para calcular el porcentaje.",
       "amount": "Se guardará como {{amount}}."
     },
-    "missed": "Vencida: {{date}}"
+    "missed": "Vencida: {{date}}",
+    "closedRecent": "Cerradas (últimos 90 días)"
   },
   "bookings": {
     "title": "Reservar un instructor",
@@ -8493,7 +8505,7 @@
       "price_one": "Sesión de {{count}} minutos (dólares)",
       "price_other": "Sesión de {{count}} minutos (dólares)",
       "priceHint": "0 significa incluida: gratis para reservar. Las sesiones pagadas se le pagan después de la comisión de la plataforma RealPod, como los cursos.",
-      "week": "Horario semanal ({{zone}})",
+      "week": "Horario semanal · {{zone}}",
       "from": "{{day}} desde",
       "to": "{{day}} hasta",
       "remove": "Quitar este horario",
@@ -8557,7 +8569,9 @@
     "mentorPurpose": "Una sesión en vivo, uno a uno, en RealPod con un mentor. Termina a la hora reservada.",
     "mentors": "Mentores",
     "mentorEmptyTitle": "Aún no hay mentores que acepten reservas",
-    "mentorEmpty": "Cuando los mentores abran su horario, aparecerán aquí."
+    "mentorEmpty": "Cuando los mentores abran su horario, aparecerán aquí.",
+    "rulesFree": "Se reserva sin costo. Cancele en cualquier momento antes de que empiece para que otra persona pueda usar ese horario.",
+    "rulesMentor": "Cancelación gratuita hasta 24 horas antes. Si el mentor no se une en 10 minutos, se le reembolsa automáticamente."
   },
   "classes": {
     "title": "Clases en vivo",
@@ -9015,7 +9029,8 @@
     "markDoneFor": "Marcar como hecho: {{title}}",
     "currentStep": "Su paso actual",
     "hoursDone": "{{done}} de {{needed}} horas hechas en RealPod",
-    "hoursLabel": "Horas de educación previa hechas"
+    "hoursLabel": "Horas de educación previa hechas",
+    "hoursHint": "Cuenta el tiempo de estudio, como lo hace TREC. Aprender muestra cuántas lecciones terminó."
   },
   "recruiting": {
     "title": "Reclutamiento",
@@ -9522,15 +9537,24 @@
         "intro": "{{name}} es {{category}} y trabaja con agentes inmobiliarios y sus clientes.",
         "areas": "Atiende {{areas}}.",
         "services": "Sus servicios incluyen {{services}}.",
-        "response": "Respondemos en un máximo de {{hours}} horas.",
+        "response": "{{name}} procura responder en un máximo de {{hours}} horas.",
         "and": "y",
-        "zip": "código postal {{zip}}"
+        "zip": "código postal {{zip}}",
+        "categories": {
+          "loan-officer": "oficial de préstamos",
+          "home-inspector": "inspector de viviendas",
+          "title-and-escrow": "compañía de título y depósito en garantía",
+          "transaction-coordinator": "coordinador de transacciones",
+          "photographer": "fotógrafo",
+          "solar-installer": "instalador solar"
+        }
       },
       "errors": {
         "contact": "Quite los números de teléfono, correos y direcciones web. Los agentes se comunican con usted por RealPod.",
         "https": "Use un enlace que empiece con https://."
       },
-      "previewPublished": "Su nuevo texto está bloqueado, así que los agentes siguen viendo la versión de abajo, la última que se aprobó."
+      "previewPublished": "Su nuevo texto está bloqueado, así que los agentes siguen viendo la versión de abajo, la última que se aprobó.",
+      "restoreBio": "Recuperar mi biografía anterior"
     },
     "directory": {
       "title": "Proveedores verificados",
@@ -9598,7 +9622,9 @@
           "tooSoon": "Podrá reseñar el {{date}}, 30 días después de conectarse.",
           "contact": "No incluya teléfonos, correos ni enlaces."
         }
-      }
+      },
+      "more": "Más proveedores",
+      "sessionsHint": "Temas que {{name}} trata a pedido, sin fechas fijas. Conéctese y envíe un mensaje para acordar una hora."
     },
     "agents": {
       "title": "Agentes en mis zonas",
@@ -9720,7 +9746,7 @@
       "declined": "Agentes que dijeron que no",
       "noAnswer": "Sin respuesta en 14 días",
       "waiting": "Todavía esperando",
-      "connected": "Agentes que se conectaron con usted",
+      "connected": "Agentes que le pidieron conectarse",
       "connections": "Agentes con los que trabaja ahora",
       "files": "Expedientes compartidos con usted",
       "rate": "Porcentaje de sí",
@@ -10529,7 +10555,8 @@
       "noteLabel": "Nota para el agente",
       "scheduledFor": "Sale {{time}}",
       "now": "Sale al aprobarse",
-      "issues": "Señalado: {{phrases}}"
+      "issues": "Señalado: {{phrases}}",
+      "checksPassed": "Revisiones: no se encontraron problemas."
     },
     "maker": {
       "title": "Crear contenido",
@@ -10585,7 +10612,9 @@
       "useCarousel_one": "Usar el carrusel ({{count}} diapositiva)",
       "useCarousel_other": "Usar el carrusel ({{count}} diapositivas)",
       "useDesign": "Usar este diseño y texto",
-      "added": "Se agregó a su publicación abajo. Revísela y luego publíquela o prográmela."
+      "added": "Se agregó a su publicación abajo. Revísela y luego publíquela o prográmela.",
+      "addedCarousel_one": "Carrusel elegido: {{count}} diapositiva agregada a su publicación abajo.",
+      "addedCarousel_other": "Carrusel elegido: {{count}} diapositivas agregadas a su publicación abajo."
     },
     "checks": {
       "fix": "Corregir automáticamente",
@@ -10819,7 +10848,9 @@
       "newMenteeBody": "Su agencia inmobiliaria le asignó a {{name}}. Sugiera una primera sesión esta semana.",
       "change": "{{name}} pidió otro mentor",
       "changeBody": "Su mentor ahora es {{mentor}}. Asigne otro desde Programa de mentores.",
-      "open": "Abrir"
+      "open": "Abrir",
+      "newMenteeMet": "Su agencia le asignó a {{name}}. Ya tienen sesiones juntos; están en su espacio de mentor.",
+      "assignedMet": "Su agencia le asignó a {{name}} como mentor. Las sesiones con esa persona son gratis desde ahora."
     },
     "program": {
       "title": "Programa de mentores",
@@ -10904,10 +10935,11 @@
         "booked": "Con reserva"
       },
       "signals": {
-        "quiet": "Sin actividad en una semana",
+        "quiet": "Sin actividad desde hace más de una semana",
         "first_session": "Aún sin primera sesión",
         "behind": "Atrasado en su plan",
-        "ok": "Va bien"
+        "ok": "Va bien",
+        "not_active": "Aún no está activo"
       },
       "assigned": "Asignado",
       "nextSession": "Próxima sesión {{time}}",
@@ -11204,7 +11236,8 @@
       "ce_lesson": "una lección de CE",
       "follow_ups": "seguimientos",
       "post": "una publicación"
-    }
+    },
+    "allGoalsOption": "Todas las metas"
   },
   "feedback": {
     "title": "Opiniones de agentes",
@@ -11260,7 +11293,8 @@
       "notVerified": "Solo puede calificar a un agente después de un cierre en el que participó.",
       "already": "Ya calificó a este agente por este negocio.",
       "decided": "RealPod ya decidió este reporte."
-    }
+    },
+    "mineHint": "Las calificaciones que otros agentes le dan aparecen aquí cuando tres lo han calificado, para que ninguna se pueda rastrear."
   },
   "roleplay": {
     "title": "Juego de roles",
@@ -12069,7 +12103,8 @@
       "noneHint": "La lista se actualiza cada noche con los registros de TREC.",
       "notVerified": "Verifique su agencia con TREC para ver su lista.",
       "expired": "Venció el {{date}}",
-      "licenceExpired": "Licencia vencida: no puede ejercer hasta renovarla"
+      "licenceExpired": "Licencia vencida: no puede ejercer hasta renovarla",
+      "unreadable": "Cada línea necesita primero el número de licencia y luego un correo o teléfono, como 0711111, dana@example.com. Revise: {{lines}}"
     },
     "seats": {
       "title": "Puestos y quién paga",
@@ -12385,7 +12420,9 @@
         "title": "{{broker}} le recordó su educación continua",
         "body": "Le faltan {{hours}} horas antes de su renovación del {{date}}.",
         "sae": "Le faltan {{hours}} horas de SAE antes de su primera renovación del {{date}}. El SAE no se puede aplazar."
-      }
+      },
+      "yours": "Su propia CE",
+      "dueOn": "vence el {{date}}"
     },
     "sponsorship": {
       "title": "Patrocinio",
@@ -13005,7 +13042,10 @@
       "previewBody_one": "Este archivo agregaría {{added}}, actualizaría {{updated}}, daría de baja a {{dropped}} y vincularía {{linked}}. Usted tendría {{count}} miembro activo.",
       "previewBody_other": "Este archivo agregaría {{added}}, actualizaría {{updated}}, daría de baja a {{dropped}} y vincularía {{linked}}. Usted tendría {{count}} miembros activos.",
       "previewDrops_one": "{{count}} miembro no está en este archivo y se daría de baja. Verifique que sea la exportación completa antes de importarlo.",
-      "previewDrops_other": "{{count}} miembros no están en este archivo y se darían de baja. Verifique que sea la exportación completa antes de importarlo."
+      "previewDrops_other": "{{count}} miembros no están en este archivo y se darían de baja. Verifique que sea la exportación completa antes de importarlo.",
+      "matches_one": "{{count}} miembro coincide",
+      "matches_other": "{{count}} miembros coinciden",
+      "clear": "Borrar búsqueda"
     },
     "ce": {
       "title": "CE de los miembros",
@@ -13117,7 +13157,8 @@
         "signIn": "Inicie sesión para inscribirse",
         "copy": "Copiar el enlace del evento",
         "copied": "Enlace del evento copiado."
-      }
+      },
+      "mapFor": "{{place}} (abre un mapa en una pestaña nueva)"
     },
     "programs": {
       "title": "Programas",
@@ -13132,13 +13173,14 @@
         "new_agents": "Agentes nuevos",
         "brokers": "Corredores"
       },
-      "startsOn": "Comienza el",
-      "endsOn": "Termina el",
+      "startsOn": "Empieza el {{date}}",
+      "endsOn": "Termina el {{date}}",
       "capacity": "Lugares (opcional)",
       "enrolled": "{{enrolled}} inscritos, {{completed}} completaron",
       "statuses": {
         "open": "Abierto",
-        "closed": "Cerrado"
+        "closed": "Cerrado",
+        "signUp": "Inscripción abierta"
       },
       "close": "Cerrar {{title}}",
       "reopen": "Reabrir {{title}}",
@@ -13198,12 +13240,13 @@
       "empty": "Aún no es miembro",
       "emptyHint": "Inicie sesión con el acceso de su asociación para ver sus eventos y programas.",
       "noEvents": "No hay eventos próximos.",
-      "noPrograms": "No hay programas abiertos."
+      "noPrograms": "No hay programas abiertos.",
+      "joinOpens": "Se abre el {{time}}"
     }
   },
   "schoolSettings": {
     "title": "Configuración de la escuela",
-    "purpose": "Sus datos de proveedor de TREC, la autorización para que RealPod envíe la CE, los contactos y la parte de los instructores en las sesiones pagadas.",
+    "purpose": "Sus datos de proveedor de TREC, la autorización para que RealPod envíe la CE, los contactos y la parte de los instructores en las sesiones pagadas y las ventas de cursos.",
     "provider": "Número de proveedor de TREC",
     "contactName": "Nombre de contacto",
     "contactEmail": "Correo electrónico de contacto",
@@ -13211,13 +13254,13 @@
     "authority": "RealPod puede enviar a TREC nuestros cursos de CE completados en nuestro nombre",
     "authorityHint": "Le permite elegir \"RealPod envía\" en cada lote. Puede desactivarlo en cualquier momento.",
     "authorityBy": "Otorgada por {{name}} el {{date}}",
-    "share": "Parte de los instructores en las sesiones pagadas (%)",
+    "share": "Parte de los instructores en las sesiones pagadas y las ventas de cursos (%)",
     "shareHint": "De 50 a 100. La escuela se queda con el resto. Se aplica a los precios de sesiones guardados a partir de ahora.",
     "save": "Guardar configuración",
     "saved": "Configuración guardada.",
     "shares": {
       "title": "La parte de cada instructor",
-      "purpose": "Acuerde con un instructor una parte distinta de las sesiones pagadas. Los demás reciben la parte habitual para instructores de la escuela, el {{percent}}%. Un cambio se aplica desde la próxima venta.",
+      "purpose": "Acuerde con un instructor una parte distinta de las sesiones pagadas y las ventas de cursos. Los demás reciben la parte habitual para instructores de la escuela, el {{percent}}%. Un cambio se aplica desde la próxima venta.",
       "none": "Todavía no hay instructores",
       "noneHint": "Aquí aparecen los instructores que invite.",
       "usesDefault": "Parte habitual del instructor: {{percent}}%",
@@ -13271,7 +13314,8 @@
         "description": "El análisis aparece cuando sus estudiantes responden preguntas de práctica."
       },
       "nudged": "Recordatorio enviado esta semana",
-      "nudgeTopic": "Enviar recordatorio sobre {{topic}}"
+      "nudgeTopic": "Enviar recordatorio sobre {{topic}}",
+      "lessonLabel": "Lección para repasar:"
     },
     "nudge": {
       "title": "Recordatorio para quienes fallaron {{topic}}",
@@ -13423,7 +13467,7 @@
       },
       "modes": {
         "off": "Apagada",
-        "simulator": "Simulador",
+        "simulator": "Datos de demostración",
         "sandbox": "Pruebas",
         "live": "En vivo"
       },
@@ -13435,7 +13479,8 @@
       "noCheck": "Todavía sin revisar",
       "failures": "{{count}} fallas seguidas",
       "usageLine": "{{connections}} conectadas · {{demand}} solicitudes",
-      "manage": "Administrar {{name}}"
+      "manage": "Administrar {{name}}",
+      "noCheckSimulator": "Nada que comprobar: usa datos de demostración hasta que se agreguen claves."
     },
     "live": {
       "title": "Lo que ven las aplicaciones",
@@ -13631,7 +13676,8 @@
         "title": "No hay reportes aquí",
         "description": "No se reportó nada para esta vista."
       },
-      "summaryTitle": "Cómo va la beta"
+      "summaryTitle": "Cómo va la beta",
+      "easeNone": "Ninguno informado"
     },
     "fixed": {
       "title": "Corregimos lo que usted reportó",

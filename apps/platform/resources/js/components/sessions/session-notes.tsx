@@ -65,8 +65,12 @@ export function SessionNotes({ session }: { session: Session }) {
                                   when: new Date(
                                       session.notes_updated_at,
                                   ).toLocaleString(i18n.language, {
-                                      dateStyle: 'medium',
-                                      timeStyle: 'short',
+                                      month: 'short',
+                                      day: 'numeric',
+                                      year: 'numeric',
+                                      hour: 'numeric',
+                                      minute: '2-digit',
+                                      timeZoneName: 'short',
                                   }),
                               })
                             : t('sessions.notes.shared')}

@@ -58,10 +58,14 @@ final class SimulatedLessonWriter implements LessonWriter
         $keys = array_map(static fn (array $l): ?string => self::keyWord($l['text']), $lines);
         $pool = array_values(array_unique([...array_filter($keys, static fn (?string $k): bool => $k !== null), ...array_filter(self::longWords(implode(' ', array_column($lines, 'text'))), static fn (string $w): bool => ! in_array(mb_strtolower($w), self::PLAIN, true))]));
 
+        // The lesson's topic from its title and words, not always Texas rules (S23.15, B353).
+        $topic = self::topicOf($brief['title'].' '.implode(' ', array_column($lines, 'text')));
+
         foreach ($lines as $i => $line) {
             $key = $keys[$i];
 
-            if ($key === null) {
+            // Signposts ("Welcome back. Today we talk about…", "Next: …") teach nothing to test.
+            if ($key === null || preg_match('/^\s*(welcome|hi|hello|today we|in this lesson|next|up next|coming up)\b/iu', $line['text']) === 1) {
                 continue;
             }
 
@@ -79,7 +83,7 @@ final class SimulatedLessonWriter implements LessonWriter
                     'correct' => $correct,
                     'explanation' => 'The lesson says: '.mb_substr($line['text'], 0, 220),
                     'source' => $line['source'],
-                    'topic' => QuizTopic::StateRules->value,
+                    'topic' => $topic,
                 ];
             }
 
@@ -102,6 +106,30 @@ final class SimulatedLessonWriter implements LessonWriter
     public static function isPlaceholder(?string $text): bool
     {
         return $text !== null && str_starts_with($text, self::PLACEHOLDER);
+    }
+
+    /** The exam topic a lesson is about, by the words it uses most; Texas rules when none stands out. */
+    private static function topicOf(string $text): string
+    {
+        $text = mb_strtolower($text);
+        $words = [
+            QuizTopic::Agency->value => ['agency', 'agent', 'intermediary', 'fiduciary', 'represent', 'iabs', 'disclos'],
+            QuizTopic::Contracts->value => ['contract', 'option period', 'earnest', 'addend', 'amendment', 'closing date'],
+            QuizTopic::Finance->value => ['loan', 'mortgage', 'lender', 'interest rate', 'financing', 'appraisal'],
+            QuizTopic::Ownership->value => ['title', 'deed', 'easement', 'ownership', 'homestead', 'lien'],
+        ];
+        $best = QuizTopic::StateRules->value;
+        $bestCount = 1;
+
+        foreach ($words as $topic => $terms) {
+            $count = array_sum(array_map(static fn (string $t): int => substr_count($text, $t), $terms));
+
+            if ($count > $bestCount) {
+                [$best, $bestCount] = [$topic, $count];
+            }
+        }
+
+        return $best;
     }
 
     /** Long words that say nothing about the subject, so they're never the blank (S23.13, B292). */

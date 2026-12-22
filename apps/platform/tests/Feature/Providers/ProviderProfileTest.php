@@ -106,6 +106,13 @@ describe('the provider profile (B15.3)', function () {
             // A list reads like a sentence (S23.13, B300).
             ->and($draft['bio'])->toContain('Services include FHA loans and VA loans.')
             ->and($draft['bio_es'])->toContain('Atiende');
+
+        // An item with its own "and" keeps whole; one voice; the category in Spanish (S23.15, B366).
+        $this->profile->forceFill(['services' => ['Conventional loans', 'FHA and VA', 'First-time buyer programs']])->save();
+        $draft = $this->postJson('/api/v1/provider/profile/bio')->assertOk()->json('data');
+        expect($draft['bio'])->toContain('conventional loans; FHA and VA; and first-time buyer programs.')
+            ->toContain('Chen Home Lending aims to reply within 2 hours.')
+            ->and($draft['bio_es'])->toContain('oficial de préstamos')->toContain('procura responder');
     });
 
     it('shows the photo through a signed link', function () {

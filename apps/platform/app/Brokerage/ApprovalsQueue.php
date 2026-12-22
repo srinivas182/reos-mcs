@@ -100,7 +100,9 @@ final readonly class ApprovalsQueue
         $limit = self::fallbackHours($brokerage);
         $items = $this->items($brokerage, $team, $canPosts, $canQuestions, $limit, $canCoordinators);
 
-        usort($items, static fn (array $a, array $b): int => [$b['hours']] <=> [$a['hours']]);
+        // Oldest first: working hours waited, then the time it came in, so two that came in
+        // outside office hours still go in order (S23.15, Usha 6).
+        usort($items, static fn (array $a, array $b): int => [$b['hours'], $a['waiting_since']] <=> [$a['hours'], $b['waiting_since']]);
 
         return [
             'brokerage' => $brokerage->name, 'scope' => $team === null ? 'brokerage' : 'team', 'team' => $team?->name, 'fallback_hours' => $limit, 'timezone' => WorkingHours::zoneOf($brokerage),

@@ -21,9 +21,10 @@ describe('Insights (A18.3)', () => {
         expect(
             screen.getByText('61 of 140 answers wrong · 15 students'),
         ).toBeInTheDocument();
+        // The lesson is a link (S23.15, B352).
         expect(
-            screen.getByText('Lesson to review: Proration at closing'),
-        ).toBeInTheDocument();
+            screen.getByRole('link', { name: 'Proration at closing' }),
+        ).toHaveAttribute('href', expect.stringMatching(/^\/learn\/lessons\//));
 
         await userEvent.click(
             screen.getByRole('button', {

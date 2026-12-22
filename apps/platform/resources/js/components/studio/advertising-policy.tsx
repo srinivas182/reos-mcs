@@ -35,6 +35,8 @@ export type PendingPage = {
     bio: string | null;
     url: string;
     requested_at: string | null;
+    /** What the wording checks found in its bio (S23.15, B346). */
+    issues?: { phrase: string | null; fix: string | null }[];
 };
 
 export type AdvertisingPage = {
@@ -83,8 +85,12 @@ export function AdvertisingPolicyView({
     const [notes, setNotes] = useState<Record<string, string>>({});
     const when = (iso: string) =>
         new Intl.DateTimeFormat(i18n.language, {
-            dateStyle: 'medium',
-            timeStyle: 'short',
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric',
+            hour: 'numeric',
+            minute: '2-digit',
+            timeZoneName: 'short',
         }).format(new Date(iso));
 
     return (
@@ -149,6 +155,7 @@ export function AdvertisingPolicyView({
                                         </Badge>
                                     ))}
                                 </div>
+                                {/* Every card says what the checks found, problems or none (S23.15, Usha 9, B346). */}
                                 {p.issues.length > 0 ? (
                                     <p className="text-base text-destructive">
                                         {t('studio.policy.issues', {
@@ -157,7 +164,11 @@ export function AdvertisingPolicyView({
                                                 .join(', '),
                                         })}
                                     </p>
-                                ) : null}
+                                ) : (
+                                    <p className="text-base text-muted-foreground">
+                                        {t('studio.policy.checksPassed')}
+                                    </p>
+                                )}
                                 {p.reason ? (
                                     <p className="rounded-reos-md bg-reos-tone-info-bg p-3 text-base text-reos-tone-info-fg">
                                         {t('compliance.agentReason', {
@@ -187,6 +198,7 @@ export function AdvertisingPolicyView({
                                     <Button
                                         type="button"
                                         disabled={busy}
+                                        aria-label={`${t('studio.policy.approve')}: ${p.agent}, ${p.body.slice(0, 40)}`}
                                         onClick={() => onApprove(p.id)}
                                     >
                                         <Check aria-hidden />
@@ -200,6 +212,7 @@ export function AdvertisingPolicyView({
                                             (notes[p.id] ?? '').trim().length <
                                                 3
                                         }
+                                        aria-label={`${t('studio.policy.sendBack')}: ${p.agent}, ${p.body.slice(0, 40)}`}
                                         onClick={() =>
                                             onSendBack(
                                                 p.id,
@@ -243,14 +256,31 @@ export function AdvertisingPolicyView({
                                             {p.bio}
                                         </p>
                                     ) : null}
-                                    <a
-                                        href={p.url}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        className="text-base text-primary underline underline-offset-4"
-                                    >
-                                        {t('compliance.pages.view')}
-                                    </a>
+                                    {(p.issues ?? []).length > 0 ? (
+                                        <p className="text-base text-destructive">
+                                            {t('studio.policy.issues', {
+                                                phrases: (p.issues ?? [])
+                                                    .map((i) => i.phrase)
+                                                    .filter(Boolean)
+                                                    .join(', '),
+                                            })}
+                                        </p>
+                                    ) : (
+                                        <p className="text-base text-muted-foreground">
+                                            {t('studio.policy.checksPassed')}
+                                        </p>
+                                    )}
+                                    {/* Its own line, apart from the note below (S23.15, Usha 10). */}
+                                    <p className="pb-2">
+                                        <a
+                                            href={p.url}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            className="inline-flex min-h-12 items-center text-base text-primary underline underline-offset-4"
+                                        >
+                                            {t('compliance.pages.view')}
+                                        </a>
+                                    </p>
                                     <div className="space-y-2">
                                         <Label htmlFor={`page-note-${p.id}`}>
                                             {t('studio.policy.noteLabel')}
@@ -273,6 +303,7 @@ export function AdvertisingPolicyView({
                                         <Button
                                             type="button"
                                             disabled={busy}
+                                            aria-label={`${t('compliance.pages.approve')}: ${p.agent}`}
                                             onClick={() =>
                                                 onPage(p.id, true, '')
                                             }
@@ -289,6 +320,7 @@ export function AdvertisingPolicyView({
                                                     notes[`page-${p.id}`] ?? ''
                                                 ).trim().length < 3
                                             }
+                                            aria-label={`${t('compliance.pages.return')}: ${p.agent}`}
                                             onClick={() =>
                                                 onPage(
                                                     p.id,

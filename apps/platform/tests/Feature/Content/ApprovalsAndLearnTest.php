@@ -14,6 +14,7 @@ use App\Models\Course;
 use App\Models\IntegrationSetting;
 use App\Models\Lesson;
 use App\Models\LessonMedia;
+use App\Models\Organisation;
 use App\Models\State;
 use App\Models\User;
 use App\Services\Content\Courses;
@@ -60,6 +61,12 @@ describe('content and approvals (screen 63)', function () {
             ->where('items.1.missing_approvals', ['TX']));
 
         $this->get('/admin/content?queue=1')->assertInertia(fn (Assert $page) => $page->has('items', 1)->where('queueOnly', true));
+
+        // A school's course names its school, not RealPod (S23.15, B380).
+        $school = Organisation::factory()->create(['name' => 'Texas Realty School']);
+        Course::query()->where('title', 'Contracts for new agents')->update(['organisation_id' => $school->id]);
+        $this->get('/admin/content')->assertInertia(fn (Assert $page) => $page
+            ->where('items', fn ($items) => collect($items)->firstWhere('title', 'Contracts for new agents')['tenant'] === 'Texas Realty School'));
     });
 
     it('blocks publishing while a legal flag is open, until a reviewer clears it', function () {

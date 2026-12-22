@@ -15,6 +15,8 @@ const when = (iso: string, lang: string) =>
         weekday: 'long',
         hour: 'numeric',
         minute: '2-digit',
+        // Whose clock (S23.15, B345).
+        timeZoneName: 'short',
     }).format(new Date(iso));
 
 /** The agent's pod (screen 131): members' weekly goals and shared numbers, the call, messages. */

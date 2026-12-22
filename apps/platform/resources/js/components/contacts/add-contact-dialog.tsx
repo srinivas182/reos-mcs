@@ -14,6 +14,7 @@ import {
     DialogTrigger,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
+import { typeUsPhone } from '@/lib/phone';
 import { Label } from '@/components/ui/label';
 import { nativeSelect } from '@/lib/tenants';
 import { index as connections } from '@/routes/connections';
@@ -90,7 +91,16 @@ export function AddContactDialog({ crms }: { crms: CrmOption[] }) {
                                 autoComplete="off"
                                 value={form.data[field]}
                                 onChange={(e) =>
-                                    form.setData(field, e.target.value)
+                                    form.setData(
+                                        field,
+                                        // US numbers take shape as typed: (832) 555-0123; +… is left alone (S23.15, Usha).
+                                        field === 'phone' &&
+                                            !e.target.value
+                                                .trim()
+                                                .startsWith('+')
+                                            ? typeUsPhone(e.target.value)
+                                            : e.target.value,
+                                    )
                                 }
                             />
                             <InputError message={form.errors[field]} />

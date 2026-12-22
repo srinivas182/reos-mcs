@@ -155,10 +155,14 @@ export function examLine(
 }
 
 export function dayText(day: string, language: string): string {
+    // With the year when it isn't this year (S23.15, B334).
+    const year = Number(day.slice(0, 4)) !== new Date().getFullYear();
+
     return new Intl.DateTimeFormat(language, {
         weekday: 'short',
         month: 'short',
         day: 'numeric',
+        ...(year ? { year: 'numeric' as const } : {}),
         timeZone: 'UTC',
     }).format(new Date(`${day}T00:00:00Z`));
 }

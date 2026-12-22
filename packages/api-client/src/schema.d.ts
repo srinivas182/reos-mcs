@@ -16075,6 +16075,26 @@ export interface operations {
                                     done: boolean;
                                 }[];
                             }[];
+                            me: {
+                                id: number;
+                                name: string;
+                                team: string | null;
+                                licence: string | null;
+                                /** @enum {string} */
+                                status: "done" | "on_track" | "due" | "behind" | "overdue" | "no_licence";
+                                due_on: string | null;
+                                days_left: number | null;
+                                hours_required: number;
+                                hours_done: number;
+                                hours_left: number;
+                                sae: boolean;
+                                reminded_at: string | null;
+                                assignments: {
+                                    course: string;
+                                    due_on: string | null;
+                                    done: boolean;
+                                }[];
+                            } | null;
                             courses: {
                                 id: number;
                                 title: string;
@@ -16136,6 +16156,26 @@ export interface operations {
                                         done: boolean;
                                     }[];
                                 }[];
+                                me: {
+                                    id: number;
+                                    name: string;
+                                    team: string | null;
+                                    licence: string | null;
+                                    /** @enum {string} */
+                                    status: "done" | "on_track" | "due" | "behind" | "overdue" | "no_licence";
+                                    due_on: string | null;
+                                    days_left: number | null;
+                                    hours_required: number;
+                                    hours_done: number;
+                                    hours_left: number;
+                                    sae: boolean;
+                                    reminded_at: string | null;
+                                    assignments: {
+                                        course: string;
+                                        due_on: string | null;
+                                        done: boolean;
+                                    }[];
+                                } | null;
                                 courses: {
                                     id: number;
                                     title: string;
@@ -16214,6 +16254,26 @@ export interface operations {
                                         done: boolean;
                                     }[];
                                 }[];
+                                me: {
+                                    id: number;
+                                    name: string;
+                                    team: string | null;
+                                    licence: string | null;
+                                    /** @enum {string} */
+                                    status: "done" | "on_track" | "due" | "behind" | "overdue" | "no_licence";
+                                    due_on: string | null;
+                                    days_left: number | null;
+                                    hours_required: number;
+                                    hours_done: number;
+                                    hours_left: number;
+                                    sae: boolean;
+                                    reminded_at: string | null;
+                                    assignments: {
+                                        course: string;
+                                        due_on: string | null;
+                                        done: boolean;
+                                    }[];
+                                } | null;
                                 courses: {
                                     id: number;
                                     title: string;
@@ -22441,6 +22501,10 @@ export interface operations {
                             code: string;
                             name: string;
                         }[];
+                        soon: {
+                            code: string;
+                            name: string;
+                        }[];
                     };
                 };
             };
@@ -22471,6 +22535,10 @@ export interface operations {
                             name: string;
                         };
                         options: {
+                            code: string;
+                            name: string;
+                        }[];
+                        soon: {
                             code: string;
                             name: string;
                         }[];
@@ -26583,7 +26651,7 @@ export interface operations {
                                 goal: string;
                                 assigned: boolean;
                                 /** @enum {string} */
-                                signal: "quiet" | "first_session" | "behind" | "ok";
+                                signal: "not_active" | "quiet" | "first_session" | "behind" | "ok";
                                 last_active: string | null;
                                 next_session: string | null;
                             }[];
@@ -26641,7 +26709,7 @@ export interface operations {
                             goal: string;
                             assigned: boolean;
                             /** @enum {string} */
-                            signal: "quiet" | "first_session" | "behind" | "ok";
+                            signal: "not_active" | "quiet" | "first_session" | "behind" | "ok";
                             last_active: string | null;
                             next_session: string | null;
                         }[];
@@ -26676,7 +26744,7 @@ export interface operations {
                                 goal: string;
                                 assigned: boolean;
                                 /** @enum {string} */
-                                signal: "quiet" | "first_session" | "behind" | "ok";
+                                signal: "not_active" | "quiet" | "first_session" | "behind" | "ok";
                                 last_active: string | null;
                                 next_session: string | null;
                             };
@@ -34355,6 +34423,7 @@ export interface operations {
                                     id: number;
                                     name: string;
                                     signals: string[];
+                                    last_active: string | null;
                                 }[];
                             };
                             at_risk: {
@@ -35372,6 +35441,7 @@ export interface operations {
                         data: {
                             saved: number;
                             refused: string[];
+                            unreadable: string[];
                             roster: {
                                 trec_number: string | null;
                                 counts: {

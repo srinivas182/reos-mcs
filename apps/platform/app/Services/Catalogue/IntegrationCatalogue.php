@@ -56,6 +56,19 @@ final readonly class IntegrationCatalogue
 
     public const ACTION_NONE = 'none';
 
+    /** Built, and set up on its own page rather than through Connections: open that page. */
+    public const ACTION_OPEN = 'open';
+
+    /**
+     * Tools built in their own part of RealPod, not as a Connections connector:
+     * payments, payouts, license checks, accounting, member data, MLS, CE
+     * reporting. They show as what they are, not Coming soon (S23.15, B324, B370).
+     */
+    public const BUILT_ELSEWHERE = ['stripe', 'stripe-connect', 'paypal', 'authorize-net', 'trec-licence', 'trec-ce-reporting', 'quickbooks-online', 'texas-realtors-membership', 'mls-har', 'mls-ntreis', 'mls-unlock', 'mls-sabor'];
+
+    /** Tools a brokerage sets up on their own page (route name). */
+    public const OWN_PAGES = ['quickbooks-online' => 'accounting.index'];
+
     public function __construct(
         private Catalogue $catalogue,
         private IntegrationHub $hub,
@@ -351,7 +364,7 @@ final readonly class IntegrationCatalogue
      */
     private function forPerson(IntegrationDefinition $definition, CatalogueStatus $status, CatalogueSetting $setting, ?int $organisationId): array
     {
-        $built = in_array($definition->id, ConnectorRegistry::ids(), true);
+        $built = in_array($definition->id, ConnectorRegistry::ids(), true) || in_array($definition->id, self::BUILT_ELSEWHERE, true);
         $running = $this->hub->status($definition)->effectiveMode()->value !== 'off';
 
         return match ($status) {
@@ -362,6 +375,7 @@ final readonly class IntegrationCatalogue
                 ! $built => [CatalogueStatus::ComingSoon, self::ACTION_NOTIFY],
                 ! $running => [CatalogueStatus::Paused, self::ACTION_NONE],
                 $status === CatalogueStatus::Beta && ! in_array($organisationId, $setting->beta_organisations, true) => [CatalogueStatus::Beta, self::ACTION_JOIN_BETA],
+                isset(self::OWN_PAGES[$definition->id]) => [$status, self::ACTION_OPEN],
                 default => [$status, self::ACTION_CONNECT],
             },
         };

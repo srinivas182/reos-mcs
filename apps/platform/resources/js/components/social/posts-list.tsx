@@ -1,5 +1,6 @@
 import { ExternalLink, Megaphone, Pencil, Repeat2, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { dateTime } from '@/lib/when';
 import { EmptyState } from '@/components/empty-state';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -22,11 +23,8 @@ const TONE: Record<PostStatus | TargetStatus, string> = {
     failed: 'bg-reos-tone-danger-bg text-reos-tone-danger-fg',
 };
 
-const when = (iso: string, locale: string) =>
-    new Intl.DateTimeFormat(locale, {
-        dateStyle: 'medium',
-        timeStyle: 'short',
-    }).format(new Date(iso));
+// With its zone (S23.15, B342).
+const when = (iso: string, locale: string) => dateTime(iso, locale);
 
 /**
  * My posts and results (B11; agent screen 169): this month's numbers, then
@@ -219,6 +217,7 @@ export function PostsList({
                                             <>
                                                 <Button
                                                     variant="outline"
+                                                    aria-label={`${t('social.compose.edit')}: ${post.body.slice(0, 40)}`}
                                                     onClick={() => onEdit(post)}
                                                 >
                                                     <Pencil aria-hidden />
@@ -226,6 +225,7 @@ export function PostsList({
                                                 </Button>
                                                 <Button
                                                     variant="outline"
+                                                    aria-label={`${t('social.compose.removeMedia')}: ${post.body.slice(0, 40)}`}
                                                     onClick={() =>
                                                         onRemove(post)
                                                     }

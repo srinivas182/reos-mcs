@@ -197,6 +197,14 @@ export default function PracticeIndex({
                                                 test={test}
                                                 kind={kind}
                                                 label={t('practice.start')}
+                                                ariaLabel={t(
+                                                    'practice.startExam',
+                                                    {
+                                                        exam: t(
+                                                            `practice.portions.${kind}.title`,
+                                                        ),
+                                                    },
+                                                )}
                                             />
                                         )}
                                     </div>

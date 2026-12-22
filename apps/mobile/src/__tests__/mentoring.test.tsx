@@ -40,7 +40,7 @@ describe('The mentor workspace on the phone (A13.1b: screens 22–24 and 27)', (
     await render(wrap(<MentorWorkspaceScreen />));
 
     expect(await screen.findByText('2 mentees · 1 session this week')).toBeTruthy();
-    expect(screen.getByText('Quiet for a week · Assigned')).toBeTruthy();
+    expect(screen.getByText('Quiet for over a week · Assigned')).toBeTruthy();
     await fireEvent.press(screen.getByText('Wrap up: Tom Reyes'));
     expect(router.push).toHaveBeenCalledWith({ pathname: '/bookings/tasks/[uuid]', params: { uuid: 'b-1', name: 'Tom Reyes' } });
     await fireEvent.press(screen.getByText('Priya Shah'));

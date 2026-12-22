@@ -49,13 +49,21 @@ final readonly class DemoReleases
             ]);
         }
 
-        $flags = FeatureFlag::query()->whereIn('key', ['messages', 'spanish_ui', 'virtual_broker'])->pluck('id', 'key');
+        // Each feature its own believable traffic, and the notification center too (S23.15, B377).
+        $traffic = ['messages' => [9, 0], 'spanish_ui' => [55, 0], 'virtual_broker' => [23, 12], 'notification_centre' => [31, 0], 'video_rooms' => [6, 24], 'provider_network' => [4, 0]];
+        $flags = FeatureFlag::query()->whereIn('key', array_keys($traffic))->pluck('id', 'key');
 
-        foreach ($flags as $key => $id) {
+        foreach ($traffic as $key => [$uses, $errorEvery]) {
+            $id = $flags[$key] ?? null;
+
+            if ($id === null) {
+                continue;
+            }
+
             for ($hour = 1; $hour <= 48; $hour++) {
                 DB::table('feature_flag_metrics')->updateOrInsert(
                     ['feature_flag_id' => $id, 'minute' => now()->subHours($hour)->startOfMinute()->toDateTimeString()],
-                    ['uses' => $key === 'messages' ? 9 : 40, 'errors' => $hour % 12 === 0 ? 1 : 0],
+                    ['uses' => $uses + ($hour * 7 + strlen($key)) % 5, 'errors' => $errorEvery > 0 && $hour % $errorEvery === 0 ? 1 : 0],
                 );
             }
         }

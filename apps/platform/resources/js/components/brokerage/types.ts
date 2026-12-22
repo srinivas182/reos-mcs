@@ -277,6 +277,7 @@ export type CeTable = {
     team: string | null;
     counts: { agents: number; due: number; done: number };
     rows: CeRow[];
+    me?: CeRow | null;
     courses: {
         id: number;
         title: string;
@@ -395,7 +396,12 @@ export type BrokerBrief = {
     settings: OversightBoardData['settings'];
     need_help: {
         count: number;
-        agents: { id: number; name: string; signals: OversightSignal[] }[];
+        agents: {
+            id: number;
+            name: string;
+            signals: OversightSignal[];
+            last_active?: string | null;
+        }[];
     };
     at_risk: {
         count: number;

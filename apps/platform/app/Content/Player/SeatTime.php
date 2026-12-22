@@ -369,6 +369,11 @@ final readonly class SeatTime
     /** @return Checkpoint|null the check-in waiting to be answered */
     private function due(Lesson $lesson, LessonProgress $progress): ?array
     {
+        // A finished lesson asks nothing more: opening it again to rewatch is not a session (S23.15, B325).
+        if ($progress->completed_at !== null) {
+            return null;
+        }
+
         foreach ($this->checkpoints($lesson, $progress->required_seconds) as $point) {
             if ($progress->counted_seconds >= $point['at'] && ! isset(($progress->checkins ?? [])[$point['key']])) {
                 return $point;

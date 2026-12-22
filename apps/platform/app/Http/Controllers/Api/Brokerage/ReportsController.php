@@ -47,7 +47,7 @@ final class ReportsController extends Controller
      *
      * Agents who need help, deals at risk, approvals waiting, agents due for CE (null without "sponsor agents") and closings this month. Counts and stages only.
      *
-     * @response array{data: array{date: string, brokerage: string, scope: 'brokerage'|'team', team: string|null, settings: array{quiet_days: int, no_deal_days: int, new_days: int}, need_help: array{count: int, agents: list<array{id: int, name: string, signals: list<string>}>}, at_risk: array{count: int, deals: list<array{id: string, agent: string, stage: string, city: string|null, reasons: list<string>}>}, approvals: array{waiting: int, overdue: int}, ce_due: int|null, closings: array{count: int, volume: int}}}
+     * @response array{data: array{date: string, brokerage: string, scope: 'brokerage'|'team', team: string|null, settings: array{quiet_days: int, no_deal_days: int, new_days: int}, need_help: array{count: int, agents: list<array{id: int, name: string, signals: list<string>, last_active: string|null}>}, at_risk: array{count: int, deals: list<array{id: string, agent: string, stage: string, city: string|null, reasons: list<string>}>}, approvals: array{waiting: int, overdue: int}, ce_due: int|null, closings: array{count: int, volume: int}}}
      */
     public function brief(#[CurrentUser] User $user, BrokerBriefs $briefs): JsonResponse
     {

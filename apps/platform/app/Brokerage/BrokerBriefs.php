@@ -55,7 +55,8 @@ final readonly class BrokerBriefs
             'date' => $now->toDateString(), 'brokerage' => $board['brokerage'], 'scope' => $board['scope'], 'team' => $board['team'], 'settings' => $board['settings'],
             'need_help' => [
                 'count' => count($needHelp),
-                'agents' => array_map(static fn (array $a): array => ['id' => $a['id'], 'name' => $a['name'], 'signals' => $a['signals']], array_slice($needHelp, 0, self::TOP)),
+                // With when they were last active, so "quiet" reads the same as on Agents and deals (S23.15, B219).
+                'agents' => array_map(static fn (array $a): array => ['id' => $a['id'], 'name' => $a['name'], 'signals' => $a['signals'], 'last_active' => $a['last_active']], array_slice($needHelp, 0, self::TOP)),
             ],
             'at_risk' => [
                 'count' => count($board['at_risk']),

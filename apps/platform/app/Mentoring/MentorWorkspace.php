@@ -35,7 +35,7 @@ use Throwable;
  * the mentor's **private notes**, which only the mentor sees. A mentee's
  * CRM contacts, clients and messages are never shown.
  *
- * @phpstan-type MenteeRow array{id: int, name: string, goal: string, assigned: bool, signal: 'quiet'|'first_session'|'behind'|'ok', last_active: string|null, next_session: string|null}
+ * @phpstan-type MenteeRow array{id: int, name: string, goal: string, assigned: bool, signal: 'not_active'|'quiet'|'first_session'|'behind'|'ok', last_active: string|null, next_session: string|null}
  * @phpstan-type SessionRow array{uuid: string, agent: string, agent_id: int, starts_at: string, minutes: int, topic: string, status: string, session: string|null, summary: string|null, tasks_sent: bool}
  */
 final readonly class MentorWorkspace
@@ -90,7 +90,7 @@ final readonly class MentorWorkspace
             $rows[] = $this->row($mentor, $agent, in_array($agent->id, $assigned, true), $now);
         }
 
-        $order = ['quiet' => 0, 'first_session' => 1, 'behind' => 2, 'ok' => 3];
+        $order = ['not_active' => 0, 'quiet' => 0, 'first_session' => 1, 'behind' => 2, 'ok' => 3];
         usort($rows, static fn (array $a, array $b): int => [$order[$a['signal']], $a['name']] <=> [$order[$b['signal']], $b['name']]);
 
         return $rows;
@@ -178,7 +178,10 @@ final readonly class MentorWorkspace
         $active = $agent->last_active_at === null ? null : CarbonImmutable::instance($agent->last_active_at);
         $signal = 'ok';
 
-        if ($active === null || $active->lt($now->subDays(self::QUIET_DAYS))) {
+        // Never signed in reads "Not active yet", as on the broker's pages (S23.15, B362).
+        if ($active === null) {
+            $signal = 'not_active';
+        } elseif ($active->lt($now->subDays(self::QUIET_DAYS))) {
             $signal = 'quiet';
         } elseif ($assigned && ! $ever) {
             $signal = 'first_session';

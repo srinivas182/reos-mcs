@@ -203,7 +203,9 @@ final readonly class AgentsInArea
         }
         $firstLicensed = Licence::query()->whereIn('user_id', $agents->pluck('id'))->groupBy('user_id')->selectRaw('user_id, min(licensed_on) as first')->pluck('first', 'user_id');
         // An agent whose license has expired can't take clients: not shown, and can't be asked (S23.13, B298).
-        $current = array_flip(Licence::query()->whereIn('user_id', $agents->pluck('id'))->where('status', LicenceStatus::Active->value)->distinct()->pluck('user_id')
+        $current = array_flip(Licence::query()->whereIn('user_id', $agents->pluck('id'))->where('status', LicenceStatus::Active->value)
+            // Active on paper but past its expiry date is expired too (S23.15, B298).
+            ->where(static fn ($q) => $q->whereNull('expires_on')->orWhereDate('expires_on', '>=', now()->toDateString()))->distinct()->pluck('user_id')
             ->filter(static fn (mixed $id): bool => is_int($id))->values()->all());
         $requests = ProviderRequest::query()->where('provider_profile_id', $profile->id)->whereIn('agent_id', $agents->pluck('id'))->orderBy('id')->get()->keyBy('agent_id');
         $rows = [];

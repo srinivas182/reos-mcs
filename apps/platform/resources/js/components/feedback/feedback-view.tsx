@@ -331,7 +331,7 @@ export function MyFeedbackPanel({
                                   needed: mine.needed,
                               })
                     }
-                    description={t('feedback.toRateHint')}
+                    description={t('feedback.mineHint')}
                 />
             ) : (
                 <>

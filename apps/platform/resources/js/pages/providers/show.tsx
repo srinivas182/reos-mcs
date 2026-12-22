@@ -1,4 +1,5 @@
-import { Head } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
+import { ArrowLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { PageHeader } from '@/components/page-header';
 import { ProviderProfileCard } from '@/components/providers/provider-card';
@@ -8,7 +9,7 @@ import type {
     ProviderNetworkInfo,
 } from '@/components/providers/types';
 import { index as providerRequests } from '@/routes/provider-network';
-import { connect, review } from '@/routes/providers';
+import { connect, index, review } from '@/routes/providers';
 
 /** A verified provider's profile, as agents see it (B15.3). */
 export default function ProviderShow({
@@ -26,6 +27,16 @@ export default function ProviderShow({
             <Head title={provider.name} />
             <div className="space-y-6 px-4 py-6 md:px-8">
                 <PageHeader
+                    back={
+                        // Back to the list, as on other detail pages (S23.15, Usha bug 1).
+                        <Link
+                            href={index().url}
+                            className="inline-flex min-h-12 items-center gap-2 text-base text-muted-foreground hover:text-foreground"
+                        >
+                            <ArrowLeft aria-hidden className="size-4" />
+                            {t('nav.serviceProviders')}
+                        </Link>
+                    }
                     title={provider.name}
                     description={
                         provider.category ?? t('providers.directory.purpose')

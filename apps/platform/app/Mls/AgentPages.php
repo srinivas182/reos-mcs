@@ -22,9 +22,11 @@ use App\Models\Organisation;
 use App\Models\User;
 use App\Services\Audit\AuditLogger;
 use App\Services\Authorization\Memberships;
+use App\Social\PostApprovals;
 use App\Studio\AdvertisingPolicy;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Throwable;
 
 /**
  * The agent's public page (B10.2b): name, brokerage, license numbers, a
@@ -134,6 +136,18 @@ final readonly class AgentPages
                 'issues' => $this->issuesFor($p)])->all());
     }
 
+    /** Whether this broker may preview the page: it waits for their approval. */
+    public function canPreview(User $broker, string $handle): bool
+    {
+        try {
+            $brokerage = app(PostApprovals::class)->brokerageOf($broker);
+        } catch (Throwable) {
+            return false;
+        }
+
+        return in_array($handle, array_column($this->pending($brokerage), 'id'), true);
+    }
+
     /**
      * What the wording checks say about a waiting page's bio.
      *
@@ -166,9 +180,10 @@ final readonly class AgentPages
     }
 
     /** @return PublicPage|null null when there's no such published page */
-    public function public(string $handle): ?array
+    public function public(string $handle, bool $preview = false): ?array
     {
-        $page = AgentPage::query()->where('handle', $handle)->where('published', true)->with('user')->first();
+        // A broker previews a page waiting for approval before it's published (S23.15, Usha 8).
+        $page = AgentPage::query()->where('handle', $handle)->when(! $preview, static fn ($q) => $q->where('published', true))->with('user')->first();
 
         if ($page === null) {
             return null;

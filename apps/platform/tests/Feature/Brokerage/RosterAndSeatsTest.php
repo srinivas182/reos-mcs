@@ -45,8 +45,10 @@ describe('bring in your agents (A15.1b)', function () {
             ->and(collect($roster['agents'])->firstWhere('name', 'Omar Haddad')['contact'])->toBeNull();
 
         // TREC has no emails: the broker adds Maria's. James isn't sponsored by Bayou City Homes.
-        $added = $this->postJson('/api/v1/organisation/roster/contacts', ['lines' => "0722222, maria@example.com\n0798765, james@example.com"])->assertOk()->json('data');
+        // A line with only an email is a format problem, not "not on the roster" (S23.15).
+        $added = $this->postJson('/api/v1/organisation/roster/contacts', ['lines' => "0722222, maria@example.com\n0798765, james@example.com\nomar@example.com"])->assertOk()->json('data');
         expect($added['saved'])->toBe(1)->and($added['refused'])->toBe(['0798765, james@example.com'])
+            ->and($added['unreadable'])->toBe(['omar@example.com'])
             ->and($added['roster']['counts']['contact'])->toBe(1);
 
         $sent = $this->postJson('/api/v1/organisation/roster/invite')->assertOk()->json('data');

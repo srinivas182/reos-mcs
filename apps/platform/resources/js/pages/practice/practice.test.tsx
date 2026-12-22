@@ -620,7 +620,7 @@ describe('flashcards and the speed round (screens 31 and 50, A9.2d)', () => {
         );
 
         await user.click(
-            screen.getByRole('button', { name: 'Save as flashcard' }),
+            screen.getByRole('button', { name: /^Save as flashcard/ }),
         );
         expect(
             await screen.findByText('Saved to your flashcards.'),
@@ -730,7 +730,7 @@ describe('Ask why and the weekly report (screens 45 and 55, A9.2e)', () => {
             />,
         );
 
-        const [first] = screen.getAllByRole('button', { name: 'Ask why' });
+        const [first] = screen.getAllByRole('button', { name: /^Ask why/ });
         await user.click(first!);
         expect(router.visit).toHaveBeenCalledWith(
             expect.stringContaining('/learn/lessons/31'),
@@ -738,7 +738,7 @@ describe('Ask why and the weekly report (screens 45 and 55, A9.2e)', () => {
         expect(String(router.visit.mock.calls[0]?.[0])).toContain('ask=Why');
 
         await user.click(
-            screen.getAllByRole('button', { name: 'Ask why' })[0]!,
+            screen.getAllByRole('button', { name: /^Ask why/ })[0]!,
         );
         expect(
             await screen.findByText(

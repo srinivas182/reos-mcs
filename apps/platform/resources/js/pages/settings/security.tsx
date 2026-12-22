@@ -217,8 +217,12 @@ function YourDevices({
         value === null
             ? ''
             : new Intl.DateTimeFormat(language.language, {
-                  dateStyle: 'medium',
-                  timeStyle: 'short',
+                  month: 'short',
+                  day: 'numeric',
+                  year: 'numeric',
+                  hour: 'numeric',
+                  minute: '2-digit',
+                  timeZoneName: 'short',
               }).format(new Date(value));
 
     return (

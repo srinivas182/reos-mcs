@@ -338,6 +338,29 @@ export function MembersPanel({
                     </Button>
                 </form>
 
+                {/* How many matched, and a way back to everyone (S23.15, B373). */}
+                {filtered ? (
+                    <div className="flex flex-wrap items-center gap-3">
+                        <p
+                            role="status"
+                            className="text-body text-muted-foreground"
+                        >
+                            {t('associations.members.matches', {
+                                count: board.total,
+                            })}
+                        </p>
+                        <Button
+                            type="button"
+                            variant="ghost"
+                            onClick={() => {
+                                setQ('');
+                                onFilter({ q: null, status: null });
+                            }}
+                        >
+                            {t('associations.members.clear')}
+                        </Button>
+                    </div>
+                ) : null}
                 {board.members.length === 0 ? (
                     filtered ? (
                         <EmptyState

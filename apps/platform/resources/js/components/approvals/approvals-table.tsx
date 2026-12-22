@@ -175,16 +175,22 @@ export function ApprovalsTable({
                             </td>
                             <td className={td}>
                                 <div className="flex flex-wrap gap-2">
-                                    <Button
-                                        size="sm"
-                                        variant="outline"
-                                        aria-label={`${t('approvals.renew')}: ${approval.course.title}, ${approval.state_code}, ${t(`approvals.deliveries.${approval.delivery}`)}`}
-                                        onClick={() =>
-                                            onOpen({ kind: 'renew', approval })
-                                        }
-                                    >
-                                        {t('approvals.renew')}
-                                    </Button>
+                                    {/* Nothing to renew until it's approved (S23.15, B358). */}
+                                    {approval.status !== 'pending' ? (
+                                        <Button
+                                            size="sm"
+                                            variant="outline"
+                                            aria-label={`${t('approvals.renew')}: ${approval.course.title}, ${approval.state_code}, ${t(`approvals.deliveries.${approval.delivery}`)}`}
+                                            onClick={() =>
+                                                onOpen({
+                                                    kind: 'renew',
+                                                    approval,
+                                                })
+                                            }
+                                        >
+                                            {t('approvals.renew')}
+                                        </Button>
+                                    ) : null}
                                     <Button
                                         size="sm"
                                         variant="ghost"

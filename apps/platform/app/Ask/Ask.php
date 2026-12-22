@@ -88,7 +88,7 @@ final readonly class Ask
 
         $state = $this->learning->state($user);
         $language = $mode === 'spanish' ? 'es' : $user->locale->value;
-        $thread ??= AskThread::query()->create(['uuid' => (string) Str::uuid(), 'user_id' => $user->id, 'title' => Str::limit(trim($question), 117), 'state_code' => $state]);
+        $thread ??= AskThread::query()->create(['uuid' => (string) Str::uuid(), 'user_id' => $user->id, 'title' => Str::limit(trim($question), 117, '…', preserveWords: true), 'state_code' => $state]);
 
         if ($mode === 'ask') {
             AskMessage::query()->create(['ask_thread_id' => $thread->id, 'role' => 'question', 'body' => $question]);

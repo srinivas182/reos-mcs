@@ -70,9 +70,27 @@ export function EventDetails({
             </div>
             {event.about ? <p className="text-body">{event.about}</p> : null}
             <p className="text-body">
-                {[when(event.starts_at, event.minutes), event.place]
-                    .filter(Boolean)
-                    .join(' · ')}
+                {t(`associations.events.formats.${event.format}`, {
+                    defaultValue: event.format,
+                })}
+                {' · '}
+                {when(event.starts_at, event.minutes)}
+                {event.place ? (
+                    <>
+                        {' · '}
+                        <a
+                            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(event.place)}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-primary underline underline-offset-4"
+                            aria-label={t('associations.events.mapFor', {
+                                place: event.place,
+                            })}
+                        >
+                            {event.place}
+                        </a>
+                    </>
+                ) : null}
             </p>
             <p className="text-body font-medium">{ce(event)}</p>
             {priceLine(event) ? (

@@ -139,7 +139,7 @@ describe('one lesson end to end (the A7.3 done-when)', function () {
         $question = $items->firstWhere('kind', 'question');
         expect($question->content)->toHaveKeys(['en', 'es', 'correct', 'source', 'page'])
             ->and($question->content['source'])->toBe('Agency script.pdf')
-            ->and($question->topic)->toBe('state_rules');
+            ->and($question->topic)->toBe('agency'); // An agency lesson's questions are Agency (S23.15, B353).
 
         // Charged to the school, never the instructor; one credit row per version.
         expect(app(AiCredits::class)->schoolLeft($this->school))->toBe(1000 - $version->credits)

@@ -204,6 +204,7 @@ describe('the state switcher and what each state sees (A5.1 done when)', functio
         $this->getJson('/api/v1/me/states')->assertOk()->assertExactJson([
             'current' => ['code' => 'TX', 'name' => 'Texas'],
             'options' => [['code' => 'TX', 'name' => 'Texas']],
+            'soon' => [],
         ]);
         $this->getJson('/api/v1/me')->assertJsonPath('states.current.code', 'TX');
     });
@@ -225,6 +226,8 @@ describe('the state switcher and what each state sees (A5.1 done when)', functio
             'current' => ['code' => 'FL', 'name' => 'Florida'],
             'options' => [['code' => 'FL', 'name' => 'Florida'], ['code' => 'TX', 'name' => 'Texas']],
         ]);
+        // A licensed state that isn't live is named, so the chip can say why (S23.15).
+        $this->getJson('/api/v1/me/states')->assertJsonPath('soon.0.code', 'LA');
         $this->putJson('/api/v1/me/states/current', ['state' => 'tx'])->assertOk()->assertJsonPath('current.code', 'TX');
         expect($this->james->refresh()->current_state)->toBe('TX');
 

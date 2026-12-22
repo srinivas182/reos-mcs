@@ -76,8 +76,23 @@ export function LessonList({
                             key={lesson.id}
                             className="flex flex-wrap items-center gap-2 py-3"
                         >
-                            <span className="min-w-0 flex-1 font-semibold">
-                                {lesson.title}
+                            <span className="min-w-0 flex-1">
+                                <span className="block font-semibold">
+                                    {lesson.title}
+                                </span>
+                                {/* What it counts and how long its video runs, so a short video shows (S23.15, B277). */}
+                                {lesson.minutes != null ? (
+                                    <span className="block text-sm text-muted-foreground">
+                                        {lesson.video_minutes != null
+                                            ? t('builder.lessons.rowVideo', {
+                                                  minutes: lesson.minutes,
+                                                  video: lesson.video_minutes,
+                                              })
+                                            : t('builder.lessons.rowMinutes', {
+                                                  minutes: lesson.minutes,
+                                              })}
+                                    </span>
+                                ) : null}
                             </span>
                             <span
                                 className={cn(

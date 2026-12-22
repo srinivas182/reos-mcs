@@ -118,6 +118,8 @@ return [
         'login' => 'login',
         // Its own counter (see tests/Feature/Http/RateLimitsTest.php).
         'verification' => 'verification',
+        // Fortify 1.45 throttles password confirmation; a named limiter keeps its own counter.
+        'confirm-password' => 'confirm-password',
         /* @chisel-2fa */
         'two-factor' => 'two-factor',
         /* @end-chisel-2fa */

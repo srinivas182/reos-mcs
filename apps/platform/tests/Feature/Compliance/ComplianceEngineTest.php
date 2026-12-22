@@ -184,3 +184,8 @@ describe('Spanish advertising (A21.3)', function () {
         }
     });
 });
+
+// S23.15, B342: a phrase inside a longer flagged one is listed once.
+it('lists a phrase inside a longer flagged phrase once', function () {
+    expect(array_column(Wording::find('New listing. Perfect for young families.'), 'phrase'))->toBe(['perfect for young families']);
+});

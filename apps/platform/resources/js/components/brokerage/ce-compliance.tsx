@@ -134,6 +134,25 @@ export function CeCompliance({
                 </Button>
             </div>
 
+            {/* The broker's own CE, which the association also sees (S23.15, B371). */}
+            {table.me ? (
+                <p className="flex flex-wrap items-center gap-2 rounded-reos-md border border-border bg-card p-3 text-base">
+                    <span className="font-medium">
+                        {t('brokerage.ce.yours')}
+                    </span>
+                    <StatusChip status={table.me.status} />
+                    <span className="text-muted-foreground">
+                        {t('brokerage.ce.hours', {
+                            left: table.me.hours_left,
+                            required: table.me.hours_required,
+                        })}
+                        {table.me.due_on
+                            ? ` · ${t('brokerage.ce.dueOn', { date: date(table.me.due_on) })}`
+                            : ''}
+                    </span>
+                </p>
+            ) : null}
+
             {table.rows.length === 0 ? (
                 <EmptyState
                     icon={Users}

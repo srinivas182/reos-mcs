@@ -3,7 +3,9 @@
 declare(strict_types=1);
 
 use App\Authorization\Role;
+use App\Catalogue\CatalogueStatus;
 use App\Enums\OrganisationType;
+use App\Integrations\Catalogue;
 use App\Integrations\IntegrationMode;
 use App\Models\AuditEvent;
 use App\Models\Connection;
@@ -43,6 +45,13 @@ describe('Brokerage integrations (web journey screen 40)', function () {
         expect($tools->firstWhere('id', 'salesforce'))->toMatchArray(['accounts' => 'tenant', 'action' => 'connect', 'account' => null])
             ->and($tools->take($firstAgentTool)->pluck('accounts')->unique()->all())->toBe(['tenant'])
             ->and($tools->firstWhere('id', 'follow-up-boss'))->toMatchArray(['accounts' => 'user', 'allowed' => true]);
+    });
+
+    // S23.15, B324: QuickBooks is built and set up under Accounting, so this page sends the broker there.
+    it('sends the broker to Accounting to set up QuickBooks', function () {
+        app(IntegrationCatalogue::class)->update(app(Catalogue::class)->find('quickbooks-online'), ['status' => CatalogueStatus::Enabled], User::factory()->create());
+
+        expect(toolRow($this, 'quickbooks-online'))->toMatchArray(['status' => 'enabled', 'action' => 'open', 'href' => '/organisation/accounting']);
     });
 
     it('after connecting, shows sync health in counts only, never the agents\' contacts', function () {

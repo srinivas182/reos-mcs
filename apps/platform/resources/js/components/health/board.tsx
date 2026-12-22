@@ -325,7 +325,9 @@ function IntegrationLine({
                 <p className="text-body text-muted-foreground">
                     {row.last_check
                         ? `${t(`health.integrations.outcomes.${row.last_check.outcome}`)} · ${time(row.last_check.at)}`
-                        : t('health.integrations.noCheck')}
+                        : row.mode === 'simulator'
+                          ? t('health.integrations.noCheckSimulator')
+                          : t('health.integrations.noCheck')}
                     {row.failures > 0
                         ? ` · ${t('health.integrations.failures', { count: row.failures })}`
                         : ''}

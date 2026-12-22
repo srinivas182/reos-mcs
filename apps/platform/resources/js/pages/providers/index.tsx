@@ -26,6 +26,10 @@ export default function Providers({
     near?: NearYouData | null;
 }) {
     const { t } = useTranslation();
+    const nearIds = new Set(
+        near && !filters.place ? near.providers.map((p) => p.id) : [],
+    );
+    const others = providers.filter((p) => !nearIds.has(p.id));
     const [category, setCategory] = useState(filters.category ?? '');
     const [place, setPlace] = useState(filters.place ?? '');
 
@@ -96,7 +100,14 @@ export default function Providers({
                         {t('providers.directory.search')}
                     </Button>
                 </form>
-                {providers.length === 0 ? (
+                {/* Each provider once: those near you aren't repeated below (S23.15, Usha bug 2). */}
+                {nearIds.size > 0 && others.length > 0 ? (
+                    <h2 className="text-lg font-semibold">
+                        {t('providers.directory.more')}
+                    </h2>
+                ) : null}
+                {others.length === 0 &&
+                nearIds.size > 0 ? null : others.length === 0 ? (
                     <EmptyState
                         icon={Handshake}
                         title={t('providers.directory.emptyTitle')}
@@ -104,7 +115,7 @@ export default function Providers({
                     />
                 ) : (
                     <ul className="grid gap-4 lg:grid-cols-2">
-                        {providers.map((p) => (
+                        {others.map((p) => (
                             <li key={p.id} className="space-y-2">
                                 <ProviderProfileCard provider={p} compact />
                                 <Button variant="outline" asChild>

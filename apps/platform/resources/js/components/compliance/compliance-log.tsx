@@ -73,14 +73,19 @@ export function LogFiltersForm({
             }}
         >
             <div className="space-y-2">
-                <Label htmlFor="log-agent">{t('compliance.log.agent')}</Label>
+                <Label htmlFor="log-agent" id="log-agent-label">
+                    {t('compliance.log.agent')}
+                </Label>
                 <Select
                     value={v.agent === null ? ALL : String(v.agent)}
                     onValueChange={(x) =>
                         setV({ ...v, agent: x === ALL ? null : Number(x) })
                     }
                 >
-                    <SelectTrigger id="log-agent">
+                    <SelectTrigger
+                        id="log-agent"
+                        aria-labelledby="log-agent-label log-agent"
+                    >
                         <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -96,7 +101,7 @@ export function LogFiltersForm({
                 </Select>
             </div>
             <div className="space-y-2">
-                <Label htmlFor="log-channel">
+                <Label htmlFor="log-channel" id="log-channel-label">
                     {t('compliance.log.channel')}
                 </Label>
                 <Select
@@ -108,7 +113,10 @@ export function LogFiltersForm({
                         })
                     }
                 >
-                    <SelectTrigger id="log-channel">
+                    <SelectTrigger
+                        id="log-channel"
+                        aria-labelledby="log-channel-label log-channel"
+                    >
                         <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -124,7 +132,9 @@ export function LogFiltersForm({
                 </Select>
             </div>
             <div className="space-y-2">
-                <Label htmlFor="log-action">{t('compliance.log.action')}</Label>
+                <Label htmlFor="log-action" id="log-action-label">
+                    {t('compliance.log.action')}
+                </Label>
                 <Select
                     value={v.action ?? ALL}
                     onValueChange={(x) =>
@@ -134,7 +144,10 @@ export function LogFiltersForm({
                         })
                     }
                 >
-                    <SelectTrigger id="log-action">
+                    <SelectTrigger
+                        id="log-action"
+                        aria-labelledby="log-action-label log-action"
+                    >
                         <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -187,8 +200,12 @@ export function LogTable({ rows }: { rows: LogRow[] }) {
     const { t, i18n } = useTranslation();
     const when = (iso: string) =>
         new Intl.DateTimeFormat(i18n.language, {
-            dateStyle: 'medium',
-            timeStyle: 'short',
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric',
+            hour: 'numeric',
+            minute: '2-digit',
+            timeZoneName: 'short',
         }).format(new Date(iso));
 
     if (rows.length === 0) {

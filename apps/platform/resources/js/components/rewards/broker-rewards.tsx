@@ -2,6 +2,7 @@ import { Gift } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { EmptyState } from '@/components/empty-state';
+import InputError from '@/components/input-error';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -98,10 +99,13 @@ export function CampaignForm({
     teams = [],
     team,
     busy = false,
+    errors = {},
     onCreate,
 }: {
     goals: GoalKey[];
     multipliers: number[];
+    /** The server's reasons, shown under their fields (S23.15, B226). */
+    errors?: Partial<Record<keyof CampaignValues, string>>;
     /** Teams a broker can aim a campaign at (B21.5). */
     teams?: TeamOption[];
     /** A team leader's own team: every campaign is for it. */
@@ -204,6 +208,7 @@ export function CampaignForm({
                         <SelectTrigger
                             id="campaign-goal"
                             aria-labelledby="campaign-goal-label"
+                            aria-invalid={errors.goal ? true : undefined}
                         >
                             <SelectValue />
                         </SelectTrigger>
@@ -214,10 +219,11 @@ export function CampaignForm({
                                 </SelectItem>
                             ))}
                             <SelectItem value="all">
-                                {t('rewards.allGoals')}
+                                {t('rewards.allGoalsOption')}
                             </SelectItem>
                         </SelectContent>
                     </Select>
+                    <InputError message={errors.goal} />
                 </div>
                 <div className="space-y-2">
                     <Label

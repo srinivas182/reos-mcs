@@ -50,7 +50,10 @@ export function DealBoardView({
                         id={`stage-${stage}`}
                         className="flex items-center justify-between px-1 text-lg font-semibold"
                     >
-                        {t(`deals.stages.${stage}`)}
+                        {/* The board keeps 90 days of closings; Reports cover longer (S23.15, B347). */}
+                        {stage === 'closed'
+                            ? t('deals.closedRecent')
+                            : t(`deals.stages.${stage}`)}
                         <span className="text-sm font-normal text-muted-foreground">
                             {board[stage].length}
                         </span>

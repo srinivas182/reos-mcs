@@ -141,3 +141,15 @@ describe('seat time, the A8.2 done-when', function () {
         $this->actingAs($this->learner)->postJson("/learn/lessons/{$lesson->id}/heartbeat", ['position' => 0, 'playing' => true, 'visible' => true, 'session' => 'x'])->assertNotFound();
     });
 });
+
+// S23.15, B325: opening a lesson already complete never asks "Are you still here?".
+it('asks no check-in on a lesson already complete', function () {
+    $lesson = seatLesson($this->ops, 60, 'ce', ['checkins_per_hour' => 2]);
+    $progress = LessonProgress::query()->create(['user_id' => $this->learner->id, 'lesson_id' => $lesson->id, 'counted_seconds' => 3600, 'required_seconds' => 3600, 'position' => 0, 'checkins' => [], 'completed_at' => now()]);
+
+    $method = new ReflectionMethod(SeatTime::class, 'due');
+    expect($method->invoke($this->seat, $lesson, $progress))->toBeNull();
+    // Not yet complete, the same time does ask.
+    $progress->completed_at = null;
+    expect($method->invoke($this->seat, $lesson, $progress))->not->toBeNull();
+});

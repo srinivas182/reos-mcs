@@ -1,4 +1,4 @@
-import { Sparkles } from 'lucide-react';
+import { Sparkles, Undo2 } from 'lucide-react';
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { undoToast } from '@/lib/undo-toast';
@@ -59,6 +59,10 @@ export function ProfileBuilder({
     const [specialities, setSpecialities] = useState(
         initial.draft.specialities.join(', '),
     );
+    const [previous, setPrevious] = useState<Pick<
+        ProfileDraft,
+        'bio' | 'bio_es'
+    > | null>(null);
     const [busy, setBusy] = useState<string | null>(null);
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [saved, setSaved] = useState<'published' | 'blocked' | null>(null);
@@ -76,6 +80,7 @@ export function ProfileBuilder({
                 })
             ).data;
             setBuilder(next);
+            setPrevious(null);
             setSaved(
                 next.issues.some((i) => i.severity === 'block')
                     ? 'blocked'
@@ -179,6 +184,10 @@ export function ProfileBuilder({
                                     .then((res) => {
                                         // The old words come back with Undo (S23.13, B300).
                                         const before = draft;
+                                        setPrevious({
+                                            bio: before.bio,
+                                            bio_es: before.bio_es,
+                                        });
                                         setDraft({
                                             ...draft,
                                             bio: res.data.bio,
@@ -188,12 +197,14 @@ export function ProfileBuilder({
                                             message: t(
                                                 'providers.profile.written',
                                             ),
-                                            onUndo: () =>
+                                            onUndo: () => {
                                                 setDraft((now) => ({
                                                     ...now,
                                                     bio: before.bio,
                                                     bio_es: before.bio_es,
-                                                })),
+                                                }));
+                                                setPrevious(null);
+                                            },
                                         });
                                     })
                                     .catch((err: unknown) =>
@@ -214,6 +225,25 @@ export function ProfileBuilder({
                     >
                         {t('providers.profile.bioHint')}
                     </p>
+                    {/* Undo stays here after the toast goes, until the next save (S23.15, B367). */}
+                    {previous !== null ? (
+                        <Button
+                            type="button"
+                            variant="ghost"
+                            className="justify-self-start"
+                            onClick={() => {
+                                setDraft((now) => ({
+                                    ...now,
+                                    bio: previous.bio,
+                                    bio_es: previous.bio_es,
+                                }));
+                                setPrevious(null);
+                            }}
+                        >
+                            <Undo2 aria-hidden className="size-5" />
+                            {t('providers.profile.restoreBio')}
+                        </Button>
+                    ) : null}
                     <div className="grid gap-2">
                         <Label htmlFor={`${ids}-bio`}>
                             {t('providers.profile.bio')}

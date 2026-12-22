@@ -23,16 +23,20 @@ final class BookingsPageController extends Controller
 {
     public function index(#[CurrentUser] User $user, SessionBookings $bookings, VideoSessions $sessions, ActiveRole $roles): Response
     {
-        $mine = $bookings->for($user);
+        // Booking as a learner, someone who also mentors sees only what she booked,
+        // not the sessions she gives, and never herself as a mentor (S23.15, B361).
+        $learner = ! SessionBookings::canTeach($user);
+        $mine = array_values(array_filter($bookings->for($user), static fn (array $b): bool => ! $learner || $b['as'] !== 'instructor'));
         $booked = array_filter(array_column($mine, 'session'));
 
         return Inertia::render('bookings/index', [
-            'instructors' => $bookings->offersFor($user),
+            'instructors' => array_values(array_filter($bookings->offersFor($user), static fn (array $o): bool => $o['user_id'] !== $user->id)),
             'bookings' => $mine,
             // Sessions coming up that weren't booked here (a session an instructor
             // set up, a live class), so "Your sessions" lists them too (S23.8, B127).
             'upcoming' => $sessions->for($user)
                 ->filter(static fn (VideoSession $s): bool => in_array($s->status, [VideoSession::SCHEDULED, VideoSession::LIVE], true)
+                    && (! $learner || $s->host_id !== $user->id)
                     && $s->ends_at->isFuture() && ! in_array($s->uuid, $booked, true))
                 ->map(static fn (VideoSession $s): array => [
                     // "with James Miller" isn't said to James himself (S23.13, B289).
