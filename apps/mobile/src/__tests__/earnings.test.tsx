@@ -49,7 +49,7 @@ describe('Earnings (instructor screen 20, mentor screen 28)', () => {
     expect(screen.queryByText(/Texas Exam Prep/)).toBeNull();
     expect(screen.getByText(/managed on Stripe from the web/)).toBeTruthy();
     // C21.7: the share agreed with the school.
-    expect(screen.getByText('Your share at Texas Realty School: 85% of each paid session (agreed with you).')).toBeTruthy();
+    expect(screen.getByText('Your share at Texas Realty School: 85% of each paid session and course sale you teach (agreed with you).')).toBeTruthy();
 
     await fireEvent.press(screen.getByRole('button', { name: /Texas Pre-license Complete \(2\)/ }));
     expect(screen.getAllByText('Instructor share')).toHaveLength(2);

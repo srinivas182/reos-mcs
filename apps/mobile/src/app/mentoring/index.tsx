@@ -9,7 +9,7 @@ import { EmptyState, Icon, ListRow, PillGroup, Screen, SectionTitle, Text, Title
 
 type Tab = 'today' | 'mentees';
 
-const SIGNAL_TONE: Record<Mentee['signal'], Tone> = { quiet: 'warning', first_session: 'info', behind: 'warning', ok: 'success' };
+const SIGNAL_TONE: Record<Mentee['signal'], Tone> = { not_active: 'warning', quiet: 'warning', first_session: 'info', behind: 'warning', ok: 'success' };
 
 /**
  * The mentor's workspace (mentor screens 22 and 23; A13.1b): Today (who
