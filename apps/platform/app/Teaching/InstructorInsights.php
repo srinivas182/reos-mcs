@@ -328,9 +328,12 @@ final readonly class InstructorInsights
         if ($top instanceof QuizQuestion) {
             // A lesson whose title names what the question asks about ("intermediary").
             $asked = mb_strtolower($top->in('en')['question']);
-            // A word that belongs to another topic ("disclosure" for a finance question) doesn't count;
-            // Texas rules cover every topic, so any word counts for them.
-            $others = $topic === 'state_rules' ? [] : array_merge(...array_values(array_diff_key(self::TERMS, [$topic => true])));
+            // A word that belongs to another topic ("disclosure" for a finance question) doesn't count.
+            // Texas rules touch every topic, so for them only the broad words don't count ("agency",
+            // "disclosure"); a specific one such as "intermediary" does.
+            $others = $topic === 'state_rules'
+                ? ['agency', 'contract', 'financ', 'ownership', 'disclosure', 'mortgage', 'commission']
+                : array_merge(...array_values(array_diff_key(self::TERMS, [$topic => true])));
             $named = $lessons->map(static function (Lesson $lesson) use ($asked, $others): array {
                 $words = array_filter(preg_split('/[^\p{L}]+/u', mb_strtolower($lesson->title)) ?: [], static fn (string $w): bool => mb_strlen($w) >= 6
                     && array_filter($others, static fn (string $term): bool => str_starts_with($w, $term) || str_starts_with($term, $w)) === []);
