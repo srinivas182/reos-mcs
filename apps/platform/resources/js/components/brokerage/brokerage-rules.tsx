@@ -260,8 +260,9 @@ export function BrokerageRules({
                                     >
                                         {t('brokerage.policies.edit')}
                                     </Button>
+                                    {/* A clear button like Edit (S23.16, Usha bug 15). */}
                                     <Button
-                                        variant="ghost"
+                                        variant="outline"
                                         aria-label={`${t('brokerage.policies.remove')}: ${rule.topic}`}
                                         onClick={() => remove(rule)}
                                     >

@@ -70,6 +70,19 @@ describe("regulators' public data (B10.3, decision 8)", function () {
             ->and(RegulatorImport::query()->where('integration', 'trec-licence')->sole())->rows->toBe(11)->source->toBe('simulator')->error->toBeNull();
     });
 
+    it("keeps the demo's own records on the Simulator: it adds, never removes or changes (S23.16)", function () {
+        RegulatorRecord::query()->create(['authority' => 'TREC', 'kind' => 'agents', 'licence_type' => 'SALE', 'number' => '0654877', 'number_digits' => '654877', 'name' => 'Omar Haddad',
+            'status' => '20', 'active' => true, 'expires_on' => '2026-12-12', 'sponsor_number' => '9012345', 'sponsor_name' => 'Linda Park', 'imported_at' => now()->subDay()]);
+        RegulatorRecord::query()->create(['authority' => 'TREC', 'kind' => 'agents', 'licence_type' => 'SALE', 'number' => '0798765', 'number_digits' => '798765', 'name' => 'James Miller',
+            'status' => '20', 'active' => true, 'expires_on' => '2027-04-30', 'sponsor_number' => '9012345', 'sponsor_name' => 'Linda Park', 'imported_at' => now()->subDay()]);
+
+        $this->artisan('reos:regulators:import')->assertSuccessful();
+
+        expect(RegulatorRecord::query()->where('number', '0654877')->exists())->toBeTrue()
+            ->and(RegulatorRecord::query()->where('number', '0798765')->sole()->expires_on?->toDateString())->toBe('2027-04-30')
+            ->and(RegulatorRecord::query()->where('name', 'Dana Brooks')->pluck('number')->all())->toBe(['0677402']);
+    });
+
     it('downloads the live files, replaces the last import, and keeps it when a file comes back short', function () {
         regulatorLive('trec-licence');
         Http::fake([

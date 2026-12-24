@@ -45,6 +45,21 @@ final class ChallengesController extends Controller
         return back()->with('success', __('pods.challenges.created'));
     }
 
+    /** The broker removes a challenge (S23.16); Undo restores it. */
+    public function destroy(string $challenge, #[CurrentUser] User $user, BrokerageChallenges $challenges): RedirectResponse
+    {
+        $challenges->remove($user, $challenge);
+
+        return back();
+    }
+
+    public function restore(string $challenge, #[CurrentUser] User $user, BrokerageChallenges $challenges): RedirectResponse
+    {
+        $challenges->remove($user, $challenge, restore: true);
+
+        return back();
+    }
+
     public function agent(#[CurrentUser] User $user, Pods $pods, BrokerageChallenges $challenges): Response
     {
         return Inertia::render('pod/index', ['pod' => $pods->mine($user), 'challenges' => $challenges->list($user)]);

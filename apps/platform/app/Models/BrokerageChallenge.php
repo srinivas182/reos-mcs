@@ -20,17 +20,18 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property CarbonImmutable $starts_on
  * @property CarbonImmutable $ends_on
  * @property int|null $created_by
+ * @property CarbonImmutable|null $removed_at
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read Collection<int, ChallengeEntry> $entries
  */
 final class BrokerageChallenge extends Model
 {
-    protected $fillable = ['uuid', 'organisation_id', 'title', 'metric', 'starts_on', 'ends_on', 'created_by'];
+    protected $fillable = ['uuid', 'organisation_id', 'title', 'metric', 'starts_on', 'ends_on', 'created_by', 'removed_at'];
 
     protected function casts(): array
     {
-        return ['starts_on' => 'immutable_date', 'ends_on' => 'immutable_date', 'created_at' => 'immutable_datetime', 'updated_at' => 'immutable_datetime'];
+        return ['starts_on' => 'immutable_date', 'ends_on' => 'immutable_date', 'removed_at' => 'immutable_datetime', 'created_at' => 'immutable_datetime', 'updated_at' => 'immutable_datetime'];
     }
 
     /** @return HasMany<ChallengeEntry, $this> */

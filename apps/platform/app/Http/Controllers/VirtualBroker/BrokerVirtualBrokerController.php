@@ -48,6 +48,35 @@ final class BrokerVirtualBrokerController extends Controller
         return back()->with('success', __('virtualBroker.broker.uploaded', ['version' => (string) $manual->version]));
     }
 
+    /** Makes an older version of the manual the one in use (S23.16). */
+    public function restoreManual(string $version, #[CurrentUser] User $user, VirtualBroker $broker, PolicyKnowledge $knowledge, BrokerageStaff $staff): RedirectResponse
+    {
+        $brokerage = $broker->brokerageOfBroker($user);
+        $staff->allow($user, $brokerage, 'manage_policies');
+        $manual = $knowledge->restore($brokerage, $version, $user);
+
+        return back()->with('success', __('virtualBroker.broker.restored', ['version' => (string) $manual->version]));
+    }
+
+    /** Deletes a version of the manual not in use (S23.16). */
+    public function removeManual(string $version, #[CurrentUser] User $user, VirtualBroker $broker, PolicyKnowledge $knowledge, BrokerageStaff $staff): RedirectResponse
+    {
+        $brokerage = $broker->brokerageOfBroker($user);
+        $staff->allow($user, $brokerage, 'manage_policies');
+        $knowledge->remove($brokerage, $version, $user);
+
+        return back()->with('success', __('virtualBroker.broker.versionRemoved'));
+    }
+
+    /** Downloads a version of the manual (S23.16). */
+    public function downloadManual(string $version, #[CurrentUser] User $user, VirtualBroker $broker, PolicyKnowledge $knowledge, BrokerageStaff $staff): RedirectResponse
+    {
+        $brokerage = $broker->brokerageOfBroker($user);
+        $staff->allow($user, $brokerage, 'manage_policies');
+
+        return redirect()->away($knowledge->link($brokerage, $version));
+    }
+
     public function settings(VirtualBrokerSettingsRequest $request, #[CurrentUser] User $user, VirtualBroker $broker, BrokerageStaff $staff): RedirectResponse
     {
         $answerer = $request->integer('answerer_id');

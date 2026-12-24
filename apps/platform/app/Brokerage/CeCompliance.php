@@ -39,8 +39,8 @@ use Illuminate\Validation\ValidationException;
  *   "sponsor agents"; a team leader sees their team.
  *
  * @phpstan-type Context array{licences: array<int, Licence>, reminded: array<int, string>, assignments: array<int, list<array{course: string, due_on: string|null, done: bool}>>, teams: array<int, string>, completions: \Illuminate\Support\Collection<int, CeCompletion>}
- * @phpstan-type Row array{id: int, name: string, team: string|null, licence: string|null, status: 'done'|'on_track'|'due'|'behind'|'overdue'|'no_licence', due_on: string|null, days_left: int|null, hours_required: float, hours_done: float, hours_left: float, sae: bool, reminded_at: string|null, assignments: list<array{course: string, due_on: string|null, done: bool}>}
- * @phpstan-type Table array{brokerage: string, scope: 'brokerage'|'team', team: string|null, counts: array{agents: int, due: int, done: int}, rows: list<Row>, me: Row|null, courses: list<array{id: int, title: string, type: string, hours: string|null}>}
+ * @phpstan-type Row array{id: int, name: string, team: string|null, licence: string|null, status: 'done'|'on_track'|'due'|'behind'|'overdue'|'no_licence', due_on: string|null, days_left: int|null, hours_required: float, hours_done: float, hours_left: float, sae: bool, parts: list<array{title: string, hours: float, hours_done: float}>, reminded_at: string|null, assignments: list<array{course: string, due_on: string|null, done: bool}>}
+ * @phpstan-type Table array{brokerage: string, scope: 'brokerage'|'team', team: string|null, counts: array{agents: int, due: int, done: int, on_track: int}, rows: list<Row>, me: Row|null, courses: list<array{id: int, title: string, type: string, hours: string|null}>}
  */
 final readonly class CeCompliance
 {
@@ -79,7 +79,8 @@ final readonly class CeCompliance
 
         return [
             'brokerage' => $brokerage->name, 'scope' => $team === null ? 'brokerage' : 'team', 'team' => $team?->name,
-            'counts' => ['agents' => count($rows), 'due' => count(array_filter($rows, static fn (array $r): bool => in_array($r['status'], self::DUE, true))), 'done' => count(array_filter($rows, static fn (array $r): bool => $r['status'] === 'done'))],
+            'counts' => ['agents' => count($rows), 'due' => count(array_filter($rows, static fn (array $r): bool => in_array($r['status'], self::DUE, true))), 'done' => count(array_filter($rows, static fn (array $r): bool => $r['status'] === 'done')),
+                'on_track' => count(array_filter($rows, static fn (array $r): bool => $r['status'] === 'on_track'))],
             'rows' => $rows,
             // The broker's own CE, as the association sees it, shown above the agents (S23.15, B371).
             'me' => $agents->contains('id', $user->id) ? null : $this->mine($user, $brokerage, $today),
@@ -100,7 +101,7 @@ final readonly class CeCompliance
      * Remind all due agents in one action (the done-when): agents due, behind
      * or overdue who haven't been reminded this week. Returns how many.
      *
-     * @return array{sent: int, skipped: int, table: Table}
+     * @return array{sent: int, skipped: int, names: list<string>, table: Table}
      */
     public function remindDue(User $user, ?CarbonImmutable $today = null): array
     {
@@ -108,6 +109,7 @@ final readonly class CeCompliance
         [$brokerage, $team] = $this->place($user);
         $sent = 0;
         $skipped = 0;
+        $names = [];
 
         $agents = $this->oversight->agents($brokerage, $team);
         $context = $this->context($agents, $brokerage);
@@ -130,18 +132,19 @@ final readonly class CeCompliance
                 'organisation_id' => $brokerage->id, 'user_id' => $agent->id, 'sent_by' => $user->id, 'hours_left' => $row['hours_left'], 'due_on' => $row['due_on'], 'sent_at' => now(),
             ]));
             $sent++;
+            $names[] = (string) $agent->name;
         }
 
         $this->audit->record('ce.reminded', 'organisation', (string) $brokerage->id, ['sent' => $sent, 'skipped' => $skipped], $user, $brokerage->id);
 
-        return ['sent' => $sent, 'skipped' => $skipped, 'table' => $this->table($user, $today)];
+        return ['sent' => $sent, 'skipped' => $skipped, 'names' => $names, 'table' => $this->table($user, $today)];
     }
 
     /**
      * Assigns a course to agents (by id), or to everyone due.
      *
      * @param  list<int>|'due'  $agents
-     * @return array{assigned: int, table: Table}
+     * @return array{assigned: int, names: list<string>, table: Table}
      */
     public function assign(User $user, int $courseId, array|string $agents, ?string $dueOn, ?CarbonImmutable $today = null): array
     {
@@ -160,6 +163,7 @@ final readonly class CeCompliance
         }
 
         $assigned = 0;
+        $names = [];
 
         foreach ($targets as $agent) {
             $created = $this->tenancy->run($brokerage->id, static fn (): bool => DB::table('course_assignments')->insertOrIgnore([
@@ -170,12 +174,13 @@ final readonly class CeCompliance
             if ($created) {
                 $agent->notify(new CourseAssigned($course->title, $course->slug, $brokerage->name, $dueOn));
                 $assigned++;
+                $names[] = (string) $agent->name;
             }
         }
 
         $this->audit->record('ce.course_assigned', 'course', (string) $course->id, ['agents' => $targets->keys()->values()->all(), 'due_on' => $dueOn], $user, $brokerage->id);
 
-        return ['assigned' => $assigned, 'table' => $this->table($user, $today)];
+        return ['assigned' => $assigned, 'names' => $names, 'table' => $this->table($user, $today)];
     }
 
     /**
@@ -265,6 +270,8 @@ final readonly class CeCompliance
             'due_on' => $ce['due_on'] ?? null, 'days_left' => $ce['days_left'] ?? null,
             'hours_required' => (float) ($ce['hours_required'] ?? 0), 'hours_done' => (float) ($ce['hours_done'] ?? 0), 'hours_left' => (float) ($ce['hours_left'] ?? 0),
             'sae' => (bool) ($ce['first_renewal'] ?? false),
+            // Hours by type (Legal Update, Contracts, electives…), as the renewal rules count them (S23.16).
+            'parts' => array_map(static fn (array $p): array => ['title' => $p['title'], 'hours' => (float) $p['hours'], 'hours_done' => (float) $p['hours_done']], $ce['parts'] ?? []),
             'reminded_at' => is_string($reminded) ? CarbonImmutable::parse($reminded)->toIso8601String() : null,
             'assignments' => $context['assignments'][$agent->id] ?? [],
         ];

@@ -46,7 +46,11 @@ export type SplitSheetRow = {
     brokerage: number;
     team: number;
     agent_share: number;
+    brokerage_percent: number;
+    team_percent: number;
+    agent_percent: number;
     status: string;
+    sent_at: string | null;
     signed_at: string | null;
     exported_at: string | null;
 };

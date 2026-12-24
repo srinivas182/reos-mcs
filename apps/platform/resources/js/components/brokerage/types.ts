@@ -105,7 +105,12 @@ export type BrokerageRule = {
 };
 
 export type PoliciesData = {
-    manual: { version: number; file_name: string; conflicts: number } | null;
+    manual: {
+        version: number;
+        file_name: string;
+        conflicts: number;
+        versions?: number;
+    } | null;
     advertising: {
         approval_new_agents: boolean;
         approval_all: boolean;
@@ -267,6 +272,7 @@ export type CeRow = {
     hours_done: number;
     hours_left: number;
     sae: boolean;
+    parts?: { title: string; hours: number; hours_done: number }[];
     reminded_at: string | null;
     assignments: { course: string; due_on: string | null; done: boolean }[];
 };
@@ -275,7 +281,7 @@ export type CeTable = {
     brokerage: string;
     scope: 'brokerage' | 'team';
     team: string | null;
-    counts: { agents: number; due: number; done: number };
+    counts: { agents: number; due: number; done: number; on_track?: number };
     rows: CeRow[];
     me?: CeRow | null;
     courses: {

@@ -37,6 +37,8 @@ export default function TeamRouting({
                     routes={{
                         agreement: agreement().url,
                         send: splits.store().url,
+                        cancel: (id) => splits.cancel(id).url,
+                        resend: (id) => splits.resend(id).url,
                     }}
                 />
             </div>

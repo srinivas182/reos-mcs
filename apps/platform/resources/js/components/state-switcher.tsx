@@ -46,11 +46,20 @@ export function StateSwitcher({ region, onSwitch }: Props) {
                 { preserveScroll: true },
             ));
 
-    if (options.length < 2 && soon.length === 0) {
+    // One live state: a plain chip, no menu (S23.16, Usha). A licensed state not live yet
+    // is named in its tooltip; the License page says the same.
+    if (options.length < 2) {
+        const note = soon
+            .map((state) => t('nav.stateSoon', { state: state.name }))
+            .join(' ');
+
         return (
             <span
                 className={`hidden sm:inline-flex ${chip}`}
-                aria-label={t('nav.state', { state: region.name })}
+                aria-label={[t('nav.state', { state: region.name }), note]
+                    .filter(Boolean)
+                    .join('. ')}
+                title={note || undefined}
             >
                 <Map aria-hidden className="size-4" />
                 {region.name}

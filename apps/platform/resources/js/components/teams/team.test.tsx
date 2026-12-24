@@ -60,21 +60,115 @@ describe('Teams (A17.3)', () => {
         );
     });
 
+    it('moves only that switch at once, says so, and moves it back if saving fails (S23.16)', async () => {
+        api.putJson.mockRejectedValueOnce(new Error('Too many changes'));
+        render(
+            <LeadRoutingPanel
+                board={okoyeRouting}
+                routes={{
+                    rules: '/team/routing',
+                    member: (id) => `/team/routing/members/${id}`,
+                    lead: '/team/leads',
+                }}
+            />,
+        );
+
+        const maria = screen.getByRole('switch', {
+            name: 'Maria Garcia in rotation',
+        });
+        await userEvent.click(maria);
+        expect(toast.error).toHaveBeenCalledWith('Too many changes');
+        expect(maria).toHaveAttribute('aria-checked', 'true');
+
+        api.putJson.mockResolvedValueOnce({
+            data: {
+                ...okoyeRouting,
+                members: okoyeRouting.members.map((m) =>
+                    m.id === 1 ? { ...m, active: false } : m,
+                ),
+            },
+        });
+        await userEvent.click(maria);
+        expect(toast.success).toHaveBeenCalledWith(
+            'Maria Garcia removed from the rotation',
+        );
+        expect(maria).toHaveAttribute('aria-checked', 'false');
+        expect(
+            screen.getByRole('switch', { name: 'Priya Shah in rotation' }),
+        ).toHaveAttribute('aria-checked', 'true');
+    });
+
     it("shows the agreement and each sheet's shares", () => {
         render(
             <SplitSheetsPanel
                 board={okoyeSplits}
-                routes={{ agreement: '/team/agreement', send: '/team/splits' }}
+                routes={{
+                    agreement: '/team/agreement',
+                    send: '/team/splits',
+                    cancel: (id) => `/team/splits/${id}/cancel`,
+                    resend: (id) => `/team/splits/${id}/resend`,
+                }}
             />,
         );
 
         expect(screen.getByText('The agent gets 50%')).toBeInTheDocument();
         expect(
             screen.getAllByText(
-                /Brokerage \$2,400 · team \$3,600 · agent \$6,000/,
+                /Brokerage \$2,400 \(20%\) · Team \$3,600 \(30%\) · Agent \$6,000 \(50%\)/,
             ),
         ).toHaveLength(2);
         expect(screen.getByText(/In QuickBooks/)).toBeInTheDocument();
+        expect(
+            screen.getByText(/Uses the saved agreement: Brokerage 20%/),
+        ).toBeInTheDocument();
+    });
+
+    it('sends a sheet with a message and the new row, and cancels one (S23.16)', async () => {
+        const fresh = {
+            ...priyaSheet,
+            id: '01936b7a-0000-7000-8000-000000009999',
+            property: '9 Elm St',
+        };
+
+        api.postJson.mockResolvedValueOnce({ data: { sheet: fresh } });
+        render(
+            <SplitSheetsPanel
+                board={okoyeSplits}
+                routes={{
+                    agreement: '/team/agreement',
+                    send: '/team/splits',
+                    cancel: (id) => `/team/splits/${id}/cancel`,
+                    resend: (id) => `/team/splits/${id}/resend`,
+                }}
+            />,
+        );
+
+        await userEvent.type(screen.getByLabelText('Property'), '9 Elm St');
+        await userEvent.type(
+            screen.getByLabelText('Closing date'),
+            '2026-12-25',
+        );
+        await userEvent.type(screen.getByLabelText(/Gross commission/), '120');
+        await userEvent.click(
+            screen.getByRole('button', { name: /Send for signature/ }),
+        );
+        expect(toast.success).toHaveBeenCalledWith(
+            'Sent to Priya Shah for signature',
+        );
+        expect(screen.getByText('9 Elm St')).toBeInTheDocument();
+
+        api.postJson.mockResolvedValueOnce({
+            data: { ...fresh, status: 'cancelled' },
+        });
+        await userEvent.click(
+            screen.getByRole('button', {
+                name: 'Cancel request for Priya Shah: 9 Elm St',
+            }),
+        );
+        expect(api.postJson).toHaveBeenLastCalledWith(
+            `/team/splits/${fresh.id}/cancel`,
+        );
+        expect(screen.getByText('Canceled')).toBeInTheDocument();
     });
 
     it('claims a lead and signs a sheet', async () => {

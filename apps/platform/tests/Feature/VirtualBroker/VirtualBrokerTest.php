@@ -73,6 +73,18 @@ describe('the virtual broker (A12.1)', function () {
 
         $this->get('/organisation/virtual-broker')->assertInertia(fn (Assert $page) => $page->component('organisation/virtual-broker')
             ->where('broker.manual.version', 2)->has('broker.versions', 2)->where('broker.conflicts', []));
+
+        // A wrong upload: version 1 comes back with its conflict, and version 2 can then be deleted (S23.16).
+        $first = PolicyManual::query()->where('version', 1)->sole();
+        $second = PolicyManual::query()->where('version', 2)->sole();
+        $this->delete("/organisation/virtual-broker/manual/{$second->uuid}")->assertSessionHasErrors('version');
+        $this->post("/organisation/virtual-broker/manual/{$first->uuid}/restore")->assertRedirect()->assertSessionHasNoErrors();
+        $this->get('/organisation/virtual-broker')->assertInertia(fn (Assert $page) => $page->where('broker.manual.version', 1)->has('broker.conflicts', 1));
+        $this->delete("/organisation/virtual-broker/manual/{$second->uuid}")->assertRedirect()->assertSessionHasNoErrors();
+        expect(PolicyManual::query()->pluck('version')->all())->toBe([1])
+            ->and(PolicyPassage::query()->where('policy_manual_id', $second->id)->exists())->toBeFalse();
+        $this->get("/organisation/virtual-broker/manual/{$first->uuid}/download")->assertRedirect();
+        $this->actingAs($this->james)->post("/organisation/virtual-broker/manual/{$first->uuid}/restore")->assertForbidden();
     });
 
     it('answers from the manual with its page and heading, free and without bothering the broker', function () {
@@ -158,8 +170,10 @@ describe('the virtual broker (A12.1)', function () {
         $this->actingAs($this->linda)->put('/organisation/virtual-broker/settings', ['answerer_id' => $this->james->id, 'reply_hours' => 2])->assertSessionHasErrors('answerer_id');
         $this->put('/organisation/virtual-broker/settings', ['answerer_id' => $dana->id, 'reply_hours' => 2])->assertSessionHasNoErrors();
 
-        $q = askBroker($this, 'Can I pay a referral fee to my cousin?');
-        expect($q['due_at'])->toBe('2026-11-24T17:00:00+00:00');
+        $q = askBroker($this, "Can I pay a referral fee to my cousin? She isn't licensed.");
+        expect($q['due_at'])->toBe('2026-11-24T17:00:00+00:00')
+            // The draft answers first, then gives the rule (S23.16).
+            ->and($q['answer'])->toStartWith('No. ');
         Notification::assertSentTo($dana, PolicyQuestionEscalated::class);
         Notification::assertNotSentTo($this->linda, PolicyQuestionEscalated::class);
         $this->getJson('/api/v1/virtual-broker')->assertOk()->assertJsonPath('data.reply_hours', 2)->assertJsonPath('data.manual', false);

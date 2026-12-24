@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { postJson } from '@/lib/content';
 import { cn } from '@/lib/utils';
-import type { CeStatus, CeTable, SponsorshipBoard } from './types';
+import type { CeRow, CeStatus, CeTable, SponsorshipBoard } from './types';
 
 const card = 'space-y-4 rounded-reos-lg border border-border bg-card p-5';
 const select =
@@ -36,12 +36,19 @@ function useDate() {
         ).toLocaleDateString(i18n.language, { dateStyle: 'medium' });
 }
 
-function StatusChip({ status }: { status: CeStatus }) {
+function StatusChip({
+    status,
+    row,
+}: {
+    status: CeStatus;
+    row?: Pick<CeRow, 'days_left' | 'hours_left'>;
+}) {
     const { t } = useTranslation();
+    // Red for overdue only; behind and due are amber (S23.16, Usha suggestion).
     const tone =
-        status === 'overdue' || status === 'behind'
+        status === 'overdue'
             ? 'bg-reos-tone-danger-bg text-reos-tone-danger-fg'
-            : status === 'due'
+            : status === 'due' || status === 'behind'
               ? 'bg-reos-tone-warning-bg text-reos-tone-warning-fg'
               : status === 'done'
                 ? 'bg-reos-tone-success-bg text-reos-tone-success-fg'
@@ -55,9 +62,32 @@ function StatusChip({ status }: { status: CeStatus }) {
         no_licence: t('brokerage.ce.statuses.no_licence'),
     };
 
+    // Overdue says by how long; behind says why (S23.16).
+    const text =
+        status === 'overdue' && row?.days_left != null && row.days_left < 0
+            ? t('brokerage.ce.overdueBy', { count: -row.days_left })
+            : label[status];
+    const why =
+        status === 'behind' && row?.days_left != null
+            ? t('brokerage.ce.behindWhy', {
+                  hours: row.hours_left,
+                  count: row.days_left,
+              })
+            : undefined;
+
     return (
-        <span className={cn('rounded-full px-3 py-1 text-sm', tone)}>
-            {label[status]}
+        <span className="inline-flex flex-col gap-1">
+            <span
+                className={cn(
+                    'w-fit rounded-full px-3 py-1 text-sm font-medium',
+                    tone,
+                )}
+            >
+                {text}
+            </span>
+            {why ? (
+                <span className="text-sm text-muted-foreground">{why}</span>
+            ) : null}
         </span>
     );
 }
@@ -88,11 +118,16 @@ export function CeCompliance({
         <div className="space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="text-base text-muted-foreground">
-                    {t('brokerage.ce.counts', {
+                    {t('brokerage.ce.countsPlain', {
                         due: table.counts.due,
-                        agents: table.counts.agents,
                         done: table.counts.done,
+                        onTrack:
+                            table.counts.on_track ??
+                            table.rows.filter((r) => r.status === 'on_track')
+                                .length,
+                        agents: table.counts.agents,
                     })}
+                    {table.me ? ` ${t('brokerage.ce.notCounted')}` : ''}
                 </p>
                 <Button
                     type="button"
@@ -103,6 +138,7 @@ export function CeCompliance({
                             data: {
                                 sent: number;
                                 skipped: number;
+                                names?: string[];
                                 table: CeTable;
                             };
                         }>(routes.remind)
@@ -110,11 +146,22 @@ export function CeCompliance({
                                 setTable(res.data.table);
                                 toast.success(
                                     [
-                                        res.data.sent > 0
+                                        res.data.sent > 0 &&
+                                        (res.data.names ?? []).length === 0
                                             ? t('brokerage.ce.reminded', {
                                                   count: res.data.sent,
                                               })
-                                            : t('brokerage.ce.remindedNone'),
+                                            : res.data.sent > 0
+                                              ? t(
+                                                    'brokerage.ce.remindedNames',
+                                                    {
+                                                        count: res.data.sent,
+                                                        names: (
+                                                            res.data.names ?? []
+                                                        ).join(', '),
+                                                    },
+                                                )
+                                              : t('brokerage.ce.remindedNone'),
                                         res.data.skipped > 0
                                             ? t('brokerage.ce.skipped', {
                                                   count: res.data.skipped,
@@ -125,12 +172,19 @@ export function CeCompliance({
                                         .join(' '),
                                 );
                             })
-                            .catch((err: unknown) => setErrors(errorsOf(err)))
+                            .catch((err: unknown) => {
+                                const found = errorsOf(err);
+
+                                setErrors(found);
+                                toast.error(Object.values(found)[0] ?? '');
+                            })
                             .finally(() => setBusy(false));
                     }}
                 >
                     <BellRing aria-hidden className="size-5" />
-                    {t('brokerage.ce.remindAll')}
+                    {t('brokerage.ce.remindCount', {
+                        count: table.counts.due,
+                    })}
                 </Button>
             </div>
 
@@ -196,10 +250,10 @@ export function CeCompliance({
                                         ) : null}
                                     </th>
                                     <td className="p-3">
-                                        <StatusChip status={r.status} />
+                                        <StatusChip status={r.status} row={r} />
                                         {r.sae ? (
-                                            <span className="text-sm text-muted-foreground">
-                                                {` · ${t('brokerage.ce.sae')}`}
+                                            <span className="block text-sm text-muted-foreground">
+                                                {t('brokerage.ce.saeLong')}
                                             </span>
                                         ) : null}
                                     </td>
@@ -213,6 +267,24 @@ export function CeCompliance({
                                                   left: r.hours_left,
                                                   required: r.hours_required,
                                               })}
+                                        {/* Hours by type (S23.16, Usha D4.1). */}
+                                        {r.status !== 'no_licence' &&
+                                        (r.parts ?? []).length > 0 ? (
+                                            <ul className="mt-1 space-y-0.5 text-sm text-muted-foreground">
+                                                {(r.parts ?? []).map((p) => (
+                                                    <li key={p.title}>
+                                                        {t(
+                                                            'brokerage.ce.part',
+                                                            {
+                                                                title: p.title,
+                                                                done: p.hours_done,
+                                                                hours: p.hours,
+                                                            },
+                                                        )}
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        ) : null}
                                     </td>
                                     <td className="p-3">
                                         {r.assignments.length === 0
@@ -263,7 +335,11 @@ export function CeCompliance({
                             setBusy(true);
                             setErrors({});
                             postJson<{
-                                data: { assigned: number; table: CeTable };
+                                data: {
+                                    assigned: number;
+                                    names?: string[];
+                                    table: CeTable;
+                                };
                             }>(routes.assign, {
                                 course_id: Number(course),
                                 ...(who === 'due'
@@ -274,9 +350,28 @@ export function CeCompliance({
                                 .then((res) => {
                                     setTable(res.data.table);
                                     toast.success(
-                                        t('brokerage.ce.assign.assigned', {
-                                            count: res.data.assigned,
-                                        }),
+                                        res.data.assigned > 0 &&
+                                            (res.data.names ?? []).length === 0
+                                            ? t(
+                                                  'brokerage.ce.assign.assigned',
+                                                  {
+                                                      count: res.data.assigned,
+                                                  },
+                                              )
+                                            : res.data.assigned > 0
+                                              ? t(
+                                                    'brokerage.ce.assign.assignedNames',
+                                                    {
+                                                        count: res.data
+                                                            .assigned,
+                                                        names: (
+                                                            res.data.names ?? []
+                                                        ).join(', '),
+                                                    },
+                                                )
+                                              : t(
+                                                    'brokerage.ce.assign.already',
+                                                ),
                                     );
                                 })
                                 .catch((err: unknown) =>

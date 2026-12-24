@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { MessageSquare, Trophy, Users, Video } from 'lucide-react';
+import { MessageSquare, Trash2, Trophy, Users, Video } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { EmptyState } from '@/components/empty-state';
@@ -190,11 +190,14 @@ export function ChallengeList({
     busy = false,
     onJoin,
     onLeave,
+    onRemove,
 }: {
     challenges: ChallengeRow[];
     busy?: boolean;
     onJoin?: (c: ChallengeRow) => void;
     onLeave?: (c: ChallengeRow) => void;
+    /** The broker removes a challenge, with Undo (S23.16). */
+    onRemove?: (c: ChallengeRow) => void;
 }) {
     const { t, i18n } = useTranslation();
     const day = (d: string) =>
@@ -254,6 +257,19 @@ export function ChallengeList({
                                     {t('pods.challenges.join')}
                                 </Button>
                             )
+                        ) : null}
+                        {onRemove ? (
+                            <Button
+                                variant="outline"
+                                disabled={busy}
+                                aria-label={t('pods.challenges.removeNamed', {
+                                    title: c.title,
+                                })}
+                                onClick={() => onRemove(c)}
+                            >
+                                <Trash2 aria-hidden />
+                                {t('pods.challenges.remove')}
+                            </Button>
                         ) : null}
                     </div>
                     <div className="grid gap-4 md:grid-cols-2">

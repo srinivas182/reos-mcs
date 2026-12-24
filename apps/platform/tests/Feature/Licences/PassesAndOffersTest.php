@@ -96,7 +96,7 @@ describe('broker offers (A10.3b: screen 17, decision 5)', function () {
         expect(app(Consents::class)->allows($this->ana, ConsentPurpose::Recruiting))->toBeTrue();
 
         $this->actingAs($this->linda)->get('/recruiting')->assertInertia(fn (Assert $page) => $page
-            ->where('candidates.0.first_name', 'Ana')->where('candidates.0.city', 'Katy')->where('candidates.0.stage', 'studying')->where('candidates.0.offer', null)
+            ->where('candidates.0.first_name', 'Ana R.')->where('candidates.0.city', 'Katy')->where('candidates.0.stage', 'studying')->where('candidates.0.offer', null)
             ->missing('candidates.0.email'));
 
         $terms = ['office_city' => 'Houston', 'split_percent' => 70, 'monthly_fee_cents' => 9900, 'fees' => '$500 a year E&O', 'training' => 'Weekly contract classes', 'mentoring' => true, 'message' => 'We would love to have you.'];
@@ -118,8 +118,9 @@ describe('broker offers (A10.3b: screen 17, decision 5)', function () {
             && str_contains((string) $n->inbox($this->linda)['body'], 'ana@example.com') && str_contains((string) $n->inbox($this->linda)['body'], '+17135550123'));
         $this->postJson("/api/v1/licence-journey/offers/{$offers[0]['id']}/decline")->assertOk()->assertJsonCount(1, 'data.offers');
 
-        $this->actingAs($this->linda)->get('/recruiting')->assertInertia(fn (Assert $page) => $page->where('candidates.0.offer.contact.email', 'ana@example.com'));
-        $this->actingAs($this->gary)->get('/recruiting')->assertInertia(fn (Assert $page) => $page->where('candidates.0.offer.status', 'declined')->where('candidates.0.offer.contact', null));
+        // The full name once accepted; first name and initial otherwise (S23.16).
+        $this->actingAs($this->linda)->get('/recruiting')->assertInertia(fn (Assert $page) => $page->where('candidates.0.offer.contact.email', 'ana@example.com')->where('candidates.0.first_name', (string) $this->ana->name));
+        $this->actingAs($this->gary)->get('/recruiting')->assertInertia(fn (Assert $page) => $page->where('candidates.0.offer.status', 'declined')->where('candidates.0.offer.contact', null)->where('candidates.0.first_name', 'Ana R.'));
         $this->actingAs($this->linda)->post("/recruiting/offers/{$offers[1]['id']}/withdraw")->assertSessionHasErrors('offer');
     });
 

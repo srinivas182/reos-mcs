@@ -90,7 +90,7 @@ final class TeamController extends Controller
     /**
      * My team leads and split sheets (agent).
      *
-     * @response array{offered: list<array{id: string, source: string, name: string, language: string|null, status: string, how: string|null, agent: string|null, claim_by: string|null, created_at: string, auto_reply: string|null}>, splits: list<array{id: string, agent: string, property: string, closing_on: string, lead_source: string|null, gross: int, brokerage: int, team: int, agent_share: int, status: string, signed_at: string|null, exported_at: string|null}>}
+     * @response array{offered: list<array{id: string, source: string, name: string, language: string|null, status: string, how: string|null, agent: string|null, claim_by: string|null, created_at: string, auto_reply: string|null}>, splits: list<array{id: string, agent: string, property: string, closing_on: string, lead_source: string|null, gross: int, brokerage: int, team: int, agent_share: int, brokerage_percent: int, team_percent: int, agent_percent: int, status: string, sent_at: string|null, signed_at: string|null, exported_at: string|null}>}
      */
     public function mine(TeamActionRequest $request, #[CurrentUser] User $user, LeadRouting $routing, SplitSheets $splits): JsonResponse
     {
@@ -100,7 +100,7 @@ final class TeamController extends Controller
     /**
      * Split sheets and the team agreement (team leader).
      *
-     * @response array{data: array{team: string, agreement: array{brokerage_percent: int, team_percent: int, agent_percent: int}, sheets: list<array{id: string, agent: string, property: string, closing_on: string, lead_source: string|null, gross: int, brokerage: int, team: int, agent_share: int, status: string, signed_at: string|null, exported_at: string|null}>, agents: list<array{id: int, name: string}>}}
+     * @response array{data: array{team: string, agreement: array{brokerage_percent: int, team_percent: int, agent_percent: int}, sheets: list<array{id: string, agent: string, property: string, closing_on: string, lead_source: string|null, gross: int, brokerage: int, team: int, agent_share: int, brokerage_percent: int, team_percent: int, agent_percent: int, status: string, sent_at: string|null, signed_at: string|null, exported_at: string|null}>, agents: list<array{id: int, name: string}>}}
      */
     public function splits(#[CurrentUser] User $user, SplitSheets $splits): JsonResponse
     {
@@ -122,13 +122,35 @@ final class TeamController extends Controller
      *
      * @status 201
      *
-     * @response array{data: array{id: string, status: string}}
+     * @response array{data: array{id: string, status: string, sheet: array{id: string, agent: string, property: string, closing_on: string, lead_source: string|null, gross: int, brokerage: int, team: int, agent_share: int, brokerage_percent: int, team_percent: int, agent_percent: int, status: string, sent_at: string|null, signed_at: string|null, exported_at: string|null}}}
      */
     public function sendSplit(SplitSheetRequest $request, #[CurrentUser] User $user, SplitSheets $splits): JsonResponse
     {
         $sheet = $splits->create($user, $request->integer('agent_id'), $request->string('property')->toString(), $request->string('closing_on')->toString(), $request->integer('gross_cents'), $request->filled('lead_source') ? $request->string('lead_source')->toString() : null);
 
-        return response()->json(['data' => ['id' => $sheet->uuid, 'status' => $sheet->status]], 201);
+        return response()->json(['data' => ['id' => $sheet->uuid, 'status' => $sheet->status, 'sheet' => $splits->row($sheet)]], 201);
+    }
+
+    /**
+     * Cancel a split sheet the agent hasn't signed (team leader).
+     *
+     * A signed sheet stays as the record.
+     *
+     * @response array{data: array{id: string, agent: string, property: string, closing_on: string, lead_source: string|null, gross: int, brokerage: int, team: int, agent_share: int, brokerage_percent: int, team_percent: int, agent_percent: int, status: string, sent_at: string|null, signed_at: string|null, exported_at: string|null}}
+     */
+    public function cancelSplit(string $sheet, #[CurrentUser] User $user, SplitSheets $splits): JsonResponse
+    {
+        return response()->json(['data' => $splits->row($splits->cancel($user, $sheet))]);
+    }
+
+    /**
+     * Send the agent the signing request again (team leader).
+     *
+     * @response array{data: array{id: string, agent: string, property: string, closing_on: string, lead_source: string|null, gross: int, brokerage: int, team: int, agent_share: int, brokerage_percent: int, team_percent: int, agent_percent: int, status: string, sent_at: string|null, signed_at: string|null, exported_at: string|null}}
+     */
+    public function resendSplit(string $sheet, #[CurrentUser] User $user, SplitSheets $splits): JsonResponse
+    {
+        return response()->json(['data' => $splits->row($splits->resend($user, $sheet))]);
     }
 
     /**

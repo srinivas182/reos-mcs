@@ -1042,9 +1042,10 @@ export function MyAssociationPanel({
     routes: MineRoutes;
     onChanged: () => void;
 }) {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const when = useWhen();
     const ce = useCeNote();
+    const day = useDay();
     const priceLine = usePriceLine();
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -1100,161 +1101,313 @@ export function MyAssociationPanel({
             <InputError message={error ?? undefined} />
             {associations.map((a) => (
                 <div key={a.id} className="space-y-6">
-                    <p className="text-body text-muted-foreground">
-                        {a.name} ·{' '}
-                        {t('associations.mine.nrds', { id: a.nrds_id })}
-                    </p>
+                    {/* Membership at a glance (S23.16, Usha suggestion). */}
                     <section
-                        className="space-y-4"
-                        aria-label={t('associations.mine.events')}
+                        aria-label={a.name}
+                        className="flex flex-wrap items-center gap-4 rounded-reos-lg border border-border bg-card p-5"
                     >
-                        <h2 className="text-lg font-semibold">
-                            {t('associations.mine.events')}
-                        </h2>
-                        {a.events.length === 0 ? (
+                        <span
+                            aria-hidden
+                            className="flex size-14 items-center justify-center rounded-reos-md bg-reos-tone-info-bg text-lg font-semibold text-reos-tone-info-fg"
+                        >
+                            {a.name
+                                .replace(/[^\p{L} ]/gu, '')
+                                .split(/\s+/)
+                                .filter(Boolean)
+                                .slice(0, 2)
+                                .map((w) => w[0])
+                                .join('')
+                                .toUpperCase()}
+                        </span>
+                        <div className="min-w-0 flex-1">
+                            <p className="text-lg font-semibold">{a.name}</p>
                             <p className="text-body text-muted-foreground">
-                                {t('associations.mine.noEvents')}
+                                {t('associations.mine.nrds', { id: a.nrds_id })}
                             </p>
-                        ) : null}
-                        <ul className="space-y-4">
-                            {a.events.map((e) => {
-                                return (
-                                    <li key={e.id} className={card}>
-                                        <div>
-                                            <p className="flex flex-wrap items-center gap-2 text-lg font-semibold">
-                                                {e.title}
-                                                {/* Online or In person at a glance (S23.15, Usha suggestion). */}
-                                                <span className="rounded-reos-pill bg-muted px-2.5 py-0.5 text-sm font-medium">
-                                                    {t(
-                                                        `associations.events.formats.${e.format}`,
-                                                        {
-                                                            defaultValue:
-                                                                e.format,
-                                                        },
+                        </div>
+                        <dl className="flex flex-wrap gap-6">
+                            {[
+                                [
+                                    t('associations.mine.statUpcoming'),
+                                    a.events.length,
+                                ],
+                                [
+                                    t('associations.mine.statGoing'),
+                                    a.events.filter((e) => e.mine === 'going')
+                                        .length,
+                                ],
+                                [
+                                    t('associations.mine.statPrograms'),
+                                    a.programs.filter(
+                                        (p) => p.mine === 'enrolled',
+                                    ).length,
+                                ],
+                            ].map(([label, value]) => (
+                                <div key={String(label)}>
+                                    <dt className="text-sm text-muted-foreground">
+                                        {label}
+                                    </dt>
+                                    <dd className="text-2xl font-semibold">
+                                        {value}
+                                    </dd>
+                                </div>
+                            ))}
+                        </dl>
+                    </section>
+                    <div className="grid gap-8 xl:grid-cols-3">
+                        <section
+                            className="space-y-4 xl:col-span-2"
+                            aria-label={t('associations.mine.events')}
+                        >
+                            <h2 className="text-lg font-semibold">
+                                {t('associations.mine.events')}
+                            </h2>
+                            {a.events.length === 0 ? (
+                                <p className="text-body text-muted-foreground">
+                                    {t('associations.mine.noEvents')}
+                                </p>
+                            ) : null}
+                            <ul className="space-y-4">
+                                {a.events.map((e) => {
+                                    const start = new Date(e.starts_at);
+
+                                    return (
+                                        <li
+                                            key={e.id}
+                                            className="flex gap-4 rounded-reos-lg border border-border bg-card p-5"
+                                        >
+                                            {/* A calendar tile for the date. */}
+                                            <div
+                                                aria-hidden
+                                                className="flex w-16 shrink-0 flex-col items-center self-start overflow-hidden rounded-reos-md border border-border text-center"
+                                            >
+                                                <span className="w-full bg-primary py-1 text-sm font-medium text-primary-foreground">
+                                                    {start.toLocaleDateString(
+                                                        i18n.language,
+                                                        { month: 'short' },
                                                     )}
                                                 </span>
-                                            </p>
-                                            <p className="text-body text-muted-foreground">
-                                                {when(e.starts_at, e.minutes)}
-                                                {e.place ? (
-                                                    <>
-                                                        {' · '}
-                                                        {/* The address opens a map in a new tab. */}
-                                                        <a
-                                                            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.place)}`}
-                                                            target="_blank"
-                                                            rel="noreferrer"
-                                                            className="text-primary underline underline-offset-4"
-                                                            aria-label={t(
-                                                                'associations.events.mapFor',
+                                                <span className="pt-1 text-2xl leading-none font-semibold">
+                                                    {start.getDate()}
+                                                </span>
+                                                <span className="pb-1 text-sm text-muted-foreground">
+                                                    {start.toLocaleDateString(
+                                                        i18n.language,
+                                                        { weekday: 'short' },
+                                                    )}
+                                                </span>
+                                            </div>
+                                            <div className="min-w-0 flex-1 space-y-3">
+                                                <div>
+                                                    <p className="text-lg font-semibold">
+                                                        {e.title}
+                                                    </p>
+                                                    <div className="mt-1 flex flex-wrap gap-2">
+                                                        {/* Online or In person at a glance (S23.15, Usha suggestion). */}
+                                                        <span className="rounded-reos-pill bg-muted px-2.5 py-0.5 text-sm font-medium">
+                                                            {t(
+                                                                `associations.events.formats.${e.format}`,
                                                                 {
-                                                                    place: e.place,
+                                                                    defaultValue:
+                                                                        e.format,
                                                                 },
                                                             )}
-                                                        >
-                                                            {e.place}
-                                                        </a>
-                                                    </>
+                                                        </span>
+                                                        {e.ce ? (
+                                                            <span className="rounded-reos-pill bg-reos-tone-success-bg px-2.5 py-0.5 text-sm font-medium text-reos-tone-success-fg">
+                                                                {t(
+                                                                    'associations.mine.ceChip',
+                                                                    {
+                                                                        count: e
+                                                                            .ce
+                                                                            .hours,
+                                                                    },
+                                                                )}
+                                                            </span>
+                                                        ) : null}
+                                                        {e.mine === 'going' ? (
+                                                            <span className="rounded-reos-pill bg-reos-tone-info-bg px-2.5 py-0.5 text-sm font-medium text-reos-tone-info-fg">
+                                                                {t(
+                                                                    'associations.mine.goingChip',
+                                                                )}
+                                                            </span>
+                                                        ) : null}
+                                                    </div>
+                                                    <p className="mt-2 text-body text-muted-foreground">
+                                                        {when(
+                                                            e.starts_at,
+                                                            e.minutes,
+                                                        )}
+                                                        {e.place ? (
+                                                            <>
+                                                                {' · '}
+                                                                {/* The address opens a map in a new tab. */}
+                                                                <a
+                                                                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.place)}`}
+                                                                    target="_blank"
+                                                                    rel="noreferrer"
+                                                                    className="text-primary underline underline-offset-4"
+                                                                    aria-label={t(
+                                                                        'associations.events.mapFor',
+                                                                        {
+                                                                            place: e.place,
+                                                                        },
+                                                                    )}
+                                                                >
+                                                                    {e.place}
+                                                                </a>
+                                                            </>
+                                                        ) : null}
+                                                    </p>
+                                                </div>
+                                                <p className="text-body">
+                                                    {ce(e)}
+                                                </p>
+                                                {priceLine(e) ? (
+                                                    <p className="text-body">
+                                                        {priceLine(e)}
+                                                    </p>
                                                 ) : null}
-                                            </p>
-                                        </div>
-                                        <p className="text-body font-medium">
-                                            {ce(e)}
+                                                <EventSignUp
+                                                    event={e}
+                                                    busy={busy}
+                                                    onRegister={() =>
+                                                        registerFor(e.id)
+                                                    }
+                                                    onCancel={() =>
+                                                        void run(
+                                                            () =>
+                                                                deleteJson(
+                                                                    routes.register(
+                                                                        e.id,
+                                                                    ),
+                                                                ).then(
+                                                                    () =>
+                                                                        undefined,
+                                                                ),
+                                                            t(
+                                                                'associations.mine.unregistered',
+                                                            ),
+                                                        )
+                                                    }
+                                                    onPay={(url) =>
+                                                        window.location.assign(
+                                                            url,
+                                                        )
+                                                    }
+                                                />
+                                            </div>
+                                        </li>
+                                    );
+                                })}
+                            </ul>
+                        </section>
+                        <section
+                            className="space-y-4"
+                            aria-label={t('associations.mine.programs')}
+                        >
+                            <h2 className="text-lg font-semibold">
+                                {t('associations.mine.programs')}
+                            </h2>
+                            {a.programs.length === 0 ? (
+                                <p className="text-body text-muted-foreground">
+                                    {t('associations.mine.noPrograms')}
+                                </p>
+                            ) : null}
+                            <ul className="grid gap-4">
+                                {a.programs.map((p) => (
+                                    <li key={p.id} className={card}>
+                                        <p className="text-lg font-semibold">
+                                            {p.title}
                                         </p>
-                                        {priceLine(e) ? (
-                                            <p className="text-body">
-                                                {priceLine(e)}
+                                        {p.starts_on || p.ends_on ? (
+                                            <p className="text-sm text-muted-foreground">
+                                                {[
+                                                    p.starts_on
+                                                        ? t(
+                                                              'associations.programs.startsOn',
+                                                              {
+                                                                  date: day(
+                                                                      p.starts_on,
+                                                                  ),
+                                                              },
+                                                          )
+                                                        : null,
+                                                    p.ends_on
+                                                        ? t(
+                                                              'associations.programs.endsOn',
+                                                              {
+                                                                  date: day(
+                                                                      p.ends_on,
+                                                                  ),
+                                                              },
+                                                          )
+                                                        : null,
+                                                ]
+                                                    .filter(Boolean)
+                                                    .join(' · ')}
                                             </p>
                                         ) : null}
-                                        <EventSignUp
-                                            event={e}
-                                            busy={busy}
-                                            onRegister={() => registerFor(e.id)}
-                                            onCancel={() =>
-                                                void run(
-                                                    () =>
-                                                        deleteJson(
-                                                            routes.register(
-                                                                e.id,
+                                        {p.about ? (
+                                            <p className="text-body">
+                                                {p.about}
+                                            </p>
+                                        ) : null}
+                                        {p.mine === 'completed' ? (
+                                            <p className="font-medium">
+                                                {t(
+                                                    'associations.mine.completed',
+                                                )}
+                                            </p>
+                                        ) : p.mine === 'enrolled' ? (
+                                            <Button
+                                                variant="outline"
+                                                disabled={busy}
+                                                onClick={() =>
+                                                    void run(
+                                                        () =>
+                                                            deleteJson(
+                                                                routes.enrol(
+                                                                    p.id,
+                                                                ),
+                                                            ).then(
+                                                                () => undefined,
                                                             ),
-                                                        ).then(() => undefined),
-                                                    t(
-                                                        'associations.mine.unregistered',
-                                                    ),
-                                                )
-                                            }
-                                            onPay={(url) =>
-                                                window.location.assign(url)
-                                            }
-                                        />
+                                                        t(
+                                                            'associations.mine.left',
+                                                        ),
+                                                    )
+                                                }
+                                            >
+                                                {t('associations.mine.leave')}
+                                            </Button>
+                                        ) : (
+                                            <Button
+                                                disabled={busy}
+                                                onClick={() =>
+                                                    void run(
+                                                        () =>
+                                                            postJson(
+                                                                routes.enrol(
+                                                                    p.id,
+                                                                ),
+                                                            ).then(
+                                                                () => undefined,
+                                                            ),
+                                                        t(
+                                                            'associations.mine.enrolled',
+                                                        ),
+                                                    )
+                                                }
+                                            >
+                                                {t('associations.mine.enrol')}
+                                            </Button>
+                                        )}
                                     </li>
-                                );
-                            })}
-                        </ul>
-                    </section>
-                    <section
-                        className="space-y-4"
-                        aria-label={t('associations.mine.programs')}
-                    >
-                        <h2 className="text-lg font-semibold">
-                            {t('associations.mine.programs')}
-                        </h2>
-                        {a.programs.length === 0 ? (
-                            <p className="text-body text-muted-foreground">
-                                {t('associations.mine.noPrograms')}
-                            </p>
-                        ) : null}
-                        <ul className="grid gap-4 lg:grid-cols-2">
-                            {a.programs.map((p) => (
-                                <li key={p.id} className={card}>
-                                    <p className="text-lg font-semibold">
-                                        {p.title}
-                                    </p>
-                                    {p.about ? (
-                                        <p className="text-body">{p.about}</p>
-                                    ) : null}
-                                    {p.mine === 'completed' ? (
-                                        <p className="font-medium">
-                                            {t('associations.mine.completed')}
-                                        </p>
-                                    ) : p.mine === 'enrolled' ? (
-                                        <Button
-                                            variant="outline"
-                                            disabled={busy}
-                                            onClick={() =>
-                                                void run(
-                                                    () =>
-                                                        deleteJson(
-                                                            routes.enrol(p.id),
-                                                        ).then(() => undefined),
-                                                    t('associations.mine.left'),
-                                                )
-                                            }
-                                        >
-                                            {t('associations.mine.leave')}
-                                        </Button>
-                                    ) : (
-                                        <Button
-                                            disabled={busy}
-                                            onClick={() =>
-                                                void run(
-                                                    () =>
-                                                        postJson(
-                                                            routes.enrol(p.id),
-                                                        ).then(() => undefined),
-                                                    t(
-                                                        'associations.mine.enrolled',
-                                                    ),
-                                                )
-                                            }
-                                        >
-                                            {t('associations.mine.enrol')}
-                                        </Button>
-                                    )}
-                                </li>
-                            ))}
-                        </ul>
-                    </section>
+                                ))}
+                            </ul>
+                        </section>
+                    </div>
                 </div>
             ))}
         </div>

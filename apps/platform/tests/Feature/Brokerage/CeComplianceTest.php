@@ -62,10 +62,13 @@ describe('CE compliance (A16.2)', function () {
             ->and($rows['James Miller']['hours_left'])->toBeGreaterThan(0)
             ->and($rows['Priya Shah'])->toMatchArray(['status' => 'behind', 'sae' => true, 'team' => 'Okoye Team'])
             ->and($rows['Dana Brooks']['status'])->toBe('on_track')
-            ->and($table['counts'])->toMatchArray(['agents' => 3, 'due' => 2]);
+            ->and($table['counts'])->toMatchArray(['agents' => 3, 'due' => 2, 'on_track' => 1])
+            // Hours by type, as the renewal rules count them (S23.16).
+            ->and($rows['James Miller']['parts'])->not->toBeEmpty()
+            ->and(array_sum(array_column($rows['James Miller']['parts'], 'hours')))->toEqual($rows['James Miller']['hours_required']);
 
         $sent = $this->postJson('/api/v1/organisation/ce/remind')->assertOk()->json('data');
-        expect($sent)->toMatchArray(['sent' => 2, 'skipped' => 0]);
+        expect($sent)->toMatchArray(['sent' => 2, 'skipped' => 0])->and($sent['names'])->toEqualCanonicalizing(['James Miller', 'Priya Shah']);
         Notification::assertSentTo($this->james, CeBrokerReminder::class, fn (CeBrokerReminder $n) => $n->broker === 'Linda Park' && ! $n->sae);
         Notification::assertSentTo($this->priya, CeBrokerReminder::class, fn (CeBrokerReminder $n) => $n->sae);
         Notification::assertNotSentTo($this->dana, CeBrokerReminder::class);

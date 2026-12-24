@@ -71,11 +71,22 @@ final readonly class BrokerageChallenges
 
         $rows = [];
 
-        foreach (BrokerageChallenge::query()->where('organisation_id', $brokerage->id)->where('ends_on', '>=', $now->subDays(14)->toDateString())->with('entries.user')->orderBy('ends_on')->get() as $challenge) {
+        foreach (BrokerageChallenge::query()->where('organisation_id', $brokerage->id)->whereNull('removed_at')->where('ends_on', '>=', $now->subDays(14)->toDateString())->with('entries.user')->orderBy('ends_on')->get() as $challenge) {
             $rows[] = $this->row($challenge, $viewer, $now);
         }
 
         return $rows;
+    }
+
+    /** The broker removes a challenge (S23.16); Undo restores it. Audited. */
+    public function remove(User $broker, string $uuid, bool $restore = false): BrokerageChallenge
+    {
+        $brokerage = $this->directory->brokerageOf($broker, Role::Broker) ?? throw new NotFoundHttpException;
+        $challenge = BrokerageChallenge::query()->where('organisation_id', $brokerage->id)->where('uuid', $uuid)->firstOrFail();
+        $challenge->forceFill(['removed_at' => $restore ? null : now()])->save();
+        $this->audit->record($restore ? 'challenge.restored' : 'challenge.removed', 'brokerage_challenge', $challenge->uuid, ['title' => $challenge->title], $broker, $brokerage->id);
+
+        return $challenge;
     }
 
     /** Joins a challenge (opt-in); the baseline is the same length of time just before. */
@@ -134,7 +145,7 @@ final readonly class BrokerageChallenges
     {
         $brokerage = $this->directory->brokerageOf($agent) ?? throw new NotFoundHttpException;
 
-        return BrokerageChallenge::query()->where('organisation_id', $brokerage->id)->where('uuid', $uuid)->firstOrFail();
+        return BrokerageChallenge::query()->where('organisation_id', $brokerage->id)->whereNull('removed_at')->where('uuid', $uuid)->firstOrFail();
     }
 
     private static function number(float $value): float|int
