@@ -1,9 +1,12 @@
 import {
     BookOpen,
+    Download,
     FileUp,
     Gavel,
     MessageSquareQuote,
+    RotateCcw,
     Trash2,
+    TriangleAlert,
 } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -24,12 +27,20 @@ import type { BrokerVirtualBroker } from './types';
 export function PolicyKnowledge({
     data,
     onUpload,
+    onRestoreVersion = () => undefined,
+    onRemoveVersion = () => undefined,
+    downloadUrl = () => '#',
     onRemoveFaq,
     onSaveSettings,
     busy = false,
 }: {
     data: BrokerVirtualBroker;
     onUpload: (file: File) => void;
+    /** Make an older version the one in use (S23.16). */
+    onRestoreVersion?: (id: string) => void;
+    /** Delete a version not in use (S23.16). */
+    onRemoveVersion?: (id: string) => void;
+    downloadUrl?: (id: string) => string;
     onRemoveFaq: (id: number) => void;
     onSaveSettings: (answererId: number | null, replyHours: number) => void;
     busy?: boolean;
@@ -42,6 +53,9 @@ export function PolicyKnowledge({
             : String(data.settings.answerer_id),
     );
     const [hours, setHours] = useState(String(data.settings.reply_hours));
+    // A new file replaces the manual in use only after the broker confirms (S23.16, Usha bug 9).
+    const [pending, setPending] = useState<File | null>(null);
+    const [deleting, setDeleting] = useState<string | null>(null);
     const date = (value: string | null) =>
         value
             ? new Intl.DateTimeFormat(i18n.language, {
@@ -81,7 +95,11 @@ export function PolicyKnowledge({
                         aria-label={t('virtualBroker.broker.upload')}
                         onChange={(e) => {
                             const chosen = e.target.files?.[0];
-                            if (chosen) onUpload(chosen);
+                            if (chosen && manual) {
+                                setPending(chosen);
+                            } else if (chosen) {
+                                onUpload(chosen);
+                            }
                             e.target.value = '';
                         }}
                     />
@@ -97,6 +115,49 @@ export function PolicyKnowledge({
                             : t('virtualBroker.broker.upload')}
                     </Button>
                 </div>
+                {pending && manual ? (
+                    <div
+                        role="alert"
+                        className="space-y-3 rounded-reos-md border border-border bg-reos-tone-warning-bg p-4 text-reos-tone-warning-fg"
+                    >
+                        <p className="font-medium">
+                            {t('virtualBroker.broker.confirmReplace', {
+                                file: pending.name,
+                                version: manual.version,
+                            })}
+                        </p>
+                        <div className="flex flex-wrap gap-2">
+                            <Button
+                                type="button"
+                                disabled={busy}
+                                onClick={() => {
+                                    onUpload(pending);
+                                    setPending(null);
+                                }}
+                            >
+                                {t('virtualBroker.broker.confirmReplaceYes')}
+                            </Button>
+                            <Button
+                                type="button"
+                                variant="outline"
+                                onClick={() => setPending(null)}
+                            >
+                                {t('virtualBroker.broker.confirmReplaceNo')}
+                            </Button>
+                        </div>
+                    </div>
+                ) : null}
+                {manual && manual.passages < 5 ? (
+                    <p className="flex gap-2 rounded-reos-md bg-reos-tone-warning-bg p-3 text-base text-reos-tone-warning-fg">
+                        <TriangleAlert
+                            aria-hidden
+                            className="mt-0.5 size-5 shrink-0"
+                        />
+                        {t('virtualBroker.broker.fewPassages', {
+                            count: manual.passages,
+                        })}
+                    </p>
+                ) : null}
                 {manual ? (
                     <>
                         <div
@@ -109,32 +170,122 @@ export function PolicyKnowledge({
                                 </Badge>
                             ))}
                         </div>
-                        {data.versions.length > 1 ? (
-                            <details className="text-base">
-                                <summary className="min-h-12 cursor-pointer py-3 font-medium">
-                                    {t('virtualBroker.broker.versions', {
-                                        count: data.versions.length,
-                                    })}
-                                </summary>
-                                <ul className="space-y-1 text-muted-foreground">
-                                    {data.versions.map((v) => (
-                                        <li key={v.id}>
-                                            {t(
-                                                'virtualBroker.broker.versionLine',
-                                                {
-                                                    version: v.version,
-                                                    file: v.file_name,
-                                                    date: date(v.uploaded_at),
-                                                },
-                                            )}
-                                            {v.current
-                                                ? ` · ${t('virtualBroker.broker.current')}`
-                                                : ''}
-                                        </li>
-                                    ))}
-                                </ul>
-                            </details>
-                        ) : null}
+                        {/* Every version opens, can be restored, and one not in use can be deleted (S23.16, Usha bugs 7, 8). */}
+                        <div className="space-y-2">
+                            <h3 className="font-medium">
+                                {t('virtualBroker.broker.versions', {
+                                    count: data.versions.length,
+                                })}
+                            </h3>
+                            <ul className="divide-y divide-border">
+                                {data.versions.map((v) => (
+                                    <li
+                                        key={v.id}
+                                        className="flex flex-wrap items-center justify-between gap-2 py-2"
+                                    >
+                                        <span className="flex flex-wrap items-center gap-2">
+                                            <a
+                                                href={downloadUrl(v.id)}
+                                                className="inline-flex min-h-12 items-center gap-2 text-base text-primary underline underline-offset-4"
+                                            >
+                                                <Download
+                                                    aria-hidden
+                                                    className="size-4"
+                                                />
+                                                {t(
+                                                    'virtualBroker.broker.versionLine',
+                                                    {
+                                                        version: v.version,
+                                                        file: v.file_name,
+                                                        date: date(
+                                                            v.uploaded_at,
+                                                        ),
+                                                    },
+                                                )}
+                                                <span className="sr-only">
+                                                    {` (${t('virtualBroker.broker.download')})`}
+                                                </span>
+                                            </a>
+                                            {v.current ? (
+                                                <Badge variant="secondary">
+                                                    {t(
+                                                        'virtualBroker.broker.current',
+                                                    )}
+                                                </Badge>
+                                            ) : null}
+                                        </span>
+                                        {v.current ? null : (
+                                            <span className="flex flex-wrap gap-2">
+                                                <Button
+                                                    type="button"
+                                                    size="sm"
+                                                    variant="outline"
+                                                    disabled={busy}
+                                                    aria-label={t(
+                                                        'virtualBroker.broker.restoreVersion',
+                                                        { version: v.version },
+                                                    )}
+                                                    onClick={() =>
+                                                        onRestoreVersion(v.id)
+                                                    }
+                                                >
+                                                    <RotateCcw aria-hidden />
+                                                    {t(
+                                                        'virtualBroker.broker.restore',
+                                                    )}
+                                                </Button>
+                                                <Button
+                                                    type="button"
+                                                    size="sm"
+                                                    variant={
+                                                        deleting === v.id
+                                                            ? 'destructive'
+                                                            : 'outline'
+                                                    }
+                                                    disabled={busy}
+                                                    aria-label={
+                                                        deleting === v.id
+                                                            ? t(
+                                                                  'virtualBroker.broker.confirmDelete',
+                                                                  {
+                                                                      version:
+                                                                          v.version,
+                                                                  },
+                                                              )
+                                                            : t(
+                                                                  'virtualBroker.broker.deleteVersion',
+                                                                  {
+                                                                      version:
+                                                                          v.version,
+                                                                  },
+                                                              )
+                                                    }
+                                                    onClick={() => {
+                                                        if (deleting === v.id) {
+                                                            setDeleting(null);
+                                                            onRemoveVersion(
+                                                                v.id,
+                                                            );
+                                                        } else {
+                                                            setDeleting(v.id);
+                                                        }
+                                                    }}
+                                                >
+                                                    <Trash2 aria-hidden />
+                                                    {deleting === v.id
+                                                        ? t(
+                                                              'virtualBroker.broker.confirmDeleteShort',
+                                                          )
+                                                        : t(
+                                                              'virtualBroker.broker.delete',
+                                                          )}
+                                                </Button>
+                                            </span>
+                                        )}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
                     </>
                 ) : (
                     <EmptyState

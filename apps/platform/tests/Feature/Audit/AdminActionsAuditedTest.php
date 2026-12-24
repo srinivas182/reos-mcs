@@ -31,6 +31,7 @@ use App\Models\AgentFeedback;
 use App\Models\AgentPage;
 use App\Models\AssociationProgramEnrolment;
 use App\Models\AuditEvent;
+use App\Models\BrokerageChallenge;
 use App\Models\BrokerOffer;
 use App\Models\BrokerQuestion;
 use App\Models\CandidateSponsorship;
@@ -53,6 +54,7 @@ use App\Models\MessageReport;
 use App\Models\Order;
 use App\Models\Organisation;
 use App\Models\PointsCampaign;
+use App\Models\PolicyManual;
 use App\Models\PolicyPassage;
 use App\Models\PrivacyRequest;
 use App\Models\ProblemReport;
@@ -881,6 +883,33 @@ function adminActions(): array
 
             return auditCase($linda, 'POST', '/organisation/challenges', ['title' => 'Posts this week', 'metric' => 'posts', 'starts_on' => now()->toDateString(), 'ends_on' => now()->addDays(6)->toDateString()], tenant: $lone->id);
         },
+        // Broker: removing a challenge, and Undo (S23.16).
+        'organisation.challenges.destroy' => function () {
+            [$lone, $linda] = auditBrokerage();
+            $challenge = auditChallenge($lone, $linda);
+
+            return auditCase($linda, 'DELETE', "/organisation/challenges/{$challenge->uuid}", tenant: $lone->id);
+        },
+        'organisation.challenges.restore' => function () {
+            [$lone, $linda] = auditBrokerage();
+            $challenge = auditChallenge($lone, $linda);
+            $challenge->forceFill(['removed_at' => now()])->save();
+
+            return auditCase($linda, 'POST', "/organisation/challenges/{$challenge->uuid}/restore", tenant: $lone->id);
+        },
+        // Broker: the manual's versions, restore and delete (S23.16).
+        'organisation.virtual-broker.manual.restore' => function () {
+            [$lone, $linda] = auditBrokerage();
+            [$old] = auditManualVersions($lone, $linda);
+
+            return auditCase($linda, 'POST', "/organisation/virtual-broker/manual/{$old->uuid}/restore", tenant: $lone->id);
+        },
+        'organisation.virtual-broker.manual.destroy' => function () {
+            [$lone, $linda] = auditBrokerage();
+            [$old] = auditManualVersions($lone, $linda);
+
+            return auditCase($linda, 'DELETE', "/organisation/virtual-broker/manual/{$old->uuid}", tenant: $lone->id);
+        },
         // Broker: the virtual broker (A12.1, screen 34).
         'organisation.virtual-broker.manual' => function () {
             [$lone, $linda] = auditBrokerage();
@@ -1517,3 +1546,25 @@ const CHANGES = [
     'gateways.update', 'gateways.pause', 'gateways.resume', 'plans.splits', 'tenants.pool.fund', 'tenants.points-statements.paid', 'school.settings.instructors.share', 'gateways.refund-policy', 'provider-categories.update', 'ai.update',
     'features.rollout', 'features.kill', 'features.restore', 'releases.store', 'people.consents.update', 'compliance.reports.resolve',
 ];
+
+/** A challenge at Lone Star (S23.16). */
+function auditChallenge(Organisation $lone, User $linda): BrokerageChallenge
+{
+    return BrokerageChallenge::query()->create(['uuid' => (string) Str::uuid7(), 'organisation_id' => $lone->id, 'title' => 'Posts this week', 'metric' => 'posts',
+        'starts_on' => now()->toDateString(), 'ends_on' => now()->addDays(6)->toDateString(), 'created_by' => $linda->id]);
+}
+
+/**
+ * Two versions of Lone Star's manual: the first replaced, the second in use (S23.16).
+ *
+ * @return array{0: PolicyManual, 1: PolicyManual}
+ */
+function auditManualVersions(Organisation $lone, User $linda): array
+{
+    Storage::fake(config()->string('reos.content.disk'));
+    $knowledge = app(PolicyKnowledge::class);
+    $old = $knowledge->upload($lone, UploadedFile::fake()->createWithContent('manual.txt', "# Advertising\nEvery ad shows the brokerage name."), $linda);
+    $new = $knowledge->upload($lone, UploadedFile::fake()->createWithContent('manual-2.txt', "# Advertising\nEvery ad shows the brokerage name and phone."), $linda);
+
+    return [$old->fresh() ?? $old, $new];
+}

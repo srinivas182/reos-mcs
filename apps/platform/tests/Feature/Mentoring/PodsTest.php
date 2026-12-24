@@ -138,6 +138,15 @@ describe('pod and challenges on the web (A13.2)', function () {
         $this->get('/pod')->assertInertia(fn (Assert $page) => $page->where('challenges.0.entrants', 0));
         // Agents can't open the broker's page.
         $this->get('/organisation/challenges')->assertForbidden();
+        $this->delete("/organisation/challenges/{$id}")->assertForbidden();
+
+        // The broker removes it, and Undo brings it back (S23.16).
+        $this->actingAs($this->linda)->delete("/organisation/challenges/{$id}")->assertRedirect();
+        $this->get('/organisation/challenges')->assertInertia(fn (Assert $page) => $page->has('challenges', 0));
+        $this->actingAs($agents[0])->post("/brokerage-challenges/{$id}/join")->assertNotFound();
+        $this->actingAs($this->linda)->post("/organisation/challenges/{$id}/restore")->assertRedirect();
+        $this->get('/organisation/challenges')->assertInertia(fn (Assert $page) => $page->has('challenges', 1));
+        expect(AuditEvent::query()->whereIn('action', ['challenge.removed', 'challenge.restored'])->count())->toBe(2);
     });
 });
 

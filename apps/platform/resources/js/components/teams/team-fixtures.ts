@@ -87,7 +87,11 @@ export const priyaSheet: SplitSheetRow = {
     brokerage: 240000,
     team: 360000,
     agent_share: 600000,
+    brokerage_percent: 20,
+    team_percent: 30,
+    agent_percent: 50,
     status: 'sent',
+    sent_at: '2026-11-18T15:00:00Z',
     signed_at: null,
     exported_at: null,
 };

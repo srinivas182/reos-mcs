@@ -10309,12 +10309,16 @@
                                                         },
                                                         "done": {
                                                             "type": "integer"
+                                                        },
+                                                        "on_track": {
+                                                            "type": "integer"
                                                         }
                                                     },
                                                     "required": [
                                                         "agents",
                                                         "due",
-                                                        "done"
+                                                        "done",
+                                                        "on_track"
                                                     ]
                                                 },
                                                 "rows": {
@@ -10375,6 +10379,28 @@
                                                             "sae": {
                                                                 "type": "boolean"
                                                             },
+                                                            "parts": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "object",
+                                                                    "properties": {
+                                                                        "title": {
+                                                                            "type": "string"
+                                                                        },
+                                                                        "hours": {
+                                                                            "type": "number"
+                                                                        },
+                                                                        "hours_done": {
+                                                                            "type": "number"
+                                                                        }
+                                                                    },
+                                                                    "required": [
+                                                                        "title",
+                                                                        "hours",
+                                                                        "hours_done"
+                                                                    ]
+                                                                }
+                                                            },
                                                             "reminded_at": {
                                                                 "type": [
                                                                     "string",
@@ -10419,6 +10445,7 @@
                                                             "hours_done",
                                                             "hours_left",
                                                             "sae",
+                                                            "parts",
                                                             "reminded_at",
                                                             "assignments"
                                                         ]
@@ -10483,6 +10510,28 @@
                                                         "sae": {
                                                             "type": "boolean"
                                                         },
+                                                        "parts": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "title": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "hours": {
+                                                                        "type": "number"
+                                                                    },
+                                                                    "hours_done": {
+                                                                        "type": "number"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "title",
+                                                                    "hours",
+                                                                    "hours_done"
+                                                                ]
+                                                            }
+                                                        },
                                                         "reminded_at": {
                                                             "type": [
                                                                 "string",
@@ -10527,6 +10576,7 @@
                                                         "hours_done",
                                                         "hours_left",
                                                         "sae",
+                                                        "parts",
                                                         "reminded_at",
                                                         "assignments"
                                                     ]
@@ -10610,6 +10660,12 @@
                                                 "skipped": {
                                                     "type": "integer"
                                                 },
+                                                "names": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    }
+                                                },
                                                 "table": {
                                                     "type": "object",
                                                     "properties": {
@@ -10640,12 +10696,16 @@
                                                                 },
                                                                 "done": {
                                                                     "type": "integer"
+                                                                },
+                                                                "on_track": {
+                                                                    "type": "integer"
                                                                 }
                                                             },
                                                             "required": [
                                                                 "agents",
                                                                 "due",
-                                                                "done"
+                                                                "done",
+                                                                "on_track"
                                                             ]
                                                         },
                                                         "rows": {
@@ -10706,6 +10766,28 @@
                                                                     "sae": {
                                                                         "type": "boolean"
                                                                     },
+                                                                    "parts": {
+                                                                        "type": "array",
+                                                                        "items": {
+                                                                            "type": "object",
+                                                                            "properties": {
+                                                                                "title": {
+                                                                                    "type": "string"
+                                                                                },
+                                                                                "hours": {
+                                                                                    "type": "number"
+                                                                                },
+                                                                                "hours_done": {
+                                                                                    "type": "number"
+                                                                                }
+                                                                            },
+                                                                            "required": [
+                                                                                "title",
+                                                                                "hours",
+                                                                                "hours_done"
+                                                                            ]
+                                                                        }
+                                                                    },
                                                                     "reminded_at": {
                                                                         "type": [
                                                                             "string",
@@ -10750,6 +10832,7 @@
                                                                     "hours_done",
                                                                     "hours_left",
                                                                     "sae",
+                                                                    "parts",
                                                                     "reminded_at",
                                                                     "assignments"
                                                                 ]
@@ -10814,6 +10897,28 @@
                                                                 "sae": {
                                                                     "type": "boolean"
                                                                 },
+                                                                "parts": {
+                                                                    "type": "array",
+                                                                    "items": {
+                                                                        "type": "object",
+                                                                        "properties": {
+                                                                            "title": {
+                                                                                "type": "string"
+                                                                            },
+                                                                            "hours": {
+                                                                                "type": "number"
+                                                                            },
+                                                                            "hours_done": {
+                                                                                "type": "number"
+                                                                            }
+                                                                        },
+                                                                        "required": [
+                                                                            "title",
+                                                                            "hours",
+                                                                            "hours_done"
+                                                                        ]
+                                                                    }
+                                                                },
                                                                 "reminded_at": {
                                                                     "type": [
                                                                         "string",
@@ -10858,6 +10963,7 @@
                                                                 "hours_done",
                                                                 "hours_left",
                                                                 "sae",
+                                                                "parts",
                                                                 "reminded_at",
                                                                 "assignments"
                                                             ]
@@ -10906,6 +11012,7 @@
                                             "required": [
                                                 "sent",
                                                 "skipped",
+                                                "names",
                                                 "table"
                                             ]
                                         }
@@ -10977,6 +11084,12 @@
                                                 "assigned": {
                                                     "type": "integer"
                                                 },
+                                                "names": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    }
+                                                },
                                                 "table": {
                                                     "type": "object",
                                                     "properties": {
@@ -11007,12 +11120,16 @@
                                                                 },
                                                                 "done": {
                                                                     "type": "integer"
+                                                                },
+                                                                "on_track": {
+                                                                    "type": "integer"
                                                                 }
                                                             },
                                                             "required": [
                                                                 "agents",
                                                                 "due",
-                                                                "done"
+                                                                "done",
+                                                                "on_track"
                                                             ]
                                                         },
                                                         "rows": {
@@ -11073,6 +11190,28 @@
                                                                     "sae": {
                                                                         "type": "boolean"
                                                                     },
+                                                                    "parts": {
+                                                                        "type": "array",
+                                                                        "items": {
+                                                                            "type": "object",
+                                                                            "properties": {
+                                                                                "title": {
+                                                                                    "type": "string"
+                                                                                },
+                                                                                "hours": {
+                                                                                    "type": "number"
+                                                                                },
+                                                                                "hours_done": {
+                                                                                    "type": "number"
+                                                                                }
+                                                                            },
+                                                                            "required": [
+                                                                                "title",
+                                                                                "hours",
+                                                                                "hours_done"
+                                                                            ]
+                                                                        }
+                                                                    },
                                                                     "reminded_at": {
                                                                         "type": [
                                                                             "string",
@@ -11117,6 +11256,7 @@
                                                                     "hours_done",
                                                                     "hours_left",
                                                                     "sae",
+                                                                    "parts",
                                                                     "reminded_at",
                                                                     "assignments"
                                                                 ]
@@ -11181,6 +11321,28 @@
                                                                 "sae": {
                                                                     "type": "boolean"
                                                                 },
+                                                                "parts": {
+                                                                    "type": "array",
+                                                                    "items": {
+                                                                        "type": "object",
+                                                                        "properties": {
+                                                                            "title": {
+                                                                                "type": "string"
+                                                                            },
+                                                                            "hours": {
+                                                                                "type": "number"
+                                                                            },
+                                                                            "hours_done": {
+                                                                                "type": "number"
+                                                                            }
+                                                                        },
+                                                                        "required": [
+                                                                            "title",
+                                                                            "hours",
+                                                                            "hours_done"
+                                                                        ]
+                                                                    }
+                                                                },
                                                                 "reminded_at": {
                                                                     "type": [
                                                                         "string",
@@ -11225,6 +11387,7 @@
                                                                 "hours_done",
                                                                 "hours_left",
                                                                 "sae",
+                                                                "parts",
                                                                 "reminded_at",
                                                                 "assignments"
                                                             ]
@@ -11272,6 +11435,7 @@
                                             },
                                             "required": [
                                                 "assigned",
+                                                "names",
                                                 "table"
                                             ]
                                         }
@@ -53394,12 +53558,16 @@
                                                         },
                                                         "conflicts": {
                                                             "type": "integer"
+                                                        },
+                                                        "versions": {
+                                                            "type": "integer"
                                                         }
                                                     },
                                                     "required": [
                                                         "version",
                                                         "file_name",
-                                                        "conflicts"
+                                                        "conflicts",
+                                                        "versions"
                                                     ]
                                                 },
                                                 "advertising": {
@@ -81989,8 +82157,23 @@
                                                     "agent_share": {
                                                         "type": "integer"
                                                     },
+                                                    "brokerage_percent": {
+                                                        "type": "integer"
+                                                    },
+                                                    "team_percent": {
+                                                        "type": "integer"
+                                                    },
+                                                    "agent_percent": {
+                                                        "type": "integer"
+                                                    },
                                                     "status": {
                                                         "type": "string"
+                                                    },
+                                                    "sent_at": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
                                                     },
                                                     "signed_at": {
                                                         "type": [
@@ -82015,7 +82198,11 @@
                                                     "brokerage",
                                                     "team",
                                                     "agent_share",
+                                                    "brokerage_percent",
+                                                    "team_percent",
+                                                    "agent_percent",
                                                     "status",
+                                                    "sent_at",
                                                     "signed_at",
                                                     "exported_at"
                                                 ]
@@ -82114,8 +82301,23 @@
                                                             "agent_share": {
                                                                 "type": "integer"
                                                             },
+                                                            "brokerage_percent": {
+                                                                "type": "integer"
+                                                            },
+                                                            "team_percent": {
+                                                                "type": "integer"
+                                                            },
+                                                            "agent_percent": {
+                                                                "type": "integer"
+                                                            },
                                                             "status": {
                                                                 "type": "string"
+                                                            },
+                                                            "sent_at": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
                                                             },
                                                             "signed_at": {
                                                                 "type": [
@@ -82140,7 +82342,11 @@
                                                             "brokerage",
                                                             "team",
                                                             "agent_share",
+                                                            "brokerage_percent",
+                                                            "team_percent",
+                                                            "agent_percent",
                                                             "status",
+                                                            "sent_at",
                                                             "signed_at",
                                                             "exported_at"
                                                         ]
@@ -82217,11 +82423,95 @@
                                                 },
                                                 "status": {
                                                     "type": "string"
+                                                },
+                                                "sheet": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "id": {
+                                                            "type": "string"
+                                                        },
+                                                        "agent": {
+                                                            "type": "string"
+                                                        },
+                                                        "property": {
+                                                            "type": "string"
+                                                        },
+                                                        "closing_on": {
+                                                            "type": "string"
+                                                        },
+                                                        "lead_source": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "gross": {
+                                                            "type": "integer"
+                                                        },
+                                                        "brokerage": {
+                                                            "type": "integer"
+                                                        },
+                                                        "team": {
+                                                            "type": "integer"
+                                                        },
+                                                        "agent_share": {
+                                                            "type": "integer"
+                                                        },
+                                                        "brokerage_percent": {
+                                                            "type": "integer"
+                                                        },
+                                                        "team_percent": {
+                                                            "type": "integer"
+                                                        },
+                                                        "agent_percent": {
+                                                            "type": "integer"
+                                                        },
+                                                        "status": {
+                                                            "type": "string"
+                                                        },
+                                                        "sent_at": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "signed_at": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "exported_at": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "id",
+                                                        "agent",
+                                                        "property",
+                                                        "closing_on",
+                                                        "lead_source",
+                                                        "gross",
+                                                        "brokerage",
+                                                        "team",
+                                                        "agent_share",
+                                                        "brokerage_percent",
+                                                        "team_percent",
+                                                        "agent_percent",
+                                                        "status",
+                                                        "sent_at",
+                                                        "signed_at",
+                                                        "exported_at"
+                                                    ]
                                                 }
                                             },
                                             "required": [
                                                 "id",
-                                                "status"
+                                                "status",
+                                                "sheet"
                                             ]
                                         }
                                     },
@@ -82336,6 +82626,289 @@
                     },
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/team/splits/{sheet}/cancel": {
+            "post": {
+                "operationId": "team.splits.cancel",
+                "description": "A signed sheet stays as the record.",
+                "summary": "Cancel a split sheet the agent hasn't signed (team leader)",
+                "tags": [
+                    "Team"
+                ],
+                "parameters": [
+                    {
+                        "name": "sheet",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "string"
+                                                },
+                                                "agent": {
+                                                    "type": "string"
+                                                },
+                                                "property": {
+                                                    "type": "string"
+                                                },
+                                                "closing_on": {
+                                                    "type": "string"
+                                                },
+                                                "lead_source": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "gross": {
+                                                    "type": "integer"
+                                                },
+                                                "brokerage": {
+                                                    "type": "integer"
+                                                },
+                                                "team": {
+                                                    "type": "integer"
+                                                },
+                                                "agent_share": {
+                                                    "type": "integer"
+                                                },
+                                                "brokerage_percent": {
+                                                    "type": "integer"
+                                                },
+                                                "team_percent": {
+                                                    "type": "integer"
+                                                },
+                                                "agent_percent": {
+                                                    "type": "integer"
+                                                },
+                                                "status": {
+                                                    "type": "string"
+                                                },
+                                                "sent_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "signed_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "exported_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "id",
+                                                "agent",
+                                                "property",
+                                                "closing_on",
+                                                "lead_source",
+                                                "gross",
+                                                "brokerage",
+                                                "team",
+                                                "agent_share",
+                                                "brokerage_percent",
+                                                "team_percent",
+                                                "agent_percent",
+                                                "status",
+                                                "sent_at",
+                                                "signed_at",
+                                                "exported_at"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/team/splits/{sheet}/resend": {
+            "post": {
+                "operationId": "team.splits.resend",
+                "summary": "Send the agent the signing request again (team leader)",
+                "tags": [
+                    "Team"
+                ],
+                "parameters": [
+                    {
+                        "name": "sheet",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "string"
+                                                },
+                                                "agent": {
+                                                    "type": "string"
+                                                },
+                                                "property": {
+                                                    "type": "string"
+                                                },
+                                                "closing_on": {
+                                                    "type": "string"
+                                                },
+                                                "lead_source": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "gross": {
+                                                    "type": "integer"
+                                                },
+                                                "brokerage": {
+                                                    "type": "integer"
+                                                },
+                                                "team": {
+                                                    "type": "integer"
+                                                },
+                                                "agent_share": {
+                                                    "type": "integer"
+                                                },
+                                                "brokerage_percent": {
+                                                    "type": "integer"
+                                                },
+                                                "team_percent": {
+                                                    "type": "integer"
+                                                },
+                                                "agent_percent": {
+                                                    "type": "integer"
+                                                },
+                                                "status": {
+                                                    "type": "string"
+                                                },
+                                                "sent_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "signed_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "exported_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "id",
+                                                "agent",
+                                                "property",
+                                                "closing_on",
+                                                "lead_source",
+                                                "gross",
+                                                "brokerage",
+                                                "team",
+                                                "agent_share",
+                                                "brokerage_percent",
+                                                "team_percent",
+                                                "agent_percent",
+                                                "status",
+                                                "sent_at",
+                                                "signed_at",
+                                                "exported_at"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
                     }
                 }
             }

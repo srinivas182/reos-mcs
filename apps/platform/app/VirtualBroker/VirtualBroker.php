@@ -367,7 +367,26 @@ final readonly class VirtualBroker
             array_unshift($parts, self::line('virtualBroker.sim.trecWins', [], $language));
         }
 
+        // A direct first line where the question has a plain yes or no (S23.16, Usha bug 13).
+        $direct = self::direct($question);
+
+        if ($direct !== null) {
+            array_unshift($parts, self::line("virtualBroker.sim.direct.{$direct}", [], $language));
+        }
+
         return [implode("\n\n", $parts), $confidence, $used, false, 'simulator'];
+    }
+
+    /** The plain answer to questions TREC's rules settle outright, for the simulated draft. */
+    private static function direct(string $question): ?string
+    {
+        $q = mb_strtolower($question);
+        $unlicensed = preg_match("/\b(unlicen[cs]ed|not licen[cs]ed|isn't licen[cs]ed|isn’t licen[cs]ed|no licen[cs]e|sin licencia|no tiene licencia)\b/u", $q) === 1;
+
+        return match (true) {
+            $unlicensed && preg_match('/\b(referral|finder|comisi[oó]n|commission|pay|fee|pagar|pago)\b/u', $q) === 1 => 'unlicensedPay',
+            default => null,
+        };
     }
 
     /**

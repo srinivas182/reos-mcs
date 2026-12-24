@@ -848,3 +848,62 @@ All are in the existing shells.
 - **Super admin (web):** Platform overview, Features, Integrations, Platform health, Content and approvals, Beta fix list, Compliance and audit, Tenants.
 
 All are in the existing shells.
+
+## S23.16 QA round 9: 24 December (Usha, broker guide 3 and James)
+
+### As built
+- **Demo licenses (Usha 1, 3; B-5):**
+  - The nightly regulator import used the Simulator's small TREC file. It removed six cast agents' records and replaced Dana's license with another number and date.
+  - The Simulator now only adds records. It never removes or changes the demo's own, and Dana's line matches the cast (0677402, Aug 24, 2027).
+  - The Agents page and CE compliance now agree, and all 7 agents are sponsored on TREC.
+- **CE compliance (Usha 4–6):**
+  - Hours by type, as the renewal rules count them.
+  - Red is for overdue only, which reads "Overdue by N days". Behind is amber and says why ("8 hours left and 40 days to renewal").
+  - SAE is spelled out. The summary reads "2 need attention · 1 done · 4 on track (of 7 agents)", with a note that the broker's own CE isn't counted.
+  - The button reads "Remind 2 due agents". Reminding and assigning name the agents they reached; an assignment already made says so.
+- **Virtual broker and Policies (Usha 7–15):**
+  - Every manual version can be downloaded and made current. A version not in use can be deleted, with a confirm step.
+  - A new upload asks before it replaces the manual in use. Few passages show a warning to restore the previous one.
+  - The lost TREC conflict comes back when the earlier version is restored.
+  - The broker's list says "Asked for a broker" and marks overdue questions. The simulated draft answers "No." first for an unlicensed referral fee, and the AI is told to answer first.
+  - Policies links to the version history. Remove looks like a button.
+- **Compliance log (16):** Clear filters.
+- **Challenges (17):** Remove, with Undo (audited).
+- **Recruiting (18):** "Sofia R. · Katy", and the full name once the candidate accepts.
+- **Sponsored AI help (19):** says where credits come from, with Add credits to Brokerage settings.
+- **Rotation (20):** the switch moves at once for that agent only, says "Dev Patel removed from the rotation", and moves back with the error if saving fails.
+- **Split sheets (21–27):**
+  - Send is disabled while sending, adds the row at once and says "Sent to … for signature". Errors show.
+  - A second request for the same agent, property and closing date is refused while one is waiting.
+  - Send uses the saved agreement and says which; it waits until a changed agreement is saved.
+  - Each row has the shares with percentages. Cancel request and Resend work on unsigned sheets; a signed sheet stays.
+  - The list is a table (Agent, Property, Closing date, Gross, Splits, Status, Sent, Actions), 10 at a time with Show more.
+- **James:**
+  - My association has a membership card (counts), date tiles, CE and Registered chips, and programs beside events.
+  - The Texas chip is plain when there's one live state; a licensed state not live is named in its tooltip.
+
+### Explained
+- **Assigned and Reminded:** Remind reaches only agents due, behind or overdue (Omar and Marcus), and "Everyone due" assigns to them too. James, on track, shows "—" and "Not yet" unless he's chosen under "Agents I choose". Toasts now name who was reached.
+- **Rotation, all switched off after reload:** the demo is shared, so another tester signed in as Linda may have switched the others. Saving now confirms each change.
+
+### Tests
+- Pest:
+  - The Simulator import keeps the cast.
+  - CE hours by type, on track count and reminded names.
+  - Manual restore, delete and download.
+  - The direct draft line.
+  - Duplicate, cancel and resend split sheets.
+  - Challenge remove and restore.
+  - Recruiting names.
+  - Audit labels and admin routes.
+- Web:
+  - Rotation switch rollback.
+  - Split send, cancel and percentages.
+  - CE counts and remind.
+  - Virtual broker stories.
+
+### Journey screens
+- **Broker (web):** CE compliance, Virtual broker, Policies, Compliance log, Challenges, Recruiting, Team and routing.
+- **Agent (web):** My association, top bar state chip.
+
+All are in the existing shells.

@@ -47,7 +47,7 @@ export function BrokerReply({
                 <p className="text-sm text-muted-foreground">
                     {t('virtualBroker.broker.asked', { agent: question.agent })}
                     {question.reason
-                        ? ` · ${t(`virtualBroker.reasons.${question.reason}`)}`
+                        ? ` · ${t(`virtualBroker.reasonsBroker.${question.reason}`)}`
                         : ''}
                     {due
                         ? ` · ${t('virtualBroker.broker.replyBy', { time: due })}`

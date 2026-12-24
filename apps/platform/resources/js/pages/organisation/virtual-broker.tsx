@@ -11,6 +11,7 @@ import { QuestionList } from '@/components/virtual-broker/question-list';
 import type { BrokerVirtualBroker } from '@/components/virtual-broker/types';
 import { undoToast } from '@/lib/undo-toast';
 import { manual, reply, settings } from '@/routes/organisation/virtual-broker';
+import versions from '@/routes/organisation/virtual-broker/manual';
 import {
     destroy as removeFaq,
     restore as restoreFaq,
@@ -183,6 +184,15 @@ export default function BrokerVirtualBrokerPage({
                             { ...done, forceFormData: true },
                         );
                     }}
+                    onRestoreVersion={(id) => {
+                        setBusy(true);
+                        router.post(versions.restore(id).url, {}, done);
+                    }}
+                    onRemoveVersion={(id) => {
+                        setBusy(true);
+                        router.delete(versions.destroy(id).url, done);
+                    }}
+                    downloadUrl={(id) => versions.download(id).url}
                     onSaveSettings={(answererId, replyHours) => {
                         setBusy(true);
                         router.put(

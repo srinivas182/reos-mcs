@@ -94,4 +94,20 @@ describe('split sheets (A17.3)', function () {
         $this->postJson("/api/v1/team/splits/{$id}/question", ['text' => 'Again?'])->assertUnprocessable();
         expect(AuditEvent::query()->where('action', 'team.split_signed')->exists())->toBeTrue();
     });
+
+    it('refuses a second request for the same closing, and cancels or resends one not signed (S23.16)', function () {
+        $send = fn () => $this->actingAs($this->ada, 'sanctum')->postJson('/api/v1/team/splits', ['agent_id' => $this->priya->id, 'property' => 'Test', 'closing_on' => '2026-12-25', 'gross_cents' => 5000000]);
+        $sheet = $send()->assertCreated()->assertJsonPath('data.sheet.brokerage_percent', 20)->assertJsonPath('data.sheet.agent_percent', 50)->json('data.id');
+        $send()->assertUnprocessable()->assertJsonValidationErrors('property');
+        expect(SplitSheet::query()->count())->toBe(1);
+
+        $this->postJson("/api/v1/team/splits/{$sheet}/resend")->assertOk()->assertJsonPath('data.status', 'sent');
+        Notification::assertSentToTimes($this->priya, SplitSheetSent::class, 2);
+        $this->actingAs($this->tom, 'sanctum')->postJson("/api/v1/team/splits/{$sheet}/cancel")->assertNotFound();
+        $this->actingAs($this->ada, 'sanctum')->postJson("/api/v1/team/splits/{$sheet}/cancel")->assertOk()->assertJsonPath('data.status', 'cancelled');
+        $this->actingAs($this->priya, 'sanctum')->postJson("/api/v1/team/splits/{$sheet}/sign")->assertUnprocessable();
+
+        // Once canceled, the same closing can be sent again.
+        $send()->assertCreated();
+    });
 });

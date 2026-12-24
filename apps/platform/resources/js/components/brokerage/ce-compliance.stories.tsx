@@ -24,7 +24,7 @@ export const TwoBehind: Story = {
     play: async ({ canvasElement }) => {
         await expect(
             within(canvasElement).getByRole('button', {
-                name: 'Remind all due agents',
+                name: 'Remind 2 due agents',
             }),
         ).toBeEnabled();
     },

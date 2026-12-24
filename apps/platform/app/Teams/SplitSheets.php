@@ -27,7 +27,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  * Payments run through the brokerage's accounting tool (QuickBooks, B17.3).
  *
  * @phpstan-type Agreement array{brokerage_percent: int, team_percent: int, agent_percent: int}
- * @phpstan-type Sheet array{id: string, agent: string, property: string, closing_on: string, lead_source: string|null, gross: int, brokerage: int, team: int, agent_share: int, status: string, signed_at: string|null, exported_at: string|null}
+ * @phpstan-type Sheet array{id: string, agent: string, property: string, closing_on: string, lead_source: string|null, gross: int, brokerage: int, team: int, agent_share: int, brokerage_percent: int, team_percent: int, agent_percent: int, status: string, sent_at: string|null, signed_at: string|null, exported_at: string|null}
  */
 final readonly class SplitSheets
 {
@@ -83,6 +83,15 @@ final readonly class SplitSheets
     {
         $team = $this->routing->team($leader);
         $agent = $this->memberships->holdersIn(Role::Agent, $team)->firstWhere('id', $agentId) ?? throw new NotFoundHttpException;
+        // One request per agent, property and closing date at a time (S23.16): a second press,
+        // or the same closing sent again, would send the agent several sheets to sign.
+        $waiting = $this->tenancy->run($team->id, static fn (): bool => SplitSheet::query()->where('organisation_id', $team->id)->where('agent_id', $agent->id)
+            ->whereDate('closing_on', $closingOn)->whereRaw('lower(property) = ?', [mb_strtolower(trim($property))])->whereIn('status', ['sent', 'questioned'])->exists());
+
+        if ($waiting) {
+            throw ValidationException::withMessages(['property' => __('teams.splits.errors.duplicate')]);
+        }
+
         $a = self::agreement($team);
         $brokerage = intdiv($grossCents * $a['brokerage_percent'] + 50, 100);
         $teamShare = intdiv($grossCents * $a['team_percent'] + 50, 100);
@@ -94,6 +103,49 @@ final readonly class SplitSheets
         ]));
         $agent->notify(new SplitSheetSent($sheet, $team->name));
         $this->audit->record('team.split_sent', 'split_sheet', $sheet->uuid, ['agent_id' => $agent->id, 'gross_cents' => $grossCents], $leader, $team->id);
+
+        return $sheet;
+    }
+
+    /**
+     * The sheet as a list row.
+     *
+     * @return Sheet
+     */
+    public function row(SplitSheet $sheet): array
+    {
+        return $this->rows(static fn () => new Collection([$sheet->loadMissing('agent')]), $sheet->organisation_id)[0];
+    }
+
+    /** Cancels a request the agent hasn't signed (S23.16); a signed sheet stays as the record. */
+    public function cancel(User $leader, string $uuid): SplitSheet
+    {
+        $sheet = $this->led($leader, $uuid);
+
+        if ($sheet->status === 'signed') {
+            throw ValidationException::withMessages(['sheet' => __('teams.splits.errors.signedCancel')]);
+        }
+
+        if ($sheet->status !== 'cancelled') {
+            $this->tenancy->run($sheet->organisation_id, static fn () => $sheet->forceFill(['status' => 'cancelled'])->save());
+            $this->audit->record('team.split_cancelled', 'split_sheet', $sheet->uuid, ['agent_id' => $sheet->agent_id], $leader, $sheet->organisation_id);
+        }
+
+        return $sheet;
+    }
+
+    /** Sends the agent the signing request again (S23.16). */
+    public function resend(User $leader, string $uuid): SplitSheet
+    {
+        $sheet = $this->led($leader, $uuid);
+
+        if (! in_array($sheet->status, ['sent', 'questioned'], true)) {
+            throw ValidationException::withMessages(['sheet' => __('teams.splits.errors.notWaiting')]);
+        }
+
+        $team = $this->routing->team($leader);
+        $sheet->agent->notify(new SplitSheetSent($sheet, $team->name));
+        $this->audit->record('team.split_resent', 'split_sheet', $sheet->uuid, ['agent_id' => $sheet->agent_id], $leader, $sheet->organisation_id);
 
         return $sheet;
     }
@@ -110,6 +162,10 @@ final readonly class SplitSheets
 
         if ($sheet->status === 'signed') {
             return $sheet;
+        }
+
+        if ($sheet->status === 'cancelled') {
+            throw ValidationException::withMessages(['sheet' => __('teams.splits.errors.cancelled')]);
         }
 
         $this->tenancy->run($sheet->organisation_id, static fn () => $sheet->forceFill(['status' => 'signed', 'signed_at' => now()])->save());
@@ -129,11 +185,22 @@ final readonly class SplitSheets
             throw ValidationException::withMessages(['sheet' => __('teams.splits.errors.signed')]);
         }
 
+        if ($sheet->status === 'cancelled') {
+            throw ValidationException::withMessages(['sheet' => __('teams.splits.errors.cancelled')]);
+        }
+
         $leader = User::query()->findOrFail($sheet->created_by);
         $this->tenancy->run($sheet->organisation_id, static fn () => $sheet->forceFill(['status' => 'questioned'])->save());
         $body = __('teams.splits.questionBody', ['property' => $sheet->property, 'text' => trim($text)], $agent->preferredLocale());
 
         return $this->conversations->start($agent, [$leader->id], is_string($body) ? $body : $text)->uuid;
+    }
+
+    private function led(User $leader, string $uuid): SplitSheet
+    {
+        $team = $this->routing->team($leader);
+
+        return $this->tenancy->run($team->id, static fn () => SplitSheet::query()->where('organisation_id', $team->id)->where('uuid', $uuid)->with('agent')->first()) ?? throw new NotFoundHttpException;
     }
 
     private function own(User $agent, string $uuid): SplitSheet
@@ -153,11 +220,19 @@ final readonly class SplitSheets
         foreach ($sheets as $s) {
             $out[] = [
                 'id' => $s->uuid, 'agent' => (string) $s->agent->name, 'property' => $s->property, 'closing_on' => $s->closing_on->toDateString(), 'lead_source' => $s->lead_source,
-                'gross' => $s->gross_cents, 'brokerage' => $s->brokerage_cents, 'team' => $s->team_cents, 'agent_share' => $s->agent_cents, 'status' => $s->status,
+                'gross' => $s->gross_cents, 'brokerage' => $s->brokerage_cents, 'team' => $s->team_cents, 'agent_share' => $s->agent_cents,
+                // The split as percents, so a row shows why it came out that way (S23.16).
+                'brokerage_percent' => self::percent($s->brokerage_cents, $s->gross_cents), 'team_percent' => self::percent($s->team_cents, $s->gross_cents),
+                'agent_percent' => self::percent($s->agent_cents, $s->gross_cents), 'status' => $s->status, 'sent_at' => $s->created_at?->toIso8601String(),
                 'signed_at' => $s->signed_at?->toIso8601String(), 'exported_at' => $s->exported_at?->toIso8601String(),
             ];
         }
 
         return $out;
+    }
+
+    private static function percent(int $part, int $gross): int
+    {
+        return $gross > 0 ? (int) round($part * 100 / $gross) : 0;
     }
 }

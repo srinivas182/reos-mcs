@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use RuntimeException;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * What the virtual broker knows about a brokerage (A12.1, ADR 0047; broker
@@ -95,6 +96,65 @@ final readonly class PolicyKnowledge
         $this->audit->record('policy_manual.uploaded', 'policy_manual', $manual->uuid, ['version' => $manual->version, 'passages' => $manual->passages, 'conflicts' => count($conflicts)], $actor, $brokerage->id);
 
         return $manual;
+    }
+
+    /**
+     * An older version becomes current again (S23.16): its passages and TREC
+     * conflicts come back, and the version in use is kept as replaced.
+     */
+    public function restore(Organisation $brokerage, string $uuid, User $actor): PolicyManual
+    {
+        $manual = $this->version($brokerage, $uuid);
+
+        if ($manual->status !== PolicyManual::CURRENT) {
+            DB::transaction(static function () use ($brokerage, $manual): void {
+                Organisation::query()->whereKey($brokerage->id)->lockForUpdate()->first();
+                PolicyManual::query()->where('organisation_id', $brokerage->id)->where('status', PolicyManual::CURRENT)->update(['status' => PolicyManual::REPLACED, 'updated_at' => now()]);
+                $manual->forceFill(['status' => PolicyManual::CURRENT])->save();
+            });
+            $this->audit->record('policy_manual.restored', 'policy_manual', $manual->uuid, ['version' => $manual->version], $actor, $brokerage->id);
+        }
+
+        return $manual;
+    }
+
+    /**
+     * Deletes a version not in use (S23.16): a wrong upload. The version in
+     * use can't be deleted; restore another one first.
+     */
+    public function remove(Organisation $brokerage, string $uuid, User $actor): void
+    {
+        $manual = $this->version($brokerage, $uuid);
+
+        if ($manual->status === PolicyManual::CURRENT) {
+            throw ValidationException::withMessages(['version' => self::line('virtualBroker.errors.removeCurrent')]);
+        }
+
+        DB::transaction(static function () use ($manual): void {
+            PolicyPassage::query()->where('policy_manual_id', $manual->id)->delete();
+            $manual->delete();
+        });
+        Storage::disk(self::disk())->delete($manual->path);
+        $this->audit->record('policy_manual.removed', 'policy_manual', $manual->uuid, ['version' => $manual->version, 'file_name' => $manual->file_name], $actor, $brokerage->id);
+    }
+
+    /** A short-lived link to a version's file (S23.16). */
+    public function link(Organisation $brokerage, string $uuid): string
+    {
+        $manual = $this->version($brokerage, $uuid);
+        $disk = Storage::disk(self::disk());
+
+        try {
+            return $disk->temporaryUrl($manual->path, now()->addMinutes(10), ['ResponseContentDisposition' => 'attachment; filename="'.str_replace('"', '', $manual->file_name).'"']);
+        } catch (RuntimeException) {
+            return $disk->url($manual->path);
+        }
+    }
+
+    private function version(Organisation $brokerage, string $uuid): PolicyManual
+    {
+        return PolicyManual::query()->where('organisation_id', $brokerage->id)->where('uuid', $uuid)->first()
+            ?? throw new NotFoundHttpException;
     }
 
     /** The current manual, if one has been uploaded. */

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Brokerage;
 
 use App\Models\Organisation;
+use App\Models\PolicyManual;
 use App\Models\PolicyPassage;
 use App\Models\User;
 use App\Services\Audit\AuditLogger;
@@ -24,7 +25,7 @@ use App\VirtualBroker\TexasConflicts;
  *
  * @phpstan-type Conflict array{rule: string, citation: string, url: string|null, excerpt: string, rule_text: string}
  * @phpstan-type RuleRow array{id: int, topic: string, text: string, conflict: Conflict|null, updated_at: string|null}
- * @phpstan-type PoliciesView array{manual: array{version: int, file_name: string, conflicts: int}|null, advertising: array{approval_new_agents: bool, approval_all: bool, banned: int}, rules: list<RuleRow>, can_manage: bool}
+ * @phpstan-type PoliciesView array{manual: array{version: int, file_name: string, conflicts: int, versions: int}|null, advertising: array{approval_new_agents: bool, approval_all: bool, banned: int}, rules: list<RuleRow>, can_manage: bool}
  */
 final readonly class BrokerageRules
 {
@@ -42,7 +43,9 @@ final readonly class BrokerageRules
         $ads = $this->advertising->rules($brokerage);
 
         return [
-            'manual' => $manual === null ? null : ['version' => $manual->version, 'file_name' => $manual->file_name, 'conflicts' => count($manual->conflicts ?? [])],
+            'manual' => $manual === null ? null : ['version' => $manual->version, 'file_name' => $manual->file_name, 'conflicts' => count($manual->conflicts ?? []),
+                // How many versions there are, to link to their history (S23.16, Usha bug 14).
+                'versions' => PolicyManual::query()->where('organisation_id', $brokerage->id)->count()],
             'advertising' => ['approval_new_agents' => $ads['approval_new_agents'], 'approval_all' => $ads['approval_all'], 'banned' => count($ads['banned'])],
             'rules' => $this->list($brokerage),
             'can_manage' => $this->staff->can($viewer, $brokerage, 'manage_policies'),

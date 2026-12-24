@@ -6,7 +6,8 @@ import { ChallengeForm } from '@/components/pods/challenge-form';
 import { ChallengeList } from '@/components/pods/pod-view';
 import type { ChallengeMetric, ChallengeRow } from '@/components/pods/types';
 import { PageHeader } from '@/components/page-header';
-import { store } from '@/routes/organisation/challenges';
+import { undoToast } from '@/lib/undo-toast';
+import { destroy, restore, store } from '@/routes/organisation/challenges';
 
 /**
  * Brokerage challenges (A13.2): the broker sets opt-in challenges on agents'
@@ -50,7 +51,27 @@ export default function BrokerChallengesPage({
                         });
                     }}
                 />
-                <ChallengeList challenges={challenges} />
+                <ChallengeList
+                    challenges={challenges}
+                    busy={busy}
+                    onRemove={(c) =>
+                        router.delete(destroy(c.id).url, {
+                            preserveScroll: true,
+                            onSuccess: () =>
+                                undoToast({
+                                    message: t('pods.challenges.removed', {
+                                        title: c.title,
+                                    }),
+                                    onUndo: () =>
+                                        router.post(
+                                            restore(c.id).url,
+                                            {},
+                                            { preserveScroll: true },
+                                        ),
+                                }),
+                        })
+                    }
+                />
             </div>
         </>
     );

@@ -8788,6 +8788,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/team/splits/{sheet}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Cancel a split sheet the agent hasn't signed (team leader)
+         * @description A signed sheet stays as the record.
+         */
+        post: operations["team.splits.cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/team/splits/{sheet}/resend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Send the agent the signing request again (team leader) */
+        post: operations["team.splits.resend"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/team/splits/{sheet}/sign": {
         parameters: {
             query?: never;
@@ -16054,6 +16091,7 @@ export interface operations {
                                 agents: number;
                                 due: number;
                                 done: number;
+                                on_track: number;
                             };
                             rows: {
                                 id: number;
@@ -16068,6 +16106,11 @@ export interface operations {
                                 hours_done: number;
                                 hours_left: number;
                                 sae: boolean;
+                                parts: {
+                                    title: string;
+                                    hours: number;
+                                    hours_done: number;
+                                }[];
                                 reminded_at: string | null;
                                 assignments: {
                                     course: string;
@@ -16088,6 +16131,11 @@ export interface operations {
                                 hours_done: number;
                                 hours_left: number;
                                 sae: boolean;
+                                parts: {
+                                    title: string;
+                                    hours: number;
+                                    hours_done: number;
+                                }[];
                                 reminded_at: string | null;
                                 assignments: {
                                     course: string;
@@ -16126,6 +16174,7 @@ export interface operations {
                         data: {
                             sent: number;
                             skipped: number;
+                            names: string[];
                             table: {
                                 brokerage: string;
                                 /** @enum {string} */
@@ -16135,6 +16184,7 @@ export interface operations {
                                     agents: number;
                                     due: number;
                                     done: number;
+                                    on_track: number;
                                 };
                                 rows: {
                                     id: number;
@@ -16149,6 +16199,11 @@ export interface operations {
                                     hours_done: number;
                                     hours_left: number;
                                     sae: boolean;
+                                    parts: {
+                                        title: string;
+                                        hours: number;
+                                        hours_done: number;
+                                    }[];
                                     reminded_at: string | null;
                                     assignments: {
                                         course: string;
@@ -16169,6 +16224,11 @@ export interface operations {
                                     hours_done: number;
                                     hours_left: number;
                                     sae: boolean;
+                                    parts: {
+                                        title: string;
+                                        hours: number;
+                                        hours_done: number;
+                                    }[];
                                     reminded_at: string | null;
                                     assignments: {
                                         course: string;
@@ -16224,6 +16284,7 @@ export interface operations {
                     "application/json": {
                         data: {
                             assigned: number;
+                            names: string[];
                             table: {
                                 brokerage: string;
                                 /** @enum {string} */
@@ -16233,6 +16294,7 @@ export interface operations {
                                     agents: number;
                                     due: number;
                                     done: number;
+                                    on_track: number;
                                 };
                                 rows: {
                                     id: number;
@@ -16247,6 +16309,11 @@ export interface operations {
                                     hours_done: number;
                                     hours_left: number;
                                     sae: boolean;
+                                    parts: {
+                                        title: string;
+                                        hours: number;
+                                        hours_done: number;
+                                    }[];
                                     reminded_at: string | null;
                                     assignments: {
                                         course: string;
@@ -16267,6 +16334,11 @@ export interface operations {
                                     hours_done: number;
                                     hours_left: number;
                                     sae: boolean;
+                                    parts: {
+                                        title: string;
+                                        hours: number;
+                                        hours_done: number;
+                                    }[];
                                     reminded_at: string | null;
                                     assignments: {
                                         course: string;
@@ -30439,6 +30511,7 @@ export interface operations {
                                 version: number;
                                 file_name: string;
                                 conflicts: number;
+                                versions: number;
                             } | null;
                             advertising: {
                                 approval_new_agents: boolean;
@@ -39728,7 +39801,11 @@ export interface operations {
                             brokerage: number;
                             team: number;
                             agent_share: number;
+                            brokerage_percent: number;
+                            team_percent: number;
+                            agent_percent: number;
                             status: string;
+                            sent_at: string | null;
                             signed_at: string | null;
                             exported_at: string | null;
                         }[];
@@ -39771,7 +39848,11 @@ export interface operations {
                                 brokerage: number;
                                 team: number;
                                 agent_share: number;
+                                brokerage_percent: number;
+                                team_percent: number;
+                                agent_percent: number;
                                 status: string;
+                                sent_at: string | null;
                                 signed_at: string | null;
                                 exported_at: string | null;
                             }[];
@@ -39808,6 +39889,24 @@ export interface operations {
                         data: {
                             id: string;
                             status: string;
+                            sheet: {
+                                id: string;
+                                agent: string;
+                                property: string;
+                                closing_on: string;
+                                lead_source: string | null;
+                                gross: number;
+                                brokerage: number;
+                                team: number;
+                                agent_share: number;
+                                brokerage_percent: number;
+                                team_percent: number;
+                                agent_percent: number;
+                                status: string;
+                                sent_at: string | null;
+                                signed_at: string | null;
+                                exported_at: string | null;
+                            };
                         };
                     };
                 };
@@ -39857,6 +39956,112 @@ export interface operations {
             };
             401: components["responses"]["AuthenticationException"];
             422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "team.splits.cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sheet: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            agent: string;
+                            property: string;
+                            closing_on: string;
+                            lead_source: string | null;
+                            gross: number;
+                            brokerage: number;
+                            team: number;
+                            agent_share: number;
+                            brokerage_percent: number;
+                            team_percent: number;
+                            agent_percent: number;
+                            status: string;
+                            sent_at: string | null;
+                            signed_at: string | null;
+                            exported_at: string | null;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "team.splits.resend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sheet: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            agent: string;
+                            property: string;
+                            closing_on: string;
+                            lead_source: string | null;
+                            gross: number;
+                            brokerage: number;
+                            team: number;
+                            agent_share: number;
+                            brokerage_percent: number;
+                            team_percent: number;
+                            agent_percent: number;
+                            status: string;
+                            sent_at: string | null;
+                            signed_at: string | null;
+                            exported_at: string | null;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
             /** @description Too many requests */
             429: {
                 headers: {

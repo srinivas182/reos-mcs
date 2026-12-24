@@ -40,7 +40,12 @@ export const SplitSheets: Story = {
     render: () => (
         <SplitSheetsPanel
             board={okoyeSplits}
-            routes={{ agreement: '#', send: '#' }}
+            routes={{
+                agreement: '#',
+                send: '#',
+                cancel: () => '#',
+                resend: () => '#',
+            }}
         />
     ),
 };

@@ -68,14 +68,16 @@ final readonly class RegulatorImports
         try {
             foreach ($regulator->files as $file) {
                 $path = $simulator ? $this->demoFile($definition->id, $file['kind']) : $temporary[] = $this->download($file['url']);
-                $rows += $this->load($path, $regulator->authority, $file['kind'], $started);
+                $rows += $this->load($path, $regulator->authority, $file['kind'], $started, $simulator);
             }
 
             if ($before > 0 && $rows < $before * self::MIN_SHARE) {
                 throw new RuntimeException("Only {$rows} rows against {$before} last time; keeping the last import.");
             }
 
-            $removed = RegulatorRecord::query()->where('authority', $regulator->authority)->where('imported_at', '<', $started)->delete();
+            // The demo files only add to the demo's own records: they never remove or change the
+            // seeded cast, so the demo's licenses match on every page (S23.16, B-5).
+            $removed = $simulator ? 0 : RegulatorRecord::query()->where('authority', $regulator->authority)->where('imported_at', '<', $started)->delete();
             $import->forceFill(['rows' => $rows, 'removed' => $removed, 'finished_at' => now()])->save();
         } catch (Throwable $e) {
             $import->forceFill(['rows' => $rows, 'error' => Str::limit($e->getMessage(), 480), 'finished_at' => now()])->save();
@@ -89,7 +91,7 @@ final readonly class RegulatorImports
     }
 
     /** @param  'agents'|'inspectors'|'insurance'  $kind */
-    private function load(string $path, string $authority, string $kind, CarbonImmutable $started): int
+    private function load(string $path, string $authority, string $kind, CarbonImmutable $started, bool $keep = false): int
     {
         $count = 0;
         $chunk = [];
@@ -104,22 +106,29 @@ final readonly class RegulatorImports
             $chunk[$row['licence_type'].'|'.$row['number']] = [...$row, 'authority' => $authority, 'kind' => $kind, 'imported_at' => $started];
 
             if (count($chunk) >= self::CHUNK) {
-                $count += $this->save($chunk);
+                $count += $this->save($chunk, $keep);
                 $chunk = [];
             }
         }
 
-        return $count + $this->save($chunk);
+        return $count + $this->save($chunk, $keep);
     }
 
     /** @param  array<string, array<string, mixed>>  $rows */
-    private function save(array $rows): int
+    private function save(array $rows, bool $keep = false): int
     {
         if ($rows === []) {
             return 0;
         }
 
         $values = array_values($rows);
+
+        if ($keep) {
+            DB::transaction(static fn () => RegulatorRecord::query()->insertOrIgnore($values));
+
+            return count($values);
+        }
+
         DB::transaction(static fn () => RegulatorRecord::query()->upsert(
             $values,
             ['authority', 'licence_type', 'number'],

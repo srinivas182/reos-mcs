@@ -84,7 +84,9 @@ function useLabels() {
                 ? t('teams.splits.statuses.signed')
                 : s.status === 'questioned'
                   ? t('teams.splits.statuses.questioned')
-                  : t('teams.splits.statuses.sent'),
+                  : s.status === 'cancelled'
+                    ? t('teams.splits.statuses.cancelled')
+                    : t('teams.splits.statuses.sent'),
         date: (iso: string) =>
             new Date(
                 iso.length === 10 ? `${iso}T12:00:00` : iso,
@@ -137,15 +139,41 @@ export function LeadRoutingPanel({
             setErrors(errorsOf(e));
         }
     };
+    const [switching, setSwitching] = useState<number | null>(null);
+    // The switch moves at once for that agent only, says what changed, and moves back if
+    // saving fails (S23.16).
     const toggle = async (id: number, active: boolean, languages: string[]) => {
-        setBoard(
-            (
-                await putJson<{ data: RoutingBoard }>(routes.member(id), {
-                    active,
-                    languages,
-                })
-            ).data,
-        );
+        const before = board;
+        const name = board.members.find((m) => m.id === id)?.name ?? '';
+
+        setSwitching(id);
+        setBoard({
+            ...board,
+            members: board.members.map((m) =>
+                m.id === id ? { ...m, active } : m,
+            ),
+        });
+
+        try {
+            setBoard(
+                (
+                    await putJson<{ data: RoutingBoard }>(routes.member(id), {
+                        active,
+                        languages,
+                    })
+                ).data,
+            );
+            toast.success(
+                active
+                    ? t('teams.routing.added', { name })
+                    : t('teams.routing.removed', { name }),
+            );
+        } catch (e) {
+            setBoard(before);
+            toast.error(e instanceof Error ? e.message : String(e));
+        } finally {
+            setSwitching(null);
+        }
     };
     const add = async () => {
         setErrors({});
@@ -333,6 +361,7 @@ export function LeadRoutingPanel({
                                     name: m.name,
                                 })}
                                 checked={m.active}
+                                disabled={switching === m.id}
                                 onCheckedChange={(on) =>
                                     void toggle(m.id, on, m.languages)
                                 }
@@ -466,13 +495,24 @@ export function SplitSheetsPanel({
     routes,
 }: {
     board: SplitsBoard;
-    routes: { agreement: string; send: string };
+    routes: {
+        agreement: string;
+        send: string;
+        cancel: (id: string) => string;
+        resend: (id: string) => string;
+    };
 }) {
     const { t } = useTranslation();
     const ids = useId();
     const labels = useLabels();
     const [agreement, setAgreement] = useState(initial.agreement);
-    const [sheets] = useState(initial.sheets);
+    // What's saved is what a new sheet uses (S23.16, Usha bug 25).
+    const [saved, setSaved] = useState(initial.agreement);
+    const [sheets, setSheets] = useState(initial.sheets);
+    const [sending, setSending] = useState(false);
+    const unsaved =
+        agreement.brokerage_percent !== saved.brokerage_percent ||
+        agreement.team_percent !== saved.team_percent;
     const [form, setForm] = useState({
         agent_id: initial.agents[0]?.id ?? 0,
         property: '',
@@ -485,34 +525,75 @@ export function SplitSheetsPanel({
         setErrors({});
 
         try {
-            setAgreement(
-                (
-                    await putJson<{ data: typeof agreement }>(
-                        routes.agreement,
-                        {
-                            brokerage_percent: agreement.brokerage_percent,
-                            team_percent: agreement.team_percent,
-                        },
-                    )
-                ).data,
-            );
+            const next = (
+                await putJson<{ data: typeof agreement }>(routes.agreement, {
+                    brokerage_percent: agreement.brokerage_percent,
+                    team_percent: agreement.team_percent,
+                })
+            ).data;
+
+            setAgreement(next);
+            setSaved(next);
+            toast.success(t('teams.splits.agreementSaved'));
         } catch (e) {
             setErrors(errorsOf(e));
         }
     };
+    // Busy while it sends, the new row at once and a message; any error is shown (S23.16, Usha bugs 21–24).
     const send = async () => {
+        if (sending) {
+            return;
+        }
+
         setErrors({});
+        setSending(true);
 
         try {
-            await postJson(routes.send, {
-                agent_id: form.agent_id,
-                property: form.property,
-                closing_on: form.closing_on,
-                gross_cents: Math.round(Number(form.gross) * 100),
-            });
-            window.location.reload();
+            const { sheet } = (
+                await postJson<{ data: { sheet: SplitSheetRow } }>(
+                    routes.send,
+                    {
+                        agent_id: form.agent_id,
+                        property: form.property,
+                        closing_on: form.closing_on,
+                        gross_cents: Math.round(Number(form.gross) * 100),
+                    },
+                )
+            ).data;
+
+            setSheets((list) => [sheet, ...list]);
+            setForm({ ...form, property: '', closing_on: '', gross: '' });
+            toast.success(t('teams.splits.sent', { name: sheet.agent }));
         } catch (e) {
-            setErrors(errorsOf(e));
+            const found = errorsOf(e);
+
+            setErrors(found);
+
+            if (found.form) {
+                toast.error(found.form);
+            }
+        } finally {
+            setSending(false);
+        }
+    };
+    const act = async (s: SplitSheetRow, kind: 'cancel' | 'resend') => {
+        try {
+            const row = (
+                await postJson<{ data: SplitSheetRow }>(
+                    kind === 'cancel'
+                        ? routes.cancel(s.id)
+                        : routes.resend(s.id),
+                )
+            ).data;
+
+            setSheets((list) => list.map((x) => (x.id === row.id ? row : x)));
+            toast.success(
+                kind === 'cancel'
+                    ? t('teams.splits.cancelledToast', { name: row.agent })
+                    : t('teams.splits.resentToast', { name: row.agent }),
+            );
+        } catch (e) {
+            toast.error(e instanceof Error ? e.message : String(e));
         }
     };
 
@@ -650,20 +731,65 @@ export function SplitSheetsPanel({
                         <InputError message={errors.gross_cents} />
                     </div>
                 </div>
+                <p className="text-base text-muted-foreground">
+                    {unsaved
+                        ? t('teams.splits.saveFirst')
+                        : t('teams.splits.uses', {
+                              brokerage: saved.brokerage_percent,
+                              team: saved.team_percent,
+                              agent: saved.agent_percent,
+                          })}
+                </p>
                 <Button
                     disabled={
+                        sending ||
+                        unsaved ||
                         form.property.trim() === '' ||
                         form.closing_on === '' ||
                         form.gross === ''
                     }
+                    aria-busy={sending}
                     onClick={() => void send()}
                 >
                     <FileSignature aria-hidden />
-                    {t('teams.splits.send')}
+                    {sending
+                        ? t('teams.splits.sending')
+                        : t('teams.splits.send')}
                 </Button>
             </section>
 
-            <SheetList sheets={sheets} labels={labels} />
+            <SheetList
+                sheets={sheets}
+                labels={labels}
+                actions={(s) =>
+                    s.status === 'sent' || s.status === 'questioned' ? (
+                        <div className="flex flex-wrap gap-2">
+                            <Button
+                                size="sm"
+                                variant="outline"
+                                aria-label={t('teams.splits.resendFor', {
+                                    name: s.agent,
+                                    property: s.property,
+                                })}
+                                onClick={() => void act(s, 'resend')}
+                            >
+                                {t('teams.splits.resend')}
+                            </Button>
+                            <Button
+                                size="sm"
+                                variant="outline"
+                                aria-label={t('teams.splits.cancelFor', {
+                                    name: s.agent,
+                                    property: s.property,
+                                })}
+                                onClick={() => void act(s, 'cancel')}
+                            >
+                                {t('teams.splits.cancel')}
+                            </Button>
+                        </div>
+                    ) : null
+                }
+            />
         </div>
     );
 }
@@ -679,6 +805,8 @@ function SheetList({
 }) {
     const { t } = useTranslation();
     const ids = useId();
+    // Ten at a time, like Invited (S23.16, Usha bug 27).
+    const [shown, setShown] = useState(10);
 
     return (
         <section className={card} aria-labelledby={`${ids}-sheets`}>
@@ -693,32 +821,109 @@ function SheetList({
                     className="border-0"
                 />
             ) : (
-                <ul className="divide-y divide-border">
-                    {sheets.map((s) => (
-                        <li key={s.id} className="space-y-2 py-3">
-                            <p className="font-medium">
-                                {s.agent} ·{' '}
-                                {t('teams.splits.line', {
-                                    property: s.property,
-                                    date: labels.date(s.closing_on),
-                                    gross: labels.money(s.gross),
+                <>
+                    <div className="overflow-x-auto">
+                        <table className="w-full text-left text-base">
+                            <thead className="text-sm text-muted-foreground">
+                                <tr>
+                                    <th className="py-2 pr-3 font-medium">
+                                        {t('teams.splits.columns.agent')}
+                                    </th>
+                                    <th className="py-2 pr-3 font-medium">
+                                        {t('teams.splits.columns.property')}
+                                    </th>
+                                    <th className="py-2 pr-3 font-medium">
+                                        {t('teams.splits.columns.closing')}
+                                    </th>
+                                    <th className="py-2 pr-3 font-medium">
+                                        {t('teams.splits.columns.gross')}
+                                    </th>
+                                    <th className="py-2 pr-3 font-medium">
+                                        {t('teams.splits.columns.splits')}
+                                    </th>
+                                    <th className="py-2 pr-3 font-medium">
+                                        {t('teams.splits.columns.status')}
+                                    </th>
+                                    <th className="py-2 pr-3 font-medium">
+                                        {t('teams.splits.columns.sent')}
+                                    </th>
+                                    {actions ? (
+                                        <th className="py-2 font-medium">
+                                            {t('teams.splits.columns.actions')}
+                                        </th>
+                                    ) : null}
+                                </tr>
+                            </thead>
+                            <tbody className="divide-y divide-border">
+                                {sheets.slice(0, shown).map((s) => (
+                                    <tr key={s.id} className="align-top">
+                                        <td className="py-3 pr-3 font-medium">
+                                            {s.agent}
+                                        </td>
+                                        <td className="py-3 pr-3">
+                                            {s.property}
+                                        </td>
+                                        <td className="py-3 pr-3">
+                                            {labels.date(s.closing_on)}
+                                        </td>
+                                        <td className="py-3 pr-3">
+                                            {labels.money(s.gross)}
+                                        </td>
+                                        <td className="py-3 pr-3 text-muted-foreground">
+                                            {t('teams.splits.sharesPercent', {
+                                                brokerage: labels.money(
+                                                    s.brokerage,
+                                                ),
+                                                brokeragePercent:
+                                                    s.brokerage_percent,
+                                                team: labels.money(s.team),
+                                                teamPercent: s.team_percent,
+                                                agent: labels.money(
+                                                    s.agent_share,
+                                                ),
+                                                agentPercent: s.agent_percent,
+                                            })}
+                                        </td>
+                                        <td className="py-3 pr-3">
+                                            {labels.sheet(s)}
+                                            {s.exported_at
+                                                ? ` · ${t('teams.splits.exported')}`
+                                                : ''}
+                                        </td>
+                                        <td className="py-3 pr-3 text-muted-foreground">
+                                            {s.sent_at
+                                                ? `${labels.date(s.sent_at)}, ${labels.time(s.sent_at)}`
+                                                : '—'}
+                                        </td>
+                                        {actions ? (
+                                            <td className="py-3">
+                                                {actions(s)}
+                                            </td>
+                                        ) : null}
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                    {sheets.length > 10 ? (
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                            <p className="text-sm text-muted-foreground">
+                                {t('teams.splits.showing', {
+                                    shown: Math.min(shown, sheets.length),
+                                    total: sheets.length,
                                 })}
                             </p>
-                            <p className="text-base text-muted-foreground">
-                                {t('teams.splits.shares', {
-                                    brokerage: labels.money(s.brokerage),
-                                    team: labels.money(s.team),
-                                    agent: labels.money(s.agent_share),
-                                })}{' '}
-                                · {labels.sheet(s)}
-                                {s.exported_at
-                                    ? ` · ${t('teams.splits.exported')}`
-                                    : ''}
-                            </p>
-                            {actions ? actions(s) : null}
-                        </li>
-                    ))}
-                </ul>
+                            {shown < sheets.length ? (
+                                <Button
+                                    variant="outline"
+                                    onClick={() => setShown((n) => n + 10)}
+                                >
+                                    {t('teams.splits.showMore')}
+                                </Button>
+                            ) : null}
+                        </div>
+                    ) : null}
+                </>
             )}
         </section>
     );

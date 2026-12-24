@@ -2717,7 +2717,13 @@
         "site.lead_updated": "Actualizó una solicitud del sitio web",
         "demo.passwords_changed": "Cambió la contraseña de las cuentas de demostración",
         "study_group.invited": "Invitó a estudiantes a un grupo de estudio de la clase",
-        "queue.retried": "Reintentó una tarea en segundo plano que falló"
+        "queue.retried": "Reintentó una tarea en segundo plano que falló",
+        "challenge.removed": "Reto quitado",
+        "challenge.restored": "Reto restaurado",
+        "policy_manual.restored": "Versión del manual de políticas restaurada",
+        "policy_manual.removed": "Versión del manual de políticas eliminada",
+        "team.split_cancelled": "Hoja de reparto cancelada",
+        "team.split_resent": "Hoja de reparto enviada de nuevo"
       }
     }
   },
@@ -3812,7 +3818,8 @@
         "sent_back": "Devuelto"
       },
       "phrases": "Texto",
-      "note": "Nota"
+      "note": "Nota",
+      "reset": "Borrar filtros"
     }
   },
   "calendar": {
@@ -9079,7 +9086,9 @@
         "passed": "Aprobó el examen",
         "other_sponsor": "Eligió otro patrocinador",
         "withdrawn": "Retirado"
-      }
+      },
+      "fundHint": "RealPod agrega créditos a este fondo cuando su agencia los compra. Su plan y su facturación están en la configuración de la agencia.",
+      "fund": "Agregar créditos"
     },
     "agents": {
       "title": "Agentes con licencia abiertos a un cambio",
@@ -10079,7 +10088,22 @@
       "sent": "Se envió la respuesta al agente.",
       "overdue": "Atrasada",
       "noDraft": "El bróker virtual no pudo responder esto con su manual. Escriba su respuesta para {{agent}}.",
-      "suggestedFix": "Redacción sugerida:"
+      "suggestedFix": "Redacción sugerida:",
+      "restored": "La versión {{version}} vuelve a estar en uso.",
+      "confirmReplace": "¿Usar \"{{file}}\" como su manual de políticas? Reemplaza la versión {{version}}, que usan ahora las respuestas a los agentes. Puede restaurar la versión anterior en cualquier momento.",
+      "confirmReplaceYes": "Reemplazar el manual",
+      "confirmReplaceNo": "Conservar el actual",
+      "fewPassages_one": "Solo se encontró {{count}} pasaje. Si no es su manual de políticas, restaure la versión anterior abajo.",
+      "fewPassages_other": "Solo se encontraron {{count}} pasajes. Si no es su manual de políticas, restaure la versión anterior abajo.",
+      "openVersion": "Descargar la versión {{version}}: {{file}}",
+      "restore": "Usar esta versión",
+      "restoreVersion": "Usar esta versión: versión {{version}}",
+      "delete": "Eliminar",
+      "deleteVersion": "Eliminar la versión {{version}}",
+      "confirmDelete": "Confirmar: la versión {{version}} se elimina definitivamente",
+      "confirmDeleteShort": "Confirmar",
+      "versionRemoved": "Versión eliminada.",
+      "download": "descargar"
     },
     "errors": {
       "noText": "RealPod no encontró texto en ese archivo. Suba un PDF con texto (no escaneado), un archivo de Word o de texto.",
@@ -10087,7 +10111,8 @@
       "deal": "Esa operación no es suya.",
       "answered": "Esta pregunta ya fue respondida.",
       "answerer": "Elija un bróker de su agencia.",
-      "noDraft": "Escriba una respuesta antes de enviarla: el borrador dice que el bróker virtual no encontró una."
+      "noDraft": "Escriba una respuesta antes de enviarla: el borrador dice que el bróker virtual no encontró una.",
+      "removeCurrent": "La versión en uso no se puede eliminar. Primero restaure otra versión."
     },
     "sim": {
       "none": "No encontré esto en el manual de políticas de {{brokerage}} ni en las reglas de Texas, así que lo envié a su bróker.",
@@ -10095,7 +10120,10 @@
       "faq": "Su bróker ya respondió esto:",
       "page": "El manual de políticas (página {{page}}) dice:",
       "manual": "El manual de políticas dice:",
-      "trecWins": "El manual de políticas y la regla de TREC no coinciden aquí, y prevalece la regla de TREC."
+      "trecWins": "El manual de políticas y la regla de TREC no coinciden aquí, y prevalece la regla de TREC.",
+      "direct": {
+        "unlicensedPay": "No. No pague una comisión por referido ni parte de una comisión a alguien que no tiene licencia."
+      }
     },
     "notify": {
       "escalatedTitle": "{{agent}} tiene una pregunta para usted",
@@ -10124,7 +10152,13 @@
       "advertising_broker_name_size": "Todo anuncio muestra el nombre del bróker, al menos de la mitad del tamaño de la información de contacto más grande.",
       "forms_promulgated": "Use los formularios y anexos promulgados por TREC; no redacte sus propias cláusulas. Consulte al bróker cuando un trato necesite una redacción especial."
     },
-    "late": "Con retraso: se esperaba para {{time}}"
+    "late": "Con retraso: se esperaba para {{time}}",
+    "reasonsBroker": {
+      "unclear": "Las políticas no lo responden con claridad",
+      "money": "Hay dinero de por medio",
+      "legal": "Riesgo legal",
+      "asked": "Pidió hablar con un bróker"
+    }
   },
   "contracts": {
     "forms": {
@@ -11065,7 +11099,10 @@
       "errors": {
         "dates": "Elija fechas con un máximo de tres meses de diferencia que no hayan pasado.",
         "ended": "Este reto ya terminó."
-      }
+      },
+      "remove": "Quitar",
+      "removeNamed": "Quitar {{title}}",
+      "removed": "Se quitó \"{{title}}\"."
     }
   },
   "rewards": {
@@ -12181,7 +12218,9 @@
       "conflictHint": "Gana la regla de TREC: las respuestas sobre este tema dan primero la regla de TREC.",
       "trecSource": "Leer la regla de TREC",
       "ok": "Sin conflicto con las reglas de TREC.",
-      "readOnly": "Su bróker designado administra las políticas."
+      "readOnly": "Su bróker designado administra las políticas.",
+      "history_one": "{{count}} versión: ver el historial",
+      "history_other": "{{count}} versiones: ver el historial y restaurar"
     },
     "approvals": {
       "title": "Aprobaciones",
@@ -12365,7 +12404,7 @@
     },
     "ce": {
       "title": "Cumplimiento de educación continua",
-      "purpose": "La renovación, las horas pendientes y el SAE de cada agente, según las reglas y los registros de TREC.",
+      "purpose": "La renovación, las horas que faltan y la SAE de cada agente, según las licencias de sus agentes y las reglas de TREC.",
       "teamPurpose": "Renovaciones, horas pendientes y SAE de {{team}}.",
       "counts": "{{due}} de {{agents}} agentes con renovación próxima · {{done}} completos",
       "remindAll": "Recordar a todos los agentes con renovación próxima",
@@ -12414,7 +12453,10 @@
         "errors": {
           "course": "Elija un curso publicado.",
           "agents": "Elija al menos un agente."
-        }
+        },
+        "assignedNames_one": "Asignado a {{names}}.",
+        "assignedNames_other": "Asignado a {{count}} agentes: {{names}}.",
+        "already": "Ya estaba asignado: nadie nuevo."
       },
       "notify": {
         "title": "{{broker}} le recordó su educación continua",
@@ -12422,7 +12464,19 @@
         "sae": "Le faltan {{hours}} horas de SAE antes de su primera renovación del {{date}}. El SAE no se puede aplazar."
       },
       "yours": "Su propia CE",
-      "dueOn": "vence el {{date}}"
+      "dueOn": "vence el {{date}}",
+      "overdueBy_one": "Vencida hace {{count}} día",
+      "overdueBy_other": "Vencida hace {{count}} días",
+      "behindWhy_one": "Faltan {{hours}} horas y {{count}} día para la renovación",
+      "behindWhy_other": "Faltan {{hours}} horas y {{count}} días para la renovación",
+      "countsPlain": "{{due}} requieren atención · {{done}} completos · {{onTrack}} al día (de {{agents}} agentes)",
+      "notCounted": "Su propia CE aparece en una línea aparte y no se cuenta aquí.",
+      "remindCount_one": "Recordar a {{count}} agente pendiente",
+      "remindCount_other": "Recordar a {{count}} agentes pendientes",
+      "remindedNames_one": "Se envió un recordatorio a {{names}}.",
+      "remindedNames_other": "Se enviaron recordatorios a {{count}} agentes: {{names}}.",
+      "saeLong": "SAE (educación para agentes de ventas): primera renovación",
+      "part": "{{title}}: {{done}} de {{hours}}"
     },
     "sponsorship": {
       "title": "Patrocinio",
@@ -12628,7 +12682,9 @@
       "errors": {
         "taken": "Otro agente reclamó este cliente potencial primero.",
         "expired": "Se acabó el tiempo para reclamar este cliente potencial."
-      }
+      },
+      "added": "{{name}} se agregó a la rotación",
+      "removed": "{{name}} se quitó de la rotación"
     },
     "splits": {
       "title": "Hojas de reparto",
@@ -12649,7 +12705,8 @@
       "statuses": {
         "sent": "Esperando firma",
         "signed": "Firmada",
-        "questioned": "Pregunta enviada"
+        "questioned": "Pregunta enviada",
+        "cancelled": "Cancelada"
       },
       "exported": "En QuickBooks",
       "sign": "Firmar",
@@ -12665,8 +12722,36 @@
       "notifyBody": "De {{team}}, según su acuerdo de equipo.",
       "errors": {
         "over": "Las partes de la agencia y del equipo no pueden sumar más del 100%.",
-        "signed": "Esta hoja de reparto ya está firmada."
-      }
+        "signed": "Esta hoja de reparto ya está firmada.",
+        "duplicate": "Ya hay una hoja de reparto para este agente, propiedad y fecha de cierre esperando la firma.",
+        "signedCancel": "Una hoja de reparto firmada queda como registro; no se puede cancelar.",
+        "notWaiting": "Solo se puede volver a enviar una hoja que espera la firma.",
+        "cancelled": "Su líder de equipo canceló esta hoja de reparto."
+      },
+      "agreementSaved": "Acuerdo guardado. Las nuevas hojas de reparto lo usan.",
+      "saveFirst": "Primero guarde el acuerdo: las nuevas hojas de reparto usan el guardado.",
+      "uses": "Usa el acuerdo guardado: agencia {{brokerage}}% · equipo {{team}}% · agente {{agent}}%",
+      "sending": "Enviando…",
+      "sent": "Enviada a {{name}} para su firma",
+      "resend": "Reenviar",
+      "cancel": "Cancelar solicitud",
+      "resendFor": "Reenviar a {{name}}: {{property}}",
+      "cancelFor": "Cancelar solicitud de {{name}}: {{property}}",
+      "cancelledToast": "Solicitud cancelada; {{name}} ya no necesita firmarla.",
+      "resentToast": "Enviada de nuevo a {{name}}",
+      "sharesPercent": "Agencia {{brokerage}} ({{brokeragePercent}}%) · Equipo {{team}} ({{teamPercent}}%) · Agente {{agent}} ({{agentPercent}}%)",
+      "columns": {
+        "agent": "Agente",
+        "property": "Propiedad",
+        "closing": "Fecha de cierre",
+        "gross": "Bruto",
+        "splits": "Reparto",
+        "status": "Estado",
+        "sent": "Enviada",
+        "actions": "Acciones"
+      },
+      "showing": "Se muestran {{shown}} de {{total}}",
+      "showMore": "Mostrar más"
     },
     "leads": {
       "title": "Clientes potenciales del equipo",
@@ -13241,7 +13326,13 @@
       "emptyHint": "Inicie sesión con el acceso de su asociación para ver sus eventos y programas.",
       "noEvents": "No hay eventos próximos.",
       "noPrograms": "No hay programas abiertos.",
-      "joinOpens": "Se abre el {{time}}"
+      "joinOpens": "Se abre el {{time}}",
+      "statUpcoming": "Próximos eventos",
+      "statGoing": "Inscripciones suyas",
+      "statPrograms": "Programas en los que participa",
+      "ceChip_one": "{{count}} hora de CE",
+      "ceChip_other": "{{count}} horas de CE",
+      "goingChip": "Inscrito"
     }
   },
   "schoolSettings": {

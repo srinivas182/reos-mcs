@@ -184,6 +184,37 @@ export function LogFiltersForm({
             </div>
             <div className="flex flex-wrap items-end gap-2">
                 <Button type="submit">{t('compliance.log.apply')}</Button>
+                {/* Back to every entry in one click (S23.16, Usha 16). */}
+                <Button
+                    type="button"
+                    variant="outline"
+                    disabled={
+                        v.agent === null &&
+                        v.channel === null &&
+                        v.action === null &&
+                        v.from === null &&
+                        v.to === null &&
+                        filters.agent === null &&
+                        filters.channel === null &&
+                        filters.action === null &&
+                        filters.from === null &&
+                        filters.to === null
+                    }
+                    onClick={() => {
+                        const none: LogFilters = {
+                            agent: null,
+                            channel: null,
+                            action: null,
+                            from: null,
+                            to: null,
+                        };
+
+                        setV(none);
+                        onApply(none);
+                    }}
+                >
+                    {t('compliance.log.reset')}
+                </Button>
                 <Button variant="outline" asChild>
                     <a href={exportHref}>
                         <Download aria-hidden />

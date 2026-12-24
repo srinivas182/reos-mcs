@@ -61,14 +61,28 @@ export default function Policies({ policies }: { policies: PoliciesData }) {
                                 })}
                             </p>
                         ) : null}
-                        <Button variant="outline" asChild>
-                            <a
-                                href={virtualBroker().url}
-                                aria-label={`${t('brokerage.policies.open')}: ${t('brokerage.policies.manual')}`}
-                            >
-                                {t('brokerage.policies.open')}
-                            </a>
-                        </Button>
+                        <div className="flex flex-wrap items-center gap-3">
+                            <Button variant="outline" asChild>
+                                <a
+                                    href={virtualBroker().url}
+                                    aria-label={`${t('brokerage.policies.open')}: ${t('brokerage.policies.manual')}`}
+                                >
+                                    {t('brokerage.policies.open')}
+                                </a>
+                            </Button>
+                            {/* The version history, where an older one can be restored (S23.16). */}
+                            {policies.manual &&
+                            (policies.manual.versions ?? 1) > 1 ? (
+                                <a
+                                    href={`${virtualBroker().url}#vb-manual`}
+                                    className="inline-flex min-h-12 items-center text-base text-primary underline underline-offset-4"
+                                >
+                                    {t('brokerage.policies.history', {
+                                        count: policies.manual.versions,
+                                    })}
+                                </a>
+                            ) : null}
+                        </div>
                     </section>
                     <section aria-labelledby="policy-ads" className={card}>
                         <h2

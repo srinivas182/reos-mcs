@@ -75,11 +75,23 @@ export function QuestionList({
                             >
                                 {t(`virtualBroker.status.${q.status}`)}
                             </Badge>
+                            {/* Overdue shows on the card, not only when opened (S23.16, Usha bug 12). */}
+                            {showAgent &&
+                            q.status === 'waiting' &&
+                            q.due_at &&
+                            new Date(q.due_at).getTime() < Date.now() ? (
+                                <Badge className="bg-reos-tone-danger-bg text-reos-tone-danger-fg">
+                                    {t('virtualBroker.broker.overdue')}
+                                </Badge>
+                            ) : null}
                             <span>
                                 {[
                                     showAgent ? q.agent : null,
+                                    // Worded for the broker who reads it (S23.16, Usha bug 11).
                                     showAgent && q.reason
-                                        ? t(`virtualBroker.reasons.${q.reason}`)
+                                        ? t(
+                                              `virtualBroker.reasonsBroker.${q.reason}`,
+                                          )
                                         : null,
                                     when(q.created_at),
                                 ]

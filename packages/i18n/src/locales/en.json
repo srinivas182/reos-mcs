@@ -2717,7 +2717,13 @@
         "site.lead_updated": "Updated a website request",
         "demo.passwords_changed": "Changed the demo accounts' password",
         "study_group.invited": "Invited students to a class study group",
-        "queue.retried": "Retried a failed background job"
+        "queue.retried": "Retried a failed background job",
+        "challenge.removed": "Challenge removed",
+        "challenge.restored": "Challenge restored",
+        "policy_manual.restored": "Policy manual version restored",
+        "policy_manual.removed": "Policy manual version deleted",
+        "team.split_cancelled": "Split sheet canceled",
+        "team.split_resent": "Split sheet sent again"
       }
     }
   },
@@ -3812,7 +3818,8 @@
         "sent_back": "Sent back"
       },
       "phrases": "Wording",
-      "note": "Note"
+      "note": "Note",
+      "reset": "Clear filters"
     }
   },
   "calendar": {
@@ -9079,7 +9086,9 @@
         "passed": "Passed the exam",
         "other_sponsor": "Picked another sponsor",
         "withdrawn": "Withdrawn"
-      }
+      },
+      "fundHint": "RealPod adds credits to this pool when your brokerage buys them. Your plan and billing are in Brokerage settings.",
+      "fund": "Add credits"
     },
     "agents": {
       "title": "Licensed agents open to a move",
@@ -10079,7 +10088,22 @@
       "sent": "Answer sent to the agent.",
       "overdue": "Overdue",
       "noDraft": "The virtual broker couldn't answer this from your manual. Write your answer for {{agent}}.",
-      "suggestedFix": "Suggested wording:"
+      "suggestedFix": "Suggested wording:",
+      "restored": "Version {{version}} is in use again.",
+      "confirmReplace": "Use \"{{file}}\" as your policy manual? It replaces version {{version}}, which agents' answers use now. You can restore the old version at any time.",
+      "confirmReplaceYes": "Replace the manual",
+      "confirmReplaceNo": "Keep the current one",
+      "fewPassages_one": "Only {{count}} passage was found. If this isn't your policy manual, restore the previous version below.",
+      "fewPassages_other": "Only {{count}} passages were found. If this isn't your policy manual, restore the previous version below.",
+      "openVersion": "Download version {{version}}: {{file}}",
+      "restore": "Make this version current",
+      "restoreVersion": "Make this version current: version {{version}}",
+      "delete": "Delete",
+      "deleteVersion": "Delete version {{version}}",
+      "confirmDelete": "Confirm delete: version {{version}} is deleted for good",
+      "confirmDeleteShort": "Confirm delete",
+      "versionRemoved": "Version deleted.",
+      "download": "download"
     },
     "errors": {
       "noText": "RealPod couldn't find any text in that file. Upload a PDF with text (not a scan), a Word file or a text file.",
@@ -10087,7 +10111,8 @@
       "deal": "That deal isn't one of yours.",
       "answered": "This question has already been answered.",
       "answerer": "Choose a broker of your brokerage.",
-      "noDraft": "Write an answer before you send it: the draft says the virtual broker couldn't find one."
+      "noDraft": "Write an answer before you send it: the draft says the virtual broker couldn't find one.",
+      "removeCurrent": "The version in use can't be deleted. Restore another version first."
     },
     "sim": {
       "none": "I couldn't find this in {{brokerage}}'s policy manual or the Texas rules, so I've sent it to your broker.",
@@ -10095,7 +10120,10 @@
       "faq": "Your broker answered this before:",
       "page": "The policy manual (page {{page}}) says:",
       "manual": "The policy manual says:",
-      "trecWins": "The policy manual and TREC's rule disagree here, and TREC's rule wins."
+      "trecWins": "The policy manual and TREC's rule disagree here, and TREC's rule wins.",
+      "direct": {
+        "unlicensedPay": "No. Don't pay a referral fee or any share of a commission to someone who isn't licensed."
+      }
     },
     "notify": {
       "escalatedTitle": "{{agent}} has a question for you",
@@ -10124,7 +10152,13 @@
       "advertising_broker_name_size": "Every ad shows the brokerage's name, at least half the size of the largest contact information in it.",
       "forms_promulgated": "Use TREC's promulgated contract forms and addenda; don't write your own clauses. Ask the broker when a deal needs special wording."
     },
-    "late": "Late: expected by {{time}}"
+    "late": "Late: expected by {{time}}",
+    "reasonsBroker": {
+      "unclear": "The policies don't answer it clearly",
+      "money": "Money is involved",
+      "legal": "Legal risk",
+      "asked": "Asked for a broker"
+    }
   },
   "contracts": {
     "forms": {
@@ -11065,7 +11099,10 @@
       "errors": {
         "dates": "Choose dates up to three months apart that haven't passed.",
         "ended": "This challenge has ended."
-      }
+      },
+      "remove": "Remove",
+      "removeNamed": "Remove {{title}}",
+      "removed": "Removed \"{{title}}\"."
     }
   },
   "rewards": {
@@ -12181,7 +12218,9 @@
       "conflictHint": "TREC's rule wins: answers on this topic give TREC's rule first.",
       "trecSource": "Read the TREC rule",
       "ok": "No conflict with TREC rules.",
-      "readOnly": "Your designated broker manages policies."
+      "readOnly": "Your designated broker manages policies.",
+      "history_one": "{{count}} version: view history",
+      "history_other": "{{count}} versions: view history and restore"
     },
     "approvals": {
       "title": "Approvals",
@@ -12365,7 +12404,7 @@
     },
     "ce": {
       "title": "CE compliance",
-      "purpose": "Every agent's renewal, hours left and SAE, from TREC's rules and records.",
+      "purpose": "Every agent's renewal, hours left and SAE, from your agents' licenses and TREC's rules.",
       "teamPurpose": "Renewals, hours left and SAE for {{team}}.",
       "counts": "{{due}} of {{agents}} agents due · {{done}} done",
       "remindAll": "Remind all due agents",
@@ -12414,7 +12453,10 @@
         "errors": {
           "course": "Choose a live course.",
           "agents": "Choose at least one agent."
-        }
+        },
+        "assignedNames_one": "Assigned to {{names}}.",
+        "assignedNames_other": "Assigned to {{count}} agents: {{names}}.",
+        "already": "Already assigned: no one new."
       },
       "notify": {
         "title": "{{broker}} reminded you about CE",
@@ -12422,7 +12464,19 @@
         "sae": "You have {{hours}} SAE hours left before your first renewal on {{date}}. SAE can't be deferred."
       },
       "yours": "Your own CE",
-      "dueOn": "due {{date}}"
+      "dueOn": "due {{date}}",
+      "overdueBy_one": "Overdue by {{count}} day",
+      "overdueBy_other": "Overdue by {{count}} days",
+      "behindWhy_one": "{{hours}} hours left and {{count}} day to renewal",
+      "behindWhy_other": "{{hours}} hours left and {{count}} days to renewal",
+      "countsPlain": "{{due}} need attention · {{done}} done · {{onTrack}} on track (of {{agents}} agents)",
+      "notCounted": "Your own CE is shown on its own line and isn't counted here.",
+      "remindCount_one": "Remind {{count}} due agent",
+      "remindCount_other": "Remind {{count}} due agents",
+      "remindedNames_one": "Reminded {{names}}.",
+      "remindedNames_other": "Reminded {{count}} agents: {{names}}.",
+      "saeLong": "SAE (Sales Agent Education): first renewal",
+      "part": "{{title}}: {{done}} of {{hours}}"
     },
     "sponsorship": {
       "title": "Sponsorship",
@@ -12628,7 +12682,9 @@
       "errors": {
         "taken": "Another agent claimed this lead first.",
         "expired": "The time to claim this lead is up."
-      }
+      },
+      "added": "{{name}} added to the rotation",
+      "removed": "{{name}} removed from the rotation"
     },
     "splits": {
       "title": "Split sheets",
@@ -12649,7 +12705,8 @@
       "statuses": {
         "sent": "Waiting for signature",
         "signed": "Signed",
-        "questioned": "Question asked"
+        "questioned": "Question asked",
+        "cancelled": "Canceled"
       },
       "exported": "In QuickBooks",
       "sign": "Sign",
@@ -12665,8 +12722,36 @@
       "notifyBody": "From {{team}}, based on your team agreement.",
       "errors": {
         "over": "The brokerage and team shares can't add up to more than 100%.",
-        "signed": "This split sheet is already signed."
-      }
+        "signed": "This split sheet is already signed.",
+        "duplicate": "A split sheet for this agent, property and closing date is already waiting for signature.",
+        "signedCancel": "A signed split sheet stays as the record; it can't be canceled.",
+        "notWaiting": "Only a sheet waiting for signature can be sent again.",
+        "cancelled": "Your team leader canceled this split sheet."
+      },
+      "agreementSaved": "Agreement saved. New split sheets use it.",
+      "saveFirst": "Save the agreement first: new split sheets use the saved one.",
+      "uses": "Uses the saved agreement: Brokerage {{brokerage}}% · Team {{team}}% · Agent {{agent}}%",
+      "sending": "Sending…",
+      "sent": "Sent to {{name}} for signature",
+      "resend": "Resend",
+      "cancel": "Cancel request",
+      "resendFor": "Resend to {{name}}: {{property}}",
+      "cancelFor": "Cancel request for {{name}}: {{property}}",
+      "cancelledToast": "Request canceled; {{name}} no longer needs to sign it.",
+      "resentToast": "Sent to {{name}} again",
+      "sharesPercent": "Brokerage {{brokerage}} ({{brokeragePercent}}%) · Team {{team}} ({{teamPercent}}%) · Agent {{agent}} ({{agentPercent}}%)",
+      "columns": {
+        "agent": "Agent",
+        "property": "Property",
+        "closing": "Closing date",
+        "gross": "Gross",
+        "splits": "Splits",
+        "status": "Status",
+        "sent": "Sent",
+        "actions": "Actions"
+      },
+      "showing": "Showing {{shown}} of {{total}}",
+      "showMore": "Show more"
     },
     "leads": {
       "title": "Team leads",
@@ -13241,7 +13326,13 @@
       "emptyHint": "Sign in with your association login to see your association's events and programs.",
       "noEvents": "No upcoming events.",
       "noPrograms": "No open programs.",
-      "joinOpens": "Opens {{time}}"
+      "joinOpens": "Opens {{time}}",
+      "statUpcoming": "Upcoming events",
+      "statGoing": "You're registered",
+      "statPrograms": "Programs you're in",
+      "ceChip_one": "{{count}} CE hour",
+      "ceChip_other": "{{count}} CE hours",
+      "goingChip": "Registered"
     }
   },
   "schoolSettings": {

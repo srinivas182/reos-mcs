@@ -20,7 +20,12 @@ describe('CE compliance and sponsorship (A16.2)', () => {
 
     it('reminds all due agents in one action', async () => {
         api.postJson.mockResolvedValue({
-            data: { sent: 2, skipped: 0, table: loneStarCe },
+            data: {
+                sent: 2,
+                skipped: 0,
+                names: ['Marcus Bell', 'Omar Haddad'],
+                table: loneStarCe,
+            },
         });
         render(
             <CeCompliance
@@ -30,14 +35,18 @@ describe('CE compliance and sponsorship (A16.2)', () => {
         );
 
         expect(
-            screen.getByText('2 of 3 agents due · 0 done'),
+            screen.getByText(
+                /^2 need attention · 0 done · 1 on track \(of 3 agents\)/,
+            ),
         ).toBeInTheDocument();
         expect(screen.getAllByText('Behind')).toHaveLength(2);
         await userEvent.click(
-            screen.getByRole('button', { name: 'Remind all due agents' }),
+            screen.getByRole('button', { name: 'Remind 2 due agents' }),
         );
         expect(api.postJson).toHaveBeenCalledWith('/remind');
-        expect(toast.success).toHaveBeenCalledWith('Reminded 2 agents.');
+        expect(toast.success).toHaveBeenCalledWith(
+            'Reminded 2 agents: Marcus Bell, Omar Haddad.',
+        );
     });
 
     it('assigns a course to agents I choose', async () => {

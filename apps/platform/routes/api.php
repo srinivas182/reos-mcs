@@ -718,6 +718,8 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('splits', 'splits')->name('splits');
         Route::put('agreement', 'agreement')->middleware('throttle:20,1,api-team-agreement')->name('agreement');
         Route::post('splits', 'sendSplit')->middleware('throttle:30,1,api-team-splits')->name('splits.store');
+        Route::post('splits/{sheet}/cancel', 'cancelSplit')->whereUuid('sheet')->middleware('throttle:30,1,api-team-splits')->name('splits.cancel');
+        Route::post('splits/{sheet}/resend', 'resendSplit')->whereUuid('sheet')->middleware('throttle:10,1,api-team-splits-resend')->name('splits.resend');
         Route::post('splits/{sheet}/sign', 'sign')->whereUuid('sheet')->middleware('throttle:30,1,api-team-splits')->name('splits.sign');
         Route::post('splits/{sheet}/question', 'question')->whereUuid('sheet')->middleware('throttle:10,1,api-team-splits')->name('splits.question');
     });

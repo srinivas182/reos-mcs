@@ -737,6 +737,8 @@ Route::middleware(['auth', 'verified'])->prefix('team')->name('team.')->group(fu
     Route::post('leads/{offer}/claim', [TeamController::class, 'claim'])->whereUuid('offer')->middleware('throttle:60,1,team-claim')->name('claim');
     Route::put('agreement', [TeamController::class, 'agreement'])->middleware('throttle:20,1,team-agreement')->name('agreement');
     Route::post('splits', [TeamController::class, 'sendSplit'])->middleware('throttle:30,1,team-splits')->name('splits.store');
+    Route::post('splits/{sheet}/cancel', [TeamController::class, 'cancelSplit'])->whereUuid('sheet')->middleware('throttle:30,1,team-splits')->name('splits.cancel');
+    Route::post('splits/{sheet}/resend', [TeamController::class, 'resendSplit'])->whereUuid('sheet')->middleware('throttle:10,1,team-splits-resend')->name('splits.resend');
     Route::post('splits/{sheet}/sign', [TeamController::class, 'sign'])->whereUuid('sheet')->middleware('throttle:30,1,team-splits')->name('splits.sign');
     Route::post('splits/{sheet}/question', [TeamController::class, 'question'])->whereUuid('sheet')->middleware('throttle:10,1,team-splits')->name('splits.question');
 });
@@ -826,6 +828,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:organisation.manage'])->prefix('organisation/challenges')->name('organisation.challenges.')->group(function () {
     Route::get('/', [ChallengesController::class, 'broker'])->name('index');
     Route::post('/', [ChallengesController::class, 'store'])->middleware('throttle:20,1,challenges-store')->name('store');
+    Route::delete('{challenge}', [ChallengesController::class, 'destroy'])->whereUuid('challenge')->middleware('throttle:30,1,challenges-remove')->name('destroy');
+    Route::post('{challenge}/restore', [ChallengesController::class, 'restore'])->whereUuid('challenge')->middleware('throttle:30,1,challenges-remove')->name('restore');
 });
 
 // The free candidate studio on the web (B13.3): the page, and JSON for making, checking and posting.
@@ -917,6 +921,9 @@ Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:organisat
     ->controller(BrokerVirtualBrokerController::class)->group(function () {
         Route::get('/', 'index')->name('index');
         Route::post('manual', 'manual')->middleware('throttle:10,1,virtual-broker-manual')->name('manual');
+        Route::post('manual/{version}/restore', 'restoreManual')->whereUuid('version')->middleware('throttle:20,1,virtual-broker-manual-restore')->name('manual.restore');
+        Route::delete('manual/{version}', 'removeManual')->whereUuid('version')->middleware('throttle:20,1,virtual-broker-manual-remove')->name('manual.destroy');
+        Route::get('manual/{version}/download', 'downloadManual')->whereUuid('version')->middleware('throttle:30,1,virtual-broker-manual-download')->name('manual.download');
         Route::put('settings', 'settings')->middleware('throttle:20,1,virtual-broker-settings')->name('settings');
         Route::post('questions/{question}/reply', 'reply')->whereUuid('question')->middleware('throttle:60,1,virtual-broker-reply')->name('reply');
         Route::delete('faq/{entry}', 'removeFaq')->whereNumber('entry')->middleware('throttle:60,1,virtual-broker-faq')->name('faq.destroy');

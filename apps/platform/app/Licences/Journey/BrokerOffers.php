@@ -80,7 +80,9 @@ final readonly class BrokerOffers
             $offer = $offers->get($journey->user_id);
             $rows[] = [
                 'id' => $journey->user_id,
-                'first_name' => PassAnnouncements::firstName((string) $journey->user->name),
+                // First name and initial ("Sofia R."), so two Sofias can be told apart; the full name
+                // and contact details come once the candidate accepts (S23.16, Usha 18).
+                'first_name' => $offer?->status === 'accepted' ? (string) $journey->user->name : SponsoredHelp::firstName((string) $journey->user->name),
                 'city' => $journey->offers_city,
                 'stage' => $journey->passed_on !== null ? 'passed' : ($journey->exam_on !== null ? 'exam_booked' : 'studying'),
                 'offer' => $offer === null ? null : $this->row($offer, forBrokerage: true),

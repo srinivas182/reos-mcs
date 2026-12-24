@@ -5,6 +5,7 @@ import { EmptyState } from '@/components/empty-state';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { settings as settingsRoute } from '@/routes/organisation';
 import type { OpenAgent, SponsoredBoard } from './types';
 
 const card = 'space-y-4 rounded-reos-lg border border-border bg-card p-5';
@@ -59,6 +60,17 @@ export function SponsoredHelp({
                 <p className="font-medium">
                     {t('recruiting.sponsored.pool', { credits: board.pool })}
                 </p>
+                {/* Where credits come from, and the way there (S23.16, Usha 19). */}
+                <div className="flex flex-wrap items-center gap-3">
+                    <p className="text-base text-muted-foreground">
+                        {t('recruiting.sponsored.fundHint')}
+                    </p>
+                    <Button variant="outline" asChild>
+                        <a href={settingsRoute().url}>
+                            {t('recruiting.sponsored.fund')}
+                        </a>
+                    </Button>
+                </div>
             </div>
             {board.candidates.length === 0 ? (
                 <EmptyState

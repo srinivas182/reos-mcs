@@ -23,7 +23,7 @@ final class PoliciesController extends Controller
      *
      * The current manual and its TREC conflicts, the advertising policy, and the brokerage's own rules, each with the TREC rule it contradicts if any.
      *
-     * @response array{data: array{manual: array{version: int, file_name: string, conflicts: int}|null, advertising: array{approval_new_agents: bool, approval_all: bool, banned: int}, rules: list<array{id: int, topic: string, text: string, conflict: array{rule: string, citation: string, url: string|null, excerpt: string, rule_text: string}|null, updated_at: string|null}>, can_manage: bool}}
+     * @response array{data: array{manual: array{version: int, file_name: string, conflicts: int, versions: int}|null, advertising: array{approval_new_agents: bool, approval_all: bool, banned: int}, rules: list<array{id: int, topic: string, text: string, conflict: array{rule: string, citation: string, url: string|null, excerpt: string, rule_text: string}|null, updated_at: string|null}>, can_manage: bool}}
      */
     public function index(#[CurrentUser] User $user, BrokerageAccess $access, BrokerageRules $rules): JsonResponse
     {
