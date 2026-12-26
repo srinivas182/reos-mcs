@@ -1,0 +1,13 @@
+# Code scanning skips (S23.17). Tests use made-up data on purpose; migrations
+# run once, by us, with table and index names from code.
+apps/platform/tests/
+apps/platform/database/migrations/
+apps/platform/vendor/
+node_modules/
+**/node_modules/
+apps/platform/public/build/
+apps/platform/resources/js/routes/
+apps/platform/resources/js/actions/
+apps/platform/resources/js/wayfinder/
+packages/api-client/src/generated/
+.semgrep/

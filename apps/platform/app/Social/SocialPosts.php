@@ -10,6 +10,7 @@ use App\Compliance\ComplianceLog;
 use App\Compliance\TexasAdRules;
 use App\Enums\OrganisationType;
 use App\Jobs\PublishSocialTarget;
+use App\Jobs\ScanStoredFile;
 use App\Mls\ListingPosts;
 use App\Models\Connection;
 use App\Models\Licence;
@@ -338,6 +339,8 @@ final readonly class SocialPosts
         if (! is_string($path)) {
             throw ValidationException::withMessages(['file' => self::line('social.errors.upload')]);
         }
+
+        ScanStoredFile::upload(self::MEDIA_DISK, $path, 'social_media');
 
         return ['path' => $path, 'url' => URL::temporarySignedRoute('social.media', now()->addHours(self::MEDIA_HOURS), ['path' => $path]), 'kind' => $kind];
     }

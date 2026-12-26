@@ -6,6 +6,7 @@ namespace App\VirtualBroker;
 
 use App\Content\Extraction\Section;
 use App\Content\Extraction\TextExtractor;
+use App\Jobs\ScanStoredFile;
 use App\Models\Organisation;
 use App\Models\PolicyManual;
 use App\Models\PolicyPassage;
@@ -66,6 +67,7 @@ final readonly class PolicyKnowledge
         $uuid = (string) Str::uuid7();
         $path = "tenants/{$brokerage->id}/policy/{$uuid}.{$extension}";
         Storage::disk(self::disk())->putFileAs(dirname($path), $file, basename($path));
+        ScanStoredFile::upload(self::disk(), $path, 'policy_manual');
 
         $manual = DB::transaction(function () use ($brokerage, $file, $actor, $sections, $passages, $conflicts, $uuid, $path): PolicyManual {
             // Two uploads at once wait for each other, so versions never collide.

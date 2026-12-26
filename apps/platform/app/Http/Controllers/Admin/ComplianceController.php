@@ -15,6 +15,7 @@ use App\Models\User;
 use App\Services\Audit\AuditLog;
 use App\Services\Audit\AuditLogger;
 use App\Services\Privacy\PrivacyRequests;
+use App\Support\Csv;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -103,7 +104,7 @@ final class ComplianceController extends Controller
 
             foreach ($rows as $event) {
                 [$before, $after] = AuditLog::change($event);
-                fputcsv($out, array_map(self::safe(...), [
+                fputcsv($out, array_map(Csv::cell(...), [
                     $event->created_at->toIso8601String(),
                     $event->actor === null ? 'system' : $event->actor->name,
                     $event->actor?->email,
@@ -186,13 +187,5 @@ final class ComplianceController extends Controller
             'from' => $request->filled('from') ? $request->string('from')->toString() : null,
             'to' => $request->filled('to') ? $request->string('to')->toString() : null,
         ];
-    }
-
-    /** Spreadsheets never run a cell as a formula. */
-    private static function safe(mixed $cell): string
-    {
-        $text = is_scalar($cell) ? (string) $cell : '';
-
-        return preg_match('/^[=+\-@\t\r]/', $text) === 1 ? "'".$text : $text;
     }
 }

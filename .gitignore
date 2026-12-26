@@ -25,3 +25,6 @@ GoogleService-Info.plist
 
 # Preview environment (P7.0)
 deploy/preview/backups/
+
+# Which Caddyfile the preview server last loaded (deploy/preview/bin/deploy.sh).
+deploy/preview/.caddyfile.sha256

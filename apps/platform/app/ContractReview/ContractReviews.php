@@ -10,6 +10,7 @@ use App\Deals\DealFiles;
 use App\Deals\Deals;
 use App\Enums\OrganisationType;
 use App\Jobs\ReviewContract;
+use App\Jobs\ScanStoredFile;
 use App\Models\ContractReview;
 use App\Models\Deal;
 use App\Models\DealFile;
@@ -122,6 +123,7 @@ final readonly class ContractReviews
             } else {
                 $path = "contracts/{$agent->id}/{$uuid}.".($mime === 'application/pdf' ? 'pdf' : ($mime === 'image/png' ? 'png' : 'jpg'));
                 LessonFiles::disk()->put($path, (string) $file->getContent());
+                ScanStoredFile::upload(config()->string('reos.content.disk'), $path, 'contract');
             }
         } else {
             throw ValidationException::withMessages(['file' => self::line('contracts.errors.nothing')]);

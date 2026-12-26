@@ -13,6 +13,7 @@ Goal: catch problems on your own machine first, then spend GitHub Actions minute
 | Docs-only change (`docs/**`, `*.md`, except `docs/integrations/`) | Nothing runs except the "CI result" gate. |
 | Change to the dev environment (`compose.yaml`, `.devcontainer/`, `scripts/dev-*`, migrations, seeders, `.env.example`) | Also the **Dev environment** job: starts the Compose services the way developers do, migrates and seeds, runs `pnpm dev:verify`, and builds the dev container image. |
 | Change to `scripts/` or `docs/integrations/` | **Repo scripts** job (drafts too, about 30 seconds): integrations register valid and its README current, script tests, shellcheck. |
+| Every pull request, drafts and docs-only too | **Secret and code scanning** (about a minute, S23.17): Gitleaks over the whole history (`.gitleaks.toml`), then Semgrep with the rules in `.semgrep/reos.yml`. A finding fails CI. For a real exception, add `// nosemgrep: <rule id> -- <why it is safe>` on the line before. |
 | Merge to `main` | Nothing runs: the pull request already proved it. |
 | A newer push to the same PR | The older run is cancelled automatically. |
 

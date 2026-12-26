@@ -27,8 +27,9 @@ AWS phase.
 | --- | --- | --- |
 | 2.1.1 Passwords at least 12 characters (production) | Met | `Password::defaults` in `AppServiceProvider` (min 12, mixed case, numbers, symbols) |
 | 2.1.7 Breached-password check | Met | `->uncompromised()` (Have I Been Pwned k-anonymity) |
-| 2.2.1 Anti-automation on sign-in | Met | `login`, `sign-in`, `two-factor`, `passkeys`, `phone-code` rate limiters |
-| 2.2.3 Notify on security changes | Met | `NewDeviceSignIn` notification from `SignInRecorder`; devices listed and signed out in Settings |
+| 2.2.1 Anti-automation on sign-in | Met | `login`, `sign-in`, `two-factor`, `passkeys`, `phone-code` rate limiters; 10 wrong passwords for one email from any address pause password sign-in for the hour (`FailedSignIns`, S23.17); `register`, `password-email` and `password-reset` limiters on the routes Fortify leaves open; the preview passes the visitor's real address (Caddy `CF-Connecting-IP`), so limits are per visitor |
+| 2.2.3 Notify on security changes | Met | `NewDeviceSignIn` notification from `SignInRecorder`; `AccountSecurityNotice` when the password is changed or reset and after 10 wrong passwords (S23.17); devices listed and signed out in Settings |
+| 2.5.2 No account enumeration | Met | "Forgot password" answers the same for any email (`PasswordResetLinkAnswer`, S23.17) |
 | 2.3 Authenticator lifecycle: reset links expire | Met | Password broker `expire => 60` (`config/auth.php`) |
 | 2.4 Credential storage: bcrypt/argon | Met | Laravel `Hash`, bcrypt with `BCRYPT_ROUNDS=12` |
 | 2.7 Out-of-band codes: short-lived, rate-limited | Met | Phone codes: `phone-code` limiter, and a 15-minute lock after too many wrong codes (`PhoneSignIn`) |
@@ -43,6 +44,7 @@ AWS phase.
 | 3.3 Session timeout | Met | `SESSION_LIFETIME` (120 min idle); phone tokens revocable per device (`DeviceSessions`) |
 | 3.4 Cookie flags: Secure, HttpOnly, SameSite | Met / Ops | `config/session.php` (http_only, same_site lax); `SESSION_SECURE_COOKIE=true` in deploy env; `SESSION_ENCRYPT=true` |
 | 3.5 Token-based sessions revocable | Met | Sanctum tokens listed and revoked per device (`DeviceSessions`); account deletion revokes all |
+| 3.3.3 Sign out everywhere after a password change | Met | `PasswordChanges` (S23.17): phone tokens revoked, "remember me" replaced, other browsers signed out by `AuthenticateWebSession` |
 | 3.7 Re-authentication for sensitive actions | Met | `ConfirmIdentity` (recent password confirmation) on tenant admin and compliance routes (`routes/admin.php`) |
 
 ## V4 Access control
@@ -51,7 +53,7 @@ AWS phase.
 | --- | --- | --- |
 | 4.1 Least privilege; deny by default | Met | Role chips and route middleware per role; `QueryBudgetTest` and feature tests hit every endpoint per persona |
 | 4.2 IDOR: records scoped to tenant and owner | Met | `BelongsToTenant`, `HasPersonalRows`, PostgreSQL RLS; `reos:tenancy:check` fails CI on an unscoped table |
-| 4.3 Admin interfaces protected | Met | Admin routes need `EnsureAdminTwoStep`, a permission (`can:tenants.manage`, `can:audit.view`) and `ConfirmIdentity`, and are rate-limited; support access needs the customer's grant (`SupportAccessStatus`) |
+| 4.3 Admin interfaces protected | Met | Brokerage, school and association endpoints in `/api/v1` need two-step too (`EnsureApiAdminTwoStep`, S23.17). Admin routes need `EnsureAdminTwoStep`, a permission (`can:tenants.manage`, `can:audit.view`) and `ConfirmIdentity`, and are rate-limited; support access needs the customer's grant (`SupportAccessStatus`) |
 
 ## V5 Validation, sanitising and encoding
 
@@ -112,7 +114,8 @@ AWS phase.
 | 12.1 Upload size limits | Met | `max:` rules on every file field (e.g. contracts 20 MB) |
 | 12.2 File type checked by content | Met | `mimetypes:` plus `extensions:` rules |
 | 12.4 Stored outside the web root; served signed | Met | S3 (SeaweedFS locally), signed temporary URLs |
-| 12.5 Malware scanning | Met | `ScanDealFile` job; infected files deleted |
+| 12.5 Malware scanning | Met | ClamAV: `ScanDealFile`, `ScanMessageAttachment`, `ScanCertificate`, lesson files (`ModuleSources`), and `ScanStoredFile` for every other upload kept as sent (S23.17); infected files deleted and audited |
+| 12.6 Spreadsheet formula injection | Met | Every CSV export goes through `App\Support\Csv` (S23.17); `CsvExportsTest` fails on a new export that doesn't |
 
 ## V13 API and web services
 
@@ -127,6 +130,7 @@ AWS phase.
 | Item | Status | Evidence |
 | --- | --- | --- |
 | 14.2 Dependencies pinned | Met | `composer.lock`, `pnpm-lock.yaml`, frozen installs in CI |
+| 14.1.5 Secret and code scanning | Met | CI "Secret and code scanning" (S23.17): Gitleaks over the whole history (`.gitleaks.toml`) and Semgrep rules in `.semgrep/` (SQL built from variables, code execution, unserialize, TLS off, weak randomness, mass assignment, open redirects, unescaped HTML, `target=_blank`), with examples each rule must still catch |
 | 14.3 No debug or version leaks | Met | `X-Powered-By` removed (`SecurityHeaders`); debug off in production |
 | 14.4 HTTP security headers | Met | `SecurityHeaders`: CSP with per-request nonce, `frame-ancestors 'self'`, `object-src 'none'`, nosniff, Referrer-Policy, Permissions-Policy, COOP; `SecurityHeadersTest` |
 | 14.5 Host header and CORS | Met | Laravel's default CORS: the API answers other origins only without cookies; it authenticates by bearer token, so a cross-origin page can't act as a signed-in person. Tenant hosts resolved from known domains only (ADR 0015) |

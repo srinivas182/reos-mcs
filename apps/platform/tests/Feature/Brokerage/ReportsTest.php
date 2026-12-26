@@ -117,7 +117,7 @@ describe('closings report (A16.3)', function () {
         expect($this->actingAs($this->linda)->getJson('/api/v1/organisation/reports/closings?period=last_year')->json('data.totals'))->toBe(['count' => 1, 'volume' => 250000]);
         $this->actingAs($this->linda)->getJson('/api/v1/organisation/reports/closings?period=forever')->assertUnprocessable();
 
-        $leader = User::factory()->withRole(Role::Broker, $this->okoye)->create(['name' => 'Ada Okoye']);
+        $leader = User::factory()->withTwoFactor()->withRole(Role::Broker, $this->okoye)->create(['name' => 'Ada Okoye']);
         $team = $this->actingAs($leader)->getJson('/api/v1/organisation/reports/closings?period=last_year')->assertOk()->json('data');
         expect($team['scope'])->toBe('team')->and(collect($team['by_agent'])->pluck('name')->all())->toBe(['Maria Garcia']);
         expect($this->actingAs($leader)->getJson('/api/v1/organisation/reports/closings')->json('data.totals.count'))->toBe(0);

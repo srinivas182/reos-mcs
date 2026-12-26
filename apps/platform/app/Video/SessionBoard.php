@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Video;
 
+use App\Jobs\ScanStoredFile;
 use App\Models\User;
 use App\Models\VideoSession;
 use App\Services\Content\LessonFiles;
@@ -55,6 +56,7 @@ final readonly class SessionBoard
         if ($image !== null) {
             $path = 'sessions/'.$session->uuid.'/whiteboard.png';
             LessonFiles::disk()->putFileAs(dirname($path), $image, basename($path));
+            ScanStoredFile::upload(config()->string('reos.content.disk'), $path, 'whiteboard');
         }
 
         $session->forceFill(['whiteboard' => $json, 'whiteboard_image' => $path, 'whiteboard_updated_at' => now()])->save();

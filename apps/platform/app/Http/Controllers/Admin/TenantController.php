@@ -23,6 +23,7 @@ use App\Models\User;
 use App\Rewards\PointsStatements;
 use App\Services\Tenancy\SupportAccess;
 use App\Services\Tenancy\Tenants;
+use App\Support\Csv;
 use App\Tenancy\TenantFeature;
 use App\Tenancy\TenantLimits;
 use App\Tenancy\TenantPlan;
@@ -171,18 +172,12 @@ final class TenantController extends Controller
             foreach ($rows as $row) {
                 /** @var array<string, mixed> $row */
                 fputcsv($out, array_map(
-                    static fn (mixed $value): string => self::csvCell(is_array($value) ? implode(' ', array_map(static fn (mixed $v): string => is_scalar($v) ? (string) $v : '', $value)) : (is_scalar($value) ? (string) $value : '')),
+                    static fn (mixed $value): string => Csv::cell(is_array($value) ? implode(' ', array_map(static fn (mixed $v): string => is_scalar($v) ? (string) $v : '', $value)) : (is_scalar($value) ? (string) $value : '')),
                     [$row['id'], $row['name'], $row['type'], $row['parent'], $row['states'], $row['plan'], $row['seats'], $row['members'], $row['domain'], $row['cell'], $row['status']],
                 ), escape: '');
             }
             fclose($out);
         }, 'reos-tenants-'.now()->toDateString().'.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
-    }
-
-    /** Spreadsheet formula injection: a leading =, +, - or @ is made plain text. */
-    private static function csvCell(string $value): string
-    {
-        return in_array(substr($value, 0, 1), ['=', '+', '-', '@'], true) ? "'".$value : $value;
     }
 
     /** @return array{type: string|null, status: string|null, state: string|null, search: string|null} */

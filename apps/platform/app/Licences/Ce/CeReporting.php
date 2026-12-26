@@ -22,6 +22,7 @@ use App\Notifications\CeLicenceCheck;
 use App\Schools\SchoolSettings;
 use App\Services\Audit\AuditLogger;
 use App\Services\Integrations\IntegrationHub;
+use App\Support\Csv;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Contracts\Foundation\Application;
@@ -252,14 +253,14 @@ final readonly class CeReporting
             $started = $course === null ? null : CourseProgress::query()->where('user_id', $completion->user_id)->where('course_id', $course->id)->first()?->created_at;
             // The approval the line was reported under (S23.4, B074).
             $approval = $course === null ? null : ($course->approvals->firstWhere('number', $line->course_number) ?? $this->approval($course, $report->state_code, $completion->completed_on));
-            fputcsv($out, [
+            Csv::row($out, [
                 $licence?->type === LicenceType::Broker ? 'BRK' : 'SALE',
                 $line->licence_number ?? '',
                 $line->course_number ?? '',
                 $approval !== null && in_array($approval->delivery, [Delivery::Classroom, Delivery::LiveOnline], true) ? 'Classroom' : 'Distance Learning',
                 ($started === null ? CarbonImmutable::parse($completion->completed_on) : CarbonImmutable::instance($started))->format('mdY'),
                 CarbonImmutable::parse($completion->completed_on)->format('mdY'),
-            ], escape: '');
+            ]);
         }
 
         rewind($out);

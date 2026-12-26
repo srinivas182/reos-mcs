@@ -784,6 +784,23 @@
     },
     "confirm": {
       "signInAgain": "Por su seguridad, vuelva a iniciar sesión para abrir esa página."
+    },
+    "security": {
+      "passwordChanged": {
+        "subject": "Se cambió la contraseña de su cuenta de RealPod",
+        "body": "Se acaba de cambiar su contraseña. Se cerró la sesión en todos los demás navegadores y teléfonos que tenían su cuenta abierta."
+      },
+      "passwordReset": {
+        "subject": "Se restableció la contraseña de su cuenta de RealPod",
+        "body": "Se acaba de restablecer su contraseña con un enlace enviado a este correo. Se cerró la sesión en todos los navegadores y teléfonos que tenían su cuenta abierta."
+      },
+      "failedSignIns": {
+        "subject": "Alguien está intentando iniciar sesión en su cuenta de RealPod",
+        "body": "Se ingresaron 10 contraseñas incorrectas para su cuenta en la última hora, por lo que el inicio de sesión con contraseña está en pausa hasta por una hora. Puede seguir iniciando sesión con una llave de acceso o un código por teléfono."
+      },
+      "when": "Cuándo: {{time}}",
+      "notYou": "Si no fue usted, restablezca su contraseña desde la página de inicio de sesión, active la verificación en dos pasos en Configuración › Seguridad y luego comuníquese con soporte.",
+      "resetLinkSent": "Si ese correo tiene una cuenta de RealPod, le enviamos un enlace para restablecer la contraseña. Revise su bandeja de entrada y la carpeta de correo no deseado."
     }
   },
   "signIn": {
@@ -2417,6 +2434,8 @@
         "account.deletion_cancelled": "Se retiró la eliminación de la cuenta",
         "account.deletion_requested": "Pidió eliminar la cuenta",
         "auth.device_revoked": "Cerró la sesión de un dispositivo",
+        "auth.password_changed": "Cambió su contraseña",
+        "auth.password_reset": "Restableció su contraseña",
         "auth.sign_in_failed": "Inicio de sesión fallido",
         "auth.signed_in": "Inició sesión",
         "auth.signed_out": "Cerró sesión",
@@ -2723,7 +2742,8 @@
         "policy_manual.restored": "Versión del manual de políticas restaurada",
         "policy_manual.removed": "Versión del manual de políticas eliminada",
         "team.split_cancelled": "Hoja de reparto cancelada",
-        "team.split_resent": "Hoja de reparto enviada de nuevo"
+        "team.split_resent": "Hoja de reparto enviada de nuevo",
+        "upload.infected": "Eliminó un archivo que no pasó el análisis de virus"
       }
     }
   },

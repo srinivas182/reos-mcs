@@ -124,6 +124,26 @@ final class ActiveRole
         return $membership !== null && $this->blocked($user, $membership);
     }
 
+    /**
+     * Holds an admin role anywhere and has no two-step (S23.17). The API's
+     * admin endpoints check this, not the active role: they act for the
+     * brokerage, school or association whichever role the phone has chosen.
+     */
+    public function holdsAdminWithoutTwoStep(User $user): bool
+    {
+        if (self::hasTwoStep($user) || Preview::on()) {
+            return false;
+        }
+
+        foreach ($this->memberships->of($user) as $membership) {
+            if ($membership->role->isAdmin()) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public static function hasTwoStep(User $user): bool
     {
         return $user->two_factor_confirmed_at !== null || $user->passkeys()->exists();

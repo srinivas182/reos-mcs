@@ -2,7 +2,9 @@
 
 use App\Authorization\RoleRefused;
 use App\Features\FlagUsage;
+use App\Http\Middleware\AuthenticateWebSession;
 use App\Http\Middleware\EnsureAccountActive;
+use App\Http\Middleware\EnsureApiAdminTwoStep;
 use App\Http\Middleware\FollowBrowserTimezone;
 use App\Http\Middleware\HandleAppearance;
 use App\Http\Middleware\HandleInertiaRequests;
@@ -64,12 +66,15 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // The phone app's language (B3.2b): tool descriptions and messages match its screen.
         // Tenancy (A4.1, ADR 0015): whose data this request may touch.
-        $middleware->api(append: [SetApiLocale::class, ResolveTenant::class, RecordLastActive::class]);
-        $middleware->alias(['tenancy.platform' => PlatformScope::class]);
+        $middleware->api(append: [SetApiLocale::class, ResolveTenant::class, RecordLastActive::class, EnsureApiAdminTwoStep::class]);
+        $middleware->alias(['tenancy.platform' => PlatformScope::class, 'auth.session' => AuthenticateWebSession::class]);
         // Before throttling (the API limit is per tenant) and route model binding (bound models are isolated).
         $middleware->throttleApi();
         // ThrottleRequests comes before SubstituteBindings in Laravel's priority list, so this covers both.
         $middleware->prependToPriorityList(before: ThrottleRequests::class, prepend: ResolveTenant::class);
+
+        // A password change or reset signs every other browser out (S23.17): their session's password hash no longer matches.
+        $middleware->authenticateSessions();
 
         $middleware->web(append: [
             EnsureAccountActive::class,

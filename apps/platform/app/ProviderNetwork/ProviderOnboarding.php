@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\ProviderNetwork;
 
 use App\Features\Flags;
+use App\Jobs\ScanStoredFile;
 use App\Licences\ProviderLicences;
 use App\Models\Organisation;
 use App\Models\Product;
@@ -122,6 +123,10 @@ final readonly class ProviderOnboarding
         if ($id !== null) {
             $disk = config()->string('reos.content.disk');
             $path = $id->storeAs("provider-ids/{$user->id}", Str::uuid7().'.'.($id->guessExtension() ?? 'jpg'), $disk);
+
+            if (is_string($path)) {
+                ScanStoredFile::upload($disk, $path, 'provider_id');
+            }
 
             if ($existing?->document_path !== null) {
                 Storage::disk($disk)->delete($existing->document_path);

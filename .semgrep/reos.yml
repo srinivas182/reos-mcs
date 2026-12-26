@@ -1,0 +1,135 @@
+# Code scanning (S23.17, security review gap 8). CI runs these rules on every
+# pull request (`semgrep scan --config .semgrep`), and any finding fails it.
+# They are kept here, not fetched, so every run checks the same things.
+# A real exception gets `// nosemgrep: <rule id>` with a comment saying why.
+rules:
+  # ---------- SQL injection ----------
+  - id: reos.php.raw-sql-with-variables
+    languages: [php]
+    severity: ERROR
+    message: >-
+      Raw SQL built from a variable can be injected. Use the query builder, or
+      a constant SQL fragment with ? bindings passed as the second argument.
+    pattern-either:
+      - patterns:
+          - pattern-either:
+              - pattern: DB::$METHOD("...$X...", ...)
+              - pattern: DB::$METHOD($A . $B, ...)
+          - metavariable-regex:
+              metavariable: $METHOD
+              regex: ^(raw|select|selectOne|statement|unprepared|insert|update|delete|affectingStatement)$
+      - patterns:
+          - pattern-either:
+              - pattern: $Q->$METHOD("...$X...", ...)
+              - pattern: $Q->$METHOD($A . $B, ...)
+          - metavariable-regex:
+              metavariable: $METHOD
+              regex: ^(selectRaw|whereRaw|orWhereRaw|havingRaw|orHavingRaw|orderByRaw|groupByRaw|fromRaw)$
+
+  # ---------- Code and command execution ----------
+  - id: reos.php.code-execution
+    languages: [php]
+    severity: ERROR
+    message: Running code or shell commands from PHP is not allowed; use Symfony Process with an argument list.
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: assert($X)
+      - pattern: create_function(...)
+      - pattern: exec(...)
+      - pattern: shell_exec(...)
+      - pattern: system(...)
+      - pattern: passthru(...)
+      - pattern: popen(...)
+      - pattern: proc_open(...)
+      - pattern: Process::fromShellCommandline(...)
+
+  - id: reos.php.unserialize
+    languages: [php]
+    severity: ERROR
+    message: unserialize() on outside data can run code. Use json_decode, or pass ['allowed_classes' => false].
+    patterns:
+      - pattern: unserialize($X)
+      - pattern-not: unserialize($X, ['allowed_classes' => false])
+
+  - id: reos.php.extract
+    languages: [php]
+    severity: ERROR
+    message: extract() can overwrite any variable from outside data.
+    pattern: extract(...)
+
+  # ---------- Transport ----------
+  - id: reos.php.tls-verification-off
+    languages: [php]
+    severity: ERROR
+    message: Never turn TLS certificate checks off.
+    pattern-either:
+      - pattern: Http::withoutVerifying(...)
+      - pattern: $H->withoutVerifying(...)
+      - pattern: "['verify' => false, ...]"
+      - pattern: curl_setopt($C, CURLOPT_SSL_VERIFYPEER, false)
+      - pattern: curl_setopt($C, CURLOPT_SSL_VERIFYHOST, 0)
+
+  # ---------- Weak randomness and hashing for secrets ----------
+  - id: reos.php.weak-random-for-secrets
+    languages: [php]
+    severity: ERROR
+    message: rand(), mt_rand() and uniqid() are guessable. Use random_int(), random_bytes() or Str::random().
+    pattern-either:
+      - pattern: rand(...)
+      - pattern: mt_rand(...)
+      - pattern: uniqid(...)
+
+  # ---------- Mass assignment ----------
+  - id: reos.php.mass-assignment-from-request
+    languages: [php]
+    severity: ERROR
+    message: Saving everything the request sent lets people set fields they shouldn't. Use $request->validated() or name the fields.
+    pattern-either:
+      - pattern: $M::create($REQ->all())
+      - pattern: $M->update($REQ->all())
+      - pattern: $M->fill($REQ->all())
+      - pattern: $M->forceFill($REQ->all())
+
+  # ---------- Open redirects ----------
+  - id: reos.php.open-redirect
+    languages: [php]
+    severity: ERROR
+    message: Redirecting to an address from the request lets phishing links borrow RealPod's name. Redirect to a named route, or check the host first.
+    pattern-either:
+      - pattern: redirect()->away($REQ->input(...))
+      - pattern: redirect()->away($REQ->query(...))
+      - pattern: redirect($REQ->input(...))
+      - pattern: redirect($REQ->query(...))
+
+  # ---------- Browser: XSS ----------
+  - id: reos.ts.dangerously-set-inner-html
+    languages: [typescript]
+    severity: ERROR
+    message: >-
+      dangerouslySetInnerHTML puts HTML on the page unescaped. Render text
+      instead; the only exception is the server-made two-step QR code.
+    pattern: <$EL dangerouslySetInnerHTML={$X} />
+
+  - id: reos.ts.inner-html-or-eval
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: Writing HTML into the page or running strings as code allows XSS.
+    pattern-either:
+      - pattern: $E.innerHTML = $X
+      - pattern: $E.outerHTML = $X
+      - pattern: $E.insertAdjacentHTML(...)
+      - pattern: document.write(...)
+      - pattern: eval(...)
+      - pattern: new Function(...)
+      - pattern: setTimeout("...", ...)
+      - pattern: setInterval("...", ...)
+
+  - id: reos.ts.target-blank-without-noopener
+    languages: [typescript]
+    severity: ERROR
+    message: A link that opens a new tab needs rel="noopener noreferrer" so the other site can't take over this tab (reverse tabnabbing).
+    patterns:
+      - pattern: <a target="_blank" ...>...</a>
+      - pattern-not: <a target="_blank" rel="noopener noreferrer" ...>...</a>
+      - pattern-not: <a target="_blank" rel="noreferrer noopener" ...>...</a>
+      - pattern-not: <a target="_blank" rel="noreferrer" ...>...</a>
