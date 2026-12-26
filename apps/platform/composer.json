@@ -131,7 +131,8 @@
         "audit": {
             "ignore": {
                 "PKSA-4hy6-m98j-dz9f": "False positive: the feed lists GHSA-5wcm-3v2w-8362 as \">=12.45.0|<13.27.0\" (OR), which matches every version. Real range is >=12.45.0,<13.27.0; we run 13.46+.",
-                "PKSA-8qx3-n5y5-vvnd": "False positive: the feed lists GHSA-78fx-h6xr-vch4 (CVE-2025-27515) as \"<11.44.1|>=12|<12.1.1\", which matches every version. Fixed in 12.1.1; we run 13.46+."
+                "PKSA-8qx3-n5y5-vvnd": "False positive: the feed lists GHSA-78fx-h6xr-vch4 (CVE-2025-27515) as \"<11.44.1|>=12|<12.1.1\", which matches every version. Fixed in 12.1.1; we run 13.46+.",
+                "PKSA-8t27-w1tz-x58n": "xmlseclibs RSA key-size DoS (GHSA-c6f7-963g-57x7), fixed only in 5.0.3; onelogin/php-saml 4.6 requires ^4. Mitigated: SamlClient::refuseUnsafe refuses oversized responses and keys over 8192 bits before parsing (S23.17). Remove when php-saml allows xmlseclibs 5."
             }
         }
     },

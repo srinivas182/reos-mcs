@@ -28,6 +28,9 @@ use Throwable;
  */
 final readonly class SamlClient
 {
+    /** Real responses are a few kilobytes; 512 KB leaves room for large attribute sets. */
+    private const int MAX_RESPONSE_BYTES = 524288;
+
     /** Member number (NRDS) attributes, most specific first (A18.1a). */
     public const MEMBER_ATTRIBUTES = ['nrdsId', 'nrds_id', 'NRDS', 'nrds', 'memberId', 'MemberNumber', 'member_id'];
 
@@ -102,6 +105,8 @@ final readonly class SamlClient
         // OneLogin compares Destination and Recipient with "the current URL",
         // which it reads from $_SERVER. Point it at the ACS address for the
         // check, then put everything back (the process may serve others).
+        self::refuseUnsafe($samlResponse);
+
         $server = $_SERVER;
         $acs = parse_url($sp->acsUrl);
         Utils::setBaseURL(($acs['scheme'] ?? 'https').'://'.($acs['host'] ?? '').(isset($acs['port']) ? ':'.$acs['port'] : '').'/');
@@ -148,6 +153,35 @@ final readonly class SamlClient
     }
 
     /** REOS's own metadata, for the identity provider's admin. */
+    /**
+     * Refuses a SAML response before any XML or signature work (S23.17).
+     *
+     * xmlseclibs 4 (all OneLogin 4.x allows) has no cap on RSA key sizes
+     * (GHSA-c6f7-963g-57x7): a key sent inside the message could tie up a
+     * worker for minutes. A response is refused when it is oversized or
+     * carries an RSA or DSA key larger than 8192 bits (RSAKeyValue,
+     * DSAKeyValue). Signatures are checked with the identity provider's saved
+     * certificate in any case.
+     */
+    public static function refuseUnsafe(string $samlResponse): void
+    {
+        $xml = strlen($samlResponse) > self::MAX_RESPONSE_BYTES * 2 ? false : base64_decode($samlResponse, true);
+
+        if ($xml === false || strlen($xml) > self::MAX_RESPONSE_BYTES) {
+            throw new SsoProblem('sso.errors.rejected', 'SAML response refused before parsing: too large or not base64.');
+        }
+
+        // Base64 lengths: 8192 bits is 1368 characters; RSA exponents and DSA's Q are short.
+        $limits = ['Modulus' => 1400, 'Exponent' => 16, 'P' => 1400, 'G' => 1400, 'Y' => 1400, 'J' => 1400, 'Q' => 100];
+        preg_match_all('/<(?:[\w-]+:)?(Modulus|Exponent|P|Q|G|Y|J)\b[^>]*>([^<]*)</', $xml, $parts, PREG_SET_ORDER);
+
+        foreach ($parts as [, $name, $value]) {
+            if (strlen((string) preg_replace('/\s+/', '', $value)) > $limits[$name]) {
+                throw new SsoProblem('sso.errors.rejected', 'SAML response refused before parsing: a key in it is too large.');
+            }
+        }
+    }
+
     public function serviceProviderMetadata(ServiceProvider $sp): string
     {
         $settings = new Settings([
