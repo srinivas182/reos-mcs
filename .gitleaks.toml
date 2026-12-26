@@ -1,0 +1,15 @@
+# Secret scanning (S23.17, security review gap 8): CI runs Gitleaks over the
+# whole history on every pull request. Gitleaks' own rules apply; only test
+# files and fixtures, whose "keys" are made up, are left out.
+title = "REOS"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Made-up keys in tests and fixtures"
+paths = [
+  '''apps/platform/tests/''',
+  '''apps/mobile/src/.*__tests__/''',
+  '''apps/mobile/src/.*\.test\.tsx?$''',
+]

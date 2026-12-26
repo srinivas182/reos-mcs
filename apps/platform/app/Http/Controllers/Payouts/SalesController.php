@@ -12,6 +12,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Organisation;
 use App\Models\User;
 use App\Services\Authorization\ActiveRole;
+use App\Support\Csv;
 use Carbon\CarbonImmutable;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\RedirectResponse;
@@ -53,7 +54,7 @@ final class SalesController extends Controller
             fputcsv($out, [__('payouts.export.date'), __('payouts.export.order'), __('payouts.export.product'), __('payouts.export.state'), __('payouts.export.price'), __('payouts.export.discount'), __('payouts.export.fee'), __('payouts.export.payees'), __('payouts.export.net'), __('payouts.export.orderStatus'), __('payouts.export.payoutStatus')], escape: '');
 
             foreach ($rows as $row) {
-                fputcsv($out, $row, escape: '');
+                Csv::row($out, $row);
             }
 
             fclose($out);

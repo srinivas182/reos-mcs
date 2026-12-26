@@ -50,6 +50,7 @@ final class DatabaseFingerprint
             // Only numbered ids grow; a UUID id says nothing about what's newest.
             $id = in_array($types['id'] ?? '', ['bigint', 'integer', 'smallint'], true) ? 'max("id")' : 'null';
             $latest = in_array('updated_at', $columns, true) ? 'max("updated_at")' : (in_array('created_at', $columns, true) ? 'max("created_at")' : 'null');
+            // nosemgrep: reos.php.raw-sql-with-variables -- $name comes from information_schema, $id and $latest from fixed choices.
             $stats = DB::selectOne("select count(*) as rows, {$id} as max_id, {$latest} as latest from \"{$name}\"");
             $stats = is_object($stats) ? (array) $stats : [];
 

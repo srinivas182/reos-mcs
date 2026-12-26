@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\ProviderNetwork;
 
 use App\Compliance\ComplianceEngine;
+use App\Jobs\ScanStoredFile;
 use App\Models\ProviderLicence;
 use App\Models\ProviderProfile;
 use App\Models\ProviderServiceArea;
@@ -184,6 +185,10 @@ final readonly class ProviderProfiles
         $old = $profile->getAttribute($column);
         $path = $file->storeAs("provider-photos/{$user->id}", Str::uuid7().'.'.($file->guessExtension() ?? 'jpg'), $disk);
         $profile->forceFill([$column => $path ?: null])->save();
+
+        if (is_string($path) && $path !== '') {
+            ScanStoredFile::upload($disk, $path, 'provider_'.$kind);
+        }
 
         if (is_string($old)) {
             Storage::disk($disk)->delete($old);

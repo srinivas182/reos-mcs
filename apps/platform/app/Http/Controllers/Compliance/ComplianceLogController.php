@@ -14,6 +14,7 @@ use App\Models\Organisation;
 use App\Models\User;
 use App\Notifications\Centre\NotificationCentre;
 use App\Services\Audit\AuditLogger;
+use App\Support\Csv;
 use Carbon\CarbonImmutable;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\Request;
@@ -69,7 +70,7 @@ final class ComplianceLogController extends Controller
             fputcsv($out, array_map($word, ['compliance.log.when', 'compliance.log.agent', 'compliance.log.by', 'compliance.log.channel', 'compliance.log.action', 'compliance.log.rules', 'compliance.log.phrases', 'compliance.log.note']), escape: '');
 
             foreach ($log->export($brokerage, $filters) as $row) {
-                fputcsv($out, array_map(self::cell(...), [
+                fputcsv($out, array_map(Csv::cell(...), [
                     CarbonImmutable::parse($row['at'])->setTimezone($zone)->format('M j, Y g:i A T'), $row['agent'], $row['actor'] ?? '',
                     $word('compliance.log.channels.'.$row['channel']), $word('compliance.log.actions.'.$row['action']),
                     implode('; ', array_unique(array_map(static fn (array $i): string => $word('compliance.engine.'.$i['code']).' ('.$i['citation'].')', $row['issues']))),
@@ -100,11 +101,5 @@ final class ComplianceLogController extends Controller
             'from' => $request->filled('from') ? $request->string('from')->toString() : null,
             'to' => $request->filled('to') ? $request->string('to')->toString() : null,
         ];
-    }
-
-    /** A spreadsheet never runs a cell as a formula. */
-    private static function cell(string $value): string
-    {
-        return preg_match('/^[=+\-@\t\r]/', $value) === 1 ? "'".$value : $value;
     }
 }

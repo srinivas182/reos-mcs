@@ -14,6 +14,7 @@ use App\Models\Organisation;
 use App\Models\User;
 use App\Services\Tenancy\Invitations;
 use App\Services\Tenancy\Seats;
+use App\Support\Csv;
 use App\Support\PhoneNumber;
 use App\Tenancy\Tenancy;
 use Illuminate\Container\Attributes\CurrentUser;
@@ -77,7 +78,7 @@ final class AgentsController extends Controller
 
             foreach ($agents as $agent) {
                 // Cells starting with = + - @ are prefixed so spreadsheets never run them.
-                fputcsv($out, array_map(static fn (?string $cell): string => preg_match('/^[=+\-@\t\r]/', (string) $cell) === 1 ? "'".$cell : (string) $cell, [
+                fputcsv($out, array_map(Csv::cell(...), [
                     $agent['name'], $agent['email'], $agent['team'], $agent['last_active'],
                 ]), escape: '');
             }

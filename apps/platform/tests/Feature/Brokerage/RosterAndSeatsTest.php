@@ -68,7 +68,7 @@ describe('bring in your agents (A15.1b)', function () {
 
     it('is for the brokerage\'s own brokers only', function () {
         $team = Organisation::factory()->create(['type' => OrganisationType::Team, 'parent_id' => $this->bayou->id]);
-        $leader = User::factory()->create();
+        $leader = User::factory()->withTwoFactor()->create();
         app(Memberships::class)->grant($leader, Role::Broker, $team, $this->grace);
         $this->actingAs($leader)->getJson('/api/v1/organisation/roster')->assertNotFound();
         $this->actingAs($this->omar)->getJson('/api/v1/organisation/roster')->assertNotFound();

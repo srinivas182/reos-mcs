@@ -138,6 +138,7 @@ final readonly class KnowledgeSearch
             OR (kb_passages.language <> 'es' AND kb_passages.search @@ websearch_to_tsquery('english', ?))";
         $rank = "ts_rank_cd(kb_passages.search, CASE WHEN kb_passages.language = 'es' THEN websearch_to_tsquery('spanish', ?) ELSE websearch_to_tsquery('english', ?) END)";
 
+        // nosemgrep: reos.php.raw-sql-with-variables -- $match and $rank are constants above; the search text is bound.
         return self::ids($this->scope($states, $language, $liveOnly, $courseId)
             ->whereRaw("({$match})", [$query, $query])
             ->orderByRaw("{$rank} DESC", [$query, $query])
@@ -175,6 +176,7 @@ final readonly class KnowledgeSearch
 
             DB::statement('SET LOCAL hnsw.ef_search = 100');
 
+            // nosemgrep: reos.php.raw-sql-with-variables -- $match and $rank are constants above; the search text is bound.
             return self::ids($this->scope($states, $language, $liveOnly, $courseId)
                 ->whereNotNull('kb_passages.embedding')
                 ->whereRaw('(kb_passages.embedding <=> CAST(? AS vector)) < ?', [$vector, self::MAX_DISTANCE])
@@ -230,6 +232,7 @@ final readonly class KnowledgeSearch
     {
         $options = 'StartSel=[[, StopSel=]], MaxWords=40, MinWords=18, MaxFragments=2, FragmentDelimiter=" … "';
         $placeholders = implode(',', array_fill(0, count($ids), '?'));
+        // nosemgrep: reos.php.raw-sql-with-variables -- $placeholders is only question marks; every value is bound.
         $rows = DB::select(
             "SELECT id, ts_headline(CASE WHEN language = 'es' THEN 'spanish'::regconfig ELSE 'english'::regconfig END, content,
                 CASE WHEN language = 'es' THEN websearch_to_tsquery('spanish', ?) ELSE websearch_to_tsquery('english', ?) END, ?) AS snippet

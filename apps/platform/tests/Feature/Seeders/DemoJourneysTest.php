@@ -91,6 +91,8 @@ it('fills every role\'s journey with linked demo data', function () {
         ->and(CeCompletion::query()->where('user_id', $james->id)->where('source', 'association_event')->exists())->toBeTrue();
 
     // Broker: approvals waiting, deals at risk, candidates asking for offers.
+    // Admin endpoints need two-step outside the preview (S23.17); the demo leans on Preview::on().
+    persona('linda.park')->forceFill(['two_factor_confirmed_at' => now()])->save();
     $this->actingAs(persona('linda.park'))->getJson('/api/v1/organisation/approvals')->assertOk()
         ->assertJsonPath('data.counts.posts', 2)->assertJsonPath('data.counts.pages', 1)->assertJsonPath('data.counts.questions', 2);
     expect(app(Oversight::class)->board(persona('linda.park'))['counts']['deals_at_risk'])->toBeGreaterThanOrEqual(2)

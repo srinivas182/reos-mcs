@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Content\Avatars;
 
 use App\Authorization\Role;
+use App\Jobs\ScanStoredFile;
 use App\Models\AvatarConsent;
 use App\Models\Organisation;
 use App\Models\User;
@@ -72,6 +73,7 @@ final readonly class AvatarConsents
         $extension = $sample->guessExtension() ?: 'mp4';
         $path = "tenants/{$school->id}/avatars/{$uuid}.{$extension}";
         LessonFiles::disk()->putFileAs(dirname($path), $sample, basename($path));
+        ScanStoredFile::upload(config()->string('reos.content.disk'), $path, 'avatar_sample');
 
         if ($existing?->sample_path !== null && $existing->sample_path !== $path) {
             LessonFiles::disk()->delete($existing->sample_path);

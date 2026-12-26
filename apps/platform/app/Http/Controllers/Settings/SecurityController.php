@@ -8,7 +8,9 @@ use App\Http\Requests\Settings\TwoFactorAuthenticationRequest;
 use App\Http\Resources\DeviceResource;
 use App\Models\PersonalAccessToken;
 use App\Models\User;
+use App\Notifications\AccountSecurityNotice;
 use App\Services\Identity\DeviceSessions;
+use App\Services\Identity\PasswordChanges;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
@@ -20,6 +22,8 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class SecurityController extends Controller
 {
+    public function __construct(private readonly PasswordChanges $passwords) {}
+
     /**
      * Show the user's security settings page.
      */
@@ -99,6 +103,9 @@ class SecurityController extends Controller
         $user->update([
             'password' => $request->password,
         ]);
+
+        // Signs every other browser and phone out and tells the owner (S23.17).
+        $this->passwords->changed($user, AccountSecurityNotice::PASSWORD_CHANGED, $request->session()->getId());
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('settings.security.passwordSaved')]);
 

@@ -784,6 +784,23 @@
     },
     "confirm": {
       "signInAgain": "For your safety, please sign in again to open that page."
+    },
+    "security": {
+      "passwordChanged": {
+        "subject": "Your RealPod password was changed",
+        "body": "Your password was just changed. Every other browser and phone signed in to your account has been signed out."
+      },
+      "passwordReset": {
+        "subject": "Your RealPod password was reset",
+        "body": "Your password was just reset with a link sent to this email. Every browser and phone signed in to your account has been signed out."
+      },
+      "failedSignIns": {
+        "subject": "Someone is trying to sign in to your RealPod account",
+        "body": "There have been 10 wrong passwords for your account in the last hour, so signing in with a password is paused for up to an hour. You can still sign in with a passkey or a phone code."
+      },
+      "when": "When: {{time}}",
+      "notYou": "If this wasn't you, reset your password from the sign-in page, turn on two-step in Settings › Security, then contact support.",
+      "resetLinkSent": "If that email has a RealPod account, we've sent it a link to reset the password. Check your inbox and spam folder."
     }
   },
   "signIn": {
@@ -2417,6 +2434,8 @@
         "account.deletion_cancelled": "Account deletion withdrawn",
         "account.deletion_requested": "Asked to delete the account",
         "auth.device_revoked": "Signed a device out",
+        "auth.password_changed": "Changed their password",
+        "auth.password_reset": "Reset their password",
         "auth.sign_in_failed": "Sign-in failed",
         "auth.signed_in": "Signed in",
         "auth.signed_out": "Signed out",
@@ -2723,7 +2742,8 @@
         "policy_manual.restored": "Policy manual version restored",
         "policy_manual.removed": "Policy manual version deleted",
         "team.split_cancelled": "Split sheet canceled",
-        "team.split_resent": "Split sheet sent again"
+        "team.split_resent": "Split sheet sent again",
+        "upload.infected": "Deleted an upload that failed the virus scan"
       }
     }
   },

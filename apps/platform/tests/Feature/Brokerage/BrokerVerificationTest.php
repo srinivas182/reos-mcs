@@ -31,7 +31,7 @@ beforeEach(function () {
     // TREC's records (Simulator): Grace Hill (broker 9033333) is the designated broker of
     // Bayou City Homes LLC (0600123), which sponsors Maria Lopez and Omar Haddad.
     $this->artisan('reos:regulators:import')->assertSuccessful();
-    $this->grace = User::factory()->create(['name' => 'Grace Hill']);
+    $this->grace = User::factory()->withTwoFactor()->create(['name' => 'Grace Hill']);
 });
 
 describe('verify your brokerage (A15.1a)', function () {

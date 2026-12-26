@@ -7,15 +7,24 @@ namespace App\Providers;
 use App\Actions\Fortify\CreateNewUser;
 /* @end-chisel-registration */
 use App\Actions\Fortify\ResetUserPassword;
+use App\Http\Responses\PasswordResetLinkAnswer;
+use App\Services\Identity\FailedSignIns;
 use App\Services\Identity\SignInOptions;
 use App\Services\Tenancy\SingleSignOn;
+use Illuminate\Auth\Events\Failed;
+use Illuminate\Auth\Events\Login;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 use Inertia\Inertia;
+use Laravel\Fortify\Contracts\FailedPasswordResetLinkRequestResponse;
+use Laravel\Fortify\Contracts\SuccessfulPasswordResetLinkRequestResponse;
 use Laravel\Fortify\Features;
 use Laravel\Fortify\Fortify;
 
@@ -26,7 +35,10 @@ class FortifyServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // The same answer whether or not the email has an account (S23.17).
+        $this->app->bind(SuccessfulPasswordResetLinkRequestResponse::class, PasswordResetLinkAnswer::class);
+        $this->app->bind(FailedPasswordResetLinkRequestResponse::class, PasswordResetLinkAnswer::class);
+        $this->app->singleton(FailedSignIns::class);
     }
 
     /**
@@ -37,6 +49,27 @@ class FortifyServiceProvider extends ServiceProvider
         $this->configureActions();
         $this->configureViews();
         $this->configureRateLimiting();
+        $this->throttleAccountRoutes();
+
+        Event::listen(Failed::class, [FailedSignIns::class, 'failed']);
+        Event::listen(Login::class, [FailedSignIns::class, 'succeeded']);
+    }
+
+    /**
+     * Fortify gives registering, asking for a reset link and resetting a
+     * password no limit (S23.17, security review gap 3), so each gets its own
+     * named limiter once Fortify's routes exist.
+     */
+    private function throttleAccountRoutes(): void
+    {
+        $this->app->booted(function (): void {
+            $routes = Route::getRoutes();
+            $routes->refreshNameLookups();
+
+            foreach (['register.store' => 'register', 'password.email' => 'password-email', 'password.update' => 'password-reset'] as $name => $limiter) {
+                $routes->getByName($name)?->middleware('throttle:'.$limiter);
+            }
+        });
     }
 
     /**
@@ -109,10 +142,31 @@ class FortifyServiceProvider extends ServiceProvider
         /* @end-chisel-2fa */
 
         RateLimiter::for('login', function (Request $request) {
-            $throttleKey = Str::transliterate($request->string(Fortify::username())->lower()->value().'|'.$request->ip());
+            $email = $request->string(Fortify::username())->lower()->value();
+            $throttleKey = Str::transliterate($email.'|'.$request->ip());
+
+            // Too many wrong passwords for this email from anywhere (S23.17): paused for the hour.
+            $failures = $this->app->make(FailedSignIns::class);
+
+            if ($failures->paused($email)) {
+                throw new ThrottleRequestsException(headers: ['Retry-After' => $failures->availableIn($email)]);
+            }
 
             return Limit::perMinute(5)->by($throttleKey);
         });
+
+        // Account routes Fortify leaves open (S23.17): per address, and per email where there is one.
+        RateLimiter::for('register', fn (Request $request) => [
+            Limit::perHour(10)->by($request->ip()),
+        ]);
+        RateLimiter::for('password-email', fn (Request $request) => [
+            Limit::perMinute(5)->by($request->ip()),
+            Limit::perHour(5)->by('reset-link|'.hash('sha256', $request->string('email')->lower()->value())),
+        ]);
+        RateLimiter::for('password-reset', fn (Request $request) => [
+            Limit::perMinute(5)->by($request->ip()),
+            Limit::perHour(10)->by('reset|'.hash('sha256', $request->string('email')->lower()->value())),
+        ]);
 
         /* @chisel-passkeys */
         RateLimiter::for('passkeys', function (Request $request) {

@@ -1,8 +1,24 @@
 # Cloudflare terminates HTTPS; the tunnel reaches Caddy over the private network.
+#
+# The visitor's real address (S23.17, security review gap 2): only cloudflared
+# reaches Caddy, from the private Docker network, so that network is trusted
+# and the visitor's address is read from Cloudflare's CF-Connecting-IP header
+# (Cloudflare sets it and overwrites any copy a visitor sends). The app then
+# rate-limits, logs and alerts per visitor, not per tunnel.
+{
+	servers {
+		trusted_proxies static private_ranges
+		client_ip_headers CF-Connecting-IP
+	}
+}
+
 :80 {
 	@websockets path /app/* /apps/*
-	reverse_proxy @websockets reverb:8080
+	reverse_proxy @websockets reverb:8080 {
+		header_up X-Forwarded-For {client_ip}
+	}
 	reverse_proxy web:8000 {
 		header_up X-Forwarded-Proto https
+		header_up X-Forwarded-For {client_ip}
 	}
 }

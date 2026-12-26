@@ -117,7 +117,8 @@ it('shows session reviews that count and lets the instructor reply', function ()
         'starts_at' => now()->subDays(3), 'ends_at' => now()->subDays(3)->addMinutes(30), 'minutes' => 30, 'topic' => 'Real estate math', 'status' => 'completed', 'price_cents' => 4500,
         'rating' => $stars, 'rating_comment' => "{$stars} stars", 'rated_at' => now()->subHours($hoursAgo), 'review_status' => $status]);
     $ava = $booking($this->dana, 5);
-    $booking($this->james, 4);
+    // Rated earlier than Dana, so the newest-first order never ties (it flaked when both shared a second).
+    $booking($this->james, 4, null, 50);
     $booking($this->james, 1, 'pending');
     $booking($this->dana, 3, null, 2);
 

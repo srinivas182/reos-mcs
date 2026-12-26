@@ -907,3 +907,31 @@ All are in the existing shells.
 - **Agent (web):** My association, top bar state chip.
 
 All are in the existing shells.
+
+## S23.17 Security review: the eight code gaps
+
+The security review of 26 December (code on main at 9513e0e) found the basics in place: bound SQL, escaped output, CSP with a nonce, signed webhooks, two-step on web admin screens, row-level security, ClamAV on deals, messages and certificates. It found eight gaps. This change closes all of them.
+
+### As built
+1. **Two-step on the API's admin endpoints.** `EnsureApiAdminTwoStep` (api group) answers 403 with `roles.errors.twoStepRequired` on `/api/v1/organisation`, `/association` and `/school` for anyone who holds an admin role and has no two-step, whichever role the phone has chosen. Personal endpoints (`/api/v1/me`) stay open so the app can send them to set it up. The preview is unchanged (`Preview::on()`).
+2. **The visitor's real address on the preview.** Caddy trusts the private Docker network, reads `CF-Connecting-IP` and passes `X-Forwarded-For`. `deploy.sh` restarts Caddy when the Caddyfile changes. Per-address limits, the audit log and the devices list now see each visitor.
+3. **Guessing one account from many addresses.** `FailedSignIns` counts wrong passwords per email from anywhere: after 10 in an hour, password sign-in for that email waits out the hour (429) and the owner gets one email. Passkeys, phone codes and reset links still work, so nobody else can lock the owner out. A successful sign-in starts the count again. Registering (10 an hour per address), reset links (5 a minute per address, 5 an hour per email) and resetting (5 a minute, 10 an hour per email) have their own named limiters.
+4. **Who has an account.** "Forgot password" always says "If that email has a RealPod account, we've sent it a link…", for unknown emails and when asked too often too.
+5. **After a password change or reset.** `PasswordChanges`: every phone token is revoked (audited per device), "remember me" is replaced, other browsers are signed out on their next request (`AuthenticateWebSession`, Laravel's `AuthenticateSession` for session sign-ins only), and the owner is emailed. The browser that made the change stays signed in. Audited as `auth.password_changed` / `auth.password_reset`.
+6. **Spreadsheet formulas in exports.** `App\Support\Csv` makes a cell starting with `= + - @`, a tab or a return plain text, and leaves numbers alone. Sales, TREC CE reports, agents, tenants, the audit export and the compliance log all use it.
+7. **Virus scanning for every upload kept as sent.** `ScanStoredFile` scans policy manuals, contracts for review, social media, provider ID photos and photos, problem-report screenshots, whiteboard images and avatar samples. Infected files are deleted and audited (`upload.infected`). Images RealPod re-encodes itself (logos, site media, brand kits) aren't scanned.
+8. **Secret and code scanning in CI.** A new job on every pull request: Gitleaks over the whole history, and Semgrep with REOS rules (`.semgrep/reos.yml`): SQL built from variables, code and shell execution, `unserialize`, `extract`, TLS checks off, weak randomness, saving `$request->all()`, open redirects, unescaped HTML, `eval`, and `target="_blank"` without `rel`. Each rule has examples it must still catch. The few audited exceptions carry `nosemgrep` with the reason.
+
+- **Dependencies (advisories published today):** Carbon 3.17 and php-saml 4.6. xmlseclibs has no 4.x fix for its RSA key-size DoS, and php-saml still needs 4.x, so `SamlClient::refuseUnsafe` refuses oversized SAML responses and keys over 8192 bits before any parsing. The advisory is listed in composer's audit ignore with that reason, to remove when php-saml allows xmlseclibs 5.
+
+### Explained
+- **Why a pause and not a lock:** a lock that needs support to undo lets anyone lock out a broker by guessing. A pause for the hour, with other ways in, protects the account without giving that power away.
+- **Demo:** the preview still lets demo admins in without two-step, as before. Real tenants need it on the phone as on the web.
+
+### Tests
+- Pest (`tests/Feature/Security`): API admin two-step (refused, refused with a non-admin role chosen, allowed with two-step, `/me` open); the sign-in pause from ten addresses and one email to the owner; the count resetting; the new limiters; the same reset answer for any email; SAML responses with oversized keys refused; a password change revoking phones, replacing "remember me", auditing and emailing; other browsers signed out; a reset doing the same; CSV cells; every export using the helper; scans deleting and auditing infected files; every upload site queuing a scan.
+- Updated: brokerage, verification, reports and demo-journey tests give their brokers two-step.
+- CI: the Semgrep rules' examples.
+
+### Journey screens
+No screens change. The reset-link message on Forgot password (web) is new text in the existing screen.

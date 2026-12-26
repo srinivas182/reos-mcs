@@ -39,4 +39,12 @@ fi
 run php artisan reos:site:defaults
 
 REOS_PREVIEW_TAG="$tag" docker compose up -d --remove-orphans
+
+# Caddy reads its file once, and a git update replaces the file it has open: restart it
+# when the Caddyfile changed (S23.17, the visitor's real address), a second's pause.
+caddy_hash="$(sha256sum Caddyfile | cut -d' ' -f1)"
+if [ "$(cat .caddyfile.sha256 2>/dev/null || true)" != "$caddy_hash" ]; then
+  docker compose restart caddy
+  echo "$caddy_hash" > .caddyfile.sha256
+fi
 echo "REOS preview $tag is starting at ${APP_URL}."

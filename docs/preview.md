@@ -53,6 +53,10 @@ deploy/preview/bin/deploy.sh
 
 `APP_URL` in `deploy/preview/.env` must be `https://realpod.app`, the real address. The app containers trust Caddy's forwarded headers (`TRUSTED_PROXIES=*` in `compose.yaml`), so requests are known to be https and every redirect and shared link is https. If buttons seem to do nothing, or the browser console says "violates the Content Security Policy" for an `http://` address, check these two settings.
 
+### The visitor's real address (S23.17)
+
+Only the tunnel reaches Caddy, so on its own the app would see the tunnel's address for every visitor, and every per-address limit (sign-in, reset links, registering) would be shared by everyone. `deploy/preview/Caddyfile` trusts the private Docker network and reads the visitor's address from Cloudflare's `CF-Connecting-IP` header (Cloudflare overwrites any copy a visitor sends), then passes it on as `X-Forwarded-For`. Caddy publishes no port, so nobody can reach it around Cloudflare. `deploy.sh` restarts Caddy when the Caddyfile changes. To check: sign in, open Settings › Your devices on the web or the audit log, and the address shown should be yours, not `172.x`.
+
 ### Automatic deploys (S23.3)
 
 Every merge to main deploys itself (`.github/workflows/deploy-preview.yml`). GitHub connects to the server over SSH, moves the checkout to the merged commit (fast-forward only) and runs `deploy/preview/bin/deploy.sh`, then checks `https://realpod.app/up`. It never reseeds, so data and the demo password stay. One deploy runs at a time. To redeploy main by hand: Actions › Deploy preview › Run workflow.

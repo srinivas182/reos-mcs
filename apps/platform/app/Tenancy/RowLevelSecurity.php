@@ -33,9 +33,13 @@ final class RowLevelSecurity
 
         $condition = self::condition($column, $allowPersonal);
 
+        // nosemgrep: reos.php.raw-sql-with-variables -- table names and the policy come from our own code, never from a request.
         DB::statement("alter table \"{$table}\" enable row level security");
+        // nosemgrep: reos.php.raw-sql-with-variables -- table names and the policy come from our own code, never from a request.
         DB::statement("alter table \"{$table}\" force row level security");
+        // nosemgrep: reos.php.raw-sql-with-variables -- table names and the policy come from our own code, never from a request.
         DB::statement('drop policy if exists '.self::POLICY." on \"{$table}\"");
+        // nosemgrep: reos.php.raw-sql-with-variables -- table names and the policy come from our own code, never from a request.
         DB::statement('create policy '.self::POLICY." on \"{$table}\" using ({$condition}) with check ({$condition})");
     }
 
@@ -45,8 +49,11 @@ final class RowLevelSecurity
             return;
         }
 
+        // nosemgrep: reos.php.raw-sql-with-variables -- table names and the policy come from our own code, never from a request.
         DB::statement('drop policy if exists '.self::POLICY." on \"{$table}\"");
+        // nosemgrep: reos.php.raw-sql-with-variables -- table names and the policy come from our own code, never from a request.
         DB::statement("alter table \"{$table}\" no force row level security");
+        // nosemgrep: reos.php.raw-sql-with-variables -- table names and the policy come from our own code, never from a request.
         DB::statement("alter table \"{$table}\" disable row level security");
     }
 

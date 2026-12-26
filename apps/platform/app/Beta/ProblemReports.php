@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Beta;
 
+use App\Jobs\ScanStoredFile;
 use App\Models\ProblemReport;
 use App\Models\User;
 use App\Notifications\ProblemFixed;
@@ -80,6 +81,7 @@ final readonly class ProblemReports
             $extension = strtolower($screenshot->guessExtension() ?? 'png');
             $path = 'problem-reports/'.$uuid.'.'.$extension;
             LessonFiles::disk()->putFileAs('problem-reports', $screenshot, $uuid.'.'.$extension);
+            ScanStoredFile::upload(config()->string('reos.content.disk'), $path, 'problem_screenshot');
         }
 
         return ProblemReport::query()->create([
