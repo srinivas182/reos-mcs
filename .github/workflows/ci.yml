@@ -224,6 +224,8 @@ jobs:
           k6-version: '0.54.0'
       - name: Load smoke (k6)
         env:
+          # The demo personas, as on the preview: demo admins have no two-step (S23.17).
+          REOS_PREVIEW: 'true'
           CACHE_STORE: redis
           QUEUE_CONNECTION: sync
           PHP_CLI_SERVER_WORKERS: '4'
