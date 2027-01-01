@@ -1,5 +1,5 @@
 import { router } from '@inertiajs/react';
-import { Clapperboard, Loader2, RefreshCw, Sparkles } from 'lucide-react';
+import { Clapperboard, Download, Loader2, RefreshCw, Sparkles } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
@@ -121,6 +121,20 @@ export function VideoPanel({
                                 </button>
                             ))}
                         </div>
+                        {render?.url && !['making', 'placeholder'].includes(video.state) ? (
+                            <a
+                                href={render.url}
+                                download
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex min-h-touch items-center gap-2 rounded-reos-pill border border-border px-4 text-sm font-semibold text-foreground hover:bg-reos-surface-muted"
+                            >
+                                <Download className="size-4" aria-hidden />
+                                {t('courseStudio.video.download', {
+                                    language: t(`courseStudio.languages.${language}`),
+                                })}
+                            </a>
+                        ) : null}
                         <p className="text-sm text-muted-foreground">
                             {render?.seconds
                                 ? t('courseStudio.video.length', {

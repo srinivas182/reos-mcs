@@ -15064,7 +15064,8 @@
       "failed": {
         "title": "The video couldn't be made",
         "again": "Try again"
-      }
+      },
+      "download": "Download the {{language}} video"
     },
     "cost": {
       "makeTitle_one": "Make the video for {{count}} lesson?",

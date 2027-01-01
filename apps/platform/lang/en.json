@@ -3844,6 +3844,7 @@
     "courseStudio.toasts.questionsApproved": "Questions approved: :count.",
     "courseStudio.toasts.remaking": "Making the video again. It shows here when it's ready.",
     "courseStudio.video.blocked": "Fix the lines with legal flags in the Script tab first.",
+    "courseStudio.video.download": "Download the :language video",
     "courseStudio.video.failed.again": "Try again",
     "courseStudio.video.failed.title": "The video couldn't be made",
     "courseStudio.video.language": "Video language",

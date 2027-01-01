@@ -3844,6 +3844,7 @@
     "courseStudio.toasts.questionsApproved": "Preguntas aprobadas: :count.",
     "courseStudio.toasts.remaking": "Haciendo el video de nuevo. Aparecerá aquí cuando esté listo.",
     "courseStudio.video.blocked": "Primero corrija en la pestaña Guion las líneas con alertas legales.",
+    "courseStudio.video.download": "Descargar el video en :language",
     "courseStudio.video.failed.again": "Intentar de nuevo",
     "courseStudio.video.failed.title": "No se pudo hacer el video",
     "courseStudio.video.language": "Idioma del video",
