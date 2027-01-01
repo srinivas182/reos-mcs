@@ -598,7 +598,17 @@
       "noneNeeded": "No keys needed. This service uses public data.",
       "encrypted": "Keys are encrypted. After saving, only the last four characters are shown.",
       "show": "Show key",
-      "hide": "Hide key"
+      "hide": "Hide key",
+      "noKeysMode": "{{mode}} needs no keys. To add or change keys without changing how it runs, open them here.",
+      "then": {
+        "sandbox": "Add your test keys and save. RealPod then runs on the test account.",
+        "live": "Add your live keys and save. RealPod then runs live."
+      },
+      "saveAndSwitch": {
+        "sandbox": "Save and use the test account",
+        "live": "Save and go live"
+      },
+      "close": "Close"
     },
     "redirect": {
       "label": "Redirect address",
@@ -704,7 +714,7 @@
       "invalidFormat": "The {{field}} doesn't look right. Copy it again from the vendor.",
       "missingKeys": "Some required keys are missing.",
       "unexpected": "Something went wrong while testing. The team has been told.",
-      "noAutomaticCheck": "Keys look complete. An automatic check comes with this connection's build (sprint {{sprint}}).",
+      "noAutomaticCheck": "Keys look complete. RealPod can't test this service automatically yet, so the first real use confirms them.",
       "formatOnly": "The addresses look right. They are confirmed when the first error report arrives.",
       "publicData": "Uses public data, so there are no keys to check.",
       "mlsVendor": "This MLS hasn't named its data vendor yet, so its feed runs on the Simulator only."

@@ -1028,3 +1028,27 @@ Srini asked for two things: a smoother vertical scroll in the sidebar, and where
 ### Journey screens
 - Shell sidebar (every web screen): scrolling only, nothing new on screen.
 - Web journey screen 64 (integrations catalogue): search behaviour only.
+
+## S23.22 One keys form on each integration
+
+Srini found two keys forms on HeyGen's page, Test and Live, confusing, because HeyGen issues a single key. He asked for one form with the mode switch.
+
+### As built
+- **One card:** "How it runs" (Off, Demo data, Test account, Live) and the keys are in one card on the Credentials tab (screen 65). Only one keys form shows: the one for the system the service runs on.
+- **Choosing a mode that has no keys yet:** clicking Test account or Live before its keys are saved opens that form instead of a greyed-out tile.
+  - The form says what happens next ("Add your live keys and save. RealPod then runs live.").
+  - Its button says so too: "Save and go live" or "Save and use the test account".
+  - Saving switches the mode. For Live, the new keys are tested first, as Live requires.
+- **Off and Demo data:** the card says no keys are needed. Two buttons show whether test and live keys are saved, and open either one to edit without changing how it runs, with a Close button.
+- **Plain wording:** "An automatic check comes with this connection's build (sprint 7)" now reads "Keys look complete. RealPod can't test this service automatically yet, so the first real use confirms them."
+- Nothing changes on the server, and saved keys and modes are kept.
+
+### Tests
+- `resources/js/pages/admin/integrations/show.test.tsx`:
+  - one form for the current system;
+  - the Live tile opens the live keys with "Save and go live" and doesn't switch before saving;
+  - Demo data shows the keys' status and opens them without switching;
+  - a mode whose keys are saved switches at once.
+
+### Journey screens
+- Web journey screen 65 (integration detail), Credentials tab: the mode tiles and the keys are merged into one card. The page's title, purpose line and actions are unchanged.

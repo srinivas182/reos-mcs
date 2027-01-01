@@ -598,7 +598,17 @@
       "noneNeeded": "No necesita claves. Este servicio usa datos públicos.",
       "encrypted": "Las claves están cifradas. Después de guardarlas, solo se muestran los últimos cuatro caracteres.",
       "show": "Mostrar clave",
-      "hide": "Ocultar clave"
+      "hide": "Ocultar clave",
+      "noKeysMode": "{{mode}} no necesita claves. Para agregar o cambiar claves sin cambiar cómo funciona, ábralas aquí.",
+      "then": {
+        "sandbox": "Agregue sus claves de prueba y guárdelas. Después, RealPod funciona con la cuenta de prueba.",
+        "live": "Agregue sus claves reales y guárdelas. Después, RealPod funciona en vivo."
+      },
+      "saveAndSwitch": {
+        "sandbox": "Guardar y usar la cuenta de prueba",
+        "live": "Guardar y pasar a en vivo"
+      },
+      "close": "Cerrar"
     },
     "redirect": {
       "label": "Dirección de redirección",
@@ -704,7 +714,7 @@
       "invalidFormat": "El campo {{field}} no parece correcto. Cópielo otra vez desde el proveedor.",
       "missingKeys": "Faltan algunas claves obligatorias.",
       "unexpected": "Algo salió mal durante la prueba. Ya se avisó al equipo.",
-      "noAutomaticCheck": "Las claves parecen completas. La revisión automática llega con la construcción de esta conexión (sprint {{sprint}}).",
+      "noAutomaticCheck": "Las claves parecen completas. RealPod todavía no puede probar este servicio automáticamente; el primer uso real las confirma.",
       "formatOnly": "Las direcciones parecen correctas. Se confirman cuando llegue el primer informe de error.",
       "publicData": "Usa datos públicos, así que no hay claves que revisar.",
       "mlsVendor": "Este MLS todavía no ha indicado su proveedor de datos, así que su conexión solo funciona con el Simulador."
