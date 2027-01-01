@@ -984,7 +984,7 @@ Srini asked for the longer material from curriculum v5 (about 60 hours), kept ou
 - **Placeholders:**
   - When a unit's script is written after a course was installed, the next install replaces that lesson's draft placeholder. This applies to both courses.
   - Before this change, a core placeholder would have kept a newly written script out.
-- **Demo:** the demo installs the library beside the course, sets it to Live and publishes every written deep dive. Only the core course's T4.2 waits in Nelle's queue.
+- **Demo:** the demo installs the library beside the course, sets it to Live and publishes every written deep dive. Only the core course's T4.2 waits in Nelle's queue. A new demo candidate, Carlos Garcia (`carlos.garcia@realpod.example`, demo password), has test prep unlocked in Texas, so every published lesson of both courses opens for him. Sofia, the candidate persona, keeps her locked lessons for the purchase journey.
 
 ### Explained
 - **Why a separate course and not longer lessons:** Nelle asked for one hour a night. The library keeps the core course at 17.5 hours, and a learner opens a deep dive only when a topic needs more time.
