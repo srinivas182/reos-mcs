@@ -1162,6 +1162,7 @@ Srini tapped Make videos on his phone. For the minute before the background job 
 - A version whose videos are still being sent (status rendering, no render rows yet) shows **Making**, not "No script yet".
 - The selection bar's summary takes the whole first row on phones. Clear and Make videos go on the second row, with Make videos on the right.
 - A vendor's long error message wraps inside its box on a phone instead of running off the screen.
+- CI: the Platform tests job may run for 20 minutes instead of 12. On a busy runner, the full Pest suite now takes about 8 minutes before the stories run (see `docs/ci.md`).
 
 ### Tests
 - `CourseStudioTest`: right after Make videos, with the job still queued, the lesson's video state is `making`.

@@ -152,7 +152,8 @@ jobs:
     needs: [changes, platform-quick]
     if: needs.changes.outputs.platform == 'true' && (github.event_name == 'workflow_dispatch' || github.event.pull_request.draft == false)
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    # The full Pest suite plus every story in Chromium: 10 to 12 minutes on a busy runner (S23.25).
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: apps/platform
