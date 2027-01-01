@@ -24,3 +24,9 @@ overrides:
     # which has every method css-select 7 needs.
     'css-select@<6': ^7.0.0
     'domutils@<4.1.0': ^4.1.0
+    # High advisories published 26–31 Dec 2026, through expo's CLI, metro and @sentry/react-native (S23.19).
+    'node-forge@<1.5.0': ^1.5.0
+    'ws@>=7 <7.5.16': ^7.5.16
+    'ws@>=8 <8.23.4': ^8.23.4
+    'js-yaml@<3.15.3': ^3.15.3
+    'js-yaml@>=4 <4.3.3': ^4.3.3
