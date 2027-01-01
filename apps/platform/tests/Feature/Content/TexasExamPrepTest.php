@@ -24,6 +24,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
+use Inertia\Testing\AssertableInertia as Assert;
 
 uses(RefreshDatabase::class);
 
@@ -183,6 +184,18 @@ describe('the course lead\'s branded videos', function () {
 
         Http::assertNotSent(fn ($request) => $request->method() === 'POST');
         expect(LessonVersion::query()->where('status', LessonVersion::READY)->count())->toBe(15);
+    });
+});
+
+describe('the course lead\'s question bank', function () {
+    it('lists the exam prep questions for Nelle to review, not for other instructors (S23.22)', function () {
+        app(TexasExamPrep::class)->install([$this->nelle]);
+        $other = User::factory()->withTwoFactor()->withRole(Role::Instructor, Organisation::query()->where('name', 'Texas Realty School')->sole())->create();
+
+        $this->actingAs($this->nelle)->get('/question-bank')->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->where('counts.to_review', 90));
+        $this->actingAs($other)->get('/question-bank')->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->where('counts.to_review', 0));
     });
 });
 

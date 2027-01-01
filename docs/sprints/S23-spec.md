@@ -1047,7 +1047,10 @@ Srini found two keys forms on HeyGen's page, Test and Live, confusing, because H
   - Emptying the field and resetting makes the rest, and the sample videos come back from the render cache.
   - The field is stored with the keys, so it survives the nightly reset. School courses are never affected.
 
+- **Question bank for the course lead:** an instructor's question bank now includes RealPod's own courses they review (the exam prep and its library). Nelle sees T4.2's 6 questions to review and the approved ones. Other instructors and school admins don't see them.
+
 ### Tests
+- `TexasExamPrepTest`: Nelle's question bank lists the 90 exam prep questions to review, and another instructor's lists none.
 - `TexasExamPrepTest`: with `N8.1, t4.1`, only those two lessons render for real (4 videos) and the other 26 are simulated. Lessons are matched by number and case doesn't matter; N8.10 doesn't match N8.1; an empty list means all.
 - `resources/js/pages/admin/integrations/show.test.tsx`:
   - one form for the current system;
