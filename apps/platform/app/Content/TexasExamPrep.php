@@ -42,6 +42,9 @@ final readonly class TexasExamPrep
 {
     public const SLUG = 'texas-sales-agent-exam-prep';
 
+    /** The optional Go Deeper library: one longer lesson for each core lesson (S23.20). */
+    public const LIBRARY_SLUG = 'texas-sales-agent-exam-prep-library';
+
     public function __construct(private ScriptedLessons $lessons, private LessonPipeline $pipeline, private AuditLogger $audit) {}
 
     /** @return array{units: list<Unit>, plan: Plan} */
@@ -74,9 +77,61 @@ final readonly class TexasExamPrep
         return $lessons;
     }
 
+    /**
+     * The library's written deep dives for a unit, keyed by the core lesson they go with (N8.1 …).
+     *
+     * @return array<string, Script>
+     */
+    public static function deep(string $unit): array
+    {
+        $path = database_path('data/tx_exam_prep/deep/'.strtolower($unit).'.json');
+
+        if (! is_file($path)) {
+            return [];
+        }
+
+        /** @var array{lessons: list<Script>} $data */
+        $data = self::read('deep/'.strtolower($unit));
+        $lessons = [];
+        foreach ($data['lessons'] as $lesson) {
+            $lessons[$lesson['number'] ?? $lesson['key']] = $lesson;
+        }
+
+        return $lessons;
+    }
+
     public static function course(): ?Course
     {
         return Course::query()->where('slug', self::SLUG)->first();
+    }
+
+    public static function library(): ?Course
+    {
+        return Course::query()->where('slug', self::LIBRARY_SLUG)->first();
+    }
+
+    /**
+     * The published lesson that goes with this one in the other course: a
+     * core lesson's deep dive, or a deep dive's core lesson (S23.20). Both
+     * titles start with the lesson number (N8.1 …).
+     *
+     * @return array{id: int, title: string, minutes: int|null, kind: 'deeper'|'core'}|null
+     */
+    public static function companion(Lesson $lesson): ?array
+    {
+        $slug = $lesson->course->slug;
+        if ($slug !== self::SLUG && $slug !== self::LIBRARY_SLUG) {
+            return null;
+        }
+
+        $number = strtok($lesson->title, ' ');
+        $other = Lesson::query()->learnable()
+            ->whereHas('course', static fn ($course) => $course->where('slug', $slug === self::SLUG ? self::LIBRARY_SLUG : self::SLUG)->where('status', CourseStatus::Live))
+            ->where('title', 'like', $number.' %')
+            ->orderBy('position')
+            ->first(['id', 'title', 'minutes']);
+
+        return $other === null ? null : ['id' => $other->id, 'title' => $other->title, 'minutes' => $other->minutes, 'kind' => $slug === self::SLUG ? 'deeper' : 'core'];
     }
 
     /**
@@ -86,11 +141,42 @@ final readonly class TexasExamPrep
      */
     public function install(array $reviewers = [], ?User $actor = null): Course
     {
+        return $this->put(false, $reviewers, $actor);
+    }
+
+    /**
+     * Installs the Go Deeper library the same way (S23.20): the same 14
+     * units, a deep dive for each core lesson, written ones for review and
+     * the rest as drafts. It sits outside the two-week plan.
+     *
+     * @param  list<User>  $reviewers
+     */
+    public function installLibrary(array $reviewers = [], ?User $actor = null): Course
+    {
+        return $this->put(true, $reviewers, $actor);
+    }
+
+    /** @param  list<User>  $reviewers */
+    private function put(bool $library, array $reviewers, ?User $actor): Course
+    {
         $outline = self::outline();
 
-        $course = DB::transaction(function () use ($outline, $reviewers, $actor): Course {
-            $course = Course::withTrashed()->firstOrNew(['slug' => self::SLUG]);
-            $course->fill([
+        $course = DB::transaction(function () use ($library, $outline, $reviewers, $actor): Course {
+            $written = [];
+            foreach ($outline['units'] as $unit) {
+                $written[$unit['key']] = $library ? self::deep($unit['key']) : self::written($unit['key']);
+            }
+            $minutes = array_sum(array_map(static fn (array $script): int => ScriptedLessons::minutes($script), array_merge(...array_values(array_map('array_values', $written)))));
+
+            $course = Course::withTrashed()->firstOrNew(['slug' => $library ? self::LIBRARY_SLUG : self::SLUG]);
+            $course->fill($library ? [
+                'organisation_id' => null,
+                'title' => 'Texas Exam Prep: Go Deeper Library',
+                'type' => CourseType::TestPrep,
+                'description' => 'Optional deep dives for RealPod\'s Texas exam prep, with Nelle Tatum, course lead. Every core lesson has a longer lesson here with more worked examples, common exam traps, Texas situations and harder practice. Open one from the "Go deeper" card when a topic needs more time, then go back to tonight\'s plan. Every lesson in English and Spanish.',
+                'states' => ['TX'],
+                'hours' => round($minutes / 60, 1),
+            ] : [
                 'organisation_id' => null,
                 'title' => 'Texas Sales Agent Exam Prep',
                 'type' => CourseType::TestPrep,
@@ -109,22 +195,25 @@ final readonly class TexasExamPrep
             $position = 0;
             foreach ($outline['units'] as $u => $unit) {
                 $module = CourseModule::query()->firstOrCreate(['course_id' => $course->id, 'title' => $unit['key'].' '.$unit['title']['en']], ['position' => $u + 1]);
-                $written = self::written($unit['key']);
 
                 foreach ($unit['lessons'] as $planned) {
                     $position++;
-                    $title = $planned['number'].' '.$planned['title']['en'];
-                    $script = $written[$planned['number']] ?? null;
+                    $draft = $planned['number'].' '.($library ? 'Deep dive: ' : '').$planned['title']['en'];
+                    $script = $written[$unit['key']][$planned['number']] ?? null;
 
                     if ($script !== null) {
+                        // Its draft placeholder, if the script was written after the course was installed.
+                        Lesson::query()->where('course_id', $course->id)->where('title', $draft)
+                            ->where('review_status', LessonReview::Draft->value)->whereDoesntHave('versions')->forceDelete();
+                        $title = $library ? $planned['number'].' '.$script['title']['en'] : $draft;
                         $this->lessons->add($course, $module, $script, $position, $title, $title, $actor);
 
                         continue;
                     }
 
                     // Not written yet: a draft in its place, so the course shows its whole shape to instructors.
-                    Lesson::withTrashed()->firstOrCreate(['course_id' => $course->id, 'title' => $title], [
-                        'course_module_id' => $module->id, 'position' => $position, 'language' => 'en', 'minutes' => $planned['video'],
+                    Lesson::withTrashed()->firstOrCreate(['course_id' => $course->id, 'title' => $draft], [
+                        'course_module_id' => $module->id, 'position' => $position, 'language' => 'en', 'minutes' => $planned['video'] * ($library ? 2 : 1),
                         'body' => '# '.$planned['title']['en']."\nThe script for this lesson is being written. The course lead reviews it line by line before its video is made.",
                         'review_status' => LessonReview::Draft,
                     ]);
@@ -142,7 +231,7 @@ final readonly class TexasExamPrep
             }
         }
 
-        $this->audit->record('course.exam_prep_installed', 'course', (string) $course->id, ['lessons' => Lesson::query()->where('course_id', $course->id)->count(), 'reviewers' => count($reviewers)], $actor);
+        $this->audit->record('course.exam_prep_installed', 'course', (string) $course->id, ['lessons' => Lesson::query()->where('course_id', $course->id)->count(), 'reviewers' => count($reviewers), 'library' => $library], $actor);
 
         return $course;
     }

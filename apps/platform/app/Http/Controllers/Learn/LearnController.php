@@ -8,6 +8,7 @@ use App\Content\Knowledge\SearchHit;
 use App\Content\Learning\CoursePicks;
 use App\Content\Learning\Learning;
 use App\Content\Player\SeatTime;
+use App\Content\TexasExamPrep;
 use App\Http\Controllers\Controller;
 use App\Models\Lesson;
 use App\Models\User;
@@ -71,6 +72,8 @@ final class LearnController extends Controller
             'lesson' => $learning->lesson($found, $user->locale->value),
             // Seat time and check-ins (A8.2).
             'player' => $seatTime->current($user, $found),
+            // The Go Deeper library (S23.20): a core lesson's deep dive, or a deep dive's core lesson.
+            'companion' => TexasExamPrep::companion($found),
             'at' => [
                 'page' => isset($at['page']) && is_numeric($at['page']) ? (int) $at['page'] : null,
                 'seconds' => isset($at['t']) && is_numeric($at['t']) ? (int) $at['t'] : null,

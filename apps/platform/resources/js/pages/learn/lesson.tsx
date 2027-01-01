@@ -1,19 +1,19 @@
-import { Head, Link } from '@inertiajs/react';
-import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import type { Cue, LessonVideo } from '@/components/lesson-player';
-import { LessonPlayer } from '@/components/lesson-player';
-import { PageHeader } from '@/components/page-header';
-import { AskInstructor } from '@/components/player/ask-instructor';
-import { CheckinDialog } from '@/components/player/checkin-dialog';
-import { SeatMeter } from '@/components/player/seat-meter';
-import { Button } from '@/components/ui/button';
-import type { Language } from '@/lib/content';
-import type { PlayerState } from '@/lib/seat-time';
-import { useSeatTime } from '@/lib/seat-time';
-import { cn } from '@/lib/utils';
-import { index, lesson as openLesson } from '@/routes/learn';
+import { Head, Link } from "@inertiajs/react";
+import { ArrowLeft, ArrowRight, BookOpen, ExternalLink } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import type { Cue, LessonVideo } from "@/components/lesson-player";
+import { LessonPlayer } from "@/components/lesson-player";
+import { PageHeader } from "@/components/page-header";
+import { AskInstructor } from "@/components/player/ask-instructor";
+import { CheckinDialog } from "@/components/player/checkin-dialog";
+import { SeatMeter } from "@/components/player/seat-meter";
+import { Button } from "@/components/ui/button";
+import type { Language } from "@/lib/content";
+import type { PlayerState } from "@/lib/seat-time";
+import { useSeatTime } from "@/lib/seat-time";
+import { cn } from "@/lib/utils";
+import { index, lesson as openLesson } from "@/routes/learn";
 
 type Lesson = {
     id: number;
@@ -24,7 +24,7 @@ type Lesson = {
     sections: { heading: string | null; text: string }[];
     documents: {
         id: number;
-        kind: 'slides' | 'document';
+        kind: "slides" | "document";
         name: string;
         url: string;
         pages: { page: number; text: string }[];
@@ -36,8 +36,16 @@ type Lesson = {
     next: number | null;
 };
 
+/** The Go Deeper library (S23.20): the deep dive for a core lesson, or the core lesson for a deep dive. */
+type Companion = {
+    id: number;
+    title: string;
+    minutes: number | null;
+    kind: "deeper" | "core";
+};
+
 const anchor = (value: string) =>
-    `h-${value.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+    `h-${value.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 
 /**
  * The course player (web journey screen 5; A5.3b, A8.2): video with its
@@ -51,8 +59,10 @@ export default function LessonPage({
     lesson,
     at,
     player,
+    companion = null,
 }: {
     lesson: Lesson;
+    companion?: Companion | null;
     at: {
         page: number | null;
         seconds: number | null;
@@ -80,7 +90,7 @@ export default function LessonPage({
                   ? anchor(at.heading)
                   : null;
         if (id)
-            document.getElementById(id)?.scrollIntoView({ block: 'center' });
+            document.getElementById(id)?.scrollIntoView({ block: "center" });
     }, [target, at.page, at.heading]);
 
     return (
@@ -97,7 +107,7 @@ export default function LessonPage({
                             className="inline-flex min-h-touch items-center gap-2 font-medium text-primary underline-offset-4 hover:underline"
                         >
                             <ArrowLeft aria-hidden className="size-5" />
-                            {t('learn.lesson.back')}
+                            {t("learn.lesson.back")}
                         </Link>
                     }
                     actions={
@@ -106,14 +116,14 @@ export default function LessonPage({
                                 <Button variant="outline" asChild>
                                     <Link href={openLesson(lesson.previous)}>
                                         <ArrowLeft aria-hidden />
-                                        {t('learn.lesson.previous')}
+                                        {t("learn.lesson.previous")}
                                     </Link>
                                 </Button>
                             ) : null}
                             {lesson.next !== null ? (
                                 <Button asChild>
                                     <Link href={openLesson(lesson.next)}>
-                                        {t('learn.lesson.next')}
+                                        {t("learn.lesson.next")}
                                         <ArrowRight aria-hidden />
                                     </Link>
                                 </Button>
@@ -134,11 +144,61 @@ export default function LessonPage({
                         video={lesson.video}
                         transcript={lesson.transcript}
                         captions={lesson.captions}
-                        language={i18n.language.startsWith('es') ? 'es' : 'en'}
+                        language={i18n.language.startsWith("es") ? "es" : "en"}
                         startAt={at.seconds}
                         title={lesson.title}
                         videoRef={video}
                     />
+                ) : null}
+
+                {companion ? (
+                    <section
+                        aria-labelledby="companion-title"
+                        className="flex flex-col gap-4 rounded-reos-lg border border-border bg-card p-5 md:flex-row md:items-center md:justify-between"
+                    >
+                        <div className="space-y-1">
+                            <h2
+                                id="companion-title"
+                                className="flex items-center gap-2 font-semibold"
+                            >
+                                <BookOpen
+                                    aria-hidden
+                                    className="size-5 text-primary"
+                                />
+                                {t(
+                                    `learn.lesson.companion.${companion.kind}.title`,
+                                )}
+                            </h2>
+                            <p className="text-body text-muted-foreground">
+                                {t(
+                                    `learn.lesson.companion.${companion.kind}.body`,
+                                    {
+                                        title: companion.title,
+                                    },
+                                )}
+                            </p>
+                        </div>
+                        <Button
+                            variant={
+                                companion.kind === "deeper"
+                                    ? "default"
+                                    : "outline"
+                            }
+                            asChild
+                        >
+                            <Link href={openLesson(companion.id)}>
+                                {companion.kind === "core" ? (
+                                    <ArrowLeft aria-hidden />
+                                ) : null}
+                                {t(
+                                    `learn.lesson.companion.${companion.kind}.open`,
+                                )}
+                                {companion.kind === "deeper" ? (
+                                    <ArrowRight aria-hidden />
+                                ) : null}
+                            </Link>
+                        </Button>
+                    </section>
                 ) : null}
 
                 <div
@@ -171,12 +231,12 @@ export default function LessonPage({
                             </h2>
                             <Button variant="outline" asChild>
                                 <a
-                                    href={`${document.url}${target?.id === document.id && at.page !== null ? `#page=${at.page}` : ''}`}
+                                    href={`${document.url}${target?.id === document.id && at.page !== null ? `#page=${at.page}` : ""}`}
                                     target="_blank"
                                     rel="noreferrer"
                                 >
                                     <ExternalLink aria-hidden />
-                                    {t('learn.lesson.open', {
+                                    {t("learn.lesson.open", {
                                         name: document.name,
                                     })}
                                 </a>
@@ -193,19 +253,19 @@ export default function LessonPage({
                                         key={page.page}
                                         id={`page-${document.id}-${page.page}`}
                                         className={cn(
-                                            'space-y-1 rounded-reos-md border p-4',
+                                            "space-y-1 rounded-reos-md border p-4",
                                             here
-                                                ? 'border-primary bg-accent'
-                                                : 'border-border',
+                                                ? "border-primary bg-accent"
+                                                : "border-border",
                                         )}
                                     >
                                         <p className="text-sm font-semibold text-muted-foreground">
-                                            {t('learn.lesson.page', {
+                                            {t("learn.lesson.page", {
                                                 page: page.page,
                                             })}
                                             {here
-                                                ? ` · ${t('learn.lesson.here')}`
-                                                : ''}
+                                                ? ` · ${t("learn.lesson.here")}`
+                                                : ""}
                                         </p>
                                         <p className="text-body whitespace-pre-line">
                                             {page.text}
@@ -220,7 +280,7 @@ export default function LessonPage({
                 {lesson.sections.length > 0 ? (
                     <section className="space-y-4 rounded-reos-lg border border-border bg-card p-5">
                         <h2 className="font-semibold">
-                            {t('learn.lesson.text')}
+                            {t("learn.lesson.text")}
                         </h2>
                         {lesson.sections.map((section, i) => (
                             <div
@@ -231,10 +291,10 @@ export default function LessonPage({
                                         : undefined
                                 }
                                 className={cn(
-                                    'space-y-2 rounded-reos-md p-2',
+                                    "space-y-2 rounded-reos-md p-2",
                                     section.heading !== null &&
                                         section.heading === at.heading
-                                        ? 'bg-accent'
+                                        ? "bg-accent"
                                         : undefined,
                                 )}
                             >
@@ -263,7 +323,7 @@ export default function LessonPage({
                 lesson.documents.length === 0 &&
                 lesson.sections.length === 0 ? (
                     <p className="text-body text-muted-foreground">
-                        {t('learn.lesson.empty')}
+                        {t("learn.lesson.empty")}
                     </p>
                 ) : null}
             </div>

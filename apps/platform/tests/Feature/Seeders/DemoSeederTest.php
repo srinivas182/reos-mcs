@@ -154,6 +154,18 @@ it('publishes RealPod\'s Texas exam prep as Nelle reviewed it, leaving T4.2 for 
         ->and(QuizQuestion::query()->whereIn('review_item_id', ReviewItem::query()->whereIn('lesson_id', (clone $written)->select('id'))->select('id'))->count())->toBe(84);
 });
 
+it('publishes the Go Deeper library beside it, every written deep dive included (S23.20)', function () {
+    Storage::fake(config()->string('reos.content.disk'));
+    $this->seed(DatabaseSeeder::class);
+
+    $library = TexasExamPrep::library();
+    $written = Lesson::query()->where('course_id', $library?->id)->whereHas('versions');
+
+    expect($library?->status)->toBe(CourseStatus::Live)
+        ->and((clone $written)->where('review_status', LessonReview::Approved)->count())->toBe(15)
+        ->and(QuizQuestion::query()->whereIn('review_item_id', ReviewItem::query()->whereIn('lesson_id', (clone $written)->select('id'))->select('id'))->count())->toBe(120);
+});
+
 it('offers Nelle\'s paid 1-on-1 sessions at the agreed prices and hours (S23.19)', function () {
     Storage::fake(config()->string('reos.content.disk'));
     $this->seed(DatabaseSeeder::class);

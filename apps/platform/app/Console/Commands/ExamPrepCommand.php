@@ -18,7 +18,7 @@ use Illuminate\Console\Command;
  * lessons already in review or approved are left alone.
  */
 #[Signature('reos:content:exam-prep {--reviewer=* : Email of a reviewer (the course lead)}')]
-#[Description('Installs the Texas Sales Agent Exam Prep course for review')]
+#[Description('Installs the Texas Sales Agent Exam Prep course and its Go Deeper library for review')]
 final class ExamPrepCommand extends Command
 {
     public function handle(TexasExamPrep $examPrep): int
@@ -34,6 +34,8 @@ final class ExamPrepCommand extends Command
 
         $course = $examPrep->install(array_values($reviewers->all()));
         $this->components->info("Texas exam prep course {$course->id} is installed: {$course->lessons()->count()} lessons.");
+        $library = $examPrep->installLibrary(array_values($reviewers->all()));
+        $this->components->info("Go Deeper library {$library->id} is installed: {$library->lessons()->count()} lessons.");
 
         return self::SUCCESS;
     }

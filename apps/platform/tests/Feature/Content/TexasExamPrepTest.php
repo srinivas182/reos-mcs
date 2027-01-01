@@ -96,13 +96,13 @@ describe('installing', function () {
             ->and($course?->builder['presenter'] ?? null)->toBe(CourseBuilder::COURSE_LEAD)
             ->and($course?->instructors()->pluck('users.id')->all())->toBe([$this->nelle->id])
             ->and($course?->modules()->count())->toBe(14)
-            ->and(Lesson::query()->count())->toBe(42)
-            ->and(Lesson::query()->where('review_status', LessonReview::Draft)->count())->toBe(27)
-            ->and(LessonVersion::query()->count())->toBe(15)
+            ->and(Lesson::query()->where('course_id', $course?->id)->count())->toBe(42)
+            ->and(Lesson::query()->where('course_id', $course?->id)->where('review_status', LessonReview::Draft)->count())->toBe(27)
+            ->and(LessonVersion::query()->whereHas('lesson', fn ($q) => $q->where('course_id', $course?->id))->count())->toBe(15)
             ->and(LessonVersion::query()->where('status', LessonVersion::FLAGGED)->count())->toBe(0)
-            ->and(ReviewItem::query()->where('kind', 'question')->count())->toBe(90)
-            ->and(ReviewItem::query()->where('kind', 'flashcard')->count())->toBe(90)
-            ->and(ReviewItem::query()->where('kind', 'checkin')->count())->toBe(15)
+            ->and(ReviewItem::query()->whereIn('lesson_id', Lesson::query()->where('course_id', $course?->id)->select('id'))->where('kind', 'question')->count())->toBe(90)
+            ->and(ReviewItem::query()->whereIn('lesson_id', Lesson::query()->where('course_id', $course?->id)->select('id'))->where('kind', 'flashcard')->count())->toBe(90)
+            ->and(ReviewItem::query()->whereIn('lesson_id', Lesson::query()->where('course_id', $course?->id)->select('id'))->where('kind', 'checkin')->count())->toBe(15)
             ->and(Lesson::query()->where('title', 'T4.2 Written agreements before showing (SB 1968)')->value('minutes'))->toBeGreaterThan(2);
     });
 

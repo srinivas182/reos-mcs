@@ -234,8 +234,12 @@ final readonly class DemoContent
             $memberships->attach($nelle, Role::Instructor, $school);
         }
 
-        $course = app(TexasExamPrep::class)->install([$nelle]);
+        $examPrep = app(TexasExamPrep::class);
+        $course = $examPrep->install([$nelle]);
         $course->forceFill(['status' => CourseStatus::Live])->save();
+        // The optional Go Deeper library beside it (S23.20).
+        $library = $examPrep->installLibrary([$nelle]);
+        $library->forceFill(['status' => CourseStatus::Live])->save();
 
         // Her paid 1-on-1 sessions, as agreed: $25 for 30 minutes, $45 for 60, 20 hours a week to start.
         // She can change them under Sessions; the school sets the most it allows.
@@ -252,10 +256,11 @@ final readonly class DemoContent
         $reviews = app(LessonReviews::class);
         $bank = app(QuestionBank::class);
 
-        foreach (Lesson::query()->where('course_id', $course->id)->with('versions.renders')->orderBy('position')->get() as $lesson) {
+        foreach (Lesson::query()->whereIn('course_id', [$course->id, $library->id])->with('versions.renders')->orderBy('course_id')->orderBy('position')->get() as $lesson) {
             $version = $lesson->versions->sortByDesc('version')->first();
 
-            if ($version === null || $version->review_state === 'approved' || str_starts_with($lesson->title, 'T4.2 ')) {
+            // T4.2 in the core course stays in Nelle's queue, to review live in the demo.
+            if ($version === null || $version->review_state === 'approved' || ($lesson->course_id === $course->id && str_starts_with($lesson->title, 'T4.2 '))) {
                 continue;
             }
 
