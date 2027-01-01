@@ -57,6 +57,10 @@ deploy/preview/bin/deploy.sh
 
 Only the tunnel reaches Caddy, so on its own the app would see the tunnel's address for every visitor, and every per-address limit (sign-in, reset links, registering) would be shared by everyone. `deploy/preview/Caddyfile` trusts the private Docker network and reads the visitor's address from Cloudflare's `CF-Connecting-IP` header (Cloudflare overwrites any copy a visitor sends), then passes it on as `X-Forwarded-For`. Caddy publishes no port, so nobody can reach it around Cloudflare. `deploy.sh` restarts Caddy when the Caddyfile changes. To check: sign in, open Settings › Your devices on the web or the audit log, and the address shown should be yours, not `172.x`.
 
+### Disk space (S23.18)
+
+Every deploy builds a new image of about 1.8 GB. After each deploy, `bin/tidy.sh` keeps the image in use and the two before it (so going back one version is a quick re-tag), removes dangling images and build cache older than two days, and prints the free space. It never touches containers, volumes (database, uploads, search), backups or project files. `bash deploy/preview/bin/tidy.sh --dry-run` lists what it would remove. Container logs are capped at 3 × 10 MB per service in `compose.yaml`.
+
 ### Automatic deploys (S23.3)
 
 Every merge to main deploys itself (`.github/workflows/deploy-preview.yml`). GitHub connects to the server over SSH, moves the checkout to the merged commit (fast-forward only) and runs `deploy/preview/bin/deploy.sh`, then checks `https://realpod.app/up`. It never reseeds, so data and the demo password stay. One deploy runs at a time. To redeploy main by hand: Actions › Deploy preview › Run workflow.

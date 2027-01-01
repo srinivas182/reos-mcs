@@ -47,4 +47,7 @@ if [ "$(cat .caddyfile.sha256 2>/dev/null || true)" != "$caddy_hash" ]; then
   docker compose restart caddy
   echo "$caddy_hash" > .caddyfile.sha256
 fi
+# Old images and build cache pile up with every deploy (about 1.8 GB each, S23.18): keep this
+# release and the two before it, so going back one version stays a quick re-tag.
+bash "$here/bin/tidy.sh" || echo "::warning::Image clean-up failed; the deploy itself is fine."
 echo "REOS preview $tag is starting at ${APP_URL}."

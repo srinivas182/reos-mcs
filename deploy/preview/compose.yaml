@@ -8,7 +8,14 @@
 
 name: reos-preview
 
+# Container logs are capped at 3 × 10 MB per service (S23.18), so they can never fill the disk.
+x-logs: &logs
+  logging:
+    driver: json-file
+    options: { max-size: '10m', max-file: '3' }
+
 x-app: &app
+  <<: *logs
   image: reos-preview:${REOS_PREVIEW_TAG:-latest}
   env_file: .env
   environment:
@@ -65,6 +72,7 @@ services:
 
   # Routes the one public host: WebSockets to Reverb, everything else to the app.
   caddy:
+    <<: *logs
     image: caddy:2.10-alpine
     restart: unless-stopped
     volumes:
@@ -72,6 +80,7 @@ services:
     depends_on: [web, reverb]
 
   cloudflared:
+    <<: *logs
     image: cloudflare/cloudflared:2026.12.0
     restart: unless-stopped
     command: ['tunnel', '--no-autoupdate', 'run']
@@ -80,6 +89,7 @@ services:
     depends_on: [caddy]
 
   postgres:
+    <<: *logs
     image: pgvector/pgvector:0.8.7-pg17
     restart: unless-stopped
     environment:
@@ -97,6 +107,7 @@ services:
       retries: 20
 
   redis:
+    <<: *logs
     image: redis:7.4-alpine
     restart: unless-stopped
     command: ['redis-server', '--appendonly', 'yes']
@@ -109,6 +120,7 @@ services:
       retries: 20
 
   meilisearch:
+    <<: *logs
     image: getmeili/meilisearch:v1.57.0
     restart: unless-stopped
     environment:
@@ -120,6 +132,7 @@ services:
 
   # Catches every email the preview sends (texts and pushes go to the simulators).
   mailpit:
+    <<: *logs
     image: axllent/mailpit:v1.34.0
     restart: unless-stopped
 
