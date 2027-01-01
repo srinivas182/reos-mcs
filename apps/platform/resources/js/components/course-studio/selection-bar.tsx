@@ -52,7 +52,8 @@ export function SelectionBar({
                 aria-label={t('courseStudio.selection.label')}
                 className="rounded-reos-xl fixed inset-x-3 bottom-3 z-40 mx-auto flex max-w-3xl flex-wrap items-center gap-3 bg-reos-hero-bg p-3 pl-5 text-reos-hero-text shadow-2xl md:bottom-6"
             >
-                <p className="min-w-0 flex-1">
+                {/* On a phone the summary takes the whole first row, the buttons the second (S23.25). */}
+                <p className="min-w-0 basis-full sm:flex-1 sm:basis-auto">
                     <span className="font-semibold">
                         {t('courseStudio.selection.count', {
                             count: lessons.length,
@@ -78,6 +79,7 @@ export function SelectionBar({
                 <Button
                     onClick={() => setConfirm(true)}
                     disabled={makeable.length === 0 || !settings.live}
+                    className="ml-auto whitespace-nowrap"
                 >
                     <Sparkles aria-hidden />
                     {t('courseStudio.selection.make')}

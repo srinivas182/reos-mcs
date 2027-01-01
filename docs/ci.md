@@ -21,7 +21,7 @@ Only the touched apps run: a mobile-only change skips all PHP, a platform-only c
 
 Platform tests run on **PostgreSQL 17 + pgvector and Redis** (the production engines), after checking migrations roll forward, back and forward again. The quick checks also fail if the API changed without `pnpm api:generate`.
 
-Every job stops after 12 minutes. A typical full run is 2 to 7 minutes.
+Every job stops after 12 minutes, except Platform tests (the full Pest suite and every story in Chromium), which stops after 20. A typical full run is 2 to 12 minutes.
 
 ## Required check
 

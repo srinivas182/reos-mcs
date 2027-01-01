@@ -213,7 +213,7 @@ function Next({
 }) {
     const { t } = useTranslation();
     const box =
-        'flex flex-col gap-4 rounded-reos-lg border p-5 sm:flex-row sm:items-center sm:justify-between';
+        'flex min-w-0 flex-col gap-4 rounded-reos-lg border p-5 sm:flex-row sm:items-center sm:justify-between';
 
     if (state === 'making') {
         return (
@@ -311,7 +311,8 @@ function Next({
                     : 'border-border bg-card',
             )}
         >
-            <div className="flex items-start gap-3">
+            {/* A vendor's long message wraps inside the box on a phone (S23.25). */}
+            <div className="flex min-w-0 items-start gap-3 [overflow-wrap:anywhere]">
                 {state === 'failed' ? null : (
                     <Clapperboard
                         aria-hidden
