@@ -67,7 +67,7 @@ units = [
 # The 2-week plan: each night ~55–65 minutes: 3 lessons (about 10 min each: 4-min video, check-in, 4 questions,
 # cards), a 10-minute math drill and 15 minutes of mixed review. Texas every night from night 1.
 nights = [
-  ["Diagnostic (25 questions, 30 min)", "N8.1", "T4.1"],
+  ["Diagnostic (50 questions, about 50 min)", "N8.1", "T4.1"],
   ["N4.1", "T4.2", "N8.2"],
   ["N4.2", "T4.3", "N8.3"],
   ["N4.3", "N4.4", "T4.4"],
