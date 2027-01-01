@@ -245,7 +245,11 @@ function Next({
                         <RefreshCw aria-hidden />
                         {t('courseStudio.video.remake')}
                     </Button>
-                    <Button onClick={onPublish} disabled={!canPublish}>
+                    <Button
+                        onClick={onPublish}
+                        disabled={!canPublish}
+                        className="shrink-0 whitespace-nowrap"
+                    >
                         {t('courseStudio.video.review.publish')}
                     </Button>
                 </div>
@@ -326,7 +330,11 @@ function Next({
                     </p>
                 </div>
             </div>
-            <Button onClick={onMake} disabled={busy || blocked || !live}>
+            <Button
+                onClick={onMake}
+                disabled={busy || blocked || !live}
+                className="shrink-0 whitespace-nowrap"
+            >
                 <Sparkles aria-hidden />
                 {state === 'failed'
                     ? t('courseStudio.video.failed.again')

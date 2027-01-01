@@ -195,7 +195,7 @@ function CourseCard({
         .join(' · ');
 
     return (
-        <article className="rounded-reos-xl flex flex-col overflow-hidden border border-border bg-card">
+        <article className="rounded-reos-xl flex min-w-0 flex-col overflow-hidden border border-border bg-card">
             <div className="space-y-4 bg-reos-hero-bg p-5 text-reos-hero-text">
                 <div className="flex items-start gap-4">
                     <span
@@ -234,7 +234,7 @@ function CourseCard({
                     </span>
                 </div>
                 {next ? (
-                    <Button asChild className="w-full sm:w-auto">
+                    <Button asChild className="w-full max-w-full sm:w-auto">
                         <Link href={openLesson(next.id)}>
                             <PlayCircle aria-hidden />
                             <span className="truncate">

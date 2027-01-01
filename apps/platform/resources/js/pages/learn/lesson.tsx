@@ -169,7 +169,7 @@ export default function LessonPage({
                         {companion ? (
                             <section
                                 aria-labelledby="companion-title"
-                                className="flex flex-col gap-4 rounded-reos-lg border border-border bg-card p-5 xl:flex-row xl:items-center xl:justify-between"
+                                className="flex flex-col items-start gap-4 rounded-reos-lg border border-border bg-card p-5"
                             >
                                 <div className="space-y-1">
                                     <h2
