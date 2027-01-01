@@ -309,12 +309,16 @@ final readonly class InstructorInsights
      */
     private function lessonFor(string $topic, array $ranked, Collection $questions, Collection $lessons): ?array
     {
-        foreach ($ranked as $id) {
-            $question = $questions->get($id);
-            if (! $question instanceof QuizQuestion || $question->topic->value !== $topic || $question->review_item_id === null) {
-                continue;
-            }
-            $lesson = $lessons->firstWhere('id', DB::table('review_items')->where('id', $question->review_item_id)->value('lesson_id'));
+        $candidates = collect($ranked)->map(static fn (int $id): ?QuizQuestion => $questions->get($id))
+            ->filter(static fn (?QuizQuestion $q): bool => $q instanceof QuizQuestion && $q->topic->value === $topic && $q->review_item_id !== null);
+        // One query for every candidate's lesson, not one per question (query budget, S23.19).
+        /** @var array<int, int|string|null> $lessonOf */
+        $lessonOf = $candidates->isEmpty() ? [] : DB::table('review_items')
+            ->whereIn('id', $candidates->pluck('review_item_id')->all())->pluck('lesson_id', 'id')->all();
+
+        foreach ($candidates as $question) {
+            /** @var QuizQuestion $question */
+            $lesson = $lessons->firstWhere('id', $lessonOf[(int) $question->review_item_id] ?? null);
             if ($lesson instanceof Lesson) {
                 return ['id' => $lesson->id, 'title' => $lesson->title];
             }

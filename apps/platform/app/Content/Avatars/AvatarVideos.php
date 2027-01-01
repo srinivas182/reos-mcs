@@ -41,6 +41,28 @@ final readonly class AvatarVideos
             return new SimulatedAvatarVideo;
         }
 
-        return $vendor === 'heygen' ? new HeyGenVideo($keys) : new SynthesiaVideo($keys, $environment === CredentialEnvironment::Sandbox);
+        return $vendor === 'heygen' ? new HeyGenVideo($keys, self::brandCards()) : new SynthesiaVideo($keys, $environment === CredentialEnvironment::Sandbox);
+    }
+
+    /**
+     * RealPod's title and closing cards (public/brand/video), per language
+     * (S23.19). The vendor fetches them, so only a public https address works.
+     *
+     * @return array<string, array{intro: string, outro: string}>
+     */
+    public static function brandCards(): array
+    {
+        $base = rtrim(config()->string('app.url'), '/');
+
+        if (! str_starts_with($base, 'https://')) {
+            return [];
+        }
+
+        $cards = [];
+        foreach (['en', 'es'] as $language) {
+            $cards[$language] = ['intro' => $base.'/brand/video/intro-'.$language.'.jpg', 'outro' => $base.'/brand/video/outro-'.$language.'.jpg'];
+        }
+
+        return $cards;
     }
 }

@@ -20,8 +20,11 @@ final readonly class HeyGenVideo implements AvatarVideo
 {
     private const BASE = 'https://api.heygen.com';
 
-    /** @param  array<string, string>  $keys */
-    public function __construct(private array $keys) {}
+    /**
+     * @param  array<string, string>  $keys
+     * @param  array<string, array{intro: string, outro: string}>  $brand  RealPod's title and closing cards per language (S23.19), public URLs
+     */
+    public function __construct(private array $keys, private array $brand = []) {}
 
     public function vendor(): string
     {
@@ -38,6 +41,11 @@ final readonly class HeyGenVideo implements AvatarVideo
         return $this->keys['stock_avatar_id'] ?? '';
     }
 
+    public function courseLeadAvatar(): string
+    {
+        return $this->keys['course_lead_avatar_id'] ?? '';
+    }
+
     public function start(string $avatar, string $language, string $script, string $title, string $reference): string
     {
         $stock = $avatar !== '' && $avatar === $this->stockAvatar();
@@ -48,7 +56,11 @@ final readonly class HeyGenVideo implements AvatarVideo
             throw new RuntimeException('HeyGen needs an avatar id'.($stock ? ' and a voice id for '.$language : '').'.');
         }
 
-        $id = $this->http()->post(self::BASE.'/v3/videos', array_filter([
+        $cards = $this->brand[$language] ?? null;
+
+        // A digital twin keeps its own filmed background; the stock presenter stands on RealPod's paper colour.
+        $background = $stock ? ['type' => 'color', 'value' => '#F6F3EE'] : null;
+        $plain = array_filter([
             'type' => 'avatar',
             'avatar_id' => $avatar,
             'script' => $script,
@@ -57,9 +69,40 @@ final readonly class HeyGenVideo implements AvatarVideo
             'callback_id' => $reference,
             'resolution' => '1080p',
             'aspect_ratio' => '16:9',
-            'background' => ['type' => 'color', 'value' => '#F6F3EE'],
+            'background' => $background,
             'engine' => $engine !== '' ? ['type' => $engine] : null,
-        ], static fn (mixed $value): bool => $value !== null))->throw()->json('data.video_id');
+        ], static fn (mixed $value): bool => $value !== null);
+
+        if ($cards !== null) {
+            // RealPod's branded version (S23.19): title card, the lesson, closing card.
+            $response = $this->http()->post(self::BASE.'/v3/videos', [
+                'type' => 'studio',
+                'title' => $plain['title'],
+                'callback_id' => $reference,
+                'resolution' => '1080p',
+                'aspect_ratio' => '16:9',
+                'scenes' => [
+                    ['type' => 'image', 'source' => ['type' => 'url', 'url' => $cards['intro']], 'duration' => 3],
+                    ['type' => 'avatar_video', 'input' => array_filter([
+                        'type' => 'avatar',
+                        'avatar_id' => $avatar,
+                        'script' => $script,
+                        'voice_id' => $plain['voice_id'] ?? null,
+                        'engine' => $plain['engine'] ?? null,
+                        'background' => $stock ? ['type' => 'color', 'color' => '#F6F3EE'] : null,
+                    ], static fn (mixed $value): bool => $value !== null)],
+                    ['type' => 'image', 'source' => ['type' => 'url', 'url' => $cards['outro']], 'duration' => 3],
+                ],
+            ]);
+            $id = $response->successful() ? $response->json('data.video_id') : null;
+
+            // A workspace without studio videos still gets the lesson, unbranded.
+            if (is_string($id) && $id !== '') {
+                return $id;
+            }
+        }
+
+        $id = $this->http()->post(self::BASE.'/v3/videos', $plain)->throw()->json('data.video_id');
 
         return is_string($id) && $id !== '' ? $id : throw new RuntimeException('HeyGen returned no video id.');
     }

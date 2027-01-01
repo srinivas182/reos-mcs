@@ -1,0 +1,1893 @@
+{
+ "key": "N8",
+ "portion": "national",
+ "topic": "math",
+ "title": {
+  "en": "Real Estate Math",
+  "es": "Matemáticas de bienes raíces"
+ },
+ "lessons": [
+  {
+   "key": "n8-1",
+   "number": "N8.1",
+   "title": {
+    "en": "The one method: Part ÷ Whole = Rate",
+    "es": "Un solo método: parte ÷ total = tasa"
+   },
+   "sections": [
+    {
+     "heading": {
+      "en": "A question from the Garcias",
+      "es": "Una pregunta de los García"
+     },
+     "lines": [
+      {
+       "en": "The Garcias are looking at a home in San Antonio listed at $300,000. Their agent says the seller pays a 6 percent commission. Maria Garcia asks: how much is that in dollars?",
+       "es": "Los García están viendo una casa en San Antonio listada en $300,000. Su agente dice que el vendedor paga una comisión del 6 por ciento. María García pregunta: ¿cuánto es eso en dólares?"
+      },
+      {
+       "en": "You will answer questions like this on the exam. Seven of the eighty national questions are math, and one method solves almost all of them.",
+       "es": "En el examen contestará preguntas como esta. Siete de las ochenta preguntas nacionales son de matemáticas, y un solo método resuelve casi todas."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "The T-chart",
+      "es": "La tabla en T"
+     },
+     "lines": [
+      {
+       "en": "Draw a T. Write Part on top. Write Whole on the bottom left and Rate on the bottom right.",
+       "es": "Dibuje una T. Escriba Parte arriba. Escriba Total abajo a la izquierda y Tasa abajo a la derecha."
+      },
+      {
+       "en": "The rule is simple: Part equals Whole times Rate. Cover the one you need, and the chart shows you what to do.",
+       "es": "La regla es sencilla: la parte es igual al total por la tasa. Tape la que necesita y la tabla le muestra qué hacer."
+      },
+      {
+       "en": "Need the Part? Multiply Whole times Rate. Need the Whole? Divide Part by Rate. Need the Rate? Divide Part by Whole.",
+       "es": "¿Necesita la parte? Multiplique el total por la tasa. ¿Necesita el total? Divida la parte entre la tasa. ¿Necesita la tasa? Divida la parte entre el total."
+      },
+      {
+       "en": "For the Garcias, the Whole is $300,000 and the Rate is 6 percent. Part equals 300,000 times 0.06, which is $18,000.",
+       "es": "Para los García, el total es $300,000 y la tasa es 6 por ciento. La parte es 300,000 por 0.06, que da $18,000."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Percents, decimals and fractions",
+      "es": "Porcentajes, decimales y fracciones"
+     },
+     "lines": [
+      {
+       "en": "Before you multiply, turn a percent into a decimal. Move the decimal point two places to the left: 6 percent is 0.06, and 2.5 percent is 0.025.",
+       "es": "Antes de multiplicar, convierta el porcentaje en decimal. Mueva el punto decimal dos lugares a la izquierda: 6 por ciento es 0.06 y 2.5 por ciento es 0.025."
+      },
+      {
+       "en": "A fraction is a division. Three-quarters is 3 divided by 4, which is 0.75, or 75 percent.",
+       "es": "Una fracción es una división. Tres cuartos es 3 entre 4, que es 0.75, o 75 por ciento."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "The three-step check",
+      "es": "La revisión en tres pasos"
+     },
+     "lines": [
+      {
+       "en": "Step one: write what the question asks for. Step two: fill in the T-chart. Step three: ask whether the answer makes sense before you choose it.",
+       "es": "Paso uno: escriba lo que pide la pregunta. Paso dos: llene la tabla en T. Paso tres: pregúntese si la respuesta tiene sentido antes de elegirla."
+      },
+      {
+       "en": "A commission on a $300,000 home can't be $180,000 or $1,800. If your answer looks too big or too small, check where the decimal point went.",
+       "es": "La comisión de una casa de $300,000 no puede ser $180,000 ni $1,800. Si su respuesta parece demasiado grande o pequeña, revise dónde quedó el punto decimal."
+      },
+      {
+       "en": "Remember: Part equals Whole times Rate. Cover what you need, and let the chart tell you to multiply or divide.",
+       "es": "Recuerde: la parte es igual al total por la tasa. Tape lo que necesita y deje que la tabla le diga si multiplicar o dividir."
+      }
+     ]
+    }
+   ],
+   "checkins": [
+    {
+     "after_line": 5,
+     "prompt": {
+      "en": "The commission was $18,000 at 6 percent. To find the price, do you multiply or divide?",
+      "es": "La comisión fue de $18,000 al 6 por ciento. Para hallar el precio, ¿multiplica o divide?"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "topic": "math",
+     "correct": 1,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A home sells for $250,000 and the commission is 6%. What is the commission?",
+      "options": [
+       "$1,500",
+       "$15,000",
+       "$150,000",
+       "$4,166"
+      ],
+      "explanation": "Part = Whole × Rate: $250,000 × 0.06 = $15,000."
+     },
+     "es": {
+      "prompt": "Una casa se vende en $250,000 y la comisión es del 6%. ¿Cuál es la comisión?",
+      "options": [
+       "$1,500",
+       "$15,000",
+       "$150,000",
+       "$4,166"
+      ],
+      "explanation": "Parte = total × tasa: $250,000 × 0.06 = $15,000."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 2,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A broker earned a $12,000 commission at a 4% rate. What was the sales price?",
+      "options": [
+       "$48,000",
+       "$120,000",
+       "$300,000",
+       "$480,000"
+      ],
+      "explanation": "Whole = Part ÷ Rate: $12,000 ÷ 0.04 = $300,000."
+     },
+     "es": {
+      "prompt": "Un bróker ganó una comisión de $12,000 a una tasa del 4%. ¿Cuál fue el precio de venta?",
+      "options": [
+       "$48,000",
+       "$120,000",
+       "$300,000",
+       "$480,000"
+      ],
+      "explanation": "Total = parte ÷ tasa: $12,000 ÷ 0.04 = $300,000."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 0,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A seller paid $9,750 in commission on a $325,000 sale. What was the rate?",
+      "options": [
+       "3%",
+       "3.5%",
+       "2.5%",
+       "30%"
+      ],
+      "explanation": "Rate = Part ÷ Whole: $9,750 ÷ $325,000 = 0.03, or 3%."
+     },
+     "es": {
+      "prompt": "Un vendedor pagó $9,750 de comisión en una venta de $325,000. ¿Cuál fue la tasa?",
+      "options": [
+       "3%",
+       "3.5%",
+       "2.5%",
+       "30%"
+      ],
+      "explanation": "Tasa = parte ÷ total: $9,750 ÷ $325,000 = 0.03, o 3%."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 3,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "Which of these equals 2.75%?",
+      "options": [
+       "2.75",
+       "0.275",
+       "0.00275",
+       "0.0275"
+      ],
+      "explanation": "Move the decimal point two places to the left: 2.75% = 0.0275."
+     },
+     "es": {
+      "prompt": "¿Cuál de estos equivale a 2.75%?",
+      "options": [
+       "2.75",
+       "0.275",
+       "0.00275",
+       "0.0275"
+      ],
+      "explanation": "Mueva el punto decimal dos lugares a la izquierda: 2.75% = 0.0275."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 1,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A lot is 3/8 of an acre. What is that as a decimal?",
+      "options": [
+       "0.38",
+       "0.375",
+       "0.83",
+       "2.67"
+      ],
+      "explanation": "A fraction is a division: 3 ÷ 8 = 0.375."
+     },
+     "es": {
+      "prompt": "Un lote mide 3/8 de acre. ¿Cuánto es en decimal?",
+      "options": [
+       "0.38",
+       "0.375",
+       "0.83",
+       "2.67"
+      ],
+      "explanation": "Una fracción es una división: 3 ÷ 8 = 0.375."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 2,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A house that cost $200,000 is now worth $230,000. By what percent did its value rise?",
+      "options": [
+       "13%",
+       "30%",
+       "15%",
+       "23%"
+      ],
+      "explanation": "The gain is the Part ($30,000) and the original value is the Whole ($200,000): $30,000 ÷ $200,000 = 0.15, or 15%."
+     },
+     "es": {
+      "prompt": "Una casa que costó $200,000 ahora vale $230,000. ¿En qué porcentaje subió su valor?",
+      "options": [
+       "13%",
+       "30%",
+       "15%",
+       "23%"
+      ],
+      "explanation": "La ganancia es la parte ($30,000) y el valor original es el total ($200,000): $30,000 ÷ $200,000 = 0.15, o 15%."
+     }
+    }
+   ],
+   "flashcards": [
+    {
+     "front": {
+      "en": "The one formula for percent problems",
+      "es": "La fórmula única para problemas de porcentaje"
+     },
+     "back": {
+      "en": "Part = Whole × Rate",
+      "es": "Parte = total × tasa"
+     }
+    },
+    {
+     "front": {
+      "en": "To find the Whole",
+      "es": "Para hallar el total"
+     },
+     "back": {
+      "en": "Divide the Part by the Rate",
+      "es": "Divida la parte entre la tasa"
+     }
+    },
+    {
+     "front": {
+      "en": "To find the Rate",
+      "es": "Para hallar la tasa"
+     },
+     "back": {
+      "en": "Divide the Part by the Whole",
+      "es": "Divida la parte entre el total"
+     }
+    },
+    {
+     "front": {
+      "en": "6% as a decimal",
+      "es": "6% en decimal"
+     },
+     "back": {
+      "en": "0.06: move the decimal point two places left",
+      "es": "0.06: mueva el punto decimal dos lugares a la izquierda"
+     }
+    },
+    {
+     "front": {
+      "en": "3/4 as a percent",
+      "es": "3/4 en porcentaje"
+     },
+     "back": {
+      "en": "3 ÷ 4 = 0.75 = 75%",
+      "es": "3 ÷ 4 = 0.75 = 75%"
+     }
+    },
+    {
+     "front": {
+      "en": "The three-step check",
+      "es": "La revisión en tres pasos"
+     },
+     "back": {
+      "en": "What is asked? Fill the T-chart. Does the answer make sense?",
+      "es": "¿Qué se pide? Llene la tabla en T. ¿Tiene sentido la respuesta?"
+     }
+    }
+   ]
+  },
+  {
+   "key": "n8-2",
+   "number": "N8.2",
+   "title": {
+    "en": "Area and measurement",
+    "es": "Área y medidas"
+   },
+   "sections": [
+    {
+     "heading": {
+      "en": "Measuring the Garcias' lot",
+      "es": "Midiendo el lote de los García"
+     },
+     "lines": [
+      {
+       "en": "The Garcias' house sits on a lot 75 feet wide and 120 feet deep. Carlos Garcia wants to know the lot size and the price per square foot.",
+       "es": "La casa de los García está en un lote de 75 pies de ancho y 120 pies de fondo. Carlos García quiere saber el tamaño del lote y el precio por pie cuadrado."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Rectangles and triangles",
+      "es": "Rectángulos y triángulos"
+     },
+     "lines": [
+      {
+       "en": "The area of a rectangle is length times width. The Garcias' lot is 75 times 120, which is 9,000 square feet.",
+       "es": "El área de un rectángulo es largo por ancho. El lote de los García mide 75 por 120, que da 9,000 pies cuadrados."
+      },
+      {
+       "en": "The area of a triangle is one-half times base times height. A triangle 60 feet along the base and 40 feet high is one-half of 60 times 40, or 1,200 square feet.",
+       "es": "El área de un triángulo es un medio por la base por la altura. Un triángulo de 60 pies de base y 40 pies de altura mide la mitad de 60 por 40, o 1,200 pies cuadrados."
+      },
+      {
+       "en": "For an odd shape, split it into rectangles and triangles, find each area, and add them up.",
+       "es": "Para una forma irregular, divídala en rectángulos y triángulos, halle cada área y súmelas."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Numbers to know by heart",
+      "es": "Números que debe saber de memoria"
+     },
+     "lines": [
+      {
+       "en": "One acre is 43,560 square feet. One square yard is 9 square feet, because a yard is 3 feet and 3 times 3 is 9. One section is one square mile, or 640 acres.",
+       "es": "Un acre tiene 43,560 pies cuadrados. Una yarda cuadrada tiene 9 pies cuadrados, porque una yarda mide 3 pies y 3 por 3 es 9. Una sección es una milla cuadrada, o 640 acres."
+      },
+      {
+       "en": "To turn square feet into acres, divide by 43,560. To turn square feet into square yards, divide by 9.",
+       "es": "Para convertir pies cuadrados en acres, divida entre 43,560. Para convertir pies cuadrados en yardas cuadradas, divida entre 9."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Front feet and price per square foot",
+      "es": "Pies de frente y precio por pie cuadrado"
+     },
+     "lines": [
+      {
+       "en": "Front feet are measured along the street. When a lot is described as 75 by 120, the first number is the frontage.",
+       "es": "Los pies de frente se miden a lo largo de la calle. Cuando un lote se describe como 75 por 120, el primer número es el frente."
+      },
+      {
+       "en": "If a lot sells for $1,500 per front foot, the Garcias' lot would cost 75 times $1,500, or $112,500.",
+       "es": "Si un lote se vende a $1,500 por pie de frente, el lote de los García costaría 75 por $1,500, o $112,500."
+      },
+      {
+       "en": "Price per square foot is price divided by area. A 2,000-square-foot home that sells for $310,000 is $155 per square foot.",
+       "es": "El precio por pie cuadrado es el precio dividido entre el área. Una casa de 2,000 pies cuadrados que se vende en $310,000 cuesta $155 por pie cuadrado."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "How this is tested",
+      "es": "Cómo se evalúa"
+     },
+     "lines": [
+      {
+       "en": "Watch the units. If the sizes are in feet and the answer choices are in square yards or acres, convert at the end.",
+       "es": "Fíjese en las unidades. Si las medidas están en pies y las respuestas en yardas cuadradas o acres, convierta al final."
+      },
+      {
+       "en": "Remember: 43,560 square feet in an acre, 9 square feet in a square yard, and frontage comes first.",
+       "es": "Recuerde: 43,560 pies cuadrados en un acre, 9 pies cuadrados en una yarda cuadrada, y el frente va primero."
+      }
+     ]
+    }
+   ],
+   "checkins": [
+    {
+     "after_line": 3,
+     "prompt": {
+      "en": "A lot is 100 feet by 217.8 feet. About how many acres is it?",
+      "es": "Un lote mide 100 pies por 217.8 pies. ¿Cuántos acres mide, aproximadamente?"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "topic": "math",
+     "correct": 0,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A lot measures 80 feet by 150 feet. How many square feet is it?",
+      "options": [
+       "12,000",
+       "11,500",
+       "460",
+       "1,200"
+      ],
+      "explanation": "Length × width: 80 × 150 = 12,000 square feet."
+     },
+     "es": {
+      "prompt": "Un lote mide 80 pies por 150 pies. ¿Cuántos pies cuadrados tiene?",
+      "options": [
+       "12,000",
+       "11,500",
+       "460",
+       "1,200"
+      ],
+      "explanation": "Largo × ancho: 80 × 150 = 12,000 pies cuadrados."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 2,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A tract is 217,800 square feet. How many acres is it?",
+      "options": [
+       "2.5",
+       "4",
+       "5",
+       "50"
+      ],
+      "explanation": "Divide by 43,560: 217,800 ÷ 43,560 = 5 acres."
+     },
+     "es": {
+      "prompt": "Un terreno tiene 217,800 pies cuadrados. ¿Cuántos acres son?",
+      "options": [
+       "2.5",
+       "4",
+       "5",
+       "50"
+      ],
+      "explanation": "Divida entre 43,560: 217,800 ÷ 43,560 = 5 acres."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 1,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A room is 15 feet by 18 feet. Carpet costs $36 per square yard. What does carpeting the room cost?",
+      "options": [
+       "$9,720",
+       "$1,080",
+       "$3,240",
+       "$1,200"
+      ],
+      "explanation": "Area: 15 × 18 = 270 sq ft. Square yards: 270 ÷ 9 = 30. Cost: 30 × $36 = $1,080."
+     },
+     "es": {
+      "prompt": "Una habitación mide 15 por 18 pies. La alfombra cuesta $36 por yarda cuadrada. ¿Cuánto cuesta alfombrar la habitación?",
+      "options": [
+       "$9,720",
+       "$1,080",
+       "$3,240",
+       "$1,200"
+      ],
+      "explanation": "Área: 15 × 18 = 270 pies². Yardas cuadradas: 270 ÷ 9 = 30. Costo: 30 × $36 = $1,080."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 3,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A triangular lot has a 200-foot base and is 120 feet deep. What is its area?",
+      "options": [
+       "24,000 sq ft",
+       "6,000 sq ft",
+       "16,000 sq ft",
+       "12,000 sq ft"
+      ],
+      "explanation": "½ × base × height: ½ × 200 × 120 = 12,000 square feet."
+     },
+     "es": {
+      "prompt": "Un lote triangular tiene una base de 200 pies y 120 pies de fondo. ¿Cuál es su área?",
+      "options": [
+       "24,000 pies²",
+       "6,000 pies²",
+       "16,000 pies²",
+       "12,000 pies²"
+      ],
+      "explanation": "½ × base × altura: ½ × 200 × 120 = 12,000 pies cuadrados."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 0,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A lot described as 90 × 140 sells for $1,200 per front foot. What is the price?",
+      "options": [
+       "$108,000",
+       "$168,000",
+       "$15,120,000",
+       "$276,000"
+      ],
+      "explanation": "Frontage is the first number: 90 × $1,200 = $108,000."
+     },
+     "es": {
+      "prompt": "Un lote descrito como 90 × 140 se vende a $1,200 por pie de frente. ¿Cuál es el precio?",
+      "options": [
+       "$108,000",
+       "$168,000",
+       "$15,120,000",
+       "$276,000"
+      ],
+      "explanation": "El frente es el primer número: 90 × $1,200 = $108,000."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 1,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A 2,400-square-foot home sells for $384,000. What is the price per square foot?",
+      "options": [
+       "$140",
+       "$160",
+       "$180",
+       "$1,600"
+      ],
+      "explanation": "Price ÷ area: $384,000 ÷ 2,400 = $160 per square foot."
+     },
+     "es": {
+      "prompt": "Una casa de 2,400 pies cuadrados se vende en $384,000. ¿Cuál es el precio por pie cuadrado?",
+      "options": [
+       "$140",
+       "$160",
+       "$180",
+       "$1,600"
+      ],
+      "explanation": "Precio ÷ área: $384,000 ÷ 2,400 = $160 por pie cuadrado."
+     }
+    }
+   ],
+   "flashcards": [
+    {
+     "front": {
+      "en": "Square feet in an acre",
+      "es": "Pies cuadrados en un acre"
+     },
+     "back": {
+      "en": "43,560",
+      "es": "43,560"
+     }
+    },
+    {
+     "front": {
+      "en": "Square feet in a square yard",
+      "es": "Pies cuadrados en una yarda cuadrada"
+     },
+     "back": {
+      "en": "9 (3 feet × 3 feet)",
+      "es": "9 (3 pies × 3 pies)"
+     }
+    },
+    {
+     "front": {
+      "en": "Acres in a section",
+      "es": "Acres en una sección"
+     },
+     "back": {
+      "en": "640 (one square mile)",
+      "es": "640 (una milla cuadrada)"
+     }
+    },
+    {
+     "front": {
+      "en": "Area of a triangle",
+      "es": "Área de un triángulo"
+     },
+     "back": {
+      "en": "½ × base × height",
+      "es": "½ × base × altura"
+     }
+    },
+    {
+     "front": {
+      "en": "In \"75 by 120\", which number is the frontage?",
+      "es": "En \"75 por 120\", ¿qué número es el frente?"
+     },
+     "back": {
+      "en": "The first: 75 feet along the street",
+      "es": "El primero: 75 pies sobre la calle"
+     }
+    },
+    {
+     "front": {
+      "en": "Price per square foot",
+      "es": "Precio por pie cuadrado"
+     },
+     "back": {
+      "en": "Price ÷ square feet",
+      "es": "Precio ÷ pies cuadrados"
+     }
+    }
+   ]
+  },
+  {
+   "key": "n8-3",
+   "number": "N8.3",
+   "title": {
+    "en": "Commissions and splits",
+    "es": "Comisiones y repartos"
+   },
+   "sections": [
+    {
+     "heading": {
+      "en": "Who gets what at closing?",
+      "es": "¿Quién recibe qué al cierre?"
+     },
+     "lines": [
+      {
+       "en": "The Garcias buy their home for $320,000. The total commission is 6 percent, split equally between the listing broker and the buyer's broker. Their agent, Ana, keeps 70 percent of what her broker receives.",
+       "es": "Los García compran su casa en $320,000. La comisión total es del 6 por ciento, repartida por igual entre el bróker listador y el bróker del comprador. Su agente, Ana, se queda con el 70 por ciento de lo que recibe su bróker."
+      },
+      {
+       "en": "How much does Ana take home? Work it in order, one step at a time.",
+       "es": "¿Cuánto recibe Ana? Resuélvalo en orden, un paso a la vez."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Total first, then each split",
+      "es": "Primero el total, luego cada reparto"
+     },
+     "lines": [
+      {
+       "en": "Step one, the total commission: $320,000 times 0.06 is $19,200.",
+       "es": "Paso uno, la comisión total: $320,000 por 0.06 da $19,200."
+      },
+      {
+       "en": "Step two, the broker split: half of $19,200 is $9,600 to each brokerage.",
+       "es": "Paso dos, el reparto entre brókers: la mitad de $19,200 es $9,600 para cada agencia."
+      },
+      {
+       "en": "Step three, the agent split: 70 percent of $9,600 is $6,720. That is Ana's share.",
+       "es": "Paso tres, el reparto del agente: el 70 por ciento de $9,600 es $6,720. Esa es la parte de Ana."
+      },
+      {
+       "en": "The classic trap is splitting before you find the total, or taking the agent's percent of the full price. Always go total, broker split, agent split.",
+       "es": "La trampa clásica es repartir antes de hallar el total, o aplicar el porcentaje del agente al precio completo. Siempre vaya del total al reparto entre brókers y luego al del agente."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "What must the house sell for?",
+      "es": "¿En cuánto debe venderse la casa?"
+     },
+     "lines": [
+      {
+       "en": "A seller wants $285,000 after paying a 5 percent commission. If the commission is 5 percent, the seller keeps 95 percent of the price.",
+       "es": "Un vendedor quiere recibir $285,000 después de pagar una comisión del 5 por ciento. Si la comisión es del 5 por ciento, el vendedor se queda con el 95 por ciento del precio."
+      },
+      {
+       "en": "So the price is $285,000 divided by 0.95, which is $300,000. Check it: 5 percent of $300,000 is $15,000, and $300,000 minus $15,000 is $285,000.",
+       "es": "Entonces el precio es $285,000 entre 0.95, que da $300,000. Compruébelo: el 5 por ciento de $300,000 es $15,000, y $300,000 menos $15,000 es $285,000."
+      },
+      {
+       "en": "Never add 5 percent to $285,000. That gives $299,250, and the seller would come up short.",
+       "es": "Nunca le sume el 5 por ciento a $285,000. Eso da $299,250, y al vendedor le faltaría dinero."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Remember",
+      "es": "Recuerde"
+     },
+     "lines": [
+      {
+       "en": "Commissions are always negotiable. Exam questions give you the rates; they never mean a rate is standard.",
+       "es": "Las comisiones siempre son negociables. Las preguntas del examen le dan las tasas; eso nunca significa que una tasa sea la estándar."
+      },
+      {
+       "en": "For net-to-seller questions, divide by what the seller keeps: 100 percent minus the commission rate.",
+       "es": "Para preguntas de lo que recibe el vendedor, divida entre lo que el vendedor conserva: 100 por ciento menos la tasa de comisión."
+      }
+     ]
+    }
+   ],
+   "checkins": [
+    {
+     "after_line": 4,
+     "prompt": {
+      "en": "Ana keeps 70% of her broker's $9,600. Do you use the full price or the $9,600?",
+      "es": "Ana se queda con el 70% de los $9,600 de su bróker. ¿Usa el precio completo o los $9,600?"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "topic": "math",
+     "correct": 2,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A home sells for $280,000. The commission is 6%, split 50/50 between brokers. The buyer's agent gets 60% of her broker's share. What does she earn?",
+      "options": [
+       "$16,800",
+       "$10,080",
+       "$5,040",
+       "$8,400"
+      ],
+      "explanation": "Total: $280,000 × 0.06 = $16,800. Broker share: $8,400. Agent: $8,400 × 0.60 = $5,040."
+     },
+     "es": {
+      "prompt": "Una casa se vende en $280,000. La comisión es del 6%, repartida 50/50 entre brókers. La agente del comprador recibe el 60% de la parte de su bróker. ¿Cuánto gana?",
+      "options": [
+       "$16,800",
+       "$10,080",
+       "$5,040",
+       "$8,400"
+      ],
+      "explanation": "Total: $280,000 × 0.06 = $16,800. Parte del bróker: $8,400. Agente: $8,400 × 0.60 = $5,040."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 0,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A seller wants to net $190,000 after a 5% commission. What must the home sell for?",
+      "options": [
+       "$200,000",
+       "$199,500",
+       "$180,500",
+       "$195,000"
+      ],
+      "explanation": "The seller keeps 95%: $190,000 ÷ 0.95 = $200,000."
+     },
+     "es": {
+      "prompt": "Un vendedor quiere recibir $190,000 después de una comisión del 5%. ¿En cuánto debe venderse la casa?",
+      "options": [
+       "$200,000",
+       "$199,500",
+       "$180,500",
+       "$195,000"
+      ],
+      "explanation": "El vendedor conserva el 95%: $190,000 ÷ 0.95 = $200,000."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 3,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "An agent earned $4,500, which was 50% of her broker's share. Her broker's share was half of a 6% commission. What was the sales price?",
+      "options": [
+       "$75,000",
+       "$150,000",
+       "$225,000",
+       "$300,000"
+      ],
+      "explanation": "Broker share: $4,500 ÷ 0.50 = $9,000. Total commission: $18,000. Price: $18,000 ÷ 0.06 = $300,000."
+     },
+     "es": {
+      "prompt": "Una agente ganó $4,500, que fue el 50% de la parte de su bróker. La parte del bróker fue la mitad de una comisión del 6%. ¿Cuál fue el precio de venta?",
+      "options": [
+       "$75,000",
+       "$150,000",
+       "$225,000",
+       "$300,000"
+      ],
+      "explanation": "Parte del bróker: $4,500 ÷ 0.50 = $9,000. Comisión total: $18,000. Precio: $18,000 ÷ 0.06 = $300,000."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 1,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "Which is the right order for a commission split question?",
+      "options": [
+       "Agent split, broker split, total",
+       "Total, broker split, agent split",
+       "Broker split, total, agent split",
+       "Any order gives the same answer"
+      ],
+      "explanation": "Find the total commission first, then the brokerage split, then the agent's share."
+     },
+     "es": {
+      "prompt": "¿Cuál es el orden correcto en una pregunta de reparto de comisión?",
+      "options": [
+       "Reparto del agente, reparto entre brókers, total",
+       "Total, reparto entre brókers, reparto del agente",
+       "Reparto entre brókers, total, reparto del agente",
+       "Cualquier orden da el mismo resultado"
+      ],
+      "explanation": "Primero halle la comisión total, luego el reparto entre agencias y luego la parte del agente."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 1,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A listing pays 7% on the first $100,000 and 3% on the rest. The home sells for $260,000. What is the commission?",
+      "options": [
+       "$18,200",
+       "$11,800",
+       "$7,800",
+       "$10,000"
+      ],
+      "explanation": "7% of $100,000 = $7,000. 3% of $160,000 = $4,800. Total = $11,800."
+     },
+     "es": {
+      "prompt": "Un listado paga 7% sobre los primeros $100,000 y 3% sobre el resto. La casa se vende en $260,000. ¿Cuál es la comisión?",
+      "options": [
+       "$18,200",
+       "$11,800",
+       "$7,800",
+       "$10,000"
+      ],
+      "explanation": "7% de $100,000 = $7,000. 3% de $160,000 = $4,800. Total = $11,800."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 0,
+     "source": "Sherman Antitrust Act; national outline, Real Estate Practice",
+     "en": {
+      "prompt": "Which statement about commission rates is true?",
+      "options": [
+       "They are negotiable between the broker and the client",
+       "TREC sets a standard rate of 6%",
+       "The MLS sets the rate for each area",
+       "Brokers in a city agree on one rate"
+      ],
+      "explanation": "Commissions are negotiable. Brokers agreeing on rates would be price fixing, an antitrust violation."
+     },
+     "es": {
+      "prompt": "¿Qué afirmación sobre las tasas de comisión es cierta?",
+      "options": [
+       "Son negociables entre el bróker y el cliente",
+       "TREC fija una tasa estándar del 6%",
+       "El MLS fija la tasa de cada zona",
+       "Los brókers de una ciudad acuerdan una sola tasa"
+      ],
+      "explanation": "Las comisiones son negociables. Que los brókers acuerden tasas sería fijación de precios, una violación antimonopolio."
+     }
+    }
+   ],
+   "flashcards": [
+    {
+     "front": {
+      "en": "Order for commission splits",
+      "es": "Orden para repartir comisiones"
+     },
+     "back": {
+      "en": "Total → broker split → agent split",
+      "es": "Total → reparto entre brókers → reparto del agente"
+     }
+    },
+    {
+     "front": {
+      "en": "Net to seller: the price",
+      "es": "Lo que recibe el vendedor: el precio"
+     },
+     "back": {
+      "en": "Net ÷ (100% − commission rate)",
+      "es": "Neto ÷ (100% − tasa de comisión)"
+     }
+    },
+    {
+     "front": {
+      "en": "Seller nets $285,000 after 5%",
+      "es": "El vendedor recibe $285,000 después del 5%"
+     },
+     "back": {
+      "en": "$285,000 ÷ 0.95 = $300,000",
+      "es": "$285,000 ÷ 0.95 = $300,000"
+     }
+    },
+    {
+     "front": {
+      "en": "The classic split trap",
+      "es": "La trampa clásica del reparto"
+     },
+     "back": {
+      "en": "Taking the agent's percent of the full price",
+      "es": "Aplicar el porcentaje del agente al precio completo"
+     }
+    },
+    {
+     "front": {
+      "en": "Who sets commission rates?",
+      "es": "¿Quién fija las comisiones?"
+     },
+     "back": {
+      "en": "The broker and client negotiate them",
+      "es": "El bróker y el cliente las negocian"
+     }
+    },
+    {
+     "front": {
+      "en": "Tiered commission",
+      "es": "Comisión escalonada"
+     },
+     "back": {
+      "en": "Apply each rate only to its slice of the price, then add",
+      "es": "Aplique cada tasa solo a su tramo del precio y sume"
+     }
+    }
+   ]
+  },
+  {
+   "key": "n8-4",
+   "number": "N8.4",
+   "title": {
+    "en": "Loans: LTV, points and interest",
+    "es": "Préstamos: LTV, puntos e intereses"
+   },
+   "sections": [
+    {
+     "heading": {
+      "en": "The Garcias' FHA loan",
+      "es": "El préstamo FHA de los García"
+     },
+     "lines": [
+      {
+       "en": "The Garcias buy for $320,000 with an FHA loan. Their lender offers a lower rate if they pay 1.5 discount points. Carlos asks: how much cash is that?",
+       "es": "Los García compran en $320,000 con un préstamo FHA. Su prestamista les ofrece una tasa más baja si pagan 1.5 puntos de descuento. Carlos pregunta: ¿cuánto dinero es eso?"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Loan-to-value and down payment",
+      "es": "Relación préstamo-valor y enganche"
+     },
+     "lines": [
+      {
+       "en": "Loan-to-value, or LTV, is the loan divided by the value. Lenders use the lower of the price or the appraised value.",
+       "es": "La relación préstamo-valor, o LTV, es el préstamo dividido entre el valor. Los prestamistas usan el menor entre el precio y el valor de tasación."
+      },
+      {
+       "en": "With 3.5 percent down, the Garcias borrow 96.5 percent. 96.5 percent of $320,000 is $308,800. Their down payment is $11,200.",
+       "es": "Con un enganche del 3.5 por ciento, los García piden prestado el 96.5 por ciento. El 96.5 por ciento de $320,000 es $308,800. Su enganche es de $11,200."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Points are on the loan",
+      "es": "Los puntos se calculan sobre el préstamo"
+     },
+     "lines": [
+      {
+       "en": "One point is 1 percent of the loan amount, not of the price. This is the most common math trap on the exam.",
+       "es": "Un punto es el 1 por ciento del monto del préstamo, no del precio. Esta es la trampa de matemáticas más común del examen."
+      },
+      {
+       "en": "For the Garcias, 1.5 points on a $308,800 loan is 308,800 times 0.015, which is $4,632.",
+       "es": "Para los García, 1.5 puntos sobre un préstamo de $308,800 es 308,800 por 0.015, que da $4,632."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Simple interest and the first payment",
+      "es": "Interés simple y el primer pago"
+     },
+     "lines": [
+      {
+       "en": "Annual interest is the loan times the rate. Monthly interest is that number divided by 12.",
+       "es": "El interés anual es el préstamo por la tasa. El interés mensual es esa cifra dividida entre 12."
+      },
+      {
+       "en": "On $308,800 at 6 percent, a year's interest is $18,528, and the first month's interest is $1,544.",
+       "es": "Sobre $308,800 al 6 por ciento, el interés de un año es $18,528 y el interés del primer mes es $1,544."
+      },
+      {
+       "en": "In an amortized loan, each payment covers that month's interest first. The rest pays down the principal, so the loan balance drops a little each month.",
+       "es": "En un préstamo amortizado, cada pago cubre primero el interés de ese mes. El resto reduce el capital, así que el saldo baja un poco cada mes."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "How this is tested",
+      "es": "Cómo se evalúa"
+     },
+     "lines": [
+      {
+       "en": "Find the loan amount first. Then points, interest and LTV all come from that number.",
+       "es": "Halle primero el monto del préstamo. De esa cifra salen los puntos, el interés y la LTV."
+      },
+      {
+       "en": "Remember: one point is one percent of the loan, not the price.",
+       "es": "Recuerde: un punto es el uno por ciento del préstamo, no del precio."
+      }
+     ]
+    }
+   ],
+   "checkins": [
+    {
+     "after_line": 4,
+     "prompt": {
+      "en": "Two points on a $250,000 loan for a $300,000 home: which number do you use?",
+      "es": "Dos puntos sobre un préstamo de $250,000 para una casa de $300,000: ¿qué cifra usa?"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "topic": "math",
+     "correct": 1,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A buyer pays 2 points on a $240,000 loan for a $300,000 home. What do the points cost?",
+      "options": [
+       "$6,000",
+       "$4,800",
+       "$600",
+       "$1,200"
+      ],
+      "explanation": "Points are on the loan: $240,000 × 0.02 = $4,800."
+     },
+     "es": {
+      "prompt": "Un comprador paga 2 puntos sobre un préstamo de $240,000 para una casa de $300,000. ¿Cuánto cuestan los puntos?",
+      "options": [
+       "$6,000",
+       "$4,800",
+       "$600",
+       "$1,200"
+      ],
+      "explanation": "Los puntos se calculan sobre el préstamo: $240,000 × 0.02 = $4,800."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 2,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A home appraises at $250,000 and sells for $260,000. The lender allows 80% LTV. What is the largest loan?",
+      "options": [
+       "$208,000",
+       "$210,000",
+       "$200,000",
+       "$195,000"
+      ],
+      "explanation": "Lenders use the lower of price or appraisal: $250,000 × 0.80 = $200,000."
+     },
+     "es": {
+      "prompt": "Una casa se tasa en $250,000 y se vende en $260,000. El prestamista permite una LTV del 80%. ¿Cuál es el préstamo máximo?",
+      "options": [
+       "$208,000",
+       "$210,000",
+       "$200,000",
+       "$195,000"
+      ],
+      "explanation": "Los prestamistas usan el menor entre precio y tasación: $250,000 × 0.80 = $200,000."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 0,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "What is the first month's interest on a $180,000 loan at 7%?",
+      "options": [
+       "$1,050",
+       "$12,600",
+       "$1,260",
+       "$105"
+      ],
+      "explanation": "Annual interest: $180,000 × 0.07 = $12,600. Monthly: $12,600 ÷ 12 = $1,050."
+     },
+     "es": {
+      "prompt": "¿Cuál es el interés del primer mes sobre un préstamo de $180,000 al 7%?",
+      "options": [
+       "$1,050",
+       "$12,600",
+       "$1,260",
+       "$105"
+      ],
+      "explanation": "Interés anual: $180,000 × 0.07 = $12,600. Mensual: $12,600 ÷ 12 = $1,050."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 3,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A buyer puts 10% down on a $350,000 home. What is the LTV?",
+      "options": [
+       "10%",
+       "80%",
+       "100%",
+       "90%"
+      ],
+      "explanation": "The loan is 90% of the value: $315,000 ÷ $350,000 = 90%."
+     },
+     "es": {
+      "prompt": "Un comprador da un enganche del 10% en una casa de $350,000. ¿Cuál es la LTV?",
+      "options": [
+       "10%",
+       "80%",
+       "100%",
+       "90%"
+      ],
+      "explanation": "El préstamo es el 90% del valor: $315,000 ÷ $350,000 = 90%."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 1,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A monthly payment is $1,500, and $1,200 of it is interest. What happens to the other $300?",
+      "options": [
+       "It pays the insurance",
+       "It reduces the principal",
+       "It goes to escrow",
+       "It is a late fee"
+      ],
+      "explanation": "In an amortized loan, the part of the payment above the interest pays down the principal."
+     },
+     "es": {
+      "prompt": "Un pago mensual es de $1,500 y $1,200 son intereses. ¿Qué pasa con los otros $300?",
+      "options": [
+       "Pagan el seguro",
+       "Reducen el capital",
+       "Van a la cuenta de depósito",
+       "Son un cargo por atraso"
+      ],
+      "explanation": "En un préstamo amortizado, la parte del pago que excede el interés reduce el capital."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 2,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A lender charges 1.25 points on a $400,000 loan. What is the cost?",
+      "options": [
+       "$500",
+       "$4,000",
+       "$5,000",
+       "$12,500"
+      ],
+      "explanation": "$400,000 × 0.0125 = $5,000."
+     },
+     "es": {
+      "prompt": "Un prestamista cobra 1.25 puntos sobre un préstamo de $400,000. ¿Cuál es el costo?",
+      "options": [
+       "$500",
+       "$4,000",
+       "$5,000",
+       "$12,500"
+      ],
+      "explanation": "$400,000 × 0.0125 = $5,000."
+     }
+    }
+   ],
+   "flashcards": [
+    {
+     "front": {
+      "en": "One discount point",
+      "es": "Un punto de descuento"
+     },
+     "back": {
+      "en": "1% of the loan amount, not the price",
+      "es": "1% del monto del préstamo, no del precio"
+     }
+    },
+    {
+     "front": {
+      "en": "LTV",
+      "es": "LTV (relación préstamo-valor)"
+     },
+     "back": {
+      "en": "Loan ÷ value (the lower of price or appraisal)",
+      "es": "Préstamo ÷ valor (el menor entre precio y tasación)"
+     }
+    },
+    {
+     "front": {
+      "en": "Monthly interest",
+      "es": "Interés mensual"
+     },
+     "back": {
+      "en": "Loan × rate ÷ 12",
+      "es": "Préstamo × tasa ÷ 12"
+     }
+    },
+    {
+     "front": {
+      "en": "Amortized payment",
+      "es": "Pago amortizado"
+     },
+     "back": {
+      "en": "Interest first; the rest reduces principal",
+      "es": "Primero el interés; el resto reduce el capital"
+     }
+    },
+    {
+     "front": {
+      "en": "10% down means LTV of…",
+      "es": "Un enganche del 10% significa una LTV de…"
+     },
+     "back": {
+      "en": "90%",
+      "es": "90%"
+     }
+    },
+    {
+     "front": {
+      "en": "First step in any loan question",
+      "es": "Primer paso en cualquier pregunta de préstamos"
+     },
+     "back": {
+      "en": "Find the loan amount",
+      "es": "Hallar el monto del préstamo"
+     }
+    }
+   ]
+  },
+  {
+   "key": "n8-5",
+   "number": "N8.5",
+   "title": {
+    "en": "Prorations and closing costs",
+    "es": "Prorrateos y costos de cierre"
+   },
+   "sections": [
+    {
+     "heading": {
+      "en": "Taxes at the Garcias' closing",
+      "es": "Los impuestos en el cierre de los García"
+     },
+     "lines": [
+      {
+       "en": "The Garcias close on April 30. The seller hasn't paid this year's property taxes yet, because Texas taxes are usually paid at the end of the year. Who owes what?",
+       "es": "Los García cierran el 30 de abril. El vendedor todavía no ha pagado los impuestos de este año, porque en Texas los impuestos suelen pagarse a fin de año. ¿Quién debe qué?"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Debits and credits",
+      "es": "Débitos y créditos"
+     },
+     "lines": [
+      {
+       "en": "A debit is money a party pays or owes at closing. A credit is money a party receives or gets counted in their favor.",
+       "es": "Un débito es dinero que una parte paga o debe en el cierre. Un crédito es dinero que una parte recibe o que se le abona a su favor."
+      },
+      {
+       "en": "The seller owned the home from January 1 to April 30, so the seller owes those days of tax. The buyer will pay the whole bill in December, so the seller's share is a debit to the seller and a credit to the buyer.",
+       "es": "El vendedor fue dueño de la casa del 1 de enero al 30 de abril, así que debe los impuestos de esos días. El comprador pagará toda la factura en diciembre, así que la parte del vendedor es un débito para el vendedor y un crédito para el comprador."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Prorating by the day",
+      "es": "Prorrateo por día"
+     },
+     "lines": [
+      {
+       "en": "Find the daily rate, then multiply by the days. If this year's taxes are $7,300 on a 365-day year, the daily rate is $20.",
+       "es": "Halle la tasa diaria y multiplíquela por los días. Si los impuestos de este año son $7,300 con un año de 365 días, la tasa diaria es $20."
+      },
+      {
+       "en": "January through April is 120 days in a non-leap year. 120 times $20 is $2,400, debited to the seller and credited to the buyer.",
+       "es": "De enero a abril hay 120 días en un año no bisiesto. 120 por $20 da $2,400, que se debitan al vendedor y se acreditan al comprador."
+      },
+      {
+       "en": "Some questions use a 360-day year with 30-day months. Use the year the question gives you.",
+       "es": "Algunas preguntas usan un año de 360 días con meses de 30 días. Use el año que indique la pregunta."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Whose day is closing day?",
+      "es": "¿De quién es el día del cierre?"
+     },
+     "lines": [
+      {
+       "en": "Read the question. On TREC's resale contract, taxes and other items are prorated through the closing date, so the seller pays for the closing day itself.",
+       "es": "Lea la pregunta. En el contrato de reventa de TREC, los impuestos y otros conceptos se prorratean hasta la fecha de cierre, así que el vendedor paga el propio día del cierre."
+      },
+      {
+       "en": "Rent works the other way. If the seller has already collected this month's rent, the seller credits the buyer for the days after closing.",
+       "es": "La renta funciona al revés. Si el vendedor ya cobró la renta de este mes, el vendedor le acredita al comprador los días posteriores al cierre."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "How this is tested",
+      "es": "Cómo se evalúa"
+     },
+     "lines": [
+      {
+       "en": "Ask three questions: paid ahead or behind? Which year, 360 or 365 days? Whose side does the question ask for?",
+       "es": "Hágase tres preguntas: ¿pagado por adelantado o atrasado? ¿Qué año, de 360 o de 365 días? ¿De qué parte pregunta la pregunta?"
+      },
+      {
+       "en": "Remember: unpaid taxes are a debit to the seller and a credit to the buyer.",
+       "es": "Recuerde: los impuestos no pagados son un débito para el vendedor y un crédito para el comprador."
+      }
+     ]
+    }
+   ],
+   "checkins": [
+    {
+     "after_line": 3,
+     "prompt": {
+      "en": "Taxes are paid at year end. At an April closing, who gets the credit: buyer or seller?",
+      "es": "Los impuestos se pagan a fin de año. En un cierre en abril, ¿quién recibe el crédito: el comprador o el vendedor?"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "topic": "math",
+     "correct": 0,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "Annual taxes of $5,475 are unpaid at a closing on March 31 (365-day year, 90 days). What is the seller's share?",
+      "options": [
+       "$1,350",
+       "$1,368.75",
+       "$4,125",
+       "$1,500"
+      ],
+      "explanation": "Daily rate: $5,475 ÷ 365 = $15. Days: 90. $15 × 90 = $1,350, debited to the seller."
+     },
+     "es": {
+      "prompt": "Impuestos anuales de $5,475 están sin pagar en un cierre el 31 de marzo (año de 365 días, 90 días). ¿Cuál es la parte del vendedor?",
+      "options": [
+       "$1,350",
+       "$1,368.75",
+       "$4,125",
+       "$1,500"
+      ],
+      "explanation": "Tasa diaria: $5,475 ÷ 365 = $15. Días: 90. $15 × 90 = $1,350, debitados al vendedor."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 2,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "Property taxes for the year are unpaid at closing. How are the seller's days shown?",
+      "options": [
+       "Credit to seller, debit to buyer",
+       "Debit to both",
+       "Debit to seller, credit to buyer",
+       "They are not prorated"
+      ],
+      "explanation": "The seller owes for the days owned; the buyer will pay the full bill later, so the buyer gets the credit."
+     },
+     "es": {
+      "prompt": "Los impuestos del año están sin pagar al cierre. ¿Cómo se muestran los días del vendedor?",
+      "options": [
+       "Crédito al vendedor, débito al comprador",
+       "Débito a ambos",
+       "Débito al vendedor, crédito al comprador",
+       "No se prorratean"
+      ],
+      "explanation": "El vendedor debe los días que fue dueño; el comprador pagará la factura completa después, así que recibe el crédito."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 1,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A seller collected $1,800 rent for June. Closing is June 20, and the seller owns the closing day. Using a 30-day month, what does the buyer receive?",
+      "options": [
+       "$1,200",
+       "$600",
+       "$1,140",
+       "$660"
+      ],
+      "explanation": "Daily rent: $1,800 ÷ 30 = $60. The buyer's days are June 21–30: 10 days × $60 = $600, credited to the buyer."
+     },
+     "es": {
+      "prompt": "Un vendedor cobró $1,800 de renta de junio. El cierre es el 20 de junio y el día del cierre es del vendedor. Con un mes de 30 días, ¿cuánto recibe el comprador?",
+      "options": [
+       "$1,200",
+       "$600",
+       "$1,140",
+       "$660"
+      ],
+      "explanation": "Renta diaria: $1,800 ÷ 30 = $60. Los días del comprador son del 21 al 30 de junio: 10 días × $60 = $600, acreditados al comprador."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 3,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "In a 360-day year, how many days are in each month?",
+      "options": [
+       "28",
+       "31",
+       "It depends on the month",
+       "30"
+      ],
+      "explanation": "A 360-day (banker's) year treats every month as 30 days."
+     },
+     "es": {
+      "prompt": "En un año de 360 días, ¿cuántos días tiene cada mes?",
+      "options": [
+       "28",
+       "31",
+       "Depende del mes",
+       "30"
+      ],
+      "explanation": "Un año de 360 días (bancario) cuenta cada mes como de 30 días."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 0,
+     "source": "TREC One to Four Family Residential Contract (Resale), Paragraph 13",
+     "en": {
+      "prompt": "Under TREC's resale contract, taxes are prorated through the closing date. Who pays for the closing day?",
+      "options": [
+       "The seller",
+       "The buyer",
+       "They split it",
+       "The title company"
+      ],
+      "explanation": "Prorating through the closing date puts the closing day on the seller's side."
+     },
+     "es": {
+      "prompt": "Según el contrato de reventa de TREC, los impuestos se prorratean hasta la fecha de cierre. ¿Quién paga el día del cierre?",
+      "options": [
+       "El vendedor",
+       "El comprador",
+       "Se reparte",
+       "La compañía de títulos"
+      ],
+      "explanation": "Prorratear hasta la fecha de cierre pone el día del cierre del lado del vendedor."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 1,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A debit on a closing statement means",
+      "options": [
+       "Money the party receives",
+       "Money the party pays or owes",
+       "A cost paid by the lender",
+       "A refund of earnest money"
+      ],
+      "explanation": "A debit is charged to a party; a credit is in the party's favor."
+     },
+     "es": {
+      "prompt": "Un débito en una liquidación de cierre significa",
+      "options": [
+       "Dinero que la parte recibe",
+       "Dinero que la parte paga o debe",
+       "Un costo que paga el prestamista",
+       "Un reembolso del depósito de garantía"
+      ],
+      "explanation": "Un débito se le cobra a una parte; un crédito es a su favor."
+     }
+    }
+   ],
+   "flashcards": [
+    {
+     "front": {
+      "en": "Debit",
+      "es": "Débito"
+     },
+     "back": {
+      "en": "Money a party pays or owes at closing",
+      "es": "Dinero que una parte paga o debe al cierre"
+     }
+    },
+    {
+     "front": {
+      "en": "Credit",
+      "es": "Crédito"
+     },
+     "back": {
+      "en": "Money in a party's favor at closing",
+      "es": "Dinero a favor de una parte al cierre"
+     }
+    },
+    {
+     "front": {
+      "en": "Unpaid taxes at closing",
+      "es": "Impuestos no pagados al cierre"
+     },
+     "back": {
+      "en": "Debit seller, credit buyer",
+      "es": "Débito al vendedor, crédito al comprador"
+     }
+    },
+    {
+     "front": {
+      "en": "Rent the seller already collected",
+      "es": "Renta que el vendedor ya cobró"
+     },
+     "back": {
+      "en": "Credit buyer for days after closing",
+      "es": "Crédito al comprador por los días después del cierre"
+     }
+    },
+    {
+     "front": {
+      "en": "Daily rate",
+      "es": "Tasa diaria"
+     },
+     "back": {
+      "en": "Annual amount ÷ 365 (or ÷ 360 if the question says so)",
+      "es": "Monto anual ÷ 365 (o ÷ 360 si lo dice la pregunta)"
+     }
+    },
+    {
+     "front": {
+      "en": "TREC resale contract: prorations",
+      "es": "Contrato de reventa de TREC: prorrateos"
+     },
+     "back": {
+      "en": "Through the closing date (seller owns closing day)",
+      "es": "Hasta la fecha de cierre (el día del cierre es del vendedor)"
+     }
+    }
+   ]
+  },
+  {
+   "key": "n8-6",
+   "number": "N8.6",
+   "title": {
+    "en": "Value, investment and property management math",
+    "es": "Matemáticas de valor, inversión y administración"
+   },
+   "sections": [
+    {
+     "heading": {
+      "en": "Maria's rental duplex",
+      "es": "El dúplex de renta de María"
+     },
+     "lines": [
+      {
+       "en": "Maria Garcia's aunt owns a duplex in Dallas. Each side rents for $1,500 a month. She wants to know what it's worth to an investor.",
+       "es": "La tía de María García tiene un dúplex en Dallas. Cada lado se renta en $1,500 al mes. Quiere saber cuánto vale para un inversionista."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "From rent to net operating income",
+      "es": "De la renta al ingreso operativo neto"
+     },
+     "lines": [
+      {
+       "en": "Potential gross income is full rent for the year: 2 units times $1,500 times 12, which is $36,000.",
+       "es": "El ingreso bruto potencial es la renta completa del año: 2 unidades por $1,500 por 12, que da $36,000."
+      },
+      {
+       "en": "Subtract vacancy and collection loss. At 5 percent, that's $1,800, leaving effective gross income of $34,200.",
+       "es": "Reste las pérdidas por desocupación y cobranza. Al 5 por ciento, son $1,800, y queda un ingreso bruto efectivo de $34,200."
+      },
+      {
+       "en": "Subtract operating expenses such as taxes, insurance, repairs and management. If they are $12,600, net operating income, or NOI, is $21,600.",
+       "es": "Reste los gastos operativos, como impuestos, seguro, reparaciones y administración. Si son $12,600, el ingreso operativo neto, o NOI, es $21,600."
+      },
+      {
+       "en": "Mortgage payments are not operating expenses. NOI is measured before any loan payment.",
+       "es": "Los pagos de hipoteca no son gastos operativos. El NOI se mide antes de cualquier pago del préstamo."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Cap rate: IRV",
+      "es": "Tasa de capitalización: IRV"
+     },
+     "lines": [
+      {
+       "en": "Income equals Rate times Value, the same T-chart you already know. Income is the NOI, Rate is the cap rate, and Value is the price.",
+       "es": "El ingreso es igual a la tasa por el valor, la misma tabla en T que ya conoce. El ingreso es el NOI, la tasa es la tasa de capitalización y el valor es el precio."
+      },
+      {
+       "en": "At an 8 percent cap rate, the duplex is worth $21,600 divided by 0.08, which is $270,000.",
+       "es": "Con una tasa de capitalización del 8 por ciento, el dúplex vale $21,600 entre 0.08, que da $270,000."
+      },
+      {
+       "en": "A higher cap rate means a lower value for the same income, and a lower cap rate means a higher value.",
+       "es": "Una tasa de capitalización más alta significa un valor más bajo para el mismo ingreso, y una más baja significa un valor más alto."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Management fees and appreciation",
+      "es": "Honorarios de administración y plusvalía"
+     },
+     "lines": [
+      {
+       "en": "Management fees are usually a percent of rent collected. At 8 percent of $34,200 collected, the fee is $2,736.",
+       "es": "Los honorarios de administración suelen ser un porcentaje de la renta cobrada. Al 8 por ciento de $34,200 cobrados, el honorario es $2,736."
+      },
+      {
+       "en": "Appreciation is the gain divided by the original value. A home bought for $250,000 and sold for $275,000 went up $25,000, which is 10 percent.",
+       "es": "La plusvalía es la ganancia dividida entre el valor original. Una casa comprada en $250,000 y vendida en $275,000 subió $25,000, que es el 10 por ciento."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "How this is tested",
+      "es": "Cómo se evalúa"
+     },
+     "lines": [
+      {
+       "en": "Work in order: gross income, minus vacancy, minus operating expenses, equals NOI. Then use I equals R times V.",
+       "es": "Trabaje en orden: ingreso bruto, menos desocupación, menos gastos operativos, igual a NOI. Luego use I igual a T por V."
+      },
+      {
+       "en": "Remember: the loan payment is never an operating expense.",
+       "es": "Recuerde: el pago del préstamo nunca es un gasto operativo."
+      }
+     ]
+    }
+   ],
+   "checkins": [
+    {
+     "after_line": 5,
+     "prompt": {
+      "en": "Is the monthly mortgage payment an operating expense?",
+      "es": "¿El pago mensual de la hipoteca es un gasto operativo?"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "topic": "math",
+     "correct": 2,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A building has NOI of $45,000. Investors expect a 9% cap rate. What is it worth?",
+      "options": [
+       "$405,000",
+       "$450,000",
+       "$500,000",
+       "$540,000"
+      ],
+      "explanation": "Value = Income ÷ Rate: $45,000 ÷ 0.09 = $500,000."
+     },
+     "es": {
+      "prompt": "Un edificio tiene un NOI de $45,000. Los inversionistas esperan una tasa de capitalización del 9%. ¿Cuánto vale?",
+      "options": [
+       "$405,000",
+       "$450,000",
+       "$500,000",
+       "$540,000"
+      ],
+      "explanation": "Valor = ingreso ÷ tasa: $45,000 ÷ 0.09 = $500,000."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 0,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "Which is NOT an operating expense?",
+      "options": [
+       "The mortgage payment",
+       "Property taxes",
+       "Insurance",
+       "Repairs"
+      ],
+      "explanation": "NOI is figured before debt service; loan payments are not operating expenses."
+     },
+     "es": {
+      "prompt": "¿Cuál NO es un gasto operativo?",
+      "options": [
+       "El pago de la hipoteca",
+       "Los impuestos a la propiedad",
+       "El seguro",
+       "Las reparaciones"
+      ],
+      "explanation": "El NOI se calcula antes del servicio de la deuda; los pagos del préstamo no son gastos operativos."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 1,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "Potential gross income is $60,000, vacancy is 5%, and operating expenses are $21,000. What is NOI?",
+      "options": [
+       "$39,000",
+       "$36,000",
+       "$57,000",
+       "$33,000"
+      ],
+      "explanation": "Effective gross income: $60,000 − $3,000 = $57,000. NOI: $57,000 − $21,000 = $36,000."
+     },
+     "es": {
+      "prompt": "El ingreso bruto potencial es $60,000, la desocupación es del 5% y los gastos operativos son $21,000. ¿Cuál es el NOI?",
+      "options": [
+       "$39,000",
+       "$36,000",
+       "$57,000",
+       "$33,000"
+      ],
+      "explanation": "Ingreso bruto efectivo: $60,000 − $3,000 = $57,000. NOI: $57,000 − $21,000 = $36,000."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 3,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "An investor pays $400,000 for a property with NOI of $32,000. What is the cap rate?",
+      "options": [
+       "12.5%",
+       "6%",
+       "7.5%",
+       "8%"
+      ],
+      "explanation": "Rate = Income ÷ Value: $32,000 ÷ $400,000 = 0.08, or 8%."
+     },
+     "es": {
+      "prompt": "Un inversionista paga $400,000 por una propiedad con un NOI de $32,000. ¿Cuál es la tasa de capitalización?",
+      "options": [
+       "12.5%",
+       "6%",
+       "7.5%",
+       "8%"
+      ],
+      "explanation": "Tasa = ingreso ÷ valor: $32,000 ÷ $400,000 = 0.08, u 8%."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 0,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A manager earns 7% of rent collected. Rent collected is $48,000. What is the fee?",
+      "options": [
+       "$3,360",
+       "$4,800",
+       "$336",
+       "$6,857"
+      ],
+      "explanation": "$48,000 × 0.07 = $3,360."
+     },
+     "es": {
+      "prompt": "Un administrador gana el 7% de la renta cobrada. La renta cobrada es de $48,000. ¿Cuál es el honorario?",
+      "options": [
+       "$3,360",
+       "$4,800",
+       "$336",
+       "$6,857"
+      ],
+      "explanation": "$48,000 × 0.07 = $3,360."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 2,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "If the cap rate rises and NOI stays the same, the value",
+      "options": [
+       "Rises",
+       "Stays the same",
+       "Falls",
+       "Doubles"
+      ],
+      "explanation": "Value = NOI ÷ cap rate, so a larger rate gives a smaller value."
+     },
+     "es": {
+      "prompt": "Si la tasa de capitalización sube y el NOI se mantiene igual, el valor",
+      "options": [
+       "Sube",
+       "Se mantiene igual",
+       "Baja",
+       "Se duplica"
+      ],
+      "explanation": "Valor = NOI ÷ tasa, así que una tasa mayor da un valor menor."
+     }
+    }
+   ],
+   "flashcards": [
+    {
+     "front": {
+      "en": "IRV",
+      "es": "IRV"
+     },
+     "back": {
+      "en": "Income = Rate × Value (NOI = cap rate × value)",
+      "es": "Ingreso = tasa × valor (NOI = tasa de capitalización × valor)"
+     }
+    },
+    {
+     "front": {
+      "en": "NOI",
+      "es": "NOI"
+     },
+     "back": {
+      "en": "Effective gross income − operating expenses",
+      "es": "Ingreso bruto efectivo − gastos operativos"
+     }
+    },
+    {
+     "front": {
+      "en": "Effective gross income",
+      "es": "Ingreso bruto efectivo"
+     },
+     "back": {
+      "en": "Potential gross income − vacancy and collection loss",
+      "es": "Ingreso bruto potencial − pérdidas por desocupación y cobranza"
+     }
+    },
+    {
+     "front": {
+      "en": "Is the mortgage payment an operating expense?",
+      "es": "¿El pago de la hipoteca es un gasto operativo?"
+     },
+     "back": {
+      "en": "No",
+      "es": "No"
+     }
+    },
+    {
+     "front": {
+      "en": "Cap rate up, same NOI",
+      "es": "Tasa sube, mismo NOI"
+     },
+     "back": {
+      "en": "Value goes down",
+      "es": "El valor baja"
+     }
+    },
+    {
+     "front": {
+      "en": "Appreciation rate",
+      "es": "Tasa de plusvalía"
+     },
+     "back": {
+      "en": "Gain ÷ original value",
+      "es": "Ganancia ÷ valor original"
+     }
+    }
+   ]
+  }
+ ]
+}

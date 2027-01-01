@@ -313,7 +313,12 @@ final readonly class LessonPipeline
         $course = $version->lesson->course;
         $driver = $this->videos->for($version->vendor);
         $school = $course->owner;
-        $avatar = $school === null ? '' : $this->avatarId($version->presenter, $school, $driver);
+        $avatar = match (true) {
+            // RealPod's own courses (no school) are presented by the course lead's twin (S23.19).
+            $version->presenter === CourseBuilder::COURSE_LEAD => $driver->courseLeadAvatar() !== '' ? $driver->courseLeadAvatar() : $driver->stockAvatar(),
+            $school === null => $version->presenter === 'stock' ? $driver->stockAvatar() : '',
+            default => $this->avatarId($version->presenter, $school, $driver),
+        };
 
         foreach ($this->languages($course) as $language) {
             $render = LessonRender::query()->firstOrCreate(
@@ -326,7 +331,17 @@ final readonly class LessonPipeline
             }
 
             try {
-                $script = implode("\n", array_map(static fn (array $line): string => self::said($line, $language), $version->lines ?? []));
+                $script = self::script($version, $language);
+                $cached = $driver->simulated() ? null : self::cached($driver->vendor(), $version->presenter, $language, $script);
+
+                // The same script by the same presenter was rendered before (S23.19): reuse it, no vendor call.
+                if ($cached !== null) {
+                    $render->forceFill(['external_id' => 'cache', 'status' => LessonRender::RENDERING])->save();
+                    $this->keep($render, null, null, $cached);
+
+                    continue;
+                }
+
                 $id = $driver->start($avatar, $language, $script, $version->lesson->title.' ('.$language.')', 'reos-render-'.$render->id);
                 $render->forceFill(['external_id' => $id, 'status' => LessonRender::RENDERING, 'checked_at' => null])->save();
             } catch (Throwable $e) {
@@ -409,8 +424,30 @@ final readonly class LessonPipeline
         return true;
     }
 
+    /** What a render says, line by line, in one language. */
+    private static function script(LessonVersion $version, string $language): string
+    {
+        return implode("\n", array_map(static fn (array $line): string => self::said($line, $language), $version->lines ?? []));
+    }
+
+    /**
+     * Where a finished render is kept for reuse (S23.19): by vendor, presenter, language and script,
+     * so installing the same lessons again (the preview's nightly reset) costs no vendor credits.
+     */
+    private static function cachePath(string $vendor, string $presenter, string $language, string $script): string
+    {
+        return 'platform/render-cache/'.hash('sha256', implode("\0", [$vendor, $presenter, $language, $script])).'.mp4';
+    }
+
+    private static function cached(string $vendor, string $presenter, string $language, string $script): ?string
+    {
+        $path = self::cachePath($vendor, $presenter, $language, $script);
+
+        return LessonFiles::disk()->exists($path) ? $path : null;
+    }
+
     /** Copies the finished video into REOS's storage, with captions in both languages, and sends it to the video pipeline. */
-    private function keep(LessonRender $render, ?string $url, ?int $seconds): void
+    private function keep(LessonRender $render, ?string $url, ?int $seconds, ?string $cached = null): void
     {
         $version = $render->version;
         $lesson = $version->lesson;
@@ -418,7 +455,9 @@ final readonly class LessonPipeline
         $path = ($owner === null ? 'platform' : 'tenants/'.$owner).'/lessons/'.$lesson->id.'/ai-v'.$version->version.'-'.$render->language.'-'.Str::uuid7()->toString().'.mp4';
         $disk = LessonFiles::disk();
 
-        if ($render->simulated || $url === null) {
+        if ($cached !== null) {
+            $stream = $disk->readStream($cached);
+        } elseif ($render->simulated || $url === null) {
             $stream = fopen(SimulatedAvatarVideo::placeholder(), 'rb');
         } else {
             $local = tempnam(sys_get_temp_dir(), 'reos-render-');
@@ -438,6 +477,10 @@ final readonly class LessonPipeline
             $disk->writeStream($path, $stream);
         } finally {
             fclose($stream);
+        }
+
+        if ($cached === null && ! $render->simulated && $url !== null) {
+            $disk->copy($path, self::cachePath($render->vendor, $version->presenter, $render->language, self::script($version, $render->language)));
         }
 
         $lines = $version->lines ?? [];

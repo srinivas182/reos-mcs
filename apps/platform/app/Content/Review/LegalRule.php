@@ -25,7 +25,7 @@ enum LegalRule: string
     public function patterns(): array
     {
         return match ($this) {
-            self::Guarantee => ['/\bguarantee(?:d|s)?\b/iu', '/\bgarantiza(?:do|da|mos)?\b/iu', '/\bgarant[íi]a\b/iu'],
+            self::Guarantee => ['/\bguarantee(?:d|s)?\b/iu', '/\bgarantiza(?:do|da|mos)?\b/iu', '/(?<!dep[óo]sito de )\bgarant[íi]a\b/iu'],
             self::PassRate => ['/\b\d{2,3}\s?%\s+(?:pass|of (?:students|candidates) pass)/iu', '/\b\d{2,3}\s?%\s+de\s+aprobaci[óo]n/iu'],
             self::RiskFree => ['/\brisk[- ]free\b/iu', '/\bsin\s+riesgo\b/iu'],
             self::ApprovalClaim => ['/\b(?:TREC|commission|state)[- ]approved\b/iu', '/\baprobado\s+por\s+(?:la\s+)?TREC\b/iu'],

@@ -39,6 +39,11 @@ final readonly class SynthesiaVideo implements AvatarVideo
         return $this->keys['stock_avatar'] ?? '';
     }
 
+    public function courseLeadAvatar(): string
+    {
+        return $this->keys['course_lead_avatar'] ?? '';
+    }
+
     public function start(string $avatar, string $language, string $script, string $title, string $reference): string
     {
         if ($avatar === '') {
