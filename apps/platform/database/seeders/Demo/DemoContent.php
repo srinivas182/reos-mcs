@@ -6,6 +6,8 @@ namespace Database\Seeders\Demo;
 
 use App\Authorization\Membership;
 use App\Authorization\Role;
+use App\Billing\Entitlements;
+use App\Billing\EntitlementSource;
 use App\Billing\Ledger\Ledger;
 use App\Content\Ai\LessonPipeline;
 use App\Content\Builder\LessonReview;
@@ -20,6 +22,7 @@ use App\Content\MediaStatus;
 use App\Content\Review\LessonReviews;
 use App\Content\Review\QuestionBank;
 use App\Content\TexasExamPrep;
+use App\Enums\OnboardingPath;
 use App\Models\CeCompletion;
 use App\Models\Course;
 use App\Models\CourseApproval;
@@ -47,6 +50,9 @@ final readonly class DemoContent
 {
     /** RealPod's course lead for Texas exam prep (S23.19). */
     public const NELLE = 'nelle.tatum@realpod.example';
+
+    /** A candidate with the exam prep unlocked, to walk through the course and its library (S23.20). */
+    public const EXAM_LEARNER = 'carlos.garcia@realpod.example';
 
     private const CAPTIONS = "WEBVTT\n\n00:00:01.000 --> 00:00:06.000\nWelcome back. Today we talk about agency disclosure in Texas.\n\n"
         ."00:00:20.000 --> 00:00:26.000\nEvery license holder must explain who they represent.\n\n"
@@ -234,8 +240,22 @@ final readonly class DemoContent
             $memberships->attach($nelle, Role::Instructor, $school);
         }
 
-        $course = app(TexasExamPrep::class)->install([$nelle]);
+        $examPrep = app(TexasExamPrep::class);
+        $course = $examPrep->install([$nelle]);
         $course->forceFill(['status' => CourseStatus::Live])->save();
+        // The optional Go Deeper library beside it (S23.20).
+        $library = $examPrep->installLibrary([$nelle]);
+        $library->forceFill(['status' => CourseStatus::Live])->save();
+
+        // Carlos, a Texas candidate who has bought test prep, signs in to show both (S23.20).
+        $carlos = User::query()->firstOrCreate(['email' => self::EXAM_LEARNER], [
+            'name' => 'Carlos Garcia', 'password' => DemoCast::password(), 'email_verified_at' => now(),
+        ]);
+        $carlos->forceFill(['onboarding_path' => OnboardingPath::BecomeAgent->value, 'exam_month' => '2027-03-01', 'minutes_per_day' => 60, 'reminder_time' => '19:30', 'onboarded_at' => $carlos->onboarded_at ?? now()])->save();
+        if ($school !== null && ! collect($memberships->of($carlos))->contains(static fn (Membership $m): bool => $m->is(Role::Candidate, $school->id))) {
+            $memberships->attach($carlos, Role::Candidate, $school);
+        }
+        app(Entitlements::class)->grant($carlos, ['learn.test_prep'], EntitlementSource::Admin, null, 'TX');
 
         // Her paid 1-on-1 sessions, as agreed: $25 for 30 minutes, $45 for 60, 20 hours a week to start.
         // She can change them under Sessions; the school sets the most it allows.
@@ -252,10 +272,11 @@ final readonly class DemoContent
         $reviews = app(LessonReviews::class);
         $bank = app(QuestionBank::class);
 
-        foreach (Lesson::query()->where('course_id', $course->id)->with('versions.renders')->orderBy('position')->get() as $lesson) {
+        foreach (Lesson::query()->whereIn('course_id', [$course->id, $library->id])->with('versions.renders')->orderBy('course_id')->orderBy('position')->get() as $lesson) {
             $version = $lesson->versions->sortByDesc('version')->first();
 
-            if ($version === null || $version->review_state === 'approved' || str_starts_with($lesson->title, 'T4.2 ')) {
+            // T4.2 in the core course stays in Nelle's queue, to review live in the demo.
+            if ($version === null || $version->review_state === 'approved' || ($lesson->course_id === $course->id && str_starts_with($lesson->title, 'T4.2 '))) {
                 continue;
             }
 

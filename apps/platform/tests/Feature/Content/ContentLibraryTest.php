@@ -462,7 +462,9 @@ describe('demo content (screen 63)', function () {
             ->and(Course::query()->where('slug', 'contracts-for-new-agents')->sole()->missingApprovals())->toBe([])
             ->and(CourseApproval::query()->count())->toBe(3);
 
-        $hits = app(KnowledgeSearch::class)->search('IABS', ['TX'], 'en');
+        // Within the demo course: RealPod's exam prep and its library also teach the IABS (S23.19, S23.20).
+        $course = Lesson::query()->where('body', 'like', '%# First contact%')->value('course_id');
+        $hits = app(KnowledgeSearch::class)->search('IABS', ['TX'], 'en', courseId: is_numeric($course) ? (int) $course : null);
         expect(collect($hits)->pluck('seconds')->filter()->all())->toContain(245)
             ->and(collect($hits)->pluck('heading')->all())->toContain('First contact');
     });

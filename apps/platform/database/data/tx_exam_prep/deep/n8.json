@@ -1,0 +1,2081 @@
+{
+ "key": "N8",
+ "portion": "national",
+ "topic": "math",
+ "title": {
+  "en": "Real Estate Math",
+  "es": "Matemáticas de bienes raíces"
+ },
+ "lessons": [
+  {
+   "key": "n8-1-deep",
+   "number": "N8.1",
+   "title": {
+    "en": "Deep dive: net prices, profit and change over time",
+    "es": "A fondo: precio neto, ganancia y cambio en el tiempo"
+   },
+   "sections": [
+    {
+     "heading": {
+      "en": "When the percent is taken away",
+      "es": "Cuando el porcentaje se descuenta"
+     },
+     "lines": [
+      {
+       "en": "A seller tells Ana she must walk away with $285,000 after paying a 5 percent commission. What must the home sell for?",
+       "es": "Una vendedora le dice a Ana que necesita quedarse con $285,000 después de pagar una comisión del 5 por ciento. ¿En cuánto debe venderse la casa?"
+      },
+      {
+       "en": "The $285,000 is what is left after the commission, so it is 95 percent of the price. Whole equals Part divided by Rate: 285,000 divided by 0.95 is $300,000.",
+       "es": "Los $285,000 son lo que queda después de la comisión, así que son el 95 por ciento del precio. Total es igual a parte entre tasa: 285,000 entre 0.95 da $300,000."
+      },
+      {
+       "en": "The trap answer is 285,000 times 1.05, which gives $299,250. Check it: 5 percent of $299,250 leaves the seller less than she needs.",
+       "es": "La respuesta trampa es 285,000 por 1.05, que da $299,250. Compruébelo: el 5 por ciento de $299,250 le deja a la vendedora menos de lo que necesita."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Profit and loss",
+      "es": "Ganancia y pérdida"
+     },
+     "lines": [
+      {
+       "en": "Profit or loss is always measured against what the owner paid. An investor buys for $240,000 and sells for $204,000. The loss is $36,000, and 36,000 divided by 240,000 is 15 percent.",
+       "es": "La ganancia o la pérdida siempre se mide contra lo que pagó el dueño. Un inversionista compra en $240,000 y vende en $204,000. La pérdida es de $36,000, y 36,000 entre 240,000 da 15 por ciento."
+      },
+      {
+       "en": "If the question gives you the sale price and the percent, work backwards. A home sold for $180,000 at a 20 percent profit. The owner paid 180,000 divided by 1.20, which is $150,000.",
+       "es": "Si la pregunta le da el precio de venta y el porcentaje, trabaje hacia atrás. Una casa se vendió en $180,000 con una ganancia del 20 por ciento. El dueño pagó 180,000 entre 1.20, que da $150,000."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Change over several years",
+      "es": "Cambio durante varios años"
+     },
+     "lines": [
+      {
+       "en": "A home worth $200,000 gains 5 percent a year for two years. Year one: 200,000 times 1.05 is $210,000. Year two: 210,000 times 1.05 is $220,500.",
+       "es": "Una casa que vale $200,000 sube 5 por ciento al año durante dos años. Primer año: 200,000 por 1.05 da $210,000. Segundo año: 210,000 por 1.05 da $220,500."
+      },
+      {
+       "en": "Each year starts from the new value. If you add 10 percent to the starting price, you get $220,000, which is a trap answer.",
+       "es": "Cada año parte del valor nuevo. Si suma 10 por ciento al precio inicial, obtiene $220,000, que es una respuesta trampa."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Exam traps to watch",
+      "es": "Trampas del examen"
+     },
+     "lines": [
+      {
+       "en": "Net-to-seller questions divide by 100 percent minus the commission. Profit questions divide by what the owner paid. Multi-year questions go one year at a time.",
+       "es": "Las preguntas de neto para el vendedor dividen entre 100 por ciento menos la comisión. Las de ganancia dividen entre lo que pagó el dueño. Las de varios años van año por año."
+      },
+      {
+       "en": "Before you choose, plug your answer back into the story. If the seller would not net what she asked for, pick again.",
+       "es": "Antes de elegir, ponga su respuesta de vuelta en la historia. Si la vendedora no recibiría lo que pidió, vuelva a elegir."
+      }
+     ]
+    }
+   ],
+   "checkins": [
+    {
+     "after_line": 2,
+     "prompt": {
+      "en": "The seller must net $190,000 after a 5 percent commission. Do you divide by 0.95 or multiply by 1.05?",
+      "es": "La vendedora debe recibir $190,000 netos después de una comisión del 5 por ciento. ¿Divide entre 0.95 o multiplica por 1.05?"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "topic": "math",
+     "correct": 2,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A seller wants to net $190,000 after paying a 5% commission. What must the home sell for?",
+      "options": [
+       "$199,500",
+       "$195,000",
+       "$200,000",
+       "$180,500"
+      ],
+      "explanation": "The net is 95% of the price: $190,000 ÷ 0.95 = $200,000."
+     },
+     "es": {
+      "prompt": "Un vendedor quiere recibir $190,000 netos después de pagar una comisión del 5%. ¿En cuánto debe venderse la casa?",
+      "options": [
+       "$199,500",
+       "$195,000",
+       "$200,000",
+       "$180,500"
+      ],
+      "explanation": "El neto es el 95% del precio: $190,000 ÷ 0.95 = $200,000."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 0,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "An investor bought a home for $150,000 and sold it for $180,000. What was the percent of profit?",
+      "options": [
+       "20%",
+       "16.7%",
+       "30%",
+       "18%"
+      ],
+      "explanation": "Profit ÷ what was paid: $30,000 ÷ $150,000 = 0.20, or 20%."
+     },
+     "es": {
+      "prompt": "Un inversionista compró una casa en $150,000 y la vendió en $180,000. ¿Cuál fue el porcentaje de ganancia?",
+      "options": [
+       "20%",
+       "16.7%",
+       "30%",
+       "18%"
+      ],
+      "explanation": "Ganancia ÷ lo que se pagó: $30,000 ÷ $150,000 = 0.20, o 20%."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 1,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A home sold for $270,000, which was 10% less than the owner paid. What did the owner pay?",
+      "options": [
+       "$297,000",
+       "$300,000",
+       "$243,000",
+       "$280,000"
+      ],
+      "explanation": "The sale price is 90% of what was paid: $270,000 ÷ 0.90 = $300,000."
+     },
+     "es": {
+      "prompt": "Una casa se vendió en $270,000, un 10% menos de lo que pagó el dueño. ¿Cuánto pagó el dueño?",
+      "options": [
+       "$297,000",
+       "$300,000",
+       "$243,000",
+       "$280,000"
+      ],
+      "explanation": "El precio de venta es el 90% de lo pagado: $270,000 ÷ 0.90 = $300,000."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 3,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A $250,000 home gains 4% a year for two years. What is it worth after two years?",
+      "options": [
+       "$270,000",
+       "$260,000",
+       "$265,000",
+       "$270,400"
+      ],
+      "explanation": "Year one: $250,000 × 1.04 = $260,000. Year two: $260,000 × 1.04 = $270,400."
+     },
+     "es": {
+      "prompt": "Una casa de $250,000 sube 4% al año durante dos años. ¿Cuánto vale después de dos años?",
+      "options": [
+       "$270,000",
+       "$260,000",
+       "$265,000",
+       "$270,400"
+      ],
+      "explanation": "Primer año: $250,000 × 1.04 = $260,000. Segundo año: $260,000 × 1.04 = $270,400."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 1,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "What is 1/8 written as a percent?",
+      "options": [
+       "8%",
+       "12.5%",
+       "18%",
+       "0.125%"
+      ],
+      "explanation": "1 ÷ 8 = 0.125, which is 12.5%."
+     },
+     "es": {
+      "prompt": "¿Cuánto es 1/8 expresado en porcentaje?",
+      "options": [
+       "8%",
+       "12.5%",
+       "18%",
+       "0.125%"
+      ],
+      "explanation": "1 ÷ 8 = 0.125, que es 12.5%."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 0,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "What is one-half of one percent of $400,000?",
+      "options": [
+       "$2,000",
+       "$20,000",
+       "$200",
+       "$4,000"
+      ],
+      "explanation": "One-half of one percent is 0.005: $400,000 × 0.005 = $2,000."
+     },
+     "es": {
+      "prompt": "¿Cuánto es medio punto porcentual de $400,000?",
+      "options": [
+       "$2,000",
+       "$20,000",
+       "$200",
+       "$4,000"
+      ],
+      "explanation": "Medio por ciento es 0.005: $400,000 × 0.005 = $2,000."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 2,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A home sold for $180,000 at a 20% profit. What did the owner pay?",
+      "options": [
+       "$144,000",
+       "$160,000",
+       "$150,000",
+       "$216,000"
+      ],
+      "explanation": "The sale price is 120% of the cost: $180,000 ÷ 1.20 = $150,000."
+     },
+     "es": {
+      "prompt": "Una casa se vendió en $180,000 con una ganancia del 20%. ¿Cuánto pagó el dueño?",
+      "options": [
+       "$144,000",
+       "$160,000",
+       "$150,000",
+       "$216,000"
+      ],
+      "explanation": "El precio de venta es el 120% del costo: $180,000 ÷ 1.20 = $150,000."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 3,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "An investor paid $240,000 and sold for $204,000. What was the percent of loss?",
+      "options": [
+       "17.6%",
+       "36%",
+       "12%",
+       "15%"
+      ],
+      "explanation": "Loss ÷ what was paid: $36,000 ÷ $240,000 = 0.15, or 15%."
+     },
+     "es": {
+      "prompt": "Un inversionista pagó $240,000 y vendió en $204,000. ¿Cuál fue el porcentaje de pérdida?",
+      "options": [
+       "17.6%",
+       "36%",
+       "12%",
+       "15%"
+      ],
+      "explanation": "Pérdida ÷ lo que se pagó: $36,000 ÷ $240,000 = 0.15, o 15%."
+     }
+    }
+   ],
+   "flashcards": [
+    {
+     "front": {
+      "en": "Price needed for a seller's net",
+      "es": "Precio necesario para el neto del vendedor"
+     },
+     "back": {
+      "en": "Net ÷ (1 − commission rate)",
+      "es": "Neto ÷ (1 − tasa de comisión)"
+     }
+    },
+    {
+     "front": {
+      "en": "Percent of profit or loss",
+      "es": "Porcentaje de ganancia o pérdida"
+     },
+     "back": {
+      "en": "Gain or loss ÷ what the owner paid",
+      "es": "Ganancia o pérdida ÷ lo que pagó el dueño"
+     }
+    },
+    {
+     "front": {
+      "en": "Cost from a sale at a profit",
+      "es": "Costo a partir de una venta con ganancia"
+     },
+     "back": {
+      "en": "Sale price ÷ (1 + profit rate)",
+      "es": "Precio de venta ÷ (1 + tasa de ganancia)"
+     }
+    },
+    {
+     "front": {
+      "en": "Growth over several years",
+      "es": "Crecimiento durante varios años"
+     },
+     "back": {
+      "en": "One year at a time, each from the new value",
+      "es": "Año por año, cada uno desde el valor nuevo"
+     }
+    },
+    {
+     "front": {
+      "en": "One-half of one percent",
+      "es": "Medio por ciento"
+     },
+     "back": {
+      "en": "0.005",
+      "es": "0.005"
+     }
+    },
+    {
+     "front": {
+      "en": "Last step on every math question",
+      "es": "Último paso en toda pregunta de matemáticas"
+     },
+     "back": {
+      "en": "Plug the answer back into the story",
+      "es": "Ponga la respuesta de vuelta en la historia"
+     }
+    }
+   ]
+  },
+  {
+   "key": "n8-2-deep",
+   "number": "N8.2",
+   "title": {
+    "en": "Deep dive: odd shapes, acres, volume and frontage",
+    "es": "A fondo: figuras irregulares, acres, volumen y frente"
+   },
+   "sections": [
+    {
+     "heading": {
+      "en": "Break odd shapes into simple ones",
+      "es": "Divida las figuras irregulares en figuras simples"
+     },
+     "lines": [
+      {
+       "en": "An L-shaped house measures 60 by 40 feet, with a 20 by 30 foot wing. Split it into two rectangles: 60 times 40 is 2,400 square feet, and 20 times 30 is 600. The total is 3,000 square feet.",
+       "es": "Una casa en forma de L mide 60 por 40 pies, con un ala de 20 por 30 pies. Divídala en dos rectángulos: 60 por 40 da 2,400 pies cuadrados, y 20 por 30 da 600. El total es 3,000 pies cuadrados."
+      },
+      {
+       "en": "A triangle is half of a rectangle. A triangular lot with a 120-foot base and an 80-foot height is one-half times 120 times 80, which is 4,800 square feet.",
+       "es": "Un triángulo es la mitad de un rectángulo. Un lote triangular con base de 120 pies y altura de 80 pies mide un medio por 120 por 80, que da 4,800 pies cuadrados."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Acres and the government survey",
+      "es": "Acres y el sistema de agrimensura federal"
+     },
+     "lines": [
+      {
+       "en": "One acre is 43,560 square feet. A 2-acre lot is 87,120 square feet. At $3 a square foot, it costs $261,360.",
+       "es": "Un acre tiene 43,560 pies cuadrados. Un lote de 2 acres tiene 87,120 pies cuadrados. A $3 el pie cuadrado, cuesta $261,360."
+      },
+      {
+       "en": "A section is one square mile, or 640 acres. To find the acres in a description, multiply 640 by each fraction. The northeast quarter of the southwest quarter is 640 times one-quarter times one-quarter, which is 40 acres.",
+       "es": "Una sección es una milla cuadrada, o 640 acres. Para hallar los acres de una descripción, multiplique 640 por cada fracción. El cuarto noreste del cuarto suroeste es 640 por un cuarto por un cuarto, que da 40 acres."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Volume and frontage",
+      "es": "Volumen y frente"
+     },
+     "lines": [
+      {
+       "en": "Volume is length times width times height. A slab 30 feet by 20 feet and 6 inches thick is 30 times 20 times 0.5, which is 300 cubic feet. A cubic yard is 27 cubic feet, so that is about 11.1 cubic yards.",
+       "es": "El volumen es largo por ancho por alto. Una losa de 30 por 20 pies y 6 pulgadas de grosor mide 30 por 20 por 0.5, que da 300 pies cúbicos. Una yarda cúbica tiene 27 pies cúbicos, así que son unas 11.1 yardas cúbicas."
+      },
+      {
+       "en": "Front feet are measured along the street, and the frontage is always the first number given. A lot 80 by 150 feet at $500 per front foot costs 80 times 500, which is $40,000.",
+       "es": "Los pies de frente se miden a lo largo de la calle, y el frente siempre es el primer número. Un lote de 80 por 150 pies a $500 por pie de frente cuesta 80 por 500, que da $40,000."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Exam traps to watch",
+      "es": "Trampas del examen"
+     },
+     "lines": [
+      {
+       "en": "Convert inches to feet before you multiply: 6 inches is 0.5 feet. Convert square feet to square yards by dividing by 9, and cubic feet to cubic yards by dividing by 27.",
+       "es": "Convierta pulgadas a pies antes de multiplicar: 6 pulgadas son 0.5 pies. Convierta pies cuadrados a yardas cuadradas dividiendo entre 9, y pies cúbicos a yardas cúbicas dividiendo entre 27."
+      },
+      {
+       "en": "Read the description from the end to find the location, but multiply every fraction to find the size.",
+       "es": "Lea la descripción desde el final para hallar la ubicación, pero multiplique todas las fracciones para hallar el tamaño."
+      }
+     ]
+    }
+   ],
+   "checkins": [
+    {
+     "after_line": 3,
+     "prompt": {
+      "en": "How many acres is the northwest quarter of a section?",
+      "es": "¿Cuántos acres tiene el cuarto noroeste de una sección?"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "topic": "math",
+     "correct": 1,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "An L-shaped home is 50 × 40 feet plus a 30 × 20 foot wing. What is its area?",
+      "options": [
+       "2,000 sq ft",
+       "2,600 sq ft",
+       "2,800 sq ft",
+       "3,200 sq ft"
+      ],
+      "explanation": "2,000 + 600 = 2,600 square feet."
+     },
+     "es": {
+      "prompt": "Una casa en forma de L mide 50 × 40 pies más un ala de 30 × 20 pies. ¿Cuál es su área?",
+      "options": [
+       "2,000 pies²",
+       "2,600 pies²",
+       "2,800 pies²",
+       "3,200 pies²"
+      ],
+      "explanation": "2,000 + 600 = 2,600 pies cuadrados."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 0,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A triangular lot has a 200-foot base and a 150-foot height. What is its area?",
+      "options": [
+       "15,000 sq ft",
+       "30,000 sq ft",
+       "350 sq ft",
+       "7,500 sq ft"
+      ],
+      "explanation": "½ × 200 × 150 = 15,000 square feet."
+     },
+     "es": {
+      "prompt": "Un lote triangular tiene una base de 200 pies y una altura de 150 pies. ¿Cuál es su área?",
+      "options": [
+       "15,000 pies²",
+       "30,000 pies²",
+       "350 pies²",
+       "7,500 pies²"
+      ],
+      "explanation": "½ × 200 × 150 = 15,000 pies cuadrados."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 2,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "How many acres are in 217,800 square feet?",
+      "options": [
+       "4 acres",
+       "4.5 acres",
+       "5 acres",
+       "6 acres"
+      ],
+      "explanation": "217,800 ÷ 43,560 = 5 acres."
+     },
+     "es": {
+      "prompt": "¿Cuántos acres hay en 217,800 pies cuadrados?",
+      "options": [
+       "4 acres",
+       "4.5 acres",
+       "5 acres",
+       "6 acres"
+      ],
+      "explanation": "217,800 ÷ 43,560 = 5 acres."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 3,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "How many acres are in the NE ¼ of the SW ¼ of a section?",
+      "options": [
+       "160 acres",
+       "80 acres",
+       "20 acres",
+       "40 acres"
+      ],
+      "explanation": "640 × ¼ × ¼ = 40 acres."
+     },
+     "es": {
+      "prompt": "¿Cuántos acres hay en el ¼ NE del ¼ SO de una sección?",
+      "options": [
+       "160 acres",
+       "80 acres",
+       "20 acres",
+       "40 acres"
+      ],
+      "explanation": "640 × ¼ × ¼ = 40 acres."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 1,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A slab is 18 × 12 feet and 6 inches thick. How many cubic yards of concrete is that?",
+      "options": [
+       "12",
+       "4",
+       "8",
+       "36"
+      ],
+      "explanation": "18 × 12 × 0.5 = 108 cubic feet; 108 ÷ 27 = 4 cubic yards."
+     },
+     "es": {
+      "prompt": "Una losa mide 18 × 12 pies y tiene 6 pulgadas de grosor. ¿Cuántas yardas cúbicas de concreto son?",
+      "options": [
+       "12",
+       "4",
+       "8",
+       "36"
+      ],
+      "explanation": "18 × 12 × 0.5 = 108 pies cúbicos; 108 ÷ 27 = 4 yardas cúbicas."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 0,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A lot is 100 × 200 feet and sells for $450 per front foot. What is the price?",
+      "options": [
+       "$45,000",
+       "$90,000",
+       "$9,000,000",
+       "$135,000"
+      ],
+      "explanation": "Frontage is the first number: 100 × $450 = $45,000."
+     },
+     "es": {
+      "prompt": "Un lote mide 100 × 200 pies y se vende a $450 por pie de frente. ¿Cuál es el precio?",
+      "options": [
+       "$45,000",
+       "$90,000",
+       "$9,000,000",
+       "$135,000"
+      ],
+      "explanation": "El frente es el primer número: 100 × $450 = $45,000."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 2,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A 40 × 50 foot house is valued at $160 per square foot. What is it worth?",
+      "options": [
+       "$288,000",
+       "$300,000",
+       "$320,000",
+       "$360,000"
+      ],
+      "explanation": "40 × 50 = 2,000 sq ft; 2,000 × $160 = $320,000."
+     },
+     "es": {
+      "prompt": "Una casa de 40 × 50 pies se valora en $160 por pie cuadrado. ¿Cuánto vale?",
+      "options": [
+       "$288,000",
+       "$300,000",
+       "$320,000",
+       "$360,000"
+      ],
+      "explanation": "40 × 50 = 2,000 pies²; 2,000 × $160 = $320,000."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 3,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A one-acre rectangular lot is 330 feet deep. How wide is its frontage?",
+      "options": [
+       "100 feet",
+       "120 feet",
+       "165 feet",
+       "132 feet"
+      ],
+      "explanation": "43,560 ÷ 330 = 132 feet."
+     },
+     "es": {
+      "prompt": "Un lote rectangular de un acre tiene 330 pies de fondo. ¿Cuánto mide su frente?",
+      "options": [
+       "100 pies",
+       "120 pies",
+       "165 pies",
+       "132 pies"
+      ],
+      "explanation": "43,560 ÷ 330 = 132 pies."
+     }
+    }
+   ],
+   "flashcards": [
+    {
+     "front": {
+      "en": "Area of a triangle",
+      "es": "Área de un triángulo"
+     },
+     "back": {
+      "en": "½ × base × height",
+      "es": "½ × base × altura"
+     }
+    },
+    {
+     "front": {
+      "en": "Square feet in an acre",
+      "es": "Pies cuadrados en un acre"
+     },
+     "back": {
+      "en": "43,560",
+      "es": "43,560"
+     }
+    },
+    {
+     "front": {
+      "en": "Acres in a section",
+      "es": "Acres en una sección"
+     },
+     "back": {
+      "en": "640 (one square mile)",
+      "es": "640 (una milla cuadrada)"
+     }
+    },
+    {
+     "front": {
+      "en": "Cubic feet in a cubic yard",
+      "es": "Pies cúbicos en una yarda cúbica"
+     },
+     "back": {
+      "en": "27",
+      "es": "27"
+     }
+    },
+    {
+     "front": {
+      "en": "Front feet",
+      "es": "Pies de frente"
+     },
+     "back": {
+      "en": "The first number: the side along the street",
+      "es": "El primer número: el lado sobre la calle"
+     }
+    },
+    {
+     "front": {
+      "en": "Odd shapes",
+      "es": "Figuras irregulares"
+     },
+     "back": {
+      "en": "Split into rectangles and triangles, then add",
+      "es": "Divida en rectángulos y triángulos, y luego sume"
+     }
+    }
+   ]
+  },
+  {
+   "key": "n8-3-deep",
+   "number": "N8.3",
+   "title": {
+    "en": "Deep dive: tiered rates, splits and the seller's net",
+    "es": "A fondo: tasas escalonadas, repartos y el neto del vendedor"
+   },
+   "sections": [
+    {
+     "heading": {
+      "en": "Follow the money down",
+      "es": "Siga el dinero hacia abajo"
+     },
+     "lines": [
+      {
+       "en": "A home sells for $320,000 at a 6 percent commission: $19,200. The listing and buying brokerages split it evenly, $9,600 each.",
+       "es": "Una casa se vende en $320,000 con una comisión del 6 por ciento: $19,200. La correduría del listado y la del comprador la reparten por igual, $9,600 cada una."
+      },
+      {
+       "en": "The buyer's agent is on a 60 percent plan with her broker, so she receives 60 percent of $9,600, which is $5,760. Always go from the total to each split, one step at a time.",
+       "es": "La agente del comprador tiene un plan del 60 por ciento con su bróker, así que recibe el 60 por ciento de $9,600, que da $5,760. Siempre vaya del total a cada reparto, paso a paso."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Tiered commissions",
+      "es": "Comisiones escalonadas"
+     },
+     "lines": [
+      {
+       "en": "Some agreements pay one rate on the first part of the price and another on the rest. Seven percent on the first $100,000 and 3 percent on the rest of a $250,000 sale is $7,000 plus $4,500, which is $11,500.",
+       "es": "Algunos acuerdos pagan una tasa por la primera parte del precio y otra por el resto. Siete por ciento sobre los primeros $100,000 y 3 por ciento sobre el resto de una venta de $250,000 da $7,000 más $4,500, que es $11,500."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "The seller's net, with costs",
+      "es": "El neto del vendedor, con gastos"
+     },
+     "lines": [
+      {
+       "en": "A seller wants $200,000 in hand after a 6 percent commission and $4,000 of other costs. Add the costs to the net first: $204,000. That is 94 percent of the price, so the price is 204,000 divided by 0.94, about $217,021.",
+       "es": "Un vendedor quiere $200,000 en mano después de una comisión del 6 por ciento y $4,000 de otros gastos. Primero sume los gastos al neto: $204,000. Eso es el 94 por ciento del precio, así que el precio es 204,000 entre 0.94, unos $217,021."
+      },
+      {
+       "en": "Going the other way is simpler: on a $250,000 sale with a 6 percent commission and $3,000 of costs, the seller nets 250,000 minus 15,000 minus 3,000, which is $232,000.",
+       "es": "Al revés es más sencillo: en una venta de $250,000 con comisión del 6 por ciento y $3,000 de gastos, el vendedor recibe 250,000 menos 15,000 menos 3,000, que da $232,000."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Negotiable, always",
+      "es": "Siempre negociable"
+     },
+     "lines": [
+      {
+       "en": "Commission rates are set between each broker and client. No law, board or association sets them, and competing brokers must never agree on rates. That would break federal antitrust law.",
+       "es": "Las tasas de comisión se fijan entre cada bróker y su cliente. Ninguna ley, junta o asociación las fija, y los brókeres competidores nunca deben acordar tasas. Eso violaría la ley federal antimonopolio."
+      },
+      {
+       "en": "On the exam, work from the top: total commission, then each brokerage, then each agent. Working backwards, divide at each step.",
+       "es": "En el examen, trabaje desde arriba: comisión total, luego cada correduría, luego cada agente. Hacia atrás, divida en cada paso."
+      }
+     ]
+    }
+   ],
+   "checkins": [
+    {
+     "after_line": 1,
+     "prompt": {
+      "en": "The brokerage's share is $9,600 and the agent is on a 70 percent plan. What does the agent receive?",
+      "es": "La parte de la correduría es $9,600 y el agente tiene un plan del 70 por ciento. ¿Cuánto recibe el agente?"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "topic": "math",
+     "correct": 1,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A $400,000 sale pays 5%, split 50/50 between brokerages. The buyer's agent gets 70% of her brokerage's share. What does she receive?",
+      "options": [
+       "$14,000",
+       "$7,000",
+       "$10,000",
+       "$6,000"
+      ],
+      "explanation": "$20,000 total; $10,000 each side; 70% of $10,000 = $7,000."
+     },
+     "es": {
+      "prompt": "Una venta de $400,000 paga 5%, repartido 50/50 entre corredurías. La agente del comprador recibe el 70% de la parte de su correduría. ¿Cuánto recibe?",
+      "options": [
+       "$14,000",
+       "$7,000",
+       "$10,000",
+       "$6,000"
+      ],
+      "explanation": "$20,000 en total; $10,000 por lado; 70% de $10,000 = $7,000."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 2,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A listing pays 6% on the first $100,000 and 4% on the rest. The home sells for $180,000. What is the commission?",
+      "options": [
+       "$10,800",
+       "$7,200",
+       "$9,200",
+       "$8,000"
+      ],
+      "explanation": "$6,000 + 4% of $80,000 ($3,200) = $9,200."
+     },
+     "es": {
+      "prompt": "Un listado paga 6% sobre los primeros $100,000 y 4% sobre el resto. La casa se vende en $180,000. ¿Cuál es la comisión?",
+      "options": [
+       "$10,800",
+       "$7,200",
+       "$9,200",
+       "$8,000"
+      ],
+      "explanation": "$6,000 + 4% de $80,000 ($3,200) = $9,200."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 0,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "An agent received $4,500, which was 60% of her broker's share. The broker's share was half of a 5% commission. What was the sales price?",
+      "options": [
+       "$300,000",
+       "$150,000",
+       "$180,000",
+       "$450,000"
+      ],
+      "explanation": "Broker's share: $4,500 ÷ 0.60 = $7,500. Total: $15,000. Price: $15,000 ÷ 0.05 = $300,000."
+     },
+     "es": {
+      "prompt": "Una agente recibió $4,500, que era el 60% de la parte de su bróker. La parte del bróker era la mitad de una comisión del 5%. ¿Cuál fue el precio de venta?",
+      "options": [
+       "$300,000",
+       "$150,000",
+       "$180,000",
+       "$450,000"
+      ],
+      "explanation": "Parte del bróker: $4,500 ÷ 0.60 = $7,500. Total: $15,000. Precio: $15,000 ÷ 0.05 = $300,000."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 3,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A seller wants to net $282,000 after a 6% commission. What must the home sell for?",
+      "options": [
+       "$298,920",
+       "$288,000",
+       "$290,000",
+       "$300,000"
+      ],
+      "explanation": "$282,000 ÷ 0.94 = $300,000."
+     },
+     "es": {
+      "prompt": "Un vendedor quiere recibir $282,000 netos después de una comisión del 6%. ¿En cuánto debe venderse la casa?",
+      "options": [
+       "$298,920",
+       "$288,000",
+       "$290,000",
+       "$300,000"
+      ],
+      "explanation": "$282,000 ÷ 0.94 = $300,000."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 1,
+     "source": "Sherman Antitrust Act; national outline, Real Estate Practice",
+     "en": {
+      "prompt": "Who sets the commission rate on a listing?",
+      "options": [
+       "The local association of REALTORS®",
+       "The broker and the client, by negotiation",
+       "TREC",
+       "State law"
+      ],
+      "explanation": "Rates are negotiated between each broker and client; brokers agreeing on rates would violate antitrust law."
+     },
+     "es": {
+      "prompt": "¿Quién fija la tasa de comisión de un listado?",
+      "options": [
+       "La asociación local de REALTORS®",
+       "El bróker y el cliente, negociando",
+       "TREC",
+       "La ley estatal"
+      ],
+      "explanation": "Las tasas se negocian entre cada bróker y su cliente; que los brókeres acuerden tasas violaría la ley antimonopolio."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 2,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A home sells for $250,000. The seller pays a 6% commission and $3,000 in other costs. What does the seller net?",
+      "options": [
+       "$235,000",
+       "$247,000",
+       "$232,000",
+       "$229,000"
+      ],
+      "explanation": "$250,000 − $15,000 − $3,000 = $232,000."
+     },
+     "es": {
+      "prompt": "Una casa se vende en $250,000. El vendedor paga una comisión del 6% y $3,000 de otros gastos. ¿Cuánto recibe neto?",
+      "options": [
+       "$235,000",
+       "$247,000",
+       "$232,000",
+       "$229,000"
+      ],
+      "explanation": "$250,000 − $15,000 − $3,000 = $232,000."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 0,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "The buyer's brokerage receives 3% of a $350,000 price. The agent keeps 80%. What does the agent receive?",
+      "options": [
+       "$8,400",
+       "$10,500",
+       "$2,100",
+       "$9,000"
+      ],
+      "explanation": "3% of $350,000 = $10,500; 80% = $8,400."
+     },
+     "es": {
+      "prompt": "La correduría del comprador recibe el 3% de un precio de $350,000. El agente se queda con el 80%. ¿Cuánto recibe el agente?",
+      "options": [
+       "$8,400",
+       "$10,500",
+       "$2,100",
+       "$9,000"
+      ],
+      "explanation": "3% de $350,000 = $10,500; 80% = $8,400."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 3,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A seller needs $200,000 after a 6% commission and $4,000 in costs. What is the lowest price that works, to the nearest dollar?",
+      "options": [
+       "$212,000",
+       "$216,000",
+       "$212,766",
+       "$217,021"
+      ],
+      "explanation": "Add costs to the net ($204,000), then divide by 0.94: $217,021."
+     },
+     "es": {
+      "prompt": "Un vendedor necesita $200,000 después de una comisión del 6% y $4,000 de gastos. ¿Cuál es el precio mínimo que sirve, al dólar?",
+      "options": [
+       "$212,000",
+       "$216,000",
+       "$212,766",
+       "$217,021"
+      ],
+      "explanation": "Sume los gastos al neto ($204,000) y divida entre 0.94: $217,021."
+     }
+    }
+   ],
+   "flashcards": [
+    {
+     "front": {
+      "en": "Order of a split",
+      "es": "Orden de un reparto"
+     },
+     "back": {
+      "en": "Total → each brokerage → each agent",
+      "es": "Total → cada correduría → cada agente"
+     }
+    },
+    {
+     "front": {
+      "en": "Tiered commission",
+      "es": "Comisión escalonada"
+     },
+     "back": {
+      "en": "Figure each tier separately, then add",
+      "es": "Calcule cada tramo por separado y luego sume"
+     }
+    },
+    {
+     "front": {
+      "en": "Price for a net with costs",
+      "es": "Precio para un neto con gastos"
+     },
+     "back": {
+      "en": "(Net + costs) ÷ (1 − rate)",
+      "es": "(Neto + gastos) ÷ (1 − tasa)"
+     }
+    },
+    {
+     "front": {
+      "en": "Who sets commission rates?",
+      "es": "¿Quién fija las comisiones?"
+     },
+     "back": {
+      "en": "Each broker and client, by negotiation",
+      "es": "Cada bróker y su cliente, negociando"
+     }
+    },
+    {
+     "front": {
+      "en": "Brokers agreeing on rates",
+      "es": "Brókeres que acuerdan tasas"
+     },
+     "back": {
+      "en": "Price-fixing: illegal under antitrust law",
+      "es": "Fijación de precios: ilegal según la ley antimonopolio"
+     }
+    },
+    {
+     "front": {
+      "en": "Working backwards from an agent's check",
+      "es": "Hacia atrás desde el cheque del agente"
+     },
+     "back": {
+      "en": "Divide by each split in turn",
+      "es": "Divida entre cada reparto, uno por uno"
+     }
+    }
+   ]
+  },
+  {
+   "key": "n8-4-deep",
+   "number": "N8.4",
+   "title": {
+    "en": "Deep dive: qualifying, the lower value and amortization",
+    "es": "A fondo: calificación, el valor menor y la amortización"
+   },
+   "sections": [
+    {
+     "heading": {
+      "en": "The lower of price or appraisal",
+      "es": "El menor entre precio y avalúo"
+     },
+     "lines": [
+      {
+       "en": "A buyer agrees to pay $250,000, but the home appraises at $240,000. The lender lends 80 percent of the lower number: 240,000 times 0.80 is $192,000.",
+       "es": "Un comprador acepta pagar $250,000, pero la casa se avalúa en $240,000. El prestamista presta el 80 por ciento del número menor: 240,000 por 0.80 da $192,000."
+      },
+      {
+       "en": "The buyer still owes the seller $250,000, so the down payment is 250,000 minus 192,000, which is $58,000. Two points on that loan cost $3,840.",
+       "es": "El comprador todavía le debe $250,000 al vendedor, así que el enganche es 250,000 menos 192,000, que da $58,000. Dos puntos sobre ese préstamo cuestan $3,840."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "One payment, split in two",
+      "es": "Un pago, dividido en dos"
+     },
+     "lines": [
+      {
+       "en": "A $200,000 loan at 6 percent has a monthly payment of $1,199.10. The first month's interest is 200,000 times 0.06 divided by 12, which is $1,000.",
+       "es": "Un préstamo de $200,000 al 6 por ciento tiene un pago mensual de $1,199.10. El interés del primer mes es 200,000 por 0.06 entre 12, que da $1,000."
+      },
+      {
+       "en": "The rest, $199.10, pays down principal. The new balance is $199,800.90, and next month's interest is figured on that lower balance.",
+       "es": "El resto, $199.10, reduce el capital. El nuevo saldo es $199,800.90, y el interés del mes siguiente se calcula sobre ese saldo menor."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "How much can the buyer afford?",
+      "es": "¿Cuánto puede pagar el comprador?"
+     },
+     "lines": [
+      {
+       "en": "Lenders compare payments to gross monthly income. If a lender allows 28 percent for housing and the buyer earns $8,000 a month before taxes, the most for the house payment is $2,240.",
+       "es": "Los prestamistas comparan los pagos con el ingreso mensual bruto. Si un prestamista permite el 28 por ciento para vivienda y el comprador gana $8,000 al mes antes de impuestos, el máximo para el pago de la casa es $2,240."
+      },
+      {
+       "en": "Working backwards works too: if a buyer paid $4,500 for 2 points, the loan was 4,500 divided by 0.02, which is $225,000.",
+       "es": "También se puede trabajar hacia atrás: si un comprador pagó $4,500 por 2 puntos, el préstamo fue 4,500 entre 0.02, que da $225,000."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Exam traps to watch",
+      "es": "Trampas del examen"
+     },
+     "lines": [
+      {
+       "en": "Use the lower of price or appraisal for the loan, but the full price for the down payment. Points and interest come from the loan. Income ratios use gross income, not take-home pay.",
+       "es": "Use el menor entre precio y avalúo para el préstamo, pero el precio completo para el enganche. Los puntos y el interés salen del préstamo. Las razones de ingreso usan el ingreso bruto, no el neto."
+      }
+     ]
+    }
+   ],
+   "checkins": [
+    {
+     "after_line": 3,
+     "prompt": {
+      "en": "Of a $1,199.10 payment, $1,000 is interest. Where does the other $199.10 go?",
+      "es": "De un pago de $1,199.10, $1,000 son interés. ¿A dónde van los otros $199.10?"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "topic": "math",
+     "correct": 2,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A home sells for $310,000 and appraises at $300,000. The lender allows 90% LTV. What is the down payment?",
+      "options": [
+       "$31,000",
+       "$30,000",
+       "$40,000",
+       "$10,000"
+      ],
+      "explanation": "Loan: 90% of the lower value, $270,000. Down payment: $310,000 − $270,000 = $40,000."
+     },
+     "es": {
+      "prompt": "Una casa se vende en $310,000 y se avalúa en $300,000. El prestamista permite 90% LTV. ¿Cuál es el enganche?",
+      "options": [
+       "$31,000",
+       "$30,000",
+       "$40,000",
+       "$10,000"
+      ],
+      "explanation": "Préstamo: 90% del valor menor, $270,000. Enganche: $310,000 − $270,000 = $40,000."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 0,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "What do 1.5 points cost on a $240,000 loan?",
+      "options": [
+       "$3,600",
+       "$360",
+       "$36,000",
+       "$4,800"
+      ],
+      "explanation": "$240,000 × 0.015 = $3,600."
+     },
+     "es": {
+      "prompt": "¿Cuánto cuestan 1.5 puntos sobre un préstamo de $240,000?",
+      "options": [
+       "$3,600",
+       "$360",
+       "$36,000",
+       "$4,800"
+      ],
+      "explanation": "$240,000 × 0.015 = $3,600."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 1,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "What is the first month's interest on a $180,000 loan at 5%?",
+      "options": [
+       "$900",
+       "$750",
+       "$9,000",
+       "$1,500"
+      ],
+      "explanation": "$180,000 × 0.05 = $9,000 a year; ÷ 12 = $750."
+     },
+     "es": {
+      "prompt": "¿Cuál es el interés del primer mes en un préstamo de $180,000 al 5%?",
+      "options": [
+       "$900",
+       "$750",
+       "$9,000",
+       "$1,500"
+      ],
+      "explanation": "$180,000 × 0.05 = $9,000 al año; ÷ 12 = $750."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 3,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A payment is $1,073.64 and the month's interest is $750. How much goes to principal?",
+      "options": [
+       "$750.00",
+       "$1,073.64",
+       "$250.00",
+       "$323.64"
+      ],
+      "explanation": "$1,073.64 − $750 = $323.64."
+     },
+     "es": {
+      "prompt": "Un pago es de $1,073.64 y el interés del mes es $750. ¿Cuánto va al capital?",
+      "options": [
+       "$750.00",
+       "$1,073.64",
+       "$250.00",
+       "$323.64"
+      ],
+      "explanation": "$1,073.64 − $750 = $323.64."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 2,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A borrower paid $4,500 for 2 points. What was the loan amount?",
+      "options": [
+       "$90,000",
+       "$200,000",
+       "$225,000",
+       "$450,000"
+      ],
+      "explanation": "$4,500 ÷ 0.02 = $225,000."
+     },
+     "es": {
+      "prompt": "Un prestatario pagó $4,500 por 2 puntos. ¿De cuánto fue el préstamo?",
+      "options": [
+       "$90,000",
+       "$200,000",
+       "$225,000",
+       "$450,000"
+      ],
+      "explanation": "$4,500 ÷ 0.02 = $225,000."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 0,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A buyer earns $6,000 a month before taxes. The lender allows 28% for housing. What is the most for the house payment?",
+      "options": [
+       "$1,680",
+       "$2,160",
+       "$1,500",
+       "$2,280"
+      ],
+      "explanation": "$6,000 × 0.28 = $1,680."
+     },
+     "es": {
+      "prompt": "Un comprador gana $6,000 al mes antes de impuestos. El prestamista permite el 28% para vivienda. ¿Cuál es el máximo para el pago de la casa?",
+      "options": [
+       "$1,680",
+       "$2,160",
+       "$1,500",
+       "$2,280"
+      ],
+      "explanation": "$6,000 × 0.28 = $1,680."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 1,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A $150,000 loan costs $9,000 in interest the first year. What is the interest rate?",
+      "options": [
+       "5%",
+       "6%",
+       "7%",
+       "9%"
+      ],
+      "explanation": "$9,000 ÷ $150,000 = 0.06, or 6%."
+     },
+     "es": {
+      "prompt": "Un préstamo de $150,000 cuesta $9,000 de interés el primer año. ¿Cuál es la tasa?",
+      "options": [
+       "5%",
+       "6%",
+       "7%",
+       "9%"
+      ],
+      "explanation": "$9,000 ÷ $150,000 = 0.06, o 6%."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 3,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A buyer borrows $200,000 on a home valued at $250,000. What is the LTV?",
+      "options": [
+       "125%",
+       "20%",
+       "75%",
+       "80%"
+      ],
+      "explanation": "$200,000 ÷ $250,000 = 0.80, or 80%."
+     },
+     "es": {
+      "prompt": "Un comprador pide prestados $200,000 sobre una casa valorada en $250,000. ¿Cuál es el LTV?",
+      "options": [
+       "125%",
+       "20%",
+       "75%",
+       "80%"
+      ],
+      "explanation": "$200,000 ÷ $250,000 = 0.80, o 80%."
+     }
+    }
+   ],
+   "flashcards": [
+    {
+     "front": {
+      "en": "Loan amount basis",
+      "es": "Base del monto del préstamo"
+     },
+     "back": {
+      "en": "LTV × the lower of price or appraisal",
+      "es": "LTV × el menor entre precio y avalúo"
+     }
+    },
+    {
+     "front": {
+      "en": "Down payment",
+      "es": "Enganche"
+     },
+     "back": {
+      "en": "Full price − loan",
+      "es": "Precio completo − préstamo"
+     }
+    },
+    {
+     "front": {
+      "en": "Monthly interest",
+      "es": "Interés mensual"
+     },
+     "back": {
+      "en": "Balance × annual rate ÷ 12",
+      "es": "Saldo × tasa anual ÷ 12"
+     }
+    },
+    {
+     "front": {
+      "en": "Principal paid in a month",
+      "es": "Capital pagado en un mes"
+     },
+     "back": {
+      "en": "Payment − that month's interest",
+      "es": "Pago − interés del mes"
+     }
+    },
+    {
+     "front": {
+      "en": "Loan from the cost of points",
+      "es": "Préstamo a partir del costo de los puntos"
+     },
+     "back": {
+      "en": "Cost ÷ (points ÷ 100)",
+      "es": "Costo ÷ (puntos ÷ 100)"
+     }
+    },
+    {
+     "front": {
+      "en": "Housing ratio",
+      "es": "Razón de vivienda"
+     },
+     "back": {
+      "en": "Payment ÷ gross monthly income",
+      "es": "Pago ÷ ingreso mensual bruto"
+     }
+    }
+   ]
+  },
+  {
+   "key": "n8-5-deep",
+   "number": "N8.5",
+   "title": {
+    "en": "Deep dive: counting days, prepaid items and the closing statement",
+    "es": "A fondo: contar días, pagos adelantados y la hoja de cierre"
+   },
+   "sections": [
+    {
+     "heading": {
+      "en": "Counting actual days",
+      "es": "Contar los días reales"
+     },
+     "lines": [
+      {
+       "en": "Annual taxes are $6,570 and unpaid. Closing is August 15 in a 365-day year, so the daily rate is $18.",
+       "es": "Los impuestos anuales son $6,570 y no se han pagado. El cierre es el 15 de agosto en un año de 365 días, así que la tasa diaria es $18."
+      },
+      {
+       "en": "Count the seller's days: January 31, February 28, March 31, April 30, May 31, June 30, July 31, and 15 days of August. That is 227 days. 227 times $18 is $4,086, a debit to the seller and a credit to the buyer.",
+       "es": "Cuente los días del vendedor: enero 31, febrero 28, marzo 31, abril 30, mayo 31, junio 30, julio 31 y 15 días de agosto. Son 227 días. 227 por $18 da $4,086, un débito al vendedor y un crédito al comprador."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "The 360-day year",
+      "es": "El año de 360 días"
+     },
+     "lines": [
+      {
+       "en": "With a 360-day year, every month has 30 days. Taxes of $7,200 are $20 a day. A May 10 closing gives the seller four full months plus 10 days, which is 130 days, or $2,600.",
+       "es": "Con un año de 360 días, cada mes tiene 30 días. Impuestos de $7,200 son $20 al día. Un cierre el 10 de mayo le da al vendedor cuatro meses completos más 10 días, que son 130 días, o $2,600."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Items paid ahead",
+      "es": "Partidas pagadas por adelantado"
+     },
+     "lines": [
+      {
+       "en": "The seller has already paid $1,200 of homeowners association dues for the whole year. Closing is September 30, using a 360-day year. The buyer will own the home for October, November and December: 90 days.",
+       "es": "El vendedor ya pagó $1,200 de cuotas de la asociación de propietarios por todo el año. El cierre es el 30 de septiembre, con un año de 360 días. El comprador será dueño en octubre, noviembre y diciembre: 90 días."
+      },
+      {
+       "en": "The daily rate is $1,200 divided by 360, about $3.33. Ninety days is $300, a credit to the seller and a debit to the buyer, because the seller paid for days the buyer will use.",
+       "es": "La tasa diaria es $1,200 entre 360, unos $3.33. Noventa días son $300, un crédito al vendedor y un débito al comprador, porque el vendedor pagó días que usará el comprador."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Where the big items go",
+      "es": "Dónde van las partidas grandes"
+     },
+     "lines": [
+      {
+       "en": "The purchase price is a debit to the buyer and a credit to the seller. The earnest money and the buyer's new loan are credits to the buyer. Paying off the seller's old loan is a debit to the seller.",
+       "es": "El precio de compra es un débito al comprador y un crédito al vendedor. El depósito de garantía y el préstamo nuevo del comprador son créditos al comprador. Pagar el préstamo anterior del vendedor es un débito al vendedor."
+      },
+      {
+       "en": "Ask who paid, and who used the days. Whoever used days someone else paid for owes that person.",
+       "es": "Pregunte quién pagó y quién usó los días. Quien usó días que otro pagó le debe a esa persona."
+      }
+     ]
+    }
+   ],
+   "checkins": [
+    {
+     "after_line": 4,
+     "prompt": {
+      "en": "The seller prepaid the year's dues. At closing, who gets the credit for the buyer's days?",
+      "es": "El vendedor pagó por adelantado las cuotas del año. Al cierre, ¿quién recibe el crédito por los días del comprador?"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "topic": "math",
+     "correct": 1,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "Annual taxes of $4,380 are unpaid. Closing is June 30 in a 365-day year, and the seller owns the closing day. What is the seller's share?",
+      "options": [
+       "$2,160",
+       "$2,172",
+       "$2,190",
+       "$2,208"
+      ],
+      "explanation": "$4,380 ÷ 365 = $12 a day. Jan 1–Jun 30 is 181 days: 181 × $12 = $2,172."
+     },
+     "es": {
+      "prompt": "Los impuestos anuales de $4,380 no se han pagado. El cierre es el 30 de junio en un año de 365 días, y el vendedor es dueño el día del cierre. ¿Cuál es la parte del vendedor?",
+      "options": [
+       "$2,160",
+       "$2,172",
+       "$2,190",
+       "$2,208"
+      ],
+      "explanation": "$4,380 ÷ 365 = $12 al día. Del 1 de enero al 30 de junio son 181 días: 181 × $12 = $2,172."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 0,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "Using a 360-day year, annual taxes are $5,400 and unpaid. Closing is March 20. What is the seller's share?",
+      "options": [
+       "$1,200",
+       "$1,050",
+       "$1,350",
+       "$900"
+      ],
+      "explanation": "$15 a day; two months plus 20 days = 80 days; 80 × $15 = $1,200."
+     },
+     "es": {
+      "prompt": "Con un año de 360 días, los impuestos anuales son $5,400 y no se han pagado. El cierre es el 20 de marzo. ¿Cuál es la parte del vendedor?",
+      "options": [
+       "$1,200",
+       "$1,050",
+       "$1,350",
+       "$900"
+      ],
+      "explanation": "$15 al día; dos meses más 20 días = 80 días; 80 × $15 = $1,200."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 2,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "The seller prepaid $900 of association dues for the calendar year. Closing is August 31 (360-day year). How is the buyer's share shown?",
+      "options": [
+       "$300 credit to buyer",
+       "$600 credit to seller",
+       "$300 credit to seller",
+       "$600 debit to seller"
+      ],
+      "explanation": "$2.50 a day × 120 buyer days (Sep–Dec) = $300, credited to the seller who paid ahead."
+     },
+     "es": {
+      "prompt": "El vendedor pagó por adelantado $900 de cuotas de la asociación por el año calendario. El cierre es el 31 de agosto (año de 360 días). ¿Cómo se muestra la parte del comprador?",
+      "options": [
+       "$300 crédito al comprador",
+       "$600 crédito al vendedor",
+       "$300 crédito al vendedor",
+       "$600 débito al vendedor"
+      ],
+      "explanation": "$2.50 al día × 120 días del comprador (sep–dic) = $300, como crédito al vendedor que pagó por adelantado."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 3,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "How is the buyer's earnest money shown on the closing statement?",
+      "options": [
+       "Debit to buyer",
+       "Credit to seller",
+       "Debit to seller",
+       "Credit to buyer"
+      ],
+      "explanation": "The buyer already paid it, so it counts in the buyer's favor: a credit to the buyer."
+     },
+     "es": {
+      "prompt": "¿Cómo se muestra el depósito de garantía del comprador en la hoja de cierre?",
+      "options": [
+       "Débito al comprador",
+       "Crédito al vendedor",
+       "Débito al vendedor",
+       "Crédito al comprador"
+      ],
+      "explanation": "El comprador ya lo pagó, así que cuenta a su favor: un crédito al comprador."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 0,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "How is the purchase price shown?",
+      "options": [
+       "Debit to buyer, credit to seller",
+       "Credit to buyer, debit to seller",
+       "Debit to both",
+       "Credit to both"
+      ],
+      "explanation": "The buyer pays it and the seller receives it."
+     },
+     "es": {
+      "prompt": "¿Cómo se muestra el precio de compra?",
+      "options": [
+       "Débito al comprador, crédito al vendedor",
+       "Crédito al comprador, débito al vendedor",
+       "Débito a ambos",
+       "Crédito a ambos"
+      ],
+      "explanation": "El comprador lo paga y el vendedor lo recibe."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 1,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "How is the payoff of the seller's existing loan shown?",
+      "options": [
+       "Credit to seller",
+       "Debit to seller",
+       "Debit to buyer",
+       "Credit to buyer"
+      ],
+      "explanation": "It comes out of the seller's proceeds: a debit to the seller."
+     },
+     "es": {
+      "prompt": "¿Cómo se muestra el pago del préstamo existente del vendedor?",
+      "options": [
+       "Crédito al vendedor",
+       "Débito al vendedor",
+       "Débito al comprador",
+       "Crédito al comprador"
+      ],
+      "explanation": "Sale de lo que recibe el vendedor: un débito al vendedor."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 2,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "How is the buyer's new loan shown?",
+      "options": [
+       "Debit to buyer",
+       "Credit to seller",
+       "Credit to buyer",
+       "It doesn't appear"
+      ],
+      "explanation": "The loan money is counted toward what the buyer owes: a credit to the buyer."
+     },
+     "es": {
+      "prompt": "¿Cómo se muestra el préstamo nuevo del comprador?",
+      "options": [
+       "Débito al comprador",
+       "Crédito al vendedor",
+       "Crédito al comprador",
+       "No aparece"
+      ],
+      "explanation": "El dinero del préstamo cuenta para lo que debe el comprador: un crédito al comprador."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 3,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "The seller collected $2,400 rent for April. Closing is April 10, and the seller owns the closing day (30-day month). What does the buyer receive?",
+      "options": [
+       "$800",
+       "$2,400",
+       "$1,200",
+       "$1,600"
+      ],
+      "explanation": "$80 a day × 20 buyer days = $1,600."
+     },
+     "es": {
+      "prompt": "El vendedor cobró $2,400 de renta de abril. El cierre es el 10 de abril y el vendedor es dueño el día del cierre (mes de 30 días). ¿Cuánto recibe el comprador?",
+      "options": [
+       "$800",
+       "$2,400",
+       "$1,200",
+       "$1,600"
+      ],
+      "explanation": "$80 al día × 20 días del comprador = $1,600."
+     }
+    }
+   ],
+   "flashcards": [
+    {
+     "front": {
+      "en": "Days in each month (365-day year)",
+      "es": "Días de cada mes (año de 365)"
+     },
+     "back": {
+      "en": "Jan 31, Feb 28, Mar 31, Apr 30, May 31, Jun 30, Jul 31, Aug 31, Sep 30, Oct 31, Nov 30, Dec 31",
+      "es": "Ene 31, feb 28, mar 31, abr 30, may 31, jun 30, jul 31, ago 31, sep 30, oct 31, nov 30, dic 31"
+     }
+    },
+    {
+     "front": {
+      "en": "Item paid ahead by the seller",
+      "es": "Partida pagada por adelantado por el vendedor"
+     },
+     "back": {
+      "en": "Credit seller, debit buyer for the buyer's days",
+      "es": "Crédito al vendedor, débito al comprador por los días del comprador"
+     }
+    },
+    {
+     "front": {
+      "en": "Item unpaid (paid later)",
+      "es": "Partida sin pagar (se paga después)"
+     },
+     "back": {
+      "en": "Debit seller, credit buyer for the seller's days",
+      "es": "Débito al vendedor, crédito al comprador por los días del vendedor"
+     }
+    },
+    {
+     "front": {
+      "en": "Earnest money",
+      "es": "Depósito de garantía"
+     },
+     "back": {
+      "en": "Credit to buyer",
+      "es": "Crédito al comprador"
+     }
+    },
+    {
+     "front": {
+      "en": "Buyer's new loan",
+      "es": "Préstamo nuevo del comprador"
+     },
+     "back": {
+      "en": "Credit to buyer",
+      "es": "Crédito al comprador"
+     }
+    },
+    {
+     "front": {
+      "en": "Seller's loan payoff",
+      "es": "Pago del préstamo del vendedor"
+     },
+     "back": {
+      "en": "Debit to seller",
+      "es": "Débito al vendedor"
+     }
+    }
+   ]
+  },
+  {
+   "key": "n8-6-deep",
+   "number": "N8.6",
+   "title": {
+    "en": "Deep dive: multipliers, comparables and depreciation",
+    "es": "A fondo: multiplicadores, comparables y depreciación"
+   },
+   "sections": [
+    {
+     "heading": {
+      "en": "Gross rent multipliers",
+      "es": "Multiplicadores de renta bruta"
+     },
+     "lines": [
+      {
+       "en": "For homes, investors often use a gross rent multiplier: price divided by monthly rent. If similar homes sell for 150 times their monthly rent, a home renting for $2,000 is worth about $300,000.",
+       "es": "Para casas, los inversionistas suelen usar un multiplicador de renta bruta: precio entre renta mensual. Si casas parecidas se venden en 150 veces su renta mensual, una casa que se renta en $2,000 vale unos $300,000."
+      },
+      {
+       "en": "For larger buildings, the gross income multiplier uses annual income. A multiplier of 10 on $60,000 of yearly income gives $600,000.",
+       "es": "Para edificios más grandes, el multiplicador de ingreso bruto usa el ingreso anual. Un multiplicador de 10 sobre $60,000 de ingreso anual da $600,000."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Adjust the comparable, never the subject",
+      "es": "Ajuste el comparable, nunca la propiedad evaluada"
+     },
+     "lines": [
+      {
+       "en": "A comparable sold for $310,000 and has a garage worth $10,000. The subject home has no garage. Make the comparable look like the subject: subtract $10,000, for an adjusted price of $300,000.",
+       "es": "Un comparable se vendió en $310,000 y tiene un garaje que vale $10,000. La casa evaluada no tiene garaje. Haga que el comparable se parezca a la evaluada: reste $10,000, para un precio ajustado de $300,000."
+      },
+      {
+       "en": "If the comparable is missing something the subject has, add its value. Comparable better, subtract. Comparable worse, add.",
+       "es": "Si al comparable le falta algo que tiene la evaluada, sume su valor. Comparable mejor, reste. Comparable peor, sume."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "The cost approach",
+      "es": "El enfoque de costo"
+     },
+     "lines": [
+      {
+       "en": "A building would cost $400,000 to build new and lasts 50 years. At 10 years old, it has lost 10 fiftieths, or 20 percent: $80,000. Its depreciated value is $320,000.",
+       "es": "Un edificio costaría $400,000 construirlo nuevo y dura 50 años. A los 10 años, ha perdido 10 cincuentavos, o 20 por ciento: $80,000. Su valor depreciado es $320,000."
+      },
+      {
+       "en": "Land doesn't depreciate, so add it back at the end. With land worth $100,000, the value by the cost approach is $420,000.",
+       "es": "El terreno no se deprecia, así que se suma al final. Con un terreno de $100,000, el valor por el enfoque de costo es $420,000."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Exam traps to watch",
+      "es": "Trampas del examen"
+     },
+     "lines": [
+      {
+       "en": "A rent multiplier uses gross rent, not net income. A cap rate uses net operating income. In the cost approach, depreciate the building only, then add the land.",
+       "es": "Un multiplicador de renta usa la renta bruta, no el ingreso neto. Una tasa de capitalización usa el ingreso operativo neto. En el enfoque de costo, deprecie solo el edificio y luego sume el terreno."
+      }
+     ]
+    }
+   ],
+   "checkins": [
+    {
+     "after_line": 3,
+     "prompt": {
+      "en": "The comparable has a pool the subject lacks. Do you add or subtract the pool's value?",
+      "es": "El comparable tiene una piscina que la evaluada no tiene. ¿Suma o resta el valor de la piscina?"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "topic": "math",
+     "correct": 1,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "The gross rent multiplier is 140 and the home rents for $1,800 a month. What is its estimated value?",
+      "options": [
+       "$21,600",
+       "$252,000",
+       "$240,000",
+       "$302,400"
+      ],
+      "explanation": "$1,800 × 140 = $252,000."
+     },
+     "es": {
+      "prompt": "El multiplicador de renta bruta es 140 y la casa se renta en $1,800 al mes. ¿Cuál es su valor estimado?",
+      "options": [
+       "$21,600",
+       "$252,000",
+       "$240,000",
+       "$302,400"
+      ],
+      "explanation": "$1,800 × 140 = $252,000."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 2,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A comparable sold for $350,000 and has a $15,000 pool. The subject has no pool. What is the adjusted price?",
+      "options": [
+       "$365,000",
+       "$350,000",
+       "$335,000",
+       "$320,000"
+      ],
+      "explanation": "The comparable is better, so subtract: $350,000 − $15,000 = $335,000."
+     },
+     "es": {
+      "prompt": "Un comparable se vendió en $350,000 y tiene una piscina de $15,000. La evaluada no tiene piscina. ¿Cuál es el precio ajustado?",
+      "options": [
+       "$365,000",
+       "$350,000",
+       "$335,000",
+       "$320,000"
+      ],
+      "explanation": "El comparable es mejor, así que se resta: $350,000 − $15,000 = $335,000."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 0,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A comparable sold for $290,000 but lacks an $8,000 garage that the subject has. What is the adjusted price?",
+      "options": [
+       "$298,000",
+       "$282,000",
+       "$290,000",
+       "$306,000"
+      ],
+      "explanation": "The comparable is worse, so add: $290,000 + $8,000 = $298,000."
+     },
+     "es": {
+      "prompt": "Un comparable se vendió en $290,000 pero no tiene un garaje de $8,000 que la evaluada sí tiene. ¿Cuál es el precio ajustado?",
+      "options": [
+       "$298,000",
+       "$282,000",
+       "$290,000",
+       "$306,000"
+      ],
+      "explanation": "El comparable es peor, así que se suma: $290,000 + $8,000 = $298,000."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 3,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A building costs $300,000 new, lasts 60 years and is 12 years old. What is its straight-line depreciation?",
+      "options": [
+       "$5,000",
+       "$36,000",
+       "$50,000",
+       "$60,000"
+      ],
+      "explanation": "$300,000 ÷ 60 = $5,000 a year × 12 years = $60,000."
+     },
+     "es": {
+      "prompt": "Un edificio cuesta $300,000 nuevo, dura 60 años y tiene 12 años. ¿Cuál es su depreciación en línea recta?",
+      "options": [
+       "$5,000",
+       "$36,000",
+       "$50,000",
+       "$60,000"
+      ],
+      "explanation": "$300,000 ÷ 60 = $5,000 al año × 12 años = $60,000."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 1,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "Land is worth $80,000. The building costs $250,000 new and has $50,000 of depreciation. What is the value by the cost approach?",
+      "options": [
+       "$200,000",
+       "$280,000",
+       "$330,000",
+       "$250,000"
+      ],
+      "explanation": "$250,000 − $50,000 + $80,000 = $280,000."
+     },
+     "es": {
+      "prompt": "El terreno vale $80,000. El edificio cuesta $250,000 nuevo y tiene $50,000 de depreciación. ¿Cuál es el valor por el enfoque de costo?",
+      "options": [
+       "$200,000",
+       "$280,000",
+       "$330,000",
+       "$250,000"
+      ],
+      "explanation": "$250,000 − $50,000 + $80,000 = $280,000."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 2,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "The gross income multiplier is 9 and annual gross income is $70,000. What is the estimated value?",
+      "options": [
+       "$7,778",
+       "$560,000",
+       "$630,000",
+       "$700,000"
+      ],
+      "explanation": "$70,000 × 9 = $630,000."
+     },
+     "es": {
+      "prompt": "El multiplicador de ingreso bruto es 9 y el ingreso bruto anual es $70,000. ¿Cuál es el valor estimado?",
+      "options": [
+       "$7,778",
+       "$560,000",
+       "$630,000",
+       "$700,000"
+      ],
+      "explanation": "$70,000 × 9 = $630,000."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 0,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "A property with NOI of $27,500 sells for $250,000. What is the cap rate?",
+      "options": [
+       "11%",
+       "9%",
+       "10%",
+       "12%"
+      ],
+      "explanation": "$27,500 ÷ $250,000 = 0.11, or 11%."
+     },
+     "es": {
+      "prompt": "Una propiedad con NOI de $27,500 se vende en $250,000. ¿Cuál es la tasa de capitalización?",
+      "options": [
+       "11%",
+       "9%",
+       "10%",
+       "12%"
+      ],
+      "explanation": "$27,500 ÷ $250,000 = 0.11, o 11%."
+     }
+    },
+    {
+     "topic": "math",
+     "correct": 3,
+     "source": "Pearson VUE national outline, Real Estate Math",
+     "en": {
+      "prompt": "In the sales comparison approach, which property's price is adjusted?",
+      "options": [
+       "The subject's",
+       "The listing's",
+       "All of them equally",
+       "The comparable's"
+      ],
+      "explanation": "Adjust the comparable to make it look like the subject; never adjust the subject."
+     },
+     "es": {
+      "prompt": "En el enfoque de comparación de ventas, ¿el precio de qué propiedad se ajusta?",
+      "options": [
+       "El de la evaluada",
+       "El del listado",
+       "Todos por igual",
+       "El del comparable"
+      ],
+      "explanation": "Se ajusta el comparable para que se parezca a la evaluada; nunca se ajusta la evaluada."
+     }
+    }
+   ],
+   "flashcards": [
+    {
+     "front": {
+      "en": "Gross rent multiplier",
+      "es": "Multiplicador de renta bruta"
+     },
+     "back": {
+      "en": "Price ÷ monthly rent",
+      "es": "Precio ÷ renta mensual"
+     }
+    },
+    {
+     "front": {
+      "en": "Gross income multiplier",
+      "es": "Multiplicador de ingreso bruto"
+     },
+     "back": {
+      "en": "Price ÷ annual gross income",
+      "es": "Precio ÷ ingreso bruto anual"
+     }
+    },
+    {
+     "front": {
+      "en": "Comparable better than the subject",
+      "es": "Comparable mejor que la evaluada"
+     },
+     "back": {
+      "en": "Subtract the feature's value from the comparable",
+      "es": "Reste el valor de la característica al comparable"
+     }
+    },
+    {
+     "front": {
+      "en": "Comparable worse than the subject",
+      "es": "Comparable peor que la evaluada"
+     },
+     "back": {
+      "en": "Add the feature's value to the comparable",
+      "es": "Sume el valor de la característica al comparable"
+     }
+    },
+    {
+     "front": {
+      "en": "Straight-line depreciation",
+      "es": "Depreciación en línea recta"
+     },
+     "back": {
+      "en": "Cost new ÷ useful life × age",
+      "es": "Costo nuevo ÷ vida útil × edad"
+     }
+    },
+    {
+     "front": {
+      "en": "Cost approach",
+      "es": "Enfoque de costo"
+     },
+     "back": {
+      "en": "Cost new − depreciation + land",
+      "es": "Costo nuevo − depreciación + terreno"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -153,4 +153,49 @@ describe('course player (screen 5, A8.2)', () => {
         );
         await act(async () => {});
     });
+
+    it('offers the deep dive from a core lesson, and the way back from a deep dive (S23.20)', async () => {
+        fetchMock.mockImplementation(() => reply({ data: counting }));
+        const { unmount } = render(
+            <LessonPage
+                lesson={lesson}
+                at={{ page: null, seconds: null, heading: null }}
+                player={counting}
+                companion={{
+                    id: 91,
+                    title: "N8.3 Deep dive: tiered rates, splits and the seller's net",
+                    minutes: 2,
+                    kind: 'deeper',
+                }}
+            />,
+        );
+
+        expect(
+            await screen.findByRole('heading', { name: 'Go deeper' }),
+        ).toBeInTheDocument();
+        expect(
+            screen.getByRole('link', { name: 'Open the deep dive' }),
+        ).toHaveAttribute('href', '/learn/lessons/91');
+        unmount();
+
+        render(
+            <LessonPage
+                lesson={lesson}
+                at={{ page: null, seconds: null, heading: null }}
+                player={counting}
+                companion={{
+                    id: 12,
+                    title: 'N8.3 Commissions and splits',
+                    minutes: 2,
+                    kind: 'core',
+                }}
+            />,
+        );
+        expect(
+            await screen.findByText(/goes with N8.3 Commissions and splits/),
+        ).toBeInTheDocument();
+        expect(
+            screen.getByRole('link', { name: 'Back to the lesson' }),
+        ).toHaveAttribute('href', '/learn/lessons/12');
+    });
 });

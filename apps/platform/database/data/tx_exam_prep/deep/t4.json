@@ -1,0 +1,1738 @@
+{
+ "key": "T4",
+ "portion": "state",
+ "topic": "state_rules",
+ "title": {
+  "en": "Agency and Brokerage in Texas",
+  "es": "Representación y corretaje en Texas"
+ },
+ "lessons": [
+  {
+   "key": "t4-1-deep",
+   "number": "T4.1",
+   "title": {
+    "en": "Deep dive: IABS situations you'll see on the exam",
+    "es": "A fondo: situaciones del IABS que verá en el examen"
+   },
+   "sections": [
+    {
+     "heading": {
+      "en": "Is this the trigger?",
+      "es": "¿Es este el momento?"
+     },
+     "lines": [
+      {
+       "en": "At a neighbor's barbecue, someone asks Ana how the San Antonio market is doing. No property comes up. That is not yet a substantive communication about a specific property, so no IABS is due.",
+       "es": "En una parrillada de un vecino, alguien le pregunta a Ana cómo está el mercado de San Antonio. No se habla de ninguna propiedad. Todavía no es una comunicación sustancial sobre una propiedad específica, así que no se debe el IABS."
+      },
+      {
+       "en": "The next morning, the same neighbor emails to ask what the house on Pecan Street might sell for and whether the seller would take less. Now there is a specific property and its price. Ana sends the IABS before she answers.",
+       "es": "A la mañana siguiente, el mismo vecino le escribe para preguntar en cuánto se podría vender la casa de la calle Pecan y si el vendedor aceptaría menos. Ahora hay una propiedad específica y su precio. Ana envía el IABS antes de contestar."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "When no IABS is needed",
+      "es": "Cuándo no se necesita el IABS"
+     },
+     "lines": [
+      {
+       "en": "Ana calls a buyer who already works with another agent. Because that party is represented by another license holder, Ana doesn't give them the IABS.",
+       "es": "Ana llama a un comprador que ya trabaja con otro agente. Como esa parte está representada por otro titular de licencia, Ana no le entrega el IABS."
+      },
+      {
+       "en": "A tenant asks about a six-month apartment lease, and no sale is being discussed. A residential lease of one year or less with no sale in view doesn't require the IABS.",
+       "es": "Un inquilino pregunta por un contrato de renta de seis meses de un apartamento, y no se habla de ninguna venta. Una renta residencial de un año o menos sin una venta a la vista no requiere el IABS."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Saying who you represent",
+      "es": "Decir a quién representa"
+     },
+     "lines": [
+      {
+       "en": "The IABS goes to the party. The disclosure of whom you represent goes to the other side, at your first contact with them, before you discuss the deal.",
+       "es": "El IABS se entrega a la parte. La declaración de a quién representa se hace a la otra parte, en su primer contacto con ella, antes de hablar del negocio."
+      },
+      {
+       "en": "When a license holder buys or sells property for themselves, they must also disclose in writing that they hold a license, before entering into a contract.",
+       "es": "Cuando un titular de licencia compra o vende una propiedad para sí mismo, también debe declarar por escrito que tiene licencia, antes de firmar un contrato."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Exam traps to watch",
+      "es": "Trampas del examen"
+     },
+     "lines": [
+      {
+       "en": "The IABS is information, not an agreement to represent anyone. The written agreement is a separate document.",
+       "es": "El IABS es información, no un acuerdo para representar a alguien. El acuerdo por escrito es un documento aparte."
+      },
+      {
+       "en": "Look for the words specific property and substantive. A general chat, an already represented party, or a short lease with no sale are the usual exceptions.",
+       "es": "Busque las palabras propiedad específica y sustancial. Una charla general, una parte ya representada o una renta corta sin venta son las excepciones habituales."
+      }
+     ]
+    }
+   ],
+   "checkins": [
+    {
+     "after_line": 1,
+     "prompt": {
+      "en": "The neighbor now asks about the price of one house. Does Ana send the IABS before she answers?",
+      "es": "El vecino ahora pregunta por el precio de una casa. ¿Envía Ana el IABS antes de contestar?"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "topic": "state_rules",
+     "correct": 1,
+     "source": "The Real Estate License Act (Tex. Occ. Code ch. 1101) §1101.558",
+     "en": {
+      "prompt": "Which of these requires Ana to give the IABS first?",
+      "options": [
+       "A general chat about market trends at a party",
+       "An email from an unrepresented buyer asking whether a listed home's seller would take less",
+       "A call to a buyer who is represented by another agent",
+       "A question about a six-month apartment lease with no sale in view"
+      ],
+      "explanation": "A substantive communication about a specific property with an unrepresented party is the trigger."
+     },
+     "es": {
+      "prompt": "¿Cuál de estas situaciones requiere que Ana entregue primero el IABS?",
+      "options": [
+       "Una charla general sobre el mercado en una fiesta",
+       "Un correo de un comprador no representado que pregunta si el vendedor de una casa listada aceptaría menos",
+       "Una llamada a un comprador representado por otro agente",
+       "Una pregunta sobre una renta de seis meses de un apartamento sin venta a la vista"
+      ],
+      "explanation": "El momento es una comunicación sustancial sobre una propiedad específica con una parte no representada."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 2,
+     "source": "The Real Estate License Act (Tex. Occ. Code ch. 1101) §1101.558",
+     "en": {
+      "prompt": "A license holder doesn't need to give the IABS to a party who",
+      "options": [
+       "asks about a specific home's price",
+       "is a first-time buyer",
+       "is already represented by another license holder",
+       "lives out of state"
+      ],
+      "explanation": "The IABS isn't required when the party is represented by another license holder."
+     },
+     "es": {
+      "prompt": "Un titular de licencia no necesita entregar el IABS a una parte que",
+      "options": [
+       "pregunta el precio de una casa específica",
+       "compra por primera vez",
+       "ya está representada por otro titular de licencia",
+       "vive en otro estado"
+      ],
+      "explanation": "El IABS no se requiere cuando la parte está representada por otro titular de licencia."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 0,
+     "source": "The Real Estate License Act (Tex. Occ. Code ch. 1101) §1101.558",
+     "en": {
+      "prompt": "An agent discusses a 9-month residential lease, and no sale is being considered. Is the IABS required?",
+      "options": [
+       "No, a residential lease of one year or less with no sale in view is exempt",
+       "Yes, always",
+       "Only if the tenant asks for it",
+       "Only for furnished homes"
+      ],
+      "explanation": "Leases of one year or less, with no sale being considered, are an exception."
+     },
+     "es": {
+      "prompt": "Un agente habla de una renta residencial de 9 meses y no se considera ninguna venta. ¿Se requiere el IABS?",
+      "options": [
+       "No, una renta residencial de un año o menos sin venta a la vista está exenta",
+       "Sí, siempre",
+       "Solo si el inquilino lo pide",
+       "Solo para casas amuebladas"
+      ],
+      "explanation": "Las rentas de un año o menos, sin venta considerada, son una excepción."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 3,
+     "source": "The Real Estate License Act (Tex. Occ. Code ch. 1101) §1101.558",
+     "en": {
+      "prompt": "When must a license holder tell the other party whom they represent?",
+      "options": [
+       "At closing",
+       "When the contract is signed",
+       "Only if asked",
+       "At the first contact with that party"
+      ],
+      "explanation": "The disclosure is due at the first contact with the other party or their agent."
+     },
+     "es": {
+      "prompt": "¿Cuándo debe un titular de licencia decirle a la otra parte a quién representa?",
+      "options": [
+       "Al cierre",
+       "Cuando se firma el contrato",
+       "Solo si se lo preguntan",
+       "En el primer contacto con esa parte"
+      ],
+      "explanation": "La declaración se debe hacer en el primer contacto con la otra parte o su agente."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 1,
+     "source": "TREC, Information About Brokerage Services (2026)",
+     "en": {
+      "prompt": "What is the IABS?",
+      "options": [
+       "A buyer representation agreement",
+       "A TREC notice explaining brokerage services and representation",
+       "A seller's disclosure of defects",
+       "A contract addendum"
+      ],
+      "explanation": "The IABS is information about brokerage services, not an agreement."
+     },
+     "es": {
+      "prompt": "¿Qué es el IABS?",
+      "options": [
+       "Un acuerdo de representación del comprador",
+       "Un aviso de TREC que explica los servicios de corretaje y la representación",
+       "Una declaración de defectos del vendedor",
+       "Un anexo del contrato"
+      ],
+      "explanation": "El IABS es información sobre servicios de corretaje, no un acuerdo."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 2,
+     "source": "TREC, Information About Brokerage Services (2026)",
+     "en": {
+      "prompt": "Why did TREC update the IABS on January 1, 2026?",
+      "options": [
+       "To add commission rates",
+       "To remove intermediary rules",
+       "To match SB 1968's written agreement and non-representation rules",
+       "To require notarized signatures"
+      ],
+      "explanation": "The 2026 IABS reflects SB 1968."
+     },
+     "es": {
+      "prompt": "¿Por qué actualizó TREC el IABS el 1 de enero de 2026?",
+      "options": [
+       "Para añadir tasas de comisión",
+       "Para quitar las reglas de intermediario",
+       "Para ajustarlo a las reglas de SB 1968 sobre acuerdos por escrito y falta de representación",
+       "Para exigir firmas notariadas"
+      ],
+      "explanation": "El IABS de 2026 refleja la ley SB 1968."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 0,
+     "source": "TREC Rules, 22 TAC ch. 535",
+     "en": {
+      "prompt": "A sales agent is buying a house for herself. What must she do before entering the contract?",
+      "options": [
+       "Disclose in writing that she holds a license",
+       "Get TREC's approval",
+       "Use a lawyer instead of a TREC form",
+       "Nothing extra"
+      ],
+      "explanation": "A license holder acting for themselves must disclose their license in writing before contracting."
+     },
+     "es": {
+      "prompt": "Una agente compra una casa para sí misma. ¿Qué debe hacer antes de firmar el contrato?",
+      "options": [
+       "Declarar por escrito que tiene licencia",
+       "Obtener la aprobación de TREC",
+       "Usar un abogado en lugar de un formulario de TREC",
+       "Nada adicional"
+      ],
+      "explanation": "Un titular de licencia que actúa para sí mismo debe declarar su licencia por escrito antes de contratar."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 3,
+     "source": "The Real Estate License Act (Tex. Occ. Code ch. 1101) §1101.558",
+     "en": {
+      "prompt": "At a party, a guest asks an agent about the market in general. No property is mentioned. Is the IABS due?",
+      "options": [
+       "Yes, immediately",
+       "Yes, within 3 days",
+       "Only if the guest is a seller",
+       "Not yet; there is no substantive talk about a specific property"
+      ],
+      "explanation": "The trigger needs a specific property and a substantive communication."
+     },
+     "es": {
+      "prompt": "En una fiesta, un invitado le pregunta a una agente por el mercado en general. No se menciona ninguna propiedad. ¿Se debe el IABS?",
+      "options": [
+       "Sí, de inmediato",
+       "Sí, en 3 días",
+       "Solo si el invitado es vendedor",
+       "Todavía no; no hay una conversación sustancial sobre una propiedad específica"
+      ],
+      "explanation": "El momento requiere una propiedad específica y una comunicación sustancial."
+     }
+    }
+   ],
+   "flashcards": [
+    {
+     "front": {
+      "en": "IABS trigger",
+      "es": "Cuándo se entrega el IABS"
+     },
+     "back": {
+      "en": "First substantive communication about a specific property",
+      "es": "Primera comunicación sustancial sobre una propiedad específica"
+     }
+    },
+    {
+     "front": {
+      "en": "IABS exceptions",
+      "es": "Excepciones del IABS"
+     },
+     "back": {
+      "en": "Party already represented; lease of one year or less with no sale",
+      "es": "Parte ya representada; renta de un año o menos sin venta"
+     }
+    },
+    {
+     "front": {
+      "en": "Who gets the IABS?",
+      "es": "¿Quién recibe el IABS?"
+     },
+     "back": {
+      "en": "The party you talk with about the property",
+      "es": "La parte con quien habla de la propiedad"
+     }
+    },
+    {
+     "front": {
+      "en": "Disclosing whom you represent",
+      "es": "Declarar a quién representa"
+     },
+     "back": {
+      "en": "To the other side, at the first contact",
+      "es": "A la otra parte, en el primer contacto"
+     }
+    },
+    {
+     "front": {
+      "en": "Agent buying or selling for themselves",
+      "es": "Agente que compra o vende para sí"
+     },
+     "back": {
+      "en": "Disclose the license in writing before contracting",
+      "es": "Declarar la licencia por escrito antes de contratar"
+     }
+    },
+    {
+     "front": {
+      "en": "Is the IABS an agreement?",
+      "es": "¿El IABS es un acuerdo?"
+     },
+     "back": {
+      "en": "No: it's information. The written agreement is separate.",
+      "es": "No: es información. El acuerdo por escrito es aparte."
+     }
+    }
+   ]
+  },
+  {
+   "key": "t4-2-deep",
+   "number": "T4.2",
+   "title": {
+    "en": "Deep dive: SB 1968 in real situations",
+    "es": "A fondo: SB 1968 en situaciones reales"
+   },
+   "sections": [
+    {
+     "heading": {
+      "en": "The buyer who isn't ready to commit",
+      "es": "El comprador que no está listo para comprometerse"
+     },
+     "lines": [
+      {
+       "en": "A couple visiting from Houston wants to see one home tomorrow but isn't ready to sign a representation agreement. Ana can offer a showing agreement in which she does not represent them.",
+       "es": "Una pareja de Houston quiere ver una casa mañana, pero no está lista para firmar un acuerdo de representación. Ana puede ofrecer un acuerdo de visita en el que no los representa."
+      },
+      {
+       "en": "That agreement must be non-exclusive and last no more than 14 days. Ana may share the home's size, price and terms, but she may not give opinions or advice, or do any other brokerage work for them.",
+       "es": "Ese acuerdo debe ser no exclusivo y durar 14 días como máximo. Ana puede compartir el tamaño, el precio y las condiciones de la casa, pero no puede dar opiniones ni consejos, ni hacer ningún otro trabajo de corretaje para ellos."
+      },
+      {
+       "en": "If they ask whether the price is fair, Ana explains that she can't advise them under this agreement, and offers a representation agreement if they want her advice.",
+       "es": "Si preguntan si el precio es justo, Ana les explica que no puede aconsejarlos con este acuerdo y les ofrece un acuerdo de representación si quieren su consejo."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Who the rule covers",
+      "es": "A quién cubre la regla"
+     },
+     "lines": [
+      {
+       "en": "The rule covers buyers of residential property. A company buying a warehouse isn't covered, and neither is a tenant looking for a rental.",
+       "es": "La regla cubre a compradores de propiedades residenciales. Una empresa que compra una bodega no está cubierta, y tampoco un inquilino que busca una renta."
+      },
+      {
+       "en": "If a buyer never tours a home, the agreement must still be signed before the license holder presents an offer for them.",
+       "es": "Si un comprador nunca visita una casa, el acuerdo de todos modos debe firmarse antes de que el titular de licencia presente una oferta por él."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Checking an agreement",
+      "es": "Revisar un acuerdo"
+     },
+     "lines": [
+      {
+       "en": "Read every agreement for six things: the services, the termination date, exclusive or not, representing or not representing, the compensation and how it's set, and the conspicuous statement that compensation is not set by law and is fully negotiable.",
+       "es": "Revise en todo acuerdo seis cosas: los servicios, la fecha de terminación, si es exclusivo o no, si representa o no representa, la compensación y cómo se fija, y la declaración destacada de que la compensación no la fija la ley y es totalmente negociable."
+      },
+      {
+       "en": "An agreement missing any one of these doesn't meet the rule. On the exam, the missing item is usually the answer.",
+       "es": "Un acuerdo al que le falte cualquiera de estas cosas no cumple la regla. En el examen, lo que falta suele ser la respuesta."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Exam traps to watch",
+      "es": "Trampas del examen"
+     },
+     "lines": [
+      {
+       "en": "Fourteen days and non-exclusive apply only to agreements where the license holder doesn't represent the buyer. Texas no longer has subagency: you represent your own client, or you don't represent the party.",
+       "es": "Los catorce días y el carácter no exclusivo aplican solo a acuerdos en los que el titular de licencia no representa al comprador. Texas ya no tiene subagencia: usted representa a su propio cliente, o no representa a la parte."
+      }
+     ]
+    }
+   ],
+   "checkins": [
+    {
+     "after_line": 2,
+     "prompt": {
+      "en": "Under a showing-only agreement, the buyer asks if the price is fair. May Ana give her opinion?",
+      "es": "Con un acuerdo solo de visita, el comprador pregunta si el precio es justo. ¿Puede Ana dar su opinión?"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "topic": "state_rules",
+     "correct": 0,
+     "source": "TREC, What Changes in 2026 About Buyer/Tenant Representation in Texas",
+     "en": {
+      "prompt": "An agent shows a home under an agreement not to represent the buyer. What is the longest it may last?",
+      "options": [
+       "14 days",
+       "30 days",
+       "90 days",
+       "One year"
+      ],
+      "explanation": "A non-representation agreement must be non-exclusive and last no more than 14 days."
+     },
+     "es": {
+      "prompt": "Un agente muestra una casa con un acuerdo de no representar al comprador. ¿Cuánto puede durar como máximo?",
+      "options": [
+       "14 días",
+       "30 días",
+       "90 días",
+       "Un año"
+      ],
+      "explanation": "Un acuerdo sin representación debe ser no exclusivo y durar 14 días como máximo."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 2,
+     "source": "TREC, What Changes in 2026 About Buyer/Tenant Representation in Texas",
+     "en": {
+      "prompt": "Under a showing-only agreement, what may the license holder share?",
+      "options": [
+       "Advice on how much to offer",
+       "Opinions about the neighborhood's value",
+       "The property's size, price and terms",
+       "Negotiating strategy"
+      ],
+      "explanation": "Only factual information such as size, price and terms; no opinions or advice."
+     },
+     "es": {
+      "prompt": "Con un acuerdo solo de visita, ¿qué puede compartir el titular de licencia?",
+      "options": [
+       "Consejos sobre cuánto ofrecer",
+       "Opiniones sobre el valor del vecindario",
+       "El tamaño, el precio y las condiciones de la propiedad",
+       "Estrategia de negociación"
+      ],
+      "explanation": "Solo información factual como tamaño, precio y condiciones; sin opiniones ni consejos."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 1,
+     "source": "TREC, What Changes in 2026 About Buyer/Tenant Representation in Texas",
+     "en": {
+      "prompt": "Which buyer needs a written agreement before being shown property?",
+      "options": [
+       "A company buying an office building",
+       "A family buying a house",
+       "A tenant renting an apartment",
+       "A company leasing a warehouse"
+      ],
+      "explanation": "The rule applies to buyers of residential property, not commercial buyers or tenants."
+     },
+     "es": {
+      "prompt": "¿Qué comprador necesita un acuerdo por escrito antes de que le muestren una propiedad?",
+      "options": [
+       "Una empresa que compra un edificio de oficinas",
+       "Una familia que compra una casa",
+       "Un inquilino que renta un apartamento",
+       "Una empresa que renta una bodega"
+      ],
+      "explanation": "La regla aplica a compradores de propiedades residenciales, no a compradores comerciales ni inquilinos."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 3,
+     "source": "TREC, What Changes in 2026 About Buyer/Tenant Representation in Texas",
+     "en": {
+      "prompt": "A buyer never tours a home but wants the agent to present an offer. When must the written agreement be signed?",
+      "options": [
+       "After the offer is accepted",
+       "At closing",
+       "It isn't needed",
+       "Before the agent presents the offer"
+      ],
+      "explanation": "If no property is shown, the agreement must be in place before an offer is presented."
+     },
+     "es": {
+      "prompt": "Un comprador nunca visita una casa, pero quiere que el agente presente una oferta. ¿Cuándo debe firmarse el acuerdo?",
+      "options": [
+       "Después de que se acepte la oferta",
+       "Al cierre",
+       "No se necesita",
+       "Antes de que el agente presente la oferta"
+      ],
+      "explanation": "Si no se muestra ninguna propiedad, el acuerdo debe estar firmado antes de presentar una oferta."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 1,
+     "source": "TREC, What Changes in 2026 About Buyer/Tenant Representation in Texas",
+     "en": {
+      "prompt": "Which statement must appear conspicuously in every buyer agreement?",
+      "options": [
+       "Compensation is set by the local association",
+       "Broker compensation is not set by law and is fully negotiable",
+       "The seller always pays the buyer's broker",
+       "Compensation is 3%"
+      ],
+      "explanation": "SB 1968 requires the conspicuous negotiability statement."
+     },
+     "es": {
+      "prompt": "¿Qué declaración debe aparecer de forma destacada en todo acuerdo con el comprador?",
+      "options": [
+       "La compensación la fija la asociación local",
+       "La compensación del bróker no la fija la ley y es totalmente negociable",
+       "El vendedor siempre paga al bróker del comprador",
+       "La compensación es del 3%"
+      ],
+      "explanation": "SB 1968 exige la declaración destacada de que es negociable."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 0,
+     "source": "TREC, What Changes in 2026 About Buyer/Tenant Representation in Texas",
+     "en": {
+      "prompt": "A buyer agreement lists services, a termination date, exclusivity, representation and compensation, but not how the compensation is determined. Does it meet the rule?",
+      "options": [
+       "No, it must state how compensation is determined",
+       "Yes, that detail is optional",
+       "Yes, if the buyer initials it",
+       "Only for exclusive agreements"
+      ],
+      "explanation": "The agreement must state the amount or rate and how it is determined."
+     },
+     "es": {
+      "prompt": "Un acuerdo con el comprador indica servicios, fecha de terminación, exclusividad, representación y compensación, pero no cómo se determina la compensación. ¿Cumple la regla?",
+      "options": [
+       "No, debe indicar cómo se determina la compensación",
+       "Sí, ese detalle es opcional",
+       "Sí, si el comprador pone sus iniciales",
+       "Solo para acuerdos exclusivos"
+      ],
+      "explanation": "El acuerdo debe indicar el monto o la tasa y cómo se determina."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 2,
+     "source": "TREC, What Changes in 2026 About Buyer/Tenant Representation in Texas",
+     "en": {
+      "prompt": "After SB 1968, an agent helping a buyer see a home listed by another brokerage is",
+      "options": [
+       "a subagent of the seller",
+       "automatically the seller's agent",
+       "either the buyer's representative or not representing the buyer",
+       "an intermediary"
+      ],
+      "explanation": "Subagency was removed; you represent your own client or you don't represent the party."
+     },
+     "es": {
+      "prompt": "Después de SB 1968, un agente que ayuda a un comprador a ver una casa listada por otra correduría es",
+      "options": [
+       "subagente del vendedor",
+       "automáticamente agente del vendedor",
+       "representante del comprador o no representa al comprador",
+       "un intermediario"
+      ],
+      "explanation": "Se eliminó la subagencia; usted representa a su propio cliente o no representa a la parte."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 3,
+     "source": "TREC, What Changes in 2026 About Buyer/Tenant Representation in Texas",
+     "en": {
+      "prompt": "An outside agent hosts an open house for a listing brokerage. What must happen before a buyer views the home?",
+      "options": [
+       "Nothing; open houses are exempt",
+       "The buyer signs the Seller's Disclosure Notice",
+       "The agent discloses the listing price",
+       "The agent gives the IABS and gets a written agreement from the buyer"
+      ],
+      "explanation": "An outside host gives the IABS and gets a written agreement from each buyer before viewing."
+     },
+     "es": {
+      "prompt": "Un agente externo organiza una casa abierta para una correduría de listado. ¿Qué debe pasar antes de que un comprador vea la casa?",
+      "options": [
+       "Nada; las casas abiertas están exentas",
+       "El comprador firma el Aviso de Divulgación del Vendedor",
+       "El agente revela el precio del listado",
+       "El agente entrega el IABS y obtiene un acuerdo por escrito del comprador"
+      ],
+      "explanation": "Un anfitrión externo entrega el IABS y obtiene un acuerdo por escrito de cada comprador antes de la visita."
+     }
+    }
+   ],
+   "flashcards": [
+    {
+     "front": {
+      "en": "Non-representation showing agreement",
+      "es": "Acuerdo de visita sin representación"
+     },
+     "back": {
+      "en": "Non-exclusive, 14 days at most",
+      "es": "No exclusivo, 14 días como máximo"
+     }
+    },
+    {
+     "front": {
+      "en": "Without representation, you may share",
+      "es": "Sin representación, puede compartir"
+     },
+     "back": {
+      "en": "Size, price and terms, not opinions or advice",
+      "es": "Tamaño, precio y condiciones, no opiniones ni consejos"
+     }
+    },
+    {
+     "front": {
+      "en": "Not covered by SB 1968's agreement rule",
+      "es": "No cubiertos por la regla de SB 1968"
+     },
+     "back": {
+      "en": "Commercial buyers and tenants",
+      "es": "Compradores comerciales e inquilinos"
+     }
+    },
+    {
+     "front": {
+      "en": "No showing at all?",
+      "es": "¿Sin ninguna visita?"
+     },
+     "back": {
+      "en": "Sign the agreement before presenting an offer",
+      "es": "Firme el acuerdo antes de presentar una oferta"
+     }
+    },
+    {
+     "front": {
+      "en": "Six things every agreement states",
+      "es": "Seis cosas que dice todo acuerdo"
+     },
+     "back": {
+      "en": "Services, end date, exclusivity, representation, compensation and how set, negotiability",
+      "es": "Servicios, fecha final, exclusividad, representación, compensación y cómo se fija, negociabilidad"
+     }
+    },
+    {
+     "front": {
+      "en": "Subagency in Texas after 2026",
+      "es": "Subagencia en Texas después de 2026"
+     },
+     "back": {
+      "en": "Removed",
+      "es": "Eliminada"
+     }
+    }
+   ]
+  },
+  {
+   "key": "t4-3-deep",
+   "number": "T4.3",
+   "title": {
+    "en": "Deep dive: intermediary step by step",
+    "es": "A fondo: el intermediario paso a paso"
+   },
+   "sections": [
+    {
+     "heading": {
+      "en": "How it starts",
+      "es": "Cómo empieza"
+     },
+     "lines": [
+      {
+       "en": "Ana has represented the Garcias for a month. They now want a home listed by Ben, who works in Ana's brokerage. Their broker, Rosa, already represents the seller through the listing.",
+       "es": "Ana ha representado a los García durante un mes. Ahora quieren una casa listada por Ben, que trabaja en la correduría de Ana. Su bróker, Rosa, ya representa al vendedor por medio del listado."
+      },
+      {
+       "en": "Rosa can act as an intermediary only if both the Garcias and the seller consent in writing. The written consent must say who will pay the broker. Most brokerages get this consent ahead of time in their listing and buyer agreements.",
+       "es": "Rosa puede actuar como intermediaria solo si los García y el vendedor dan su consentimiento por escrito. El consentimiento escrito debe decir quién pagará al bróker. La mayoría de las corredurías obtiene este consentimiento por adelantado en sus acuerdos de listado y de comprador."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Appointments change what agents can say",
+      "es": "Los nombramientos cambian lo que pueden decir los agentes"
+     },
+     "lines": [
+      {
+       "en": "Rosa gives both parties written notice that she appoints Ana to the Garcias and Ben to the seller. From then on, Ana may advise the Garcias on price and strategy, and Ben may advise the seller.",
+       "es": "Rosa les da a ambas partes un aviso por escrito de que nombra a Ana para los García y a Ben para el vendedor. Desde entonces, Ana puede aconsejar a los García sobre precio y estrategia, y Ben puede aconsejar al vendedor."
+      },
+      {
+       "en": "If Rosa doesn't make appointments, no one in the brokerage may give opinions or advice to either party. Rosa herself never advises either side.",
+       "es": "Si Rosa no hace nombramientos, nadie en la correduría puede dar opiniones ni consejos a ninguna de las partes. Rosa misma nunca aconseja a ninguna de las partes."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "What stays private",
+      "es": "Lo que se mantiene en privado"
+     },
+     "lines": [
+      {
+       "en": "Ben learns that the seller has already bought another house and needs to sell fast. Without the seller's written instruction, no one may tell the Garcias that the seller will take less.",
+       "es": "Ben se entera de que el vendedor ya compró otra casa y necesita vender rápido. Sin la instrucción escrita del vendedor, nadie puede decirles a los García que el vendedor aceptará menos."
+      },
+      {
+       "en": "The same is true of the Garcias' top price, and of either party's confidential information. But a known defect, such as a cracked foundation, must still be disclosed.",
+       "es": "Lo mismo aplica al precio máximo de los García y a la información confidencial de cualquiera de las partes. Pero un defecto conocido, como un cimiento agrietado, de todos modos debe divulgarse."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Exam traps to watch",
+      "es": "Trampas del examen"
+     },
+     "lines": [
+      {
+       "en": "Consent is written and names who pays. Appointments are made by written notice to both parties. The broker is never appointed. Confidential doesn't cover known defects.",
+       "es": "El consentimiento es por escrito e indica quién paga. Los nombramientos se hacen con aviso por escrito a ambas partes. El bróker nunca es nombrado. Lo confidencial no cubre defectos conocidos."
+      }
+     ]
+    }
+   ],
+   "checkins": [
+    {
+     "after_line": 3,
+     "prompt": {
+      "en": "Rosa hasn't appointed anyone. May Ana advise the Garcias on what to offer?",
+      "es": "Rosa no ha nombrado a nadie. ¿Puede Ana aconsejar a los García sobre cuánto ofrecer?"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "topic": "state_rules",
+     "correct": 1,
+     "source": "The Real Estate License Act (Tex. Occ. Code ch. 1101) §1101.559",
+     "en": {
+      "prompt": "What must the written consent to act as an intermediary state?",
+      "options": [
+       "The listing price",
+       "Who will pay the broker",
+       "The closing date",
+       "The names of appointed agents"
+      ],
+      "explanation": "The consent must be in writing and state the source of the broker's compensation."
+     },
+     "es": {
+      "prompt": "¿Qué debe indicar el consentimiento escrito para actuar como intermediario?",
+      "options": [
+       "El precio del listado",
+       "Quién pagará al bróker",
+       "La fecha de cierre",
+       "Los nombres de los agentes nombrados"
+      ],
+      "explanation": "El consentimiento debe ser por escrito e indicar de dónde viene la compensación del bróker."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 3,
+     "source": "The Real Estate License Act (Tex. Occ. Code ch. 1101) §1101.560",
+     "en": {
+      "prompt": "How does a broker appoint associates in an intermediary transaction?",
+      "options": [
+       "By a verbal agreement with each agent",
+       "By filing with TREC",
+       "By posting it on the MLS",
+       "By written notice to both parties"
+      ],
+      "explanation": "Appointments require written notice to each party."
+     },
+     "es": {
+      "prompt": "¿Cómo nombra un bróker a sus asociados en una transacción con intermediario?",
+      "options": [
+       "Con un acuerdo verbal con cada agente",
+       "Registrándolo con TREC",
+       "Publicándolo en el MLS",
+       "Con un aviso por escrito a ambas partes"
+      ],
+      "explanation": "Los nombramientos requieren un aviso por escrito a cada parte."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 0,
+     "source": "The Real Estate License Act (Tex. Occ. Code ch. 1101) §1101.561",
+     "en": {
+      "prompt": "In an intermediary transaction with no appointments, who may give the buyer opinions and advice?",
+      "options": [
+       "No one in the brokerage",
+       "The broker",
+       "The agent who found the buyer",
+       "The listing agent"
+      ],
+      "explanation": "Without appointments, no one may give opinions or advice to either party."
+     },
+     "es": {
+      "prompt": "En una transacción con intermediario sin nombramientos, ¿quién puede dar opiniones y consejos al comprador?",
+      "options": [
+       "Nadie en la correduría",
+       "El bróker",
+       "El agente que encontró al comprador",
+       "El agente del listado"
+      ],
+      "explanation": "Sin nombramientos, nadie puede dar opiniones ni consejos a ninguna de las partes."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 2,
+     "source": "The Real Estate License Act (Tex. Occ. Code ch. 1101) §1101.560",
+     "en": {
+      "prompt": "Which may an appointed license holder do?",
+      "options": [
+       "Tell the buyer the seller's lowest price",
+       "Advise both parties",
+       "Give opinions and advice to the party they're appointed to",
+       "Act as the intermediary broker"
+      ],
+      "explanation": "Appointed license holders may advise the party they're appointed to."
+     },
+     "es": {
+      "prompt": "¿Qué puede hacer un titular de licencia nombrado?",
+      "options": [
+       "Decirle al comprador el precio mínimo del vendedor",
+       "Aconsejar a ambas partes",
+       "Dar opiniones y consejos a la parte para la que fue nombrado",
+       "Actuar como bróker intermediario"
+      ],
+      "explanation": "Los titulares de licencia nombrados pueden aconsejar a la parte para la que fueron nombrados."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 1,
+     "source": "The Real Estate License Act (Tex. Occ. Code ch. 1101) §1101.559",
+     "en": {
+      "prompt": "The seller tells the listing agent she must sell fast and will take less. In an intermediary deal, may the agent tell the buyer?",
+      "options": [
+       "Yes, the buyer deserves to know",
+       "Not without the seller's written instruction",
+       "Yes, if the broker approves",
+       "Only after the option period"
+      ],
+      "explanation": "An intermediary may not reveal that the seller will accept less without written instruction."
+     },
+     "es": {
+      "prompt": "La vendedora le dice al agente del listado que debe vender rápido y aceptará menos. En una transacción con intermediario, ¿puede el agente decírselo al comprador?",
+      "options": [
+       "Sí, el comprador merece saberlo",
+       "No sin la instrucción escrita de la vendedora",
+       "Sí, si el bróker lo aprueba",
+       "Solo después del período de opción"
+      ],
+      "explanation": "Un intermediario no puede revelar que el vendedor aceptará menos sin instrucción escrita."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 3,
+     "source": "The Real Estate License Act (Tex. Occ. Code ch. 1101) §1101.559",
+     "en": {
+      "prompt": "In an intermediary deal, the listing agent knows of a cracked foundation. What must happen?",
+      "options": [
+       "Keep it confidential for the seller",
+       "Tell the buyer only if asked",
+       "Wait for the inspection",
+       "Disclose it, as a known defect must be disclosed"
+      ],
+      "explanation": "Confidentiality doesn't cover known defects that must be disclosed."
+     },
+     "es": {
+      "prompt": "En una transacción con intermediario, el agente del listado sabe de un cimiento agrietado. ¿Qué debe pasar?",
+      "options": [
+       "Mantenerlo confidencial para el vendedor",
+       "Decírselo al comprador solo si pregunta",
+       "Esperar la inspección",
+       "Divulgarlo, porque un defecto conocido debe divulgarse"
+      ],
+      "explanation": "La confidencialidad no cubre defectos conocidos que deben divulgarse."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 0,
+     "source": "The Real Estate License Act (Tex. Occ. Code ch. 1101) §1101.560",
+     "en": {
+      "prompt": "Who can never be appointed in an intermediary transaction?",
+      "options": [
+       "The broker acting as intermediary",
+       "A sales agent",
+       "A broker associate",
+       "The agent who took the listing"
+      ],
+      "explanation": "The intermediary broker is never appointed and may not advise either party."
+     },
+     "es": {
+      "prompt": "¿Quién nunca puede ser nombrado en una transacción con intermediario?",
+      "options": [
+       "El bróker que actúa como intermediario",
+       "Un agente de ventas",
+       "Un bróker asociado",
+       "El agente que tomó el listado"
+      ],
+      "explanation": "El bróker intermediario nunca es nombrado y no puede aconsejar a ninguna de las partes."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 2,
+     "source": "The Real Estate License Act (Tex. Occ. Code ch. 1101) §1101.559",
+     "en": {
+      "prompt": "What is the Texas term for one brokerage representing both buyer and seller?",
+      "options": [
+       "Subagency",
+       "Transaction brokerage",
+       "Intermediary",
+       "Single agency"
+      ],
+      "explanation": "On the Texas portion, use intermediary; the national portion calls it dual agency."
+     },
+     "es": {
+      "prompt": "¿Cuál es el término en Texas para una correduría que representa al comprador y al vendedor?",
+      "options": [
+       "Subagencia",
+       "Corretaje de transacción",
+       "Intermediario",
+       "Agencia única"
+      ],
+      "explanation": "En la parte de Texas, use intermediario; la parte nacional lo llama agencia dual."
+     }
+    }
+   ],
+   "flashcards": [
+    {
+     "front": {
+      "en": "Intermediary consent",
+      "es": "Consentimiento del intermediario"
+     },
+     "back": {
+      "en": "Written, from both parties, naming who pays the broker",
+      "es": "Por escrito, de ambas partes, indicando quién paga al bróker"
+     }
+    },
+    {
+     "front": {
+      "en": "Appointments",
+      "es": "Nombramientos"
+     },
+     "back": {
+      "en": "Written notice to both parties; one associate per party",
+      "es": "Aviso por escrito a ambas partes; un asociado por parte"
+     }
+    },
+    {
+     "front": {
+      "en": "No appointments",
+      "es": "Sin nombramientos"
+     },
+     "back": {
+      "en": "No one in the brokerage advises either side",
+      "es": "Nadie en la correduría aconseja a ninguna parte"
+     }
+    },
+    {
+     "front": {
+      "en": "The intermediary broker",
+      "es": "El bróker intermediario"
+     },
+     "back": {
+      "en": "Never appointed; stays neutral",
+      "es": "Nunca es nombrado; se mantiene neutral"
+     }
+    },
+    {
+     "front": {
+      "en": "Kept private unless instructed in writing",
+      "es": "Privado salvo instrucción por escrito"
+     },
+     "back": {
+      "en": "Seller will take less; buyer will pay more; confidential information",
+      "es": "El vendedor acepta menos; el comprador paga más; información confidencial"
+     }
+    },
+    {
+     "front": {
+      "en": "Never kept private",
+      "es": "Nunca se mantiene en privado"
+     },
+     "back": {
+      "en": "Known defects that must be disclosed",
+      "es": "Defectos conocidos que deben divulgarse"
+     }
+    }
+   ]
+  },
+  {
+   "key": "t4-4-deep",
+   "number": "T4.4",
+   "title": {
+    "en": "Deep dive: duties in hard moments, and commission disputes",
+    "es": "A fondo: deberes en momentos difíciles y disputas de comisión"
+   },
+   "sections": [
+    {
+     "heading": {
+      "en": "Duties when it's inconvenient",
+      "es": "Deberes cuando no conviene"
+     },
+     "lines": [
+      {
+       "en": "A seller's agent receives an offer at 10 p.m. on Friday. The seller is at a wedding and told the agent not to call. The agent still must present the offer; she can do it by the quickest way the client agreed to, such as a text or email.",
+       "es": "Una agente del vendedor recibe una oferta a las 10 p.m. del viernes. El vendedor está en una boda y le pidió que no llamara. La agente de todos modos debe presentar la oferta; puede hacerlo por el medio más rápido que acordó el cliente, como un mensaje o un correo."
+      },
+      {
+       "en": "A buyer asks whether a school district boundary is changing. The agent doesn't know. Answering questions doesn't mean guessing: she says she doesn't know and points the buyer to the district.",
+       "es": "Un comprador pregunta si los límites del distrito escolar van a cambiar. La agente no lo sabe. Contestar preguntas no significa adivinar: dice que no sabe y dirige al comprador al distrito."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "The fiduciary duties in practice",
+      "es": "Los deberes fiduciarios en la práctica"
+     },
+     "lines": [
+      {
+       "en": "Obedience means following lawful instructions, never unlawful ones. Loyalty means putting the client's interests first. Disclosure means telling the client what matters to their decision.",
+       "es": "La obediencia significa seguir instrucciones lícitas, nunca ilícitas. La lealtad significa poner primero los intereses del cliente. La divulgación significa decirle al cliente lo que importa para su decisión."
+      },
+      {
+       "en": "Confidentiality protects the client's private information, even after the deal ends. Accounting means handling the client's money properly. Reasonable care means acting with the skill expected of a license holder.",
+       "es": "La confidencialidad protege la información privada del cliente, incluso después de terminar el negocio. La rendición de cuentas significa manejar bien el dinero del cliente. El cuidado razonable significa actuar con la habilidad que se espera de un titular de licencia."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "When the commission is disputed",
+      "es": "Cuando se disputa la comisión"
+     },
+     "lines": [
+      {
+       "en": "A broker says a seller agreed over the phone to pay 3 percent. The seller refuses after closing. Without a written agreement signed by the seller, the broker can't sue for that commission in Texas.",
+       "es": "Un bróker dice que un vendedor aceptó por teléfono pagar el 3 por ciento. El vendedor se niega después del cierre. Sin un acuerdo escrito firmado por el vendedor, el bróker no puede demandar esa comisión en Texas."
+      },
+      {
+       "en": "A sales agent who closed the deal can't sue the client either. Agents are paid through their sponsoring broker, and the broker is the one with the claim.",
+       "es": "Un agente de ventas que cerró el negocio tampoco puede demandar al cliente. Los agentes reciben su pago por medio de su bróker patrocinador, y el reclamo es del bróker."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Exam traps to watch",
+      "es": "Trampas del examen"
+     },
+     "lines": [
+      {
+       "en": "All offers are presented, including low ones. The client decides. A commission claim needs a signed writing and a license when the work was done.",
+       "es": "Todas las ofertas se presentan, incluidas las bajas. El cliente decide. Un reclamo de comisión necesita un escrito firmado y licencia cuando se hizo el trabajo."
+      }
+     ]
+    }
+   ],
+   "checkins": [
+    {
+     "after_line": 1,
+     "prompt": {
+      "en": "The agent doesn't know the answer to a buyer's question. What should she do?",
+      "es": "La agente no sabe la respuesta a la pregunta de un comprador. ¿Qué debe hacer?"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "topic": "state_rules",
+     "correct": 2,
+     "source": "The Real Estate License Act (Tex. Occ. Code ch. 1101) §1101.557",
+     "en": {
+      "prompt": "A seller asked not to be called during a wedding. An offer arrives. What must the agent do?",
+      "options": [
+       "Wait until Monday",
+       "Reject it for the seller",
+       "Present it, using a way the seller agreed to",
+       "Give it to the broker to decide"
+      ],
+      "explanation": "A broker must present any offer to the client."
+     },
+     "es": {
+      "prompt": "Un vendedor pidió que no lo llamaran durante una boda. Llega una oferta. ¿Qué debe hacer la agente?",
+      "options": [
+       "Esperar hasta el lunes",
+       "Rechazarla por el vendedor",
+       "Presentarla, por un medio que acordó el vendedor",
+       "Dársela al bróker para que decida"
+      ],
+      "explanation": "El bróker debe presentar cualquier oferta al cliente."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 0,
+     "source": "The Real Estate License Act (Tex. Occ. Code ch. 1101) §1101.557",
+     "en": {
+      "prompt": "Which is one of the minimum duties in the License Act?",
+      "options": [
+       "Answer the client's questions",
+       "Promise a sale within 90 days",
+       "Reduce the commission on request",
+       "Recommend a lender"
+      ],
+      "explanation": "The minimum duties include answering questions and presenting offers."
+     },
+     "es": {
+      "prompt": "¿Cuál es uno de los deberes mínimos de la Ley de Licencias?",
+      "options": [
+       "Contestar las preguntas del cliente",
+       "Prometer una venta en 90 días",
+       "Reducir la comisión si se la piden",
+       "Recomendar un prestamista"
+      ],
+      "explanation": "Los deberes mínimos incluyen contestar preguntas y presentar ofertas."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 3,
+     "source": "The Real Estate License Act (Tex. Occ. Code ch. 1101) §1101.806",
+     "en": {
+      "prompt": "A broker had only an oral agreement for a 3% commission. Can the broker sue for it in Texas?",
+      "options": [
+       "Yes, if there was a witness",
+       "Yes, within one year",
+       "Only if the sale closed",
+       "No, a signed written agreement is required"
+      ],
+      "explanation": "A commission suit needs a written agreement signed by the person charged."
+     },
+     "es": {
+      "prompt": "Un bróker solo tenía un acuerdo verbal para una comisión del 3%. ¿Puede demandarla en Texas?",
+      "options": [
+       "Sí, si hubo un testigo",
+       "Sí, dentro de un año",
+       "Solo si se cerró la venta",
+       "No, se requiere un acuerdo escrito y firmado"
+      ],
+      "explanation": "Una demanda de comisión necesita un acuerdo escrito firmado por quien debe pagar."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 1,
+     "source": "The Real Estate License Act (Tex. Occ. Code ch. 1101) §1101.651",
+     "en": {
+      "prompt": "Who may a sales agent receive a commission from?",
+      "options": [
+       "Directly from the seller",
+       "Only their sponsoring broker",
+       "The other broker",
+       "The title company"
+      ],
+      "explanation": "Sales agents are paid only through their sponsoring broker."
+     },
+     "es": {
+      "prompt": "¿De quién puede recibir una comisión un agente de ventas?",
+      "options": [
+       "Directamente del vendedor",
+       "Solo de su bróker patrocinador",
+       "Del otro bróker",
+       "De la compañía de título"
+      ],
+      "explanation": "Los agentes de ventas reciben pago solo por medio de su bróker patrocinador."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 2,
+     "source": "Pearson VUE national outline, Agency",
+     "en": {
+      "prompt": "A client tells the agent to hide a known roof leak from buyers. Which duty settles this?",
+      "options": [
+       "Loyalty requires it",
+       "Confidentiality requires it",
+       "Obedience covers only lawful instructions",
+       "Accounting requires it"
+      ],
+      "explanation": "An agent follows lawful instructions only; hiding a known defect isn't lawful."
+     },
+     "es": {
+      "prompt": "Un cliente le pide a la agente que oculte una gotera conocida a los compradores. ¿Qué deber resuelve esto?",
+      "options": [
+       "La lealtad lo exige",
+       "La confidencialidad lo exige",
+       "La obediencia cubre solo instrucciones lícitas",
+       "La rendición de cuentas lo exige"
+      ],
+      "explanation": "Un agente sigue solo instrucciones lícitas; ocultar un defecto conocido no es lícito."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 0,
+     "source": "Pearson VUE national outline, Agency",
+     "en": {
+      "prompt": "When does the duty of confidentiality end?",
+      "options": [
+       "It continues after the transaction ends",
+       "At closing",
+       "When the listing expires",
+       "After one year"
+      ],
+      "explanation": "Confidential information stays protected after the relationship ends."
+     },
+     "es": {
+      "prompt": "¿Cuándo termina el deber de confidencialidad?",
+      "options": [
+       "Continúa después de terminar la transacción",
+       "Al cierre",
+       "Cuando vence el listado",
+       "Después de un año"
+      ],
+      "explanation": "La información confidencial sigue protegida después de terminar la relación."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 3,
+     "source": "The Real Estate License Act (Tex. Occ. Code ch. 1101) §1101.806",
+     "en": {
+      "prompt": "To collect a commission in court, the broker must also have been",
+      "options": [
+       "a REALTOR®",
+       "a member of the MLS",
+       "licensed for five years",
+       "licensed when the work was done"
+      ],
+      "explanation": "The broker must have held a license when the brokerage work was performed."
+     },
+     "es": {
+      "prompt": "Para cobrar una comisión ante un tribunal, el bróker también debe haber",
+      "options": [
+       "sido REALTOR®",
+       "sido miembro del MLS",
+       "tenido licencia por cinco años",
+       "tenido licencia cuando hizo el trabajo"
+      ],
+      "explanation": "El bróker debía tener licencia cuando hizo el trabajo de corretaje."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 1,
+     "source": "The Real Estate License Act (Tex. Occ. Code ch. 1101) §1101.555",
+     "en": {
+      "prompt": "What written advice must a license holder give the buyer when a sale is made?",
+      "options": [
+       "To hire a home inspector",
+       "To have the abstract examined by an attorney or get a title insurance policy",
+       "To buy a home warranty",
+       "To use the seller's lender"
+      ],
+      "explanation": "The License Act requires the title notice; TREC contracts include it."
+     },
+     "es": {
+      "prompt": "¿Qué consejo por escrito debe dar un titular de licencia al comprador cuando se hace una venta?",
+      "options": [
+       "Contratar a un inspector",
+       "Hacer revisar el resumen de título por un abogado u obtener una póliza de seguro de título",
+       "Comprar un plan de protección del hogar",
+       "Usar el prestamista del vendedor"
+      ],
+      "explanation": "La Ley de Licencias exige el aviso de título; los contratos de TREC lo incluyen."
+     }
+    }
+   ],
+   "flashcards": [
+    {
+     "front": {
+      "en": "Texas minimum duties",
+      "es": "Deberes mínimos de Texas"
+     },
+     "back": {
+      "en": "Answer questions; present all offers; share material information",
+      "es": "Contestar preguntas; presentar todas las ofertas; compartir información importante"
+     }
+    },
+    {
+     "front": {
+      "en": "Fiduciary duties (OLDCAR)",
+      "es": "Deberes fiduciarios (OLDCAR)"
+     },
+     "back": {
+      "en": "Obedience, loyalty, disclosure, confidentiality, accounting, reasonable care",
+      "es": "Obediencia, lealtad, divulgación, confidencialidad, rendición de cuentas, cuidado razonable"
+     }
+    },
+    {
+     "front": {
+      "en": "Obedience limit",
+      "es": "Límite de la obediencia"
+     },
+     "back": {
+      "en": "Lawful instructions only",
+      "es": "Solo instrucciones lícitas"
+     }
+    },
+    {
+     "front": {
+      "en": "Suing for a commission",
+      "es": "Demandar una comisión"
+     },
+     "back": {
+      "en": "Signed written agreement, and licensed when the work was done",
+      "es": "Acuerdo escrito firmado, y licencia cuando se hizo el trabajo"
+     }
+    },
+    {
+     "front": {
+      "en": "How a sales agent is paid",
+      "es": "Cómo recibe su pago un agente de ventas"
+     },
+     "back": {
+      "en": "Only through the sponsoring broker",
+      "es": "Solo por medio del bróker patrocinador"
+     }
+    },
+    {
+     "front": {
+      "en": "Don't know the answer?",
+      "es": "¿No sabe la respuesta?"
+     },
+     "back": {
+      "en": "Say so, and point to the right source",
+      "es": "Dígalo y dirija a la fuente correcta"
+     }
+    }
+   ]
+  },
+  {
+   "key": "t4-5-deep",
+   "number": "T4.5",
+   "title": {
+    "en": "Deep dive: sponsorship, supervision and what needs a license",
+    "es": "A fondo: patrocinio, supervisión y qué requiere licencia"
+   },
+   "sections": [
+    {
+     "heading": {
+      "en": "When sponsorship ends",
+      "es": "Cuando termina el patrocinio"
+     },
+     "lines": [
+      {
+       "en": "Ana's broker closes her office. Until Ana is sponsored by another broker, she can't do any brokerage work, even for clients she already has.",
+       "es": "La bróker de Ana cierra su oficina. Hasta que Ana tenga el patrocinio de otro bróker, no puede hacer ningún trabajo de corretaje, ni siquiera para los clientes que ya tiene."
+      },
+      {
+       "en": "While she is sponsored, her broker answers for her authorized acts and must supervise her. That is why brokers keep written policies and procedures.",
+       "es": "Mientras tiene patrocinio, su bróker responde por sus actos autorizados y debe supervisarla. Por eso los brókeres mantienen políticas y procedimientos por escrito."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Delegating supervision",
+      "es": "Delegar la supervisión"
+     },
+     "lines": [
+      {
+       "en": "A broker with forty agents can delegate supervision of a team to another license holder, in writing. The delegated supervisor must take the six-hour Broker Responsibility Course as part of their continuing education.",
+       "es": "Un bróker con cuarenta agentes puede delegar por escrito la supervisión de un equipo a otro titular de licencia. El supervisor delegado debe tomar el curso de seis horas de Responsabilidad del Bróker como parte de su educación continua."
+      },
+      {
+       "en": "If a team member breaks the rules, the sponsoring broker is still responsible. Delegation shares the work, not the responsibility.",
+       "es": "Si un miembro del equipo viola las reglas, el bróker patrocinador sigue siendo responsable. Delegar reparte el trabajo, no la responsabilidad."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Does this task need a license?",
+      "es": "¿Esta tarea requiere licencia?"
+     },
+     "lines": [
+      {
+       "en": "Sam, Ana's unlicensed assistant, may schedule showings, order inspections, prepare documents for Ana to review, deliver paperwork and keep files.",
+       "es": "Sam, el asistente sin licencia de Ana, puede programar visitas, pedir inspecciones, preparar documentos para que Ana los revise, entregar papeles y llevar archivos."
+      },
+      {
+       "en": "Sam may not show a home, host an open house, discuss price or terms, or negotiate. If a caller asks whether the seller would take less, Sam takes a message for Ana.",
+       "es": "Sam no puede mostrar una casa, organizar una casa abierta, hablar de precio o condiciones, ni negociar. Si alguien llama para preguntar si el vendedor aceptaría menos, Sam toma el mensaje para Ana."
+      },
+      {
+       "en": "Ana also can't pay Sam a fee for bringing her a buyer. Paying someone without a license for brokerage work is prohibited.",
+       "es": "Ana tampoco puede pagarle a Sam por traerle un comprador. Pagar a alguien sin licencia por trabajo de corretaje está prohibido."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Exam traps to watch",
+      "es": "Trampas del examen"
+     },
+     "lines": [
+      {
+       "en": "No sponsor, no practice. Delegation is written and never ends the broker's responsibility. Assistants do paperwork and scheduling, never showing, negotiating or advising.",
+       "es": "Sin patrocinador, no hay práctica. La delegación es por escrito y nunca termina la responsabilidad del bróker. Los asistentes hacen papeles y citas, nunca muestran, negocian ni aconsejan."
+      }
+     ]
+    }
+   ],
+   "checkins": [
+    {
+     "after_line": 5,
+     "prompt": {
+      "en": "A caller asks Sam whether the seller would take less. What should Sam do?",
+      "es": "Alguien le pregunta a Sam si el vendedor aceptaría menos. ¿Qué debe hacer Sam?"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "topic": "state_rules",
+     "correct": 3,
+     "source": "TREC Rules, 22 TAC ch. 535",
+     "en": {
+      "prompt": "A sales agent's sponsoring broker closes the office. What may the agent do until a new broker sponsors her?",
+      "options": [
+       "Keep working with current clients",
+       "Work under her own name",
+       "Show homes but not negotiate",
+       "No brokerage work"
+      ],
+      "explanation": "A sales agent can act only while sponsored by a licensed broker."
+     },
+     "es": {
+      "prompt": "La bróker patrocinadora de una agente cierra la oficina. ¿Qué puede hacer la agente hasta que otro bróker la patrocine?",
+      "options": [
+       "Seguir trabajando con sus clientes actuales",
+       "Trabajar con su propio nombre",
+       "Mostrar casas pero no negociar",
+       "Ningún trabajo de corretaje"
+      ],
+      "explanation": "Un agente de ventas solo puede actuar mientras tiene el patrocinio de un bróker con licencia."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 1,
+     "source": "The Real Estate License Act (Tex. Occ. Code ch. 1101) §1101.803",
+     "en": {
+      "prompt": "Who is responsible for a sales agent's authorized acts?",
+      "options": [
+       "Only the sales agent",
+       "The sponsoring broker",
+       "TREC",
+       "The local association"
+      ],
+      "explanation": "The sponsoring broker is responsible for the authorized acts of sponsored agents."
+     },
+     "es": {
+      "prompt": "¿Quién es responsable de los actos autorizados de un agente de ventas?",
+      "options": [
+       "Solo el agente de ventas",
+       "El bróker patrocinador",
+       "TREC",
+       "La asociación local"
+      ],
+      "explanation": "El bróker patrocinador es responsable de los actos autorizados de sus agentes patrocinados."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 0,
+     "source": "TREC, renewal education requirements",
+     "en": {
+      "prompt": "A broker delegates supervision in writing to a team leader. What course must the team leader take?",
+      "options": [
+       "The six-hour Broker Responsibility Course",
+       "A 30-hour contracts course",
+       "Legal Update I only",
+       "No course"
+      ],
+      "explanation": "Delegated supervisors take TREC's Broker Responsibility Course as part of CE."
+     },
+     "es": {
+      "prompt": "Un bróker delega por escrito la supervisión a un líder de equipo. ¿Qué curso debe tomar el líder?",
+      "options": [
+       "El curso de seis horas de Responsabilidad del Bróker",
+       "Un curso de contratos de 30 horas",
+       "Solo Actualización Legal I",
+       "Ningún curso"
+      ],
+      "explanation": "Los supervisores delegados toman el curso de Responsabilidad del Bróker de TREC como parte de la educación continua."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 2,
+     "source": "TREC Rules, 22 TAC ch. 535",
+     "en": {
+      "prompt": "After delegating supervision, is the sponsoring broker still responsible for the agents?",
+      "options": [
+       "No, the delegate is now responsible",
+       "Only for agents hired before delegation",
+       "Yes, delegation doesn't end the broker's responsibility",
+       "Only if TREC is notified"
+      ],
+      "explanation": "Delegation shares the work but not the broker's responsibility."
+     },
+     "es": {
+      "prompt": "Después de delegar la supervisión, ¿sigue siendo responsable el bróker patrocinador de sus agentes?",
+      "options": [
+       "No, ahora es responsable el delegado",
+       "Solo de los agentes contratados antes",
+       "Sí, delegar no termina la responsabilidad del bróker",
+       "Solo si se avisa a TREC"
+      ],
+      "explanation": "Delegar reparte el trabajo, pero no la responsabilidad del bróker."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 3,
+     "source": "TREC Rules, 22 TAC ch. 535",
+     "en": {
+      "prompt": "Which task may an unlicensed assistant do?",
+      "options": [
+       "Host an open house",
+       "Tell a caller the seller's bottom price",
+       "Negotiate repairs",
+       "Schedule a showing"
+      ],
+      "explanation": "Scheduling is clerical; showing, negotiating and discussing price need a license."
+     },
+     "es": {
+      "prompt": "¿Qué tarea puede hacer un asistente sin licencia?",
+      "options": [
+       "Organizar una casa abierta",
+       "Decirle a alguien el precio mínimo del vendedor",
+       "Negociar reparaciones",
+       "Programar una visita"
+      ],
+      "explanation": "Programar es trabajo administrativo; mostrar, negociar y hablar de precio requieren licencia."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 1,
+     "source": "The Real Estate License Act (Tex. Occ. Code ch. 1101) §1101.651",
+     "en": {
+      "prompt": "An agent wants to pay her unlicensed assistant $500 for referring a buyer who closed. Is this allowed?",
+      "options": [
+       "Yes, referral fees are always allowed",
+       "No, a license holder may not pay an unlicensed person for brokerage work",
+       "Yes, if the broker agrees",
+       "Yes, if it's under $1,000"
+      ],
+      "explanation": "Paying an unlicensed person for brokerage work is prohibited."
+     },
+     "es": {
+      "prompt": "Una agente quiere pagarle $500 a su asistente sin licencia por referir a un comprador que cerró. ¿Está permitido?",
+      "options": [
+       "Sí, las comisiones por referencia siempre se permiten",
+       "No, un titular de licencia no puede pagar a una persona sin licencia por trabajo de corretaje",
+       "Sí, si el bróker está de acuerdo",
+       "Sí, si es menos de $1,000"
+      ],
+      "explanation": "Pagar a una persona sin licencia por trabajo de corretaje está prohibido."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 0,
+     "source": "TREC Rules, 22 TAC §535.2",
+     "en": {
+      "prompt": "What must a broker keep for supervising sponsored agents?",
+      "options": [
+       "Written policies and procedures",
+       "A monthly report to TREC",
+       "A surety bond for each agent",
+       "Copies of agents' tax returns"
+      ],
+      "explanation": "TREC rules require written supervision policies and procedures."
+     },
+     "es": {
+      "prompt": "¿Qué debe mantener un bróker para supervisar a sus agentes patrocinados?",
+      "options": [
+       "Políticas y procedimientos por escrito",
+       "Un informe mensual a TREC",
+       "Una fianza por cada agente",
+       "Copias de las declaraciones de impuestos de los agentes"
+      ],
+      "explanation": "Las reglas de TREC exigen políticas y procedimientos de supervisión por escrito."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 2,
+     "source": "TREC Rules, 22 TAC ch. 535",
+     "en": {
+      "prompt": "A buyer asks an unlicensed assistant what the seller would accept. What should the assistant do?",
+      "options": [
+       "Give an estimate",
+       "Refer to the MLS history",
+       "Take a message for the licensed agent",
+       "Call the seller directly"
+      ],
+      "explanation": "Discussing price or terms is brokerage; the assistant passes it to the licensed agent."
+     },
+     "es": {
+      "prompt": "Un comprador le pregunta a un asistente sin licencia qué aceptaría el vendedor. ¿Qué debe hacer el asistente?",
+      "options": [
+       "Dar un estimado",
+       "Consultar el historial del MLS",
+       "Tomar el mensaje para el agente con licencia",
+       "Llamar directamente al vendedor"
+      ],
+      "explanation": "Hablar de precio o condiciones es corretaje; el asistente se lo pasa al agente con licencia."
+     }
+    }
+   ],
+   "flashcards": [
+    {
+     "front": {
+      "en": "No sponsor",
+      "es": "Sin patrocinador"
+     },
+     "back": {
+      "en": "No brokerage work at all",
+      "es": "Ningún trabajo de corretaje"
+     }
+    },
+    {
+     "front": {
+      "en": "Broker's responsibility",
+      "es": "Responsabilidad del bróker"
+     },
+     "back": {
+      "en": "Authorized acts of sponsored agents; supervise them",
+      "es": "Actos autorizados de sus agentes; supervisarlos"
+     }
+    },
+    {
+     "front": {
+      "en": "Delegated supervisor",
+      "es": "Supervisor delegado"
+     },
+     "back": {
+      "en": "Written delegation; six-hour Broker Responsibility Course",
+      "es": "Delegación por escrito; curso de seis horas de Responsabilidad del Bróker"
+     }
+    },
+    {
+     "front": {
+      "en": "Unlicensed assistant may",
+      "es": "El asistente sin licencia puede"
+     },
+     "back": {
+      "en": "Schedule, file, prepare and deliver documents",
+      "es": "Programar, archivar, preparar y entregar documentos"
+     }
+    },
+    {
+     "front": {
+      "en": "Unlicensed assistant may not",
+      "es": "El asistente sin licencia no puede"
+     },
+     "back": {
+      "en": "Show, host open houses, discuss price or terms, negotiate",
+      "es": "Mostrar, organizar casas abiertas, hablar de precio o condiciones, negociar"
+     }
+    },
+    {
+     "front": {
+      "en": "Paying an unlicensed person for brokerage",
+      "es": "Pagar a alguien sin licencia por corretaje"
+     },
+     "back": {
+      "en": "Prohibited",
+      "es": "Prohibido"
+     }
+    }
+   ]
+  }
+ ]
+}

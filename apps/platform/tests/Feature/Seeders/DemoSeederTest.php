@@ -22,6 +22,7 @@ use Database\Seeders\Demo\Personas;
 use Database\Seeders\DemoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
+use Inertia\Testing\AssertableInertia as Assert;
 
 uses(RefreshDatabase::class);
 
@@ -152,6 +153,24 @@ it('publishes RealPod\'s Texas exam prep as Nelle reviewed it, leaving T4.2 for 
         ->and((clone $written)->where('review_status', LessonReview::Approved)->count())->toBe(14)
         ->and((clone $written)->where('review_status', '!=', LessonReview::Approved)->pluck('title')->all())->toBe(['T4.2 Written agreements before showing (SB 1968)'])
         ->and(QuizQuestion::query()->whereIn('review_item_id', ReviewItem::query()->whereIn('lesson_id', (clone $written)->select('id'))->select('id'))->count())->toBe(84);
+});
+
+it('publishes the Go Deeper library beside it, every written deep dive included (S23.20)', function () {
+    Storage::fake(config()->string('reos.content.disk'));
+    $this->seed(DatabaseSeeder::class);
+
+    $library = TexasExamPrep::library();
+    $written = Lesson::query()->where('course_id', $library?->id)->whereHas('versions');
+
+    expect($library?->status)->toBe(CourseStatus::Live)
+        ->and((clone $written)->where('review_status', LessonReview::Approved)->count())->toBe(15)
+        ->and(QuizQuestion::query()->whereIn('review_item_id', ReviewItem::query()->whereIn('lesson_id', (clone $written)->select('id'))->select('id'))->count())->toBe(120);
+
+    // Carlos can open every published lesson of both, and sees the Go deeper card.
+    $carlos = User::query()->where('email', DemoContent::EXAM_LEARNER)->sole();
+    $core = Lesson::query()->where('course_id', TexasExamPrep::course()?->id)->where('title', 'like', 'N8.3 %')->sole();
+    $this->actingAs($carlos)->get("/learn/lessons/{$core->id}")->assertOk()
+        ->assertInertia(fn (Assert $page) => $page->component('learn/lesson')->where('companion.kind', 'deeper'));
 });
 
 it('offers Nelle\'s paid 1-on-1 sessions at the agreed prices and hours (S23.19)', function () {

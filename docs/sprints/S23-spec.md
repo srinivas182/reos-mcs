@@ -963,3 +963,46 @@ Nelle Tatum, course lead, approved curriculum v5 on 28 December 2026 (12 units a
 
 ### Journey screens
 No new screens. The course appears in Learn (web and phone) and in Nelle's review queue (screen 44) as any course does.
+
+## S23.20 Go Deeper library for the Texas exam prep
+
+Srini asked for the longer material from curriculum v5 (about 60 hours), kept out of the 16–18 hour plan that Nelle approved, to show Nelle how a learner can use it.
+
+### As built
+- **The library course:** "Texas Exam Prep: Go Deeper Library" (`TexasExamPrep::installLibrary`, installed by the same `reos:content:exam-prep` command). It's RealPod's own course, with the same 14 units as the core course and one deep dive for each of the 42 core lessons. Its hours are the sum of its written lessons, so the number grows as units are written.
+- **Written deep dives:**
+  - The 15 deep dives for N8, T4 and T5 are written in English and Spanish (`database/data/tx_exam_prep/deep/*.json`; generator scripts in `source/deep_*.py`).
+  - Each deep dive covers new ground: worked examples the core lesson doesn't have, the exam's usual traps, and Texas situations.
+  - Each has 8 harder questions (120 in total) and 6 flashcards (90).
+  - The other 27 install as drafts, like the core course.
+  - Deep dives go through the same review and course-lead video pipeline as the core lessons.
+- **Go deeper card:**
+  - On the course player (web journey screen 5), a published core lesson links to its published deep dive ("Go deeper · Open the deep dive").
+  - A deep dive links back to its core lesson ("Part of the Go Deeper library · Back to the lesson").
+  - The card appears only when both lessons are published and the other course is live.
+  - The lessons are matched by lesson number (`TexasExamPrep::companion`).
+- **Placeholders:**
+  - When a unit's script is written after a course was installed, the next install replaces that lesson's draft placeholder. This applies to both courses.
+  - Before this change, a core placeholder would have kept a newly written script out.
+- **Demo:** the demo installs the library beside the course, sets it to Live and publishes every written deep dive. Only the core course's T4.2 waits in Nelle's queue. A new demo candidate, Carlos Garcia (`carlos.garcia@realpod.example`, demo password), has test prep unlocked in Texas, so every published lesson of both courses opens for him. Sofia, the candidate persona, keeps her locked lessons for the purchase journey.
+
+### Explained
+- **Why a separate course and not longer lessons:** Nelle asked for one hour a night. The library keeps the core course at 17.5 hours, and a learner opens a deep dive only when a topic needs more time.
+- **Length:** each deep dive's video is about the same length as its core lesson (about 2 minutes at 130 words a minute). The extra study time comes from its 8 questions and 6 flashcards. Scripts can be lengthened unit by unit as Nelle reviews them.
+- **Cost of videos:** 15 deep dives × 2 languages = 30 more course-lead videos, rendered once and then cached.
+
+### Tests
+- `tests/Feature/Content/GoDeeperLibraryTest.php`:
+  - deep dives match the written core lessons one for one, in both languages and clean of the legal-line checks, with 8 questions and 6 cards each;
+  - the library installs once, with 14 units, 42 lessons and 120 questions;
+  - a draft placeholder is replaced when its script is written;
+  - the companion link works both ways, only when published and live;
+  - the learner sees the card on the lesson page;
+  - no card for other courses.
+- `lesson.test.tsx`: the card's link to the deep dive and the link back.
+- `DemoSeederTest`: the library is live with 15 deep dives and 120 questions published.
+- Updated: Learn counts now include the library.
+
+### Journey screens
+- Web journey screen 5 (course player) gets the Go deeper card, below the player and above Ask the instructor. It follows the screen's existing section style (card, title, one purpose line, one action).
+- No new screens. The library appears in Learn as a course.

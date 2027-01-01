@@ -4886,7 +4886,19 @@
       "page": "Page {{page}}",
       "here": "From your search",
       "empty": "This lesson has no text or files yet.",
-      "noVideo": "Video not added yet. This is the transcript only."
+      "noVideo": "Video not added yet. This is the transcript only.",
+      "companion": {
+        "deeper": {
+          "title": "Go deeper",
+          "body": "Need more time on this topic? The deep dive has new worked examples, common exam traps, 8 harder practice questions and flashcards. It's optional and doesn't change tonight's plan.",
+          "open": "Open the deep dive"
+        },
+        "core": {
+          "title": "Part of the Go Deeper library",
+          "body": "This deep dive goes with {{title}}. When you're done, go back to tonight's plan.",
+          "open": "Back to the lesson"
+        }
+      }
     },
     "noCredit": "Not approved for credit in {{state}} yet",
     "credit": "{{type}} · approval {{number}}",

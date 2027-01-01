@@ -1,5 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
-import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, ExternalLink } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Cue, LessonVideo } from '@/components/lesson-player';
@@ -36,6 +36,14 @@ type Lesson = {
     next: number | null;
 };
 
+/** The Go Deeper library (S23.20): the deep dive for a core lesson, or the core lesson for a deep dive. */
+type Companion = {
+    id: number;
+    title: string;
+    minutes: number | null;
+    kind: 'deeper' | 'core';
+};
+
 const anchor = (value: string) =>
     `h-${value.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 
@@ -51,8 +59,10 @@ export default function LessonPage({
     lesson,
     at,
     player,
+    companion = null,
 }: {
     lesson: Lesson;
+    companion?: Companion | null;
     at: {
         page: number | null;
         seconds: number | null;
@@ -139,6 +149,56 @@ export default function LessonPage({
                         title={lesson.title}
                         videoRef={video}
                     />
+                ) : null}
+
+                {companion ? (
+                    <section
+                        aria-labelledby="companion-title"
+                        className="flex flex-col gap-4 rounded-reos-lg border border-border bg-card p-5 md:flex-row md:items-center md:justify-between"
+                    >
+                        <div className="space-y-1">
+                            <h2
+                                id="companion-title"
+                                className="flex items-center gap-2 font-semibold"
+                            >
+                                <BookOpen
+                                    aria-hidden
+                                    className="size-5 text-primary"
+                                />
+                                {t(
+                                    `learn.lesson.companion.${companion.kind}.title`,
+                                )}
+                            </h2>
+                            <p className="text-body text-muted-foreground">
+                                {t(
+                                    `learn.lesson.companion.${companion.kind}.body`,
+                                    {
+                                        title: companion.title,
+                                    },
+                                )}
+                            </p>
+                        </div>
+                        <Button
+                            variant={
+                                companion.kind === 'deeper'
+                                    ? 'default'
+                                    : 'outline'
+                            }
+                            asChild
+                        >
+                            <Link href={openLesson(companion.id)}>
+                                {companion.kind === 'core' ? (
+                                    <ArrowLeft aria-hidden />
+                                ) : null}
+                                {t(
+                                    `learn.lesson.companion.${companion.kind}.open`,
+                                )}
+                                {companion.kind === 'deeper' ? (
+                                    <ArrowRight aria-hidden />
+                                ) : null}
+                            </Link>
+                        </Button>
+                    </section>
                 ) : null}
 
                 <div

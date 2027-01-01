@@ -4886,7 +4886,19 @@
       "page": "Página {{page}}",
       "here": "Según su búsqueda",
       "empty": "Esta lección todavía no tiene texto ni archivos.",
-      "noVideo": "Aún no se ha agregado el video. Esto es solo la transcripción."
+      "noVideo": "Aún no se ha agregado el video. Esto es solo la transcripción.",
+      "companion": {
+        "deeper": {
+          "title": "Profundice",
+          "body": "¿Necesita más tiempo con este tema? La lección a fondo tiene nuevos ejemplos resueltos, trampas comunes del examen, 8 preguntas de práctica más difíciles y tarjetas de repaso. Es opcional y no cambia el plan de esta noche.",
+          "open": "Abrir la lección a fondo"
+        },
+        "core": {
+          "title": "Parte de la biblioteca A fondo",
+          "body": "Esta lección a fondo acompaña a {{title}}. Cuando termine, vuelva al plan de esta noche.",
+          "open": "Volver a la lección"
+        }
+      }
     },
     "noCredit": "Aún no aprobado para créditos en {{state}}",
     "credit": "{{type}} · aprobación {{number}}",
