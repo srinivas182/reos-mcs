@@ -697,7 +697,8 @@
       "voice_id_en": "ID de la voz en inglés",
       "voice_id_es": "ID de la voz en español",
       "course_lead_avatar_id": "ID del avatar de la directora del curso (cursos propios de RealPod)",
-      "course_lead_avatar": "Avatar de la directora del curso (cursos propios de RealPod)"
+      "course_lead_avatar": "Avatar de la directora del curso (cursos propios de RealPod)",
+      "sample_lessons": "Lecciones de muestra: solo estas reciben videos reales, p. ej. N8.1, T4.1 (vacío hace todas)"
     },
     "checks": {
       "test": "Probar conexión",

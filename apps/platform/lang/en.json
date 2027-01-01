@@ -4553,6 +4553,7 @@
     "integrations.fields.project_key": "Project API key",
     "integrations.fields.publishable_key": "Publishable key",
     "integrations.fields.region": "Region",
+    "integrations.fields.sample_lessons": "Sample lessons: only these get real videos, e.g. N8.1, T4.1 (empty makes all)",
     "integrations.fields.secret_access_key": "Secret access key",
     "integrations.fields.secret_key": "Secret key",
     "integrations.fields.server_url": "Server address",

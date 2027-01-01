@@ -25,7 +25,12 @@ final readonly class AvatarVideos
         private CredentialVault $vault,
     ) {}
 
-    public function for(string $vendor): AvatarVideo
+    /**
+     * The vendor's driver. With `lesson` (a lesson title) and a sample list in
+     * the vendor's keys (S23.22), lessons outside the sample get the simulator,
+     * so a course lead can see a few real videos before paying for all.
+     */
+    public function for(string $vendor, ?string $lesson = null): AvatarVideo
     {
         $definition = in_array($vendor, self::VENDORS, true) ? $this->catalogue->find($vendor) : null;
         $mode = $definition === null ? IntegrationMode::Off : $this->hub->status($definition)->effectiveMode();
@@ -41,7 +46,28 @@ final readonly class AvatarVideos
             return new SimulatedAvatarVideo;
         }
 
+        if ($lesson !== null && ! self::inSample($keys['sample_lessons'] ?? '', $lesson)) {
+            return new SimulatedAvatarVideo;
+        }
+
         return $vendor === 'heygen' ? new HeyGenVideo($keys, self::brandCards()) : new SynthesiaVideo($keys, $environment === CredentialEnvironment::Sandbox);
+    }
+
+    /**
+     * Whether a lesson is in the sample: every lesson when the list is empty,
+     * else those whose title starts with one of its numbers ("N8.1, T4.1").
+     */
+    public static function inSample(string $sample, string $lesson): bool
+    {
+        $numbers = array_values(array_filter(array_map(trim(...), preg_split('/[,;\s]+/', $sample) ?: []), static fn (string $n): bool => $n !== ''));
+
+        if ($numbers === []) {
+            return true;
+        }
+
+        $number = strtok($lesson, ' ');
+
+        return in_array(mb_strtoupper((string) $number), array_map(mb_strtoupper(...), $numbers), true);
     }
 
     /**

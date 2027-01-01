@@ -697,7 +697,8 @@
       "voice_id_en": "English voice ID",
       "voice_id_es": "Spanish voice ID",
       "course_lead_avatar_id": "Course lead avatar ID (RealPod's own courses)",
-      "course_lead_avatar": "Course lead avatar (RealPod's own courses)"
+      "course_lead_avatar": "Course lead avatar (RealPod's own courses)",
+      "sample_lessons": "Sample lessons: only these get real videos, e.g. N8.1, T4.1 (empty makes all)"
     },
     "checks": {
       "test": "Test connection",

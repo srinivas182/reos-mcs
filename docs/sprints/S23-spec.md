@@ -1041,9 +1041,14 @@ Srini found two keys forms on HeyGen's page, Test and Live, confusing, because H
   - Saving switches the mode. For Live, the new keys are tested first, as Live requires.
 - **Off and Demo data:** the card says no keys are needed. Two buttons show whether test and live keys are saved, and open either one to edit without changing how it runs, with a Close button.
 - **Plain wording:** "An automatic check comes with this connection's build (sprint 7)" now reads "Keys look complete. RealPod can't test this service automatically yet, so the first real use confirms them."
-- Nothing changes on the server, and saved keys and modes are kept.
+- Saved keys and modes are kept.
+- **Sample lessons (HeyGen):** a new optional field, for example `N8.1, T4.1`, so a course lead sees a few real videos before paying for all.
+  - With a list, only RealPod's own lessons whose numbers are on it get real renders. That includes a deep dive with the same number. Every other lesson uses the simulator and costs nothing.
+  - Emptying the field and resetting makes the rest, and the sample videos come back from the render cache.
+  - The field is stored with the keys, so it survives the nightly reset. School courses are never affected.
 
 ### Tests
+- `TexasExamPrepTest`: with `N8.1, t4.1`, only those two lessons render for real (4 videos) and the other 26 are simulated. Lessons are matched by number and case doesn't matter; N8.10 doesn't match N8.1; an empty list means all.
 - `resources/js/pages/admin/integrations/show.test.tsx`:
   - one form for the current system;
   - the Live tile opens the live keys with "Save and go live" and doesn't switch before saving;
