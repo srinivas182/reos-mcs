@@ -89,6 +89,34 @@
     }
 }
 
+/* The sidebar's menu scrolls smoothly inside itself, with a thin scrollbar in
+   the sidebar's own colours instead of the browser's wide light one (S23.21). */
+[data-sidebar='content'] {
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(
+            in oklab,
+            var(--sidebar-foreground) 22%,
+            transparent
+        )
+        transparent;
+    scrollbar-gutter: stable;
+}
+[data-sidebar='content']:hover,
+[data-sidebar='content']:focus-within {
+    scrollbar-color: color-mix(
+            in oklab,
+            var(--sidebar-foreground) 45%,
+            transparent
+        )
+        transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+    [data-sidebar='content'] {
+        scroll-behavior: smooth;
+    }
+}
+
 /* Printed pages (a CMA, B10.2b) leave out the app's sidebar. */
 @media print {
     [data-slot='sidebar'] {
