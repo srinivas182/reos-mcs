@@ -1,4 +1,3 @@
-import { router } from '@inertiajs/react';
 import { render as baseRender, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ReactElement } from 'react';
@@ -8,6 +7,8 @@ import { i18n } from '@/lib/i18n';
 import IntegrationShow from '@/pages/admin/integrations/show';
 import type { IntegrationDetail, IntegrationMode } from '@/types';
 
+const patch = vi.fn();
+
 vi.mock('@inertiajs/react', async (original) => ({
     ...(await original<typeof import('@inertiajs/react')>()),
     Head: () => null,
@@ -15,7 +16,11 @@ vi.mock('@inertiajs/react', async (original) => ({
         url: '/admin/integrations/heygen/credentials',
         props: { errors: {} },
     }),
-    router: { patch: vi.fn(), post: vi.fn(), delete: vi.fn() },
+    router: {
+        patch: (...args: unknown[]) => patch(...args),
+        post: vi.fn(),
+        delete: vi.fn(),
+    },
 }));
 
 const field = (key: string, secret = false, required = false) => ({
@@ -94,7 +99,7 @@ const page = (integration: IntegrationDetail) => (
 );
 
 describe('integration keys (screen 65, S23.22)', () => {
-    beforeEach(() => vi.mocked(router.patch).mockClear());
+    beforeEach(() => patch.mockClear());
 
     it('shows one keys form: the one for the system it runs on', () => {
         render(page(heygen('sandbox', { sandbox: true, live: false })));
@@ -126,7 +131,7 @@ describe('integration keys (screen 65, S23.22)', () => {
             screen.getByRole('button', { name: 'Save and go live' }),
         ).toBeInTheDocument();
         // Nothing switched yet: the keys come first.
-        expect(router.patch).not.toHaveBeenCalled();
+        expect(patch).not.toHaveBeenCalled();
     });
 
     it('on demo data, needs no keys but lets them be edited without switching', async () => {
@@ -144,7 +149,7 @@ describe('integration keys (screen 65, S23.22)', () => {
         expect(
             screen.getByRole('button', { name: 'Close' }),
         ).toBeInTheDocument();
-        expect(router.patch).not.toHaveBeenCalled();
+        expect(patch).not.toHaveBeenCalled();
     });
 
     it('switches straight away to a mode whose keys are saved', async () => {
@@ -153,7 +158,7 @@ describe('integration keys (screen 65, S23.22)', () => {
 
         await user.click(screen.getByRole('radio', { name: /Test account/ }));
 
-        expect(router.patch).toHaveBeenCalledWith(
+        expect(patch).toHaveBeenCalledWith(
             expect.stringContaining('/admin/integrations/heygen/mode'),
             { mode: 'sandbox' },
             expect.anything(),
