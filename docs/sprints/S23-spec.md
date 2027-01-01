@@ -1153,3 +1153,17 @@ Srini, signed in as HQ, couldn't find the course builder. It wasn't in HQ's menu
 - Web journey screen 43 (course studio): failure message, and "Select all shown" in the outline.
 - Web journey screen 64 (integrations catalogue): All lists platform services.
 - Web journey screen 65 (integration detail): the Course lead voice ID field.
+
+## S23.25 "Making" while videos are sent, and the selection bar on phones
+
+Srini tapped Make videos on his phone. For the minute before the background job reached HeyGen, the lesson read "No script yet". The bottom bar also squeezed "1 lesson selected" into one word per line.
+
+### As built
+- A version whose videos are still being sent (status rendering, no render rows yet) shows **Making**, not "No script yet".
+- The selection bar's summary takes the whole first row on phones. Clear and Make videos go on the second row, with Make videos on the right.
+
+### Tests
+- `CourseStudioTest`: right after Make videos, with the job still queued, the lesson's video state is `making`.
+
+### Journey screens
+- Web journey screen 43 (course studio): the video state label and the floating selection bar. No new screens.

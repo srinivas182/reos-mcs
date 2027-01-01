@@ -243,7 +243,12 @@ final readonly class CourseStudio
         $seconds = is_numeric($seconds) ? (int) $seconds : null;
 
         $state = match (true) {
-            $renders->isEmpty() => $version->status === LessonVersion::FAILED ? 'failed' : 'none',
+            // Videos being sent to the vendor in the background count as being made (S23.25).
+            $renders->isEmpty() => match ($version->status) {
+                LessonVersion::FAILED => 'failed',
+                LessonVersion::RENDERING => 'making',
+                default => 'none',
+            },
             $renders->contains(static fn (LessonRender $r): bool => in_array($r->status, [LessonRender::QUEUED, LessonRender::RENDERING], true)) => 'making',
             $renders->contains(static fn (LessonRender $r): bool => $r->status === LessonRender::FAILED) => 'failed',
             $renders->contains(static fn (LessonRender $r): bool => $r->simulated) => 'placeholder',

@@ -13,6 +13,7 @@ use App\Integrations\CredentialEnvironment;
 use App\Integrations\Credentials\CredentialVault;
 use App\Integrations\IntegrationMode;
 use App\Jobs\DraftLessonVersion;
+use App\Jobs\StartLessonRenders;
 use App\Models\AuditEvent;
 use App\Models\Course;
 use App\Models\IntegrationSetting;
@@ -257,4 +258,15 @@ describe('HQ', function () {
         $candidate = User::factory()->withRole(Role::Candidate, $this->school)->create(['onboarded_at' => now()]);
         $this->actingAs($candidate)->getJson('/search?q=commissions')->assertOk()->assertJsonPath('data.lessons', []);
     });
+});
+
+it('shows a lesson as being made while its videos are still being sent to the vendor (S23.25)', function () {
+    Queue::fake();
+    studioKeys();
+
+    $this->actingAs($this->nelle)->post("/course-builder/{$this->course->id}/videos", ['lessons' => [$this->lesson->id]])->assertSessionHasNoErrors();
+
+    Queue::assertPushed(StartLessonRenders::class);
+    $this->actingAs($this->nelle)->get("/course-builder/{$this->course->id}?lesson={$this->lesson->id}")
+        ->assertInertia(fn (Assert $page) => $page->where('lesson.video.state', 'making'));
 });
