@@ -1018,10 +1018,12 @@ Srini asked for two things: a smoother vertical scroll in the sidebar, and where
   - Scrolling is smooth unless the person has asked for reduced motion.
   - Space is kept for the scrollbar, so the menu doesn't shift when it appears.
   - The changes are in `resources/css/app.css`, on `[data-sidebar='content']`.
+- **HeyGen keys form:** only the API key is required. The stock avatar, the two voice IDs, the engine and the course lead avatar ID are optional. Before this change, the form wouldn't save without the voice IDs, which are used only by the stock presenter; a twin speaks in its own voice. The same applies to Synthesia's avatars.
 - **Integrations search:** searching on the All tab now also finds platform services (HeyGen, Synthesia, Claude on Bedrock and the others), not only the tools people connect. Without a search, All still lists the tools only, as before. Platform services keep their own tab.
 
 ### Tests
 - `resources/js/pages/admin/integrations/index.test.tsx`: searching "heygen" on All finds HeyGen, and All without a search doesn't list it.
+- `TexasExamPrepTest`: HeyGen requires only the API key, and Synthesia's avatars are optional.
 
 ### Journey screens
 - Shell sidebar (every web screen): scrolling only, nothing new on screen.

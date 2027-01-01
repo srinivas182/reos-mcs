@@ -679,8 +679,8 @@ entries:
       accounts: platform
       fields:
         - { key: api_key, secret: true }
-        - { key: stock_avatar }
-        - { key: course_lead_avatar }
+        - { key: stock_avatar, required: false }
+        - { key: course_lead_avatar, required: false }
         - { key: background, default: off_white }
     personal_data: true
     cost: Plan with API access (Creator or Enterprise).
@@ -713,11 +713,13 @@ entries:
       accounts: platform
       fields:
         - { key: api_key, secret: true }
-        - { key: stock_avatar_id }
-        - { key: course_lead_avatar_id }
-        - { key: voice_id_en }
-        - { key: voice_id_es }
-        - { key: engine }
+        # Only the API key is needed: the stock presenter and its voices are for schools' own courses,
+        # the course lead's twin speaks in its own voice, and the engine defaults to HeyGen's (S23.21).
+        - { key: stock_avatar_id, required: false }
+        - { key: course_lead_avatar_id, required: false }
+        - { key: voice_id_en, required: false }
+        - { key: voice_id_es, required: false }
+        - { key: engine, required: false }
     personal_data: true
     cost: About $0.60 to $7.20 per video minute depending on the avatar engine; digital twins about $2 each to create.
     notes: >-
