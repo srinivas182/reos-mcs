@@ -1161,6 +1161,7 @@ Srini tapped Make videos on his phone. For the minute before the background job 
 ### As built
 - A version whose videos are still being sent (status rendering, no render rows yet) shows **Making**, not "No script yet".
 - The selection bar's summary takes the whole first row on phones. Clear and Make videos go on the second row, with Make videos on the right.
+- A vendor's long error message wraps inside its box on a phone instead of running off the screen.
 
 ### Tests
 - `CourseStudioTest`: right after Make videos, with the job still queued, the lesson's video state is `making`.
