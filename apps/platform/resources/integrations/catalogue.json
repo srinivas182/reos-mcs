@@ -892,6 +892,13 @@
             "required": false,
             "kind": "text",
             "default": null
+          },
+          {
+            "key": "sample_lessons",
+            "secret": false,
+            "required": false,
+            "kind": "text",
+            "default": null
           }
         ]
       }

@@ -24,6 +24,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
+use Inertia\Testing\AssertableInertia as Assert;
 
 uses(RefreshDatabase::class);
 
@@ -142,6 +143,27 @@ describe('the course lead\'s branded videos', function () {
         expect(LessonRender::query()->where('external_id', 'vid-plain')->count())->toBe(30);
     });
 
+    it('makes real videos only for the sample lessons until the sample is emptied (S23.22)', function () {
+        heygenKeys(['api_key' => 'hg-test', 'course_lead_avatar_id' => 'nelle_look_1', 'sample_lessons' => 'N8.1, t4.1']);
+        Http::fake(['api.heygen.com/v3/videos' => Http::response(['data' => ['video_id' => 'vid-sample']])]);
+
+        app(TexasExamPrep::class)->install([$this->nelle]);
+
+        $real = LessonRender::query()->where('simulated', false)->with('version.lesson')->get();
+        expect($real)->toHaveCount(4)
+            ->and($real->map(fn (LessonRender $r): string => strtok((string) $r->version?->lesson?->title, ' '))->unique()->sort()->values()->all())->toBe(['N8.1', 'T4.1'])
+            ->and(LessonRender::query()->where('simulated', true)->count())->toBe(26);
+        Http::assertSentCount(4);
+    });
+
+    it('reads a sample list by lesson number, and an empty list as every lesson', function () {
+        expect(AvatarVideos::inSample('', 'N8.3 Commissions and splits'))->toBeTrue()
+            ->and(AvatarVideos::inSample('N8.1, T4.1', 'N8.1 The one method'))->toBeTrue()
+            ->and(AvatarVideos::inSample('N8.1; t4.1', 'T4.1 Deep dive: IABS situations'))->toBeTrue()
+            ->and(AvatarVideos::inSample('N8.1', 'N8.10 Something'))->toBeFalse()
+            ->and(AvatarVideos::inSample('N8.1', 'T4.2 Written agreements'))->toBeFalse();
+    });
+
     it('reuses a finished render of the same script instead of paying for it again', function () {
         heygenKeys(['api_key' => 'hg-test', 'course_lead_avatar_id' => 'nelle_look_1']);
         Http::fake([
@@ -162,6 +184,18 @@ describe('the course lead\'s branded videos', function () {
 
         Http::assertNotSent(fn ($request) => $request->method() === 'POST');
         expect(LessonVersion::query()->where('status', LessonVersion::READY)->count())->toBe(15);
+    });
+});
+
+describe('the course lead\'s question bank', function () {
+    it('lists the exam prep questions for Nelle to review, not for other instructors (S23.22)', function () {
+        app(TexasExamPrep::class)->install([$this->nelle]);
+        $other = User::factory()->withTwoFactor()->withRole(Role::Instructor, Organisation::query()->where('name', 'Texas Realty School')->sole())->create();
+
+        $this->actingAs($this->nelle)->get('/question-bank')->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->where('counts.to_review', 90));
+        $this->actingAs($other)->get('/question-bank')->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->where('counts.to_review', 0));
     });
 });
 

@@ -1028,3 +1028,35 @@ Srini asked for two things: a smoother vertical scroll in the sidebar, and where
 ### Journey screens
 - Shell sidebar (every web screen): scrolling only, nothing new on screen.
 - Web journey screen 64 (integrations catalogue): search behaviour only.
+
+## S23.22 One keys form on each integration
+
+Srini found two keys forms on HeyGen's page, Test and Live, confusing, because HeyGen issues a single key. He asked for one form with the mode switch.
+
+### As built
+- **One card:** "How it runs" (Off, Demo data, Test account, Live) and the keys are in one card on the Credentials tab (screen 65). Only one keys form shows: the one for the system the service runs on.
+- **Choosing a mode that has no keys yet:** clicking Test account or Live before its keys are saved opens that form instead of a greyed-out tile.
+  - The form says what happens next ("Add your live keys and save. RealPod then runs live.").
+  - Its button says so too: "Save and go live" or "Save and use the test account".
+  - Saving switches the mode. For Live, the new keys are tested first, as Live requires.
+- **Off and Demo data:** the card says no keys are needed. Two buttons show whether test and live keys are saved, and open either one to edit without changing how it runs, with a Close button.
+- **Plain wording:** "An automatic check comes with this connection's build (sprint 7)" now reads "Keys look complete. RealPod can't test this service automatically yet, so the first real use confirms them."
+- Saved keys and modes are kept.
+- **Sample lessons (HeyGen):** a new optional field, for example `N8.1, T4.1`, so a course lead sees a few real videos before paying for all.
+  - With a list, only RealPod's own lessons whose numbers are on it get real renders. That includes a deep dive with the same number. Every other lesson uses the simulator and costs nothing.
+  - Emptying the field and resetting makes the rest, and the sample videos come back from the render cache.
+  - The field is stored with the keys, so it survives the nightly reset. School courses are never affected.
+
+- **Question bank for the course lead:** an instructor's question bank now includes RealPod's own courses they review (the exam prep and its library). Nelle sees T4.2's 6 questions to review and the approved ones. Other instructors and school admins don't see them.
+
+### Tests
+- `TexasExamPrepTest`: Nelle's question bank lists the 90 exam prep questions to review, and another instructor's lists none.
+- `TexasExamPrepTest`: with `N8.1, t4.1`, only those two lessons render for real (4 videos) and the other 26 are simulated. Lessons are matched by number and case doesn't matter; N8.10 doesn't match N8.1; an empty list means all.
+- `resources/js/pages/admin/integrations/show.test.tsx`:
+  - one form for the current system;
+  - the Live tile opens the live keys with "Save and go live" and doesn't switch before saving;
+  - Demo data shows the keys' status and opens them without switching;
+  - a mode whose keys are saved switches at once.
+
+### Journey screens
+- Web journey screen 65 (integration detail), Credentials tab: the mode tiles and the keys are merged into one card. The page's title, purpose line and actions are unchanged.

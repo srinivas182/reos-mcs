@@ -311,7 +311,8 @@ final readonly class LessonPipeline
     public function startRenders(LessonVersion $version): void
     {
         $course = $version->lesson->course;
-        $driver = $this->videos->for($version->vendor);
+        // A sample list on the vendor (S23.22) keeps the other lessons on the simulator.
+        $driver = $this->videos->for($version->vendor, $course->organisation_id === null ? $version->lesson->title : null);
         $school = $course->owner;
         $avatar = match (true) {
             // RealPod's own courses (no school) are presented by the course lead's twin (S23.19).

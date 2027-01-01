@@ -178,13 +178,17 @@ final readonly class QuestionBank
     }
 
     /**
-     * The courses a person reviews questions for: all the school's, or those they teach.
+     * The courses a person reviews questions for: all the school's, or those
+     * they teach, including RealPod's own courses they review as course lead
+     * (S23.22; the Texas exam prep and its library).
      *
      * @return list<int>
      */
     public static function courseIds(Organisation $school, ?User $instructor): array
     {
-        return array_values(array_map(static fn (mixed $id): int => is_numeric($id) ? (int) $id : 0, Course::query()->where('organisation_id', $school->id)
+        return array_values(array_map(static fn (mixed $id): int => is_numeric($id) ? (int) $id : 0, Course::query()
+            ->where(static fn ($q) => $q->where('organisation_id', $school->id)
+                ->when($instructor !== null, static fn ($q) => $q->orWhereNull('organisation_id')))
             ->when($instructor !== null, static fn ($q) => $q->whereHas('instructors', static fn ($i) => $i->where('users.id', $instructor?->id)))
             ->pluck('id')->all()));
     }

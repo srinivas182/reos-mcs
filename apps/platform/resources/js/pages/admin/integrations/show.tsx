@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useState } from 'react';
+import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import IntegrationCredentialController from '@/actions/App/Http/Controllers/Admin/IntegrationCredentialController';
@@ -202,11 +203,26 @@ export default function IntegrationShow({
     );
 }
 
+/** The environment whose keys a mode uses; Off and Demo data use none. */
+const environmentOf = (mode: IntegrationMode): CredentialEnvironment | null =>
+    mode === 'sandbox' ? 'sandbox' : mode === 'live' ? 'live' : null;
+
+/**
+ * Keys and mode in one place (S23.22): pick how it runs, and the keys for
+ * that system appear right below. Choosing Test account or Live before its
+ * keys are saved opens their form, and saving switches to it. Keys can be
+ * edited from Off or Demo data without changing how it runs.
+ */
 function CredentialsPanel({ integration }: { integration: IntegrationDetail }) {
     const { t } = useTranslation();
     const environments: CredentialEnvironment[] = integration.has_test_system
         ? ['sandbox', 'live']
         : ['live'];
+    const current = environmentOf(integration.mode);
+    // Keys being added for a mode that isn't available yet, or edited from Off or Demo data.
+    const [editing, setEditing] = useState<CredentialEnvironment | null>(null);
+    const [pending, setPending] = useState<IntegrationMode | null>(null);
+    const shown = integration.needs_keys ? (editing ?? current) : null;
 
     return (
         <div className="space-y-10">
@@ -216,21 +232,109 @@ function CredentialsPanel({ integration }: { integration: IntegrationDetail }) {
                 </AlertDescription>
             </Alert>
 
-            <ModeChooser integration={integration} />
+            <section className="space-y-6 rounded-reos-lg border border-border bg-card p-6">
+                <ModeChooser
+                    integration={integration}
+                    pending={pending}
+                    needsKeys={(mode) => {
+                        const environment = environmentOf(mode);
 
-            {integration.needs_keys ? (
-                environments.map((environment) => (
+                        return (
+                            integration.needs_keys &&
+                            environment !== null &&
+                            environments.includes(environment) &&
+                            !integration.keys[environment]
+                        );
+                    }}
+                    onNeedsKeys={(mode) => {
+                        setPending(mode);
+                        setEditing(environmentOf(mode));
+                    }}
+                    onChanged={() => {
+                        setPending(null);
+                        setEditing(null);
+                    }}
+                />
+
+                {shown !== null ? (
                     <KeysForm
-                        key={environment}
                         integration={integration}
-                        environment={environment}
+                        environment={shown}
+                        pending={pending}
+                        onSaved={() => {
+                            if (pending === 'live') {
+                                // Live needs a check of the new keys first (S19): test, then switch.
+                                router.post(
+                                    storeCheck({
+                                        integration: integration.id,
+                                        environment: 'live',
+                                    }).url,
+                                    {},
+                                    {
+                                        preserveScroll: true,
+                                        onSuccess: () =>
+                                            switchMode(integration, 'live', t),
+                                    },
+                                );
+                            } else if (pending !== null) {
+                                switchMode(integration, pending, t);
+                            }
+                            setPending(null);
+                            setEditing(null);
+                        }}
+                        onClose={
+                            editing !== null && editing !== current
+                                ? () => {
+                                      setPending(null);
+                                      setEditing(null);
+                                  }
+                                : undefined
+                        }
                     />
-                ))
-            ) : integration.auth === 'none' ? (
-                <p className="text-muted-foreground">
-                    {t('integrations.keys.noneNeeded')}
-                </p>
-            ) : null}
+                ) : integration.needs_keys ? (
+                    <div className="space-y-3 border-t border-border pt-6">
+                        <p className="text-muted-foreground">
+                            {t('integrations.keys.noKeysMode', {
+                                mode: t(
+                                    `integrations.mode.${integration.mode}`,
+                                ),
+                            })}
+                        </p>
+                        <div className="flex flex-wrap gap-3">
+                            {environments.map((environment) => (
+                                <Button
+                                    key={environment}
+                                    variant="outline"
+                                    onClick={() => setEditing(environment)}
+                                >
+                                    {environment === 'live'
+                                        ? t('integrations.keys.liveTitle')
+                                        : t('integrations.keys.sandboxTitle')}
+                                    <Badge
+                                        variant={
+                                            integration.keys[environment]
+                                                ? 'secondary'
+                                                : 'outline'
+                                        }
+                                    >
+                                        {integration.keys[environment]
+                                            ? t(
+                                                  'integrations.keys.status.saved',
+                                              )
+                                            : t(
+                                                  'integrations.keys.status.missing',
+                                              )}
+                                    </Badge>
+                                </Button>
+                            ))}
+                        </div>
+                    </div>
+                ) : integration.auth === 'none' ? (
+                    <p className="border-t border-border pt-6 text-muted-foreground">
+                        {t('integrations.keys.noneNeeded')}
+                    </p>
+                ) : null}
+            </section>
 
             {integration.redirect_url ? (
                 <CopyField
@@ -251,6 +355,34 @@ function CredentialsPanel({ integration }: { integration: IntegrationDetail }) {
                 </section>
             ) : null}
         </div>
+    );
+}
+
+/** Changes how the service runs, with an undo when there was a mode before. */
+function switchMode(
+    integration: IntegrationDetail,
+    mode: IntegrationMode,
+    t: TFunction,
+    previous?: IntegrationMode,
+): void {
+    router.patch(
+        updateMode(integration.id).url,
+        { mode },
+        {
+            preserveScroll: true,
+            onSuccess: () => {
+                if (previous === undefined) {
+                    return;
+                }
+
+                undoToast({
+                    message: t('integrations.mode.changed', {
+                        mode: t(`integrations.mode.${mode}`),
+                    }),
+                    onUndo: () => switchMode(integration, previous, t),
+                });
+            },
+        },
     );
 }
 
@@ -697,72 +829,75 @@ function AvailabilityForm({
     );
 }
 
-function ModeChooser({ integration }: { integration: IntegrationDetail }) {
+function ModeChooser({
+    integration,
+    pending,
+    needsKeys,
+    onNeedsKeys,
+    onChanged,
+}: {
+    integration: IntegrationDetail;
+    pending: IntegrationMode | null;
+    needsKeys: (mode: IntegrationMode) => boolean;
+    onNeedsKeys: (mode: IntegrationMode) => void;
+    onChanged: () => void;
+}) {
     const { t } = useTranslation();
     const { errors } = usePage<{ errors: Record<string, string> }>().props;
-
-    const change = (
-        mode: IntegrationMode,
-        previous?: IntegrationMode,
-    ): void => {
-        router.patch(
-            updateMode(integration.id).url,
-            { mode },
-            {
-                preserveScroll: true,
-                onSuccess: () => {
-                    if (previous === undefined) {
-                        return;
-                    }
-
-                    undoToast({
-                        message: t('integrations.mode.changed', {
-                            mode: t(`integrations.mode.${mode}`),
-                        }),
-                        onUndo: () => change(previous),
-                    });
-                },
-            },
-        );
-    };
 
     const options: ChoiceTile<IntegrationMode>[] = integration.modes.map(
         ({ value, available, reason }) => ({
             value,
             label: t(`integrations.mode.${value}`),
-            description: reason
-                ? t(reason)
-                : t(`integrations.mode.${value}Hint`),
+            description:
+                reason && !needsKeys(value)
+                    ? t(reason)
+                    : t(`integrations.mode.${value}Hint`),
             icon: modeIcons[value],
-            // The current mode stays focusable even if its keys changed since.
-            disabled: !available && value !== integration.mode,
+            // The current mode stays focusable even if its keys changed since;
+            // a mode missing only its keys opens their form.
+            disabled:
+                !available && value !== integration.mode && !needsKeys(value),
         }),
     );
 
     return (
-        <section className="space-y-2">
+        <div className="space-y-2">
             <ChoiceTiles
                 label={t('integrations.mode.label')}
-                value={integration.mode}
+                value={pending ?? integration.mode}
                 options={options}
                 onChange={(mode) => {
-                    if (mode !== integration.mode) {
-                        change(mode, integration.mode);
+                    if (needsKeys(mode)) {
+                        onNeedsKeys(mode);
+                    } else if (mode !== integration.mode) {
+                        onChanged();
+                        switchMode(integration, mode, t, integration.mode);
+                    } else {
+                        onChanged();
                     }
                 }}
                 className="[&_[role=radiogroup]]:lg:grid-cols-2"
             />
             <InputError message={errors.mode} />
-        </section>
+        </div>
     );
 }
 
 function KeysForm({
     integration,
     environment,
+    pending,
+    onSaved,
+    onClose,
 }: {
     integration: IntegrationDetail;
     environment: CredentialEnvironment;
+    /** Set when saving these keys switches the service to this mode. */
+    pending: IntegrationMode | null;
+    onSaved: () => void;
+    /** Set when the form was opened only to edit keys. */
+    onClose?: () => void;
 }) {
     const { t } = useTranslation();
     const saved = integration.keys[environment];
@@ -772,7 +907,7 @@ function KeysForm({
     return (
         <section
             aria-labelledby={titleId}
-            className="space-y-6 rounded-reos-lg border border-border bg-card p-6"
+            className="space-y-6 border-t border-border pt-6"
         >
             <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="space-y-1">
@@ -782,9 +917,13 @@ function KeysForm({
                             : t('integrations.keys.sandboxTitle')}
                     </h2>
                     <p className="text-sm text-muted-foreground">
-                        {environment === 'live'
-                            ? t('integrations.keys.liveDescription')
-                            : t('integrations.keys.sandboxDescription')}
+                        {pending !== null
+                            ? t(
+                                  `integrations.keys.then.${pending}` as 'integrations.keys.then.live',
+                              )
+                            : environment === 'live'
+                              ? t('integrations.keys.liveDescription')
+                              : t('integrations.keys.sandboxDescription')}
                     </p>
                 </div>
                 <Badge variant={saved ? 'secondary' : 'outline'}>
@@ -801,9 +940,10 @@ function KeysForm({
                 })}
                 options={{ preserveScroll: true }}
                 resetOnSuccess
-                onSuccess={() =>
-                    toast.success(t('integrations.keys.savedToast'))
-                }
+                onSuccess={() => {
+                    toast.success(t('integrations.keys.savedToast'));
+                    onSaved();
+                }}
                 className="space-y-5"
             >
                 {({ processing, errors }) => (
@@ -843,8 +983,21 @@ function KeysForm({
 
                         <div className="flex flex-wrap gap-3">
                             <Button type="submit" disabled={processing}>
-                                {t('integrations.keys.save')}
+                                {pending !== null
+                                    ? t(
+                                          `integrations.keys.saveAndSwitch.${pending}` as 'integrations.keys.saveAndSwitch.live',
+                                      )
+                                    : t('integrations.keys.save')}
                             </Button>
+                            {onClose ? (
+                                <Button
+                                    type="button"
+                                    variant="ghost"
+                                    onClick={onClose}
+                                >
+                                    {t('integrations.keys.close')}
+                                </Button>
+                            ) : null}
                             {saved ? (
                                 <TestConnection
                                     integration={integration}
