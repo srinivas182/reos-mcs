@@ -10,11 +10,12 @@ namespace App\Content\Ai;
  * up; otherwise the simulator, which builds the lesson from the sources'
  * own sentences so demos and tests need no AI.
  *
- * A brief's passages are numbered from 0; every line, question and
+ * A brief may carry the reviewer's remarks for a new draft (course studio,
+ * S23.23). A brief's passages are numbered from 0; every line, question and
  * flashcard names the passage it comes from.
  *
  * @phpstan-type Passage array{source: string, page: int|null, text: string}
- * @phpstan-type Brief array{title: string, minutes: int, checkin_minutes: int, state: string, passages: list<Passage>}
+ * @phpstan-type Brief array{title: string, minutes: int, checkin_minutes: int, state: string, passages: list<Passage>, remarks?: string}
  * @phpstan-type Draft array{
  *     title: string,
  *     lines: list<array{text: string, source: int}>,

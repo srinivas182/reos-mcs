@@ -147,26 +147,36 @@ final readonly class LessonPipeline
     }
 
     /** Generates a lesson again (a new version; earlier ones are kept). */
-    public function regenerate(Lesson $lesson, int $checkinMinutes, User $actor): LessonVersion
+    public function regenerate(Lesson $lesson, int $checkinMinutes, User $actor, ?string $remarks = null): LessonVersion
     {
         $course = $lesson->course;
-        $school = $course->owner ?? throw ValidationException::withMessages(['lesson' => __('builder.errors.noSchool')]);
+        $school = $course->owner;
+        // RealPod's own courses (no school) need no school credits or avatar consent (S23.23).
+        if ($school === null && $course->organisation_id !== null) {
+            throw ValidationException::withMessages(['lesson' => __('builder.errors.noSchool')]);
+        }
         $settings = $this->builder->settings($course);
-        $this->presenter($course, $school, $settings['presenter'], $settings['vendor']);
+        if ($school !== null) {
+            $this->presenter($course, $school, $settings['presenter'], $settings['vendor']);
+        }
         $last = $lesson->versions()->reorder('version', 'desc')->first() ?? throw ValidationException::withMessages(['lesson' => __('builder.errors.notAi')]);
 
         if (in_array($last->status, [LessonVersion::DRAFTING, LessonVersion::RENDERING], true)) {
             throw ValidationException::withMessages(['lesson' => __('builder.errors.generating')]);
         }
 
-        if ($this->credits->schoolLeft($school) < $this->cost($course, $last->sources)) {
+        if ($school !== null && $this->credits->schoolLeft($school) < $this->cost($course, $last->sources)) {
             throw ValidationException::withMessages(['lesson' => __('builder.errors.credits', ['credits' => $this->cost($course, $last->sources), 'left' => $this->credits->schoolLeft($school)])]);
         }
 
         $version = $this->newVersion($lesson, $last->sources, $settings['presenter'], $settings['vendor'], $actor);
-        $lesson->forceFill(['review_status' => LessonReview::Generating])->save();
-        $this->audit->record('lesson.regenerated', Lessons::AUDIT_SUBJECT, (string) $lesson->id, ['version' => $version->version], $actor, $school->id);
-        DraftLessonVersion::dispatch($version->id, $checkinMinutes);
+        // A published lesson stays with learners until the new draft is approved (S23.23).
+        if ($lesson->review_status !== LessonReview::Approved) {
+            $lesson->forceFill(['review_status' => LessonReview::Generating])->save();
+        }
+        $remarks = $remarks === null ? null : (mb_substr(trim($remarks), 0, 2000) ?: null);
+        $this->audit->record('lesson.regenerated', Lessons::AUDIT_SUBJECT, (string) $lesson->id, ['version' => $version->version, 'remarks' => $remarks !== null], $actor, $school?->id);
+        DraftLessonVersion::dispatch($version->id, $checkinMinutes, $remarks);
 
         return $version;
     }
@@ -182,7 +192,7 @@ final readonly class LessonPipeline
     }
 
     /** Step 2 (queued): the script, its translation, the legal checks and the review items. */
-    public function draft(LessonVersion $version, int $checkinMinutes): void
+    public function draft(LessonVersion $version, int $checkinMinutes, ?string $remarks = null): void
     {
         if ($version->status !== LessonVersion::DRAFTING) {
             return;
@@ -197,6 +207,7 @@ final readonly class LessonPipeline
             $draft = $writer->write([
                 'title' => $lesson->title, 'minutes' => max(1, self::minutes($version->sources)), 'checkin_minutes' => max(1, $checkinMinutes),
                 'state' => 'Texas', 'passages' => $version->sources,
+                ...($remarks !== null ? ['remarks' => $remarks] : []),
             ]);
 
             if ($draft['lines'] === []) {
@@ -284,10 +295,14 @@ final readonly class LessonPipeline
     {
         $lesson = $from->lesson;
         $course = $lesson->course;
-        $school = $course->owner ?? throw ValidationException::withMessages(['lesson' => __('builder.errors.noSchool')]);
-        $credits = $this->cost($course, $from->sources);
+        $school = $course->owner;
+        // RealPod's own courses (no school) pay the video vendor directly: no school credits (S23.23).
+        if ($school === null && $course->organisation_id !== null) {
+            throw ValidationException::withMessages(['lesson' => __('builder.errors.noSchool')]);
+        }
+        $credits = $school === null ? 0 : $this->cost($course, $from->sources);
 
-        if ($this->credits->schoolLeft($school) < $credits) {
+        if ($school !== null && $this->credits->schoolLeft($school) < $credits) {
             throw ValidationException::withMessages(['lesson' => __('builder.errors.credits', ['credits' => $credits, 'left' => $this->credits->schoolLeft($school)])]);
         }
 
@@ -299,20 +314,29 @@ final readonly class LessonPipeline
         }
         $version->forceFill(['lines' => $from->lines, 'flags' => $from->flags, 'reviews' => $reviews, 'review_state' => 'in_review', 'credits' => $credits, 'status' => LessonVersion::RENDERING])->save();
         DB::table('review_items')->where('lesson_version_id', $from->id)->update(['lesson_version_id' => $version->id]);
-        $lesson->forceFill(['review_status' => LessonReview::Generating])->save();
-        $this->credits->chargeSchool($school, $actor, self::FEATURE, 'render', $credits, (string) $version->id);
-        $this->audit->record('lesson.rerendered', Lessons::AUDIT_SUBJECT, (string) $lesson->id, ['version' => $version->version], $actor, $school->id);
+        // A published lesson stays with learners, on its current video, until the new one is approved (S23.23).
+        if ($lesson->review_status !== LessonReview::Approved) {
+            $lesson->forceFill(['review_status' => LessonReview::Generating])->save();
+        }
+        if ($school !== null) {
+            $this->credits->chargeSchool($school, $actor, self::FEATURE, 'render', $credits, (string) $version->id);
+        }
+        $this->audit->record('lesson.rerendered', Lessons::AUDIT_SUBJECT, (string) $lesson->id, ['version' => $version->version], $actor, $school?->id);
         $this->startRenders($version);
 
         return $version;
     }
 
-    /** Step 3: one video per language, at the course's vendor. */
-    public function startRenders(LessonVersion $version): void
+    /**
+     * Step 3: one video per language, at the course's vendor. Without `pay`
+     * (installing RealPod's own courses, S23.23), only videos already made
+     * and cached are real; the rest get a placeholder until someone makes
+     * them from the course studio.
+     */
+    public function startRenders(LessonVersion $version, bool $pay = true): void
     {
         $course = $version->lesson->course;
-        // A sample list on the vendor (S23.22) keeps the other lessons on the simulator.
-        $driver = $this->videos->for($version->vendor, $course->organisation_id === null ? $version->lesson->title : null);
+        $driver = $this->videos->for($version->vendor);
         $school = $course->owner;
         $avatar = match (true) {
             // RealPod's own courses (no school) are presented by the course lead's twin (S23.19).
@@ -334,6 +358,15 @@ final readonly class LessonPipeline
             try {
                 $script = self::script($version, $language);
                 $cached = $driver->simulated() ? null : self::cached($driver->vendor(), $version->presenter, $language, $script);
+
+                if (! $pay && $cached === null && ! $driver->simulated()) {
+                    $placeholder = new SimulatedAvatarVideo;
+                    $render->forceFill(['vendor' => $placeholder->vendor(), 'simulated' => true])->save();
+                    $id = $placeholder->start($avatar, $language, $script, $version->lesson->title.' ('.$language.')', 'reos-render-'.$render->id);
+                    $render->forceFill(['external_id' => $id, 'status' => LessonRender::RENDERING, 'checked_at' => null])->save();
+
+                    continue;
+                }
 
                 // The same script by the same presenter was rendered before (S23.19): reuse it, no vendor call.
                 if ($cached !== null) {
@@ -523,6 +556,12 @@ final readonly class LessonPipeline
 
         if ($renders->every(static fn (LessonRender $r): bool => $r->status === LessonRender::READY)) {
             $version->forceFill(['status' => LessonVersion::READY])->save();
+
+            // A published lesson keeps its current video for learners until this one is approved (S23.23).
+            if ($version->lesson->review_status === LessonReview::Approved) {
+                return;
+            }
+
             $version->lesson->forceFill(['review_status' => LessonReview::InReview])->save();
             // Older versions' videos make way for this one's (the versions themselves are kept).
             LessonMedia::query()->where('lesson_id', $version->lesson_id)->where('kind', MediaKind::Video->value)->whereNotNull('language')

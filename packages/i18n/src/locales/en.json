@@ -136,7 +136,10 @@
       "customers": "Customers",
       "catalogue": "Catalog and website",
       "platform": "Platform",
-      "trust": "Trust and safety"
+      "trust": "Trust and safety",
+      "study": "Study",
+      "support": "Get help",
+      "you": "You"
     },
     "sessionHours": "Session hours and prices",
     "skipToTopBar": "Skip to the top bar and page",
@@ -698,7 +701,7 @@
       "voice_id_es": "Spanish voice ID",
       "course_lead_avatar_id": "Course lead avatar ID (RealPod's own courses)",
       "course_lead_avatar": "Course lead avatar (RealPod's own courses)",
-      "sample_lessons": "Sample lessons: only these get real videos, e.g. N8.1, T4.1 (empty makes all)"
+      "cost_per_minute": "Cost per video minute in US dollars, for estimates"
     },
     "checks": {
       "test": "Test connection",
@@ -2757,7 +2760,8 @@
         "policy_manual.removed": "Policy manual version deleted",
         "team.split_cancelled": "Split sheet canceled",
         "team.split_resent": "Split sheet sent again",
-        "upload.infected": "Deleted an upload that failed the virus scan"
+        "upload.infected": "Deleted an upload that failed the virus scan",
+        "course.outcomes_saved": "Changed the course outcomes"
       }
     }
   },
@@ -4973,6 +4977,22 @@
       "correct": "That's right.",
       "wrong": "Not quite.",
       "noText": "This lesson has no text to read aloud. Watch it on screen instead."
+    },
+    "outline": {
+      "label": "Course outline",
+      "progress": "Course progress",
+      "done": "{{done}} of {{total}} done",
+      "minutes_one": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "completed": "Done",
+      "locked": "Unlocks with the course"
+    },
+    "card": {
+      "continue": "Continue: {{lesson}}",
+      "start": "Start: {{lesson}}",
+      "all_one": "Show {{count}} lesson",
+      "all_other": "Show all {{count}} lessons",
+      "fewer": "Show fewer"
     }
   },
   "billing": {
@@ -14913,5 +14933,268 @@
     "dashboard": "Go to your dashboard",
     "home": "Go to the home page",
     "back": "Go back"
+  },
+  "courseStudio": {
+    "presenter": "the presenter",
+    "languages": {
+      "en": "English",
+      "es": "Spanish"
+    },
+    "status": {
+      "draft": "Draft",
+      "generating": "Being made",
+      "in_review": "To review",
+      "approved": "Published"
+    },
+    "hero": {
+      "meta_one": "{{units}} unit · {{lessons}} lessons · presented by {{presenter}}",
+      "meta_other": "{{units}} units · {{lessons}} lessons · presented by {{presenter}}",
+      "hours": "{{hours}} hours",
+      "published": "Lessons published",
+      "videos": "Videos with {{presenter}}",
+      "toReview": "Waiting for review",
+      "needVideo": "Ready for a video"
+    },
+    "outline": {
+      "label": "Course outline",
+      "search": "Search lessons",
+      "filterLabel": "Show",
+      "filters": {
+        "all": "All",
+        "review": "To review",
+        "video": "Needs video",
+        "published": "Published"
+      },
+      "published": "{{done}}/{{total}} published",
+      "lines": "{{done}}/{{total}} lines approved",
+      "flags_one": "{{count}} legal flag to fix",
+      "flags_other": "{{count}} legal flags to fix",
+      "items_one": "{{count}} item to review",
+      "items_other": "{{count}} items to review",
+      "select": "Select {{lesson}}",
+      "selectUnit": "Select every lesson in {{unit}}",
+      "move": "Move {{lesson}}. Press Space, then the arrow keys."
+    },
+    "overview": {
+      "title": "What needs you",
+      "review": {
+        "title_one": "{{count}} lesson to review",
+        "title_other": "{{count}} lessons to review",
+        "body": "Approve scripts, questions and cards, or approve a new video so learners see it.",
+        "action": "Start reviewing"
+      },
+      "videos": {
+        "title_one": "{{count}} lesson ready for its video",
+        "title_other": "{{count}} lessons ready for their videos",
+        "body": "These lessons have an approved script and still show a placeholder. Select them all, check the cost, and make them in one go.",
+        "action": "Select them",
+        "length": "About {{length}} of video in all, from approved scripts. Select them, check the cost, and make them in one go."
+      },
+      "live": {
+        "title": "{{done}} of {{total}} lessons live",
+        "body": "Learners see a lesson as soon as you publish it. Lessons you're still working on stay hidden."
+      },
+      "units": "Progress by unit"
+    },
+    "build": {
+      "title": "Units and source material",
+      "body": "Add units and lessons, upload a unit's scripts or slides, and let AI draft its lessons for review. Course settings are here too."
+    },
+    "lesson": {
+      "overview": "Course overview",
+      "asLearner": "View as learner",
+      "version_one": "Version {{version}}",
+      "version_other": "Version {{version}} of {{count}}"
+    },
+    "steps": {
+      "script": "Script",
+      "review": "Review",
+      "video": "Video",
+      "published": "Published",
+      "lines_one": "{{count}} line",
+      "lines_other": "{{count}} lines",
+      "reviewed": "All approved",
+      "left_one": "{{count}} left",
+      "left_other": "{{count}} left",
+      "live": "Learners see it",
+      "notYet": "Not yet",
+      "done": "done",
+      "todo": "to do"
+    },
+    "tabs": {
+      "label": "Lesson",
+      "video": "Video",
+      "script": "Script",
+      "quiz": "Quiz and cards"
+    },
+    "video": {
+      "states": {
+        "none": "No script yet",
+        "placeholder": "Placeholder video",
+        "making": "Making the video",
+        "review": "New video to approve",
+        "ready": "Video ready",
+        "failed": "Video failed"
+      },
+      "player": "Lesson video in {{language}}",
+      "language": "Video language",
+      "length": "{{length}}",
+      "remake": "Make video again",
+      "none": "This lesson has no script yet, so there's nothing to record. Write or generate its script first.",
+      "blocked": "Fix the lines with legal flags in the Script tab first.",
+      "notConnected": "The video service isn't connected yet. A super admin adds its key under Integrations.",
+      "placeholder": {
+        "title": "This lesson shows a placeholder, not {{presenter}}",
+        "body": "Make the real video from the approved script: about {{length}} in all, with RealPod's opening and closing cards.",
+        "make": "Make this video"
+      },
+      "making": {
+        "title": "{{presenter}} is recording this lesson",
+        "body": "Videos usually take a few minutes each. This page updates by itself, so you can keep working on other lessons."
+      },
+      "review": {
+        "title": "A new video is ready",
+        "body": "Watch it in both languages. Learners keep seeing the current video until you publish this one.",
+        "publish": "Publish new video"
+      },
+      "ready": {
+        "title": "{{presenter}}'s video is live",
+        "body": "Changed a line or spotted something in the video? Make it again. Learners keep the current video until you publish the new one."
+      },
+      "failed": {
+        "title": "The video couldn't be made",
+        "again": "Try again"
+      }
+    },
+    "cost": {
+      "makeTitle_one": "Make the video for {{count}} lesson?",
+      "makeTitle_other": "Make the videos for {{count}} lessons?",
+      "remakeTitle": "Make {{lesson}} again?",
+      "body": "{{vendor}} records each lesson in every language, with RealPod's opening and closing cards. The videos are kept, so the same script is never paid for twice.",
+      "videos": "Videos",
+      "minutes": "Total length",
+      "estimate": "Estimated cost",
+      "noPrice": "Not set",
+      "setPrice": "To see the cost here, a super admin sets the price per video minute on the HeyGen page under Integrations.",
+      "note": "An estimate from the price per minute set under Integrations. The vendor's own dashboard shows what was charged.",
+      "cancel": "Cancel",
+      "confirm_one": "Make {{count}} video",
+      "confirm_other": "Make {{count}} videos"
+    },
+    "selection": {
+      "label": "Selected lessons",
+      "count_one": "{{count}} lesson selected",
+      "count_other": "{{count}} lessons selected",
+      "summary_one": "{{count}} video to make · about {{length}}",
+      "summary_other": "{{count}} videos to make · about {{length}}",
+      "none": "These lessons already have their video, or need their script fixed first.",
+      "clear": "Clear",
+      "make": "Make videos"
+    },
+    "script": {
+      "approved": "{{done}} of {{total}} lines approved",
+      "progress": "Lines approved",
+      "onlyOpen": "Only lines to review",
+      "approveAll_one": "Approve {{count}} clean line",
+      "approveAll_other": "Approve {{count}} clean lines",
+      "allDone": "Every line is approved."
+    },
+    "quiz": {
+      "questions_one": "{{count}} question",
+      "questions_other": "{{count}} questions",
+      "approveAll_one": "Approve {{count}} question",
+      "approveAll_other": "Approve all {{count}}",
+      "status": {
+        "to_review": "To review",
+        "approved": "Approved",
+        "rejected": "Rejected"
+      },
+      "correct": "(correct answer)",
+      "source": "Source: {{source}}",
+      "approve": "Approve",
+      "edit": "Edit",
+      "reject": "Reject",
+      "rejectTitle": "Reject this question?",
+      "rejectLabel": "Why? The author sees your note.",
+      "emptyTitle": "No questions yet",
+      "empty": "Questions written with this lesson's script show up here."
+    },
+    "footer": {
+      "publish": "Publish lesson",
+      "published": "Published: learners see this lesson.",
+      "ready": "Ready to publish."
+    },
+    "errors": {
+      "notRenderable": "This lesson's script isn't ready to record yet: it has no lines, or a legal flag to fix.",
+      "alreadyMaking": "This lesson's video is already being made.",
+      "nothingToMake": "None of these lessons needs a video right now."
+    },
+    "toasts": {
+      "making": "Making videos for :count lessons. The outline shows each one as it's done.",
+      "remaking": "Making the video again. It shows here when it's ready.",
+      "linesApproved": "Lines approved: :count.",
+      "questionsApproved": "Questions approved: :count.",
+      "outcomesSaved": "Outcomes saved."
+    },
+    "courseTabs": {
+      "label": "Course",
+      "overview": "Overview",
+      "outcomes": "Outcomes",
+      "curriculum": "Curriculum",
+      "materials": "Materials",
+      "settings": "Settings"
+    },
+    "curriculum": {
+      "pickTitle": "Pick a lesson or a unit check",
+      "pick": "Everything in the course is in order on the left. Open a lesson to see its video, script, quiz and flashcards, or a unit check to see the unit's recap quiz."
+    },
+    "settings": {
+      "videoTitle": "Lesson videos",
+      "videoLive": "Videos are made at {{vendor}} with the presenter above.",
+      "price": "Estimates use US${{price}} per video minute, as set under Integrations."
+    },
+    "check": {
+      "title": "Unit check",
+      "summary": "Recap quiz · {{questions}} questions · {{cards}} flashcards",
+      "heading": "Unit check: {{unit}}",
+      "body": "After a unit's lessons, learners take a recap quiz of its questions and review its flashcards. Questions reach learners once they're approved.",
+      "questions": "Questions",
+      "approved": "Approved",
+      "cards": "Flashcards",
+      "byLesson": "By lesson",
+      "allReviewed": "Quiz and cards reviewed",
+      "noQuiz": "No quiz: a hand-written lesson",
+      "openQuiz": "Open quiz"
+    },
+    "remarks": {
+      "title": "Remarks and a new AI draft",
+      "hint": "Rewrite this lesson with your notes",
+      "label": "What should change?",
+      "placeholder": "For example: open with a Texas story, explain the 14-day limit more slowly, add an example with a lease.",
+      "note": "AI writes a new version from the lesson's sources, following your remarks. The current version is kept, and learners keep seeing the published one until you publish the new one.",
+      "go": "Regenerate AI draft"
+    },
+    "outcomes": {
+      "title": "What learners will be able to do",
+      "body": "Short, concrete outcomes. Learners see them on the course page, and they guide what each lesson teaches.",
+      "item": "Outcome {{n}}",
+      "up": "Move outcome {{n}} up",
+      "down": "Move outcome {{n}} down",
+      "remove": "Remove outcome {{n}}",
+      "add": "Add outcome",
+      "save": "Save outcomes",
+      "emptyTitle": "No outcomes yet",
+      "empty": "Add what a learner will be able to do after this course."
+    },
+    "blueprint": {
+      "title": "Exam blueprint",
+      "body": "How the exam's scored questions spread across the units, from the Pearson VUE outlines. Units with more questions get more practice.",
+      "national_one": "National portion · {{count}} scored question",
+      "national_other": "National portion · {{count}} scored questions",
+      "state_one": "Texas portion · {{count}} scored question",
+      "state_other": "Texas portion · {{count}} scored questions",
+      "lessons_one": "{{count}} lesson",
+      "lessons_other": "{{count}} lessons"
+    }
   }
 }

@@ -30,11 +30,14 @@ const router = vi.hoisted(() => ({
     on: vi.fn(() => () => {}),
 }));
 
+// The course studio opens on a tab from the address (S23.23): these tests use Materials, or Settings.
+const address = vi.hoisted(() => ({ url: '/course-builder/10?tab=materials' }));
+
 vi.mock('@inertiajs/react', async (original) => ({
     ...(await original<typeof import('@inertiajs/react')>()),
     Head: () => null,
     router,
-    usePage: () => ({ url: '/course-builder/10', props: { errors: {} } }),
+    usePage: () => ({ url: address.url, props: { errors: {} } }),
 }));
 
 const render = (ui: ReactElement) =>
@@ -53,7 +56,10 @@ const page = () =>
         />,
     );
 
-beforeEach(() => Object.values(router).forEach((fn) => fn.mockClear()));
+beforeEach(() => {
+    address.url = '/course-builder/10?tab=materials';
+    Object.values(router).forEach((fn) => fn.mockClear());
+});
 
 describe('Course builder (screen 43, A7.2)', () => {
     it('shows the module list, its source material, what AI will make and the lessons', () => {
@@ -113,6 +119,7 @@ describe('Course builder (screen 43, A7.2)', () => {
     });
 
     it('sends a seat-time change to the school', async () => {
+        address.url = '/course-builder/10?tab=settings';
         const user = userEvent.setup();
         page();
 
@@ -189,9 +196,10 @@ describe('Course builder (screen 43, A7.2)', () => {
             screen.getByRole('button', { name: 'Generating…' }),
         ).toBeDisabled();
         expect(screen.getByText(/Not enough credits/)).toBeInTheDocument();
-        vi.advanceTimersByTime(15000);
+        // The course studio checks every 10 seconds while lessons are made (S23.23).
+        vi.advanceTimersByTime(10000);
         expect(router.reload).toHaveBeenCalledWith({
-            only: ['module', 'modules'],
+            only: ['outline', 'lesson', 'module', 'modules'],
         });
         vi.useRealTimers();
     });

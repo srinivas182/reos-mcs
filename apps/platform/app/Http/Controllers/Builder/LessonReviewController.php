@@ -6,17 +6,14 @@ namespace App\Http\Controllers\Builder;
 
 use App\Authorization\Role;
 use App\Content\Builder\CourseBuilder;
-use App\Content\MediaKind;
-use App\Content\Review\LegalRule;
 use App\Content\Review\LessonReviews;
+use App\Content\Studio\CourseStudio;
 use App\Http\Controllers\Controller;
 use App\Models\Lesson;
-use App\Models\LessonMedia;
 use App\Models\LessonVersion;
 use App\Models\ReviewItem;
 use App\Models\User;
 use App\Services\Authorization\ActiveRole;
-use App\Services\Content\LessonFiles;
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -57,47 +54,13 @@ final class LessonReviewController extends Controller
         ]);
     }
 
-    public function show(Lesson $lesson, #[CurrentUser] User $user, ActiveRole $roles, CourseBuilder $builder, LessonReviews $reviews): Response
+    public function show(Lesson $lesson, #[CurrentUser] User $user, ActiveRole $roles, CourseBuilder $builder, CourseStudio $studio): Response
     {
         $this->allow($lesson, $user, $roles, $builder);
-        $version = $reviews->latest($lesson);
-        abort_if($version === null, 404);
-        $version->load('renders');
-        $videos = $lesson->media()->where('kind', MediaKind::Video->value)->whereNotNull('language')->where('status', 'ready')->get()->keyBy('id');
-        $flags = collect($version->flags ?? []);
+        $panel = $studio->panel($lesson);
+        abort_if($panel === null, 404);
 
-        return Inertia::render('builder/review', [
-            'lesson' => ['id' => $lesson->id, 'title' => $lesson->title, 'course' => ['id' => $lesson->course_id, 'title' => $lesson->course->title]],
-            'version' => [
-                'id' => $version->id, 'version' => $version->version, 'status' => $version->status, 'review_state' => $version->review_state, 'review_note' => $version->review_note,
-                'vendor' => $version->vendor, 'credits' => $version->credits,
-            ],
-            'versions' => $lesson->versions()->reorder('version', 'desc')->get(['version', 'status', 'review_state', 'created_at'])
-                ->map(static fn (LessonVersion $v): array => ['version' => $v->version, 'status' => $v->status, 'review_state' => $v->review_state, 'created_at' => $v->created_at?->toIso8601String()])->all(),
-            'lines' => array_map(static function (array $line) use ($version, $flags): array {
-                $review = $version->review($line['n']);
-
-                return [
-                    ...$line,
-                    'status' => $review['status'],
-                    'rerecord' => $review['rerecord'],
-                    'suggestion' => $review['suggestion'],
-                    'comments' => $review['comments'],
-                    'flags' => $flags->where('line', $line['n'])->map(static fn (array $f): array => [
-                        'rule' => $f['rule'], 'language' => $f['language'], 'source' => LegalRule::tryFrom($f['rule'])?->source(),
-                    ])->values()->all(),
-                ];
-            }, $version->lines ?? []),
-            'videos' => $version->renders->map(static function ($r) use ($videos): array {
-                $media = $r->lesson_media_id === null ? null : $videos->get($r->lesson_media_id);
-
-                return ['language' => $r->language, 'status' => $r->status, 'simulated' => $r->simulated, 'url' => $media instanceof LessonMedia ? LessonFiles::playableUrl($media, 60) : null];
-            })->values()->all(),
-            'items' => ReviewItem::query()->where('lesson_version_id', $version->id)->whereIn('kind', ['checkin', 'flashcard'])->orderBy('kind')->orderBy('id')->get()
-                ->map(static fn (ReviewItem $i): array => ['id' => $i->id, 'kind' => $i->kind, 'after_line' => $i->after_line, 'status' => $i->status, 'content' => $i->content])->all(),
-            'blockers' => array_map(static fn (array $b): array => ['text' => trans_choice($b['key'], $b['count'], ['count' => $b['count']])], $reviews->blockers($version)),
-            'pending_rerecord' => count($reviews->pendingRerecord($version)),
-        ]);
+        return Inertia::render('builder/review', $panel);
     }
 
     public function line(Request $request, Lesson $lesson, int $line, #[CurrentUser] User $user, ActiveRole $roles, CourseBuilder $builder, LessonReviews $reviews): RedirectResponse
@@ -149,14 +112,14 @@ final class LessonReviewController extends Controller
     {
         $reviews->renderAgain($this->version($lesson, $user, $roles, $builder, $reviews), $user);
 
-        return to_route('builder.show', $lesson->course_id)->with('success', __('review.rendering'));
+        return to_route('builder.show', ['course' => $lesson->course_id, 'lesson' => $lesson->id])->with('success', __('review.rendering'));
     }
 
     public function publish(Lesson $lesson, #[CurrentUser] User $user, ActiveRole $roles, CourseBuilder $builder, LessonReviews $reviews): RedirectResponse
     {
         $reviews->publish($this->version($lesson, $user, $roles, $builder, $reviews), $user);
 
-        return to_route('builder.show', $lesson->course_id)->with('success', __('review.published'));
+        return to_route('builder.show', ['course' => $lesson->course_id, 'lesson' => $lesson->id])->with('success', __('review.published'));
     }
 
     public function sendBack(Request $request, Lesson $lesson, #[CurrentUser] User $user, ActiveRole $roles, CourseBuilder $builder, LessonReviews $reviews): RedirectResponse
@@ -164,7 +127,7 @@ final class LessonReviewController extends Controller
         $version = $this->version($lesson, $user, $roles, $builder, $reviews);
         $reviews->sendBack($version, (string) $request->validate(['note' => ['required', 'string', 'min:5', 'max:2000']])['note'], $user);
 
-        return to_route('builder.show', $lesson->course_id)->with('success', __('review.sentBack'));
+        return to_route('builder.show', ['course' => $lesson->course_id, 'lesson' => $lesson->id])->with('success', __('review.sentBack'));
     }
 
     private function version(Lesson $lesson, User $user, ActiveRole $roles, CourseBuilder $builder, LessonReviews $reviews): LessonVersion

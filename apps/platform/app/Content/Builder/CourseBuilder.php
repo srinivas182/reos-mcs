@@ -264,6 +264,27 @@ final readonly class CourseBuilder
     }
 
     /**
+     * Moves a lesson to a place in its unit (course studio drag and drop, S23.23): 0 is first.
+     */
+    public function moveTo(Lesson $lesson, int $index, User $actor): void
+    {
+        $siblings = Lesson::query()->where('course_id', $lesson->course_id)->where('course_module_id', $lesson->course_module_id)->orderBy('position')->orderBy('id')->get()->values();
+        $order = $siblings->reject(static fn (Lesson $l): bool => $l->id === $lesson->id)->values()->all();
+        array_splice($order, max(0, min($index, count($order))), 0, [$lesson]);
+        // The unit keeps the same positions in the course, handed out in the new order.
+        $positions = $siblings->pluck('position')->map(static fn (mixed $p): int => is_numeric($p) ? (int) $p : 0)->sort()->values()->all();
+
+        DB::transaction(static function () use ($order, $positions): void {
+            $last = 0;
+            foreach ($order as $i => $l) {
+                $last = max($positions[$i] ?? 0, $last + 1);
+                $l->forceFill(['position' => $last])->save();
+            }
+        });
+        $this->audit->record('lesson.moved', Lessons::AUDIT_SUBJECT, (string) $lesson->id, ['to' => $index], $actor, $lesson->course->organisation_id);
+    }
+
+    /**
      * Approves a lesson written by hand (its author's own words). AI lessons
      * are approved line by line in the review (A8.1), not here.
      */

@@ -1314,6 +1314,38 @@ function adminActions(): array
 
             return auditCase($paul, 'POST', "/course-builder/lessons/{$lesson->id}/review/send-back", ['note' => 'Please rework it.'], tenant: $school->id);
         },
+        // Course studio (screen 43, S23.23).
+        'builder.studio.videos' => function () {
+            [$school, , $course, $rachel, $lesson] = auditReviewLesson();
+
+            return auditCase($rachel, 'POST', "/course-builder/{$course->id}/videos", ['lessons' => [$lesson->id]], tenant: $school->id);
+        },
+        'builder.studio.remake' => function () {
+            [$school, , , $rachel, $lesson] = auditReviewLesson();
+
+            return auditCase($rachel, 'POST', "/course-builder/lessons/{$lesson->id}/video", tenant: $school->id);
+        },
+        'builder.studio.approve-all' => function () {
+            [$school, , , $rachel, $lesson] = auditReviewLesson();
+
+            return auditCase($rachel, 'POST', "/course-builder/lessons/{$lesson->id}/review/approve-all", tenant: $school->id);
+        },
+        'builder.studio.approve-questions' => function () {
+            [$school, , , $rachel, $lesson] = auditReviewLesson();
+
+            return auditCase($rachel, 'POST', "/course-builder/lessons/{$lesson->id}/questions/approve-all", tenant: $school->id);
+        },
+        'builder.studio.outcomes' => function () {
+            [$school, , $course, $rachel] = auditBuilder();
+
+            return auditCase($rachel, 'PUT', "/course-builder/{$course->id}/outcomes", ['outcomes' => ['Explain who you represent in Texas.']], tenant: $school->id);
+        },
+        'builder.studio.reorder' => function () {
+            [$school, , $course, $rachel, $module, $lesson] = auditBuilder();
+            Lesson::query()->create(['course_id' => $course->id, 'course_module_id' => $module->id, 'title' => 'The IABS', 'position' => 2, 'body' => 'Give the IABS.', 'review_status' => 'draft']);
+
+            return auditCase($rachel, 'POST', "/course-builder/lessons/{$lesson->id}/reorder", ['index' => 1], tenant: $school->id);
+        },
         'builder.questions.update' => function () {
             [$school, , , $rachel, $lesson] = auditReviewLesson();
             $item = ReviewItem::query()->where('lesson_id', $lesson->id)->where('kind', 'question')->firstOrFail();

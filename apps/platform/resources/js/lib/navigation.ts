@@ -270,8 +270,22 @@ export type RoleNavItem = {
     group?: NavGroup;
 };
 
-/** Groups of the super admin's menu, so the back office reads as a few areas (S22). */
-export type NavGroup = 'customers' | 'catalogue' | 'platform' | 'trust';
+/**
+ * Groups of a long menu: the super admin's back office reads as a few
+ * collapsible areas (S22); a candidate's menu as three labelled sections
+ * that always show (S23.23).
+ */
+export type NavGroup =
+    | 'customers'
+    | 'catalogue'
+    | 'platform'
+    | 'trust'
+    | 'study'
+    | 'support'
+    | 'you';
+
+/** Sections that always show, labelled but never folded away. */
+export const OPEN_GROUPS: NavGroup[] = ['study', 'support', 'you'];
 
 const inGroup = (group: NavGroup, entries: RoleNavItem[]): RoleNavItem[] =>
     entries.map((entry) => ({ ...entry, group }));
@@ -322,38 +336,55 @@ export function roleNavigation(
         : planned('announcements');
 
     const menus: Record<RoleName, RoleNavItem[]> = {
+        // In three labelled sections (S23.23): study, get help, you.
         candidate: [
             home,
             messages,
-            item('courses', BookOpen, learn(), '/learn'),
-            item('studyPlan', CalendarDays, studyPlan(), '/study-plan'),
-            item('practiceAndExams', Target, practice(), '/practice'),
-            item('readiness', Gauge, readiness(), '/readiness'),
-            // Weekly progress report (A9.2e).
-            item('progress', CalendarCheck, progress(), '/practice/progress'),
-            // Ask, the study mate (A10.1).
-            item('ask', MessageCircleQuestion, askIndex(), '/ask'),
-            // Live classes for my courses (A10.2b, L12), with video sessions (flag `video_rooms`).
-            ...(options.sessions
-                ? [item('liveClasses', Video, classesIndex(), '/classes')]
-                : []),
-            // Book an instructor (A10.2a, screen 18).
-            item('instructors', GraduationCap, bookingsIndex(), '/bookings'),
-            // Free posts for study wins (B13.3), checked so nothing advertises services before the license.
-            item(
-                'candidateStudio',
-                PartyPopper,
-                candidateStudio(),
-                '/candidate-studio',
-            ),
-            // The licence journey (A10.3a, screen 16).
-            item(
-                'licenceJourney',
-                Milestone,
-                licenceJourney(),
-                '/licence-journey',
-            ),
-            item('account', Settings, profile(), '/settings'),
+            ...inGroup('study', [
+                item('courses', BookOpen, learn(), '/learn'),
+                item('studyPlan', CalendarDays, studyPlan(), '/study-plan'),
+                item('practiceAndExams', Target, practice(), '/practice'),
+                item('readiness', Gauge, readiness(), '/readiness'),
+                // Weekly progress report (A9.2e).
+                item(
+                    'progress',
+                    CalendarCheck,
+                    progress(),
+                    '/practice/progress',
+                ),
+            ]),
+            ...inGroup('support', [
+                // Ask, the study mate (A10.1).
+                item('ask', MessageCircleQuestion, askIndex(), '/ask'),
+                // Live classes for my courses (A10.2b, L12), with video sessions (flag `video_rooms`).
+                ...(options.sessions
+                    ? [item('liveClasses', Video, classesIndex(), '/classes')]
+                    : []),
+                // Book an instructor (A10.2a, screen 18).
+                item(
+                    'instructors',
+                    GraduationCap,
+                    bookingsIndex(),
+                    '/bookings',
+                ),
+            ]),
+            ...inGroup('you', [
+                // Free posts for study wins (B13.3), checked so nothing advertises services before the license.
+                item(
+                    'candidateStudio',
+                    PartyPopper,
+                    candidateStudio(),
+                    '/candidate-studio',
+                ),
+                // The licence journey (A10.3a, screen 16).
+                item(
+                    'licenceJourney',
+                    Milestone,
+                    licenceJourney(),
+                    '/licence-journey',
+                ),
+                item('account', Settings, profile(), '/settings'),
+            ]),
         ],
         agent: [
             home,

@@ -81,6 +81,7 @@ use App\Http\Controllers\Billing\CheckoutController;
 use App\Http\Controllers\Bookings\BookingsPageController;
 use App\Http\Controllers\BrandLogoController;
 use App\Http\Controllers\Builder\CourseBuilderController;
+use App\Http\Controllers\Builder\CourseStudioController;
 use App\Http\Controllers\Builder\LessonReviewController;
 use App\Http\Controllers\Builder\QuestionBankController;
 use App\Http\Controllers\Builder\StarterBankController;
@@ -1024,6 +1025,13 @@ Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:learning.
         // The starter bank tab (A9.1): school admins approve, retire, restore or edit REOS's Texas starter questions.
         Route::post('question-bank/starter', [StarterBankController::class, 'decide'])->name('starter.decide');
         Route::put('question-bank/starter/{question}', [StarterBankController::class, 'update'])->whereNumber('question')->name('starter.update');
+        // Course studio (S23.23): make videos of chosen lessons, make one again, approve clean lines, drag to reorder.
+        Route::post('course-builder/{course}/videos', [CourseStudioController::class, 'videos'])->whereNumber('course')->middleware('throttle:10,1,studio-videos')->name('studio.videos');
+        Route::post('course-builder/lessons/{lesson}/video', [CourseStudioController::class, 'remake'])->whereNumber('lesson')->middleware('throttle:10,1,studio-videos')->name('studio.remake');
+        Route::post('course-builder/lessons/{lesson}/review/approve-all', [CourseStudioController::class, 'approveAll'])->whereNumber('lesson')->name('studio.approve-all');
+        Route::post('course-builder/lessons/{lesson}/questions/approve-all', [CourseStudioController::class, 'approveQuestions'])->whereNumber('lesson')->name('studio.approve-questions');
+        Route::put('course-builder/{course}/outcomes', [CourseStudioController::class, 'outcomes'])->whereNumber('course')->name('studio.outcomes');
+        Route::post('course-builder/lessons/{lesson}/reorder', [CourseStudioController::class, 'reorder'])->whereNumber('lesson')->name('studio.reorder');
         // AI lessons (A7.3): generate a module, generate a lesson again.
         Route::post('course-builder/modules/{module}/generate', [CourseBuilderController::class, 'generate'])->whereNumber('module')->middleware('throttle:6,1,ai-lessons')->name('modules.generate');
         Route::post('course-builder/lessons/{lesson}/regenerate', [CourseBuilderController::class, 'regenerate'])->whereNumber('lesson')->middleware('throttle:6,1,ai-lessons')->name('lessons.regenerate');

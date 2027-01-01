@@ -1060,3 +1060,54 @@ Srini found two keys forms on HeyGen's page, Test and Live, confusing, because H
 
 ### Journey screens
 - Web journey screen 65 (integration detail), Credentials tab: the mode tiles and the keys are merged into one card. The page's title, purpose line and actions are unchanged.
+
+## S23.23 Course studio and the learner's course
+
+Srini asked for course management that HQ and Nelle find easy and visual, with the course in one place. Its tabs are Overview, Outcomes, Curriculum (chapters, lessons, a quiz and flashcards per topic, a recap after each unit) and Materials. Inside a lesson: remarks, a new AI draft, approve, and make the video. Videos are made from the studio, with the cost shown first, never by the nightly reset. The learner side had to match.
+
+### As built
+- **Course studio (screen 43):** the course builder page is now one workspace with tabs, and the address remembers the tab and the open lesson (`?tab=`, `?lesson=`).
+  - **Overview:** a short summary of the course, with progress, lessons, videos and questions. "What needs you" cards (lines to review, videos to make, questions to approve). Progress by unit with each lesson's video thumbnail.
+  - **Outcomes:** an editable list of what a learner will be able to do, saved and audited (`course.outcomes_saved`). It starts with the exam prep's outcomes. The exam blueprint shows beside it: questions per unit, national and state.
+  - **Curriculum:** the outline on the left. It has search, filters (all, to review, needs video, published), a checkbox per unit and per lesson, drag-and-drop ordering within a unit, and a recap check after each unit. The open lesson is on the right, with four steps (script, video, quiz and cards, publish) and three tabs:
+    - **Script:** lines in both languages. "Only lines to review", approve every clean line in one go, and edit. A remarks box sends the reviewer's notes with a new AI draft, and Claude follows them without adding facts.
+    - **Video:** the next action comes first. A placeholder shows as a placeholder, not as the real video. Make or make again, then publish.
+    - **Quiz and cards:** questions as learners see them, with approve, edit, reject and approve all. Check-ins and flashcards are reviewed here too.
+  - **Materials:** the modules, source material, AI plan and lesson list from before.
+  - **Settings:** builder settings, seat time and the video presenter.
+  - The page refreshes every 10 seconds while videos are being made.
+- **Videos from the studio, cost first:** tick lessons (or a whole unit), then Make videos.
+  - A dialog shows how many videos, how long they run and the estimated cost, from the new **Price per minute** field on HeyGen and Synthesia. Only lessons that still need a video are counted.
+  - "Make again" on one lesson makes only that lesson's video.
+  - A published lesson keeps its current video until the new version is published, then the old video is removed.
+  - Installing or resetting the exam prep no longer pays for renders. The render cache is reused, and anything else gets a free placeholder. The HeyGen "Sample lessons" field from S23.22 is gone.
+  - RealPod's own courses (no school, no credits) can be drafted again and rendered again.
+- **Learner lesson page (screen 5):** the course outline sits beside the player, showing done, current and locked lessons and overall progress. The lesson text folds under the video. The "Go deeper" card's button no longer wraps.
+- **Learn page:** each course is a visual card with its cover, progress, a Continue or Start button to the next lesson, the first five lessons with "Show all", and a link to live classes.
+- **Candidate sidebar:** the menu is in labelled sections: Study, Get help, You.
+
+### Tests
+- `CourseStudioTest` (10 tests):
+  - outline and panel props; only the course's instructors;
+  - making chosen lessons with the cost, and nothing to make;
+  - a published lesson keeps its video until the new one is published;
+  - making once, not twice;
+  - approve all lines and all questions; drag to reorder;
+  - outcomes saved, audited and validated;
+  - remarks reach the new AI draft;
+  - the learner's outline marks the current lesson.
+- `TexasExamPrepTest`: installing pays for nothing (30 placeholder renders). The studio makes the branded videos, and a reinstall reuses the cache.
+- `AdminActionsAuditedTest`: all six new studio routes write an audit row that names the person.
+- `resources/js/components/course-studio/course-studio.test.tsx`:
+  - outline filters and selecting a unit;
+  - the cost dialog, and making only what needs a video;
+  - approving every clean line, and remarks with a new draft;
+  - the placeholder video names the presenter;
+  - the quiz as learners see it; saving outcomes; the learner outline.
+- Stories (`course-studio.stories.tsx`) for the outline, video states, the lesson tabs, the cost dialog, the selection bar, outcomes, the unit recap and the learner outline, each checked with axe.
+
+### Journey screens
+- Web journey screen 43 (course builder) becomes the course studio. It keeps the shell, title, purpose line and actions, with tabs under them.
+- Web journey screen 5 (lesson player): outline aside, text under the video.
+- Web journey screen 4 (Learn): course cards.
+- Shell sidebar for candidates: labelled sections.

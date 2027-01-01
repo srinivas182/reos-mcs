@@ -20,6 +20,7 @@ use App\Models\CourseProgress;
 use App\Models\Lesson;
 use App\Models\LessonMedia;
 use App\Models\LessonProgress;
+use App\Models\LessonVersion;
 use App\Models\User;
 use App\Services\Authorization\ActiveRole;
 use App\Services\Content\LessonFiles;
@@ -119,6 +120,46 @@ final readonly class Learning
             ->all());
     }
 
+    /**
+     * The course around a lesson, for the player's outline (S23.23): each
+     * unit with its lessons in order, which are done, locked and current,
+     * and how far the learner is.
+     *
+     * @return array{course: array{id: int, title: string}, percent: int, units: list<array{id: int|null, title: string|null, lessons: list<array{id: int, title: string, minutes: int|null, done: bool, locked: bool, current: bool}>}>}
+     */
+    public function outline(User $user, Lesson $lesson): array
+    {
+        $course = $lesson->course;
+        $unlocked = $this->entitlements->has($user, Entitlements::courseFeature($course->type), $this->state($user));
+        $lessons = Lesson::query()->learnable()->where('course_id', $course->id)->orderBy('position')->orderBy('id')
+            ->get(['id', 'course_id', 'course_module_id', 'title', 'minutes', 'position']);
+        $done = LessonProgress::query()->where('user_id', $user->id)->whereIn('lesson_id', $lessons->pluck('id'))->whereNotNull('completed_at')->pluck('lesson_id')->all();
+        $first = $lessons->first()?->id;
+        $modules = $course->modules()->orderBy('position')->get(['id', 'title'])->keyBy('id');
+
+        $units = [];
+        foreach ($lessons->groupBy(static fn (Lesson $l): int => $l->course_module_id ?? 0) as $moduleId => $group) {
+            $units[] = [
+                'id' => $moduleId === 0 ? null : (int) $moduleId,
+                'title' => $modules->get($moduleId)?->title,
+                'position' => $moduleId === 0 ? PHP_INT_MAX : ($group->first()->position ?? 0),
+                'lessons' => array_values($group->map(static fn (Lesson $l): array => [
+                    'id' => $l->id, 'title' => $l->title, 'minutes' => $l->minutes,
+                    'done' => in_array($l->id, $done, true),
+                    'locked' => ! $unlocked && $l->id !== $first,
+                    'current' => $l->id === $lesson->id,
+                ])->all()),
+            ];
+        }
+        usort($units, static fn (array $a, array $b): int => $a['position'] <=> $b['position']);
+
+        return [
+            'course' => ['id' => $course->id, 'title' => $course->title],
+            'percent' => $lessons->isEmpty() ? 0 : (int) round(100 * count($done) / $lessons->count()),
+            'units' => array_map(static fn (array $u): array => ['id' => $u['id'], 'title' => $u['title'], 'lessons' => $u['lessons']], $units),
+        ];
+    }
+
     /** The learner's language: Spanish when they chose it, otherwise English. */
     private static function language(User $user): string
     {
@@ -170,7 +211,7 @@ final readonly class Learning
      */
     public function lesson(Lesson $lesson, string $language = 'en'): array
     {
-        $media = $lesson->media()->where('status', MediaStatus::Ready)->get();
+        $media = $this->published($lesson);
         $video = self::pick($media, $language);
         $captions = $media->first(static fn (LessonMedia $m): bool => $m->kind === MediaKind::Captions);
         $vtt = $video?->captions[$language] ?? ($captions !== null ? $captions->transcript : $video?->transcript);
@@ -230,7 +271,23 @@ final readonly class Learning
     /** The learner's video: in their language, else the lesson's first (A7.3). */
     public function videoFor(Lesson $lesson, string $language): ?LessonMedia
     {
-        return self::pick($lesson->media()->where('status', MediaStatus::Ready)->get(), $language);
+        return self::pick($this->published($lesson), $language);
+    }
+
+    /**
+     * The lesson's ready files learners may see: a newer AI video waiting for
+     * review stays out until it's published (S23.23).
+     *
+     * @return Collection<int, LessonMedia>
+     */
+    private function published(Lesson $lesson): Collection
+    {
+        $versions = $lesson->versions()->with('renders')->get();
+        $pending = $versions->contains(static fn (LessonVersion $v): bool => $v->review_state === 'approved')
+            ? $versions->filter(static fn (LessonVersion $v): bool => $v->review_state !== 'approved')->flatMap(static fn (LessonVersion $v) => $v->renders->pluck('lesson_media_id'))->filter()->all()
+            : [];
+
+        return $lesson->media()->where('status', MediaStatus::Ready)->whereNotIn('id', $pending)->get();
     }
 
     /** @param  Collection<int, LessonMedia>  $media */

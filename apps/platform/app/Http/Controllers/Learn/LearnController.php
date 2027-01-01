@@ -74,6 +74,8 @@ final class LearnController extends Controller
             'player' => $seatTime->current($user, $found),
             // The Go Deeper library (S23.20): a core lesson's deep dive, or a deep dive's core lesson.
             'companion' => TexasExamPrep::companion($found),
+            // The course around this lesson, beside the player (S23.23).
+            'outline' => $learning->outline($user, $found),
             'at' => [
                 'page' => isset($at['page']) && is_numeric($at['page']) ? (int) $at['page'] : null,
                 'seconds' => isset($at['t']) && is_numeric($at['t']) ? (int) $at['t'] : null,

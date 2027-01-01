@@ -1,9 +1,18 @@
 import { Head, Link } from '@inertiajs/react';
-import { ArrowLeft, ArrowRight, BookOpen, ExternalLink } from 'lucide-react';
+import {
+    ArrowLeft,
+    ArrowRight,
+    BookOpen,
+    ChevronDown,
+    ExternalLink,
+    FileText,
+} from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Cue, LessonVideo } from '@/components/lesson-player';
 import { LessonPlayer } from '@/components/lesson-player';
+import { CourseOutline } from '@/components/player/course-outline';
+import type { PlayerOutline } from '@/components/player/course-outline';
 import { PageHeader } from '@/components/page-header';
 import { AskInstructor } from '@/components/player/ask-instructor';
 import { CheckinDialog } from '@/components/player/checkin-dialog';
@@ -60,9 +69,11 @@ export default function LessonPage({
     at,
     player,
     companion = null,
+    outline = null,
 }: {
     lesson: Lesson;
     companion?: Companion | null;
+    outline?: PlayerOutline | null;
     at: {
         page: number | null;
         seconds: number | null;
@@ -132,200 +143,229 @@ export default function LessonPage({
                     }
                 />
 
-                <SeatMeter state={seat.state} failed={seat.failed} />
-                {/* Not while they're typing a question: they're plainly here (S23.8, B136). */}
-                <CheckinDialog
-                    checkpoint={asking ? null : seat.state.checkin}
-                    onAnswer={seat.answer}
-                />
+                <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+                    <div className="min-w-0 space-y-6">
+                        <SeatMeter state={seat.state} failed={seat.failed} />
+                        {/* Not while they're typing a question: they're plainly here (S23.8, B136). */}
+                        <CheckinDialog
+                            checkpoint={asking ? null : seat.state.checkin}
+                            onAnswer={seat.answer}
+                        />
 
-                {lesson.video || lesson.transcript.length > 0 ? (
-                    <LessonPlayer
-                        video={lesson.video}
-                        transcript={lesson.transcript}
-                        captions={lesson.captions}
-                        language={i18n.language.startsWith('es') ? 'es' : 'en'}
-                        startAt={at.seconds}
-                        title={lesson.title}
-                        videoRef={video}
-                    />
-                ) : null}
-
-                {companion ? (
-                    <section
-                        aria-labelledby="companion-title"
-                        className="flex flex-col gap-4 rounded-reos-lg border border-border bg-card p-5 md:flex-row md:items-center md:justify-between"
-                    >
-                        <div className="space-y-1">
-                            <h2
-                                id="companion-title"
-                                className="flex items-center gap-2 font-semibold"
-                            >
-                                <BookOpen
-                                    aria-hidden
-                                    className="size-5 text-primary"
-                                />
-                                {t(
-                                    `learn.lesson.companion.${companion.kind}.title`,
-                                )}
-                            </h2>
-                            <p className="text-body text-muted-foreground">
-                                {t(
-                                    `learn.lesson.companion.${companion.kind}.body`,
-                                    {
-                                        title: companion.title,
-                                    },
-                                )}
-                            </p>
-                        </div>
-                        <Button
-                            variant={
-                                companion.kind === 'deeper'
-                                    ? 'default'
-                                    : 'outline'
-                            }
-                            asChild
-                        >
-                            <Link href={openLesson(companion.id)}>
-                                {companion.kind === 'core' ? (
-                                    <ArrowLeft aria-hidden />
-                                ) : null}
-                                {t(
-                                    `learn.lesson.companion.${companion.kind}.open`,
-                                )}
-                                {companion.kind === 'deeper' ? (
-                                    <ArrowRight aria-hidden />
-                                ) : null}
-                            </Link>
-                        </Button>
-                    </section>
-                ) : null}
-
-                <div
-                    onFocusCapture={() => setAsking(true)}
-                    onBlurCapture={(e) => {
-                        if (
-                            !e.currentTarget.contains(
-                                e.relatedTarget as Node | null,
-                            )
-                        ) {
-                            setAsking(false);
-                        }
-                    }}
-                >
-                    <AskInstructor
-                        lessonId={lesson.id}
-                        videoRef={video}
-                        initial={at.ask ?? null}
-                    />
-                </div>
-
-                {lesson.documents.map((document) => (
-                    <section
-                        key={document.id}
-                        className="space-y-3 rounded-reos-lg border border-border bg-card p-5"
-                    >
-                        <div className="flex flex-wrap items-center justify-between gap-3">
-                            <h2 className="font-semibold">
-                                {t(`content.kinds.${document.kind}`)}
-                            </h2>
-                            <Button variant="outline" asChild>
-                                <a
-                                    href={`${document.url}${target?.id === document.id && at.page !== null ? `#page=${at.page}` : ''}`}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                >
-                                    <ExternalLink aria-hidden />
-                                    {t('learn.lesson.open', {
-                                        name: document.name,
-                                    })}
-                                </a>
-                            </Button>
-                        </div>
-                        <ol className="grid gap-3 md:grid-cols-2">
-                            {document.pages.map((page) => {
-                                const here =
-                                    target?.id === document.id &&
-                                    page.page === at.page;
-
-                                return (
-                                    <li
-                                        key={page.page}
-                                        id={`page-${document.id}-${page.page}`}
-                                        className={cn(
-                                            'space-y-1 rounded-reos-md border p-4',
-                                            here
-                                                ? 'border-primary bg-accent'
-                                                : 'border-border',
-                                        )}
-                                    >
-                                        <p className="text-sm font-semibold text-muted-foreground">
-                                            {t('learn.lesson.page', {
-                                                page: page.page,
-                                            })}
-                                            {here
-                                                ? ` · ${t('learn.lesson.here')}`
-                                                : ''}
-                                        </p>
-                                        <p className="text-body whitespace-pre-line">
-                                            {page.text}
-                                        </p>
-                                    </li>
-                                );
-                            })}
-                        </ol>
-                    </section>
-                ))}
-
-                {lesson.sections.length > 0 ? (
-                    <section className="space-y-4 rounded-reos-lg border border-border bg-card p-5">
-                        <h2 className="font-semibold">
-                            {t('learn.lesson.text')}
-                        </h2>
-                        {lesson.sections.map((section, i) => (
-                            <div
-                                key={i}
-                                id={
-                                    section.heading !== null
-                                        ? anchor(section.heading)
-                                        : undefined
+                        {lesson.video || lesson.transcript.length > 0 ? (
+                            <LessonPlayer
+                                video={lesson.video}
+                                transcript={lesson.transcript}
+                                captions={lesson.captions}
+                                language={
+                                    i18n.language.startsWith('es') ? 'es' : 'en'
                                 }
-                                className={cn(
-                                    'space-y-2 rounded-reos-md p-2',
-                                    section.heading !== null &&
-                                        section.heading === at.heading
-                                        ? 'bg-accent'
-                                        : undefined,
-                                )}
-                            >
-                                {section.heading !== null ? (
-                                    <h3 className="text-lg font-semibold">
-                                        {section.heading}
-                                    </h3>
-                                ) : null}
-                                {section.text
-                                    .split(/\n\s*\n/)
-                                    .map((paragraph, j) => (
-                                        <p
-                                            key={j}
-                                            className="text-body whitespace-pre-line"
-                                        >
-                                            {paragraph}
-                                        </p>
-                                    ))}
-                            </div>
-                        ))}
-                    </section>
-                ) : null}
+                                startAt={at.seconds}
+                                title={lesson.title}
+                                videoRef={video}
+                            />
+                        ) : null}
 
-                {!lesson.video &&
-                lesson.transcript.length === 0 &&
-                lesson.documents.length === 0 &&
-                lesson.sections.length === 0 ? (
-                    <p className="text-body text-muted-foreground">
-                        {t('learn.lesson.empty')}
-                    </p>
-                ) : null}
+                        {companion ? (
+                            <section
+                                aria-labelledby="companion-title"
+                                className="flex flex-col gap-4 rounded-reos-lg border border-border bg-card p-5 xl:flex-row xl:items-center xl:justify-between"
+                            >
+                                <div className="space-y-1">
+                                    <h2
+                                        id="companion-title"
+                                        className="flex items-center gap-2 font-semibold"
+                                    >
+                                        <BookOpen
+                                            aria-hidden
+                                            className="size-5 text-primary"
+                                        />
+                                        {t(
+                                            `learn.lesson.companion.${companion.kind}.title`,
+                                        )}
+                                    </h2>
+                                    <p className="text-body text-muted-foreground">
+                                        {t(
+                                            `learn.lesson.companion.${companion.kind}.body`,
+                                            {
+                                                title: companion.title,
+                                            },
+                                        )}
+                                    </p>
+                                </div>
+                                <Button
+                                    variant={
+                                        companion.kind === 'deeper'
+                                            ? 'default'
+                                            : 'outline'
+                                    }
+                                    asChild
+                                >
+                                    <Link href={openLesson(companion.id)}>
+                                        {companion.kind === 'core' ? (
+                                            <ArrowLeft aria-hidden />
+                                        ) : null}
+                                        {t(
+                                            `learn.lesson.companion.${companion.kind}.open`,
+                                        )}
+                                        {companion.kind === 'deeper' ? (
+                                            <ArrowRight aria-hidden />
+                                        ) : null}
+                                    </Link>
+                                </Button>
+                            </section>
+                        ) : null}
+
+                        <div
+                            onFocusCapture={() => setAsking(true)}
+                            onBlurCapture={(e) => {
+                                if (
+                                    !e.currentTarget.contains(
+                                        e.relatedTarget as Node | null,
+                                    )
+                                ) {
+                                    setAsking(false);
+                                }
+                            }}
+                        >
+                            <AskInstructor
+                                lessonId={lesson.id}
+                                videoRef={video}
+                                initial={at.ask ?? null}
+                            />
+                        </div>
+
+                        {lesson.documents.map((document) => (
+                            <section
+                                key={document.id}
+                                className="space-y-3 rounded-reos-lg border border-border bg-card p-5"
+                            >
+                                <div className="flex flex-wrap items-center justify-between gap-3">
+                                    <h2 className="font-semibold">
+                                        {t(`content.kinds.${document.kind}`)}
+                                    </h2>
+                                    <Button variant="outline" asChild>
+                                        <a
+                                            href={`${document.url}${target?.id === document.id && at.page !== null ? `#page=${at.page}` : ''}`}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                        >
+                                            <ExternalLink aria-hidden />
+                                            {t('learn.lesson.open', {
+                                                name: document.name,
+                                            })}
+                                        </a>
+                                    </Button>
+                                </div>
+                                <ol className="grid gap-3 md:grid-cols-2">
+                                    {document.pages.map((page) => {
+                                        const here =
+                                            target?.id === document.id &&
+                                            page.page === at.page;
+
+                                        return (
+                                            <li
+                                                key={page.page}
+                                                id={`page-${document.id}-${page.page}`}
+                                                className={cn(
+                                                    'space-y-1 rounded-reos-md border p-4',
+                                                    here
+                                                        ? 'border-primary bg-accent'
+                                                        : 'border-border',
+                                                )}
+                                            >
+                                                <p className="text-sm font-semibold text-muted-foreground">
+                                                    {t('learn.lesson.page', {
+                                                        page: page.page,
+                                                    })}
+                                                    {here
+                                                        ? ` · ${t('learn.lesson.here')}`
+                                                        : ''}
+                                                </p>
+                                                <p className="text-body whitespace-pre-line">
+                                                    {page.text}
+                                                </p>
+                                            </li>
+                                        );
+                                    })}
+                                </ol>
+                            </section>
+                        ))}
+
+                        {lesson.sections.length > 0 ? (
+                            <details
+                                open={
+                                    at.heading !== null ||
+                                    (!lesson.video &&
+                                        lesson.transcript.length === 0)
+                                }
+                                className="group rounded-reos-lg border border-border bg-card"
+                            >
+                                <summary className="flex min-h-touch cursor-pointer list-none items-center gap-3 p-5 font-semibold">
+                                    <FileText
+                                        aria-hidden
+                                        className="size-5 text-reos-action"
+                                    />
+                                    {t('learn.lesson.text')}
+                                    <ChevronDown
+                                        aria-hidden
+                                        className="ml-auto size-5 text-muted-foreground transition-transform group-open:rotate-180"
+                                    />
+                                </summary>
+                                <section className="space-y-4 border-t border-border p-5">
+                                    {lesson.sections.map((section, i) => (
+                                        <div
+                                            key={i}
+                                            id={
+                                                section.heading !== null
+                                                    ? anchor(section.heading)
+                                                    : undefined
+                                            }
+                                            className={cn(
+                                                'space-y-2 rounded-reos-md p-2',
+                                                section.heading !== null &&
+                                                    section.heading ===
+                                                        at.heading
+                                                    ? 'bg-accent'
+                                                    : undefined,
+                                            )}
+                                        >
+                                            {section.heading !== null ? (
+                                                <h3 className="text-lg font-semibold">
+                                                    {section.heading}
+                                                </h3>
+                                            ) : null}
+                                            {section.text
+                                                .split(/\n\s*\n/)
+                                                .map((paragraph, j) => (
+                                                    <p
+                                                        key={j}
+                                                        className="text-body whitespace-pre-line"
+                                                    >
+                                                        {paragraph}
+                                                    </p>
+                                                ))}
+                                        </div>
+                                    ))}
+                                </section>
+                            </details>
+                        ) : null}
+
+                        {!lesson.video &&
+                        lesson.transcript.length === 0 &&
+                        lesson.documents.length === 0 &&
+                        lesson.sections.length === 0 ? (
+                            <p className="text-body text-muted-foreground">
+                                {t('learn.lesson.empty')}
+                            </p>
+                        ) : null}
+                    </div>
+                    {outline ? (
+                        <aside className="lg:sticky lg:top-4">
+                            <CourseOutline outline={outline} />
+                        </aside>
+                    ) : null}
+                </div>
             </div>
         </>
     );

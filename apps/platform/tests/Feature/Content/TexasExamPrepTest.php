@@ -7,6 +7,7 @@ use App\Content\Avatars\AvatarVideos;
 use App\Content\Builder\CourseBuilder;
 use App\Content\Builder\LessonReview;
 use App\Content\Review\ContentChecks;
+use App\Content\Studio\CourseStudio;
 use App\Content\TexasExamPrep;
 use App\Enums\OrganisationType;
 use App\Integrations\Catalogue;
@@ -115,19 +116,38 @@ describe('installing', function () {
     });
 });
 
+/** Installs the course, lets its placeholders finish, then makes every video from the course studio (S23.23). */
+function makeExamPrepVideos(object $test): void
+{
+    $course = app(TexasExamPrep::class)->install([$test->nelle]);
+    $test->artisan('reos:lessons:renders');
+    app(CourseStudio::class)->make($course, Lesson::query()->where('course_id', $course->id)->pluck('id')->all(), $test->nelle);
+}
+
 describe('the course lead\'s branded videos', function () {
+    it('installs without paying: every written lesson gets a placeholder until its video is made (S23.23)', function () {
+        heygenKeys(['api_key' => 'hg-test', 'course_lead_avatar_id' => 'nelle_look_1']);
+        Http::fake();
+
+        app(TexasExamPrep::class)->install([$this->nelle]);
+
+        Http::assertNothingSent();
+        expect(LessonRender::query()->where('simulated', true)->count())->toBe(30)
+            ->and(LessonRender::query()->where('simulated', false)->count())->toBe(0);
+    });
+
     it('renders with her twin in a studio video: RealPod title card, the lesson, closing card', function () {
         config(['app.url' => 'https://realpod.app']);
         heygenKeys(['api_key' => 'hg-test', 'course_lead_avatar_id' => 'nelle_look_1']);
         Http::fake(['api.heygen.com/v3/videos' => Http::response(['data' => ['video_id' => 'vid-1']])]);
 
-        app(TexasExamPrep::class)->install([$this->nelle]);
+        makeExamPrepVideos($this);
 
         Http::assertSent(fn ($request) => $request->url() === 'https://api.heygen.com/v3/videos' && $request['type'] === 'studio'
             && $request['scenes'][0]['source']['url'] === 'https://realpod.app/brand/video/intro-es.jpg'
             && $request['scenes'][1]['input']['avatar_id'] === 'nelle_look_1' && ! isset($request['scenes'][1]['input']['voice_id'])
             && $request['scenes'][2]['source']['url'] === 'https://realpod.app/brand/video/outro-es.jpg');
-        expect(LessonRender::query()->where('status', LessonRender::RENDERING)->count())->toBe(30)
+        expect(LessonRender::query()->where('simulated', false)->where('status', LessonRender::RENDERING)->count())->toBe(30)
             ->and(AvatarVideos::brandCards()['en']['intro'])->toBe('https://realpod.app/brand/video/intro-en.jpg');
     });
 
@@ -138,30 +158,9 @@ describe('the course lead\'s branded videos', function () {
             ? Http::response(['error' => ['code' => 'forbidden']], 403)
             : Http::response(['data' => ['video_id' => 'vid-plain']])]);
 
-        app(TexasExamPrep::class)->install([$this->nelle]);
+        makeExamPrepVideos($this);
 
         expect(LessonRender::query()->where('external_id', 'vid-plain')->count())->toBe(30);
-    });
-
-    it('makes real videos only for the sample lessons until the sample is emptied (S23.22)', function () {
-        heygenKeys(['api_key' => 'hg-test', 'course_lead_avatar_id' => 'nelle_look_1', 'sample_lessons' => 'N8.1, t4.1']);
-        Http::fake(['api.heygen.com/v3/videos' => Http::response(['data' => ['video_id' => 'vid-sample']])]);
-
-        app(TexasExamPrep::class)->install([$this->nelle]);
-
-        $real = LessonRender::query()->where('simulated', false)->with('version.lesson')->get();
-        expect($real)->toHaveCount(4)
-            ->and($real->map(fn (LessonRender $r): string => strtok((string) $r->version?->lesson?->title, ' '))->unique()->sort()->values()->all())->toBe(['N8.1', 'T4.1'])
-            ->and(LessonRender::query()->where('simulated', true)->count())->toBe(26);
-        Http::assertSentCount(4);
-    });
-
-    it('reads a sample list by lesson number, and an empty list as every lesson', function () {
-        expect(AvatarVideos::inSample('', 'N8.3 Commissions and splits'))->toBeTrue()
-            ->and(AvatarVideos::inSample('N8.1, T4.1', 'N8.1 The one method'))->toBeTrue()
-            ->and(AvatarVideos::inSample('N8.1; t4.1', 'T4.1 Deep dive: IABS situations'))->toBeTrue()
-            ->and(AvatarVideos::inSample('N8.1', 'N8.10 Something'))->toBeFalse()
-            ->and(AvatarVideos::inSample('N8.1', 'T4.2 Written agreements'))->toBeFalse();
     });
 
     it('reuses a finished render of the same script instead of paying for it again', function () {
@@ -173,17 +172,19 @@ describe('the course lead\'s branded videos', function () {
                 : Http::response(['data' => ['status' => 'completed', 'video_url' => 'https://files.heygen.example/v.mp4', 'duration' => 200]]),
             'files.heygen.example/*' => Http::response((string) file_get_contents(resource_path('content/simulated-lesson.mp4'))),
         ]);
-        app(TexasExamPrep::class)->install([$this->nelle]);
+        makeExamPrepVideos($this);
         $this->artisan('reos:lessons:renders');
-        expect(LessonRender::query()->where('status', LessonRender::READY)->count())->toBe(30);
+        expect(LessonRender::query()->where('simulated', false)->where('status', LessonRender::READY)->count())->toBe(30);
 
-        // The nightly reset: the same lessons installed again cost nothing.
+        // The nightly reset: the same lessons installed again come back with their real videos, for nothing.
         TexasExamPrep::course()?->forceDelete();
         Http::fake(['api.heygen.com/*' => Http::response(['error' => 'should not be called'], 500)]);
         app(TexasExamPrep::class)->install([$this->nelle]);
 
         Http::assertNotSent(fn ($request) => $request->method() === 'POST');
-        expect(LessonVersion::query()->where('status', LessonVersion::READY)->count())->toBe(15);
+        $course = TexasExamPrep::course();
+        expect(LessonVersion::query()->where('status', LessonVersion::READY)->whereHas('lesson', fn ($q) => $q->where('course_id', $course?->id))->count())->toBe(15)
+            ->and(LessonRender::query()->where('external_id', 'cache')->count())->toBe(30);
     });
 });
 

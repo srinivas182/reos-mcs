@@ -826,6 +826,13 @@
             "default": null
           },
           {
+            "key": "cost_per_minute",
+            "secret": false,
+            "required": false,
+            "kind": "text",
+            "default": null
+          },
+          {
             "key": "background",
             "secret": false,
             "required": true,
@@ -894,7 +901,7 @@
             "default": null
           },
           {
-            "key": "sample_lessons",
+            "key": "cost_per_minute",
             "secret": false,
             "required": false,
             "kind": "text",

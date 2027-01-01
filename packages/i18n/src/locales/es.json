@@ -136,7 +136,10 @@
       "customers": "Clientes",
       "catalogue": "Catálogo y sitio web",
       "platform": "Plataforma",
-      "trust": "Confianza y seguridad"
+      "trust": "Confianza y seguridad",
+      "study": "Estudiar",
+      "support": "Obtener ayuda",
+      "you": "Usted"
     },
     "sessionHours": "Horario y precios de sesiones",
     "skipToTopBar": "Ir a la barra superior y la página",
@@ -698,7 +701,7 @@
       "voice_id_es": "ID de la voz en español",
       "course_lead_avatar_id": "ID del avatar de la directora del curso (cursos propios de RealPod)",
       "course_lead_avatar": "Avatar de la directora del curso (cursos propios de RealPod)",
-      "sample_lessons": "Lecciones de muestra: solo estas reciben videos reales, p. ej. N8.1, T4.1 (vacío hace todas)"
+      "cost_per_minute": "Costo por minuto de video en dólares, para estimaciones"
     },
     "checks": {
       "test": "Probar conexión",
@@ -2757,7 +2760,8 @@
         "policy_manual.removed": "Versión del manual de políticas eliminada",
         "team.split_cancelled": "Hoja de reparto cancelada",
         "team.split_resent": "Hoja de reparto enviada de nuevo",
-        "upload.infected": "Eliminó un archivo que no pasó el análisis de virus"
+        "upload.infected": "Eliminó un archivo que no pasó el análisis de virus",
+        "course.outcomes_saved": "Cambió los resultados del curso"
       }
     }
   },
@@ -4973,6 +4977,22 @@
       "correct": "Correcto.",
       "wrong": "No es correcto.",
       "noText": "Esta lección no tiene texto para leer en voz alta. Mírela en la pantalla."
+    },
+    "outline": {
+      "label": "Temario del curso",
+      "progress": "Avance del curso",
+      "done": "{{done}} de {{total}} completadas",
+      "minutes_one": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "completed": "Completada",
+      "locked": "Se desbloquea con el curso"
+    },
+    "card": {
+      "continue": "Continuar: {{lesson}}",
+      "start": "Empezar: {{lesson}}",
+      "all_one": "Mostrar {{count}} lección",
+      "all_other": "Mostrar las {{count}} lecciones",
+      "fewer": "Mostrar menos"
     }
   },
   "billing": {
@@ -14913,5 +14933,268 @@
     "dashboard": "Ir a su panel",
     "home": "Ir a la página de inicio",
     "back": "Regresar"
+  },
+  "courseStudio": {
+    "presenter": "el presentador",
+    "languages": {
+      "en": "Inglés",
+      "es": "Español"
+    },
+    "status": {
+      "draft": "Borrador",
+      "generating": "En preparación",
+      "in_review": "Por revisar",
+      "approved": "Publicada"
+    },
+    "hero": {
+      "meta_one": "{{units}} unidad · {{lessons}} lecciones · presentado por {{presenter}}",
+      "meta_other": "{{units}} unidades · {{lessons}} lecciones · presentado por {{presenter}}",
+      "hours": "{{hours}} horas",
+      "published": "Lecciones publicadas",
+      "videos": "Videos con {{presenter}}",
+      "toReview": "Por revisar",
+      "needVideo": "Listas para video"
+    },
+    "outline": {
+      "label": "Temario del curso",
+      "search": "Buscar lecciones",
+      "filterLabel": "Mostrar",
+      "filters": {
+        "all": "Todas",
+        "review": "Por revisar",
+        "video": "Sin video",
+        "published": "Publicadas"
+      },
+      "published": "{{done}}/{{total}} publicadas",
+      "lines": "{{done}}/{{total}} líneas aprobadas",
+      "flags_one": "{{count}} alerta legal por corregir",
+      "flags_other": "{{count}} alertas legales por corregir",
+      "items_one": "{{count}} elemento por revisar",
+      "items_other": "{{count}} elementos por revisar",
+      "select": "Seleccionar {{lesson}}",
+      "selectUnit": "Seleccionar todas las lecciones de {{unit}}",
+      "move": "Mover {{lesson}}. Pulse la barra espaciadora y luego las flechas."
+    },
+    "overview": {
+      "title": "Lo que necesita su atención",
+      "review": {
+        "title_one": "{{count}} lección por revisar",
+        "title_other": "{{count}} lecciones por revisar",
+        "body": "Apruebe guiones, preguntas y tarjetas, o apruebe un video nuevo para que los estudiantes lo vean.",
+        "action": "Empezar a revisar"
+      },
+      "videos": {
+        "title_one": "{{count}} lección lista para su video",
+        "title_other": "{{count}} lecciones listas para sus videos",
+        "body": "Estas lecciones tienen el guion aprobado y todavía muestran un video provisional. Selecciónelas, revise el costo y hágalas de una vez.",
+        "action": "Seleccionarlas",
+        "length": "Unos {{length}} de video en total, con guiones aprobados. Selecciónelas, revise el costo y hágalas de una vez."
+      },
+      "live": {
+        "title": "{{done}} de {{total}} lecciones publicadas",
+        "body": "Los estudiantes ven una lección en cuanto usted la publica. Las lecciones en preparación siguen ocultas."
+      },
+      "units": "Avance por unidad"
+    },
+    "build": {
+      "title": "Unidades y material fuente",
+      "body": "Agregue unidades y lecciones, suba los guiones o diapositivas de una unidad y deje que la IA redacte sus lecciones para revisión. Aquí también está la configuración del curso."
+    },
+    "lesson": {
+      "overview": "Resumen del curso",
+      "asLearner": "Ver como estudiante",
+      "version_one": "Versión {{version}}",
+      "version_other": "Versión {{version}} de {{count}}"
+    },
+    "steps": {
+      "script": "Guion",
+      "review": "Revisión",
+      "video": "Video",
+      "published": "Publicada",
+      "lines_one": "{{count}} línea",
+      "lines_other": "{{count}} líneas",
+      "reviewed": "Todo aprobado",
+      "left_one": "Falta {{count}}",
+      "left_other": "Faltan {{count}}",
+      "live": "Los estudiantes la ven",
+      "notYet": "Todavía no",
+      "done": "listo",
+      "todo": "pendiente"
+    },
+    "tabs": {
+      "label": "Lección",
+      "video": "Video",
+      "script": "Guion",
+      "quiz": "Preguntas y tarjetas"
+    },
+    "video": {
+      "states": {
+        "none": "Sin guion todavía",
+        "placeholder": "Video provisional",
+        "making": "Haciendo el video",
+        "review": "Video nuevo por aprobar",
+        "ready": "Video listo",
+        "failed": "Falló el video"
+      },
+      "player": "Video de la lección en {{language}}",
+      "language": "Idioma del video",
+      "length": "{{length}}",
+      "remake": "Hacer el video de nuevo",
+      "none": "Esta lección todavía no tiene guion, así que no hay nada que grabar. Primero escriba o genere su guion.",
+      "blocked": "Primero corrija en la pestaña Guion las líneas con alertas legales.",
+      "notConnected": "El servicio de video todavía no está conectado. Un superadministrador agrega su clave en Integraciones.",
+      "placeholder": {
+        "title": "Esta lección muestra un video provisional, no a {{presenter}}",
+        "body": "Haga el video real con el guion aprobado: unos {{length}} en total, con las tarjetas de apertura y cierre de RealPod.",
+        "make": "Hacer este video"
+      },
+      "making": {
+        "title": "{{presenter}} está grabando esta lección",
+        "body": "Cada video suele tardar unos minutos. Esta página se actualiza sola, así que puede seguir trabajando en otras lecciones."
+      },
+      "review": {
+        "title": "Hay un video nuevo listo",
+        "body": "Véalo en los dos idiomas. Los estudiantes siguen viendo el video actual hasta que usted publique este.",
+        "publish": "Publicar el video nuevo"
+      },
+      "ready": {
+        "title": "El video de {{presenter}} está publicado",
+        "body": "¿Cambió una línea o vio algo en el video? Hágalo de nuevo. Los estudiantes conservan el video actual hasta que usted publique el nuevo."
+      },
+      "failed": {
+        "title": "No se pudo hacer el video",
+        "again": "Intentar de nuevo"
+      }
+    },
+    "cost": {
+      "makeTitle_one": "¿Hacer el video de {{count}} lección?",
+      "makeTitle_other": "¿Hacer los videos de {{count}} lecciones?",
+      "remakeTitle": "¿Hacer {{lesson}} de nuevo?",
+      "body": "{{vendor}} graba cada lección en cada idioma, con las tarjetas de apertura y cierre de RealPod. Los videos se guardan, así que nunca se paga dos veces por el mismo guion.",
+      "videos": "Videos",
+      "minutes": "Duración total",
+      "estimate": "Costo estimado",
+      "noPrice": "Sin definir",
+      "setPrice": "Para ver aquí el costo, un superadministrador define el precio por minuto de video en la página de HeyGen, en Integraciones.",
+      "note": "Un estimado según el precio por minuto definido en Integraciones. El panel del proveedor muestra lo que se cobró.",
+      "cancel": "Cancelar",
+      "confirm_one": "Hacer {{count}} video",
+      "confirm_other": "Hacer {{count}} videos"
+    },
+    "selection": {
+      "label": "Lecciones seleccionadas",
+      "count_one": "{{count}} lección seleccionada",
+      "count_other": "{{count}} lecciones seleccionadas",
+      "summary_one": "{{count}} video por hacer · unos {{length}}",
+      "summary_other": "{{count}} videos por hacer · unos {{length}}",
+      "none": "Estas lecciones ya tienen su video o primero necesitan corregir su guion.",
+      "clear": "Borrar selección",
+      "make": "Hacer videos"
+    },
+    "script": {
+      "approved": "{{done}} de {{total}} líneas aprobadas",
+      "progress": "Líneas aprobadas",
+      "onlyOpen": "Solo líneas por revisar",
+      "approveAll_one": "Aprobar {{count}} línea sin alertas",
+      "approveAll_other": "Aprobar {{count}} líneas sin alertas",
+      "allDone": "Todas las líneas están aprobadas."
+    },
+    "quiz": {
+      "questions_one": "{{count}} pregunta",
+      "questions_other": "{{count}} preguntas",
+      "approveAll_one": "Aprobar {{count}} pregunta",
+      "approveAll_other": "Aprobar las {{count}}",
+      "status": {
+        "to_review": "Por revisar",
+        "approved": "Aprobada",
+        "rejected": "Rechazada"
+      },
+      "correct": "(respuesta correcta)",
+      "source": "Fuente: {{source}}",
+      "approve": "Aprobar",
+      "edit": "Editar",
+      "reject": "Rechazar",
+      "rejectTitle": "¿Rechazar esta pregunta?",
+      "rejectLabel": "¿Por qué? El autor verá su nota.",
+      "emptyTitle": "Todavía no hay preguntas",
+      "empty": "Aquí aparecen las preguntas escritas con el guion de esta lección."
+    },
+    "footer": {
+      "publish": "Publicar la lección",
+      "published": "Publicada: los estudiantes ven esta lección.",
+      "ready": "Lista para publicar."
+    },
+    "errors": {
+      "notRenderable": "El guion de esta lección todavía no está listo para grabar: no tiene líneas o tiene una alerta legal por corregir.",
+      "alreadyMaking": "El video de esta lección ya se está haciendo.",
+      "nothingToMake": "Ninguna de estas lecciones necesita un video ahora."
+    },
+    "toasts": {
+      "making": "Haciendo videos para :count lecciones. El temario muestra cada una cuando esté lista.",
+      "remaking": "Haciendo el video de nuevo. Aparecerá aquí cuando esté listo.",
+      "linesApproved": "Líneas aprobadas: :count.",
+      "questionsApproved": "Preguntas aprobadas: :count.",
+      "outcomesSaved": "Resultados guardados."
+    },
+    "courseTabs": {
+      "label": "Curso",
+      "overview": "Resumen",
+      "outcomes": "Resultados",
+      "curriculum": "Temario",
+      "materials": "Materiales",
+      "settings": "Configuración"
+    },
+    "curriculum": {
+      "pickTitle": "Elija una lección o un repaso de unidad",
+      "pick": "Todo el curso está en orden a la izquierda. Abra una lección para ver su video, guion, preguntas y tarjetas, o un repaso de unidad para ver su cuestionario."
+    },
+    "settings": {
+      "videoTitle": "Videos de las lecciones",
+      "videoLive": "Los videos se hacen en {{vendor}} con el presentador elegido arriba.",
+      "price": "Los estimados usan US${{price}} por minuto de video, según lo definido en Integraciones."
+    },
+    "check": {
+      "title": "Repaso de la unidad",
+      "summary": "Cuestionario de repaso · {{questions}} preguntas · {{cards}} tarjetas",
+      "heading": "Repaso de la unidad: {{unit}}",
+      "body": "Después de las lecciones de una unidad, los estudiantes responden un cuestionario de repaso con sus preguntas y repasan sus tarjetas. Las preguntas llegan a los estudiantes cuando están aprobadas.",
+      "questions": "Preguntas",
+      "approved": "Aprobadas",
+      "cards": "Tarjetas",
+      "byLesson": "Por lección",
+      "allReviewed": "Preguntas y tarjetas revisadas",
+      "noQuiz": "Sin cuestionario: una lección escrita a mano",
+      "openQuiz": "Abrir preguntas"
+    },
+    "remarks": {
+      "title": "Comentarios y un nuevo borrador con IA",
+      "hint": "Reescribir esta lección con sus notas",
+      "label": "¿Qué debe cambiar?",
+      "placeholder": "Por ejemplo: empiece con una historia de Texas, explique más despacio el límite de 14 días, agregue un ejemplo con una renta.",
+      "note": "La IA escribe una versión nueva con las fuentes de la lección, siguiendo sus comentarios. La versión actual se conserva, y los estudiantes siguen viendo la publicada hasta que usted publique la nueva.",
+      "go": "Generar nuevo borrador con IA"
+    },
+    "outcomes": {
+      "title": "Lo que los estudiantes podrán hacer",
+      "body": "Resultados breves y concretos. Los estudiantes los ven en la página del curso, y orientan lo que enseña cada lección.",
+      "item": "Resultado {{n}}",
+      "up": "Subir el resultado {{n}}",
+      "down": "Bajar el resultado {{n}}",
+      "remove": "Quitar el resultado {{n}}",
+      "add": "Agregar resultado",
+      "save": "Guardar resultados",
+      "emptyTitle": "Todavía no hay resultados",
+      "empty": "Agregue lo que un estudiante podrá hacer después de este curso."
+    },
+    "blueprint": {
+      "title": "Plan del examen",
+      "body": "Cómo se reparten las preguntas con puntaje del examen entre las unidades, según los temarios de Pearson VUE. Las unidades con más preguntas reciben más práctica.",
+      "national_one": "Parte nacional · {{count}} pregunta con puntaje",
+      "national_other": "Parte nacional · {{count}} preguntas con puntaje",
+      "state_one": "Parte de Texas · {{count}} pregunta con puntaje",
+      "state_other": "Parte de Texas · {{count}} preguntas con puntaje",
+      "lessons_one": "{{count}} lección",
+      "lessons_other": "{{count}} lecciones"
+    }
   }
 }
