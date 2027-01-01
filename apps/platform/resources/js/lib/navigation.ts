@@ -724,9 +724,11 @@ export function roleNavigation(
                 item('states', MapIcon, states()),
             ]),
             ...inGroup('catalogue', [
+                // RealPod's own courses in the course studio (S23.24).
+                item('courses', BookOpen, builderIndex(), '/course-builder'),
                 item(
                     'contentAndApprovals',
-                    BookOpen,
+                    FileBadge,
                     contentIndex(),
                     '/admin/content',
                 ),

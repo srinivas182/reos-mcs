@@ -13,6 +13,7 @@ describe('roleNavigation (web journey, Navigation by role)', () => {
             ['tenants', '/admin/tenants'],
             ['people', '/admin/people'],
             ['states', '/admin/states'],
+            ['courses', '/course-builder'],
             ['contentAndApprovals', '/admin/content'],
             ['plansAndPricing', '/admin/plans'],
             ['website', '/admin/website'],

@@ -139,6 +139,8 @@ final readonly class CourseStudio
                 return [
                     'language' => $r->language, 'status' => $r->status, 'simulated' => $r->simulated, 'seconds' => $r->seconds,
                     'url' => $media instanceof LessonMedia ? LessonFiles::playableUrl($media, 60) : null,
+                    // What the vendor said when it failed (S23.24).
+                    'failure' => $r->status === LessonRender::FAILED ? $r->failure_detail : null,
                 ];
             })->values()->all(),
             'items' => $items->whereIn('kind', ['checkin', 'flashcard'])->values()

@@ -30,8 +30,8 @@ const STATUS_TABS: CatalogueStatus[] = [
  * Integrations catalogue (super admin, web journey screen 64): every tool
  * with its status, where and for whom it's available, how many accounts are
  * connected, its health and the "Notify me" demand. Platform services (keys
- * only, never connected by people) have their own tab, and a search on All
- * finds them too.
+ * only, never connected by people) have their own tab and are on All too;
+ * a search lists names that match first.
  */
 /**
  * Two letters for each tool's badge, different for every tool on the page
@@ -89,29 +89,37 @@ export default function IntegrationsIndex({ integrations }: Props) {
         tools.filter((i) => i.catalogue?.status === status).length;
 
     const rows = useMemo(() => {
+        // All means everything, platform services such as HeyGen included (S23.24).
         const base =
             tab === 'platform'
                 ? platform
                 : tab === 'all'
-                  ? // Searching All also finds platform services such as HeyGen (S23.21).
-                    search === ''
-                      ? tools
-                      : [...tools, ...platform]
+                  ? [...tools, ...platform]
                   : tools.filter((i) => i.catalogue?.status === tab);
+        const named = (i: (typeof integrations)[number]) =>
+            i.name.toLowerCase().includes(search);
 
-        return base.filter(
-            (i) =>
-                search === '' ||
-                i.name.toLowerCase().includes(search) ||
-                i.purpose.toLowerCase().includes(search) ||
-                t(`integrations.categories.${i.category}`)
-                    .toLowerCase()
-                    .includes(search),
-        );
+        // A name that matches comes before a purpose or category that does.
+        return base
+            .filter(
+                (i) =>
+                    search === '' ||
+                    named(i) ||
+                    i.purpose.toLowerCase().includes(search) ||
+                    t(`integrations.categories.${i.category}`)
+                        .toLowerCase()
+                        .includes(search),
+            )
+            .sort((a, b) =>
+                search === '' ? 0 : Number(named(b)) - Number(named(a)),
+            );
     }, [tab, tools, platform, search, t]);
 
     const tabs: { value: Tab; label: string }[] = [
-        { value: 'all', label: `${t('catalogue.tabs.all')} ${tools.length}` },
+        {
+            value: 'all',
+            label: `${t('catalogue.tabs.all')} ${integrations.length}`,
+        },
         ...STATUS_TABS.map((status) => ({
             value: status,
             label: `${t(`catalogue.statuses.${status}`)} ${count(status) || ''}`.trim(),

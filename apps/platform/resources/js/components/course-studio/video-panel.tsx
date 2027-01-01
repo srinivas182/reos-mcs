@@ -23,6 +23,13 @@ import { VideoThumb } from './video-thumb';
  * wait while it's made, approve the new video, or make it again. Costs are
  * shown before anything is paid for.
  */
+
+/** Vendors' brand names, as they write them. */
+const VENDOR_NAMES: Record<string, string> = {
+    heygen: 'HeyGen',
+    synthesia: 'Synthesia',
+};
+
 export function VideoPanel({
     data,
     settings,
@@ -64,6 +71,8 @@ export function VideoPanel({
     return (
         <div className="space-y-5">
             <Next
+                said={data.videos.find((v) => v.failure)?.failure ?? null}
+                vendor={VENDOR_NAMES[settings.vendor] ?? settings.vendor}
                 state={video.state}
                 presenter={presenter}
                 live={settings.live}
@@ -186,7 +195,11 @@ function Next({
     onMake,
     onRemake,
     onPublish,
+    said = null,
+    vendor = '',
 }: {
+    said?: string | null;
+    vendor?: string;
     state: StudioLesson['video']['state'];
     presenter: string;
     live: boolean;
@@ -320,13 +333,22 @@ function Next({
                                 : 'text-muted-foreground'
                         }
                     >
-                        {blocked
-                            ? t('courseStudio.video.blocked')
-                            : !live
-                              ? t('courseStudio.video.notConnected')
-                              : t('courseStudio.video.placeholder.body', {
-                                    length: duration(estimate),
-                                })}
+                        {state === 'failed'
+                            ? said
+                                ? t('courseStudio.video.failed.said', {
+                                      vendor,
+                                      message: said,
+                                  })
+                                : t('courseStudio.video.failed.body', {
+                                      vendor,
+                                  })
+                            : blocked
+                              ? t('courseStudio.video.blocked')
+                              : !live
+                                ? t('courseStudio.video.notConnected')
+                                : t('courseStudio.video.placeholder.body', {
+                                      length: duration(estimate),
+                                  })}
                     </p>
                 </div>
             </div>

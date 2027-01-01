@@ -46,3 +46,4 @@ yarn-error.log
 /opencode.jsonc
 /storage/phpstan
 /storybook-static
+dump.rdb

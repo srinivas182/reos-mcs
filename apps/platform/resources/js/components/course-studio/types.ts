@@ -67,6 +67,8 @@ export type StudioRender = {
     simulated: boolean;
     seconds: number | null;
     url: string | null;
+    /** What the video vendor said when this video failed (S23.24). */
+    failure?: string | null;
 };
 
 export type StudioLesson = {

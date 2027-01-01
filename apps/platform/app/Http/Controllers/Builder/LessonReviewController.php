@@ -35,7 +35,7 @@ final class LessonReviewController extends Controller
     public function index(#[CurrentUser] User $user, ActiveRole $roles, CourseBuilder $builder, LessonReviews $reviews): Response
     {
         $membership = $roles->for($user);
-        abort_if($membership === null || $builder->school($membership) === null, 404);
+        abort_if($membership === null || ! $builder->builds($membership), 404);
         $courses = $builder->editable($user, $membership)->pluck('id');
         $lessons = Lesson::query()->whereIn('course_id', $courses)->whereHas('versions')->with(['course', 'versions'])->get();
         $order = ['in_review' => 0, 'generating' => 1, 'draft' => 2, 'approved' => 3];
@@ -142,6 +142,6 @@ final class LessonReviewController extends Controller
     private function allow(Lesson $lesson, User $user, ActiveRole $roles, CourseBuilder $builder): void
     {
         $membership = $roles->for($user);
-        abort_unless($membership !== null && in_array($membership->role, [Role::SchoolAdmin, Role::Instructor], true) && $builder->canEdit($user, $membership, $lesson->course), 404);
+        abort_unless($membership !== null && in_array($membership->role, [Role::SchoolAdmin, Role::Instructor, Role::SuperAdmin], true) && $builder->canEdit($user, $membership, $lesson->course), 404);
     }
 }

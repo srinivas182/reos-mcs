@@ -23,6 +23,7 @@ use Illuminate\Support\Carbon;
  * @property int|null $lesson_media_id
  * @property bool $simulated
  * @property string|null $failure
+ * @property string|null $failure_detail what the vendor said (S23.24)
  * @property int $checks
  * @property Carbon|null $checked_at
  * @property Carbon|null $created_at
@@ -42,7 +43,7 @@ final class LessonRender extends Model
     /** Checked every two minutes; a render still not ready after a day has failed. */
     public const MAX_CHECKS = 720;
 
-    protected $fillable = ['lesson_version_id', 'language', 'vendor', 'external_id', 'status', 'seconds', 'lesson_media_id', 'simulated', 'failure', 'checks', 'checked_at'];
+    protected $fillable = ['lesson_version_id', 'language', 'vendor', 'external_id', 'status', 'seconds', 'lesson_media_id', 'simulated', 'failure', 'failure_detail', 'checks', 'checked_at'];
 
     protected function casts(): array
     {

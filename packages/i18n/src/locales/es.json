@@ -697,11 +697,12 @@
       "stock_avatar_id": "ID del avatar genérico",
       "background": "Fondo",
       "engine": "Motor del avatar",
-      "voice_id_en": "ID de la voz en inglés",
-      "voice_id_es": "ID de la voz en español",
+      "voice_id_en": "ID de voz en inglés",
+      "voice_id_es": "ID de voz en español",
       "course_lead_avatar_id": "ID del avatar de la directora del curso (cursos propios de RealPod)",
       "course_lead_avatar": "Avatar de la directora del curso (cursos propios de RealPod)",
-      "cost_per_minute": "Costo por minuto de video en dólares, para estimaciones"
+      "cost_per_minute": "Costo por minuto de video en dólares, para estimaciones",
+      "course_lead_voice_id": "ID de voz de la líder del curso (cursos propios de RealPod)"
     },
     "checks": {
       "test": "Probar conexión",
@@ -14973,7 +14974,10 @@
       "items_other": "{{count}} elementos por revisar",
       "select": "Seleccionar {{lesson}}",
       "selectUnit": "Seleccionar todas las lecciones de {{unit}}",
-      "move": "Mover {{lesson}}. Pulse la barra espaciadora y luego las flechas."
+      "move": "Mover {{lesson}}. Pulse la barra espaciadora y luego las flechas.",
+      "selectShown_one": "Seleccionar la {{count}} lección mostrada",
+      "selectShown_other": "Seleccionar las {{count}} lecciones mostradas",
+      "clearShown": "Quitar la selección"
     },
     "overview": {
       "title": "Lo que necesita su atención",
@@ -15063,7 +15067,9 @@
       },
       "failed": {
         "title": "No se pudo hacer el video",
-        "again": "Intentar de nuevo"
+        "again": "Intentar de nuevo",
+        "said": "{{vendor}} respondió: “{{message}}”. Corríjalo en Integraciones y vuelva a intentarlo.",
+        "body": "{{vendor}} rechazó la solicitud. Revise sus claves, avatar y créditos en Integraciones y vuelva a intentarlo."
       },
       "download": "Descargar el video en {{language}}"
     },
@@ -15196,6 +15202,24 @@
       "state_other": "Parte de Texas · {{count}} preguntas con puntaje",
       "lessons_one": "{{count}} lección",
       "lessons_other": "{{count}} lecciones"
+    }
+  },
+  "search": {
+    "placeholder": "Buscar páginas, cursos y lecciones",
+    "shortcut": "Ctrl K",
+    "title": "Buscar",
+    "help": "Escriba para encontrar una página, un curso o una lección. Use las flechas y Enter para abrirla.",
+    "results": "Resultados",
+    "nothing": "Nada coincide con “{{query}}”.",
+    "lessonCount_one": "{{count}} lección",
+    "lessonCount_other": "{{count}} lecciones",
+    "findPeople": "Buscar personas que coincidan con “{{query}}”",
+    "findTenants": "Buscar organizaciones que coincidan con “{{query}}”",
+    "groups": {
+      "pages": "Páginas",
+      "courses": "Cursos",
+      "lessons": "Lecciones",
+      "admin": "Personas y organizaciones"
     }
   }
 }

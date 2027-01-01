@@ -65,9 +65,23 @@ final readonly class CourseBuilder
             ? $membership->organisation : null;
     }
 
+    /**
+     * Whether this membership builds courses: a school's admins and instructors,
+     * or RealPod HQ (super admin) for RealPod's own courses (S23.24).
+     */
+    public function builds(?Membership $membership): bool
+    {
+        return $this->school($membership) !== null || $membership?->role === Role::SuperAdmin;
+    }
+
     /** @return Collection<int, Course> */
     public function editable(User $user, Membership $membership): Collection
     {
+        // HQ builds RealPod's own courses; schools' courses stay theirs (support access to change one).
+        if ($membership->role === Role::SuperAdmin) {
+            return Course::query()->whereNull('organisation_id')->orderBy('title')->get();
+        }
+
         $assigned = static fn (Builder $u): Builder => $u->where('users.id', $user->id);
         // A school admin also sees REOS's courses their instructors review (S23.4, B076).
         $reosTeachers = $membership->role === Role::SchoolAdmin
@@ -94,6 +108,7 @@ final readonly class CourseBuilder
         // REOS's own courses (A9.2f) are reviewed by the people assigned as their instructors.
         if ($course->organisation_id === null) {
             return match ($membership->role) {
+                Role::SuperAdmin => true,
                 Role::Instructor => $course->instructors()->where('users.id', $user->id)->exists(),
                 Role::SchoolAdmin => $course->instructors()->where(static fn ($q) => $q->where('users.id', $user->id)->orWhereIn('users.id', self::schoolInstructors($membership->organisation)))->exists(),
                 default => false,

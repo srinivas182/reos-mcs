@@ -38,10 +38,13 @@ type CourseCard = {
  */
 export default function CourseBuilderIndex({
     courses,
+    can_create = true,
     types,
     deliveries,
 }: {
     courses: CourseCard[];
+    /** HQ manages RealPod's own courses and doesn't start new ones here (S23.24). */
+    can_create?: boolean;
     types: string[];
     deliveries: string[];
 }) {
@@ -58,12 +61,12 @@ export default function CourseBuilderIndex({
     const role = useActiveRole();
     const title =
         role === 'school_admin' ? t('nav.courseCatalogue') : t('builder.title');
-    const newButton = (
+    const newButton = can_create ? (
         <Button onClick={() => setCreating(true)}>
             <Plus aria-hidden />
             {t('builder.new')}
         </Button>
-    );
+    ) : undefined;
 
     return (
         <>

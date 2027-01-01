@@ -880,6 +880,13 @@
             "default": null
           },
           {
+            "key": "course_lead_voice_id",
+            "secret": false,
+            "required": false,
+            "kind": "text",
+            "default": null
+          },
+          {
             "key": "voice_id_en",
             "secret": false,
             "required": false,
