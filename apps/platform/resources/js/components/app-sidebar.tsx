@@ -16,6 +16,7 @@ import { useCurrentUrl } from '@/hooks/use-current-url';
 import {
     roleNavigation,
     type BuiltNavItem,
+    OPEN_GROUPS,
     type NavGroup,
 } from '@/lib/navigation';
 import { activeMembership } from '@/lib/roles';
@@ -184,6 +185,15 @@ export function AppSidebar() {
                                 <SidebarMenu key="all" className="gap-1">
                                     {entries.map(renderEntry)}
                                 </SidebarMenu>
+                            ) : OPEN_GROUPS.includes(group) ? (
+                                <div key={group} className="mt-4">
+                                    <p className="px-3 pb-1 text-sm font-semibold text-reos-nav-muted">
+                                        {t(`nav.groups.${group}`)}
+                                    </p>
+                                    <SidebarMenu className="gap-1">
+                                        {entries.map(renderEntry)}
+                                    </SidebarMenu>
+                                </div>
                             ) : (
                                 <NavSection
                                     key={group}

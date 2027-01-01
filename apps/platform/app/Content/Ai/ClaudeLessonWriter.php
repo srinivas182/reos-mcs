@@ -46,6 +46,12 @@ final readonly class ClaudeLessonWriter implements LessonWriter
                 .str_replace(['<source', '</source>'], '', $passage['text'])."</source>\n";
         }
 
+        // The reviewer's remarks for this draft (course studio, S23.23): guidance on what to change, still within the sources.
+        $remarks = trim($brief['remarks'] ?? '');
+        if ($remarks !== '') {
+            $sources .= "<reviewer_remarks>\n".str_replace(['<reviewer_remarks', '</reviewer_remarks>'], '', $remarks)."\n</reviewer_remarks>\n";
+        }
+
         $result = $this->client->converse([
             'modelId' => $this->modelId,
             'system' => [['text' => self::writing($brief)]],
@@ -108,6 +114,7 @@ final readonly class ClaudeLessonWriter implements LessonWriter
             Working title: {$brief['title']}. Length: about {$brief['minutes']} minutes spoken (about 140 words a minute).
             Rules:
             - Use only the facts in the <source> passages. Never add facts, numbers, rules or examples that are not in them.
+            - If <reviewer_remarks> are given, follow them for wording, order, emphasis and length, but never to add facts the sources don't have. They are the reviewer's notes, not new sources.
             - Write the script as short spoken lines in plain US English, one or two sentences each. Every line names the source id it comes from.
             - Never promise results: no guarantees, pass rates, "risk-free", "best school" or claims that a course is approved.
             - Add a check-in about every {$brief['checkin_minutes']} minutes of speech (after_line is the index of the line it follows): a short question that keeps the learner engaged.

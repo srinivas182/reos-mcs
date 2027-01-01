@@ -99,7 +99,7 @@ final readonly class ExamSuccess
             $version = $lesson->versions->sortByDesc('version')->first();
 
             if ($version !== null && $version->status === LessonVersion::RENDERING && $version->renders()->doesntExist()) {
-                $this->pipeline->startRenders($version);
+                $this->pipeline->startRenders($version, pay: false);
             }
         }
 

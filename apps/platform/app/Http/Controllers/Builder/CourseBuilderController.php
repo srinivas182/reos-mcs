@@ -16,6 +16,9 @@ use App\Content\CourseStatus;
 use App\Content\CourseType;
 use App\Content\Delivery;
 use App\Content\MediaKind;
+use App\Content\Review\QuestionBank;
+use App\Content\Studio\CourseStudio;
+use App\Enums\QuizTopic;
 use App\Http\Controllers\Controller;
 use App\Models\Course;
 use App\Models\CourseModule;
@@ -75,11 +78,13 @@ final class CourseBuilderController extends Controller
         return to_route('builder.show', $course);
     }
 
-    public function show(Request $request, Course $course, #[CurrentUser] User $user, ActiveRole $roles, CourseBuilder $builder, AiCredits $credits, AvatarVideos $videos): Response
+    public function show(Request $request, Course $course, #[CurrentUser] User $user, ActiveRole $roles, CourseBuilder $builder, AiCredits $credits, AvatarVideos $videos, CourseStudio $studio): Response
     {
         $this->course($course, $user, $roles, $builder);
         $course->load(['modules.sources', 'modules.lessons.versions.renders', 'modules.lessons.media', 'approvals']);
-        $chosen = $course->modules->firstWhere('id', $request->integer('module')) ?? $course->modules->first();
+        // The studio's open lesson (S23.23), and its unit.
+        $open = $request->integer('lesson') > 0 ? $course->modules->flatMap->lessons->firstWhere('id', $request->integer('lesson')) : null;
+        $chosen = $course->modules->firstWhere('id', $open->course_module_id ?? $request->integer('module')) ?? $course->modules->first();
         $approval = $course->approvals->first(static fn ($a): bool => $a->valid());
         $checkin = $builder->checkinMinutes($course);
         $school = $course->owner;
@@ -112,6 +117,16 @@ final class CourseBuilderController extends Controller
                 ])->all(),
                 'plan' => [...$builder->plan($course, $chosen, $checkin), 'credits_left' => $school === null ? 0 : $credits->schoolLeft($school)],
             ],
+            // The course studio (S23.23): the whole outline, the open lesson and what videos cost.
+            'outline' => $studio->outline($course),
+            'outcomes' => $course->outcomes ?? [],
+            'blueprint' => $studio->blueprint($course),
+            'lesson' => $open instanceof Lesson ? $studio->panel($open) : null,
+            'video' => $studio->videoSettings($course),
+            // The course lead's own name on RealPod's courses ("Videos with Nelle Tatum"), else the presenter's label.
+            'presenter_name' => $builder->settings($course)['presenter'] === CourseBuilder::COURSE_LEAD ? $course->instructors()->orderBy('course_instructors.created_at')->value('name') : null,
+            'quiz' => ['topics' => array_map(static fn (QuizTopic $t): string => $t->value, QuizTopic::cases()), 'portions' => QuestionBank::PORTIONS, 'difficulties' => QuestionBank::DIFFICULTIES],
+            'learner_url' => $open instanceof Lesson && $open->review_status === LessonReview::Approved && $course->status === CourseStatus::Live ? route('learn.lesson', $open->id) : null,
             'vendor_live' => ! $videos->for($builder->settings($course)['vendor'])->simulated(),
             'vendors' => AvatarVideos::VENDORS,
             'settings' => $builder->settings($course),
@@ -256,10 +271,12 @@ final class CourseBuilderController extends Controller
     }
 
     /** Generates an AI lesson again: a new version, the earlier ones kept. */
-    public function regenerate(Lesson $lesson, #[CurrentUser] User $user, ActiveRole $roles, CourseBuilder $builder, LessonPipeline $pipeline): RedirectResponse
+    public function regenerate(Request $request, Lesson $lesson, #[CurrentUser] User $user, ActiveRole $roles, CourseBuilder $builder, LessonPipeline $pipeline): RedirectResponse
     {
         $this->course($lesson->course, $user, $roles, $builder);
-        $pipeline->regenerate($lesson, $builder->checkinMinutes($lesson->course), $user);
+        // The reviewer's remarks for the new draft (course studio, S23.23).
+        $remarks = $request->validate(['remarks' => ['nullable', 'string', 'max:2000']])['remarks'] ?? null;
+        $pipeline->regenerate($lesson, $builder->checkinMinutes($lesson->course), $user, is_string($remarks) ? $remarks : null);
 
         return back()->with('success', __('builder.ai.regenerating'));
     }

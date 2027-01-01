@@ -681,6 +681,7 @@ entries:
         - { key: api_key, secret: true }
         - { key: stock_avatar, required: false }
         - { key: course_lead_avatar, required: false }
+        - { key: cost_per_minute, required: false }
         - { key: background, default: off_white }
     personal_data: true
     cost: Plan with API access (Creator or Enterprise).
@@ -720,8 +721,8 @@ entries:
         - { key: voice_id_en, required: false }
         - { key: voice_id_es, required: false }
         - { key: engine, required: false }
-        # A few lessons first, for the course lead to approve before paying for all (S23.22).
-        - { key: sample_lessons, required: false }
+        # For the course studio's estimate before videos are made (S23.23).
+        - { key: cost_per_minute, required: false }
     personal_data: true
     cost: About $0.60 to $7.20 per video minute depending on the avatar engine; digital twins about $2 each to create.
     notes: >-

@@ -42,6 +42,23 @@ final readonly class TexasExamPrep
 {
     public const SLUG = 'texas-sales-agent-exam-prep';
 
+    /** What learners will be able to do after the course (S23.23). */
+    public const OUTCOMES = [
+        'Solve every kind of real estate math on the exam with one method: part, whole and rate.',
+        'Explain agency in Texas: the IABS, written buyer agreements under SB 1968, and intermediary practice.',
+        'Choose the right TREC form and addendum, and walk through the resale contract\'s deadlines.',
+        'Apply the License Act\'s rules on licensing, brokerage, supervision and commissions.',
+        'Recognize the national portion\'s property, finance, valuation and contract ideas in Texas deals.',
+        'Score 80% or better on a full simulation of both portions before booking the exam.',
+    ];
+
+    /** What the Go Deeper library adds (S23.23). */
+    public const LIBRARY_OUTCOMES = [
+        'Work harder versions of each exam topic, with new worked examples.',
+        'Spot the traps exam writers use, and why the wrong answers look right.',
+        'Apply each rule to real Texas situations before meeting them on the exam.',
+    ];
+
     /** The optional Go Deeper library: one longer lesson for each core lesson (S23.20). */
     public const LIBRARY_SLUG = 'texas-sales-agent-exam-prep-library';
 
@@ -187,6 +204,10 @@ final readonly class TexasExamPrep
             if (! $course->exists) {
                 $course->status = CourseStatus::Draft;
             }
+            // What learners will be able to do (the course studio's Outcomes tab); the course lead edits them there.
+            if (($course->outcomes ?? []) === []) {
+                $course->outcomes = $library ? self::LIBRARY_OUTCOMES : self::OUTCOMES;
+            }
             $course->deleted_at = null;
             $course->save();
             $course->forceFill(['builder' => ['language' => 'both', 'presenter' => CourseBuilder::COURSE_LEAD] + ($course->builder ?? [])])->save();
@@ -227,7 +248,8 @@ final readonly class TexasExamPrep
             $version = $lesson->versions->sortByDesc('version')->first();
 
             if ($version !== null && $version->status === LessonVersion::RENDERING && $version->renders()->doesntExist()) {
-                $this->pipeline->startRenders($version);
+                // Installing never pays for video: cached videos come back, the rest wait for the course studio (S23.23).
+                $this->pipeline->startRenders($version, pay: false);
             }
         }
 

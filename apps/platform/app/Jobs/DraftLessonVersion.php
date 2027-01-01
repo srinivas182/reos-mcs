@@ -19,7 +19,7 @@ final class DraftLessonVersion implements ShouldBeUnique, ShouldQueue
 
     public int $timeout = 600;
 
-    public function __construct(public readonly int $versionId, public readonly int $checkinMinutes)
+    public function __construct(public readonly int $versionId, public readonly int $checkinMinutes, public readonly ?string $remarks = null)
     {
         $this->onQueue('content');
     }
@@ -34,7 +34,7 @@ final class DraftLessonVersion implements ShouldBeUnique, ShouldQueue
         $version = LessonVersion::query()->find($this->versionId);
 
         if ($version !== null) {
-            $pipeline->draft($version, $this->checkinMinutes);
+            $pipeline->draft($version, $this->checkinMinutes, $this->remarks);
         }
     }
 }

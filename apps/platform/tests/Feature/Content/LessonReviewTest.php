@@ -79,7 +79,7 @@ describe('AI lesson review, screen 44 (the A8.1 done-when)', function () {
         expect($lesson->refresh()->review_status)->toBe(LessonReview::InReview);
 
         rvApproveAll($this, $lesson);
-        $this->post("/course-builder/lessons/{$lesson->id}/review/publish")->assertRedirect("/course-builder/{$this->course->id}");
+        $this->post("/course-builder/lessons/{$lesson->id}/review/publish")->assertRedirect("/course-builder/{$this->course->id}?lesson={$lesson->id}");
 
         expect($lesson->refresh()->review_status)->toBe(LessonReview::Approved)
             ->and(LessonVersion::query()->sole()->review_state)->toBe('approved')

@@ -19,6 +19,9 @@
         "a11y:sweep": "node scripts/a11y-sweep.ts"
     },
     "dependencies": {
+        "@dnd-kit/core": "^6.3.1",
+        "@dnd-kit/sortable": "^10.0.0",
+        "@dnd-kit/utilities": "^3.2.2",
         "@excalidraw/excalidraw": "0.18.1",
         "@fontsource-variable/bricolage-grotesque": "^5.3.1",
         "@fontsource-variable/inter": "^5.3.0",

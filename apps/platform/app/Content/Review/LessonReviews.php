@@ -6,8 +6,10 @@ namespace App\Content\Review;
 
 use App\Content\Ai\LessonPipeline;
 use App\Content\Builder\LessonReview;
+use App\Content\MediaKind;
 use App\Jobs\IngestLesson;
 use App\Models\Lesson;
+use App\Models\LessonMedia;
 use App\Models\LessonVersion;
 use App\Models\ReviewItem;
 use App\Models\User;
@@ -16,6 +18,7 @@ use App\Services\Ai\AiCredits;
 use App\Services\Ai\AiSettings;
 use App\Services\Ai\Claude;
 use App\Services\Audit\AuditLogger;
+use App\Services\Content\LessonFiles;
 use App\Services\Content\Lessons;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
@@ -59,6 +62,27 @@ final readonly class LessonReviews
 
         $this->setReview($version, $n, ['status' => 'approved', 'by' => $actor->id, 'at' => CarbonImmutable::now()->toIso8601String()]);
         $this->audit->record('lesson.line_approved', Lessons::AUDIT_SUBJECT, (string) $version->lesson_id, ['version' => $version->version, 'line' => $n], $actor, $version->lesson->course->organisation_id);
+    }
+
+    /**
+     * Approves every line still to review that has no legal flag (course
+     * studio, S23.23). Flagged lines stay for the reviewer. Returns how many
+     * were approved.
+     */
+    public function approveAll(LessonVersion $version, User $actor): int
+    {
+        $approved = 0;
+
+        foreach (array_keys($version->lines ?? []) as $n) {
+            if ($version->review($n)['status'] === 'approved' || $this->flagsOn($version, $n) !== []) {
+                continue;
+            }
+
+            $this->approveLine($version, $n, $actor);
+            $approved++;
+        }
+
+        return $approved;
     }
 
     /** Edits a line in both languages; it's checked again and must be re-recorded before publishing. */
@@ -206,6 +230,16 @@ final readonly class LessonReviews
             $version->forceFill(['review_state' => 'approved', 'reviewed_by' => $actor->id, 'reviewed_at' => now(), 'review_note' => null])->save();
             $lesson->forceFill(['review_status' => LessonReview::Approved])->save();
         });
+        // Earlier versions' videos make way for this one's, now it reaches learners (S23.23).
+        $keep = $version->renders()->pluck('lesson_media_id')->filter()->all();
+        if ($keep !== []) {
+            LessonMedia::query()->where('lesson_id', $lesson->id)->where('kind', MediaKind::Video->value)->whereNotNull('language')
+                ->whereNotIn('id', $keep)->get()
+                ->each(static function (LessonMedia $old): void {
+                    LessonFiles::disk()->delete($old->path);
+                    $old->delete();
+                });
+        }
         $this->audit->record('lesson.published', Lessons::AUDIT_SUBJECT, (string) $lesson->id, ['version' => $version->version], $actor, $lesson->course->organisation_id);
         IngestLesson::dispatch($lesson->id);
     }
