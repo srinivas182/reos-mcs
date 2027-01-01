@@ -814,14 +814,14 @@
           {
             "key": "stock_avatar",
             "secret": false,
-            "required": true,
+            "required": false,
             "kind": "text",
             "default": null
           },
           {
             "key": "course_lead_avatar",
             "secret": false,
-            "required": true,
+            "required": false,
             "kind": "text",
             "default": null
           },
@@ -861,35 +861,35 @@
           {
             "key": "stock_avatar_id",
             "secret": false,
-            "required": true,
+            "required": false,
             "kind": "text",
             "default": null
           },
           {
             "key": "course_lead_avatar_id",
             "secret": false,
-            "required": true,
+            "required": false,
             "kind": "text",
             "default": null
           },
           {
             "key": "voice_id_en",
             "secret": false,
-            "required": true,
+            "required": false,
             "kind": "text",
             "default": null
           },
           {
             "key": "voice_id_es",
             "secret": false,
-            "required": true,
+            "required": false,
             "kind": "text",
             "default": null
           },
           {
             "key": "engine",
             "secret": false,
-            "required": true,
+            "required": false,
             "kind": "text",
             "default": null
           }

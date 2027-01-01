@@ -30,7 +30,8 @@ const STATUS_TABS: CatalogueStatus[] = [
  * Integrations catalogue (super admin, web journey screen 64): every tool
  * with its status, where and for whom it's available, how many accounts are
  * connected, its health and the "Notify me" demand. Platform services (keys
- * only, never connected by people) have their own tab.
+ * only, never connected by people) have their own tab, and a search on All
+ * finds them too.
  */
 /**
  * Two letters for each tool's badge, different for every tool on the page
@@ -92,7 +93,10 @@ export default function IntegrationsIndex({ integrations }: Props) {
             tab === 'platform'
                 ? platform
                 : tab === 'all'
-                  ? tools
+                  ? // Searching All also finds platform services such as HeyGen (S23.21).
+                    search === ''
+                      ? tools
+                      : [...tools, ...platform]
                   : tools.filter((i) => i.catalogue?.status === tab);
 
         return base.filter(

@@ -9,6 +9,7 @@ use App\Content\Builder\LessonReview;
 use App\Content\Review\ContentChecks;
 use App\Content\TexasExamPrep;
 use App\Enums\OrganisationType;
+use App\Integrations\Catalogue;
 use App\Integrations\CredentialEnvironment;
 use App\Integrations\Credentials\CredentialVault;
 use App\Integrations\IntegrationMode;
@@ -161,6 +162,18 @@ describe('the course lead\'s branded videos', function () {
 
         Http::assertNotSent(fn ($request) => $request->method() === 'POST');
         expect(LessonVersion::query()->where('status', LessonVersion::READY)->count())->toBe(15);
+    });
+});
+
+describe('the HeyGen keys form', function () {
+    it('needs only the API key: the twin has its own voice and the rest is for the stock presenter (S23.21)', function () {
+        $required = static fn (string $id): array => array_values(array_map(
+            static fn ($field): string => $field->key,
+            array_filter(app(Catalogue::class)->find($id)?->fields ?? [], static fn ($field): bool => $field->required),
+        ));
+
+        expect($required('heygen'))->toBe(['api_key'])
+            ->and($required('synthesia'))->not->toContain('course_lead_avatar')->not->toContain('stock_avatar');
     });
 });
 

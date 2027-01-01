@@ -1006,3 +1006,25 @@ Srini asked for the longer material from curriculum v5 (about 60 hours), kept ou
 ### Journey screens
 - Web journey screen 5 (course player) gets the Go deeper card, below the player and above Ask the instructor. It follows the screen's existing section style (card, title, one purpose line, one action).
 - No new screens. The library appears in Learn as a course.
+
+## S23.21 Smoother sidebar scrolling, and HeyGen easy to find
+
+Srini asked for two things: a smoother vertical scroll in the sidebar, and where to find HeyGen in the integrations catalogue.
+
+### As built
+- **Sidebar scrolling:**
+  - The sidebar menu now scrolls inside itself, without pulling the page along with it.
+  - The wide light browser scrollbar is replaced by a thin one in the sidebar's own colours, which gets stronger on hover or focus.
+  - Scrolling is smooth unless the person has asked for reduced motion.
+  - Space is kept for the scrollbar, so the menu doesn't shift when it appears.
+  - The changes are in `resources/css/app.css`, on `[data-sidebar='content']`.
+- **HeyGen keys form:** only the API key is required. The stock avatar, the two voice IDs, the engine and the course lead avatar ID are optional. Before this change, the form wouldn't save without the voice IDs, which are used only by the stock presenter; a twin speaks in its own voice. The same applies to Synthesia's avatars.
+- **Integrations search:** searching on the All tab now also finds platform services (HeyGen, Synthesia, Claude on Bedrock and the others), not only the tools people connect. Without a search, All still lists the tools only, as before. Platform services keep their own tab.
+
+### Tests
+- `resources/js/pages/admin/integrations/index.test.tsx`: searching "heygen" on All finds HeyGen, and All without a search doesn't list it.
+- `TexasExamPrepTest`: HeyGen requires only the API key, and Synthesia's avatars are optional.
+
+### Journey screens
+- Shell sidebar (every web screen): scrolling only, nothing new on screen.
+- Web journey screen 64 (integrations catalogue): search behaviour only.
