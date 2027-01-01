@@ -204,3 +204,57 @@ describe('outcomes, remarks and the learner outline', function () {
             ->where('outline.units', fn ($units): bool => collect($units)->flatMap(fn (array $u) => $u['lessons'])->where('current', true)->pluck('id')->all() === [$first->id]));
     });
 });
+
+describe('when the video vendor says no (S23.24)', function () {
+    it('shows what HeyGen said, and keeps a published lesson with learners', function () {
+        $this->course->forceFill(['status' => CourseStatus::Live])->save();
+        publishLesson($this->lesson, $this->nelle);
+        studioKeys();
+        Http::fake(['api.heygen.com/v3/videos' => Http::response(['error' => ['code' => 'avatar_not_found', 'message' => 'Avatar nelle_look_1 not found']], 400)]);
+
+        $this->actingAs($this->nelle)->post("/course-builder/{$this->course->id}/videos", ['lessons' => [$this->lesson->id]])->assertSessionHasNoErrors();
+
+        expect($this->lesson->refresh()->review_status)->toBe(LessonReview::Approved)
+            ->and(LessonRender::query()->where('status', LessonRender::FAILED)->pluck('failure_detail')->unique()->all())->toBe(['Avatar nelle_look_1 not found']);
+        $this->actingAs($this->nelle)->get("/course-builder/{$this->course->id}?lesson={$this->lesson->id}")
+            ->assertInertia(fn (Assert $page) => $page->where('lesson.video.state', 'failed')
+                ->where('lesson.videos.0.failure', 'Avatar nelle_look_1 not found'));
+    });
+
+    it('gives the course lead\'s twin her cloned voice when it is set', function () {
+        studioKeys(['course_lead_voice_id' => 'nelle_voice']);
+        Http::fake(['api.heygen.com/v3/videos' => Http::response(['data' => ['video_id' => 'vid-1']])]);
+
+        $this->actingAs($this->nelle)->post("/course-builder/{$this->course->id}/videos", ['lessons' => [$this->lesson->id]])->assertSessionHasNoErrors();
+
+        Http::assertSent(fn ($request): bool => (($request['scenes'][1]['input']['voice_id'] ?? null) ?? ($request['voice_id'] ?? null)) === 'nelle_voice');
+    });
+});
+
+describe('HQ', function () {
+    it('opens RealPod\'s own courses in the studio, but not a school\'s, and can\'t start a course', function () {
+        $hq = User::factory()->withTwoFactor()->withRole(Role::SuperAdmin, Organisation::factory()->ofType(OrganisationType::Platform)->create())->create();
+        $schoolCourse = Course::query()->create(['title' => 'Principles of Real Estate I', 'slug' => 'principles-1', 'type' => 'qualifying', 'states' => ['TX'], 'status' => CourseStatus::Draft, 'organisation_id' => $this->school->id]);
+
+        $this->actingAs($hq)->get('/course-builder')->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->where('can_create', false)
+            ->where('courses', fn ($courses): bool => collect($courses)->pluck('id')->contains($this->course->id) && ! collect($courses)->pluck('id')->contains($schoolCourse->id)));
+        $this->actingAs($hq)->get("/course-builder/{$this->course->id}")->assertOk();
+        $this->actingAs($hq)->get("/course-builder/{$schoolCourse->id}")->assertNotFound();
+        $this->actingAs($hq)->post('/course-builder', ['title' => 'New', 'type' => 'qualifying', 'delivery' => 'self_paced'])->assertNotFound();
+        $this->actingAs($hq)->post("/course-builder/lessons/{$this->lesson->id}/review/approve-all")->assertSessionHasNoErrors();
+    });
+
+    it('finds courses and lessons from the top bar search', function () {
+        $hq = User::factory()->withTwoFactor()->withRole(Role::SuperAdmin, Organisation::factory()->ofType(OrganisationType::Platform)->create())->create();
+
+        $this->actingAs($hq)->getJson('/search?q=commissions')->assertOk()
+            ->assertJsonPath('data.lessons.0.id', $this->lesson->id)
+            ->assertJsonPath('data.lessons.0.course_id', $this->course->id);
+        $this->actingAs($hq)->getJson('/search?q=exam prep')->assertOk()->assertJsonPath('data.courses.0.id', $this->course->id);
+        $this->actingAs($hq)->getJson('/search?q=x')->assertUnprocessable();
+
+        $candidate = User::factory()->withRole(Role::Candidate, $this->school)->create(['onboarded_at' => now()]);
+        $this->actingAs($candidate)->getJson('/search?q=commissions')->assertOk()->assertJsonPath('data.lessons', []);
+    });
+});

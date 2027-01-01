@@ -49,7 +49,13 @@ final readonly class HeyGenVideo implements AvatarVideo
     public function start(string $avatar, string $language, string $script, string $title, string $reference): string
     {
         $stock = $avatar !== '' && $avatar === $this->stockAvatar();
-        $voice = $stock ? ($this->keys['voice_id_'.$language] ?? '') : '';
+        // The stock presenter needs a voice. The course lead's twin uses her cloned voice when it's set (S23.24);
+        // a school instructor's twin speaks in the voice HeyGen cloned from their footage.
+        $voice = match (true) {
+            $stock => trim($this->keys['voice_id_'.$language] ?? ''),
+            $avatar === $this->courseLeadAvatar() => trim($this->keys['course_lead_voice_id'] ?? ''),
+            default => '',
+        };
         $engine = trim($this->keys['engine'] ?? '');
 
         if ($avatar === '' || ($stock && $voice === '')) {

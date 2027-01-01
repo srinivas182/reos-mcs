@@ -718,6 +718,8 @@ entries:
         # the course lead's twin speaks in its own voice, and the engine defaults to HeyGen's (S23.21).
         - { key: stock_avatar_id, required: false }
         - { key: course_lead_avatar_id, required: false }
+        # The course lead's cloned voice, for both languages (S23.24).
+        - { key: course_lead_voice_id, required: false }
         - { key: voice_id_en, required: false }
         - { key: voice_id_es, required: false }
         - { key: engine, required: false }

@@ -21,6 +21,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { statusTone } from '@/components/builder/types';
 import { Checkbox } from '@/components/ui/checkbox';
+import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 import { reorder } from '@/routes/builder/studio';
@@ -94,6 +95,18 @@ export function StudioOutline({
         ) as Record<OutlineFilter, number>;
     }, [units]);
 
+    // Every lesson the search and filter show, to tick in one go (S23.24).
+    const shownIds = units
+        .flatMap((u) => u.lessons)
+        .filter(
+            (l) =>
+                matches(l, filter) &&
+                (q === '' || l.title.toLowerCase().includes(q)),
+        )
+        .map((l) => l.id);
+    const allShown =
+        shownIds.length > 0 && shownIds.every((id) => selected.has(id));
+
     return (
         <nav
             aria-label={t('courseStudio.outline.label')}
@@ -138,6 +151,20 @@ export function StudioOutline({
                         </button>
                     ))}
                 </div>
+                {shownIds.length > 0 ? (
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => onSelect(shownIds, !allShown)}
+                        className="self-start"
+                    >
+                        {allShown
+                            ? t('courseStudio.outline.clearShown')
+                            : t('courseStudio.outline.selectShown', {
+                                  count: shownIds.length,
+                              })}
+                    </Button>
+                ) : null}
             </div>
 
             <div className="min-h-0 flex-1 space-y-1 overflow-y-auto overscroll-contain p-2">

@@ -93,6 +93,6 @@ final class CourseStudioController extends Controller
     private function allow(Course $course, User $user, ActiveRole $roles, CourseBuilder $builder): void
     {
         $membership = $roles->for($user);
-        abort_unless($membership !== null && in_array($membership->role, [Role::SchoolAdmin, Role::Instructor], true) && $builder->canEdit($user, $membership, $course), 404);
+        abort_unless($membership !== null && in_array($membership->role, [Role::SchoolAdmin, Role::Instructor, Role::SuperAdmin], true) && $builder->canEdit($user, $membership, $course), 404);
     }
 }

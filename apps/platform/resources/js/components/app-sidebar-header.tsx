@@ -1,6 +1,7 @@
 import { Link, usePage } from '@inertiajs/react';
 import { Bell } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { GlobalSearch } from '@/components/global-search';
 import { LessonSearch } from '@/components/lesson-search';
 import { HeaderRoleSwitcher } from '@/components/role-switcher';
 import { StateSwitcher } from '@/components/state-switcher';
@@ -44,9 +45,14 @@ export function AppSidebarHeader() {
                 aria-label={t('nav.openMenu')}
             />
 
-            {current && LEARNERS.includes(current.role) && !onLearn ? (
-                <LessonSearch />
-            ) : null}
+            {/* Learners search inside their lessons (A5.3b); everyone else searches pages, courses and lessons (S23.24). */}
+            {current && LEARNERS.includes(current.role) ? (
+                onLearn ? null : (
+                    <LessonSearch />
+                )
+            ) : (
+                <GlobalSearch />
+            )}
 
             <div className="ml-auto flex min-w-0 items-center gap-2 sm:gap-3">
                 {region && current?.role !== 'super_admin' ? (

@@ -53,15 +53,15 @@ const render = (ui: ReactElement) =>
     baseRender(<I18nextProvider i18n={i18n}>{ui}</I18nextProvider>);
 
 describe('integrations catalogue (screen 64)', () => {
-    it('finds platform services from the All tab when searching (S23.21)', async () => {
+    it('lists platform services on All, and names that match first (S23.24)', async () => {
         const user = userEvent.setup();
         render(<IntegrationsIndex integrations={integrations} />);
 
-        // Without a search, All lists the tools people connect, not platform services.
+        // All means everything: the tools people connect and platform services.
         expect(screen.getByText('Salesforce')).toBeInTheDocument();
         expect(
-            screen.queryByText('HeyGen (AI avatar lessons)'),
-        ).not.toBeInTheDocument();
+            screen.getByText('HeyGen (AI avatar lessons)'),
+        ).toBeInTheDocument();
 
         await user.type(screen.getByRole('searchbox'), 'heygen');
 

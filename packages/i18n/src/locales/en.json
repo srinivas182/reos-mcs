@@ -701,7 +701,8 @@
       "voice_id_es": "Spanish voice ID",
       "course_lead_avatar_id": "Course lead avatar ID (RealPod's own courses)",
       "course_lead_avatar": "Course lead avatar (RealPod's own courses)",
-      "cost_per_minute": "Cost per video minute in US dollars, for estimates"
+      "cost_per_minute": "Cost per video minute in US dollars, for estimates",
+      "course_lead_voice_id": "Course lead voice ID (RealPod's own courses)"
     },
     "checks": {
       "test": "Test connection",
@@ -14973,7 +14974,10 @@
       "items_other": "{{count}} items to review",
       "select": "Select {{lesson}}",
       "selectUnit": "Select every lesson in {{unit}}",
-      "move": "Move {{lesson}}. Press Space, then the arrow keys."
+      "move": "Move {{lesson}}. Press Space, then the arrow keys.",
+      "selectShown_one": "Select the {{count}} lesson shown",
+      "selectShown_other": "Select all {{count}} lessons shown",
+      "clearShown": "Clear the selection"
     },
     "overview": {
       "title": "What needs you",
@@ -15063,7 +15067,9 @@
       },
       "failed": {
         "title": "The video couldn't be made",
-        "again": "Try again"
+        "again": "Try again",
+        "said": "{{vendor}} said: “{{message}}”. Fix that in Integrations, then try again.",
+        "body": "{{vendor}} turned the request down. Check its keys, avatar and credits in Integrations, then try again."
       },
       "download": "Download the {{language}} video"
     },
@@ -15196,6 +15202,24 @@
       "state_other": "Texas portion · {{count}} scored questions",
       "lessons_one": "{{count}} lesson",
       "lessons_other": "{{count}} lessons"
+    }
+  },
+  "search": {
+    "placeholder": "Search pages, courses and lessons",
+    "shortcut": "Ctrl K",
+    "title": "Search",
+    "help": "Type to find a page, a course or a lesson. Use the arrow keys and Enter to open it.",
+    "results": "Results",
+    "nothing": "Nothing matches “{{query}}”.",
+    "lessonCount_one": "{{count}} lesson",
+    "lessonCount_other": "{{count}} lessons",
+    "findPeople": "Find people matching “{{query}}”",
+    "findTenants": "Find organizations matching “{{query}}”",
+    "groups": {
+      "pages": "Pages",
+      "courses": "Courses",
+      "lessons": "Lessons",
+      "admin": "People and organizations"
     }
   }
 }

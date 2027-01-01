@@ -58,6 +58,7 @@ final class CourseBuilderController extends Controller
                 'id' => $c->id, 'title' => $c->title, 'type' => $c->type->value, 'delivery' => $c->delivery->value, 'status' => $c->status->value,
                 'hours' => $c->hours === null ? null : (float) $c->hours, 'modules' => $c->modules()->count(), 'lessons' => $c->lessons()->count(),
             ])->all(),
+            'can_create' => $builder->school($membership) !== null,
             'types' => CourseType::values(),
             'deliveries' => Delivery::values(),
         ]);
@@ -71,7 +72,10 @@ final class CourseBuilderController extends Controller
             'delivery' => ['required', Rule::in(Delivery::values())],
             'hours' => ['nullable', 'numeric', 'min:0', 'max:500'],
         ]);
-        $course = $builder->create($user, $this->membership($user, $roles, $builder), [
+        $membership = $this->membership($user, $roles, $builder);
+        // New courses belong to a school; HQ's own courses come from RealPod's installers.
+        abort_if($builder->school($membership) === null, 404);
+        $course = $builder->create($user, $membership, [
             'title' => (string) $data['title'], 'type' => (string) $data['type'], 'delivery' => (string) $data['delivery'], 'hours' => is_numeric($data['hours'] ?? null) ? (float) $data['hours'] : null,
         ]);
 
@@ -363,7 +367,7 @@ final class CourseBuilderController extends Controller
     private function membership(User $user, ActiveRole $roles, CourseBuilder $builder): Membership
     {
         $membership = $roles->for($user);
-        abort_unless($membership !== null && $builder->school($membership) !== null, 404);
+        abort_unless($membership !== null && $builder->builds($membership), 404);
 
         return $membership;
     }

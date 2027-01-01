@@ -1111,3 +1111,45 @@ Srini asked for course management that HQ and Nelle find easy and visual, with t
 - Web journey screen 5 (lesson player): outline aside, text under the video.
 - Web journey screen 4 (Learn): course cards.
 - Shell sidebar for candidates: labelled sections.
+
+## S23.24 Global search, HQ in the course studio, and HeyGen's own words
+
+Srini, signed in as HQ, couldn't find the course builder. It wasn't in HQ's menu, and HQ couldn't open it at all. The first real HeyGen videos from the studio failed with no reason shown, and a failed remake took a published lesson away from learners. HeyGen wasn't on the integrations list's All tab either.
+
+### As built
+- **Global search (top bar, Ctrl K / ⌘K):** every role except learners, who keep "Search your lessons". It searches:
+  - pages from the person's own menu;
+  - the courses and lessons they build, with a lesson opening straight into the studio's Curriculum tab;
+  - for HQ, "Find people matching …" and "Find organizations matching …". These open the People and Tenants lists, which keep their identity check, so the search lists no personal details itself.
+  - The server part is `GET /search?q=` (`GlobalSearch`, `GlobalSearchRequest`): two-step for admins, 60 a minute, and only courses and lessons the person may edit.
+- **HQ in the course studio:** HQ (super admin) opens, reviews and makes videos for RealPod's own courses (no organization: the exam prep and its library).
+  - Its menu has **Catalog › Courses**.
+  - HQ can't start a course there (`can_create` false) or open a school's course. Schools' courses stay the school's, through support access.
+  - `CourseBuilder::builds()` and `editable()` decide which courses; the studio and review controllers accept the super admin only through `canEdit`.
+- **Make videos answers at once:** the vendor calls run in `StartLessonRenders` on the content queue.
+- **What the vendor said:** a failed render keeps HeyGen's message in `lesson_renders.failure_detail`, either from the error answer or from the failure status. The lesson's Video tab shows "HeyGen said: “…”. Fix that in Integrations, then try again."
+- **A failed remake keeps a published lesson published,** on its current video.
+- **Course lead voice ID:** a new optional HeyGen field for Nelle's cloned voice, sent with her twin. A school instructor's twin still speaks in its own cloned voice, and stock voices stay on the stock presenter.
+- **Integrations, All tab:** lists everything, platform services such as HeyGen included. A search lists names that match before purposes or categories ("gen" no longer shows "agent" tools first).
+- **Curriculum:** "Select all N lessons shown" ticks every lesson the filter shows, for example all 15 under Needs video.
+- The Redis dump file committed by mistake in S23.23 is removed and ignored.
+
+### Tests
+- `CourseStudioTest`:
+  - HeyGen's error message is stored and shown, and the published lesson stays published;
+  - the course lead's cloned voice is sent;
+  - HQ opens RealPod's courses but not a school's, and can't create a course;
+  - search finds courses and lessons for HQ and nothing for a candidate;
+  - a one-letter search is refused.
+- `AiLessonPipelineTest`: a school instructor's twin still gets no stock voice.
+- `resources/js/components/global-search.test.tsx`: Ctrl K, HQ's Courses page, a lesson opening in the studio, and the people and organization actions.
+- `resources/js/lib/navigation.test.ts`: HQ's menu has Courses.
+- `resources/js/pages/admin/integrations/index.test.tsx`: All lists HeyGen, and a search finds it.
+- The global search is bound to the page's shell (person, role, menu), like the lesson search, so it has tests rather than a story.
+
+### Journey screens
+- Shell top bar (every web screen): the search box in the top bar's search slot.
+- HQ shell sidebar: Catalog › Courses.
+- Web journey screen 43 (course studio): failure message, and "Select all shown" in the outline.
+- Web journey screen 64 (integrations catalogue): All lists platform services.
+- Web journey screen 65 (integration detail): the Course lead voice ID field.

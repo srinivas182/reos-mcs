@@ -17,6 +17,7 @@ use App\Content\MediaStatus;
 use App\Content\Review\ContentChecks;
 use App\Jobs\DraftLessonVersion;
 use App\Jobs\ProcessLessonMedia;
+use App\Jobs\StartLessonRenders;
 use App\Models\AvatarConsent;
 use App\Models\Course;
 use App\Models\CourseModule;
@@ -33,6 +34,7 @@ use App\Services\Audit\AuditLogger;
 use App\Services\Content\LessonFiles;
 use App\Services\Content\Lessons;
 use App\Tenancy\Tenancy;
+use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
@@ -322,7 +324,8 @@ final readonly class LessonPipeline
             $this->credits->chargeSchool($school, $actor, self::FEATURE, 'render', $credits, (string) $version->id);
         }
         $this->audit->record('lesson.rerendered', Lessons::AUDIT_SUBJECT, (string) $lesson->id, ['version' => $version->version], $actor, $school?->id);
-        $this->startRenders($version);
+        // The vendor calls run in the background: the studio answers at once (S23.24).
+        StartLessonRenders::dispatch($version->id);
 
         return $version;
     }
@@ -380,7 +383,7 @@ final readonly class LessonPipeline
                 $render->forceFill(['external_id' => $id, 'status' => LessonRender::RENDERING, 'checked_at' => null])->save();
             } catch (Throwable $e) {
                 report($e);
-                $render->forceFill(['status' => LessonRender::FAILED, 'failure' => 'builder.ai.failed.render'])->save();
+                $render->forceFill(['status' => LessonRender::FAILED, 'failure' => 'builder.ai.failed.render', 'failure_detail' => self::vendorSaid($e)])->save();
             }
         }
 
@@ -431,7 +434,8 @@ final readonly class LessonPipeline
         }
 
         if ($result['status'] === 'failed') {
-            $render->forceFill(['status' => LessonRender::FAILED, 'failure' => 'builder.ai.failed.render'])->save();
+            $said = is_string($result['error'] ?? null) ? mb_substr(trim($result['error']), 0, 300) : null;
+            $render->forceFill(['status' => LessonRender::FAILED, 'failure' => 'builder.ai.failed.render', 'failure_detail' => $said])->save();
             $this->settle($render->version);
 
             return false;
@@ -573,10 +577,30 @@ final readonly class LessonPipeline
         }
     }
 
+    /**
+     * What the vendor said, short and without the request: the message from
+     * its JSON answer, or the error's own words (S23.24).
+     */
+    private static function vendorSaid(Throwable $e): string
+    {
+        if ($e instanceof RequestException) {
+            $message = $e->response->json('error.message') ?? $e->response->json('message') ?? $e->response->json('error');
+            $said = is_string($message) ? $message : 'HTTP '.$e->response->status();
+        } else {
+            $said = $e->getMessage();
+        }
+
+        return mb_substr(trim($said), 0, 300);
+    }
+
     private function fail(LessonVersion $version, string $reason): void
     {
         $version->forceFill(['status' => LessonVersion::FAILED, 'failure' => $reason])->save();
         $lesson = $version->lesson;
+        // A published lesson stays with learners on its current video when a new one fails (S23.24).
+        if ($lesson->review_status === LessonReview::Approved) {
+            return;
+        }
         // A lesson whose first version failed goes back to draft; one with an earlier version waits in review.
         $earlier = $lesson->versions()->where('id', '!=', $version->id)->where('status', LessonVersion::READY)->exists();
         $lesson->forceFill(['review_status' => $earlier ? LessonReview::InReview : LessonReview::Draft])->save();

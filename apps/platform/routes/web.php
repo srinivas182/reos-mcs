@@ -103,6 +103,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Deals\DealsPageController;
 use App\Http\Controllers\Deals\SignaturePageController;
 use App\Http\Controllers\Feedback\AgentFeedbackPageController;
+use App\Http\Controllers\GlobalSearchController;
 use App\Http\Controllers\Help\HelpController;
 use App\Http\Controllers\Instructor\QuestionsPageController;
 use App\Http\Controllers\Leads\FarmPageController;
@@ -986,6 +987,9 @@ Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:courses.m
 });
 // The instructor's avatar sample, through a signed link (A7.1b).
 Route::get('avatar-samples/{consent}', [AvatarController::class, 'sample'])->whereUuid('consent')->middleware(['signed', 'throttle:60,1,avatar-sample'])->name('avatar.sample');
+// The top bar's global search (S23.24): courses and lessons the person builds; pages come from their menu.
+Route::get('search', GlobalSearchController::class)->middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'throttle:60,1,global-search'])->name('search');
+
 // The course builder (A7.2, instructor screen 43): school admins and the instructors who teach each course.
 Route::middleware(['auth', 'verified', EnsureAdminTwoStep::class, 'can:learning.teach'])->name('builder.')->group(function () {
     Route::get('course-builder', [CourseBuilderController::class, 'index'])->name('index');
