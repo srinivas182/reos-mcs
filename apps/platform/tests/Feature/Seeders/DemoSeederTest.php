@@ -4,11 +4,19 @@ declare(strict_types=1);
 
 use App\Authorization\Membership;
 use App\Authorization\Role;
+use App\Content\Builder\LessonReview;
+use App\Content\CourseStatus;
+use App\Content\TexasExamPrep;
+use App\Models\Lesson;
 use App\Models\Organisation;
 use App\Models\PolicyManual;
+use App\Models\QuizQuestion;
+use App\Models\ReviewItem;
+use App\Models\SessionOffer;
 use App\Models\User;
 use App\Services\Authorization\Memberships;
 use Database\Seeders\DatabaseSeeder;
+use Database\Seeders\Demo\DemoContent;
 use Database\Seeders\Demo\DemoTenants;
 use Database\Seeders\Demo\Personas;
 use Database\Seeders\DemoSeeder;
@@ -129,4 +137,29 @@ it('gives Lone Star Realty a sample policy manual, so James can ask the virtual 
         ->and(PolicyManual::query()->sole()->conflicts[0]['rule'])->toBe('brokerage.trust_money');
     $this->actingAs($james)->postJson('/api/v1/virtual-broker/questions', ['question' => 'Do I leave a business card after a showing?'])
         ->assertCreated()->assertJsonPath('data.status', 'answered')->assertJsonPath('data.sources.0.title', '9. Showings');
+});
+
+it('publishes RealPod\'s Texas exam prep as Nelle reviewed it, leaving T4.2 for the live review (S23.19)', function () {
+    Storage::fake(config()->string('reos.content.disk'));
+    $this->seed(DatabaseSeeder::class);
+
+    $course = TexasExamPrep::course();
+    $nelle = User::query()->where('email', DemoContent::NELLE)->sole();
+    $written = Lesson::query()->where('course_id', $course?->id)->whereHas('versions');
+
+    expect($course?->status)->toBe(CourseStatus::Live)
+        ->and($course?->instructors()->pluck('users.id')->all())->toBe([$nelle->id])
+        ->and((clone $written)->where('review_status', LessonReview::Approved)->count())->toBe(14)
+        ->and((clone $written)->where('review_status', '!=', LessonReview::Approved)->pluck('title')->all())->toBe(['T4.2 Written agreements before showing (SB 1968)'])
+        ->and(QuizQuestion::query()->whereIn('review_item_id', ReviewItem::query()->whereIn('lesson_id', (clone $written)->select('id'))->select('id'))->count())->toBe(84);
+});
+
+it('offers Nelle\'s paid 1-on-1 sessions at the agreed prices and hours (S23.19)', function () {
+    Storage::fake(config()->string('reos.content.disk'));
+    $this->seed(DatabaseSeeder::class);
+
+    $offer = SessionOffer::query()->whereHas('user', fn ($q) => $q->where('email', DemoContent::NELLE))->sole();
+    $hours = collect($offer->hours)->flatten(1)->sum(fn (array $slot) => (strtotime($slot[1]) - strtotime($slot[0])) / 3600);
+
+    expect($offer->price_30_cents)->toBe(2500)->and($offer->price_60_cents)->toBe(4500)->and($hours)->toEqual(20)->and($offer->active)->toBeTrue();
 });

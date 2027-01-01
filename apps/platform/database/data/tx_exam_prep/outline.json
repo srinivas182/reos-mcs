@@ -1,0 +1,576 @@
+{
+ "units": [
+  {
+   "key": "N1",
+   "portion": "national",
+   "questions": 11,
+   "title": {
+    "en": "Real Property, Legal Descriptions and Land Use",
+    "es": "Propiedad inmueble, descripciones legales y uso del suelo"
+   },
+   "lessons": [
+    {
+     "number": "N1.1",
+     "title": {
+      "en": "Land, property rights and fixtures",
+      "es": "Terreno, derechos de propiedad y accesorios fijos"
+     },
+     "video": 4
+    },
+    {
+     "number": "N1.2",
+     "title": {
+      "en": "What makes land valuable, and legal descriptions",
+      "es": "Qué da valor al terreno y las descripciones legales"
+     },
+     "video": 4
+    },
+    {
+     "number": "N1.3",
+     "title": {
+      "en": "Land use controls: public and private",
+      "es": "Controles del uso del suelo: públicos y privados"
+     },
+     "video": 4
+    }
+   ]
+  },
+  {
+   "key": "N2",
+   "portion": "national",
+   "questions": 9,
+   "title": {
+    "en": "Ownership, Transfer and Recording of Title",
+    "es": "Propiedad, transmisión y registro del título"
+   },
+   "lessons": [
+    {
+     "number": "N2.1",
+     "title": {
+      "en": "Estates in land: freehold and leasehold",
+      "es": "Derechos sobre la tierra: dominio y arrendamiento"
+     },
+     "video": 4
+    },
+    {
+     "number": "N2.2",
+     "title": {
+      "en": "Ways to hold title, and encumbrances",
+      "es": "Formas de tener el título y gravámenes"
+     },
+     "video": 4
+    },
+    {
+     "number": "N2.3",
+     "title": {
+      "en": "Deeds, recording and title insurance",
+      "es": "Escrituras, registro y seguro de título"
+     },
+     "video": 4
+    }
+   ]
+  },
+  {
+   "key": "N3",
+   "portion": "national",
+   "questions": 11,
+   "title": {
+    "en": "Property Value and Appraisal",
+    "es": "Valor de la propiedad y tasación"
+   },
+   "lessons": [
+    {
+     "number": "N3.1",
+     "title": {
+      "en": "What value means, and the appraisal process",
+      "es": "Qué es el valor y el proceso de tasación"
+     },
+     "video": 4
+    },
+    {
+     "number": "N3.2",
+     "title": {
+      "en": "Sales comparison and cost approaches",
+      "es": "Enfoques de comparación de ventas y de costo"
+     },
+     "video": 4
+    },
+    {
+     "number": "N3.3",
+     "title": {
+      "en": "Income approach, CMAs and BPOs",
+      "es": "Enfoque de ingresos, CMA y BPO"
+     },
+     "video": 4
+    }
+   ]
+  },
+  {
+   "key": "N4",
+   "portion": "national",
+   "questions": 16,
+   "title": {
+    "en": "Real Estate Contracts and Agency",
+    "es": "Contratos y representación en bienes raíces"
+   },
+   "lessons": [
+    {
+     "number": "N4.1",
+     "title": {
+      "en": "Contract basics: kinds, elements and status",
+      "es": "Bases de los contratos: tipos, elementos y estado"
+     },
+     "video": 4
+    },
+    {
+     "number": "N4.2",
+     "title": {
+      "en": "Performance, breach, sales contracts and options",
+      "es": "Cumplimiento, incumplimiento, compraventa y opciones"
+     },
+     "video": 4
+    },
+    {
+     "number": "N4.3",
+     "title": {
+      "en": "Agency: how it starts and ends",
+      "es": "Representación: cómo empieza y termina"
+     },
+     "video": 4
+    },
+    {
+     "number": "N4.4",
+     "title": {
+      "en": "Duties to clients and customers",
+      "es": "Deberes con clientes y con terceros"
+     },
+     "video": 4
+    }
+   ]
+  },
+  {
+   "key": "N5",
+   "portion": "national",
+   "questions": 10,
+   "title": {
+    "en": "Real Estate Practice",
+    "es": "Práctica inmobiliaria"
+   },
+   "lessons": [
+    {
+     "number": "N5.1",
+     "title": {
+      "en": "The broker's job and brokerage agreements",
+      "es": "El trabajo del bróker y los acuerdos de corretaje"
+     },
+     "video": 4
+    },
+    {
+     "number": "N5.2",
+     "title": {
+      "en": "Fair housing",
+      "es": "Vivienda justa"
+     },
+     "video": 4
+    },
+    {
+     "number": "N5.3",
+     "title": {
+      "en": "Property management, antitrust and risk",
+      "es": "Administración de propiedades, competencia y riesgos"
+     },
+     "video": 4
+    }
+   ]
+  },
+  {
+   "key": "N6",
+   "portion": "national",
+   "questions": 9,
+   "title": {
+    "en": "Property Disclosures and Environmental Issues",
+    "es": "Divulgaciones y temas ambientales"
+   },
+   "lessons": [
+    {
+     "number": "N6.1",
+     "title": {
+      "en": "Environmental hazards and federal laws",
+      "es": "Riesgos ambientales y leyes federales"
+     },
+     "video": 4
+    },
+    {
+     "number": "N6.2",
+     "title": {
+      "en": "Flood zones and disclosure duties",
+      "es": "Zonas inundables y deberes de divulgación"
+     },
+     "video": 4
+    }
+   ]
+  },
+  {
+   "key": "N7",
+   "portion": "national",
+   "questions": 7,
+   "title": {
+    "en": "Financing and Settlement",
+    "es": "Financiamiento y cierre"
+   },
+   "lessons": [
+    {
+     "number": "N7.1",
+     "title": {
+      "en": "Notes, deeds of trust, loan types and lenders",
+      "es": "Pagarés, escrituras de fideicomiso, tipos de préstamo y prestamistas"
+     },
+     "video": 4
+    },
+    {
+     "number": "N7.2",
+     "title": {
+      "en": "Federal lending laws and closing",
+      "es": "Leyes federales de préstamos y el cierre"
+     },
+     "video": 4
+    }
+   ]
+  },
+  {
+   "key": "N8",
+   "portion": "national",
+   "questions": 7,
+   "title": {
+    "en": "Real Estate Math",
+    "es": "Matemáticas de bienes raíces"
+   },
+   "lessons": [
+    {
+     "number": "N8.1",
+     "title": {
+      "en": "The one method: Part ÷ Whole = Rate",
+      "es": "Un solo método: parte ÷ total = tasa"
+     },
+     "video": 4
+    },
+    {
+     "number": "N8.2",
+     "title": {
+      "en": "Area and measurement",
+      "es": "Área y medidas"
+     },
+     "video": 4
+    },
+    {
+     "number": "N8.3",
+     "title": {
+      "en": "Commissions and splits",
+      "es": "Comisiones y repartos"
+     },
+     "video": 4
+    },
+    {
+     "number": "N8.4",
+     "title": {
+      "en": "Loans: LTV, points and interest",
+      "es": "Préstamos: LTV, puntos e intereses"
+     },
+     "video": 4
+    },
+    {
+     "number": "N8.5",
+     "title": {
+      "en": "Prorations and closing costs",
+      "es": "Prorrateos y costos de cierre"
+     },
+     "video": 4
+    },
+    {
+     "number": "N8.6",
+     "title": {
+      "en": "Value, investment and property management math",
+      "es": "Matemáticas de valor, inversión y administración"
+     },
+     "video": 4
+    }
+   ]
+  },
+  {
+   "key": "T1",
+   "portion": "state",
+   "questions": 3,
+   "title": {
+    "en": "TREC: Duties and Powers",
+    "es": "TREC: funciones y facultades"
+   },
+   "lessons": [
+    {
+     "number": "T1.1",
+     "title": {
+      "en": "TREC, complaints and penalties",
+      "es": "TREC, quejas y sanciones"
+     },
+     "video": 4
+    }
+   ]
+  },
+  {
+   "key": "T2",
+   "portion": "state",
+   "questions": 3,
+   "title": {
+    "en": "Licensing in Texas",
+    "es": "Licencias en Texas"
+   },
+   "lessons": [
+    {
+     "number": "T2.1",
+     "title": {
+      "en": "Who needs a license, and getting and keeping one",
+      "es": "Quién necesita licencia, y cómo obtenerla y conservarla"
+     },
+     "video": 4
+    }
+   ]
+  },
+  {
+   "key": "T3",
+   "portion": "state",
+   "questions": 9,
+   "title": {
+    "en": "Standards of Conduct",
+    "es": "Normas de conducta"
+   },
+   "lessons": [
+    {
+     "number": "T3.1",
+     "title": {
+      "en": "TREC's Canons and grounds for discipline",
+      "es": "Los Cánones de TREC y las causas de sanción"
+     },
+     "video": 4
+    },
+    {
+     "number": "T3.2",
+     "title": {
+      "en": "Unauthorized practice of law and trust accounts",
+      "es": "Ejercicio no autorizado del derecho y cuentas fiduciarias"
+     },
+     "video": 4
+    },
+    {
+     "number": "T3.3",
+     "title": {
+      "en": "Fees, rebates and advertising",
+      "es": "Honorarios, reembolsos y publicidad"
+     },
+     "video": 4
+    }
+   ]
+  },
+  {
+   "key": "T4",
+   "portion": "state",
+   "questions": 11,
+   "title": {
+    "en": "Agency and Brokerage in Texas",
+    "es": "Representación y corretaje en Texas"
+   },
+   "lessons": [
+    {
+     "number": "T4.1",
+     "title": {
+      "en": "The IABS and saying who you represent",
+      "es": "El IABS y decir a quién representa"
+     },
+     "video": 4
+    },
+    {
+     "number": "T4.2",
+     "title": {
+      "en": "Written agreements before showing (SB 1968)",
+      "es": "Acuerdos por escrito antes de mostrar (SB 1968)"
+     },
+     "video": 4
+    },
+    {
+     "number": "T4.3",
+     "title": {
+      "en": "Intermediary practice and appointments",
+      "es": "Intermediación y designaciones"
+     },
+     "video": 4
+    },
+    {
+     "number": "T4.4",
+     "title": {
+      "en": "Duties to your client, and getting paid",
+      "es": "Deberes con su cliente y el cobro"
+     },
+     "video": 4
+    },
+    {
+     "number": "T4.5",
+     "title": {
+      "en": "Brokers, supervisors and unlicensed assistants",
+      "es": "Brókers, supervisores y asistentes sin licencia"
+     },
+     "video": 4
+    }
+   ]
+  },
+  {
+   "key": "T5",
+   "portion": "state",
+   "questions": 9,
+   "title": {
+    "en": "Texas Contracts and Forms",
+    "es": "Contratos y formularios de Texas"
+   },
+   "lessons": [
+    {
+     "number": "T5.1",
+     "title": {
+      "en": "TREC forms: which one, and when",
+      "es": "Formularios de TREC: cuál y cuándo"
+     },
+     "video": 4
+    },
+    {
+     "number": "T5.2",
+     "title": {
+      "en": "Walking through the resale contract",
+      "es": "Recorrido por el contrato de reventa"
+     },
+     "video": 5
+    },
+    {
+     "number": "T5.3",
+     "title": {
+      "en": "The statute of frauds in Texas",
+      "es": "La ley contra el fraude en Texas"
+     },
+     "video": 4
+    },
+    {
+     "number": "T5.4",
+     "title": {
+      "en": "The Seller's Disclosure Notice",
+      "es": "El aviso de divulgación del vendedor"
+     },
+     "video": 4
+    }
+   ]
+  },
+  {
+   "key": "T6",
+   "portion": "state",
+   "questions": 5,
+   "title": {
+    "en": "Texas Special Topics",
+    "es": "Temas especiales de Texas"
+   },
+   "lessons": [
+    {
+     "number": "T6.1",
+     "title": {
+      "en": "Community property, homestead, DTPA, wills and estates",
+      "es": "Bienes gananciales, homestead, DTPA, testamentos y sucesiones"
+     },
+     "video": 4
+    },
+    {
+     "number": "T6.2",
+     "title": {
+      "en": "Landlord-tenant, foreclosure, liens, HOAs, VLB and equitable interest",
+      "es": "Arrendamiento, ejecución hipotecaria, gravámenes, HOA, VLB e interés equitativo"
+     },
+     "video": 4
+    }
+   ]
+  }
+ ],
+ "plan": {
+  "nights": [
+   [
+    "Diagnostic (25 questions, 30 min)",
+    "N8.1",
+    "T4.1"
+   ],
+   [
+    "N4.1",
+    "T4.2",
+    "N8.2"
+   ],
+   [
+    "N4.2",
+    "T4.3",
+    "N8.3"
+   ],
+   [
+    "N4.3",
+    "N4.4",
+    "T4.4"
+   ],
+   [
+    "T5.1",
+    "T5.2",
+    "N8.4"
+   ],
+   [
+    "T5.3",
+    "T5.4",
+    "T4.5"
+   ],
+   [
+    "Weekly check-up (30 questions, 40 min)",
+    "N1.1",
+    "N1.2"
+   ],
+   [
+    "N1.3",
+    "N2.1",
+    "N8.5"
+   ],
+   [
+    "N2.2",
+    "N2.3",
+    "T3.1"
+   ],
+   [
+    "N3.1",
+    "N3.2",
+    "T3.2"
+   ],
+   [
+    "N3.3",
+    "N5.1",
+    "T3.3"
+   ],
+   [
+    "N5.2",
+    "N5.3",
+    "N8.6"
+   ],
+   [
+    "N6.1",
+    "N6.2",
+    "T6.1"
+   ],
+   [
+    "N7.1",
+    "N7.2",
+    "T6.2",
+    "T1.1",
+    "T2.1"
+   ]
+  ],
+  "simulation": "Day 15: full exam simulation (national 85 questions in 150 min + Texas 50 in 90 min)",
+  "budget": {
+   "nights_hours": 13.5,
+   "simulation_hours": 4.0,
+   "total_hours": 17.5
+  }
+ }
+}

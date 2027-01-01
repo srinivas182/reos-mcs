@@ -39,6 +39,9 @@ use Illuminate\Validation\ValidationException;
  */
 final readonly class CourseBuilder
 {
+    /** The presenter value for RealPod's course lead (S23.19). */
+    public const COURSE_LEAD = 'course_lead';
+
     /** Spoken words per minute, for "what AI will make". */
     public const WORDS_PER_MINUTE = 140;
 
@@ -178,6 +181,12 @@ final readonly class CourseBuilder
     {
         $list = [];
         $school = $course->owner;
+
+        // RealPod's own courses can be presented by the course lead's twin (S23.19).
+        if ($course->organisation_id === null) {
+            $label = __('builder.settings.courseLead');
+            $list[] = ['value' => self::COURSE_LEAD, 'label' => is_string($label) ? $label : self::COURSE_LEAD];
+        }
 
         if ($school !== null) {
             foreach ($course->instructors()->orderBy('name')->get() as $instructor) {

@@ -57,6 +57,12 @@ deploy/preview/bin/deploy.sh
 
 Only the tunnel reaches Caddy, so on its own the app would see the tunnel's address for every visitor, and every per-address limit (sign-in, reset links, registering) would be shared by everyone. `deploy/preview/Caddyfile` trusts the private Docker network and reads the visitor's address from Cloudflare's `CF-Connecting-IP` header (Cloudflare overwrites any copy a visitor sends), then passes it on as `X-Forwarded-For`. Caddy publishes no port, so nobody can reach it around Cloudflare. `deploy.sh` restarts Caddy when the Caddyfile changes. To check: sign in, open Settings › Your devices on the web or the audit log, and the address shown should be yours, not `172.x`.
 
+### Nelle's lesson videos and integration keys (S23.19)
+
+- **HeyGen:** in Super admin › Integrations › HeyGen, paste the API key from the course lead's HeyGen account (Settings › API) and her digital twin's look ID in "Course lead avatar ID", then switch it to Test or Live. RealPod's own courses (the Texas exam prep) are then presented by her twin, between RealPod's title and closing cards (`public/brand/video`).
+- **Renders are paid once:** a finished video is kept by script, presenter and language (`platform/render-cache` on the storage volume). Installing the same lessons again, as every demo reset does, reuses it at no cost. A changed line renders that lesson again.
+- **Resets keep the keys:** the nightly reset and `bin/reset.sh` run `reos:preview:keep save`, `migrate:fresh`, `reos:preview:keep restore`, then seed, so integration modes and keys survive and the demo content is made with them. The first time, renders take a few minutes per lesson; lessons whose video is still on its way stay in Nelle's review until the next reset publishes them.
+
 ### Disk space (S23.18)
 
 Every deploy builds a new image of about 1.8 GB. After each deploy, `bin/tidy.sh` keeps the image in use and the two before it (so going back one version is a quick re-tag), removes dangling images and build cache older than two days, and prints the free space. It never touches containers, volumes (database, uploads, search), backups or project files. `bash deploy/preview/bin/tidy.sh --dry-run` lists what it would remove. Container logs are capped at 3 × 10 MB per service in `compose.yaml`.

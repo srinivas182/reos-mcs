@@ -685,7 +685,9 @@
       "background": "Fondo",
       "engine": "Motor del avatar",
       "voice_id_en": "ID de la voz en inglés",
-      "voice_id_es": "ID de la voz en español"
+      "voice_id_es": "ID de la voz en español",
+      "course_lead_avatar_id": "ID del avatar de la directora del curso (cursos propios de RealPod)",
+      "course_lead_avatar": "Avatar de la directora del curso (cursos propios de RealPod)"
     },
     "checks": {
       "test": "Probar conexión",
@@ -2575,6 +2577,7 @@
         "starter_question.restore": "Deshizo una decisión del banco inicial",
         "starter_question.edited": "Editó una pregunta del banco inicial",
         "course.exam_success_installed": "Instaló el curso Éxito en el examen para revisión",
+        "course.exam_prep_installed": "Instaló el curso de preparación para el examen de Texas",
         "study_group.created": "Creó un grupo de estudio de clase",
         "class_report.decided": "Decisión en el informe de clase",
         "class_report.sent": "Informe de clase enviado a la escuela",
@@ -6827,7 +6830,8 @@
       "vendors": {
         "heygen": "HeyGen",
         "synthesia": "Synthesia"
-      }
+      },
+      "courseLead": "Directora del curso de RealPod"
     },
     "saved": "Configuración guardada.",
     "lessons": {

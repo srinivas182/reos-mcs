@@ -1,0 +1,1279 @@
+{
+ "key": "T5",
+ "portion": "state",
+ "topic": "state_rules",
+ "title": {
+  "en": "Texas Contracts and Forms",
+  "es": "Contratos y formularios de Texas"
+ },
+ "lessons": [
+  {
+   "key": "t5-1",
+   "number": "T5.1",
+   "title": {
+    "en": "TREC forms: which one, and when",
+    "es": "Formularios de TREC: cuál y cuándo"
+   },
+   "sections": [
+    {
+     "heading": {
+      "en": "Writing the Garcias' offer",
+      "es": "La oferta de los García"
+     },
+     "lines": [
+      {
+       "en": "The Garcias are ready to offer on a three-bedroom home in San Antonio. Ana can't type up her own contract. Texas tells her exactly which form to use.",
+       "es": "Los García están listos para ofertar por una casa de tres recámaras en San Antonio. Ana no puede redactar su propio contrato. Texas le dice exactamente qué formulario usar."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Promulgated forms",
+      "es": "Formularios promulgados"
+     },
+     "lines": [
+      {
+       "en": "TREC promulgates contract forms for mandatory use. When a license holder negotiates a contract to sell, exchange, option or lease real property, they must use the TREC form made for that kind of deal.",
+       "es": "TREC promulga formularios de contrato de uso obligatorio. Cuando un titular de licencia negocia un contrato para vender, intercambiar, dar en opción o arrendar una propiedad, debe usar el formulario de TREC hecho para ese tipo de trato."
+      },
+      {
+       "en": "For most Texas home sales, that is the One to Four Family Residential Contract, called the resale contract. The current version is TREC No. 20-19.",
+       "es": "Para la mayoría de las ventas de casas en Texas, es el Contrato Residencial de Una a Cuatro Familias, llamado contrato de reventa. La versión actual es el TREC No. 20-19."
+      },
+      {
+       "en": "Other forms cover condominiums, unimproved land, farm and ranch property, and new homes, whether complete or still under construction.",
+       "es": "Otros formularios cubren condominios, terrenos sin construir, propiedades de granja y rancho, y casas nuevas, terminadas o todavía en construcción."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Addenda for special situations",
+      "es": "Adendas para situaciones especiales"
+     },
+     "lines": [
+      {
+       "en": "Addenda attach to the contract when the deal needs them. The Garcias need the Third Party Financing Addendum, because they are getting a loan.",
+       "es": "Las adendas se agregan al contrato cuando el trato las necesita. Los García necesitan la Adenda de Financiamiento de Terceros, porque obtendrán un préstamo."
+      },
+      {
+       "en": "Other common addenda cover a home built before 1978 with lead-based paint, a property in a homeowners association, and a buyer who must sell another home first.",
+       "es": "Otras adendas comunes cubren una casa construida antes de 1978 con pintura a base de plomo, una propiedad en una asociación de propietarios, y un comprador que primero debe vender otra casa."
+      },
+      {
+       "en": "Changes after both parties sign go on the amendment form, signed by both.",
+       "es": "Los cambios después de que ambas partes firman van en el formulario de enmienda, firmado por las dos."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "When a TREC form isn't required",
+      "es": "Cuándo no se exige un formulario de TREC"
+     },
+     "lines": [
+      {
+       "en": "There are a few exceptions: the license holder is acting only as a principal, a federal agency requires a different form, or the owner prepared the form or had an attorney prepare it and requires it.",
+       "es": "Hay algunas excepciones: el titular actúa solo como parte, una agencia federal exige otro formulario, o el dueño preparó el formulario o hizo que un abogado lo preparara y lo exige."
+      },
+      {
+       "en": "TREC's Broker-Lawyer Committee drafts and revises the forms, and the Commission adopts them.",
+       "es": "El Comité de Brókers y Abogados de TREC redacta y revisa los formularios, y la Comisión los adopta."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "How this is tested",
+      "es": "Cómo se evalúa"
+     },
+     "lines": [
+      {
+       "en": "Match the property to the form, then match the situation to the addendum.",
+       "es": "Relacione la propiedad con el formulario y luego la situación con la adenda."
+      },
+      {
+       "en": "Remember: a license holder fills in the blanks on a TREC form. Only a lawyer drafts new legal language.",
+       "es": "Recuerde: el titular de licencia llena los espacios de un formulario de TREC. Solo un abogado redacta lenguaje legal nuevo."
+      }
+     ]
+    }
+   ],
+   "checkins": [
+    {
+     "after_line": 4,
+     "prompt": {
+      "en": "The buyer is getting a bank loan. Which addendum does the offer need?",
+      "es": "El comprador obtendrá un préstamo bancario. ¿Qué adenda necesita la oferta?"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "topic": "state_rules",
+     "correct": 1,
+     "source": "TREC One to Four Family Residential Contract (Resale), TREC No. 20-19",
+     "en": {
+      "prompt": "Which TREC form is used for most sales of existing Texas homes?",
+      "options": [
+       "Unimproved Property Contract",
+       "One to Four Family Residential Contract (Resale)",
+       "New Home Contract (Completed Construction)",
+       "Residential Condominium Contract"
+      ],
+      "explanation": "The resale contract is the promulgated form for existing one-to-four family homes."
+     },
+     "es": {
+      "prompt": "¿Qué formulario de TREC se usa en la mayoría de las ventas de casas existentes en Texas?",
+      "options": [
+       "Contrato de Propiedad sin Mejoras",
+       "Contrato Residencial de Una a Cuatro Familias (Reventa)",
+       "Contrato de Casa Nueva (Construcción Terminada)",
+       "Contrato de Condominio Residencial"
+      ],
+      "explanation": "El contrato de reventa es el formulario promulgado para casas existentes de una a cuatro familias."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 3,
+     "source": "TREC One to Four Family Residential Contract (Resale), TREC No. 20-19",
+     "en": {
+      "prompt": "A buyer will get a mortgage loan. Which addendum belongs with the contract?",
+      "options": [
+       "Addendum for Sale of Other Property by Buyer",
+       "Seller Financing Addendum",
+       "Lead-Based Paint Addendum",
+       "Third Party Financing Addendum"
+      ],
+      "explanation": "A loan from a lender calls for the Third Party Financing Addendum."
+     },
+     "es": {
+      "prompt": "Un comprador obtendrá un préstamo hipotecario. ¿Qué adenda corresponde al contrato?",
+      "options": [
+       "Adenda de Venta de Otra Propiedad del Comprador",
+       "Adenda de Financiamiento del Vendedor",
+       "Adenda de Pintura a Base de Plomo",
+       "Adenda de Financiamiento de Terceros"
+      ],
+      "explanation": "Un préstamo de un prestamista requiere la Adenda de Financiamiento de Terceros."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 0,
+     "source": "TREC Rules, 22 TAC §537.11",
+     "en": {
+      "prompt": "When may a license holder skip the TREC form?",
+      "options": [
+       "When acting solely as a principal, not as an agent",
+       "When the buyer prefers a shorter contract",
+       "When the agent writes a clearer contract",
+       "When the sale is under $100,000"
+      ],
+      "explanation": "One exception in TREC's rule is a transaction where the license holder acts solely as a principal."
+     },
+     "es": {
+      "prompt": "¿Cuándo puede un titular de licencia no usar el formulario de TREC?",
+      "options": [
+       "Cuando actúa solo como parte, no como agente",
+       "Cuando el comprador prefiere un contrato más corto",
+       "Cuando el agente redacta un contrato más claro",
+       "Cuando la venta es de menos de $100,000"
+      ],
+      "explanation": "Una excepción de la regla de TREC es cuando el titular actúa solo como parte."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 2,
+     "source": "TREC, Broker-Lawyer Committee",
+     "en": {
+      "prompt": "Who drafts and revises TREC's promulgated forms?",
+      "options": [
+       "The Texas Legislature",
+       "The Texas Bar",
+       "TREC's Broker-Lawyer Committee",
+       "Each brokerage"
+      ],
+      "explanation": "The Broker-Lawyer Committee drafts and revises forms; the Commission adopts them."
+     },
+     "es": {
+      "prompt": "¿Quién redacta y revisa los formularios promulgados de TREC?",
+      "options": [
+       "La Legislatura de Texas",
+       "El Colegio de Abogados de Texas",
+       "El Comité de Brókers y Abogados de TREC",
+       "Cada agencia"
+      ],
+      "explanation": "El Comité de Brókers y Abogados redacta y revisa los formularios; la Comisión los adopta."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 1,
+     "source": "TREC Amendment to Contract",
+     "en": {
+      "prompt": "After both parties sign, they agree to change the closing date. What should be used?",
+      "options": [
+       "A new contract",
+       "The TREC amendment form, signed by both",
+       "A text message",
+       "A note in the special provisions"
+      ],
+      "explanation": "Changes to an executed contract go on the amendment form, signed by both parties."
+     },
+     "es": {
+      "prompt": "Después de firmar, las partes acuerdan cambiar la fecha de cierre. ¿Qué se debe usar?",
+      "options": [
+       "Un contrato nuevo",
+       "El formulario de enmienda de TREC, firmado por ambas partes",
+       "Un mensaje de texto",
+       "Una nota en las disposiciones especiales"
+      ],
+      "explanation": "Los cambios a un contrato firmado van en el formulario de enmienda, firmado por ambas partes."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 0,
+     "source": "Federal lead-based paint disclosure rule (homes built before 1978)",
+     "en": {
+      "prompt": "Which addendum is needed for a home built in 1965?",
+      "options": [
+       "The lead-based paint addendum",
+       "The new home addendum",
+       "The condominium addendum",
+       "No addendum is needed"
+      ],
+      "explanation": "Federal law requires lead-based paint disclosure for housing built before 1978."
+     },
+     "es": {
+      "prompt": "¿Qué adenda se necesita para una casa construida en 1965?",
+      "options": [
+       "La adenda de pintura a base de plomo",
+       "La adenda de casa nueva",
+       "La adenda de condominio",
+       "No se necesita adenda"
+      ],
+      "explanation": "La ley federal exige divulgar la pintura a base de plomo en viviendas construidas antes de 1978."
+     }
+    }
+   ],
+   "flashcards": [
+    {
+     "front": {
+      "en": "Promulgated form",
+      "es": "Formulario promulgado"
+     },
+     "back": {
+      "en": "A TREC contract form license holders must use for that kind of deal",
+      "es": "Formulario de TREC que los titulares deben usar para ese tipo de trato"
+     }
+    },
+    {
+     "front": {
+      "en": "Most Texas home sales",
+      "es": "La mayoría de las ventas de casas en Texas"
+     },
+     "back": {
+      "en": "One to Four Family Residential Contract (Resale), TREC No. 20-19",
+      "es": "Contrato Residencial de Una a Cuatro Familias (Reventa), TREC No. 20-19"
+     }
+    },
+    {
+     "front": {
+      "en": "Buyer getting a loan",
+      "es": "Comprador con préstamo"
+     },
+     "back": {
+      "en": "Third Party Financing Addendum",
+      "es": "Adenda de Financiamiento de Terceros"
+     }
+    },
+    {
+     "front": {
+      "en": "Changes after signing",
+      "es": "Cambios después de firmar"
+     },
+     "back": {
+      "en": "TREC amendment form, signed by both parties",
+      "es": "Formulario de enmienda de TREC, firmado por ambas partes"
+     }
+    },
+    {
+     "front": {
+      "en": "Who drafts the forms?",
+      "es": "¿Quién redacta los formularios?"
+     },
+     "back": {
+      "en": "The Broker-Lawyer Committee; TREC adopts them",
+      "es": "El Comité de Brókers y Abogados; TREC los adopta"
+     }
+    },
+    {
+     "front": {
+      "en": "TREC form exceptions",
+      "es": "Excepciones al formulario de TREC"
+     },
+     "back": {
+      "en": "Agent acting only as principal; federal agency form; owner- or attorney-prepared form the owner requires",
+      "es": "Agente que actúa solo como parte; formulario de agencia federal; formulario del dueño o de su abogado que el dueño exige"
+     }
+    }
+   ]
+  },
+  {
+   "key": "t5-2",
+   "number": "T5.2",
+   "title": {
+    "en": "Walking through the resale contract",
+    "es": "Recorrido por el contrato de reventa"
+   },
+   "sections": [
+    {
+     "heading": {
+      "en": "The Garcias sign",
+      "es": "Los García firman"
+     },
+     "lines": [
+      {
+       "en": "The seller accepts the Garcias' offer on a Tuesday. That date is the effective date, and many deadlines count from it.",
+       "es": "El vendedor acepta la oferta de los García un martes. Esa fecha es la fecha de vigencia, y muchos plazos se cuentan desde ella."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Earnest money and the option fee",
+      "es": "El depósito de garantía y la cuota de opción"
+     },
+     "lines": [
+      {
+       "en": "Within 3 days after the effective date, the buyer delivers the earnest money and the option fee to the escrow agent, usually a title company.",
+       "es": "Dentro de los 3 días siguientes a la fecha de vigencia, el comprador entrega el depósito de garantía y la cuota de opción al agente de depósito, normalmente una compañía de títulos."
+      },
+      {
+       "en": "If a deadline lands on a Saturday, Sunday or legal holiday, it moves to the next day that isn't one.",
+       "es": "Si un plazo cae en sábado, domingo o día feriado, pasa al siguiente día que no lo sea."
+      },
+      {
+       "en": "The option fee buys the option period: the buyer's unrestricted right to end the contract for any reason by giving notice in time. The notice must be given by 5 p.m. local time where the property is, on the last day.",
+       "es": "La cuota de opción compra el periodo de opción: el derecho irrestricto del comprador a terminar el contrato por cualquier motivo, avisando a tiempo. El aviso debe darse antes de las 5 p. m., hora local del lugar de la propiedad, el último día."
+      },
+      {
+       "en": "If the buyer ends the contract during the option period, the seller keeps the option fee and the buyer gets the earnest money back. If the buyer closes, the option fee is credited to the price.",
+       "es": "Si el comprador termina el contrato durante el periodo de opción, el vendedor se queda con la cuota de opción y el comprador recupera el depósito de garantía. Si el comprador cierra, la cuota de opción se abona al precio."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Title and survey",
+      "es": "Título y agrimensura"
+     },
+     "lines": [
+      {
+       "en": "The seller furnishes a title commitment, which the title company issues within 20 days after it receives the contract. The buyer reviews it and the survey, and may object to problems in writing.",
+       "es": "El vendedor proporciona un compromiso de título, que la compañía de títulos emite dentro de los 20 días después de recibir el contrato. El comprador lo revisa junto con la agrimensura y puede objetar problemas por escrito."
+      },
+      {
+       "en": "The seller then has 15 days to cure the objections. If the seller doesn't, the buyer may end the contract and get the earnest money back.",
+       "es": "Después, el vendedor tiene 15 días para corregir las objeciones. Si no lo hace, el comprador puede terminar el contrato y recuperar el depósito de garantía."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Property condition",
+      "es": "Condición de la propiedad"
+     },
+     "lines": [
+      {
+       "en": "The buyer may accept the property as is, or as is with specific repairs the seller agrees to make.",
+       "es": "El comprador puede aceptar la propiedad tal como está, o tal como está con reparaciones específicas que el vendedor acepta hacer."
+      },
+      {
+       "en": "If lender-required repairs cost more than 5 percent of the price, the buyer may end the contract.",
+       "es": "Si las reparaciones que exige el prestamista cuestan más del 5 por ciento del precio, el comprador puede terminar el contrato."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Closing, possession and default",
+      "es": "Cierre, posesión e incumplimiento"
+     },
+     "lines": [
+      {
+       "en": "Closing happens on or before the date in the contract, or within 7 days after title objections are cured or waived, whichever is later.",
+       "es": "El cierre ocurre en la fecha del contrato o antes, o dentro de los 7 días después de que se corrijan o se renuncie a las objeciones de título, lo que ocurra después."
+      },
+      {
+       "en": "The buyer gets possession at closing and funding, unless a temporary lease says otherwise.",
+       "es": "El comprador recibe la posesión al cierre y al fondeo, salvo que un arrendamiento temporal diga otra cosa."
+      },
+      {
+       "en": "If the buyer defaults, the seller may seek to enforce the contract or end it and keep the earnest money. If the seller defaults, the buyer may seek to enforce it or end it and get the earnest money back.",
+       "es": "Si el comprador incumple, el vendedor puede exigir el cumplimiento o terminar el contrato y quedarse con el depósito de garantía. Si el vendedor incumple, el comprador puede exigir el cumplimiento o terminarlo y recuperar el depósito."
+      },
+      {
+       "en": "Remember: 3 days to deliver the money, 5 p.m. for option notices, and the option fee goes to the seller but counts toward the price.",
+       "es": "Recuerde: 3 días para entregar el dinero, las 5 p. m. para los avisos de opción, y la cuota de opción es para el vendedor pero cuenta para el precio."
+      }
+     ]
+    }
+   ],
+   "checkins": [
+    {
+     "after_line": 4,
+     "prompt": {
+      "en": "The buyer ends the contract on day 5 of a 7-day option period. What happens to the option fee and the earnest money?",
+      "es": "El comprador termina el contrato el día 5 de un periodo de opción de 7 días. ¿Qué pasa con la cuota de opción y el depósito de garantía?"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "topic": "state_rules",
+     "correct": 2,
+     "source": "TREC One to Four Family Residential Contract (Resale), TREC No. 20-19, Paragraph 5",
+     "en": {
+      "prompt": "Under the resale contract, when must the buyer deliver the earnest money and option fee?",
+      "options": [
+       "At closing",
+       "Within 7 days after the effective date",
+       "Within 3 days after the effective date",
+       "Before the seller signs"
+      ],
+      "explanation": "Paragraph 5: within 3 days after the effective date, to the escrow agent."
+     },
+     "es": {
+      "prompt": "Según el contrato de reventa, ¿cuándo debe el comprador entregar el depósito de garantía y la cuota de opción?",
+      "options": [
+       "En el cierre",
+       "Dentro de los 7 días siguientes a la fecha de vigencia",
+       "Dentro de los 3 días siguientes a la fecha de vigencia",
+       "Antes de que firme el vendedor"
+      ],
+      "explanation": "Párrafo 5: dentro de los 3 días siguientes a la fecha de vigencia, al agente de depósito."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 0,
+     "source": "TREC One to Four Family Residential Contract (Resale), TREC No. 20-19, Paragraph 5",
+     "en": {
+      "prompt": "A buyer terminates during the option period. What happens?",
+      "options": [
+       "The seller keeps the option fee; the buyer gets the earnest money back",
+       "The buyer gets both back",
+       "The seller keeps both",
+       "The broker keeps the option fee"
+      ],
+      "explanation": "On a timely option termination, the option fee is not refunded and the earnest money is refunded to the buyer."
+     },
+     "es": {
+      "prompt": "Un comprador termina durante el periodo de opción. ¿Qué pasa?",
+      "options": [
+       "El vendedor se queda con la cuota de opción; el comprador recupera el depósito de garantía",
+       "El comprador recupera ambos",
+       "El vendedor se queda con ambos",
+       "El bróker se queda con la cuota de opción"
+      ],
+      "explanation": "Si el comprador termina a tiempo, la cuota de opción no se reembolsa y el depósito de garantía sí."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 3,
+     "source": "TREC One to Four Family Residential Contract (Resale), TREC No. 20-19, Paragraph 5",
+     "en": {
+      "prompt": "By what time must an option termination notice be given on the last day?",
+      "options": [
+       "Midnight",
+       "Noon",
+       "The close of business of the title company",
+       "5:00 p.m. local time where the property is"
+      ],
+      "explanation": "The resale contract requires notices under Paragraph 5 by 5:00 p.m. local time where the property is located."
+     },
+     "es": {
+      "prompt": "¿A qué hora debe darse el aviso de terminación por opción el último día?",
+      "options": [
+       "A medianoche",
+       "Al mediodía",
+       "Al cierre de la compañía de títulos",
+       "A las 5:00 p. m., hora local del lugar de la propiedad"
+      ],
+      "explanation": "El contrato de reventa exige los avisos del párrafo 5 antes de las 5:00 p. m., hora local del lugar de la propiedad."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 1,
+     "source": "TREC One to Four Family Residential Contract (Resale), TREC No. 20-19, Paragraph 5",
+     "en": {
+      "prompt": "The buyer closes on the home. What happens to the option fee?",
+      "options": [
+       "It is refunded to the buyer",
+       "It is credited to the sales price",
+       "It goes to the listing broker",
+       "It pays the title policy"
+      ],
+      "explanation": "The option fee is credited to the sales price at closing."
+     },
+     "es": {
+      "prompt": "El comprador cierra la compra. ¿Qué pasa con la cuota de opción?",
+      "options": [
+       "Se le reembolsa al comprador",
+       "Se abona al precio de venta",
+       "Va al bróker listador",
+       "Paga la póliza de título"
+      ],
+      "explanation": "La cuota de opción se abona al precio de venta en el cierre."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 2,
+     "source": "TREC One to Four Family Residential Contract (Resale), TREC No. 20-19, Paragraph 7",
+     "en": {
+      "prompt": "Lender-required repairs will cost 7% of the sales price. What may the buyer do?",
+      "options": [
+       "Nothing; the buyer must close",
+       "Reduce the price by 7%",
+       "Terminate the contract",
+       "Make the seller pay all of it"
+      ],
+      "explanation": "If lender-required repairs exceed 5% of the sales price, the buyer may terminate."
+     },
+     "es": {
+      "prompt": "Las reparaciones que exige el prestamista costarán el 7% del precio. ¿Qué puede hacer el comprador?",
+      "options": [
+       "Nada; debe cerrar",
+       "Reducir el precio un 7%",
+       "Terminar el contrato",
+       "Obligar al vendedor a pagarlo todo"
+      ],
+      "explanation": "Si las reparaciones que exige el prestamista superan el 5% del precio, el comprador puede terminar."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 0,
+     "source": "TREC One to Four Family Residential Contract (Resale), TREC No. 20-19, Paragraph 5",
+     "en": {
+      "prompt": "The last day to deliver earnest money falls on a Sunday. When is it due?",
+      "options": [
+       "The end of Monday, if Monday isn't a legal holiday",
+       "The Friday before",
+       "Sunday at 5 p.m.",
+       "Within 7 more days"
+      ],
+      "explanation": "A deadline on a Saturday, Sunday or legal holiday extends to the end of the next day that is not one."
+     },
+     "es": {
+      "prompt": "El último día para entregar el depósito de garantía cae en domingo. ¿Cuándo vence?",
+      "options": [
+       "Al final del lunes, si el lunes no es feriado",
+       "El viernes anterior",
+       "El domingo a las 5 p. m.",
+       "Dentro de 7 días más"
+      ],
+      "explanation": "Un plazo que cae en sábado, domingo o feriado se extiende hasta el final del siguiente día que no lo sea."
+     }
+    }
+   ],
+   "flashcards": [
+    {
+     "front": {
+      "en": "Earnest money and option fee deadline",
+      "es": "Plazo del depósito y la cuota de opción"
+     },
+     "back": {
+      "en": "Within 3 days after the effective date, to the escrow agent",
+      "es": "Dentro de 3 días después de la fecha de vigencia, al agente de depósito"
+     }
+    },
+    {
+     "front": {
+      "en": "Option period",
+      "es": "Periodo de opción"
+     },
+     "back": {
+      "en": "Buyer's unrestricted right to terminate, bought with the option fee",
+      "es": "Derecho irrestricto del comprador a terminar, pagado con la cuota de opción"
+     }
+    },
+    {
+     "front": {
+      "en": "Option notice deadline",
+      "es": "Plazo del aviso de opción"
+     },
+     "back": {
+      "en": "5:00 p.m. local time where the property is",
+      "es": "5:00 p. m., hora local del lugar de la propiedad"
+     }
+    },
+    {
+     "front": {
+      "en": "Option termination: the money",
+      "es": "Terminación por opción: el dinero"
+     },
+     "back": {
+      "en": "Seller keeps option fee; buyer gets earnest money back",
+      "es": "El vendedor se queda la cuota de opción; el comprador recupera el depósito"
+     }
+    },
+    {
+     "front": {
+      "en": "Seller's time to cure title objections",
+      "es": "Plazo del vendedor para corregir objeciones de título"
+     },
+     "back": {
+      "en": "15 days",
+      "es": "15 días"
+     }
+    },
+    {
+     "front": {
+      "en": "Lender-required repairs over…",
+      "es": "Reparaciones del prestamista de más del…"
+     },
+     "back": {
+      "en": "5% of the price: buyer may terminate",
+      "es": "5% del precio: el comprador puede terminar"
+     }
+    }
+   ]
+  },
+  {
+   "key": "t5-3",
+   "number": "T5.3",
+   "title": {
+    "en": "The statute of frauds in Texas",
+    "es": "La ley contra el fraude en Texas"
+   },
+   "sections": [
+    {
+     "heading": {
+      "en": "A handshake at the open house",
+      "es": "Un apretón de manos en la casa abierta"
+     },
+     "lines": [
+      {
+       "en": "At an open house, a seller shakes hands with a buyer and says, \"It's yours for $300,000.\" The next day, another buyer offers more. Is the handshake a contract the first buyer can enforce?",
+       "es": "En una casa abierta, un vendedor le da la mano a un comprador y le dice: \"Es suya por $300,000\". Al día siguiente, otro comprador ofrece más. ¿Es ese apretón de manos un contrato que el primer comprador puede hacer cumplir?"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "The rule",
+      "es": "La regla"
+     },
+     "lines": [
+      {
+       "en": "Texas's statute of frauds says certain promises can't be enforced unless they are in writing and signed by the person they will be enforced against.",
+       "es": "La ley contra el fraude de Texas dice que ciertas promesas no se pueden hacer cumplir a menos que consten por escrito y estén firmadas por la persona contra quien se harán valer."
+      },
+      {
+       "en": "Two real estate examples are a contract to sell real estate and a lease for more than one year.",
+       "es": "Dos ejemplos en bienes raíces son un contrato de compraventa de bienes raíces y un arrendamiento por más de un año."
+      },
+      {
+       "en": "So the handshake can't be enforced. The seller may accept the higher written offer.",
+       "es": "Así que el apretón de manos no se puede hacer cumplir. El vendedor puede aceptar la oferta escrita más alta."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Unenforceable is not illegal",
+      "es": "Inexigible no es ilegal"
+     },
+     "lines": [
+      {
+       "en": "An oral agreement isn't illegal. If both sides do what they promised, the deal can still go through. A court just won't force either side to perform.",
+       "es": "Un acuerdo verbal no es ilegal. Si ambas partes cumplen lo prometido, el trato puede concretarse. Un tribunal simplemente no obligará a ninguna a cumplir."
+      },
+      {
+       "en": "A one-year lease, or a shorter one, can be oral and still be enforced.",
+       "es": "Un arrendamiento de un año, o de menos, puede ser verbal y aun así hacerse cumplir."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Agreements with brokers",
+      "es": "Acuerdos con brókers"
+     },
+     "lines": [
+      {
+       "en": "Listing agreements and buyer agreements should always be in writing. The License Act separately says a broker can't sue for a commission without a signed written agreement.",
+       "es": "Los acuerdos de listado y con compradores siempre deben constar por escrito. La ley de licencias dice aparte que un bróker no puede demandar una comisión sin un acuerdo escrito firmado."
+      },
+      {
+       "en": "And since 2026, a written agreement with a residential buyer is required before showing property.",
+       "es": "Y desde 2026, se exige un acuerdo por escrito con el comprador residencial antes de mostrar propiedades."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "How this is tested",
+      "es": "Cómo se evalúa"
+     },
+     "lines": [
+      {
+       "en": "Look for an oral promise about selling land or a lease longer than a year. The answer is usually unenforceable, not void or illegal.",
+       "es": "Busque una promesa verbal sobre vender un terreno o un arrendamiento de más de un año. La respuesta suele ser inexigible, no nula ni ilegal."
+      },
+      {
+       "en": "Remember: sales of real estate and leases over one year must be in writing and signed to be enforced.",
+       "es": "Recuerde: las ventas de bienes raíces y los arrendamientos de más de un año deben constar por escrito y estar firmados para hacerse cumplir."
+      }
+     ]
+    }
+   ],
+   "checkins": [
+    {
+     "after_line": 3,
+     "prompt": {
+      "en": "A landlord and tenant agree out loud to a two-year lease. Can it be enforced?",
+      "es": "Un arrendador y un inquilino acuerdan de palabra un arrendamiento de dos años. ¿Se puede hacer cumplir?"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "topic": "state_rules",
+     "correct": 1,
+     "source": "Texas Business & Commerce Code §26.01",
+     "en": {
+      "prompt": "An oral agreement to sell a house is",
+      "options": [
+       "Void",
+       "Unenforceable",
+       "Illegal",
+       "Valid and enforceable"
+      ],
+      "explanation": "Under the statute of frauds, a contract for the sale of real estate must be in writing and signed to be enforced; an oral one is unenforceable."
+     },
+     "es": {
+      "prompt": "Un acuerdo verbal para vender una casa es",
+      "options": [
+       "Nulo",
+       "Inexigible",
+       "Ilegal",
+       "Válido y exigible"
+      ],
+      "explanation": "Según la ley contra el fraude, un contrato de venta de bienes raíces debe constar por escrito y firmado para hacerse cumplir; uno verbal es inexigible."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 3,
+     "source": "Texas Business & Commerce Code §26.01",
+     "en": {
+      "prompt": "Which lease must be in writing to be enforced in Texas?",
+      "options": [
+       "A six-month lease",
+       "A month-to-month lease",
+       "A one-year lease",
+       "A two-year lease"
+      ],
+      "explanation": "Leases for longer than one year fall under the statute of frauds."
+     },
+     "es": {
+      "prompt": "¿Qué arrendamiento debe constar por escrito para hacerse cumplir en Texas?",
+      "options": [
+       "Uno de seis meses",
+       "Uno de mes a mes",
+       "Uno de un año",
+       "Uno de dos años"
+      ],
+      "explanation": "Los arrendamientos de más de un año están sujetos a la ley contra el fraude."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 0,
+     "source": "Texas Business & Commerce Code §26.01",
+     "en": {
+      "prompt": "Whose signature makes a written promise enforceable against them?",
+      "options": [
+       "The person it will be enforced against",
+       "Any witness",
+       "The title company",
+       "The broker"
+      ],
+      "explanation": "The writing must be signed by the person to be charged with the promise."
+     },
+     "es": {
+      "prompt": "¿La firma de quién hace que una promesa escrita se pueda hacer valer en su contra?",
+      "options": [
+       "La de la persona contra quien se hará valer",
+       "La de cualquier testigo",
+       "La de la compañía de títulos",
+       "La del bróker"
+      ],
+      "explanation": "El escrito debe estar firmado por la persona obligada por la promesa."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 2,
+     "source": "Texas Business & Commerce Code §26.01",
+     "en": {
+      "prompt": "A buyer and seller agree orally, and both go through with the sale. What is true?",
+      "options": [
+       "The sale is void",
+       "The broker must report it to TREC",
+       "The completed sale stands; the oral promise just couldn't have been forced",
+       "The buyer may undo it within a year"
+      ],
+      "explanation": "An oral real estate agreement is unenforceable, not illegal; if both parties perform, the deal can close."
+     },
+     "es": {
+      "prompt": "Un comprador y un vendedor acuerdan de palabra, y ambos concretan la venta. ¿Qué es cierto?",
+      "options": [
+       "La venta es nula",
+       "El bróker debe reportarla a TREC",
+       "La venta concretada es válida; solo que la promesa verbal no se podía exigir",
+       "El comprador puede deshacerla dentro de un año"
+      ],
+      "explanation": "Un acuerdo verbal de bienes raíces es inexigible, no ilegal; si ambas partes cumplen, el trato puede cerrarse."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 1,
+     "source": "The Real Estate License Act §1101.806",
+     "en": {
+      "prompt": "A broker had only an oral listing agreement. Can the broker sue for the commission?",
+      "options": [
+       "Yes, if there were witnesses",
+       "No, a signed written agreement is required",
+       "Yes, within two years",
+       "Only for half the commission"
+      ],
+      "explanation": "TRELA bars a suit for compensation without a written agreement signed by the party charged."
+     },
+     "es": {
+      "prompt": "Un bróker solo tenía un acuerdo de listado verbal. ¿Puede demandar la comisión?",
+      "options": [
+       "Sí, si hubo testigos",
+       "No, se exige un acuerdo escrito firmado",
+       "Sí, dentro de dos años",
+       "Solo por la mitad de la comisión"
+      ],
+      "explanation": "La ley impide demandar una compensación sin un acuerdo escrito firmado por quien debe pagar."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 0,
+     "source": "Texas Business & Commerce Code §26.01",
+     "en": {
+      "prompt": "The statute of frauds in Texas is found in",
+      "options": [
+       "The Business & Commerce Code",
+       "The Property Code only",
+       "The TREC Rules",
+       "The federal Fair Housing Act"
+      ],
+      "explanation": "Texas's statute of frauds is Business & Commerce Code §26.01."
+     },
+     "es": {
+      "prompt": "La ley contra el fraude de Texas está en",
+      "options": [
+       "El Código de Negocios y Comercio",
+       "Solo el Código de Propiedad",
+       "Las Reglas de TREC",
+       "La ley federal de Vivienda Justa"
+      ],
+      "explanation": "La ley contra el fraude de Texas es el artículo 26.01 del Código de Negocios y Comercio."
+     }
+    }
+   ],
+   "flashcards": [
+    {
+     "front": {
+      "en": "Statute of frauds",
+      "es": "Ley contra el fraude"
+     },
+     "back": {
+      "en": "Certain promises must be in writing and signed to be enforced",
+      "es": "Ciertas promesas deben constar por escrito y firmadas para hacerse cumplir"
+     }
+    },
+    {
+     "front": {
+      "en": "Two real estate examples",
+      "es": "Dos ejemplos en bienes raíces"
+     },
+     "back": {
+      "en": "Sales of real estate; leases longer than one year",
+      "es": "Ventas de bienes raíces; arrendamientos de más de un año"
+     }
+    },
+    {
+     "front": {
+      "en": "Oral contract to sell land",
+      "es": "Contrato verbal de venta de un terreno"
+     },
+     "back": {
+      "en": "Unenforceable (not illegal)",
+      "es": "Inexigible (no ilegal)"
+     }
+    },
+    {
+     "front": {
+      "en": "Who must sign?",
+      "es": "¿Quién debe firmar?"
+     },
+     "back": {
+      "en": "The person the promise is enforced against",
+      "es": "La persona contra quien se hace valer la promesa"
+     }
+    },
+    {
+     "front": {
+      "en": "Where the Texas rule lives",
+      "es": "Dónde está la regla de Texas"
+     },
+     "back": {
+      "en": "Business & Commerce Code §26.01",
+      "es": "Código de Negocios y Comercio, artículo 26.01"
+     }
+    },
+    {
+     "front": {
+      "en": "Broker suing for a commission",
+      "es": "Bróker que demanda una comisión"
+     },
+     "back": {
+      "en": "Needs a signed written agreement",
+      "es": "Necesita un acuerdo escrito firmado"
+     }
+    }
+   ]
+  },
+  {
+   "key": "t5-4",
+   "number": "T5.4",
+   "title": {
+    "en": "The Seller's Disclosure Notice",
+    "es": "El aviso de divulgación del vendedor"
+   },
+   "sections": [
+    {
+     "heading": {
+      "en": "A leak in the Garcias' new home",
+      "es": "Una gotera en la nueva casa de los García"
+     },
+     "lines": [
+      {
+       "en": "The Garcias' seller knows the roof leaked last spring. Texas law says how, and when, the seller must tell the Garcias.",
+       "es": "La vendedora de los García sabe que el techo tuvo goteras la primavera pasada. La ley de Texas dice cómo y cuándo debe decírselo a los García."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Who must give it",
+      "es": "Quién debe entregarlo"
+     },
+     "lines": [
+      {
+       "en": "A seller of residential property with no more than one dwelling unit must give the buyer a written Seller's Disclosure Notice.",
+       "es": "El vendedor de una propiedad residencial con no más de una unidad de vivienda debe entregar al comprador un aviso escrito de divulgación del vendedor."
+      },
+      {
+       "en": "The notice reports the seller's knowledge of the property's condition, as of the date the seller signs it. It is not a warranty, and it doesn't replace inspections.",
+       "es": "El aviso informa lo que el vendedor sabe sobre la condición de la propiedad, a la fecha en que lo firma. No es una promesa sobre la condición de la casa y no reemplaza las inspecciones."
+      },
+      {
+       "en": "It asks about items such as the roof, foundation, previous flooding, the flood plain, flood insurance claims and FEMA assistance.",
+       "es": "Pregunta sobre temas como el techo, los cimientos, inundaciones anteriores, la zona inundable, reclamos al seguro contra inundaciones y ayuda de FEMA."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "When, and what if it's late",
+      "es": "Cuándo, y qué pasa si llega tarde"
+     },
+     "lines": [
+      {
+       "en": "The seller should deliver the notice on or before the effective date of the contract.",
+       "es": "El vendedor debe entregar el aviso en la fecha de vigencia del contrato o antes."
+      },
+      {
+       "en": "If the buyer receives it after the contract is signed, the buyer may terminate the contract for any reason within 7 days after receiving it.",
+       "es": "Si el comprador lo recibe después de firmar el contrato, puede terminar el contrato por cualquier motivo dentro de los 7 días después de recibirlo."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Exemptions",
+      "es": "Exenciones"
+     },
+     "lines": [
+      {
+       "en": "Some transfers don't need the notice, such as court-ordered sales, foreclosures, transfers between co-owners, transfers to a spouse or a family member in the direct line, sales by the executor of an estate, and new homes that have never been lived in.",
+       "es": "Algunas transferencias no necesitan el aviso, como las ventas ordenadas por un tribunal, las ejecuciones hipotecarias, las transferencias entre copropietarios, las transferencias al cónyuge o a un familiar en línea directa, las ventas por el albacea de una sucesión, y las casas nuevas que nunca se han habitado."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "The agent's role",
+      "es": "El papel del agente"
+     },
+     "lines": [
+      {
+       "en": "The seller completes the notice. The agent shouldn't fill it in for the seller, but the agent must still disclose known material defects.",
+       "es": "El vendedor llena el aviso. El agente no debe llenarlo por el vendedor, pero sí debe revelar los defectos materiales que conozca."
+      },
+      {
+       "en": "Texas law says a seller or agent has no duty to disclose a death on the property by natural causes, suicide or an accident unrelated to its condition.",
+       "es": "La ley de Texas dice que el vendedor o el agente no tiene obligación de revelar una muerte en la propiedad por causas naturales, suicidio o un accidente no relacionado con su condición."
+      },
+      {
+       "en": "Remember: one dwelling unit, deliver by the effective date, and a late notice gives the buyer 7 days to walk away.",
+       "es": "Recuerde: una unidad de vivienda, entrega a más tardar en la fecha de vigencia, y un aviso tardío le da al comprador 7 días para retirarse."
+      }
+     ]
+    }
+   ],
+   "checkins": [
+    {
+     "after_line": 5,
+     "prompt": {
+      "en": "The buyer gets the notice two days after signing. How long does she have to terminate?",
+      "es": "La compradora recibe el aviso dos días después de firmar. ¿Cuánto tiempo tiene para terminar?"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "topic": "state_rules",
+     "correct": 2,
+     "source": "Texas Property Code §5.008",
+     "en": {
+      "prompt": "A buyer receives the Seller's Disclosure Notice after the contract is signed. What may the buyer do?",
+      "options": [
+       "Nothing; the contract is binding",
+       "Reduce the price",
+       "Terminate for any reason within 7 days after receiving it",
+       "Terminate only if a defect is listed"
+      ],
+      "explanation": "If the notice comes after the effective date, the buyer may terminate for any reason within 7 days after receiving it."
+     },
+     "es": {
+      "prompt": "Una compradora recibe el aviso de divulgación del vendedor después de firmar el contrato. ¿Qué puede hacer?",
+      "options": [
+       "Nada; el contrato es obligatorio",
+       "Reducir el precio",
+       "Terminar por cualquier motivo dentro de los 7 días después de recibirlo",
+       "Terminar solo si aparece un defecto"
+      ],
+      "explanation": "Si el aviso llega después de la fecha de vigencia, la compradora puede terminar por cualquier motivo dentro de los 7 días después de recibirlo."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 0,
+     "source": "Texas Property Code §5.008",
+     "en": {
+      "prompt": "Which seller must give the Seller's Disclosure Notice?",
+      "options": [
+       "A seller of a single-family home",
+       "A seller of a 20-unit apartment building",
+       "A bank selling after foreclosure",
+       "A court-ordered sale"
+      ],
+      "explanation": "The notice applies to residential property with not more than one dwelling unit; foreclosures and court-ordered sales are exempt."
+     },
+     "es": {
+      "prompt": "¿Qué vendedor debe entregar el aviso de divulgación del vendedor?",
+      "options": [
+       "El vendedor de una casa unifamiliar",
+       "El vendedor de un edificio de 20 departamentos",
+       "Un banco que vende tras una ejecución hipotecaria",
+       "Una venta ordenada por un tribunal"
+      ],
+      "explanation": "El aviso aplica a propiedades residenciales de no más de una unidad de vivienda; las ejecuciones hipotecarias y las ventas ordenadas por un tribunal están exentas."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 3,
+     "source": "Texas Property Code §5.008",
+     "en": {
+      "prompt": "Which transfer is exempt from the Seller's Disclosure Notice?",
+      "options": [
+       "An owner selling a home they lived in for ten years",
+       "An investor selling a rental house",
+       "A seller using a listing broker",
+       "A builder selling a new home never lived in"
+      ],
+      "explanation": "New residences that have never been occupied are among the exemptions."
+     },
+     "es": {
+      "prompt": "¿Qué transferencia está exenta del aviso de divulgación del vendedor?",
+      "options": [
+       "Un dueño que vende la casa donde vivió diez años",
+       "Un inversionista que vende una casa de renta",
+       "Un vendedor con bróker listador",
+       "Un constructor que vende una casa nueva nunca habitada"
+      ],
+      "explanation": "Las viviendas nuevas que nunca se han habitado están entre las exenciones."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 1,
+     "source": "Texas Property Code §5.008",
+     "en": {
+      "prompt": "The Seller's Disclosure Notice is",
+      "options": [
+       "A warranty of the home's condition",
+       "The seller's knowledge of the condition as of the date signed",
+       "An inspector's report",
+       "Required only for homes over 30 years old"
+      ],
+      "explanation": "The notice discloses the seller's knowledge as of signing; it is not a warranty or a substitute for inspections."
+     },
+     "es": {
+      "prompt": "El aviso de divulgación del vendedor es",
+      "options": [
+       "Una promesa sobre la condición de la casa",
+       "Lo que el vendedor sabe de la condición a la fecha en que lo firma",
+       "El informe de un inspector",
+       "Obligatorio solo para casas de más de 30 años"
+      ],
+      "explanation": "El aviso revela lo que sabe el vendedor a la fecha de firma; no es una promesa ni sustituye las inspecciones."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 2,
+     "source": "Texas Property Code §5.008",
+     "en": {
+      "prompt": "Must a Texas seller disclose that a previous owner died of natural causes in the home?",
+      "options": [
+       "Yes, always",
+       "Only if asked in writing",
+       "No, there is no duty to disclose it",
+       "Only within three years"
+      ],
+      "explanation": "Texas law says there is no duty to disclose a death by natural causes, suicide or an accident unrelated to the property's condition."
+     },
+     "es": {
+      "prompt": "¿Debe un vendedor en Texas revelar que un dueño anterior murió por causas naturales en la casa?",
+      "options": [
+       "Sí, siempre",
+       "Solo si se lo piden por escrito",
+       "No, no hay obligación de revelarlo",
+       "Solo dentro de tres años"
+      ],
+      "explanation": "La ley de Texas dice que no hay obligación de revelar una muerte por causas naturales, suicidio o accidente no relacionado con la condición de la propiedad."
+     }
+    },
+    {
+     "topic": "state_rules",
+     "correct": 0,
+     "source": "Texas Property Code §5.008",
+     "en": {
+      "prompt": "Who should complete the Seller's Disclosure Notice?",
+      "options": [
+       "The seller",
+       "The listing agent",
+       "The buyer's agent",
+       "The title company"
+      ],
+      "explanation": "The seller completes it to the best of the seller's knowledge; agents should not fill it in for the seller."
+     },
+     "es": {
+      "prompt": "¿Quién debe llenar el aviso de divulgación del vendedor?",
+      "options": [
+       "El vendedor",
+       "El agente listador",
+       "El agente del comprador",
+       "La compañía de títulos"
+      ],
+      "explanation": "El vendedor lo llena según su leal saber; los agentes no deben llenarlo por el vendedor."
+     }
+    }
+   ],
+   "flashcards": [
+    {
+     "front": {
+      "en": "Seller's Disclosure Notice applies to…",
+      "es": "El aviso de divulgación aplica a…"
+     },
+     "back": {
+      "en": "Residential property with no more than one dwelling unit",
+      "es": "Propiedad residencial de no más de una unidad de vivienda"
+     }
+    },
+    {
+     "front": {
+      "en": "When to deliver it",
+      "es": "Cuándo entregarlo"
+     },
+     "back": {
+      "en": "On or before the effective date",
+      "es": "En la fecha de vigencia o antes"
+     }
+    },
+    {
+     "front": {
+      "en": "Notice delivered late",
+      "es": "Aviso entregado tarde"
+     },
+     "back": {
+      "en": "Buyer may terminate for any reason within 7 days after receiving it",
+      "es": "El comprador puede terminar por cualquier motivo dentro de 7 días después de recibirlo"
+     }
+    },
+    {
+     "front": {
+      "en": "Is it a warranty?",
+      "es": "¿Es una promesa sobre la condición?"
+     },
+     "back": {
+      "en": "No: the seller's knowledge as of signing",
+      "es": "No: lo que sabe el vendedor al firmar"
+     }
+    },
+    {
+     "front": {
+      "en": "Common exemptions",
+      "es": "Exenciones comunes"
+     },
+     "back": {
+      "en": "Foreclosures, court orders, co-owners, spouse or direct-line family, executors, never-occupied new homes",
+      "es": "Ejecuciones hipotecarias, órdenes judiciales, copropietarios, cónyuge o familia directa, albaceas, casas nuevas nunca habitadas"
+     }
+    },
+    {
+     "front": {
+      "en": "Who fills it in?",
+      "es": "¿Quién lo llena?"
+     },
+     "back": {
+      "en": "The seller, not the agent",
+      "es": "El vendedor, no el agente"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -935,3 +935,31 @@ The security review of 26 December (code on main at 9513e0e) found the basics in
 
 ### Journey screens
 No screens change. The reset-link message on Forgot password (web) is new text in the existing screen.
+
+## S23.19 Texas Sales Agent Exam Prep: curriculum v6 content and Nelle's branded videos
+
+Nelle Tatum, course lead, approved curriculum v5 on 28 December 2026 (12 units as written, N1 and T2 with changes) and asked for a course of about 16–18 hours: one hour a night for two weeks. This change puts curriculum v6 into RealPod and makes her twin present it.
+
+### As built
+- **Curriculum v6 outline** (`database/data/tx_exam_prep/outline.json`): 14 units in the order of the Pearson VUE outlines, 42 short lessons (down from 71), and the 2-week plan: 14 nights of about an hour (3 lessons, a 10-minute math drill, mixed review; Texas every night) plus a full exam simulation on day 15, 17.5 hours in all. Math keeps six lessons and a drill every night, as Nelle asked.
+- **Written units:** N8 Real Estate Math (6 lessons), T4 Agency and Brokerage in Texas (5) and T5 Texas Contracts and Forms (4), the areas candidates fail most. Each lesson has a script in English and Spanish (formal usted, glossary terms), a check-in, 6 questions with explanations and sources, and 6 flashcards: 90 questions and 90 cards. Sources: TRELA, TREC Rules, TREC's 2026 SB 1968 guidance, the TREC 20-19 resale contract, Property Code §5.008 and Business & Commerce Code §26.01. The generator scripts are in `database/data/tx_exam_prep/source`.
+- **Corrections from Nelle's review:** trade fixtures are the tenant's and leave with the tenant (N1.1); CE is Legal Update I (4) + Legal Update II (4) + contracts (3) + electives (7), with the Broker Responsibility Course (6) for brokers and delegated supervisors, per TREC (her separate 1-hour legislative update is waiting on her source).
+- **Installer:** `TexasExamPrep::install` (`php artisan reos:content:exam-prep --reviewer=…`) creates RealPod's own course, a module per unit and all 42 lessons; written lessons go through the AI lesson pipeline in review, the rest stay drafts. Exam success and the exam prep share `ScriptedLessons`.
+- **Course lead presenter:** RealPod's own courses can be presented by the course lead's twin (`course_lead`), whose look ID is a new HeyGen (and Synthesia) field in Super admin › Integrations.
+- **Branded videos:** HeyGen renders a studio video: RealPod's title card (3 s, with "Nelle Tatum · Course Lead"), the lesson, and a closing card, in English or Spanish. A twin keeps its own filmed background. If the workspace can't make studio videos, the plain lesson video is made instead.
+- **Render cache:** a finished video is kept by vendor, presenter, language and script and reused when the same lesson is installed again, so the nightly reset never pays twice.
+- **Keys survive resets:** `reos:preview:keep save|restore` around `migrate:fresh` in the nightly reset, the deploy's demo rebuild and `bin/reset.sh`.
+- **Demo:** Nelle Tatum (`nelle.tatum@realpod.example`, demo password) is an instructor at Texas Realty School and the course's reviewer. The demo publishes the written lessons as she reviewed them, except T4.2 (written agreements, SB 1968), left in her review for the live demo. Her 1-on-1 sessions: $25 for 30 minutes, $45 for 60, weekday evenings (20 hours a week); she changes them under Sessions, within the school's limit.
+- **Legal-line check:** "depósito de garantía" (earnest money, a glossary term) is no longer flagged as a guarantee.
+
+### Explained
+- **Why three units first:** contracts, agency and math are where Texas candidates score lowest; they carry the demo and get Nelle's review first. The other 11 units follow unit by unit through the same pipeline.
+- **Cost of videos:** 15 lessons × 2 languages = 30 videos of 2–4 minutes, rendered once with Nelle's HeyGen credits.
+
+### Tests
+- `tests/Feature/Content/TexasExamPrepTest.php`: outline and plan (14 units, 42 lessons, every lesson planned, 16–18 hours); written units complete and clean of the legal-line checks; install once with 90 questions, 90 cards and 15 check-ins; course lead presenter; branded studio request; plain fallback; render cache reuse; keys kept through a reset.
+- `DemoSeederTest`: 14 lessons published, T4.2 in review, 84 questions live; Nelle's session prices and 20 hours.
+- Updated: Learn counts now include the exam prep.
+
+### Journey screens
+No new screens. The course appears in Learn (web and phone) and in Nelle's review queue (screen 44) as any course does.

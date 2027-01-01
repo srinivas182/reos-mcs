@@ -22,6 +22,13 @@ interface AvatarVideo
     /** The stock presenter's avatar id set in Settings › Integrations. */
     public function stockAvatar(): string;
 
+    /**
+     * The course lead's digital twin (S23.19): the avatar that presents
+     * RealPod's own courses, which belong to no school. Set in Settings ›
+     * Integrations; empty when there is none.
+     */
+    public function courseLeadAvatar(): string;
+
     /** Asks for a video; returns the vendor's id for it. */
     public function start(string $avatar, string $language, string $script, string $title, string $reference): string;
 

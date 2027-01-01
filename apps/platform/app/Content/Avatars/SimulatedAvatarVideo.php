@@ -30,6 +30,11 @@ final class SimulatedAvatarVideo implements AvatarVideo
         return 'simulated-presenter';
     }
 
+    public function courseLeadAvatar(): string
+    {
+        return 'simulated-course-lead';
+    }
+
     public function start(string $avatar, string $language, string $script, string $title, string $reference): string
     {
         return 'sim-'.Str::uuid7()->toString();

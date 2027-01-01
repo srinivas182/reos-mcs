@@ -819,6 +819,13 @@
             "default": null
           },
           {
+            "key": "course_lead_avatar",
+            "secret": false,
+            "required": true,
+            "kind": "text",
+            "default": null
+          },
+          {
             "key": "background",
             "secret": false,
             "required": true,
@@ -853,6 +860,13 @@
           },
           {
             "key": "stock_avatar_id",
+            "secret": false,
+            "required": true,
+            "kind": "text",
+            "default": null
+          },
+          {
+            "key": "course_lead_avatar_id",
             "secret": false,
             "required": true,
             "kind": "text",

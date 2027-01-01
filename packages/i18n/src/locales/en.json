@@ -685,7 +685,9 @@
       "background": "Background",
       "engine": "Avatar engine",
       "voice_id_en": "English voice ID",
-      "voice_id_es": "Spanish voice ID"
+      "voice_id_es": "Spanish voice ID",
+      "course_lead_avatar_id": "Course lead avatar ID (RealPod's own courses)",
+      "course_lead_avatar": "Course lead avatar (RealPod's own courses)"
     },
     "checks": {
       "test": "Test connection",
@@ -2575,6 +2577,7 @@
         "starter_question.restore": "Undid a starter bank decision",
         "starter_question.edited": "Edited a starter bank question",
         "course.exam_success_installed": "Installed the Exam success course for review",
+        "course.exam_prep_installed": "Installed the Texas exam prep course",
         "study_group.created": "Made a class study group",
         "class_report.decided": "Class report decision",
         "class_report.sent": "Class report sent to school",
@@ -6827,7 +6830,8 @@
       "vendors": {
         "heygen": "HeyGen",
         "synthesia": "Synthesia"
-      }
+      },
+      "courseLead": "RealPod course lead"
     },
     "saved": "Settings saved.",
     "lessons": {

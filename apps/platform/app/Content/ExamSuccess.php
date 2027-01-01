@@ -5,18 +5,12 @@ declare(strict_types=1);
 namespace App\Content;
 
 use App\Content\Ai\LessonPipeline;
-use App\Content\Builder\CourseBuilder;
-use App\Content\Builder\LessonReview;
-use App\Content\Builder\SourceRole;
-use App\Content\Review\ContentChecks;
 use App\Models\Course;
 use App\Models\CourseModule;
 use App\Models\Lesson;
 use App\Models\LessonVersion;
-use App\Models\ReviewItem;
 use App\Models\User;
 use App\Services\Audit\AuditLogger;
-use App\Services\Content\LessonFiles;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -49,10 +43,7 @@ final readonly class ExamSuccess
 
     public const MODULE = 'Exam success';
 
-    /** Speaking pace for a lesson's length, as in the course builder. */
-    private const WORDS_PER_MINUTE = 130;
-
-    public function __construct(private LessonPipeline $pipeline, private CourseBuilder $builder, private AuditLogger $audit) {}
+    public function __construct(private LessonPipeline $pipeline, private ScriptedLessons $lessons, private AuditLogger $audit) {}
 
     /** @return list<Script> */
     public static function scripts(): array
@@ -76,7 +67,7 @@ final readonly class ExamSuccess
     public function install(array $reviewers = [], ?User $actor = null): Course
     {
         $scripts = self::scripts();
-        $minutes = array_map(self::minutes(...), $scripts);
+        $minutes = array_map(ScriptedLessons::minutes(...), $scripts);
 
         $course = DB::transaction(function () use ($scripts, $minutes, $reviewers, $actor): Course {
             $course = Course::withTrashed()->firstOrNew(['slug' => self::SLUG]);
@@ -98,7 +89,7 @@ final readonly class ExamSuccess
             $module = CourseModule::query()->firstOrCreate(['course_id' => $course->id, 'title' => self::MODULE], ['position' => 1]);
 
             foreach ($scripts as $n => $script) {
-                $this->lesson($course, $module, $script, $n, $minutes[$n], $actor);
+                $this->lessons->add($course, $module, ['key' => 'exam-success-'.$script['key']] + $script, $n + 1, $script['title']['en'], ($n + 1).'. '.$script['title']['en'], $actor);
             }
 
             return $course;
@@ -124,78 +115,6 @@ final readonly class ExamSuccess
      */
     public static function body(array $script, string $language = 'en'): string
     {
-        $parts = [];
-        foreach ($script['sections'] as $section) {
-            $parts[] = '# '.$section['heading'][$language]."\n".implode(' ', array_column($section['lines'], $language));
-        }
-
-        return implode("\n\n", $parts);
-    }
-
-    /** @param  Script  $script */
-    private static function minutes(array $script): int
-    {
-        $words = str_word_count(self::body($script));
-
-        return max(1, (int) ceil($words / self::WORDS_PER_MINUTE));
-    }
-
-    /** @param  Script  $script */
-    private function lesson(Course $course, CourseModule $module, array $script, int $n, int $minutes, ?User $actor): void
-    {
-        $source = ($n + 1).'. '.$script['title']['en'];
-        $text = self::body($script);
-        $path = 'platform/courses/'.$course->id.'/sources/exam-success-'.$script['key'].'.md';
-        LessonFiles::disk()->put($path, $text);
-        $module->sources()->updateOrCreate(['original_name' => $source.'.md'], [
-            'role' => SourceRole::Script, 'kind' => MediaKind::Document, 'path' => $path, 'mime' => 'text/markdown', 'size' => strlen($text),
-            'status' => MediaStatus::Ready, 'scanned_at' => now(), 'transcript' => $text, 'position' => $n + 1, 'words' => str_word_count($text),
-            'sections' => [['page' => null, 'text' => $text]], 'created_by' => $actor?->id,
-        ]);
-
-        if (Lesson::withTrashed()->where('course_id', $course->id)->where('title', $script['title']['en'])->exists()) {
-            return;
-        }
-
-        $lesson = Lesson::query()->create([
-            'course_id' => $course->id, 'course_module_id' => $module->id, 'title' => $script['title']['en'], 'position' => $n + 1,
-            'language' => 'en', 'body' => $text, 'minutes' => $minutes, 'review_status' => LessonReview::InReview,
-        ]);
-
-        $approved = $course->missingApprovals() === [] && $course->approvalNumbers() !== [];
-        $lines = [];
-        $flags = [];
-        foreach ($script['sections'] as $section) {
-            foreach ($section['lines'] as $line) {
-                $i = count($lines);
-                $lines[] = ['n' => $i, 'en' => $line['en'], 'es' => $line['es'], 'source' => $source, 'page' => null];
-
-                foreach (['en', 'es'] as $language) {
-                    foreach (ContentChecks::rulesBrokenBy($line[$language], $approved) as $rule) {
-                        $flags[] = ['line' => $i, 'rule' => $rule, 'language' => $language];
-                    }
-                }
-            }
-        }
-
-        $settings = $this->builder->settings($course);
-        $version = LessonVersion::query()->create([
-            'lesson_id' => $lesson->id, 'version' => 1, 'sources' => [['source' => $source, 'page' => null, 'text' => $text]],
-            'presenter' => $settings['presenter'], 'vendor' => $settings['vendor'], 'created_by' => $actor?->id, 'status' => LessonVersion::DRAFTING,
-        ]);
-        $version->forceFill([
-            'lines' => $lines, 'flags' => $flags, 'credits' => 0, 'review_state' => 'in_review',
-            'status' => $flags === [] ? LessonVersion::RENDERING : LessonVersion::FLAGGED,
-        ])->save();
-        $lesson->forceFill(['review_status' => $flags === [] ? LessonReview::Generating : LessonReview::InReview])->save();
-
-        foreach ($script['questions'] as $question) {
-            ReviewItem::query()->create([
-                'lesson_id' => $lesson->id, 'lesson_version_id' => $version->id, 'kind' => 'question', 'after_line' => null,
-                'topic' => $question['topic'], 'difficulty' => 'medium', 'portion' => $question['topic'] === 'state_rules' ? 'state' : 'national',
-                'content' => ['en' => $question['en'], 'es' => $question['es'], 'correct' => $question['correct'], 'source' => $source, 'page' => null],
-                'status' => ReviewItem::TO_REVIEW,
-            ]);
-        }
+        return ScriptedLessons::body($script, $language);
     }
 }

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Database\Seeders\Demo;
 
+use App\Authorization\Membership;
+use App\Authorization\Role;
 use App\Billing\Ledger\Ledger;
 use App\Content\Ai\LessonPipeline;
 use App\Content\Builder\LessonReview;
@@ -15,6 +17,9 @@ use App\Content\ExamSuccess;
 use App\Content\Knowledge\Ingestion;
 use App\Content\MediaKind;
 use App\Content\MediaStatus;
+use App\Content\Review\LessonReviews;
+use App\Content\Review\QuestionBank;
+use App\Content\TexasExamPrep;
 use App\Models\CeCompletion;
 use App\Models\Course;
 use App\Models\CourseApproval;
@@ -22,8 +27,13 @@ use App\Models\CourseModule;
 use App\Models\Lesson;
 use App\Models\LessonVersion;
 use App\Models\Organisation;
+use App\Models\ReviewItem;
 use App\Models\User;
+use App\Services\Authorization\Memberships;
 use App\Services\Content\LessonFiles;
+use App\Sessions\SessionBookings;
+use App\Tenancy\Tenancy;
+use Database\Seeders\Demo\Journeys\DemoCast;
 
 /**
  * REOS content as on web journey screen 63 (A5.3): Principles of Real Estate
@@ -35,6 +45,9 @@ use App\Services\Content\LessonFiles;
  */
 final readonly class DemoContent
 {
+    /** RealPod's course lead for Texas exam prep (S23.19). */
+    public const NELLE = 'nelle.tatum@realpod.example';
+
     private const CAPTIONS = "WEBVTT\n\n00:00:01.000 --> 00:00:06.000\nWelcome back. Today we talk about agency disclosure in Texas.\n\n"
         ."00:00:20.000 --> 00:00:26.000\nEvery license holder must explain who they represent.\n\n"
         ."00:04:05.000 --> 00:04:12.000\nSo before you talk about price or terms, hand them the IABS form.\n\n"
@@ -115,6 +128,9 @@ final readonly class DemoContent
         // REOS's Exam success course (A9.2f), waiting for review by the school's instructor.
         $rachelUser = is_int($rachel) ? User::query()->find($rachel) : null;
         app(ExamSuccess::class)->install($rachelUser === null ? [] : [$rachelUser]);
+
+        // RealPod's Texas Sales Agent Exam Prep (S23.19): Nelle Tatum, course lead, reviews it.
+        $this->examPrep();
 
         // Its own short Spanish course, not a translation of Exam success (which waits for review),
         // so the catalog doesn't show a Spanish version live before the English one (S23.13, B315).
@@ -197,6 +213,69 @@ final readonly class DemoContent
             $this->pipeline->checkRenders();
         } finally {
             config(['queue.default' => $queue]);
+        }
+    }
+
+    /**
+     * The exam prep with its written units published by Nelle, as after her
+     * review, so candidates can study them. T4.2 (the 2026 written agreement
+     * rule) waits for her review, to show the review screen in the demo.
+     */
+    private function examPrep(): void
+    {
+        // Nelle signs in with the demo password to review; an instructor at the demo school,
+        // outside the one-persona-per-role list.
+        $school = Organisation::query()->where('name', 'Texas Realty School')->first();
+        $nelle = User::query()->firstOrCreate(['email' => self::NELLE], [
+            'name' => 'Nelle Tatum', 'password' => DemoCast::password(), 'email_verified_at' => now(),
+        ]);
+        $memberships = app(Memberships::class);
+        if ($school !== null && ! collect($memberships->of($nelle))->contains(static fn (Membership $m): bool => $m->is(Role::Instructor, $school->id))) {
+            $memberships->attach($nelle, Role::Instructor, $school);
+        }
+
+        $course = app(TexasExamPrep::class)->install([$nelle]);
+        $course->forceFill(['status' => CourseStatus::Live])->save();
+
+        // Her paid 1-on-1 sessions, as agreed: $25 for 30 minutes, $45 for 60, 20 hours a week to start.
+        // She can change them under Sessions; the school sets the most it allows.
+        if ($school !== null) {
+            $evening = [['17:00', '21:00']];
+            app(Tenancy::class)->run($school->id, static fn () => app(SessionBookings::class)->saveOffer($nelle, [
+                'bio' => 'Course lead for RealPod\'s Texas exam prep. One-on-one help with agency, contracts, the 2026 rules and exam math.',
+                'languages' => ['en'], 'topics' => ['Exam prep', 'Texas agency', 'Contracts', 'Exam math'],
+                'hours' => ['mon' => $evening, 'tue' => $evening, 'wed' => $evening, 'thu' => $evening, 'fri' => $evening],
+                'timezone' => 'America/Chicago', 'price_30_cents' => 2500, 'price_60_cents' => 4500, 'active' => true,
+            ]));
+        }
+
+        $reviews = app(LessonReviews::class);
+        $bank = app(QuestionBank::class);
+
+        foreach (Lesson::query()->where('course_id', $course->id)->with('versions.renders')->orderBy('position')->get() as $lesson) {
+            $version = $lesson->versions->sortByDesc('version')->first();
+
+            if ($version === null || $version->review_state === 'approved' || str_starts_with($lesson->title, 'T4.2 ')) {
+                continue;
+            }
+
+            // The simulator's renders are ready at once; a real render still on its way stays in review.
+            foreach ($version->renders as $render) {
+                $this->pipeline->check($render);
+            }
+            $version->refresh();
+
+            if ($version->status !== LessonVersion::READY) {
+                continue;
+            }
+
+            foreach (array_keys($version->lines ?? []) as $n) {
+                $reviews->approveLine($version, $n, $nelle);
+            }
+            foreach (ReviewItem::query()->where('lesson_version_id', $version->id)->get() as $item) {
+                $item->kind === 'question' ? $bank->approve($item, $nelle) : $reviews->item($item, 'approve', $nelle);
+            }
+            $reviews->publish($version->refresh(), $nelle);
         }
     }
 

@@ -680,6 +680,7 @@ entries:
       fields:
         - { key: api_key, secret: true }
         - { key: stock_avatar }
+        - { key: course_lead_avatar }
         - { key: background, default: off_white }
     personal_data: true
     cost: Plan with API access (Creator or Enterprise).
@@ -713,6 +714,7 @@ entries:
       fields:
         - { key: api_key, secret: true }
         - { key: stock_avatar_id }
+        - { key: course_lead_avatar_id }
         - { key: voice_id_en }
         - { key: voice_id_es }
         - { key: engine }
